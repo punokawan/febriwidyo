@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>[Pratinjau] Blog — Febrianto Widyoutomo</title>
+<meta name="robots" content="noindex,nofollow"/><link rel="stylesheet" href="../../styles.css"/><style>
+.lang-toggle{display:inline-flex;gap:4px;border:1px solid var(--line);border-radius:var(--radius);padding:2px;font-family:var(--mono);font-size:12px}
+.lang-toggle a{padding:4px 10px;border-radius:var(--radius);color:var(--muted)}
+.lang-toggle a[aria-current="true"]{background:var(--canvas-elevated);color:var(--text)}
+.bl-hero{padding:calc(var(--header-height) + 72px) 0 40px}
+.bl-hero h1{max-width:18ch;margin:8px 0 16px}
+.bl-hero p.lead{max-width:60ch;color:var(--muted);margin:0}
+.bl-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:32px}
+.bl-search{flex:1 1 280px;position:relative}
+.bl-search input{width:100%;background:var(--canvas-elevated);border:1px solid var(--line);border-radius:var(--radius);color:var(--text);padding:12px 14px 12px 40px;font:inherit;font-size:15px}
+.bl-search input:focus{outline:2px solid var(--signal);outline-offset:2px}
+.bl-search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.6}
+.bl-chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px}
+.bl-chips button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 14px;font-family:var(--mono);font-size:12px;cursor:pointer}
+.bl-chips button span{opacity:.6;margin-left:6px}
+.bl-chips button[aria-pressed="true"]{background:var(--signal);border-color:var(--signal);color:#07110e}
+.bl-count{font-family:var(--mono);font-size:12px;color:var(--muted);margin:0 0 28px}
+.bl-featured{display:grid;grid-template-columns:1.15fr 1fr;border:1px solid var(--line);border-radius:var(--radius);background:var(--canvas-elevated);overflow:hidden;margin-bottom:32px}
+.bl-featured .body{padding:32px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.bl-badge{align-self:flex-start;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#07110e;background:var(--signal);padding:4px 10px;border-radius:999px}
+.bl-featured h2{margin:0;font-size:clamp(22px,2.4vw,30px);line-height:1.2}
+.bl-featured h2 a{color:inherit;text-decoration:none}
+.bl-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.bl-sum{color:var(--muted);margin:0}
+.bl-langs{display:flex;gap:14px;align-items:center;font-family:var(--mono);font-size:12px;flex-wrap:wrap}
+.bl-langs a{color:var(--text)}
+.bl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.bl-card{border:1px dashed var(--line);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden}
+.bl-card .body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.bl-card h3{margin:0;font-size:18px;line-height:1.3}
+.bl-card .ph{aspect-ratio:16/9;display:grid;place-items:center;color:var(--muted);font-family:var(--mono);font-size:12px;border-bottom:1px dashed var(--line)}
+.bl-card .tag{align-self:flex-start;font-family:var(--mono);font-size:11px;color:var(--human);border:1px solid var(--human);border-radius:999px;padding:3px 10px}
+.bl-empty{display:none;border:1px dashed var(--line);border-radius:var(--radius);padding:32px;text-align:center;color:var(--muted)}
+.bl-series{margin-top:72px;border-top:1px solid var(--line-soft);padding-top:40px}
+.bl-series ol{margin:16px 0 0;padding-left:20px;color:var(--muted);line-height:1.9}
+@media(max-width:760px){.bl-featured{grid-template-columns:1fr}.bl-featured .body{padding:22px}}
+</style>
+</head>
+<body>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+<a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">FW</span><span class="brand-copy"><strong>Febrianto Widyoutomo</strong><small>Backend systems engineer</small></span></a>
+<div class="nav-links"><a href="../../#impact">Impact</a><a href="../../#experience">Experience</a><a href="../../#work">Work</a><a href="#" aria-current="page">Blog</a><a href="../../#contact">Contact</a></div>
+</nav></header>
+<main>
+<section class="shell bl-hero">
+  <p class="section-label">Blog · pratinjau rancangan</p>
+  <h1>AI &amp; future tech, <em>dijelaskan dengan sederhana.</em></h1>
+  <p class="lead">Seri tips untuk pemula AI dan builder: menjalankan bot, mengamankan VPS, dan membangun agent sendiri. Setiap artikel memakai sumber bertanggal dan perintah yang dicocokkan ke dokumentasi resmi.</p>
+  <div class="bl-tools">
+    <label class="bl-search"><span style="position:absolute;left:-9999px">Cari artikel</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Cari: VPS, SSH, API key…" autocomplete="off"/></label>
+    <div class="lang-toggle" role="group" aria-label="Bahasa daftar"><a href="#" aria-current="true">ID</a><a href="#">EN</a></div>
+  </div>
+  <div class="bl-chips" id="chips" aria-label="Filter kategori">
+    <button type="button" data-f="all" aria-pressed="true">Semua<span>1</span></button>
+    <button type="button" data-f="keamanan" aria-pressed="false">Keamanan &amp; Infrastruktur<span>1</span></button>
+  </div>
+  <p class="bl-count" aria-live="polite"><strong id="n">1</strong> artikel ditampilkan</p>
+  <article class="bl-featured" data-cat="keamanan" data-text="vps ssh firewall fail2ban keamanan bot ai agent pemula">
+    <a href="#"><div style="min-height:280px;height:100%;display:grid;place-items:center;background:#0b1a15"><svg width="180" height="180" viewBox="0 0 120 120" fill="none" stroke="#a9ff68" stroke-width="3" aria-label="Tempat gambar artikel"><path d="M60 10 100 26v32c0 28-18 44-40 52C38 102 20 86 20 58V26z"/><rect x="44" y="52" width="32" height="26" rx="4"/><path d="M50 52v-8a10 10 0 0 1 20 0v8"/></svg></div></a>
+    <div class="body">
+      <span class="bl-badge">Artikel terbaru</span>
+      <div class="bl-meta"><span>Keamanan &amp; Infrastruktur</span><span>6 Des 2026</span><span>± 12 menit baca</span></div>
+      <h2><a href="#">Mengamankan VPS Pertamamu: Langkah Pertama Sebelum Menjalankan Bot atau AI Agent</a></h2>
+      <p class="bl-sum">Panduan untuk pemula: SSH key, firewall, fail2ban, pembaruan otomatis, dan backup, sebelum bot atau AI agent kamu jalan di VPS.</p>
+      <div class="bl-langs"><a class="button" href="#">Baca (Indonesia) →</a><a href="#">Read in English</a></div>
+    </div>
+  </article>
+  <div class="bl-grid" id="grid">
+    <article class="bl-card" data-cat="keamanan" data-text="api key rahasia secret bot keamanan"><div class="ph">segera hadir</div>
+      <div class="body"><span class="tag">Direncanakan</span><div class="bl-meta"><span>Keamanan &amp; Infrastruktur</span></div>
+      <h3>Mengamankan API key untuk bot dan AI agent</h3><p class="bl-sum">Menyimpan rahasia di luar kode dan membatasi biaya pemakaian.</p></div></article>
+    <article class="bl-card" data-cat="ai" data-text="harga token ai biaya model"><div class="ph">segera hadir</div>
+      <div class="body"><span class="tag">Direncanakan</span><div class="bl-meta"><span>AI Tools</span></div>
+      <h3>Memahami harga token AI sebelum tagihan datang</h3><p class="bl-sum">Cara membaca harga model dan memperkirakan biaya bulanan.</p></div></article>
+  </div>
+  <div class="bl-empty" id="empty">Tidak ada artikel yang cocok. Coba kata lain atau pilih “Semua”.</div>
+  <section class="bl-series" aria-label="Tentang seri">
+    <p class="section-label">Seri pemula</p>
+    <h2>Urutan yang disarankan</h2>
+    <ol><li>Mengamankan VPS pertamamu <em>(terbit)</em></li><li>Mengamankan API key untuk bot dan AI agent</li><li>Memahami harga token AI</li></ol>
+  </section>
+</section>
+</main>
+<footer class="site-footer"><div class="shell footer-grid"><p>© 2026 Febrianto Widyoutomo</p></div></footer>
+<script>
+(function(){var f='all',q='',cards=[].slice.call(document.querySelectorAll('[data-cat]'));
+function run(){var n=0;cards.forEach(function(c){var ok=(f==='all'||c.dataset.cat===f)&&(!q||(c.dataset.text+' '+c.textContent).toLowerCase().indexOf(q)>-1);c.style.display=ok?'':'none';if(ok&&c.tagName==='ARTICLE'&&c.classList.contains('bl-featured'))n++});
+document.getElementById('n').textContent=n;document.getElementById('empty').style.display=cards.some(function(c){return c.style.display!=='none'})?'none':'block'}
+document.getElementById('q').addEventListener('input',function(e){q=e.target.value.trim().toLowerCase();run()});
+document.querySelectorAll('#chips button').forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;document.querySelectorAll('#chips button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});run()})})})();
+</script>
+</body></html>
