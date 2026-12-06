@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>[Pratinjau] Blog — Febrianto Widyoutomo</title>
+<title>[Preview] Blog — Febrianto Widyoutomo</title>
 <meta name="robots" content="noindex,nofollow"/><link rel="stylesheet" href="../../styles.css"/><style>
 .lang-toggle{display:inline-flex;gap:4px;border:1px solid var(--line);border-radius:var(--radius);padding:2px;font-family:var(--mono);font-size:12px}
 .lang-toggle a{padding:6px 12px;border-radius:var(--radius);color:var(--muted);cursor:pointer;text-decoration:none}
@@ -52,8 +52,8 @@
   <div class="bl-tools">
     <label class="bl-search"><span style="position:absolute;left:-9999px">Cari / Search</span>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" data-ph-id="Cari: VPS, SSH, API key…" data-ph-en="Search: VPS, SSH, API key…" placeholder="Cari: VPS, SSH, API key…" autocomplete="off"/></label>
-    <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a data-l="id" aria-current="true" role="button" tabindex="0">Indonesia</a><a data-l="en" aria-current="false" role="button" tabindex="0">English</a></div>
+      <input id="q" type="search" data-ph-id="Cari: VPS, SSH, API key…" data-ph-en="Search: VPS, SSH, API key…" placeholder="Search: VPS, SSH, API key…" autocomplete="off"/></label>
+    <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a data-l="id" aria-current="false" role="button" tabindex="0">Indonesia</a><a data-l="en" aria-current="true" role="button" tabindex="0">English</a></div>
   </div>
   <div class="bl-chips" id="chips" aria-label="Filter">
     <button type="button" data-f="all" aria-pressed="true"><i data-en="All">Semua</i><span>1</span></button>
@@ -61,7 +61,7 @@
   </div>
   <p class="bl-count" aria-live="polite"><strong id="n">1</strong> <span data-en="articles shown">artikel ditampilkan</span></p>
   <article class="bl-featured" data-cat="keamanan" data-text="vps ssh firewall fail2ban keamanan security bot ai agent pemula beginner">
-    <a href="#"><div style="min-height:280px;height:100%;display:grid;place-items:center;background:#0b1a15"><svg width="180" height="180" viewBox="0 0 120 120" fill="none" stroke="#a9ff68" stroke-width="3" aria-label="Tempat gambar artikel"><path d="M60 10 100 26v32c0 28-18 44-40 52C38 102 20 86 20 58V26z"/><rect x="44" y="52" width="32" height="26" rx="4"/><path d="M50 52v-8a10 10 0 0 1 20 0v8"/></svg></div></a>
+    <a href="#"><div style="min-height:280px;height:100%;display:grid;place-items:center;background:#0b1a15"><svg width="180" height="180" viewBox="0 0 120 120" fill="none" stroke="#a9ff68" stroke-width="3" aria-label="Article image placeholder"><path d="M60 10 100 26v32c0 28-18 44-40 52C38 102 20 86 20 58V26z"/><rect x="44" y="52" width="32" height="26" rx="4"/><path d="M50 52v-8a10 10 0 0 1 20 0v8"/></svg></div></a>
     <div class="body">
       <span class="bl-badge" data-en="Latest article">Artikel terbaru</span>
       <div class="bl-meta"><span data-en="Security &amp; Infrastructure">Keamanan &amp; Infrastruktur</span><span data-en="6 Dec 2026">6 Des 2026</span><span data-en="~12 min read">± 12 menit baca</span></div>
@@ -98,10 +98,10 @@ document.querySelectorAll('[data-en]').forEach(function(e){if(!e.hasAttribute('d
 var qi=document.getElementById('q');qi.placeholder=l==='en'?qi.getAttribute('data-ph-en'):qi.getAttribute('data-ph-id');
 document.querySelectorAll('.lang-toggle a').forEach(function(a){a.setAttribute('aria-current',a.getAttribute('data-l')===l)});
 try{localStorage.setItem('fw-lang',l)}catch(e){}
-history.replaceState(null,'',l==='en'?'#en':location.pathname+location.search)}
+history.replaceState(null,'',location.pathname+location.search+(l==='id'?'#id':''))}
 document.querySelectorAll('.lang-toggle a').forEach(function(a){function go(){setLang(a.getAttribute('data-l'))}a.addEventListener('click',go);a.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
-var saved='id';try{saved=localStorage.getItem('fw-lang')||'id'}catch(e){}
-if(location.hash==='#en'||saved==='en')setLang('en');
+var saved='en';try{saved=localStorage.getItem('fw-lang')||'en'}catch(e){}
+setLang(location.hash==='#id'?'id':(location.hash==='#en'?'en':saved));
 })();
 </script>
 </body></html>
