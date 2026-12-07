@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en"><head>
+    <meta charset="utf-8" />
+<meta name="robots" content="noindex,nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07110e" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Secure Your First VPS Before Using It for Production</title>
+    <meta name="description" content="Secure your first VPS before production: SSH keys, firewall, automatic updates, protected secrets, and tested backups for bots, AI agents, and web apps." />
+    <link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/" />
+    <link rel="icon" href="./favicon-green.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./blog.css" />
+    
+  
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/" />
+<meta property="og:title" content="Secure Your First VPS Before Using It for Production" />
+<meta property="og:description" content="Secure your first VPS before production: SSH keys, firewall, automatic updates, protected secrets, and tested backups for bots, AI agents, and web apps." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/2026-12-06-vps-pertama-hero-v1.png" />
+<meta property="og:image:alt" content="Server protected by a shield and lock, beside an AI bot." />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Secure Your First VPS Before Using It for Production" />
+<meta name="twitter:description" content="Secure your first VPS before production: SSH keys, firewall, automatic updates, protected secrets, and tested backups for bots, AI agents, and web apps." />
+<meta name="twitter:image" content="https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/2026-12-06-vps-pertama-hero-v1.png" />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://punokawan.github.io/febriwidyo/#person",
+      "name": "Febrianto Widyoutomo",
+      "url": "https://punokawan.github.io/febriwidyo/"
+    },
+    {
+      "@type": "BlogPosting",
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/",
+      "headline": "Secure Your First VPS Before Using It for Production",
+      "description": "Secure your first VPS before production: SSH keys, firewall, automatic updates, protected secrets, and tested backups for bots, AI agents, and web apps.",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://punokawan.github.io/febriwidyo/#person"
+      },
+      "publisher": {
+        "@id": "https://punokawan.github.io/febriwidyo/#person"
+      },
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "alternativeHeadline": "Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi",
+      "url": "https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/",
+      "image": "https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/2026-12-06-vps-pertama-hero-v1.png"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Locked out of your VPS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keep the old SSH session open if it still works. Use the provider console or recovery access you tested to inspect firewall rules and SSH configuration. Revert the last change, validate configuration, then test login from a second terminal. If console access is unavailable, contact the provider. Restoring a snapshot is a last resort because newer data may be lost."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the first step to securing a new VPS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "First prepare a snapshot and test recovery console access. Keep the old SSH session open, update the system, create a sudo user, then test key login from a second terminal before restricting SSH and enabling the firewall."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why disable SSH password login?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Disabling SSH password login reduces the chance of an attacker getting in through password guessing or a leaked, reused password. Use an SSH key with a passphrase and protect your private key. Before disabling passwords, confirm key-based login works from a new session, including sudo access, while keeping the old session open as a fallback."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it safe to run a bot or AI agent on a cheap VPS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A cheap VPS can work for a bot or AI agent if its capacity fits your needs and it's secured properly. Price is not a guarantee of security. Check system updates, SSH access, public ports, app permissions, secrets, and backups. For an agent that can run commands, limit its authority and the data it can reach."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which ports should not be exposed to the public?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Database ports, admin panels, and internal AI gateway endpoints shouldn't be exposed publicly without a clear reason — for example PostgreSQL, MySQL, Redis, or AI gateway management endpoints. Restrict them to localhost or a private network, and use an SSH tunnel when remote access is needed. Public web ports still need proper authentication and hardening."
+          }
+        }
+      ],
+      "inLanguage": "en",
+      "url": "https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://punokawan.github.io/febriwidyo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://punokawan.github.io/febriwidyo/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Secure Your First VPS Before Using It for Production",
+          "item": "https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/"
+        }
+      ]
+    }
+  ]
+}</script></head><body>
+<div lang="en" data-language="en">
+    <header class="site-header">
+      <nav class="shell nav" aria-label="Primary navigation">
+        <a class="brand" href="../../" aria-label="Febrianto Widyoutomo, home">
+          <span class="brand-mark" aria-hidden="true">FW</span>
+          <span class="brand-copy">
+            <strong>Febrianto Widyoutomo</strong>
+            <small>Backend systems engineer</small>
+          </span>
+        </a>
+        <div class="nav-links" aria-label="Page sections">
+          <a href="../../#impact">Impact</a>
+          <a href="../../#experience">Experience</a>
+          <a href="../../#work">Work</a>
+          <a href="./daftar/" aria-current="page">Blog</a>
+          <a href="../../#contact">Contact</a>
+        </div>
+        <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="#id" data-l="id" aria-current="false">Indonesia</a><a href="#en" data-l="en" aria-current="true">English</a></div>
+      </nav>
+    </header>
+
+    <main id="main-content-en">
+      <section class="shell" style="padding: calc(var(--header-height) + 64px) 0 100px;">
+        <p class="breadcrumb">
+          <a href="../../">Home</a> / <a href="./daftar/">Blog</a> / <span>Securing Your First VPS</span>
+        </p>
+
+        <p class="eyebrow">Beginner AI &amp; Builder Tips Series #1</p>
+        <h1>Secure Your First VPS Before Using It for Production</h1>
+        <div class="post-meta">
+          <span>By Febrianto Widyoutomo</span>
+          <span>Published Dec 6, 2026</span>
+          <span>Last updated Dec 6, 2026</span>
+        </div>
+
+        
+
+        <figure class="post-hero"><img src="2026-12-06-vps-pertama-hero-v1.png" width="1672" height="941" alt="Server protected by a shield and lock, beside an AI bot." /><figcaption>AI-generated illustration.</figcaption></figure>
+<div class="post-content"><div class="quick-summary">
+            <h2>Quick summary</h2><p>Prepare VPS access and basic protection before using it for production.</p>
+            <ul>
+              <li>Update the system and use a daily account other than root.</li>
+              <li>Set up an SSH key, then test login before disabling password auth.</li>
+              <li>Enable the firewall only after SSH access is allowed.</li>
+              <li>Restrict access to databases, AI gateways, and secret files.</li>
+              <li>Set up automatic updates, log checks, and backups.</li>
+            </ul>
+          </div>
+          <p>Getting your first VPS ready for production? Your workload might be a Telegram bot, an AI agent, an API gateway like LiteLLM, or a web application.</p>
+          <p>That's where a VPS comes in. A VPS (<em>Virtual Private Server</em>) is a virtual server you reach over the internet and can leave running to host an application.</p>
+          <p>But a server connected to the internet can also be found by automated scanners. Start securing it before using it for production.</p>
+          <p>Wiz research published 9 September 2026 reported a February 2026 scan: 294 of 3,074 public LiteLLM installations (9.6%) accepted a default master key or required no authentication. This describes that sample, not all VPS instances. <a href="https://www.wiz.io/blog/off-guard-breaking-litellm-from-authentication-bypass-to-cloud-compromise">Wiz</a>. CVE-2026-59821 is listed by Wiz and NVD (8 July 2026); the scan count is not a CVE victim count. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-59821">NVD</a>.</p>
+          <p>So before using your VPS for production, tidy up your server's front door first.</p>
+
+          
+
+          <p>Target: a new Ubuntu 24.04 LTS VPS, SSH on port 22, and a laptop with OpenSSH. username is your chosen account; your_vps_ip is the VPS IP; you@example.com is the key’s email label. Replace all three before running commands.</p><p>Securing SSH and the firewall does not automatically secure an application. This guide covers VPS access and basic protection before using it for production; further application configuration is covered separately.</p><h2>0. Prepare a recovery path</h2><p>In the provider panel, create a snapshot and confirm it completed. Test console/recovery access and its login procedure; console types differ by provider. Keep the existing SSH session open. Success check: the snapshot exists and the console is usable. Start as root using the provider’s initial access; if the initial account already has sudo, prefix the root commands in sections 1–2 with sudo.</p><h2>1. Update the system</h2><p><strong>VPS — as root</strong></p><pre><code>apt update &amp;&amp; apt upgrade</code></pre><p><strong>Success check:</strong> Package lists and upgrades finish without errors; review prompts before agreeing. This updates packages, not the Ubuntu release. If a reboot is required, schedule it and retest access.</p><h2>2. Create a non-root account</h2><p><strong>VPS — as root</strong></p><pre><code>adduser username
+usermod -aG sudo username</code></pre><p><strong>Success check:</strong> The account has a unique password and belongs to sudo. This password is still used for sudo.</p><h2>3. Create and test an SSH key</h2><p><strong>Laptop — your local account</strong></p><pre><code>ssh-keygen -t ed25519 -C &quot;you@example.com&quot;</code></pre><p><strong>Success check:</strong> Public and private keys are created; use a passphrase and do not overwrite an existing key. Never share the private key.</p><p><strong>Laptop — your local account</strong></p><pre><code>ssh-copy-id username@your_vps_ip</code></pre><p><strong>Success check:</strong> The public key is installed. If initial password login or ssh-copy-id is unavailable, install the public key through the root session/console following your OS documentation. Stop until it works.</p><p><strong>Laptop — your local account</strong></p><pre><code>ssh -o PreferredAuthentications=publickey -o PasswordAuthentication=no username@your_vps_ip</code></pre><p><strong>Success check:</strong> The second terminal logs in with a key; a key passphrase differs from the VPS password.</p><p><strong>VPS — as sudo user (username)</strong></p><pre><code>sudo whoami</code></pre><p><strong>Success check:</strong> Output is root. Use this username session for subsequent steps; keep the old session open.</p><h2>4. Restrict SSH authentication</h2><p>Edit the following snippet. Ubuntu uses the first value for many options; an earlier file can take precedence over 50-cloud-init.conf, but review existing Include and Match sections. Keep the port unchanged: Ubuntu 24.04 uses ssh.socket activation.</p><p><strong>VPS — as sudo user (username)</strong></p><pre><code>sudo nano /etc/ssh/sshd_config.d/00-hardening.conf</code></pre><p><strong>Success check:</strong> The file is saved with the contents below; merge carefully if it already exists.</p><p><strong>VPS — configuration written by sudo user; not shell commands</strong></p><pre><code>PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin prohibit-password</code></pre><p><strong>Success check:</strong> All three options are saved. Root can still log in with a key; this does not disable all root access.</p><p><strong>VPS — as sudo user (username)</strong></p><pre><code>sudo sshd -t</code></pre><p><strong>Success check:</strong> No output and exit status 0. Fix any error before restarting.</p><p><strong>VPS — as sudo user (username)</strong></p><pre><code>sudo sshd -T | grep -Ei &quot;passwordauthentication|permitrootlogin|kbdinteractiveauthentication&quot;</code></pre><p><strong>Success check:</strong> Password and keyboard-interactive are no; root is prohibit-password or its alias without-password. Stop and investigate overrides if different; Match may change connection-specific results.</p><p><strong>VPS — as sudo user (username)</strong></p><pre><code>sudo systemctl restart ssh</code></pre><p><strong>Success check:</strong> Restart completes without errors; repeat section 3’s laptop key-login test and sudo whoami. Keep the old session until both pass.</p><h2>5. Allow SSH before enabling UFW</h2><p><strong>VPS — as sudo user (username)</strong></p><pre><code>sudo apt install ufw -y
+sudo ufw allow OpenSSH
+sudo ufw show added</code></pre><p><strong>Success check:</strong> An OpenSSH/22 TCP rule is listed. Confirm the actual port is 22 and the provider firewall also permits your access.</p><p><strong>VPS — as sudo user (username)</strong></p><pre><code>sudo ufw enable
+sudo ufw status verbose</code></pre><p><strong>Success check:</strong> Answer y to the (y|n) prompt only after confirming the SSH rule; status is active and SSH is allowed. Retest a new login. Review IPv6 in /etc/default/ufw (IPV6=yes when using IPv6) and (v6) rules; the provider panel firewall is a second layer.</p><h2>6. Install Fail2ban</h2><p><strong>VPS — as sudo user (username)</strong></p><pre><code>sudo apt install fail2ban -y
+sudo nano /etc/fail2ban/jail.local</code></pre><p><strong>Success check:</strong> The package is installed; save the minimal configuration below, merging existing sections without duplication. Do not copy jail.conf.</p><p><strong>VPS — jail.local configuration, sudo user; not shell</strong></p><pre><code>[DEFAULT]
+banaction = ufw
+
+[sshd]
+enabled = true
+backend = systemd</code></pre><p><strong>Success check:</strong> The sshd jail is enabled with the systemd journal backend.</p><p><strong>VPS — as sudo user (username)</strong></p><pre><code>sudo systemctl restart fail2ban
+sudo fail2ban-client status sshd</code></pre><p><strong>Success check:</strong> The sshd jail status appears without errors, with filter/journal and ban information. This does not test actual blocking; do not trigger a ban from your only access IP.</p><h2>7. Enable automatic updates</h2><p><strong>VPS — as sudo user (username)</strong></p><pre><code>sudo apt install unattended-upgrades -y
+sudo dpkg-reconfigure --priority=low unattended-upgrades</code></pre><p><strong>Success check:</strong> Choose Yes; review /etc/apt/apt.conf.d/20auto-upgrades and 50unattended-upgrades, plus logs in /var/log/unattended-upgrades. Not every repository/app is covered. Kernel patches may require rebooting; set a reboot policy and schedule to avoid unexpected bot downtime.</p><h2>8. Restrict application ports</h2><p><strong>VPS — as sudo user (username)</strong></p><pre><code>sudo ss -tulpn</code></pre><p><strong>Success check:</strong> Review each listener: 127.0.0.1 is IPv4 loopback; 0.0.0.0 is all IPv4 interfaces; [::] is all IPv6 interfaces. Broad binding does not prove public reachability; test externally too.</p><p>Docker-published ports can bypass UFW rules. If the container app listens on port 4000, the following mapping fragment binds the host port to loopback; it is an option for a Docker command, not a standalone command.</p><p><strong>VPS — Docker configuration fragment, administrator</strong></p><pre><code>-p 127.0.0.1:4000:4000</code></pre><p><strong>Success check:</strong> The host mapping is loopback-only and external access is tested; the application’s container-side binding is a separate setting.</p><p><strong>Laptop — your local account</strong></p><pre><code>ssh -N -L 127.0.0.1:4000:127.0.0.1:4000 username@your_vps_ip</code></pre><p><strong>Success check:</strong> The tunnel runs without errors; the app is accessible at 127.0.0.1:4000 on the laptop. Ctrl+C closes it. The gateway still needs strong authentication.</p><h2>9. Restrict the bot account and protect secrets</h2><p><strong>VPS — as sudo user (username)</strong></p><pre><code>sudo adduser --system --group --home /opt/bot bot</code></pre><p><strong>Success check:</strong> A bot service account is created without sudo. Configure the application service to run as bot; do not grant the docker group or Docker socket access.</p><p><strong>VPS — as sudo user (username)</strong></p><pre><code>openssl rand -hex 32</code></pre><p><strong>Success check:</strong> Produces a random 64-character hexadecimal secret for apps accepting this format. Keep the result private and out of code. This does not replace a provider-issued API key.</p><p><strong>VPS — as sudo user (username)</strong></p><pre><code>sudo chown bot:bot /opt/bot/.env
+sudo chmod 600 /opt/bot/.env</code></pre><p><strong>Success check:</strong> Run after securely creating the file: owner bot, permissions 600. Configure the app to read it; .env is not encryption. Add .env to .gitignore; revoke leaked keys because Git retains history. Set API spending limits where available and budget alerts; an alert is not a hard limit.</p><h2>10. Check logs</h2><p><strong>VPS — as sudo user (username)</strong></p><pre><code>sudo journalctl -u ssh -f</code></pre><p><strong>Success check:</strong> SSH logs appear as events occur; Ctrl+C stops following. /var/log/auth.log may not exist. Review unfamiliar successful logins; failures alone do not prove compromise.</p><h2>11. Schedule backups and test recovery</h2><p>In the provider panel and application backup settings, decide contents, schedule, retention, cost, and a protected separate copy. Snapshots are not always automatic. Use consistent backups for live databases. Success check: restore into a separate environment and verify the data and app; a backup file alone is insufficient.</p><h2>12. Final checklist</h2>
+          <table>
+            <thead><tr><th>Step</th><th>Done?</th></tr></thead>
+            <tbody>
+              <tr><td>1. System updated</td><td>☐</td></tr>
+              <tr><td>2. Non-root user created and sudo tested</td><td>☐</td></tr>
+              <tr><td>3. SSH key login succeeded from a new session</td><td>☐</td></tr>
+              <tr><td>4. SSH password disabled and root access restricted</td><td>☐</td></tr>
+              <tr><td>5. UFW active after SSH access was allowed</td><td>☐</td></tr>
+              <tr><td>6. Fail2ban and the SSH jail working</td><td>☐</td></tr>
+              <tr><td>7. Automatic updates active</td><td>☐</td></tr>
+              <tr><td>8. Database and AI gateway access restricted</td><td>☐</td></tr>
+              <tr><td>9. Secrets separated from code with restricted file permissions</td><td>☐</td></tr>
+              <tr><td>10. Authentication logs checked</td><td>☐</td></tr>
+              <tr><td>11. Backup available and restore tested</td><td>☐</td></tr>
+              <tr><td>12. Entire checklist reviewed before using the VPS for production</td><td>☐</td></tr>
+            </tbody>
+          </table>
+
+          <div class="post-hero"><figure><img src="2026-12-06-vps-pertama-diagram-angka-v3.png" width="1672" height="941" loading="lazy" alt="Six action groups: 1 update system; 2 non-root user; 3 SSH key; 4 restrict password and root access; 5 firewall and Fail2ban; 6 updates and tested backups." /><figcaption>AI-generated illustration.</figcaption></figure><h2>Summary of 6 action groups</h2><p>These six groups summarize the article’s 12 sections, rather than six complete steps.</p>
+            <ol style="padding: 12px 20px; margin: 0; font-size: 14px; color: var(--muted);">
+              <li>Update the system</li>
+              <li>Create a non-root user</li>
+              <li>Create &amp; test an SSH key</li>
+              <li>Disable password login, restrict root</li>
+              <li>Firewall (UFW) &amp; Fail2ban</li>
+              <li>Automatic updates &amp; tested backups</li>
+            </ol>
+          </div>
+
+          <h2>Limits of these findings</h2>
+          <ul>
+            <li>Commands have been checked against documentation but have not been tested on a real VPS; results depend on installed configuration.</li>
+            <li><code>0.0.0.0</code> does not prove public access. Provider firewall rules and Docker port mappings also need checking.</li>
+            <li>An active Fail2ban service does not prove that the SSH jail reads logs and blocks correctly.</li>
+            <li><code>PermitRootLogin prohibit-password</code> still allows root login with a key; additional SSH configuration can affect the final result.</li>
+            <li><code>/var/log/auth.log</code> may be unavailable if the system uses only the systemd journal. Failed logins alone do not prove a compromise.</li>
+            <li><code>.env</code> is not encryption, automatic updates do not cover every application, and backup recovery needs testing.</li>
+          </ul>
+
+          
+
+          <h2>Sources and review date</h2><p>Widura’s research was verified on 6 December 2026. Living documentation below uses the review date, not a claimed publication date.</p><ul><li><a href="https://ubuntu.com/server/docs/how-to/security/openssh-server/">Ubuntu OpenSSH</a> — 2026-12-06</li><li><a href="https://ubuntu.com/server/docs/how-to/security/firewalls/">Ubuntu firewalls</a> — 2026-12-06</li><li><a href="https://ubuntu.com/server/docs/how-to/software/automatic-updates/">Ubuntu automatic updates</a> — 2026-12-06</li><li><a href="https://github.com/fail2ban/fail2ban/wiki/Proper-fail2ban-configuration">Fail2ban</a> — 2026-12-06</li><li><a href="https://docs.docker.com/engine/network/packet-filtering-firewalls/">Docker firewall</a> — 2026-12-06</li><li><a href="https://man.openbsd.org/sshd_config">OpenSSH</a> — 2026-12-06</li></ul><h2>FAQ</h2>
+          <div class="faq-list"><details class="faq-item"><summary>Locked out of your VPS?</summary><p>Keep the old SSH session open if it still works. Use the provider console or recovery access you tested to inspect firewall rules and SSH configuration. Revert the last change, validate configuration, then test login from a second terminal. If console access is unavailable, contact the provider. Restoring a snapshot is a last resort because newer data may be lost.</p></details>
+            <details class="faq-item"><summary>What's the first step to securing a new VPS?</summary><p>First prepare a snapshot and test recovery console access. Keep the old SSH session open, update the system, create a sudo user, then test key login from a second terminal before restricting SSH and enabling the firewall.</p></details>
+            <details class="faq-item"><summary>Why disable SSH password login?</summary><p>Disabling SSH password login reduces the chance of an attacker getting in through password guessing or a leaked, reused password. Use an SSH key with a passphrase and protect your private key. Before disabling passwords, confirm key-based login works from a new session, including sudo access, while keeping the old session open as a fallback.</p></details>
+            <details class="faq-item"><summary>Is it safe to run a bot or AI agent on a cheap VPS?</summary><p>A cheap VPS can work for a bot or AI agent if its capacity fits your needs and it's secured properly. Price is not a guarantee of security. Check system updates, SSH access, public ports, app permissions, secrets, and backups. For an agent that can run commands, limit its authority and the data it can reach.</p></details>
+            <details class="faq-item"><summary>Which ports should not be exposed to the public?</summary><p>Database ports, admin panels, and internal AI gateway endpoints shouldn't be exposed publicly without a clear reason — for example PostgreSQL, MySQL, Redis, or AI gateway management endpoints. Restrict them to localhost or a private network, and use an SSH tunnel when remote access is needed. Public web ports still need proper authentication and hardening.</p></details>
+          </div>
+
+          <p>This changes quickly; check official sources for your installed version.</p></div>
+
+        <h2>You might also like</h2>
+        <div class="related-grid">
+          <article class="related-card"><p class="eyebrow">Series #2 · coming soon</p><strong>Running Your First AI Bot on a VPS</strong></article>
+          <article class="related-card"><p class="eyebrow">Series #4 · coming soon</p><strong>Docker for Beginners: Running an AI Agent in a Container Safely</strong></article>
+          <article class="related-card"><p class="eyebrow">Series #8 · coming soon</p><strong>Choosing and Securing a Self-Hosted AI Gateway (LiteLLM and Others) on Your Own VPS</strong></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <p>© 2026 Febrianto Widyoutomo</p>
+      </div>
+    </footer>
+  </div>
+<div lang="id" data-language="id" hidden>
+    <header class="site-header">
+      <nav class="shell nav" aria-label="Primary navigation">
+        <a class="brand" href="../../" aria-label="Febrianto Widyoutomo, home">
+          <span class="brand-mark" aria-hidden="true">FW</span>
+          <span class="brand-copy">
+            <strong>Febrianto Widyoutomo</strong>
+            <small>Backend systems engineer</small>
+          </span>
+        </a>
+        <div class="nav-links" aria-label="Page sections">
+          <a href="../../#impact">Impact</a>
+          <a href="../../#experience">Experience</a>
+          <a href="../../#work">Work</a>
+          <a href="./daftar/" aria-current="page">Blog</a>
+          <a href="../../#contact">Contact</a>
+        </div>
+        <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="#id" data-l="id" aria-current="true">Indonesia</a><a href="#en" data-l="en" aria-current="false">English</a></div>
+      </nav>
+    </header>
+
+    <main id="main-content-id">
+      <section class="shell" style="padding: calc(var(--header-height) + 64px) 0 100px;">
+        <p class="breadcrumb">
+          <a href="../../">Beranda</a> / <a href="./daftar/">Blog</a> / <span>Mengamankan VPS Pertamamu</span>
+        </p>
+
+        <p class="eyebrow">Seri Tips Pemula AI &amp; Builder #1</p>
+        <h1>Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi</h1>
+        <div class="post-meta">
+          <span>Oleh Febrianto Widyoutomo</span>
+          <span>Terbit 6 Des 2026</span>
+          <span>Terakhir diperbarui 6 Des 2026</span>
+        </div>
+
+        
+
+        <figure class="post-hero"><img src="2026-12-06-vps-pertama-hero-v1.png" width="1672" height="941" alt="Server dilindungi perisai dan gembok, di samping bot AI." /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+<div class="post-content"><div class="quick-summary">
+            <h2>Ringkasan cepat</h2><p>Siapkan akses dan perlindungan dasar VPS sebelum dipakai untuk produksi.</p>
+            <ul>
+              <li>Perbarui sistem dan gunakan akun harian selain root.</li>
+              <li>Pasang SSH key, lalu uji login sebelum menonaktifkan password.</li>
+              <li>Aktifkan firewall setelah akses SSH diizinkan.</li>
+              <li>Batasi akses database, gateway AI, dan file berisi secret.</li>
+              <li>Siapkan pembaruan otomatis, pemeriksaan log, dan backup.</li>
+            </ul>
+          </div>
+          <p>Sedang menyiapkan VPS pertamamu untuk produksi? Beban kerjanya bisa berupa bot Telegram, AI agent, API gateway seperti LiteLLM, atau aplikasi web.</p>
+          <p>Di sinilah VPS berguna. VPS (<em>Virtual Private Server</em>) adalah server virtual yang bisa kamu akses lewat internet dan dibiarkan menyala untuk menjalankan aplikasi.</p>
+          <p>Namun, server yang terhubung ke internet juga bisa ditemukan pemindai otomatis. Mulai amankan sebelum VPS dipakai untuk produksi.</p>
+          <p>Riset Wiz terbit 9 September 2026 melaporkan pemindaian Februari 2026: 294 dari 3.074 instalasi LiteLLM publik (9,6%) menerima master key bawaan atau tanpa autentikasi. Ini temuan pada sampel itu, bukan persentase seluruh VPS. <a href="https://www.wiz.io/blog/off-guard-breaking-litellm-from-authentication-bypass-to-cloud-compromise">Wiz</a>. CVE-2026-59821 tercatat di Wiz dan NVD (8 Juli 2026); angka pemindaian bukan jumlah korban CVE. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-59821">NVD</a>.</p>
+          <p>Jadi, sebelum VPS dipakai untuk produksi, rapikan dulu pintu masuk servermu.</p>
+
+          
+
+          <p>Sasaran: VPS baru Ubuntu 24.04 LTS, SSH port 22, laptop dengan OpenSSH. username adalah nama akun pilihanmu; your_vps_ip adalah IP VPS; you@example.com adalah email label key. Ganti ketiganya sebelum menjalankan perintah.</p><p>Mengamankan SSH dan firewall belum otomatis mengamankan aplikasi. Panduan ini mencakup akses VPS serta pengamanan dasar sebelum VPS dipakai untuk produksi; konfigurasi aplikasi lebih lanjut dibahas terpisah.</p><h2>0. Siapkan jalan pemulihan</h2><p>Di panel penyedia, buat snapshot dan pastikan selesai. Uji konsol/recovery serta cara login; jenis konsol berbeda per penyedia. Pertahankan sesi SSH lama. Tanda berhasil: snapshot tersedia dan konsol benar-benar dapat digunakan. Mulai sebagai root melalui akses awal penyedia; jika akun awal sudah punya sudo, gunakan sudo untuk perintah root di bagian 1–2.</p><h2>1. Perbarui sistem</h2><p><strong>VPS — sebagai root</strong></p><pre><code>apt update &amp;&amp; apt upgrade</code></pre><p><strong>Tanda berhasil:</strong> Daftar paket dan pembaruan selesai tanpa error; tinjau prompt sebelum menyetujui. Ini memperbarui paket, bukan mengganti rilis Ubuntu. Jika reboot diminta, jadwalkan dan uji akses lagi.</p><h2>2. Buat akun selain root</h2><p><strong>VPS — sebagai root</strong></p><pre><code>adduser username
+usermod -aG sudo username</code></pre><p><strong>Tanda berhasil:</strong> Akun dibuat dengan password unik dan masuk grup sudo. Password ini tetap dipakai untuk sudo.</p><h2>3. Buat dan uji SSH key</h2><p><strong>Laptop — akun lokal kamu</strong></p><pre><code>ssh-keygen -t ed25519 -C &quot;you@example.com&quot;</code></pre><p><strong>Tanda berhasil:</strong> Key publik dan privat dibuat; gunakan passphrase dan jangan timpa key lama. Jangan bagikan key privat.</p><p><strong>Laptop — akun lokal kamu</strong></p><pre><code>ssh-copy-id username@your_vps_ip</code></pre><p><strong>Tanda berhasil:</strong> Key publik terpasang. Jika login password awal tidak tersedia atau ssh-copy-id tidak ada, pasang key publik melalui sesi root/konsol sesuai dokumentasi OS. Jangan lanjut sebelum berhasil.</p><p><strong>Laptop — akun lokal kamu</strong></p><pre><code>ssh -o PreferredAuthentications=publickey -o PasswordAuthentication=no username@your_vps_ip</code></pre><p><strong>Tanda berhasil:</strong> Terminal kedua masuk dengan key; passphrase key berbeda dari password VPS.</p><p><strong>VPS — sebagai user sudo (username)</strong></p><pre><code>sudo whoami</code></pre><p><strong>Tanda berhasil:</strong> Keluaran root. Mulai bagian berikutnya, gunakan sesi username ini; sesi lama tetap terbuka.</p><h2>4. Batasi autentikasi SSH</h2><p>Edit snippet berikut. Ubuntu membaca konfigurasi pertama untuk banyak opsi; file bernama lebih awal dapat mengalahkan 50-cloud-init.conf, tetapi tetap periksa Include dan Match yang sudah ada. Jangan mengganti port: Ubuntu 24.04 memakai aktivasi ssh.socket.</p><p><strong>VPS — sebagai user sudo (username)</strong></p><pre><code>sudo nano /etc/ssh/sshd_config.d/00-hardening.conf</code></pre><p><strong>Tanda berhasil:</strong> File tersimpan dengan isi di bawah; gabungkan hati-hati jika file sudah ada.</p><p><strong>VPS — konfigurasi, ditulis oleh user sudo; bukan perintah shell</strong></p><pre><code>PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin prohibit-password</code></pre><p><strong>Tanda berhasil:</strong> Tiga opsi tersimpan. Root masih bisa login dengan key; ini bukan penonaktifan seluruh akses root.</p><p><strong>VPS — sebagai user sudo (username)</strong></p><pre><code>sudo sshd -t</code></pre><p><strong>Tanda berhasil:</strong> Tidak ada keluaran dan exit status 0. Jika error, perbaiki dahulu; jangan restart.</p><p><strong>VPS — sebagai user sudo (username)</strong></p><pre><code>sudo sshd -T | grep -Ei &quot;passwordauthentication|permitrootlogin|kbdinteractiveauthentication&quot;</code></pre><p><strong>Tanda berhasil:</strong> Password dan keyboard-interactive no; root prohibit-password atau alias without-password. Jika berbeda, berhenti dan telusuri override; Match dapat memberi hasil per koneksi berbeda.</p><p><strong>VPS — sebagai user sudo (username)</strong></p><pre><code>sudo systemctl restart ssh</code></pre><p><strong>Tanda berhasil:</strong> Restart tanpa error; wajib uji ulang login key dari laptop memakai perintah bagian 3 dan sudo whoami. Pertahankan sesi lama sampai lolos.</p><h2>5. Izinkan SSH sebelum mengaktifkan UFW</h2><p><strong>VPS — sebagai user sudo (username)</strong></p><pre><code>sudo apt install ufw -y
+sudo ufw allow OpenSSH
+sudo ufw show added</code></pre><p><strong>Tanda berhasil:</strong> Aturan OpenSSH/22 TCP tercantum. Pastikan port nyata 22 dan firewall penyedia juga mengizinkan aksesmu.</p><p><strong>VPS — sebagai user sudo (username)</strong></p><pre><code>sudo ufw enable
+sudo ufw status verbose</code></pre><p><strong>Tanda berhasil:</strong> Jawab y pada prompt (y|n) hanya setelah aturan SSH benar; status active dan SSH diizinkan. Uji login baru. Periksa IPv6 di /etc/default/ufw (IPV6=yes bila IPv6 digunakan) serta aturan (v6); firewall panel penyedia menjadi lapisan kedua.</p><h2>6. Pasang Fail2ban</h2><p><strong>VPS — sebagai user sudo (username)</strong></p><pre><code>sudo apt install fail2ban -y
+sudo nano /etc/fail2ban/jail.local</code></pre><p><strong>Tanda berhasil:</strong> Paket terpasang; simpan konfigurasi minimal berikut, gabungkan bagian yang ada tanpa duplikasi. Jangan salin jail.conf.</p><p><strong>VPS — konfigurasi jail.local, user sudo; bukan shell</strong></p><pre><code>[DEFAULT]
+banaction = ufw
+
+[sshd]
+enabled = true
+backend = systemd</code></pre><p><strong>Tanda berhasil:</strong> Jail sshd aktif dengan backend journal systemd.</p><p><strong>VPS — sebagai user sudo (username)</strong></p><pre><code>sudo systemctl restart fail2ban
+sudo fail2ban-client status sshd</code></pre><p><strong>Tanda berhasil:</strong> Status jail sshd tampil tanpa error, dengan informasi filter/journal dan aksi ban. Ini belum menguji pemblokiran nyata; jangan sengaja memicu ban dari satu-satunya IP aksesmu.</p><h2>7. Aktifkan pembaruan otomatis</h2><p><strong>VPS — sebagai user sudo (username)</strong></p><pre><code>sudo apt install unattended-upgrades -y
+sudo dpkg-reconfigure --priority=low unattended-upgrades</code></pre><p><strong>Tanda berhasil:</strong> Pilih Yes; periksa /etc/apt/apt.conf.d/20auto-upgrades dan 50unattended-upgrades serta log /var/log/unattended-upgrades. Tidak semua repositori/aplikasi tercakup. Patch kernel dapat memerlukan reboot; atur kebijakan reboot dan jadwal agar bot tidak terputus mendadak.</p><h2>8. Batasi port aplikasi</h2><p><strong>VPS — sebagai user sudo (username)</strong></p><pre><code>sudo ss -tulpn</code></pre><p><strong>Tanda berhasil:</strong> Tinjau tiap listener: 127.0.0.1 adalah loopback IPv4; 0.0.0.0 semua antarmuka IPv4; [::] semua antarmuka IPv6. Binding luas belum membuktikan akses publik; uji juga dari luar.</p><p>Docker dapat melewati aturan UFW untuk port yang dipublikasikan. Jika aplikasi container mendengarkan di port 4000, contoh fragmen pemetaan berikut membatasi port host ke loopback; ini opsi pada perintah Docker, bukan perintah mandiri.</p><p><strong>VPS — fragmen konfigurasi Docker, administrator</strong></p><pre><code>-p 127.0.0.1:4000:4000</code></pre><p><strong>Tanda berhasil:</strong> Pemetaan host loopback terpasang dan akses luar diuji; konfigurasi aplikasi di dalam container terpisah.</p><p><strong>Laptop — akun lokal kamu</strong></p><pre><code>ssh -N -L 127.0.0.1:4000:127.0.0.1:4000 username@your_vps_ip</code></pre><p><strong>Tanda berhasil:</strong> Tunnel berjalan tanpa error; aplikasi dapat diakses lewat 127.0.0.1:4000 di laptop. Ctrl+C menutup tunnel. Gateway tetap memerlukan autentikasi kuat.</p><h2>9. Batasi akun bot dan lindungi secret</h2><p><strong>VPS — sebagai user sudo (username)</strong></p><pre><code>sudo adduser --system --group --home /opt/bot bot</code></pre><p><strong>Tanda berhasil:</strong> Akun layanan bot dibuat tanpa sudo. Atur layanan aplikasi agar berjalan sebagai bot; jangan berikan grup docker atau akses socket Docker.</p><p><strong>VPS — sebagai user sudo (username)</strong></p><pre><code>openssl rand -hex 32</code></pre><p><strong>Tanda berhasil:</strong> Menghasilkan secret acak 64 karakter heksadesimal untuk aplikasi yang menerima format ini. Jangan bagikan hasil; simpan aman, bukan di kode. Ini tidak mengganti API key yang diterbitkan penyedia.</p><p><strong>VPS — sebagai user sudo (username)</strong></p><pre><code>sudo chown bot:bot /opt/bot/.env
+sudo chmod 600 /opt/bot/.env</code></pre><p><strong>Tanda berhasil:</strong> Jalankan setelah file dibuat dengan aman: pemilik bot, izin 600. Aplikasi harus dikonfigurasi membaca file itu; .env bukan enkripsi. Masukkan .env ke .gitignore; cabut key yang sudah bocor karena Git menyimpan riwayat. Atur batas biaya API jika tersedia dan peringatan anggaran; alert bukan hard limit.</p><h2>10. Periksa log</h2><p><strong>VPS — sebagai user sudo (username)</strong></p><pre><code>sudo journalctl -u ssh -f</code></pre><p><strong>Tanda berhasil:</strong> Log SSH tampil saat ada kejadian; Ctrl+C berhenti. /var/log/auth.log bisa tidak tersedia. Tinjau login sukses tak dikenal; gagal login saja bukan bukti kompromi.</p><h2>11. Jadwalkan backup dan uji pemulihan</h2><p>Di panel penyedia dan pengaturan backup aplikasi, tentukan isi, jadwal, retensi, biaya, dan salinan terpisah yang dilindungi. Snapshot tidak selalu otomatis. Gunakan backup konsisten untuk database aktif. Tanda berhasil: lakukan pemulihan ke lingkungan terpisah dan periksa data serta aplikasi; jangan menganggap file backup saja cukup.</p><h2>12. Checklist akhir</h2>
+          <table>
+            <thead><tr><th>Langkah</th><th>Sudah?</th></tr></thead>
+            <tbody>
+              <tr><td>1. Sistem diperbarui</td><td>☐</td></tr>
+              <tr><td>2. User selain root dibuat dan sudo diuji</td><td>☐</td></tr>
+              <tr><td>3. Login SSH key berhasil dari sesi baru</td><td>☐</td></tr>
+              <tr><td>4. Password SSH dinonaktifkan dan akses root dibatasi</td><td>☐</td></tr>
+              <tr><td>5. UFW aktif setelah akses SSH diizinkan</td><td>☐</td></tr>
+              <tr><td>6. Fail2ban dan jail SSH bekerja</td><td>☐</td></tr>
+              <tr><td>7. Pembaruan otomatis aktif</td><td>☐</td></tr>
+              <tr><td>8. Database dan gateway AI dibatasi aksesnya</td><td>☐</td></tr>
+              <tr><td>9. Secret dipisahkan dari kode dan izin file dibatasi</td><td>☐</td></tr>
+              <tr><td>10. Log autentikasi diperiksa</td><td>☐</td></tr>
+              <tr><td>11. Backup tersedia dan pemulihan diuji</td><td>☐</td></tr>
+              <tr><td>12. Seluruh checklist ditinjau sebelum VPS dipakai untuk produksi</td><td>☐</td></tr>
+            </tbody>
+          </table>
+
+          <div class="post-hero"><figure><img src="2026-12-06-vps-pertama-diagram-angka-v3.png" width="1672" height="941" loading="lazy" alt="Enam kelompok tindakan: 1 perbarui sistem; 2 pengguna non-root; 3 SSH key; 4 batasi password dan root; 5 firewall dan Fail2ban; 6 pembaruan dan backup teruji." /><figcaption>Ilustrasi buatan AI.</figcaption></figure><h2>Ringkasan 6 kelompok tindakan</h2><p>Enam kelompok ini merangkum 12 bagian artikel, bukan enam langkah lengkap.</p>
+            <ol style="padding: 12px 20px; margin: 0; font-size: 14px; color: var(--muted);">
+              <li>Perbarui sistem</li>
+              <li>Buat user non-root</li>
+              <li>Buat &amp; uji SSH key</li>
+              <li>Matikan login password, batasi root</li>
+              <li>Firewall (UFW) &amp; Fail2ban</li>
+              <li>Update otomatis &amp; backup teruji</li>
+            </ol>
+          </div>
+
+          <h2>Batas dari temuan ini</h2>
+          <ul>
+            <li>Perintah sudah dicocokkan dengan dokumentasi tetapi belum diuji di VPS nyata; hasil bergantung pada konfigurasi terpasang.</li>
+            <li><code>0.0.0.0</code> belum membuktikan akses publik. Firewall penyedia dan pemetaan port Docker juga perlu diperiksa.</li>
+            <li>Status Fail2ban aktif belum membuktikan jail SSH membaca log dan memblokir dengan benar.</li>
+            <li><code>PermitRootLogin prohibit-password</code> masih mengizinkan root login dengan key; konfigurasi tambahan SSH dapat memengaruhi hasil akhir.</li>
+            <li><code>/var/log/auth.log</code> mungkin tidak tersedia jika sistem hanya memakai systemd journal. Login gagal saja belum membuktikan kompromi.</li>
+            <li><code>.env</code> bukan enkripsi, pembaruan otomatis tidak mencakup semua aplikasi, dan backup perlu diuji pemulihannya.</li>
+          </ul>
+
+          
+
+          <h2>Sumber dan tanggal pemeriksaan</h2><p>Bahan riset Widura diverifikasi 6 Desember 2026. Dokumentasi hidup di bawah memakai tanggal pemeriksaan, bukan klaim tanggal terbit.</p><ul><li><a href="https://ubuntu.com/server/docs/how-to/security/openssh-server/">Ubuntu OpenSSH</a> — 2026-12-06</li><li><a href="https://ubuntu.com/server/docs/how-to/security/firewalls/">Ubuntu firewalls</a> — 2026-12-06</li><li><a href="https://ubuntu.com/server/docs/how-to/software/automatic-updates/">Ubuntu automatic updates</a> — 2026-12-06</li><li><a href="https://github.com/fail2ban/fail2ban/wiki/Proper-fail2ban-configuration">Fail2ban</a> — 2026-12-06</li><li><a href="https://docs.docker.com/engine/network/packet-filtering-firewalls/">Docker firewall</a> — 2026-12-06</li><li><a href="https://man.openbsd.org/sshd_config">OpenSSH</a> — 2026-12-06</li></ul><h2>Tanya jawab</h2>
+          <div class="faq-list"><details class="faq-item"><summary>Terkunci dari VPS?</summary><p>Jangan tutup sesi SSH lama jika masih tersambung. Gunakan konsol atau recovery penyedia yang sudah diuji untuk memeriksa aturan firewall dan konfigurasi SSH. Pulihkan perubahan terakhir, validasi konfigurasi, lalu uji login dari terminal kedua. Jika konsol tidak tersedia, hubungi penyedia. Pemulihan snapshot adalah pilihan terakhir karena perubahan data setelah snapshot dapat hilang.</p></details>
+            <details class="faq-item"><summary>Apa langkah pertama mengamankan VPS baru?</summary><p>Siapkan snapshot dan uji konsol pemulihan terlebih dahulu. Pertahankan sesi SSH lama, perbarui sistem, buat user sudo, lalu uji login key dari terminal kedua sebelum membatasi SSH dan mengaktifkan firewall.</p></details>
+            <details class="faq-item"><summary>Kenapa harus matikan login password SSH?</summary><p>Menonaktifkan login password SSH mengurangi peluang penyerang masuk lewat tebakan password atau penggunaan ulang password yang bocor. Gunakan SSH key dengan passphrase dan lindungi kunci privatmu. Sebelum mematikan password, buktikan login menggunakan key berhasil dari sesi baru, termasuk akses sudo, sambil mempertahankan sesi lama untuk pemulihan.</p></details>
+            <details class="faq-item"><summary>Apakah aman jalankan bot/AI agent di VPS murah?</summary><p>VPS murah bisa dipakai untuk bot atau AI agent jika kapasitasnya sesuai kebutuhan dan pengamanannya dikelola dengan benar. Harga bukan jaminan keamanan. Periksa pembaruan sistem, akses SSH, port publik, izin aplikasi, secret, dan backup. Untuk agent yang bisa menjalankan perintah, batasi wewenang serta data yang dapat diaksesnya.</p></details>
+            <details class="faq-item"><summary>Port apa saja sebaiknya tidak dibuka ke publik?</summary><p>Port database, panel administrasi, dan API gateway internal sebaiknya tidak dibuka ke publik tanpa kebutuhan yang jelas. Contohnya PostgreSQL, MySQL, Redis, serta endpoint pengelolaan gateway AI. Batasi layanan ke localhost atau jaringan privat, lalu gunakan SSH tunnel bila perlu. Port web publik tetap membutuhkan autentikasi dan pengamanan yang sesuai.</p></details>
+          </div>
+
+          <p>Cepat berubah, cek sumber resmi sesuai versi terpasang.</p></div>
+
+        <h2>Artikel yang mungkin kamu suka</h2>
+        <div class="related-grid">
+          <article class="related-card"><p class="eyebrow">Seri #2 · segera</p><strong>Menjalankan Bot AI Pertamamu di VPS</strong></article>
+          <article class="related-card"><p class="eyebrow">Seri #4 · segera</p><strong>Docker untuk Pemula: Menjalankan AI Agent dalam Container dengan Aman</strong></article>
+          <article class="related-card"><p class="eyebrow">Seri #8 · segera</p><strong>Memilih dan Mengamankan AI Gateway Self-Hosted (LiteLLM dkk) di VPS Sendiri</strong></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <p>© 2026 Febrianto Widyoutomo</p>
+      </div>
+    </footer>
+  </div>
+<script>(function(){
+const config={"titles":{"en":"Secure Your First VPS Before Using It for Production","id":"Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi"},"descriptions":{"en":"Secure your first VPS before production: SSH keys, firewall, automatic updates, protected secrets, and tested backups for bots, AI agents, and web apps.","id":"Amankan VPS pertama sebelum dipakai untuk produksi: SSH key, firewall, pembaruan otomatis, perlindungan secret, dan backup teruji untuk bot, AI agent, atau web."},"faq":{"en":{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Locked out of your VPS?","acceptedAnswer":{"@type":"Answer","text":"Keep the old SSH session open if it still works. Use the provider console or recovery access you tested to inspect firewall rules and SSH configuration. Revert the last change, validate configuration, then test login from a second terminal. If console access is unavailable, contact the provider. Restoring a snapshot is a last resort because newer data may be lost."}},{"@type":"Question","name":"What's the first step to securing a new VPS?","acceptedAnswer":{"@type":"Answer","text":"First prepare a snapshot and test recovery console access. Keep the old SSH session open, update the system, create a sudo user, then test key login from a second terminal before restricting SSH and enabling the firewall."}},{"@type":"Question","name":"Why disable SSH password login?","acceptedAnswer":{"@type":"Answer","text":"Disabling SSH password login reduces the chance of an attacker getting in through password guessing or a leaked, reused password. Use an SSH key with a passphrase and protect your private key. Before disabling passwords, confirm key-based login works from a new session, including sudo access, while keeping the old session open as a fallback."}},{"@type":"Question","name":"Is it safe to run a bot or AI agent on a cheap VPS?","acceptedAnswer":{"@type":"Answer","text":"A cheap VPS can work for a bot or AI agent if its capacity fits your needs and it's secured properly. Price is not a guarantee of security. Check system updates, SSH access, public ports, app permissions, secrets, and backups. For an agent that can run commands, limit its authority and the data it can reach."}},{"@type":"Question","name":"Which ports should not be exposed to the public?","acceptedAnswer":{"@type":"Answer","text":"Database ports, admin panels, and internal AI gateway endpoints shouldn't be exposed publicly without a clear reason — for example PostgreSQL, MySQL, Redis, or AI gateway management endpoints. Restrict them to localhost or a private network, and use an SSH tunnel when remote access is needed. Public web ports still need proper authentication and hardening."}}],"inLanguage":"en","url":"https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/"},"id":{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Terkunci dari VPS?","acceptedAnswer":{"@type":"Answer","text":"Jangan tutup sesi SSH lama jika masih tersambung. Gunakan konsol atau recovery penyedia yang sudah diuji untuk memeriksa aturan firewall dan konfigurasi SSH. Pulihkan perubahan terakhir, validasi konfigurasi, lalu uji login dari terminal kedua. Jika konsol tidak tersedia, hubungi penyedia. Pemulihan snapshot adalah pilihan terakhir karena perubahan data setelah snapshot dapat hilang."}},{"@type":"Question","name":"Apa langkah pertama mengamankan VPS baru?","acceptedAnswer":{"@type":"Answer","text":"Siapkan snapshot dan uji konsol pemulihan terlebih dahulu. Pertahankan sesi SSH lama, perbarui sistem, buat user sudo, lalu uji login key dari terminal kedua sebelum membatasi SSH dan mengaktifkan firewall."}},{"@type":"Question","name":"Kenapa harus matikan login password SSH?","acceptedAnswer":{"@type":"Answer","text":"Menonaktifkan login password SSH mengurangi peluang penyerang masuk lewat tebakan password atau penggunaan ulang password yang bocor. Gunakan SSH key dengan passphrase dan lindungi kunci privatmu. Sebelum mematikan password, buktikan login menggunakan key berhasil dari sesi baru, termasuk akses sudo, sambil mempertahankan sesi lama untuk pemulihan."}},{"@type":"Question","name":"Apakah aman jalankan bot/AI agent di VPS murah?","acceptedAnswer":{"@type":"Answer","text":"VPS murah bisa dipakai untuk bot atau AI agent jika kapasitasnya sesuai kebutuhan dan pengamanannya dikelola dengan benar. Harga bukan jaminan keamanan. Periksa pembaruan sistem, akses SSH, port publik, izin aplikasi, secret, dan backup. Untuk agent yang bisa menjalankan perintah, batasi wewenang serta data yang dapat diaksesnya."}},{"@type":"Question","name":"Port apa saja sebaiknya tidak dibuka ke publik?","acceptedAnswer":{"@type":"Answer","text":"Port database, panel administrasi, dan API gateway internal sebaiknya tidak dibuka ke publik tanpa kebutuhan yang jelas. Contohnya PostgreSQL, MySQL, Redis, serta endpoint pengelolaan gateway AI. Batasi layanan ke localhost atau jaringan privat, lalu gunakan SSH tunnel bila perlu. Port web publik tetap membutuhkan autentikasi dan pengamanan yang sesuai."}}],"inLanguage":"id","url":"https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/"}}};
+function setLang(l){
+ l=l==='id'?'id':'en';
+ document.documentElement.lang=l;
+ document.querySelectorAll('[data-language]').forEach(function(e){e.hidden=e.dataset.language!==l;});
+ document.querySelectorAll('[data-l]').forEach(function(a){a.setAttribute('aria-current',String(a.dataset.l===l));});
+ document.title=config.titles[l];
+ document.querySelector('meta[name="description"]').content=config.descriptions[l];
+ ['og:title','twitter:title','og:description','twitter:description'].forEach(function(key){document.querySelector('meta['+(key.startsWith('og:')?'property':'name')+'="'+key+'"]').content=key.endsWith('title')?config.titles[l]:config.descriptions[l];});
+ document.querySelector('meta[property="og:locale"]').content=l==='en'?'en_US':'id_ID';
+ document.querySelector('meta[property="og:locale:alternate"]').content=l==='en'?'id_ID':'en_US';
+ const node=document.getElementById('structured-data'),data=JSON.parse(node.textContent);
+ data['@graph']=data['@graph'].map(function(x){return x['@type']==='FAQPage'?config.faq[l]:x;});node.textContent=JSON.stringify(data);
+ try{localStorage.setItem('fw-lang',l);}catch(e){}
+}
+window.setLang=setLang;
+function fromLocation(){let saved='en';try{saved=localStorage.getItem('fw-lang')||'en';}catch(e){}setLang(location.hash==='#id'?'id':location.hash==='#en'?'en':saved);}
+document.querySelectorAll('[data-l]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();const l=a.dataset.l;history.replaceState(null,'',location.pathname+location.search+'#'+l);setLang(l);});});
+window.addEventListener('hashchange',fromLocation);fromLocation();
+})();</script>
+</body></html>
