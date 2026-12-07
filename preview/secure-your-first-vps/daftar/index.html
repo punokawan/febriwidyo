@@ -1,79 +1,113 @@
 <!doctype html>
-<html lang="id">
-  <head>
-    <meta charset="utf-8" />
-<meta name="robots" content="noindex,nofollow">
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#07110e" />
-    <meta name="color-scheme" content="dark light" />
-    <title>Blog — Febrianto Widyoutomo</title>
-    <meta name="description" content="Catatan tentang AI, future tech, dan sistem di baliknya — tips praktis untuk pemula AI dan builder, bahasa Indonesia." />
-    <link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/" />
-    <link rel="icon" href="../favicon-green.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../styles.css" />
-    <link rel="stylesheet" href="../blog.css" />
-  </head>
-  <body>
-    <header class="site-header">
-      <nav class="shell nav" aria-label="Primary navigation">
-        <a class="brand" href="../../../" aria-label="Febrianto Widyoutomo, home">
-          <span class="brand-mark" aria-hidden="true">FW</span>
-          <span class="brand-copy">
-            <strong>Febrianto Widyoutomo</strong>
-            <small>Backend systems engineer</small>
-          </span>
-        </a>
-        <div class="nav-links" aria-label="Page sections">
-          <a href="../../../#impact">Impact</a>
-          <a href="../../../#experience">Experience</a>
-          <a href="../../../#work">Work</a>
-          <a href="./" aria-current="page">Blog</a>
-          <a href="../../../#contact">Contact</a>
-        </div>
-      </nav>
-    </header>
-
-    <main id="main-content">
-      <section class="shell" style="padding: calc(var(--header-height) + 96px) 0 120px;">
-        <p class="section-label">Blog</p>
-        <h1>AI &amp; future tech, <em>dijelaskan dengan sederhana.</em></h1>
-        <p style="max-width: 60ch; color: var(--muted);">Seri tips untuk pemula AI dan builder: menjalankan bot, mengamankan VPS, dan membangun agent sendiri — dengan sumber bertanggal dan bahasa yang mudah diikuti.</p>
-
-        <div class="filter-bar reveal" aria-label="Filter artikel berdasarkan kategori">
-          <button type="button" data-filter="all" aria-pressed="true">Semua <span>1</span></button>
-          <button type="button" data-filter="keamanan-infrastruktur" aria-pressed="false">Keamanan &amp; Infrastruktur <span>1</span></button>
-          <button type="button" data-filter="builder-pemula" aria-pressed="false">Builder Pemula <span>0</span></button>
-          <button type="button" data-filter="ai-tools" aria-pressed="false">AI Tools <span>0</span></button>
-          <button type="button" data-filter="developer" aria-pressed="false">Developer <span>0</span></button>
-          <button type="button" data-filter="produktivitas" aria-pressed="false">Produktivitas <span>0</span></button>
-          <button type="button" data-filter="rilis-berita" aria-pressed="false">Rilis &amp; Berita <span>0</span></button>
-          <button type="button" data-filter="tutorial" aria-pressed="false">Tutorial <span>0</span></button>
-          <button type="button" data-filter="opini" aria-pressed="false">Opini <span>0</span></button>
-          <p class="filter-result" aria-live="polite"><strong data-project-count>1</strong> artikel ditampilkan</p>
-        </div>
-
-        <div class="blog-grid">
-          <article class="blog-card" data-category="keamanan-infrastruktur">
-            <a href="../">
-              <img src="../2026-12-06-vps-pertama-hero-v1.png" alt="Ilustrasi VPS yang dikunci dengan gembok, melambangkan keamanan server pertama sebelum dipakai untuk produksi (gambar dibuat AI)" loading="lazy" />
-            </a>
-            <div class="blog-card-body">
-              <span class="blog-card-meta">Keamanan &amp; Infrastruktur · 6 Des 2026</span>
-              <h2 class="blog-card-title"><a href="../">Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi</a></h2>
-              <p class="blog-card-summary">Amankan VPS pertama sebelum dipakai untuk produksi: SSH key, firewall, pembaruan otomatis, perlindungan secret, dan backup teruji untuk bot, AI agent, atau web.</p>
-              <a class="button button-quiet" href="../">Baca artikel →</a>
-            </div>
-          </article>
-        </div>
-
-        <p><a href="../../../">← Kembali ke beranda</a></p>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="shell footer-grid">
-        <p>© 2026 Febrianto Widyoutomo</p>
-      </div>
-    </footer>
-  </body>
-</html>
+<html lang="en"><head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<title>Blog — Febrianto Widyoutomo</title>
+<meta name="description" content="Practical notes on AI, future tech, and the systems behind them, for AI beginners and builders." />
+<link rel="icon" href="../favicon-green.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../blog-v3.css" />
+</head><body>
+<div lang="en" data-language="en">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="../../../" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="../../../#impact">Impact</a><a href="../../../#experience">Experience</a><a href="../../../#work">Work</a><a href="./" aria-current="page">Blog</a><a href="../../../#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="#id" data-l="id" hreflang="id" aria-current="false">ID</a><a href="#en" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="list-hero">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../../">Home</a><span aria-hidden="true">/</span><span>Blog</span></nav>
+    <p class="kicker">// 1 article · 8 topic groups</p>
+    <h1>Blog <span class="accent">Febrianto Widyoutomo.</span></h1>
+    <p class="sub">Practical notes on AI, future tech, and the systems behind them, written for AI beginners and builders.</p>
+  </div>
+  <div class="search-card" role="search">
+    <h2>What are you looking for?</h2>
+    <div class="search-row">
+      <div class="field"><label for="q-en">Search articles</label><div class="input-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q-en" type="search" data-q placeholder="Search titles, summaries, or topics" autocomplete="off" /></div></div>
+      <div class="field"><label for="c-en">Category</label><select id="c-en" data-c><option value="">All categories</option><option value="security">Security &amp; Infrastructure</option><option value="builder">Beginner builders</option><option value="ai-tools">AI tools</option><option value="developer">Developer</option><option value="productivity">Productivity</option><option value="news">Releases &amp; news</option><option value="tutorial">Tutorials</option><option value="opinion">Opinion</option></select></div>
+      <div class="field"><label for="t-en">Tag</label><select id="t-en" data-t><option value="">All tags</option><option value="vps">VPS</option><option value="ssh">SSH</option><option value="firewall">Firewall</option><option value="ubuntu">Ubuntu</option><option value="ai agent">AI agent</option></select></div>
+    </div>
+    <p class="result-line" aria-live="polite" data-result><strong>1</strong> published article shown</p>
+  </div>
+</div></section>
+<div class="shell">
+  <article class="featured" data-post data-cat="security" data-tags="vps ssh firewall ubuntu ai agent" data-text="secure your first vps before using it for production secure your first vps before production: ssh keys, firewall, automatic updates, protected secrets, and tested backups for bots, ai agents, and web apps. security &amp; infrastructure">
+    <a class="featured-media" href="../" tabindex="-1" aria-hidden="true"><img src="../2026-12-06-vps-pertama-hero-v1.png" width="1672" height="941" alt="" /></a>
+    <div class="featured-body">
+      <div class="meta-line"><span class="cat">Security & Infrastructure</span><span class="badge-new">New</span></div>
+      <h2><a href="../">Secure Your First VPS Before Using It for Production</a></h2>
+      <p>Secure your first VPS before production: SSH keys, firewall, automatic updates, protected secrets, and tested backups for bots, AI agents, and web apps.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><span>Febrianto Widyoutomo</span><span class="dot">·</span><time datetime="2026-12-06">Dec 6, 2026</time><span class="dot">·</span><span>9 min read</span></div>
+      <div><a class="btn btn-dark" href="../">Read article →</a></div>
+    </div>
+  </article>
+  <div class="topics"><span>Pick a topic</span><div class="chips" role="group" aria-label="Pick a topic"><button type="button" class="chip" data-cat="" aria-pressed="true">All <b>1</b></button><button type="button" class="chip" data-cat="security" aria-pressed="false">Security &amp; Infrastructure <b>1</b></button><button type="button" class="chip zero" data-cat="builder" aria-pressed="false">Beginner builders <b>0</b></button><button type="button" class="chip zero" data-cat="ai-tools" aria-pressed="false">AI tools <b>0</b></button><button type="button" class="chip zero" data-cat="developer" aria-pressed="false">Developer <b>0</b></button><button type="button" class="chip zero" data-cat="productivity" aria-pressed="false">Productivity <b>0</b></button><button type="button" class="chip zero" data-cat="news" aria-pressed="false">Releases &amp; news <b>0</b></button><button type="button" class="chip zero" data-cat="tutorial" aria-pressed="false">Tutorials <b>0</b></button><button type="button" class="chip zero" data-cat="opinion" aria-pressed="false">Opinion <b>0</b></button></div></div>
+  <div class="card-grid"><article class="card soon" data-cat="builder" data-soon><div class="soon-media"><span>Coming soon</span></div><div class="card-body"><div class="card-top"><span class="cat">Series #2</span></div><h3>Running Your First AI Bot on a VPS</h3><p>In progress. Not published yet.</p></div></article><article class="card soon" data-cat="developer" data-soon><div class="soon-media"><span>Coming soon</span></div><div class="card-body"><div class="card-top"><span class="cat">Series #4</span></div><h3>Docker for Beginners: Running an AI Agent in a Container Safely</h3><p>In progress. Not published yet.</p></div></article><article class="card soon" data-cat="security" data-soon><div class="soon-media"><span>Coming soon</span></div><div class="card-body"><div class="card-top"><span class="cat">Series #8</span></div><h3>Choosing and Securing a Self-Hosted AI Gateway (LiteLLM and Others) on Your Own VPS</h3><p>In progress. Not published yet.</p></div></article><p class="empty" data-empty hidden>No published article matches yet. Try another category or keyword.</p></div>
+</div>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Preview · not indexed</span></div></footer>
+</div>
+<div lang="id" data-language="id" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="../../../" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="../../../#impact">Dampak</a><a href="../../../#experience">Pengalaman</a><a href="../../../#work">Karya</a><a href="./" aria-current="page">Blog</a><a href="../../../#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="#id" data-l="id" hreflang="id" aria-current="true">ID</a><a href="#en" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="list-hero">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../../">Beranda</a><span aria-hidden="true">/</span><span>Blog</span></nav>
+    <p class="kicker">// 1 artikel · 8 kelompok topik</p>
+    <h1>Blog <span class="accent">Febrianto Widyoutomo.</span></h1>
+    <p class="sub">Catatan praktis tentang AI, future tech, dan sistem di baliknya, ditulis untuk pemula AI dan builder.</p>
+  </div>
+  <div class="search-card" role="search">
+    <h2>Apa yang kamu cari?</h2>
+    <div class="search-row">
+      <div class="field"><label for="q-id">Cari artikel</label><div class="input-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q-id" type="search" data-q placeholder="Cari judul, ringkasan, atau topik" autocomplete="off" /></div></div>
+      <div class="field"><label for="c-id">Kategori</label><select id="c-id" data-c><option value="">Semua kategori</option><option value="security">Keamanan &amp; Infrastruktur</option><option value="builder">Builder pemula</option><option value="ai-tools">AI tools</option><option value="developer">Developer</option><option value="productivity">Produktivitas</option><option value="news">Rilis &amp; berita</option><option value="tutorial">Tutorial</option><option value="opinion">Opini</option></select></div>
+      <div class="field"><label for="t-id">Tag</label><select id="t-id" data-t><option value="">Semua tag</option><option value="vps">VPS</option><option value="ssh">SSH</option><option value="firewall">Firewall</option><option value="ubuntu">Ubuntu</option><option value="ai agent">AI agent</option></select></div>
+    </div>
+    <p class="result-line" aria-live="polite" data-result><strong>1</strong> artikel terbit ditampilkan</p>
+  </div>
+</div></section>
+<div class="shell">
+  <article class="featured" data-post data-cat="security" data-tags="vps ssh firewall ubuntu ai agent" data-text="mengamankan vps pertamamu sebelum dipakai untuk produksi amankan vps pertama sebelum dipakai untuk produksi: ssh key, firewall, pembaruan otomatis, perlindungan secret, dan backup teruji untuk bot, ai agent, atau web. keamanan &amp; infrastruktur">
+    <a class="featured-media" href="../" tabindex="-1" aria-hidden="true"><img src="../2026-12-06-vps-pertama-hero-v1.png" width="1672" height="941" alt="" /></a>
+    <div class="featured-body">
+      <div class="meta-line"><span class="cat">Keamanan & Infrastruktur</span><span class="badge-new">Baru</span></div>
+      <h2><a href="../">Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi</a></h2>
+      <p>Amankan VPS pertama sebelum dipakai untuk produksi: SSH key, firewall, pembaruan otomatis, perlindungan secret, dan backup teruji untuk bot, AI agent, atau web.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><span>Febrianto Widyoutomo</span><span class="dot">·</span><time datetime="2026-12-06">6 Des 2026</time><span class="dot">·</span><span>8 menit baca</span></div>
+      <div><a class="btn btn-dark" href="../">Baca artikel →</a></div>
+    </div>
+  </article>
+  <div class="topics"><span>Pilih topik</span><div class="chips" role="group" aria-label="Pilih topik"><button type="button" class="chip" data-cat="" aria-pressed="true">Semua <b>1</b></button><button type="button" class="chip" data-cat="security" aria-pressed="false">Keamanan &amp; Infrastruktur <b>1</b></button><button type="button" class="chip zero" data-cat="builder" aria-pressed="false">Builder pemula <b>0</b></button><button type="button" class="chip zero" data-cat="ai-tools" aria-pressed="false">AI tools <b>0</b></button><button type="button" class="chip zero" data-cat="developer" aria-pressed="false">Developer <b>0</b></button><button type="button" class="chip zero" data-cat="productivity" aria-pressed="false">Produktivitas <b>0</b></button><button type="button" class="chip zero" data-cat="news" aria-pressed="false">Rilis &amp; berita <b>0</b></button><button type="button" class="chip zero" data-cat="tutorial" aria-pressed="false">Tutorial <b>0</b></button><button type="button" class="chip zero" data-cat="opinion" aria-pressed="false">Opini <b>0</b></button></div></div>
+  <div class="card-grid"><article class="card soon" data-cat="builder" data-soon><div class="soon-media"><span>Segera hadir</span></div><div class="card-body"><div class="card-top"><span class="cat">Seri #2</span></div><h3>Menjalankan Bot AI Pertamamu di VPS</h3><p>Sedang disiapkan. Belum terbit.</p></div></article><article class="card soon" data-cat="developer" data-soon><div class="soon-media"><span>Segera hadir</span></div><div class="card-body"><div class="card-top"><span class="cat">Seri #4</span></div><h3>Docker untuk Pemula: Menjalankan AI Agent dalam Container dengan Aman</h3><p>Sedang disiapkan. Belum terbit.</p></div></article><article class="card soon" data-cat="security" data-soon><div class="soon-media"><span>Segera hadir</span></div><div class="card-body"><div class="card-top"><span class="cat">Seri #8</span></div><h3>Memilih dan Mengamankan AI Gateway Self-Hosted (LiteLLM dkk) di VPS Sendiri</h3><p>Sedang disiapkan. Belum terbit.</p></div></article><p class="empty" data-empty hidden>Belum ada artikel terbit yang cocok. Coba kategori atau kata kunci lain.</p></div>
+</div>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script>(function(){
+var T={"en":{"title":"Blog — Febrianto Widyoutomo","desc":"Practical notes on AI, future tech, and the systems behind them, for AI beginners and builders."},"id":{"title":"Blog — Febrianto Widyoutomo","desc":"Catatan praktis tentang AI, future tech, dan sistem di baliknya, untuk pemula AI dan builder."}};
+var shown={en:function(n){return '<strong>'+n+'</strong> published article'+(n===1?'':'s')+' shown';},id:function(n){return '<strong>'+n+'</strong> artikel terbit ditampilkan';}};
+function setLang(l){l=l==='id'?'id':'en';document.documentElement.lang=l;document.querySelectorAll('[data-language]').forEach(function(e){e.hidden=e.dataset.language!==l;});document.querySelectorAll('[data-l]').forEach(function(a){a.setAttribute('aria-current',String(a.dataset.l===l));});document.title=T[l].title;document.querySelector('meta[name="description"]').content=T[l].desc;try{localStorage.setItem('fw-lang',l);}catch(e){}}
+function fromLocation(){var s='en';try{s=localStorage.getItem('fw-lang')||'en';}catch(e){}setLang(location.hash==='#id'?'id':location.hash==='#en'?'en':s);}
+document.querySelectorAll('[data-l]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();history.replaceState(null,'',location.pathname+'#'+a.dataset.l);setLang(a.dataset.l);});});
+window.addEventListener('hashchange',fromLocation);fromLocation();
+document.querySelectorAll('[data-language]').forEach(function(root){var lang=root.dataset.language,q=root.querySelector('[data-q]'),c=root.querySelector('[data-c]'),t=root.querySelector('[data-t]');
+ function apply(){var qv=q.value.trim().toLowerCase(),cv=c.value,tv=t.value,n=0,vis=0;
+  root.querySelectorAll('[data-post]').forEach(function(el){var ok=(!cv||el.dataset.cat===cv)&&(!tv||el.dataset.tags.indexOf(tv)>-1)&&(!qv||el.dataset.text.indexOf(qv)>-1);el.hidden=!ok;if(ok)n++;});
+  root.querySelectorAll('[data-soon]').forEach(function(el){var ok=(!cv||el.dataset.cat===cv)&&!tv&&(!qv||el.textContent.toLowerCase().indexOf(qv)>-1);el.hidden=!ok;if(ok)vis++;});
+  root.querySelector('[data-empty]').hidden=(n+vis)>0;root.querySelector('[data-result]').innerHTML=shown[lang](n);
+  root.querySelectorAll('.chip').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.cat===cv));});}
+ q.addEventListener('input',apply);c.addEventListener('change',apply);t.addEventListener('change',apply);
+ root.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){c.value=b.dataset.cat;apply();});});});
+})();</script>
+</body></html>
