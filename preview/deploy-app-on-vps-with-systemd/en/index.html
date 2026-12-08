@@ -112,7 +112,7 @@
 <pre><code>whoami &amp;&amp; systemctl --version | head -n 1 &amp;&amp; python3 --version</code></pre>
 <p><strong>Success check:</strong> Expect <code>username</code>, <code>systemd 255 (255.4-...)</code>, and <code>Python 3.12.x</code>. If you see <code>root</code>, sign out and reconnect as <code>username</code> using A1.</p>
 <h2 id="en-s2">1. Create a non-sudo service user and <code>/opt/app</code> folder</h2>
-<p>Give the application its own system account without sudo rights or an interactive login shell. A1 used <code>/opt/bot</code>; here, <code>/opt/app</code> keeps the example neutral for a web app or API. The same separation can support an AI bot or agent later in A7.</p>
+<p>Give the application its own system account without sudo rights or an interactive login shell. A1 step 9 already uses the same <code>app</code> account and <code>/opt/app</code> folder, which keeps the example neutral for a web app or API. If you created it there, step 1.1 will report that <code>app</code> already exists; continue to the check in 1.2. The same separation can support an AI bot or agent later in A7.</p>
 <h3>1.1 — Create the service account</h3>
 <p class="where"><strong>VPS — as sudo user (username)</strong></p>
 <pre><code>sudo useradd --system --no-create-home --shell /usr/sbin/nologin app</code></pre>
@@ -124,7 +124,7 @@
 <h3>1.3 — Create release and data folders</h3>
 <p class="where"><strong>VPS — as sudo user (username)</strong></p>
 <pre><code>sudo mkdir -p /opt/app/releases/v1 /opt/app/data
-sudo chown -R root:app /opt/app
+sudo chown root:app /opt/app /opt/app/releases /opt/app/releases/v1
 sudo chmod 750 /opt/app /opt/app/releases /opt/app/releases/v1
 sudo chown app:app /opt/app/data
 sudo chmod 750 /opt/app/data</code></pre>
@@ -393,7 +393,7 @@ Finish with each stage marked passed, pending, or manual check.</code></pre>
 <p><strong>Tanda berhasil:</strong> Menampilkan <code>username</code>, baris <code>systemd 255 (255.4-...)</code>, dan <code>Python 3.12.x</code>.</p>
 <p><strong>Kalau gagal:</strong> Jika <code>whoami</code> menampilkan <code>root</code>, keluar lalu login lagi memakai user sudo <code>username</code> sesuai langkah A1.</p>
 <h2 id="id-s2">1. Buat akun layanan non-sudo dan folder <code>/opt/app</code></h2>
-<p>Aplikasi yang selalu menyala sebaiknya berjalan di bawah akun sistem khusus tanpa hak <code>sudo</code> dan tanpa akses login shell. Di A1 kamu melihat contoh jalur <code>/opt/bot</code>; di A2 ini kita memakai nama netral <code>/opt/app</code> dan akun <code>app</code> untuk aplikasi web biasa—polanya identik dan bisa dipakai ulang untuk API maupun bot AI nanti di A7.</p>
+<p>Aplikasi yang selalu menyala sebaiknya berjalan di bawah akun sistem khusus tanpa hak <code>sudo</code> dan tanpa akses login shell. Langkah 9 di A1 sudah memakai akun <code>app</code> dan folder <code>/opt/app</code> yang sama, nama netral untuk aplikasi web biasa. Jika akun itu sudah kamu buat di A1, langkah 1.1 akan memberi tahu bahwa <code>app</code> sudah ada; lanjutkan ke pengecekan 1.2. Polanya identik dan bisa dipakai ulang untuk API maupun bot AI nanti di A7.</p>
 <h3>1.1 — Buat akun sistem <code>app</code> tanpa sudo dan tanpa login shell</h3>
 <p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
 <pre><code>sudo useradd --system --no-create-home --shell /usr/sbin/nologin app</code></pre>
@@ -406,7 +406,7 @@ Finish with each stage marked passed, pending, or manual check.</code></pre>
 <h3>1.3 — Buat struktur folder rilis dan data di <code>/opt/app</code></h3>
 <p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
 <pre><code>sudo mkdir -p /opt/app/releases/v1 /opt/app/data
-sudo chown -R root:app /opt/app
+sudo chown root:app /opt/app /opt/app/releases /opt/app/releases/v1
 sudo chmod 750 /opt/app /opt/app/releases /opt/app/releases/v1
 sudo chown app:app /opt/app/data
 sudo chmod 750 /opt/app/data</code></pre>
