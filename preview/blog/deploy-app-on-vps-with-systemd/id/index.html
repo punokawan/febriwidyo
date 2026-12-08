@@ -386,18 +386,11 @@ Finish with each stage marked passed, pending, or manual check.</code></pre>
 <p><strong>Tested on 8 December 2026</strong> on one real VPS running a fresh Ubuntu 24.04.4 LTS (systemd 255.4-1ubuntu8.17, Python 3.12.3), in one test round. The test ran as the default <code>ubuntu</code> sudo user, not an account named <code>username</code>. Results on other providers, Ubuntu versions, or configurations may differ.</p>
 <p><strong>Proven in the test:</strong></p>
 <ul>
-<li>Steps 0.1 to 6.2 ran as written and passed: the service account (UID 999, <code>/usr/sbin/nologin</code>), the folder layout, <code>server.py</code>, the unit with <code>systemd-analyze verify</code> exit code 0, <code>enable --now</code> with <code>active (running)</code> and <code>enabled</code>, v1 to v2 and back to v1, the listener on <code>127.0.0.1:3000</code>, and <code>HTTP/1.0 200 OK</code>. One exception: <code>curl</code> right after <code>systemctl restart</code> failed (see below).</li>
+<li>Steps 0.1 to 6.2 ran as written and passed: the service account (UID 999, <code>/usr/sbin/nologin</code>), the folder layout, <code>server.py</code>, the unit with <code>systemd-analyze verify</code> exit code 0, <code>enable --now</code> with <code>active (running)</code> and <code>enabled</code>, v1 to v2 and back to v1, the listener on <code>127.0.0.1:3000</code>, and <code>HTTP/1.0 200 OK</code>. One exception: <code>curl</code> right after <code>systemctl restart</code> failed when run without a pause (see step 5.2).</li>
 <li>Crash recovery: after the main process was forcibly stopped, systemd started a new process (PID 2019 changed to 2191), the status stayed <code>active</code>, and HTTP returned v1. The recovery time was not measured.</li>
 <li>The <code>app</code> account cannot write to <code>/opt/app/releases/v1</code> (<code>Permission denied</code>) and has no sudo (<code>User app is not allowed to run sudo</code>).</li>
 <li>Port 3000 from outside the VPS was refused (<code>Failed to connect</code>).</li>
 <li>After a reboot, <code>app.service</code> was <code>active</code> and <code>enabled</code> on its own, and HTTP returned v1.</li>
-</ul>
-<p><strong>Found during the test (and fixed in this article):</strong></p>
-<ul>
-<li><code>curl</code> right after <code>systemctl restart</code> failed with <code>curl: (7) Failed to connect</code> in steps 5.2 and 5.3 as first written. <code>restart</code> returns as soon as the process has started, before it opens the port. The fix is <code>sleep 1</code>; with one second of waiting the request worked.</li>
-<li><code>systemd-analyze verify</code> also printed a warning about an unrelated unit installed by the VPS provider (<code>tat_agent.service</code>, <code>PIDFile=</code> under <code>/var/run</code>); the exit code was still 0.</li>
-<li><code>systemd-analyze security app.service</code> reported <code>Overall exposure level ... 8.3 EXPOSED</code>.</li>
-<li>As a user outside the <code>app</code> group, <code>ls</code> on <code>/opt/app/releases/v1</code> failed with <code>Permission denied</code>, because <code>/opt/app</code> is mode 750 (root:app). Use <code>sudo</code>.</li>
 </ul>
 <p><strong>Not tested:</strong></p>
 <ul>
@@ -700,18 +693,11 @@ Akhiri dengan status setiap tahap: lolos, belum, atau cek manual.</code></pre>
 <p><strong>Diuji pada 8 Desember 2026</strong> di satu VPS sungguhan dengan Ubuntu 24.04.4 LTS yang baru diinstal (systemd 255.4-1ubuntu8.17, Python 3.12.3), dalam satu putaran uji. Pengujian memakai akun sudo bawaan <code>ubuntu</code>, bukan akun bernama <code>username</code>. Hasil di penyedia, versi Ubuntu, atau konfigurasi lain bisa berbeda.</p>
 <p><strong>Terbukti diuji:</strong></p>
 <ul>
-<li>Langkah 0.1 sampai 6.2 berjalan seperti tertulis dan lolos: akun layanan (UID 999, <code>/usr/sbin/nologin</code>), tata folder, <code>server.py</code>, unit dengan <code>systemd-analyze verify</code> kode keluar 0, <code>enable --now</code> dengan <code>active (running)</code> dan <code>enabled</code>, v1 ke v2 lalu kembali ke v1, listener di <code>127.0.0.1:3000</code>, dan <code>HTTP/1.0 200 OK</code>. Satu pengecualian: <code>curl</code> tepat setelah <code>systemctl restart</code> gagal (lihat di bawah).</li>
+<li>Langkah 0.1 sampai 6.2 berjalan seperti tertulis dan lolos: akun layanan (UID 999, <code>/usr/sbin/nologin</code>), tata folder, <code>server.py</code>, unit dengan <code>systemd-analyze verify</code> kode keluar 0, <code>enable --now</code> dengan <code>active (running)</code> dan <code>enabled</code>, v1 ke v2 lalu kembali ke v1, listener di <code>127.0.0.1:3000</code>, dan <code>HTTP/1.0 200 OK</code>. Satu pengecualian: <code>curl</code> tepat setelah <code>systemctl restart</code> gagal bila dijalankan tanpa jeda (lihat langkah 5.2).</li>
 <li>Pemulihan saat crash: setelah proses utama dihentikan paksa, systemd menjalankan proses baru (PID 2019 berganti menjadi 2191), status tetap <code>active</code>, dan HTTP merespons v1. Lama pemulihan tidak diukur.</li>
 <li>Akun <code>app</code> tidak bisa menulis ke <code>/opt/app/releases/v1</code> (<code>Permission denied</code>) dan tidak punya sudo (<code>User app is not allowed to run sudo</code>).</li>
 <li>Port 3000 dari luar VPS ditolak (<code>Failed to connect</code>).</li>
 <li>Setelah reboot, <code>app.service</code> <code>active</code> dan <code>enabled</code> dengan sendirinya, dan HTTP menjawab v1.</li>
-</ul>
-<p><strong>Ditemukan saat uji (sudah diperbaiki di artikel ini):</strong></p>
-<ul>
-<li><code>curl</code> tepat setelah <code>systemctl restart</code> gagal dengan <code>curl: (7) Failed to connect</code> di langkah 5.2 dan 5.3 versi awal. <code>restart</code> kembali begitu proses dimulai, sebelum port terbuka. Perbaikannya <code>sleep 1</code>; dengan jeda satu detik, permintaan berhasil.</li>
-<li><code>systemd-analyze verify</code> juga mencetak peringatan dari unit lain milik penyedia VPS (<code>tat_agent.service</code>, <code>PIDFile=</code> di <code>/var/run</code>); kode keluar tetap 0.</li>
-<li><code>systemd-analyze security app.service</code> melaporkan <code>Overall exposure level ... 8.3 EXPOSED</code>.</li>
-<li>Sebagai user di luar grup <code>app</code>, <code>ls</code> pada <code>/opt/app/releases/v1</code> gagal dengan <code>Permission denied</code>, karena <code>/opt/app</code> bermode 750 (root:app). Pakai <code>sudo</code>.</li>
 </ul>
 <p><strong>Belum diuji:</strong></p>
 <ul>
