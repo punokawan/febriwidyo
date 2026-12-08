@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<title>Serial A: VPS Aman, dari Aplikasi ke Agent AI — Febrianto Widyoutomo</title>
+<meta name="description" content="Serial A: 9 artikel bertahap untuk mengamankan VPS, menjalankan aplikasi, lalu lanjut ke bot dan agent AI. Bagian 1 sudah terbit." />
+<link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/series-secure-vps-to-ai-agents/" />
+<link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/series-secure-vps-to-ai-agents/en/" />
+<link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/series-secure-vps-to-ai-agents/id/" />
+<link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/series-secure-vps-to-ai-agents/" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/series-secure-vps-to-ai-agents/" />
+<meta property="og:title" content="Serial A: VPS Aman, dari Aplikasi ke Agent AI — Febrianto Widyoutomo" />
+<meta property="og:description" content="Serial A: 9 artikel bertahap untuk mengamankan VPS, menjalankan aplikasi, lalu lanjut ke bot dan agent AI. Bagian 1 sudah terbit." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/2026-12-07-vps-hero-b-v1.png" />
+<meta property="og:locale" content="id_ID" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Serial A: VPS Aman, dari Aplikasi ke Agent AI","description":"Serial A: 9 artikel bertahap untuk mengamankan VPS, menjalankan aplikasi, lalu lanjut ke bot dan agent AI. Bagian 1 sudah terbit.","url":"https://punokawan.github.io/febriwidyo/blog/series-secure-vps-to-ai-agents/","inLanguage":"id","author":{"@type":"Person","name":"Febrianto Widyoutomo"},"dateModified":"2026-12-08","hasPart":[{"@type":"BlogPosting","headline":"Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi","url":"https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/id/"}]}</script>
+<link rel="icon" href="../../favicon-green.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../../blog/blog-v3.css" />
+</head><body>
+<div lang="id" data-language="id">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="../../" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="../../#impact">Dampak</a><a href="../../#experience">Pengalaman</a><a href="../../#work">Karya</a><a href="../../blog/">Blog</a><a href="../../#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="#id" data-l="id" hreflang="id">ID</a><a href="#en" data-l="en" hreflang="en">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="list-hero">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../">Beranda</a><span aria-hidden="true">/</span><a href="../../blog/">Blog</a><span aria-hidden="true">/</span><span>Serial A</span></nav>
+    <p class="kicker">// Serial A · 9 bagian · 1 terbit</p>
+    <h1>Serial A: <span class="accent">VPS Aman, dari Aplikasi ke Agent AI.</span></h1>
+    <p class="sub">Panduan bertahap untuk pemula dan builder: amankan VPS, jalankan aplikasi, lalu lanjut ke bot dan agent AI.</p>
+  </div>
+</div></section>
+<div class="shell">
+  <h2 id="id-order">Urutan baca</h2>
+  <ol class="sub" style="margin:8px 0 12px;padding-left:20px"><li><strong>Jalur aplikasi umum:</strong> A1 → A2 → A3 → A4 → A5 → A6. Cukup sampai A6 bila VPS-mu hanya untuk web atau aplikasi biasa.</li><li><strong>Opsional: container:</strong> A8 setelah A6, bila ingin memakai Docker. Bukan syarat untuk A7.</li><li><strong>Jalur agent AI:</strong> A7 → A9, setelah A1–A6. A7 memakai ulang layanan, secret, backup, dan pemantauan dari A2–A6.</li></ol>
+  <div class="warn-box"><p>Nama model, harga, kuota, dan versi perangkat lunak cepat berubah. Setiap artikel mencantumkan sumber dan tanggal tinjauannya; perintahnya sudah dicocokkan dengan dokumentasi resmi tetapi belum diuji di VPS nyata.</p></div>
+  <h2 id="id-list" style="margin-top:32px">Daftar artikel</h2>
+  <div class="card-grid"><article class="card"><a class="card-media" href="../../blog/secure-your-first-vps/id/" tabindex="-1" aria-hidden="true"><img src="../../blog/secure-your-first-vps/2026-12-07-vps-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Bagian 1 · A1</span><span class="badge-new">Terbit</span></div><h3><a href="../../blog/secure-your-first-vps/id/">Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi</a></h3><p>SSH key, firewall, pembaruan otomatis, secret terlindungi, dan backup teruji sebelum VPS dipakai produksi.</p><p><a href="../../blog/secure-your-first-vps/id/">Baca →</a></p></div></article><article class="card soon"><div class="soon-media"><span>Segera hadir</span></div><div class="card-body"><div class="card-top"><span class="cat">Bagian 2 · A2</span></div><h3>Deploy Aplikasi Pertamamu di VPS dengan systemd</h3><p>User layanan tanpa sudo, hardening aman, log journalctl, pembaruan versi, dan rollback sederhana.</p><p>Sedang disiapkan.</p></div></article><article class="card soon"><div class="soon-media"><span>Segera hadir</span></div><div class="card-body"><div class="card-top"><span class="cat">Bagian 3 · A3</span></div><h3>Simpan Secret dan Kunci API dengan Aman di VPS</h3><p>EnvironmentFile 600 vs credential systemd terenkripsi, secret di luar Git, rotasi, dan batas pemakaian.</p><p>Sedang disiapkan.</p></div></article><article class="card soon"><div class="soon-media"><span>Segera hadir</span></div><div class="card-body"><div class="card-top"><span class="cat">Bagian 4 · A4</span></div><h3>Hubungkan Domain dan Aktifkan HTTPS di VPS</h3><p>Record DNS A/AAAA, UFW 80/443, reverse proxy Caddy dengan HTTPS otomatis, dan cek TLS.</p><p>Sedang disiapkan.</p></div></article><article class="card soon"><div class="soon-media"><span>Segera hadir</span></div><div class="card-body"><div class="card-top"><span class="cat">Bagian 5 · A5</span></div><h3>Backup Aplikasi VPS dan Uji Pemulihannya</h3><p>Backup Restic terenkripsi lewat timer systemd, salinan di luar server, retensi, dan uji restore terpisah.</p><p>Sedang disiapkan.</p></div></article><article class="card soon"><div class="soon-media"><span>Segera hadir</span></div><div class="card-body"><div class="card-top"><span class="cat">Bagian 6 · A6</span></div><h3>Pantau Aplikasi VPS dan Kelola Pembaruan Keamanan</h3><p>Cek kesehatan layanan, batasi log, peringatan saat layanan gagal, dan pembaruan keamanan otomatis.</p><p>Sedang disiapkan.</p></div></article><article class="card soon"><div class="soon-media"><span>Segera hadir</span></div><div class="card-body"><div class="card-top"><span class="cat">Bagian 7 · A7</span></div><h3>Jalankan Bot AI Pertamamu di VPS dengan Aman</h3><p>Bot Telegram dengan long polling, allowlist chat, secret lewat LoadCredential, hardening, dan batas biaya API.</p><p>Sedang disiapkan.</p></div></article><article class="card soon"><div class="soon-media"><span>Segera hadir</span></div><div class="card-body"><div class="card-top"><span class="cat">Bagian 8 · A8</span></div><h3>Docker untuk Pemula: Jalankan Aplikasi di Container</h3><p>Opsional: jalankan aplikasi di container Docker dan Docker Compose tanpa membuka akses berlebih.</p><p>Sedang disiapkan.</p></div></article><article class="card soon"><div class="soon-media"><span>Segera hadir</span></div><div class="card-body"><div class="card-top"><span class="cat">Bagian 9 · A9</span></div><h3>Batasi Wewenang dan Periksa Keamanan Agent AI</h3><p>Batasi tool yang boleh dipakai agent, minta persetujuan tindakan, dan periksa keamanannya secara berkala.</p><p>Sedang disiapkan.</p></div></article></div>
+  <p class="sub" style="margin:28px 0 48px"><time datetime="2026-12-08">8 Des 2026</time></p>
+</div>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span></div></footer>
+</div>
+<div lang="en" data-language="en">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="../../" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="../../#impact">Impact</a><a href="../../#experience">Experience</a><a href="../../#work">Work</a><a href="../../blog/">Blog</a><a href="../../#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="#id" data-l="id" hreflang="id">ID</a><a href="#en" data-l="en" hreflang="en">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="list-hero">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../../blog/">Blog</a><span aria-hidden="true">/</span><span>Series A</span></nav>
+    <p class="kicker">// Series A · 9 parts · 1 published</p>
+    <h1>Series A: <span class="accent">A Secure VPS, from Apps to AI Agents.</span></h1>
+    <p class="sub">A step-by-step guide for beginners and builders: secure a VPS, run apps, then move on to bots and AI agents.</p>
+  </div>
+</div></section>
+<div class="shell">
+  <h2 id="en-order">Reading order</h2>
+  <ol class="sub" style="margin:8px 0 12px;padding-left:20px"><li><strong>General app track:</strong> A1 → A2 → A3 → A4 → A5 → A6. Stopping at A6 is fine if your VPS only runs a website or regular app.</li><li><strong>Optional: containers:</strong> A8 after A6 if you want Docker. It is not required for A7.</li><li><strong>AI agent track:</strong> A7 → A9, after A1–A6. A7 reuses the services, secrets, backups, and monitoring from A2–A6.</li></ol>
+  <div class="warn-box"><p>Model names, prices, quotas, and software versions change quickly. Each article lists its sources and review date; commands were checked against official documentation but not yet tested on a real VPS.</p></div>
+  <h2 id="en-list" style="margin-top:32px">Articles</h2>
+  <div class="card-grid"><article class="card"><a class="card-media" href="../../blog/secure-your-first-vps/en/" tabindex="-1" aria-hidden="true"><img src="../../blog/secure-your-first-vps/2026-12-07-vps-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Part 1 · A1</span><span class="badge-new">Published</span></div><h3><a href="../../blog/secure-your-first-vps/en/">Secure Your First VPS Before Using It for Production</a></h3><p>SSH keys, firewall, automatic updates, protected secrets, and tested backups before production use.</p><p><a href="../../blog/secure-your-first-vps/en/">Read →</a></p></div></article><article class="card soon"><div class="soon-media"><span>Coming soon</span></div><div class="card-body"><div class="card-top"><span class="cat">Part 2 · A2</span></div><h3>Deploy Your First App on a VPS with systemd</h3><p>Non-sudo service user, safe hardening, journalctl logs, version updates, and simple rollback.</p><p>In progress.</p></div></article><article class="card soon"><div class="soon-media"><span>Coming soon</span></div><div class="card-body"><div class="card-top"><span class="cat">Part 3 · A3</span></div><h3>Store Secrets and API Keys Safely on a VPS</h3><p>EnvironmentFile 600 vs encrypted systemd credentials, secrets out of Git, rotation, and usage caps.</p><p>In progress.</p></div></article><article class="card soon"><div class="soon-media"><span>Coming soon</span></div><div class="card-body"><div class="card-top"><span class="cat">Part 4 · A4</span></div><h3>Connect Your Domain and Enable HTTPS on a VPS</h3><p>DNS A/AAAA records, UFW 80/443, Caddy reverse proxy with automatic HTTPS, and TLS checks.</p><p>In progress.</p></div></article><article class="card soon"><div class="soon-media"><span>Coming soon</span></div><div class="card-body"><div class="card-top"><span class="cat">Part 5 · A5</span></div><h3>Back Up Your VPS App and Test the Restore</h3><p>Encrypted Restic backups on a systemd timer, off-site copies, retention, and an isolated restore test.</p><p>In progress.</p></div></article><article class="card soon"><div class="soon-media"><span>Coming soon</span></div><div class="card-body"><div class="card-top"><span class="cat">Part 6 · A6</span></div><h3>Monitor VPS Apps and Manage Security Updates</h3><p>Check service health, cap logs, get alerted on failures, and apply automatic security updates.</p><p>In progress.</p></div></article><article class="card soon"><div class="soon-media"><span>Coming soon</span></div><div class="card-body"><div class="card-top"><span class="cat">Part 7 · A7</span></div><h3>Run Your First AI Bot Safely on a VPS</h3><p>A Telegram bot with long polling, a chat allowlist, LoadCredential secrets, hardening, and API spend caps.</p><p>In progress.</p></div></article><article class="card soon"><div class="soon-media"><span>Coming soon</span></div><div class="card-body"><div class="card-top"><span class="cat">Part 8 · A8</span></div><h3>Docker for Beginners: Run Apps in Containers</h3><p>Optional: run apps in Docker containers and Docker Compose without granting excess access.</p><p>In progress.</p></div></article><article class="card soon"><div class="soon-media"><span>Coming soon</span></div><div class="card-body"><div class="card-top"><span class="cat">Part 9 · A9</span></div><h3>Limit AI Agent Permissions and Check Its Security</h3><p>Limit which tools an agent may use, require approval for actions, and review its security regularly.</p><p>In progress.</p></div></article></div>
+  <p class="sub" style="margin:28px 0 48px"><time datetime="2026-12-08">Dec 8, 2026</time></p>
+</div>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span></div></footer>
+</div>
+<script>(function(){
+var T={id:"Serial A: VPS Aman, dari Aplikasi ke Agent AI — Febrianto Widyoutomo",en:"Series A: A Secure VPS, from Apps to AI Agents — Febrianto Widyoutomo"},D="id";
+function setLang(l){l=l==='en'?'en':'id';document.documentElement.lang=l;document.querySelectorAll('[data-language]').forEach(function(e){e.hidden=e.dataset.language!==l;});document.querySelectorAll('[data-l]').forEach(function(a){a.setAttribute('aria-current',String(a.dataset.l===l));});document.title=T[l];try{localStorage.setItem('fw-lang',l);}catch(e){}}
+function fromLocation(){var s=D;if(!/\/(id|en)\/$/.test(location.pathname)){try{s=localStorage.getItem('fw-lang')||D;}catch(e){}}setLang(location.hash==='#en'?'en':location.hash==='#id'?'id':s);}
+document.querySelectorAll('[data-l]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();history.replaceState(null,'',location.pathname+'#'+a.dataset.l);setLang(a.dataset.l);});});
+window.addEventListener('hashchange',fromLocation);fromLocation();
+})();</script>
+</body></html>
