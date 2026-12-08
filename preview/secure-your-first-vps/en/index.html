@@ -191,15 +191,14 @@ sudo chmod 600 /opt/bot/.env</code></pre><p><strong>Success check:</strong> Run 
             </tbody>
           </table>
 
-          <div class="diagram-card"><figure><img src="../2026-12-07-vps-isi-1-ringkasan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Six icons in order: circular update arrows, a user, a key, a padlock with a block sign, a shield behind a brick wall, and a clock with a backup drive and check mark." /></figure><h2 id="en-agent">Apply it with your AI agent</h2><p>Want help from an AI agent such as Claude Code, ChatGPT/Codex, or Gemini? Copy the prompt below as your first message, then fill in the placeholders with your own values. The agent still works on your server, so read every command before you approve it.</p><div class="warn-box"><p><strong>Note:</strong> the commands in this guide were checked against documentation but not yet tested on a real VPS. Do not paste passwords, private keys, or tokens into the agent chat. This prompt does not guarantee results; you still decide every risky step.</p></div><p class="where"><strong>AI agent — paste as your first message; not a shell command</strong></p><pre><code>Help me secure a new Ubuntu 24.04 LTS VPS (SSH port 22) before
+          <h2 id="en-agent">Apply it with your AI agent</h2><p>Want help from an AI agent such as Claude Code, ChatGPT/Codex, or Gemini? Copy the prompt below as your first message, then fill in the placeholders with your own values. The agent still works on your server, so read every command before you approve it.</p><div class="warn-box"><p><strong>Note:</strong> the commands in this guide were checked against documentation but not yet tested on a real VPS. Do not paste passwords, private keys, or tokens into the agent chat. This prompt does not guarantee results; you still decide every risky step.</p></div><p class="where"><strong>AI agent — paste as your first message; not a shell command</strong></p><pre><code>Help me secure a new Ubuntu 24.04 LTS VPS (SSH port 22) before
 production use, following the guide "Secure Your First VPS
 Before Using It for Production".
 
 My values (I will fill them in; do not guess):
-- username       = the daily account to create
-- your_vps_ip    = my VPS IP address
+- username        = the daily account to create
+- your_vps_ip     = my VPS IP address
 - you@example.com = label for the SSH key
-- app_port       = app port to restrict (if any)
 
 Working rules:
 1. Work step by step, one section per turn. Before running
@@ -228,12 +227,11 @@ Order:
    console/recovery has been tested (I do this in the panel).
 1. Update packages: apt update &amp;&amp; apt upgrade (not a release
    upgrade).
-2. Create the username account with sudo; test: sudo whoami =
-   root.
+2. Create the username account with adduser and add it to sudo.
 3. On the laptop: create a passphrase-protected ed25519 SSH key
    without overwriting old keys, install it for
-   username@your_vps_ip, and test key login from a second
-   terminal.
+   username@your_vps_ip, test key login from a second terminal,
+   then test sudo whoami = root in that session.
 4. Write /etc/ssh/sshd_config.d/00-hardening.conf with
    PasswordAuthentication no, KbdInteractiveAuthentication no,
    PermitRootLogin prohibit-password. Check with sudo sshd -t and
@@ -242,22 +240,25 @@ Order:
 5. UFW: allow OpenSSH, ufw show added, enable after I agree, check
    ufw status verbose and IPv6. Remind me to check the provider
    firewall in the panel.
-6. Fail2ban: /etc/fail2ban/jail.local with banaction = ufw and an
-   sshd jail (enabled = true, backend = systemd); check
-   fail2ban-client status sshd. Do not trigger a ban from my IP.
-7. Install unattended-upgrades and run dpkg-reconfigure; remind
+6. Install fail2ban, write /etc/fail2ban/jail.local (banaction
+   = ufw; sshd jail: enabled = true, backend = systemd),
+   restart fail2ban, check fail2ban-client status sshd. Do not
+   trigger a ban from my IP.
+7. Install unattended-upgrades and run
+   dpkg-reconfigure --priority=low unattended-upgrades; remind
    me that kernel patches may need a scheduled reboot.
-8. Review sudo ss -tulpn; propose binding app_port, databases,
-   and AI gateways to 127.0.0.1, then access them via an SSH
-   tunnel. Do not change app configuration without my approval.
-9. Create a bot service account (system, no sudo, no docker
-   group); set .env owned by bot:bot with mode 600 without
-   reading its contents.
+8. Review sudo ss -tulpn; propose binding app ports (e.g. port
+   4000), databases, and AI gateways to 127.0.0.1, then access
+   via an SSH tunnel. Do not change configs without approval.
+9. Create a bot service account (system, home /opt/bot, no sudo,
+   no docker group); set /opt/bot/.env owned by bot:bot with
+   mode 600 without reading its contents.
 10. Show how to watch logs: sudo journalctl -u ssh -f.
 11. Remind me to set up backups and test recovery in a separate
     environment.
 Finish with a summary of steps 0-11: mark each as passed, not
-yet, or needs my manual check.</code></pre><p><strong>Success check:</strong> The agent asks about the snapshot and console first, explains the first command, and waits for you to reply "continue" before running it.</p><h2 id="en-s14">Summary of 6 action groups</h2><p>These six groups summarize the article’s 12 sections, rather than six complete steps.</p>
+yet, or needs my manual check.</code></pre><p><strong>Success check:</strong> The agent asks about the snapshot and console first, explains the first command, and waits for you to reply "continue" before running it.</p>
+          <div class="diagram-card"><figure><img src="../2026-12-07-vps-isi-1-ringkasan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Six icons in order: circular update arrows, a user, a key, a padlock with a block sign, a shield behind a brick wall, and a clock with a backup drive and check mark." /></figure><h2 id="en-s14">Summary of 6 action groups</h2><p>These six groups summarize the article’s 12 sections, rather than six complete steps.</p>
             <ol style="padding: 12px 20px; margin: 0; font-size: 14px; color: var(--muted);">
               <li>Update the system</li>
               <li>Create a non-root user</li>
@@ -371,15 +372,14 @@ sudo chmod 600 /opt/bot/.env</code></pre><p><strong>Tanda berhasil:</strong> Jal
             </tbody>
           </table>
 
-          <div class="diagram-card"><figure><img src="../2026-12-07-vps-isi-1-ringkasan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Enam ikon berurutan: panah pembaruan melingkar, sosok pengguna, kunci, gembok dengan tanda larangan, perisai di balik tembok bata, serta jam dengan drive cadangan dan tanda centang." /></figure><h2 id="id-agent">Terapkan lewat agent-mu</h2><p>Ingin dibantu agent AI seperti Claude Code, ChatGPT/Codex, atau Gemini? Salin prompt di bawah sebagai pesan pertama, lalu isi placeholder dengan datamu sendiri. Agent tetap bekerja di server milikmu, jadi baca setiap perintah sebelum menyetujuinya.</p><div class="warn-box"><p><strong>Catatan:</strong> perintah di panduan ini sudah dicocokkan dengan dokumentasi tetapi belum diuji di VPS nyata. Jangan menempelkan password, key privat, atau token ke chat agent. Prompt ini tidak menjamin hasil; kamu tetap yang memutuskan setiap langkah berisiko.</p></div><p class="where"><strong>Agent AI — tempel sebagai pesan pertama; bukan perintah shell</strong></p><pre><code>Kamu membantu saya mengamankan VPS baru Ubuntu 24.04 LTS
+          <h2 id="id-agent">Terapkan lewat agent-mu</h2><p>Ingin dibantu agent AI seperti Claude Code, ChatGPT/Codex, atau Gemini? Salin prompt di bawah sebagai pesan pertama, lalu isi placeholder dengan datamu sendiri. Agent tetap bekerja di server milikmu, jadi baca setiap perintah sebelum menyetujuinya.</p><div class="warn-box"><p><strong>Catatan:</strong> perintah di panduan ini sudah dicocokkan dengan dokumentasi tetapi belum diuji di VPS nyata. Jangan menempelkan password, key privat, atau token ke chat agent. Prompt ini tidak menjamin hasil; kamu tetap yang memutuskan setiap langkah berisiko.</p></div><p class="where"><strong>Agent AI — tempel sebagai pesan pertama; bukan perintah shell</strong></p><pre><code>Kamu membantu saya mengamankan VPS baru Ubuntu 24.04 LTS
 (SSH port 22) sebelum dipakai untuk produksi, mengikuti panduan
 "Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi".
 
 Data saya (ganti sendiri; jangan menebak):
-- username       = nama akun harian yang akan dibuat
-- your_vps_ip    = alamat IP VPS saya
+- username        = nama akun harian yang akan dibuat
+- your_vps_ip     = alamat IP VPS saya
 - you@example.com = label untuk SSH key
-- app_port       = port aplikasi yang harus dibatasi (jika ada)
 
 Aturan kerja:
 1. Kerjakan bertahap, satu bagian per giliran. Sebelum menjalankan,
@@ -406,10 +406,10 @@ Urutan:
 0. Tanyakan apakah snapshot sudah selesai dan konsol/recovery
    penyedia sudah diuji (saya kerjakan sendiri di panel).
 1. Perbarui paket: apt update &amp;&amp; apt upgrade (bukan upgrade rilis).
-2. Buat akun username dengan sudo; uji: sudo whoami = root.
+2. Buat akun username dengan adduser dan masukkan ke grup sudo.
 3. Di laptop: buat SSH key ed25519 berpassphrase tanpa menimpa
    key lama, pasang ke username@your_vps_ip, uji login key dari
-   terminal kedua.
+   terminal kedua, lalu uji sudo whoami = root di sesi itu.
 4. Tulis /etc/ssh/sshd_config.d/00-hardening.conf berisi
    PasswordAuthentication no, KbdInteractiveAuthentication no,
    PermitRootLogin prohibit-password. Cek dengan sudo sshd -t dan
@@ -418,21 +418,25 @@ Urutan:
 5. UFW: allow OpenSSH, ufw show added, aktifkan setelah saya
    setuju, cek ufw status verbose dan IPv6. Ingatkan saya
    memeriksa firewall di panel penyedia.
-6. Fail2ban: /etc/fail2ban/jail.local dengan banaction = ufw dan
-   jail sshd (enabled = true, backend = systemd); cek
-   fail2ban-client status sshd. Jangan memicu ban dari IP saya.
-7. Pasang unattended-upgrades dan jalankan dpkg-reconfigure;
-   ingatkan bahwa patch kernel bisa perlu reboot terjadwal.
-8. Tinjau sudo ss -tulpn; usulkan binding 127.0.0.1 untuk
-   app_port, database, dan gateway AI, lalu akses lewat SSH
-   tunnel. Jangan ubah konfigurasi aplikasi tanpa izin saya.
-9. Buat akun layanan bot (system, tanpa sudo, tanpa grup docker);
-   atur .env milik bot:bot dengan izin 600 tanpa membaca isinya.
+6. Pasang fail2ban, tulis /etc/fail2ban/jail.local (banaction =
+   ufw; jail sshd: enabled = true, backend = systemd), restart
+   fail2ban, cek fail2ban-client status sshd. Jangan picu ban
+   dari IP saya.
+7. Pasang unattended-upgrades dan jalankan
+   dpkg-reconfigure --priority=low unattended-upgrades; ingatkan
+   bahwa patch kernel bisa perlu reboot terjadwal.
+8. Tinjau sudo ss -tulpn; usulkan binding 127.0.0.1 untuk port
+   aplikasi (contoh port 4000), database, dan gateway AI, lalu
+   akses lewat SSH tunnel. Jangan ubah konfigurasi tanpa izin.
+9. Buat akun layanan bot (system, home /opt/bot, tanpa sudo dan
+   tanpa grup docker); atur /opt/bot/.env milik bot:bot dengan
+   izin 600 tanpa membaca isinya.
 10. Tunjukkan cara memantau log: sudo journalctl -u ssh -f.
 11. Ingatkan saya mengatur backup dan menguji pemulihan di
     lingkungan terpisah.
 Akhiri dengan ringkasan langkah 0-11: tandai lolos, belum, atau
-perlu saya cek manual.</code></pre><p><strong>Tanda berhasil:</strong> Agent menanyakan snapshot dan konsol lebih dulu, menjelaskan perintah pertama, lalu menunggu jawaban "lanjut" sebelum menjalankannya.</p><h2 id="id-s14">Ringkasan 6 kelompok tindakan</h2><p>Enam kelompok ini merangkum 12 bagian artikel, bukan enam langkah lengkap.</p>
+perlu saya cek manual.</code></pre><p><strong>Tanda berhasil:</strong> Agent menanyakan snapshot dan konsol lebih dulu, menjelaskan perintah pertama, lalu menunggu jawaban "lanjut" sebelum menjalankannya.</p>
+          <div class="diagram-card"><figure><img src="../2026-12-07-vps-isi-1-ringkasan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Enam ikon berurutan: panah pembaruan melingkar, sosok pengguna, kunci, gembok dengan tanda larangan, perisai di balik tembok bata, serta jam dengan drive cadangan dan tanda centang." /></figure><h2 id="id-s14">Ringkasan 6 kelompok tindakan</h2><p>Enam kelompok ini merangkum 12 bagian artikel, bukan enam langkah lengkap.</p>
             <ol style="padding: 12px 20px; margin: 0; font-size: 14px; color: var(--muted);">
               <li>Perbarui sistem</li>
               <li>Buat user non-root</li>
