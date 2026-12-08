@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<title>Store Secrets and API Keys Safely on a VPS</title>
+<meta name="description" content="Store API keys safely on an Ubuntu 24.04 VPS: compare EnvironmentFile 600 vs encrypted systemd credentials, keep secrets out of Git, rotate keys, set caps." />
+<link rel="icon" href="./favicon-green.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="./blog-v3.css" />
+<style>.prose .tbl-wrap{overflow-x:auto;margin:14px 0 24px}.prose .tbl-wrap table{margin:0;min-width:520px}.prose table.tbl td:last-child,.prose table.tbl th:last-child{text-align:left;width:auto}</style>
+<!-- Saat terbit: canonical, hreflang, og:url, og:image (absolut) diisi dengan alamat final. Pratinjau sengaja tanpa alamat absolut. -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Store Secrets and API Keys Safely on a VPS" />
+<meta property="og:description" content="Store API keys safely on an Ubuntu 24.04 VPS: compare EnvironmentFile 600 vs encrypted systemd credentials, keep secrets out of Git, rotate keys, set caps." />
+<meta property="og:image:alt" content="An amber keycard sits inside a padlocked glass box on top of a green server." />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Store Secrets and API Keys Safely on a VPS" />
+<meta name="twitter:description" content="Store API keys safely on an Ubuntu 24.04 VPS: compare EnvironmentFile 600 vs encrypted systemd credentials, keep secrets out of Git, rotate keys, set caps." />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Store Secrets and API Keys Safely on a VPS",
+      "alternativeHeadline": "Simpan Secret dan Kunci API dengan Aman di VPS",
+      "description": "Store API keys safely on an Ubuntu 24.04 VPS: compare EnvironmentFile 600 vs encrypted systemd credentials, keep secrets out of Git, rotate keys, set caps.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo"
+      },
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "When should I use a chmod-600 EnvironmentFile= instead of LoadCredentialEncrypted=?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "EnvironmentFile with 600 permissions is simple and works with almost any app that reads environment variables, but those variables can still leak to child processes or crash dumps. LoadCredentialEncrypted stores secrets encrypted at rest and exposes them only as read-only files in service memory while the unit runs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Ubuntu 24.04 LTS support systemd-creds and LoadCredentialEncrypted= out of the box?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Ubuntu 24.04 LTS Noble Numbat ships with systemd 255.4, so systemd-creds (added in version 250) along with LoadCredential and LoadCredentialEncrypted are built in. You can confirm this on your server by running systemctl --version. When a cloud VPS lacks virtual TPM2, systemd automatically uses the root-only host key in /var/lib/systemd/credential.secret."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the very first thing to do if an API key is accidentally pushed to GitHub?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your first step should be revoking the exposed key immediately in your provider dashboard, rather than trying to scrub Git history first. Any secret committed to a repository should be treated as compromised. Once revoked, generate a replacement key, deploy it to your VPS, and inspect provider logs for unauthorized usage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is deleting the secret from the file and making a new commit enough to fix a leak?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Deleting a key from a file and making a new commit does not erase the secret because earlier versions stay visible in Git history. That is why any committed credential must be revoked immediately at the provider, even after you add the file pattern to .gitignore to prevent future accidental commits."
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body>
+<div lang="en" data-language="en">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="../../" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="../../#impact">Impact</a><a href="../../#experience">Experience</a><a href="../../#work">Work</a><a href="../../blog/" aria-current="page">Blog</a><a href="../../#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="#id" data-l="id" hreflang="id" aria-current="false">ID</a><a href="#en" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../../blog/">Blog</a><span aria-hidden="true">/</span><span>Security & Infrastructure</span></nav>
+      <p class="kicker">Beginner AI & Builder Tips · #3</p>
+      <h1>Store Secrets and API Keys Safely on a VPS</h1>
+      <p class="lead">Store API keys safely on an Ubuntu 24.04 VPS: compare EnvironmentFile 600 vs encrypted systemd credentials, keep secrets out of Git, rotate keys, set caps.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="../../">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">Dec 8, 2026</time><span class="dot">·</span><span>11 min read</span></div>
+    </div>
+    <figure class="hero-figure"><img src="./2026-12-08-a3-hero-a-v1.png" width="1672" height="941" alt="An amber key sits inside a padlocked green glass vault attached to the side of a server." fetchpriority="high" /><figcaption>AI-generated illustration.</figcaption></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">0. Confirm your A2 service and check your systemd version</a></li><li><a href="#en-s2">1. Keep secrets out of source code and Git</a></li><li><a href="#en-s3">2. Option 1: <code>EnvironmentFile=</code> with <code>600</code> permissions</a></li><li><a href="#en-s4">3. Option 2: encrypted credentials with systemd</a></li><li><a href="#en-s5">4. Regular rotation, leaked-key response, and spending caps</a></li><li><a href="#en-s6">5. How to verify your secrets setup and final checklist</a></li><li><a href="#en-s7">Final checklist</a></li><li><a href="#en-s8">Limits of these findings</a></li><li><a href="#en-s9">Sources and review date</a></li><li><a href="#en-s10">Frequently asked questions</a></li></ol></details>
+  <article class="prose">
+    <div class="quick"><h2>Quick summary</h2><ol><li><span>Keep secrets out of code and Git; commit only placeholder examples.</span></li><li><span>Do not write secret values directly into a unit’s <code>Environment=</code> setting.</span></li><li><span>Choose mode-<code>600</code> <code>EnvironmentFile=</code> if the app only reads environment variables.</span></li><li><span>Choose <code>LoadCredentialEncrypted=</code> if the app can read credential files.</span></li><li><span>Revoke a leaked key first, then replace it and clean up its traces.</span></li><li><span>Configure least privilege, separate environments, alerts, and available spending controls.</span></li></ol></div>
+    <p>Before you expose your A2 app through a public domain in A4, decide where API keys, webhook tokens, and database passwords belong. You will choose one storage method, then prepare rotation, revocation, and usage controls.</p>
+<h2 id="en-s1">0. Confirm your A2 service and check your systemd version</h2>
+<p>Continue with <code>app.service</code>, service account <code>app</code>, and sudo user <code>username</code> from A2. Ubuntu 24.04 LTS ships with systemd 255.4. The <code>systemd-creds</code> tool arrived in version 250 and <code>has-tpm2</code> in version 251. Check your server before choosing a storage method.</p>
+<p><em>Commands not yet tested on a real VPS; checked against official docs as of 8 Dec 2026</em></p>
+<h3>0.1 — Check the service, version, and TPM2</h3>
+<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<pre><code>systemctl is-active app.service
+systemctl --version | head -n 1
+sudo systemd-creds has-tpm2 || true</code></pre>
+<p><strong>Success check:</strong> Expect <code>active</code>, <code>systemd 255 (255.4-...)</code>, then a TPM2 status such as <code>yes</code>, <code>partial</code>, or <code>no</code>. A <code>no</code> result does not prevent encryption using a host key. Because <code>|| true</code> masks the final exit status, read the output rather than treating a successful exit as proof of TPM2 support. If the service is inactive, resolve A2 first.</p>
+<h2 id="en-s2">1. Keep secrets out of source code and Git</h2>
+<p>An <code>.env</code> file or a hardcoded key can end up in a commit by accident. Separate secrets from code and check what Git tracks before committing. Ignore rules help with untracked files; they do not erase history.</p>
+<h3>1.1 — Add secret patterns to <code>.gitignore</code></h3>
+<p class="where"><strong>Repository configuration (.gitignore) — not a shell command</strong></p>
+<pre><code># Local secrets and credentials — never commit
+.env
+.env.*
+!.env.example
+*.cred
+*.key
+*.pem</code></pre>
+<p><strong>Success check:</strong> Save these patterns in <code>.gitignore</code>. The exception allows a placeholder-only <code>.env.example</code> to be tracked. Check the result in the next step.</p>
+<h3>1.2 — Create the example and check Git</h3>
+<p class="where"><strong>Laptop — your local account (inside your Git repository)</strong></p>
+<pre><code>printf 'API_KEY=REPLACE_WITH_YOUR_KEY\n' &gt; .env.example
+git check-ignore -v .env
+git status --short</code></pre>
+<p><strong>Success check:</strong> <code>git check-ignore -v .env</code> should show the matching rule. In a clean project, this tutorial adds only <code>.gitignore</code> and <code>.env.example</code>; inspect any other changes. If <code>.env</code> is tracked or contained a committed key, revoke the key first, then address tracking and history through the incident procedure.</p>
+<h2 id="en-s3">2. Option 1: <code>EnvironmentFile=</code> with <code>600</code> permissions</h2>
+<p>Choose this option if your app only accepts environment variables. Keep values outside the code in a <code>root:root</code> file with mode <code>600</code>. The service manager reads the file before starting the <code>User=app</code> process, so <code>app</code> does not need direct access to the source file. Do not put secret values directly in a unit’s <code>Environment=</code> setting.</p>
+<h3>2.1 — Create the directory and open the secret file</h3>
+<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<pre><code>sudo install -d -m 700 -o root -g root /etc/app
+sudo install -m 600 -o root -g root /dev/null /etc/app/app.env
+sudo nano /etc/app/app.env</code></pre>
+<p><strong>Success check:</strong> The <code>/etc/app</code> directory should have mode <code>700</code> and <code>/etc/app/app.env</code> mode <code>600</code>, both owned by <code>root:root</code>. Enter the real value in the editor rather than a command argument. These <code>install</code> commands are for initial setup; do not repeat them during rotation because they replace the destination file.</p>
+<h3>2.2 — Content of <code>/etc/app/app.env</code></h3>
+<p class="where"><strong>Secret file configuration (/etc/app/app.env) — not a shell command</strong></p>
+<pre><code>API_KEY=REPLACE_WITH_YOUR_KEY</code></pre>
+<p><strong>Success check:</strong> Replace <code>REPLACE_WITH_YOUR_KEY</code> in the editor on the VPS. This placeholder is not a working key. Save without printing the file contents to the terminal or logs.</p>
+<h3>2.3 — Connect the file through a drop-in</h3>
+<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<pre><code>sudo mkdir -p /etc/systemd/system/app.service.d
+sudo tee /etc/systemd/system/app.service.d/10-env.conf &gt; /dev/null &lt;&lt;'EOF'
+[Service]
+EnvironmentFile=/etc/app/app.env
+EOF
+sudo systemctl daemon-reload
+sudo systemctl restart app.service</code></pre>
+<p><strong>Success check:</strong> The service should return to active, with <code>EnvironmentFiles</code> pointing to <code>/etc/app/app.env</code>. If restart fails, inspect service errors without sharing secret values. Environment values can still reach child processes, be read by processes with the same UID, or leak through crash dumps and debug logs. Mode <code>600</code> is not encryption.</p>
+<h2 id="en-s4">3. Option 2: encrypted credentials with systemd</h2>
+<p>Choose this option if your app can read secrets from files. systemd credentials encrypts data on disk with AES256-GCM and makes it available through <code>$CREDENTIALS_DIRECTORY</code> while the service runs. Runtime files are read-only; non-swappable memory is used where supported. The secret value does not need to become an environment variable.</p>
+<h3>3.1 — Encrypt without putting the key in shell history</h3>
+<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<pre><code>sudo install -d -m 700 -o root -g root /etc/credstore.encrypted
+sudo bash -c 'systemd-ask-password -n | systemd-creds encrypt --name=api-key - /etc/credstore.encrypted/api-key'</code></pre>
+<p><strong>Success check:</strong> The prompt accepts the key without displaying it. An encrypted file should appear at <code>/etc/credstore.encrypted/api-key</code>, owned by <code>root:root</code>; do not display its contents to prove the value. Without TPM2, protection depends on <code>/var/lib/systemd/credential.secret</code>. Protect host-key backups separately from copies of the credentials.</p>
+<h3>3.2 — Attach the credential to the service</h3>
+<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<pre><code>sudo mkdir -p /etc/systemd/system/app.service.d
+sudo tee /etc/systemd/system/app.service.d/20-credentials.conf &gt; /dev/null &lt;&lt;'EOF'
+[Service]
+LoadCredentialEncrypted=api-key:/etc/credstore.encrypted/api-key
+EOF
+sudo systemctl daemon-reload
+sudo systemctl restart app.service</code></pre>
+<p><strong>Success check:</strong> The service should be active without <code>EXIT_CREDENTIALS</code> or code 243 in the journal. If it fails, check the <code>api-key</code> ID, file path, and decryption key availability. When switching fully from option 1, remove <code>10-env.conf</code> and <code>app.env</code> after confirming application support for option 2, then reload the configuration and restart.</p>
+<h3>3.3 — Read the file in your application</h3>
+<p class="where"><strong>Application code snippet (Python 3) — not a shell command</strong></p>
+<pre><code>import os
+from pathlib import Path
+
+def read_secret(name: str) -&gt; str:
+    cred_dir = os.environ.get("CREDENTIALS_DIRECTORY")
+    if not cred_dir:
+        raise RuntimeError("CREDENTIALS_DIRECTORY is not set")
+    return (Path(cred_dir) / name).read_text(encoding="utf-8").strip()
+
+# Example usage in the application:
+# api_key = read_secret("api-key")  # Never print(api_key) to logs!</code></pre>
+<p><strong>Success check:</strong> This snippet defines a secret reader without printing the value. Connect it to the application code that needs the API. The A2 web example does not use an API, so adding the drop-in alone does not prove authentication works. Test an operation that actually uses the key without logging it.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Aspect</th><th><code>EnvironmentFile=</code> (<code>600</code>)</th><th><code>LoadCredentialEncrypted=</code></th></tr></thead><tbody><tr><td>At rest</td><td>Plaintext, protected by permissions</td><td>AES256-GCM encrypted and authenticated</td></tr><tr><td>App access</td><td>Environment variable</td><td>Read-only file in <code>$CREDENTIALS_DIRECTORY</code></td></tr><tr><td>Value inherited by child processes</td><td>Yes</td><td>Not through an environment variable</td></tr><tr><td>Suitable for</td><td>Apps limited to env vars</td><td>Apps able to read secret files</td></tr></tbody></table></div>
+<figure class="inline-fig"><img src="./2026-12-08-a3-isi-1-env-vs-creds-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A padlocked envelope sits beside a glass-layered vault that holds a green key and connects to an app cube." /><figcaption>AI-generated illustration.</figcaption></figure>
+<h2 id="en-s5">4. Regular rotation, leaked-key response, and spending caps</h2>
+<p>Secure storage still needs a replacement procedure and an incident response plan. Distinguish routine rotation, when the old key is still trusted, from emergency revocation after exposure.</p>
+<h3>4.1 — Routine rotation</h3>
+<p class="where"><strong>Provider dashboard — API administrator; VPS — as sudo user (username)</strong></p>
+<ol><li>Create a new least-privilege key; keep the old key active during the transition.</li><li>Update the secret file or encrypt the replacement using your chosen option.</li><li>Restart the service so the process reads the new value.</li><li>Test an application operation that uses the replacement key.</li><li>Revoke the old key after confirming success.</li></ol>
+<p><strong>Success check:</strong> the app uses the new key and the old one is revoked. Phased rotation reduces authentication disruption; restarting a single process does not guarantee zero downtime.</p>
+<h3>4.2 — If a key leaks</h3>
+<p class="where"><strong>Provider dashboard — API administrator; VPS and repository — their respective administrators</strong></p>
+<ol><li>Revoke the exposed key immediately, before cleaning files or commits.</li><li>Create a least-privilege replacement, install it, and restart the service.</li><li>Remove values from configuration, logs, and Git. If history must be rewritten, coordinate changed commit links and collaborator synchronization.</li><li>Audit provider usage logs for the exposure window.</li></ol>
+<p><strong>Success check:</strong> the old key is invalid, the replacement works, and suspicious usage has been reviewed. Deleting the key in a new commit leaves earlier values in history.</p>
+<h3>4.3 — Limit usage impact</h3>
+<p class="where"><strong>Provider dashboard — API/cloud administrator</strong></p>
+<p>Enable spending controls that the provider actually supports, usage alerts, and least-privilege scopes. Separate production keys from laptop experiments and test environments. Check whether a setting is a hard limit or only a notification; a notification alone does not stop usage.</p>
+<p><strong>Success check:</strong> you understand the available controls and have a documented revocation procedure. Check provider availability and rules; this guide does not promise every provider offers a hard cap.</p>
+<figure class="inline-fig"><img src="./2026-12-08-a3-isi-2-rotasi-cabut-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A green key points into an open vault, while the old amber key sits in a separate tray beside a usage-limit gauge." /><figcaption>AI-generated illustration.</figcaption></figure>
+<h2 id="en-s6">5. How to verify your secrets setup and final checklist</h2>
+<p>Check permissions, effective configuration, logs, and Git tracking without displaying secret values. Apply the checks for the option you chose. An <code>active</code> service alone does not prove the app can use its key.</p>
+<h3>5.1 — Check permissions and effective configuration</h3>
+<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<pre><code>sudo stat -c '%a %U:%G %n' /etc/app /etc/app/app.env /etc/credstore.encrypted /etc/credstore.encrypted/api-key 2&gt;/dev/null || true
+systemctl show -p EnvironmentFiles -p LoadCredentialEncrypted app.service</code></pre>
+<p><strong>Success check:</strong> Used directories should be mode <code>700</code>, owned by <code>root:root</code>; the <code>.env</code> file should be mode <code>600</code>. Encrypted credentials sit in a root-only directory. systemd properties show paths or IDs, not secret values. This command suppresses missing-path errors: empty output is not proof of success. Check the paths for the option you actually installed.</p>
+<h3>5.2 — Check direct access and logs</h3>
+<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<pre><code>sudo -u app test -r /etc/app/app.env &amp;&amp; echo "PERLU PERBAIKAN: app bisa membaca file .env" || echo "AMAN: akses baca langsung ditolak"
+sudo journalctl -u app.service -n 30 --no-pager</code></pre>
+<p><strong>Success check:</strong> For option 1, expect <code>AMAN: akses baca langsung ditolak</code> after confirming the file exists in step 5.1. The same message can appear if the file is missing. Review logs locally before sharing them. If a key appears, follow the incident response in step 4.</p>
+<h3>5.3 — Check tracked filenames in Git</h3>
+<p class="where"><strong>Laptop — your local account (inside your Git repository)</strong></p>
+<pre><code>git ls-files | grep -E '(^|/)\.env($|\.)|\.cred$|\.key$|\.pem$' | grep -v '\.env\.example$' || echo "AMAN: tidak ada berkas secret terlacak Git"</code></pre>
+<p><strong>Success check:</strong> Expect <code>AMAN: tidak ada berkas secret terlacak Git</code>. Investigate any listed files and revoke exposed keys before cleaning Git. This check only matches filenames; a clean result does not prove source contents or history contain no secrets. Secret scanning adds another layer.</p>
+<figure class="inline-fig"><img src="./2026-12-08-a3-isi-3-cek-kebersihan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Three green check badges mark a repository branch icon, a padlocked file, and a log scroll." /><figcaption>AI-generated illustration.</figcaption></figure>
+<h2 id="en-s7">Final checklist</h2>
+<ul><li>☐ <code>.gitignore</code> includes secret patterns and the <code>.env.example</code> exception; tracked files have been reviewed.</li><li>☐ No secret value appears in the unit’s <code>Environment=</code> settings.</li><li>☐ One option is configured for the key: mode-<code>600</code> <code>EnvironmentFile=</code> or <code>LoadCredentialEncrypted=</code>.</li><li>☐ <code>app.service</code> is active and reviewed logs do not display secrets.</li><li>☐ You have tested an application operation that uses the key.</li><li>☐ Least privilege, separate environments, alerts, and available limits have been checked.</li><li>☐ Rotation and emergency revocation procedures are documented.</li></ul>
+<h2 id="en-s8">Limits of these findings</h2>
+<p>Commands not yet tested on a real VPS; checked against official docs as of 8 Dec 2026. The checks above describe expected results, not a live test report.</p>
+<p>Ubuntu Manpages for Noble did not respond during research. Version matching used Ubuntu release notes, package changelogs, and the systemd 255 manuals.</p>
+<p>Without TPM2, encryption depends on the host key. Root access or a full disk copy containing <code>/var/lib/systemd/credential.secret</code> can allow decryption. The app still needs access to runtime credentials; encryption at rest does not fix compromised application code.</p>
+<p>Mode <code>600</code> restricts file access, but values from <code>EnvironmentFile=</code> still become process environment variables. Do not print secrets to check that configuration works.</p>
+<p>This guide targets one VPS or an early project. Larger teams and multiple servers call for considering centralized secrets management, auditing, and automated rotation. No prices or universal spending-cap guarantees are given. Provider rules change quickly; check official sources.</p>
+<h2 id="en-s9">Sources and review date</h2>
+<p>All official sources below were checked on 8 Dec 2026; missing publication dates are not inferred.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Source</th><th>Publication/update date</th><th>Review date</th></tr></thead><tbody><tr><td>S1 — System and Service Credentials — systemd.io — <a href="https://systemd.io/CREDENTIALS/" rel="noopener">S1</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S2 — systemd.exec(5) — freedesktop.org, systemd 255 — <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.exec.html" rel="noopener">S2</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S3 — systemd.exec(5) — freedesktop.org, systemd 262 — <a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html" rel="noopener">S3</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S4 — systemd-creds(1) — freedesktop.org, systemd 255 — <a href="https://www.freedesktop.org/software/systemd/man/255/systemd-creds.html" rel="noopener">S4</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S5 — systemd-creds(1) — freedesktop.org, systemd 262 — <a href="https://www.freedesktop.org/software/systemd/man/latest/systemd-creds.html" rel="noopener">S5</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S6 — systemd.unit(5) — freedesktop.org, systemd 262 — <a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html" rel="noopener">S6</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S7 — systemctl(1), journalctl(1) — freedesktop.org, systemd 262 — <a href="https://www.freedesktop.org/software/systemd/man/latest/systemctl.html" rel="noopener">S7.1</a> · <a href="https://www.freedesktop.org/software/systemd/man/latest/journalctl.html" rel="noopener">S7.2</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S8 — OWASP Secrets Management Cheat Sheet — <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" rel="noopener">S8</a></td><td>Copyright 2026; no edit date stated</td><td>8 Dec 2026</td></tr><tr><td>S9 — Ubuntu 24.04 LTS (Noble Numbat) Release Notes — Ubuntu Discourse — <a href="https://discourse.ubuntu.com/t/ubuntu-24-04-lts-noble-numbat-release-notes/39890" rel="noopener">S9</a></td><td>11 Apr 2024</td><td>8 Dec 2026</td></tr><tr><td>S10 — Ubuntu Changelogs — systemd — <a href="https://changelogs.ubuntu.com/changelogs/pool/main/s/systemd/" rel="noopener">S10</a></td><td>Package 255.4-1ubuntu8.19 update: 6 Nov 2026</td><td>8 Dec 2026</td></tr><tr><td>S11 — Ubuntu Server Documentation — Security suggestions; User management — <a href="https://documentation.ubuntu.com/server/explanation/security/security_suggestions/" rel="noopener">S11.1</a> · <a href="https://documentation.ubuntu.com/server/how-to/security/user-management/" rel="noopener">S11.2</a></td><td>Copyright 2026; no edit date stated</td><td>8 Dec 2026</td></tr><tr><td>S12 — gitignore(5) — Git Official Documentation — <a href="https://git-scm.com/docs/gitignore" rel="noopener">S12</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S13 — chmod(1) — Linux man-pages, man7.org — <a href="https://man7.org/linux/man-pages/man1/chmod.1.html" rel="noopener">S13</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S14 — About secret scanning — GitHub Docs — <a href="https://docs.github.com/en/code-security/secret-scanning/about-secret-scanning" rel="noopener">S14</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S15 — systemd-creds(1), systemd.exec(5) — Ubuntu Manpages, Noble — <a href="https://manpages.ubuntu.com/manpages/noble/man1/systemd-creds.1.html" rel="noopener">S15.1</a> · <a href="https://manpages.ubuntu.com/manpages/noble/man5/systemd.exec.5.html" rel="noopener">S15.2</a></td><td>Unavailable; page timed out</td><td>8 Dec 2026 — additional reference; unreadable; not a sole basis for claims</td></tr></tbody></table></div>
+<h2 id="en-s10">Frequently asked questions</h2>
+<div class="faq-list"><details class="faq-item"><summary>When should I use a chmod-600 <code>EnvironmentFile=</code> instead of <code>LoadCredentialEncrypted=</code>?</summary><p>EnvironmentFile with 600 permissions is simple and works with almost any app that reads environment variables, but those variables can still leak to child processes or crash dumps. LoadCredentialEncrypted stores secrets encrypted at rest and exposes them only as read-only files in service memory while the unit runs.</p></details>
+<details class="faq-item"><summary>Does Ubuntu 24.04 LTS support <code>systemd-creds</code> and <code>LoadCredentialEncrypted=</code> out of the box?</summary><p>Yes. Ubuntu 24.04 LTS Noble Numbat ships with systemd 255.4, so systemd-creds (added in version 250) along with LoadCredential and LoadCredentialEncrypted are built in. You can confirm this on your server by running systemctl --version. When a cloud VPS lacks virtual TPM2, systemd automatically uses the root-only host key in /var/lib/systemd/credential.secret.</p></details>
+<details class="faq-item"><summary>What is the very first thing to do if an API key is accidentally pushed to GitHub?</summary><p>Your first step should be revoking the exposed key immediately in your provider dashboard, rather than trying to scrub Git history first. Any secret committed to a repository should be treated as compromised. Once revoked, generate a replacement key, deploy it to your VPS, and inspect provider logs for unauthorized usage.</p></details>
+<details class="faq-item"><summary>Is deleting the secret from the file and making a new commit enough to fix a leak?</summary><p>Deleting a key from a file and making a new commit does not erase the secret because earlier versions stay visible in Git history. That is why any committed credential must be revoked immediately at the provider, even after you add the file pattern to .gitignore to prevent future accidental commits.</p></details></div>
+<p>This changes quickly; check official sources for your installed version.</p>
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Continue to A4: coming soon</h2><p>Once your chosen setup passes its checks and the application test succeeds, continue to A4 to connect a domain and enable HTTPS through a reverse proxy. Keep secrets on the server rather than in public configuration or browser code.</p></div><a class="btn btn-lime" href="#en-s7">Review the checklist</a></div>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Checklist</p><h3>Secrets in place?</h3><p>Match your result against the 7-item final checklist before moving on to A4.</p><a class="btn btn-lime btn-block" href="#en-s7">Open the checklist</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>Beginner AI & Builder Tips</h3><p>This is part 3. Part 1 is live and part 2 is in preview; the next parts are in progress.</p><a class="more" href="../../blog/">See all articles →</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../blog/secure-your-first-vps/" tabindex="-1" aria-hidden="true"><img src="../../blog/secure-your-first-vps/2026-12-07-vps-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="../../blog/secure-your-first-vps/">Secure Your First VPS Before Using It for Production</a></h3><p><a class="more" href="../../blog/secure-your-first-vps/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../preview/deploy-app-on-vps-with-systemd/" tabindex="-1" aria-hidden="true"><img src="../../preview/deploy-app-on-vps-with-systemd/2026-12-08-a2-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="../../preview/deploy-app-on-vps-with-systemd/">Deploy Your First App on a VPS with systemd</a></h3><p><a class="more" href="../../preview/deploy-app-on-vps-with-systemd/">Read article →</a></p></div></article><article class="card soon"><div class="soon-media"><span>Coming soon</span></div><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3>Connect Your Domain and Enable HTTPS on a VPS</h3><p>In progress. Not published yet.</p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Preview · not indexed</span></div></footer>
+</div>
+<div lang="id" data-language="id" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="../../" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="../../#impact">Dampak</a><a href="../../#experience">Pengalaman</a><a href="../../#work">Karya</a><a href="../../blog/" aria-current="page">Blog</a><a href="../../#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="#id" data-l="id" hreflang="id" aria-current="true">ID</a><a href="#en" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../">Beranda</a><span aria-hidden="true">/</span><a href="../../blog/">Blog</a><span aria-hidden="true">/</span><span>Keamanan & Infrastruktur</span></nav>
+      <p class="kicker">Seri Tips Pemula AI & Builder · #3</p>
+      <h1>Simpan Secret dan Kunci API dengan Aman di VPS</h1>
+      <p class="lead">Cara aman simpan kunci API di VPS Ubuntu 24.04: bandingkan EnvironmentFile 600 vs systemd credentials terenkripsi, hindari bocor di Git, rotasi, dan limit.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="../../">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">8 Des 2026</time><span class="dot">·</span><span>10 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><img src="./2026-12-08-a3-hero-a-v1.png" width="1672" height="941" alt="Kunci berwarna amber terlihat di dalam brankas kaca hijau bergembok yang terpasang di sisi server." fetchpriority="high" /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">0. Pastikan layanan dari A2 berjalan dan cek versi systemd</a></li><li><a href="#id-s2">1. Jauhkan secret dari kode sumber dan Git</a></li><li><a href="#id-s3">2. Opsi 1: <code>EnvironmentFile=</code> dengan izin <code>600</code></a></li><li><a href="#id-s4">3. Opsi 2: credentials terenkripsi dengan systemd</a></li><li><a href="#id-s5">4. Rotasi berkala, respons kunci bocor, dan batas belanja</a></li><li><a href="#id-s6">5. Cara memeriksa keamanan secret dan daftar periksa akhir</a></li><li><a href="#id-s7">Daftar periksa akhir</a></li><li><a href="#id-s8">Batas dari temuan ini</a></li><li><a href="#id-s9">Sumber dan tanggal tinjauan</a></li><li><a href="#id-s10">Tanya jawab</a></li></ol></details>
+  <article class="prose">
+    <div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Jauhkan secret dari kode dan Git; commit hanya contoh berisi placeholder.</span></li><li><span>Jangan menulis nilai secret langsung di <code>Environment=</code> dalam unit.</span></li><li><span>Pilih <code>EnvironmentFile=</code> berizin <code>600</code> jika aplikasi hanya membaca environment variable.</span></li><li><span>Pilih <code>LoadCredentialEncrypted=</code> jika aplikasi bisa membaca berkas kredensial.</span></li><li><span>Jika kunci bocor, cabut dahulu; setelah itu ganti dan bersihkan jejaknya.</span></li><li><span>Atur izin minimal, pemisahan lingkungan, notifikasi, dan batas belanja yang tersedia.</span></li></ol></div>
+    <p>Sebelum aplikasi A2 dibuka ke domain publik di A4, rapikan tempat menyimpan kunci API, token webhook, dan password database. Kamu akan memilih salah satu cara penyimpanan, lalu menyiapkan rotasi, pencabutan kunci, dan pengendalian pemakaian.</p>
+<h2 id="id-s1">0. Pastikan layanan dari A2 berjalan dan cek versi systemd</h2>
+<p>Lanjutkan dari <code>app.service</code>, akun layanan <code>app</code>, dan user sudo <code>username</code> di A2. Ubuntu 24.04 LTS membawa systemd 255.4. Fitur <code>systemd-creds</code> tersedia sejak versi 250 dan <code>has-tpm2</code> sejak versi 251. Cek dukungan di server sebelum memilih cara penyimpanan.</p>
+<p><em>Perintah belum diuji di VPS sungguhan; diverifikasi ke dokumentasi resmi per 8 Des 2026</em></p>
+<h3>0.1 — Cek layanan, versi, dan TPM2</h3>
+<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<pre><code>systemctl is-active app.service
+systemctl --version | head -n 1
+sudo systemd-creds has-tpm2 || true</code></pre>
+<p><strong>Tanda berhasil:</strong> Harapkan <code>active</code>, <code>systemd 255 (255.4-...)</code>, lalu status TPM2 seperti <code>yes</code>, <code>partial</code>, atau <code>no</code>. <code>no</code> bukan kegagalan enkripsi: kunci host dapat dipakai. <code>|| true</code> membuat perintah akhir tetap berhasil, jadi baca hasilnya; jangan menganggap kode keluar membuktikan TPM2 tersedia. Jika layanan belum aktif, selesaikan pemeriksaan A2.</p>
+<h2 id="id-s2">1. Jauhkan secret dari kode sumber dan Git</h2>
+<p>File <code>.env</code> dan kunci di dalam kode bisa ikut masuk commit tanpa sengaja. Pisahkan secret dari kode, lalu periksa apa yang dilacak Git sebelum commit. <code>.gitignore</code> membantu untuk berkas yang belum dilacak; aturan itu tidak menghapus riwayat.</p>
+<h3>1.1 — Tambahkan pola secret ke <code>.gitignore</code></h3>
+<p class="where"><strong>Konfigurasi repositori (.gitignore) — bukan perintah shell</strong></p>
+<pre><code># Local secrets and credentials — never commit
+.env
+.env.*
+!.env.example
+*.cred
+*.key
+*.pem</code></pre>
+<p><strong>Tanda berhasil:</strong> Simpan pola ini di <code>.gitignore</code>. <code>.env.example</code> dikecualikan agar contoh tanpa nilai asli tetap bisa dilacak. Periksa hasilnya di langkah berikutnya.</p>
+<h3>1.2 — Buat contoh dan periksa Git</h3>
+<p class="where"><strong>Laptop — akun lokal kamu (di folder repositori Git)</strong></p>
+<pre><code>printf 'API_KEY=REPLACE_WITH_YOUR_KEY\n' &gt; .env.example
+git check-ignore -v .env
+git status --short</code></pre>
+<p><strong>Tanda berhasil:</strong> <code>git check-ignore -v .env</code> menunjukkan pola yang cocok. Pada proyek bersih, perubahan tutorial ini hanya memuat <code>.gitignore</code> dan <code>.env.example</code>; perubahan lain perlu kamu periksa. Jika <code>.env</code> sudah dilacak atau pernah berisi kunci yang ter-commit, cabut kunci terlebih dahulu, lalu bersihkan pelacakan dan riwayat sesuai prosedur insiden.</p>
+<h2 id="id-s3">2. Opsi 1: <code>EnvironmentFile=</code> dengan izin <code>600</code></h2>
+<p>Pilih opsi ini jika aplikasi hanya menerima environment variable. Simpan nilainya di luar kode, dalam berkas <code>root:root</code> berizin <code>600</code>. Service manager membaca berkas sebelum menjalankan proses <code>User=app</code>, sehingga akun <code>app</code> tidak perlu bisa membuka berkas sumbernya. Jangan menaruh nilai secret langsung di <code>Environment=</code> dalam unit.</p>
+<h3>2.1 — Buat direktori dan buka berkas secret</h3>
+<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<pre><code>sudo install -d -m 700 -o root -g root /etc/app
+sudo install -m 600 -o root -g root /dev/null /etc/app/app.env
+sudo nano /etc/app/app.env</code></pre>
+<p><strong>Tanda berhasil:</strong> Direktori <code>/etc/app</code> harus berizin <code>700</code> dan berkas <code>/etc/app/app.env</code> berizin <code>600</code>, keduanya milik <code>root:root</code>. Masukkan nilai asli lewat editor, bukan argumen perintah. Perintah <code>install</code> ini untuk penyiapan awal; jangan menjalankannya ulang saat rotasi karena berkas tujuan akan diganti.</p>
+<h3>2.2 — Isi berkas <code>/etc/app/app.env</code></h3>
+<p class="where"><strong>Konfigurasi berkas secret (/etc/app/app.env) — bukan perintah shell</strong></p>
+<pre><code>API_KEY=REPLACE_WITH_YOUR_KEY</code></pre>
+<p><strong>Tanda berhasil:</strong> Ganti <code>REPLACE_WITH_YOUR_KEY</code> lewat editor di VPS. Placeholder ini bukan kunci yang dapat dipakai. Simpan tanpa mencetak isi berkas ke terminal atau log.</p>
+<h3>2.3 — Hubungkan berkas lewat drop-in</h3>
+<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<pre><code>sudo mkdir -p /etc/systemd/system/app.service.d
+sudo tee /etc/systemd/system/app.service.d/10-env.conf &gt; /dev/null &lt;&lt;'EOF'
+[Service]
+EnvironmentFile=/etc/app/app.env
+EOF
+sudo systemctl daemon-reload
+sudo systemctl restart app.service</code></pre>
+<p><strong>Tanda berhasil:</strong> Layanan kembali aktif dan properti <code>EnvironmentFiles</code> mengarah ke <code>/etc/app/app.env</code>. Jika restart gagal, baca error layanan tanpa membagikan nilai secret. Nilai environment tetap dapat diwariskan ke proses anak, dibaca oleh proses dengan UID yang sama, atau bocor lewat crash dump maupun debug log. Izin <code>600</code> bukan enkripsi.</p>
+<h2 id="id-s4">3. Opsi 2: credentials terenkripsi dengan systemd</h2>
+<p>Pilih opsi ini jika aplikasi bisa membaca secret dari berkas. systemd credentials mengenkripsi data di disk dengan AES256-GCM dan menyediakannya saat layanan berjalan lewat <code>$CREDENTIALS_DIRECTORY</code>. Berkas runtime bersifat read-only; memori non-swappable dipakai bila didukung. Nilai secret tidak perlu menjadi environment variable.</p>
+<h3>3.1 — Enkripsi tanpa menulis kunci di riwayat shell</h3>
+<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<pre><code>sudo install -d -m 700 -o root -g root /etc/credstore.encrypted
+sudo bash -c 'systemd-ask-password -n | systemd-creds encrypt --name=api-key - /etc/credstore.encrypted/api-key'</code></pre>
+<p><strong>Tanda berhasil:</strong> Prompt menerima kunci secara tersembunyi. Berkas terenkripsi muncul di <code>/etc/credstore.encrypted/api-key</code> dengan pemilik <code>root:root</code>; jangan membukanya untuk membuktikan nilainya. Tanpa TPM2, perlindungan bergantung pada kunci host <code>/var/lib/systemd/credential.secret</code>. Lindungi backup kunci host secara terpisah dari salinan kredensial.</p>
+<h3>3.2 — Tambahkan kredensial ke layanan</h3>
+<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<pre><code>sudo mkdir -p /etc/systemd/system/app.service.d
+sudo tee /etc/systemd/system/app.service.d/20-credentials.conf &gt; /dev/null &lt;&lt;'EOF'
+[Service]
+LoadCredentialEncrypted=api-key:/etc/credstore.encrypted/api-key
+EOF
+sudo systemctl daemon-reload
+sudo systemctl restart app.service</code></pre>
+<p><strong>Tanda berhasil:</strong> Layanan aktif tanpa <code>EXIT_CREDENTIALS</code> atau kode 243 di journal. Jika gagal, periksa ID <code>api-key</code>, jalur berkas, dan ketersediaan kunci dekripsi. Jika kamu beralih penuh dari opsi 1, hapus drop-in <code>10-env.conf</code> dan berkas <code>app.env</code> setelah memastikan aplikasi mendukung opsi 2, lalu muat ulang konfigurasi dan restart.</p>
+<h3>3.3 — Baca berkas dari aplikasi</h3>
+<p class="where"><strong>Potongan kode aplikasi (Python 3) — bukan perintah shell</strong></p>
+<pre><code>import os
+from pathlib import Path
+
+def read_secret(name: str) -&gt; str:
+    cred_dir = os.environ.get("CREDENTIALS_DIRECTORY")
+    if not cred_dir:
+        raise RuntimeError("CREDENTIALS_DIRECTORY is not set")
+    return (Path(cred_dir) / name).read_text(encoding="utf-8").strip()
+
+# Example usage in the application:
+# api_key = read_secret("api-key")  # Never print(api_key) to logs!</code></pre>
+<p><strong>Tanda berhasil:</strong> Potongan ini mendefinisikan pembaca secret tanpa mencetak nilainya. Sambungkan pemanggilannya ke kode aplikasi yang membutuhkan API. Contoh web A2 belum memakai API, jadi penambahan drop-in saja tidak membuktikan autentikasi berhasil. Uji permintaan yang memang menggunakan kunci, tanpa mencatat kuncinya.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Aspek</th><th><code>EnvironmentFile=</code> (<code>600</code>)</th><th><code>LoadCredentialEncrypted=</code></th></tr></thead><tbody><tr><td>Di disk</td><td>Teks biasa, dibatasi izin</td><td>Terenkripsi dan terautentikasi AES256-GCM</td></tr><tr><td>Dibaca aplikasi</td><td>Environment variable</td><td>Berkas read-only di <code>$CREDENTIALS_DIRECTORY</code></td></tr><tr><td>Pewarisan nilai ke proses anak</td><td>Ya</td><td>Tidak melalui environment variable</td></tr><tr><td>Cocok untuk</td><td>Aplikasi yang hanya membaca env var</td><td>Aplikasi yang bisa membaca berkas secret</td></tr></tbody></table></div>
+<figure class="inline-fig"><img src="./2026-12-08-a3-isi-1-env-vs-creds-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Amplop bergembok berada di samping brankas berlapis kaca yang menyimpan kunci hijau dan terhubung ke kubus aplikasi." /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+<h2 id="id-s5">4. Rotasi berkala, respons kunci bocor, dan batas belanja</h2>
+<p>Secret yang disimpan rapi tetap membutuhkan prosedur pergantian dan respons insiden. Bedakan rotasi rutin, ketika kunci lama belum bocor, dari pencabutan darurat ketika kunci sudah terpapar.</p>
+<h3>4.1 — Rotasi rutin</h3>
+<p class="where"><strong>Dashboard penyedia — akun pengelola API; VPS — sebagai user sudo (username)</strong></p>
+<ol><li>Buat kunci baru dengan izin minimal; biarkan kunci lama aktif selama transisi.</li><li>Perbarui berkas secret atau enkripsi kunci baru sesuai opsi yang kamu pakai.</li><li>Restart layanan agar proses membaca nilai baru.</li><li>Uji operasi aplikasi yang memakai kunci baru.</li><li>Cabut kunci lama setelah hasilnya benar.</li></ol>
+<p><strong>Tanda berhasil:</strong> aplikasi memakai kunci baru dan kunci lama sudah dicabut. Rotasi bertahap mengurangi gangguan autentikasi; restart satu proses tidak menjamin layanan tanpa downtime.</p>
+<h3>4.2 — Jika kunci bocor</h3>
+<p class="where"><strong>Dashboard penyedia — akun pengelola API; VPS dan repositori — akun pengelola masing-masing</strong></p>
+<ol><li>Cabut kunci yang bocor segera, sebelum membersihkan file atau commit.</li><li>Buat pengganti berizin minimal, pasang, lalu restart layanan.</li><li>Bersihkan nilai dari konfigurasi, log, dan Git. Jika perlu menulis ulang riwayat, koordinasikan perubahan tautan commit dan sinkronisasi rekan kerja.</li><li>Audit log pemakaian penyedia selama jendela kebocoran.</li></ol>
+<p><strong>Tanda berhasil:</strong> kunci lama tidak berlaku, pengganti bekerja, dan pemakaian mencurigakan sudah ditinjau. Commit baru yang menghapus kunci tidak menghapus nilai di riwayat.</p>
+<h3>4.3 — Batasi dampak pemakaian</h3>
+<p class="where"><strong>Dashboard penyedia — akun pengelola API/cloud</strong></p>
+<p>Aktifkan batas belanja yang benar-benar didukung, notifikasi pemakaian, dan izin minimal. Pisahkan kunci produksi dari eksperimen laptop dan lingkungan uji. Periksa apakah pengaturan merupakan batas keras atau hanya notifikasi; notifikasi sendiri tidak menghentikan pemakaian.</p>
+<p><strong>Tanda berhasil:</strong> kamu memahami perilaku pengendalian yang tersedia dan menyimpan prosedur pencabutan. Ketersediaan serta aturan penyedia perlu dicek; naskah ini tidak menjanjikan semua penyedia menawarkan batas keras.</p>
+<figure class="inline-fig"><img src="./2026-12-08-a3-isi-2-rotasi-cabut-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Kunci hijau mengarah ke brankas terbuka, sementara kunci lama berwarna amber berada di wadah terpisah di samping pengukur batas pemakaian." /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+<h2 id="id-s6">5. Cara memeriksa keamanan secret dan daftar periksa akhir</h2>
+<p>Periksa izin, konfigurasi efektif, log, dan pelacakan Git tanpa menampilkan nilai secret. Jalankan pemeriksaan sesuai opsi yang kamu pilih. Hasil layanan <code>active</code> saja belum membuktikan aplikasi berhasil memakai kunci.</p>
+<h3>5.1 — Cek izin dan konfigurasi efektif</h3>
+<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<pre><code>sudo stat -c '%a %U:%G %n' /etc/app /etc/app/app.env /etc/credstore.encrypted /etc/credstore.encrypted/api-key 2&gt;/dev/null || true
+systemctl show -p EnvironmentFiles -p LoadCredentialEncrypted app.service</code></pre>
+<p><strong>Tanda berhasil:</strong> Direktori yang dipakai berizin <code>700</code>, milik <code>root:root</code>; berkas <code>.env</code> berizin <code>600</code>. Kredensial terenkripsi berada di direktori root-only. Properti systemd menampilkan jalur atau ID, bukan nilai secret. Perintah menyembunyikan error jalur yang tidak ada: keluaran kosong bukan bukti berhasil. Cocokkan dengan opsi yang benar-benar kamu pasang.</p>
+<h3>5.2 — Cek akses langsung dan log</h3>
+<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<pre><code>sudo -u app test -r /etc/app/app.env &amp;&amp; echo "PERLU PERBAIKAN: app bisa membaca file .env" || echo "AMAN: akses baca langsung ditolak"
+sudo journalctl -u app.service -n 30 --no-pager</code></pre>
+<p><strong>Tanda berhasil:</strong> Untuk opsi 1, harapkan <code>AMAN: akses baca langsung ditolak</code> setelah memastikan berkas ada di langkah 5.1. Pesan itu juga bisa muncul jika berkas tidak ada. Periksa log secara lokal; jangan bagikan log sebelum memastikan nilainya bersih dari secret. Jika ada kunci tercetak, ikuti respons insiden di langkah 4.</p>
+<h3>5.3 — Periksa nama berkas yang dilacak Git</h3>
+<p class="where"><strong>Laptop — akun lokal kamu (di folder repositori Git)</strong></p>
+<pre><code>git ls-files | grep -E '(^|/)\.env($|\.)|\.cred$|\.key$|\.pem$' | grep -v '\.env\.example$' || echo "AMAN: tidak ada berkas secret terlacak Git"</code></pre>
+<p><strong>Tanda berhasil:</strong> Harapkan <code>AMAN: tidak ada berkas secret terlacak Git</code>. Jika nama berkas muncul, selidiki dan cabut kunci yang terpapar sebelum membersihkan Git. Pemeriksaan ini hanya mencari pola nama berkas; hasil bersih tidak membuktikan isi kode atau riwayat bebas secret. Secret scanning menjadi lapisan tambahan.</p>
+<figure class="inline-fig"><img src="./2026-12-08-a3-isi-3-cek-kebersihan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Tiga lencana centang hijau menandai ikon cabang repositori, berkas bergembok, dan gulungan log." /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+<h2 id="id-s7">Daftar periksa akhir</h2>
+<ul><li>☐ <code>.gitignore</code> memuat pola secret dan pengecualian <code>.env.example</code>; berkas yang dilacak sudah diperiksa.</li><li>☐ Tidak ada nilai secret di <code>Environment=</code> pada unit.</li><li>☐ Satu opsi terpasang untuk kunci yang sama: <code>EnvironmentFile=</code> berizin <code>600</code>, atau <code>LoadCredentialEncrypted=</code>.</li><li>☐ <code>app.service</code> aktif dan log yang ditinjau tidak menampilkan secret.</li><li>☐ Operasi aplikasi yang memakai kunci berhasil diuji oleh kamu.</li><li>☐ Izin minimal, pemisahan lingkungan, notifikasi, dan batas yang tersedia sudah diperiksa.</li><li>☐ Prosedur rotasi dan pencabutan cepat tersimpan.</li></ul>
+<h2 id="id-s8">Batas dari temuan ini</h2>
+<p>Perintah belum diuji di VPS sungguhan; diverifikasi ke dokumentasi resmi per 8 Des 2026. Hasil di atas adalah tanda yang perlu kamu periksa, bukan laporan pengujian langsung.</p>
+<p>Ubuntu Manpages untuk Noble tidak merespons saat riset. Kecocokan versi diperiksa melalui catatan rilis Ubuntu, changelog paket, dan manual systemd 255.</p>
+<p>Tanpa TPM2, enkripsi bergantung pada kunci host. Akses root atau salinan disk lengkap beserta <code>/var/lib/systemd/credential.secret</code> dapat memungkinkan dekripsi. Kredensial runtime juga perlu dibaca aplikasi; enkripsi di disk tidak mengatasi kode aplikasi yang sudah disusupi.</p>
+<p>Izin <code>600</code> membatasi akses ke berkas, tetapi nilai dari <code>EnvironmentFile=</code> tetap menjadi environment proses. Jangan mencetak nilai secret untuk memeriksa apakah konfigurasi bekerja.</p>
+<p>Panduan ini untuk satu VPS atau proyek awal. Tim besar dan banyak server membutuhkan pertimbangan secrets manager terpusat, audit, dan rotasi otomatis. Tidak ada angka harga atau janji batas belanja universal. Aturan penyedia cepat berubah, cek sumber resmi.</p>
+<h2 id="id-s9">Sumber dan tanggal tinjauan</h2>
+<p>Semua sumber resmi di bawah diperiksa pada 8 Des 2026; tanggal terbit yang tidak tercantum tidak ditebak.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Sumber</th><th>Tanggal terbit/pembaruan</th><th>Tanggal pemeriksaan</th></tr></thead><tbody><tr><td>S1 — System and Service Credentials — systemd.io — <a href="https://systemd.io/CREDENTIALS/" rel="noopener">S1</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S2 — systemd.exec(5) — freedesktop.org, systemd 255 — <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.exec.html" rel="noopener">S2</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S3 — systemd.exec(5) — freedesktop.org, systemd 262 — <a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html" rel="noopener">S3</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S4 — systemd-creds(1) — freedesktop.org, systemd 255 — <a href="https://www.freedesktop.org/software/systemd/man/255/systemd-creds.html" rel="noopener">S4</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S5 — systemd-creds(1) — freedesktop.org, systemd 262 — <a href="https://www.freedesktop.org/software/systemd/man/latest/systemd-creds.html" rel="noopener">S5</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S6 — systemd.unit(5) — freedesktop.org, systemd 262 — <a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html" rel="noopener">S6</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S7 — systemctl(1), journalctl(1) — freedesktop.org, systemd 262 — <a href="https://www.freedesktop.org/software/systemd/man/latest/systemctl.html" rel="noopener">S7.1</a> · <a href="https://www.freedesktop.org/software/systemd/man/latest/journalctl.html" rel="noopener">S7.2</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S8 — OWASP Secrets Management Cheat Sheet — <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" rel="noopener">S8</a></td><td>Copyright 2026; tanggal edit tidak tercantum</td><td>8 Des 2026</td></tr><tr><td>S9 — Ubuntu 24.04 LTS (Noble Numbat) Release Notes — Ubuntu Discourse — <a href="https://discourse.ubuntu.com/t/ubuntu-24-04-lts-noble-numbat-release-notes/39890" rel="noopener">S9</a></td><td>11 Apr 2024</td><td>8 Des 2026</td></tr><tr><td>S10 — Ubuntu Changelogs — systemd — <a href="https://changelogs.ubuntu.com/changelogs/pool/main/s/systemd/" rel="noopener">S10</a></td><td>Pembaruan paket 255.4-1ubuntu8.19: 6 Nov 2026</td><td>8 Des 2026</td></tr><tr><td>S11 — Ubuntu Server Documentation — Security suggestions; User management — <a href="https://documentation.ubuntu.com/server/explanation/security/security_suggestions/" rel="noopener">S11.1</a> · <a href="https://documentation.ubuntu.com/server/how-to/security/user-management/" rel="noopener">S11.2</a></td><td>Copyright 2026; tanggal edit tidak tercantum</td><td>8 Des 2026</td></tr><tr><td>S12 — gitignore(5) — Git Official Documentation — <a href="https://git-scm.com/docs/gitignore" rel="noopener">S12</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S13 — chmod(1) — Linux man-pages, man7.org — <a href="https://man7.org/linux/man-pages/man1/chmod.1.html" rel="noopener">S13</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S14 — About secret scanning — GitHub Docs — <a href="https://docs.github.com/en/code-security/secret-scanning/about-secret-scanning" rel="noopener">S14</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S15 — systemd-creds(1), systemd.exec(5) — Ubuntu Manpages, Noble — <a href="https://manpages.ubuntu.com/manpages/noble/man1/systemd-creds.1.html" rel="noopener">S15.1</a> · <a href="https://manpages.ubuntu.com/manpages/noble/man5/systemd.exec.5.html" rel="noopener">S15.2</a></td><td>Tidak tersedia; halaman timeout</td><td>8 Des 2026 — rujukan tambahan; tidak terbaca; bukan dasar klaim tunggal</td></tr></tbody></table></div>
+<h2 id="id-s10">Tanya jawab</h2>
+<div class="faq-list"><details class="faq-item"><summary>Kapan sebaiknya memakai <code>EnvironmentFile=</code> berizin 600 dibanding <code>LoadCredentialEncrypted=</code>?</summary><p>EnvironmentFile dengan izin 600 mudah dipakai oleh hampir semua aplikasi yang membaca variabel environment, tetapi variabel tersebut tetap bisa diwariskan ke proses anak atau terbaca lewat crash dump. Sementara LoadCredentialEncrypted menyimpan rahasia terenkripsi di disk dan membukanya hanya sebagai file read-only di memori layanan saat aplikasi aktif.</p></details>
+<details class="faq-item"><summary>Apakah Ubuntu 24.04 LTS sudah mendukung <code>systemd-creds</code> dan <code>LoadCredentialEncrypted=</code> secara bawaan?</summary><p>Ya. Ubuntu 24.04 LTS Noble Numbat membawa systemd versi 255.4, sehingga alat systemd-creds (hadir sejak versi 250) serta direktif LoadCredential dan LoadCredentialEncrypted sudah tersedia bawaan. Kamu bisa memastikannya di server lewat perintah systemctl --version. Jika VPS tidak punya TPM2 virtual, systemd otomatis memakai kunci host /var/lib/systemd/credential.secret.</p></details>
+<details class="faq-item"><summary>Apa langkah pertama yang wajib dilakukan jika kunci API terlanjur bocor ke GitHub?</summary><p>Langkah pertama yang harus dilakukan adalah segera mencabut atau revoke kunci yang bocor di dashboard penyedia layanan, bukan menghapus commit Git lebih dulu. Kunci yang pernah masuk repositori publik harus dianggap sudah diketahui pihak luar. Setelah dicabut, buat kunci baru, pasang di VPS, lalu periksa log penggunaan untuk mendeteksi pemakaian tidak sah.</p></details>
+<details class="faq-item"><summary>Apakah menghapus kunci dari file lalu melakukan commit baru sudah cukup mengamankan kunci yang bocor?</summary><p>Menghapus baris kunci dari file dan membuat commit baru tidak menghilangkan rahasia tersebut karena isi lama tetap tersimpan di riwayat Git. Itulah sebabnya rahasia yang terlanjur di-commit harus segera dicabut di sisi penyedia, meskipun kamu juga menambahkan file tersebut ke .gitignore untuk mencegah kebocoran terulang pada commit berikutnya.</p></details></div>
+<p>Informasi ini cepat berubah; cek sumber resmi untuk versi yang terpasang.</p>
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke A4: segera hadir</h2><p>Jika pemeriksaan opsi pilihanmu dan pengujian aplikasi berhasil, lanjutkan ke A4 untuk menghubungkan domain serta mengaktifkan HTTPS melalui reverse proxy. Secret tetap berada di server; jangan membawanya ke konfigurasi publik atau kode browser.</p></div><a class="btn btn-lime" href="#id-s7">Cek daftar periksa</a></div>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Checklist</p><h3>Secret sudah aman?</h3><p>Cocokkan hasilmu dengan daftar periksa akhir 7 butir sebelum lanjut ke A4.</p><a class="btn btn-lime btn-block" href="#id-s7">Buka checklist</a></div>
+    <div class="side-card"><p class="kicker">// Seri</p><h3>Tips Pemula AI & Builder</h3><p>Ini bagian 3. Bagian 1 sudah terbit dan bagian 2 masih pratinjau; bagian berikutnya sedang disiapkan.</p><a class="more" href="../../blog/">Lihat semua artikel →</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../blog/secure-your-first-vps/" tabindex="-1" aria-hidden="true"><img src="../../blog/secure-your-first-vps/2026-12-07-vps-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="../../blog/secure-your-first-vps/">Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi</a></h3><p><a class="more" href="../../blog/secure-your-first-vps/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../preview/deploy-app-on-vps-with-systemd/" tabindex="-1" aria-hidden="true"><img src="../../preview/deploy-app-on-vps-with-systemd/2026-12-08-a2-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="../../preview/deploy-app-on-vps-with-systemd/">Deploy Aplikasi Pertamamu di VPS dengan systemd</a></h3><p><a class="more" href="../../preview/deploy-app-on-vps-with-systemd/">Baca artikel →</a></p></div></article><article class="card soon"><div class="soon-media"><span>Segera hadir</span></div><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3>Hubungkan Domain dan Aktifkan HTTPS di VPS</h3><p>Sedang disiapkan. Belum terbit.</p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script>(function(){
+const config={"titles":{"en":"Store Secrets and API Keys Safely on a VPS","id":"Simpan Secret dan Kunci API dengan Aman di VPS"},"descriptions":{"en":"Store API keys safely on an Ubuntu 24.04 VPS: compare EnvironmentFile 600 vs encrypted systemd credentials, keep secrets out of Git, rotate keys, set caps.","id":"Cara aman simpan kunci API di VPS Ubuntu 24.04: bandingkan EnvironmentFile 600 vs systemd credentials terenkripsi, hindari bocor di Git, rotasi, dan limit."},"faq":{"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"When should I use a chmod-600 EnvironmentFile= instead of LoadCredentialEncrypted=?","acceptedAnswer":{"@type":"Answer","text":"EnvironmentFile with 600 permissions is simple and works with almost any app that reads environment variables, but those variables can still leak to child processes or crash dumps. LoadCredentialEncrypted stores secrets encrypted at rest and exposes them only as read-only files in service memory while the unit runs."}},{"@type":"Question","name":"Does Ubuntu 24.04 LTS support systemd-creds and LoadCredentialEncrypted= out of the box?","acceptedAnswer":{"@type":"Answer","text":"Yes. Ubuntu 24.04 LTS Noble Numbat ships with systemd 255.4, so systemd-creds (added in version 250) along with LoadCredential and LoadCredentialEncrypted are built in. You can confirm this on your server by running systemctl --version. When a cloud VPS lacks virtual TPM2, systemd automatically uses the root-only host key in /var/lib/systemd/credential.secret."}},{"@type":"Question","name":"What is the very first thing to do if an API key is accidentally pushed to GitHub?","acceptedAnswer":{"@type":"Answer","text":"Your first step should be revoking the exposed key immediately in your provider dashboard, rather than trying to scrub Git history first. Any secret committed to a repository should be treated as compromised. Once revoked, generate a replacement key, deploy it to your VPS, and inspect provider logs for unauthorized usage."}},{"@type":"Question","name":"Is deleting the secret from the file and making a new commit enough to fix a leak?","acceptedAnswer":{"@type":"Answer","text":"Deleting a key from a file and making a new commit does not erase the secret because earlier versions stay visible in Git history. That is why any committed credential must be revoked immediately at the provider, even after you add the file pattern to .gitignore to prevent future accidental commits."}}]},"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Kapan sebaiknya memakai EnvironmentFile= berizin 600 dibanding LoadCredentialEncrypted=?","acceptedAnswer":{"@type":"Answer","text":"EnvironmentFile dengan izin 600 mudah dipakai oleh hampir semua aplikasi yang membaca variabel environment, tetapi variabel tersebut tetap bisa diwariskan ke proses anak atau terbaca lewat crash dump. Sementara LoadCredentialEncrypted menyimpan rahasia terenkripsi di disk dan membukanya hanya sebagai file read-only di memori layanan saat aplikasi aktif."}},{"@type":"Question","name":"Apakah Ubuntu 24.04 LTS sudah mendukung systemd-creds dan LoadCredentialEncrypted= secara bawaan?","acceptedAnswer":{"@type":"Answer","text":"Ya. Ubuntu 24.04 LTS Noble Numbat membawa systemd versi 255.4, sehingga alat systemd-creds (hadir sejak versi 250) serta direktif LoadCredential dan LoadCredentialEncrypted sudah tersedia bawaan. Kamu bisa memastikannya di server lewat perintah systemctl --version. Jika VPS tidak punya TPM2 virtual, systemd otomatis memakai kunci host /var/lib/systemd/credential.secret."}},{"@type":"Question","name":"Apa langkah pertama yang wajib dilakukan jika kunci API terlanjur bocor ke GitHub?","acceptedAnswer":{"@type":"Answer","text":"Langkah pertama yang harus dilakukan adalah segera mencabut atau revoke kunci yang bocor di dashboard penyedia layanan, bukan menghapus commit Git lebih dulu. Kunci yang pernah masuk repositori publik harus dianggap sudah diketahui pihak luar. Setelah dicabut, buat kunci baru, pasang di VPS, lalu periksa log penggunaan untuk mendeteksi pemakaian tidak sah."}},{"@type":"Question","name":"Apakah menghapus kunci dari file lalu melakukan commit baru sudah cukup mengamankan kunci yang bocor?","acceptedAnswer":{"@type":"Answer","text":"Menghapus baris kunci dari file dan membuat commit baru tidak menghilangkan rahasia tersebut karena isi lama tetap tersimpan di riwayat Git. Itulah sebabnya rahasia yang terlanjur di-commit harus segera dicabut di sisi penyedia, meskipun kamu juga menambahkan file tersebut ke .gitignore untuk mencegah kebocoran terulang pada commit berikutnya."}}]}}};
+function setLang(l){
+ l=l==='id'?'id':'en';
+ document.documentElement.lang=l;
+ document.querySelectorAll('[data-language]').forEach(function(e){e.hidden=e.dataset.language!==l;});
+ document.querySelectorAll('[data-l]').forEach(function(a){a.setAttribute('aria-current',String(a.dataset.l===l));});
+ document.title=config.titles[l];
+ document.querySelector('meta[name="description"]').content=config.descriptions[l];
+ ['og:title','twitter:title','og:description','twitter:description'].forEach(function(key){document.querySelector('meta['+(key.startsWith('og:')?'property':'name')+'="'+key+'"]').content=key.endsWith('title')?config.titles[l]:config.descriptions[l];});
+ document.querySelector('meta[property="og:locale"]').content=l==='en'?'en_US':'id_ID';
+ document.querySelector('meta[property="og:locale:alternate"]').content=l==='en'?'id_ID':'en_US';
+ const node=document.getElementById('structured-data'),data=JSON.parse(node.textContent);
+ data['@graph']=data['@graph'].map(function(x){return x['@type']==='FAQPage'?config.faq[l]:x;});node.textContent=JSON.stringify(data);
+ try{localStorage.setItem('fw-lang',l);}catch(e){}
+}
+window.setLang=setLang;
+function fromLocation(){let saved='en';try{saved=localStorage.getItem('fw-lang')||'en';}catch(e){}setLang(location.hash==='#id'?'id':location.hash==='#en'?'en':saved);}
+document.querySelectorAll('[data-l]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();const l=a.dataset.l;history.replaceState(null,'',location.pathname+location.search+'#'+l);setLang(l);});});
+window.addEventListener('hashchange',fromLocation);fromLocation();
+})();</script>
+<script>(function(){
+function u(){return location.href.split('#')[0];}
+document.querySelectorAll('[data-share]').forEach(function(a){
+ a.addEventListener('click',function(e){var k=a.dataset.share,url=encodeURIComponent(u()),t=encodeURIComponent(document.title);
+  if(k==='copy'){e.preventDefault();var s=a.closest('.side-card').querySelector('.share-status');(navigator.clipboard?navigator.clipboard.writeText(u()):Promise.reject()).then(function(){s.textContent=a.dataset.done;},function(){s.textContent=u();});return;}
+  a.href=k==='wa'?'https://wa.me/?text='+t+'%20'+url:k==='li'?'https://www.linkedin.com/sharing/share-offsite/?url='+url:'https://x.com/intent/post?url='+url+'&text='+t;});});
+var mq=window.matchMedia('(max-width: 900px)');function tocMode(){document.querySelectorAll('details.toc').forEach(function(d){d.open=!mq.matches;});}
+tocMode();mq.addEventListener&&mq.addEventListener('change',tocMode);
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){if(mq.matches)a.closest('details').open=false;});});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.id;document.querySelectorAll('.toc a').forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});}});},{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('.prose h2[id]').forEach(function(h){io.observe(h);});}
+var LL={id:{c:'Salin',d:'Tersalin',f:'Gagal menyalin',a:'Salin perintah'},en:{c:'Copy',d:'Copied!',f:'Copy failed',a:'Copy command'}},cnt={};
+function cleanCode(t){return t.replace(/\r/g,'').split('\n').map(function(x){return x.replace(/[ \t ]+$/,'');}).join('\n').replace(/^\n+|\n+$/g,'');}
+function fallback(t){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);return ok;}
+function copyText(t){if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).catch(function(){if(!fallback(t))throw new Error('x');});}return new Promise(function(ok,no){fallback(t)?ok():no(new Error('x'));});}
+document.querySelectorAll('.prose pre').forEach(function(pre){var code=pre.querySelector('code')||pre;var box=pre.closest('[data-language]');var lg=((box&&box.dataset.language)||document.documentElement.lang||'en').slice(0,2)==='id'?'id':'en';var L=LL[lg];cnt[lg]=(cnt[lg]||0)+1;var i=cnt[lg]-1;
+ var w=document.createElement('div');w.className='code-block';pre.parentNode.insertBefore(w,pre);w.appendChild(pre);
+ var b=document.createElement('button');b.type='button';b.className='copy-btn';b.textContent=L.c;b.setAttribute('aria-label',L.a+' '+(i+1));
+ var live=document.createElement('span');live.className='sr-only';live.setAttribute('aria-live','polite');
+ var tm;b.addEventListener('click',function(){copyText(cleanCode(code.textContent)).then(function(){b.textContent=L.d;b.classList.add('done');live.textContent=L.d;},function(){b.textContent=L.f;live.textContent=L.f;}).then(function(){clearTimeout(tm);tm=setTimeout(function(){b.textContent=L.c;b.classList.remove('done');live.textContent='';},2000);});});
+ w.appendChild(b);w.appendChild(live);});
+})();</script>
+</body></html>
