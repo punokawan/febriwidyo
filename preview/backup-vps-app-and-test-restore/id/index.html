@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<title>Backup Aplikasi VPS dan Uji Pemulihannya</title>
+<meta name="description" content="Siapkan backup terenkripsi aplikasi VPS Ubuntu 24.04 dengan Restic dan systemd timer, kirim salinan off-site, lalu uji pemulihan ke folder sementara aman." />
+<link rel="icon" href="../favicon-green.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../blog-v3.css" />
+<style>.prose .tbl-wrap{overflow-x:auto;margin:14px 0 24px}.prose .tbl-wrap table{margin:0;min-width:520px}.prose table.tbl td:last-child,.prose table.tbl th:last-child{text-align:left;width:auto}</style>
+<!-- Saat terbit: canonical, hreflang, og:url, og:image (absolut) diisi dengan alamat final. Pratinjau sengaja tanpa alamat absolut. -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Backup Aplikasi VPS dan Uji Pemulihannya" />
+<meta property="og:description" content="Siapkan backup terenkripsi aplikasi VPS Ubuntu 24.04 dengan Restic dan systemd timer, kirim salinan off-site, lalu uji pemulihan ke folder sementara aman." />
+<meta property="og:image:alt" content="Server krem terhubung ke kapsul cadangan bergembok, dengan panah hijau yang mengarah ke kubus uji." />
+<meta property="og:locale" content="id_ID" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Backup Aplikasi VPS dan Uji Pemulihannya" />
+<meta name="twitter:description" content="Siapkan backup terenkripsi aplikasi VPS Ubuntu 24.04 dengan Restic dan systemd timer, kirim salinan off-site, lalu uji pemulihan ke folder sementara aman." />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Backup Aplikasi VPS dan Uji Pemulihannya",
+      "alternativeHeadline": "Back Up Your VPS App and Test the Restore",
+      "description": "Siapkan backup terenkripsi aplikasi VPS Ubuntu 24.04 dengan Restic dan systemd timer, kirim salinan off-site, lalu uji pemulihan ke folder sementara aman.",
+      "inLanguage": "id",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo"
+      },
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "id",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Mengapa panduan ini memilih Restic sebagai jalur utama dibanding BorgBackup atau skrip tar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Restic tersedia langsung di repositori resmi Ubuntu 24.04 dan mengenkripsi setiap snapshot secara bawaan memakai AES-256 CTR serta autentikasi Poly1305-AES. Selain itu, Restic mendukung deduplikasi, kompresi, dan penyimpanan jarak jauh lewat SFTP biasa tanpa memasang perangkat lunak tambahan di server tujuan. BorgBackup tetap menjadi alternatif kuat jika server tujuan bisa dipasangi Borg."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bolehkah secret seperti app.env atau password backup Restic disimpan di Git agar ikut tercadangkan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tidak, secret seperti app.env, kunci privat TLS, atau password repositori Restic tidak boleh masuk ke Git karena riwayat komit mudah bocor. Simpan berkas secret di dalam repositori backup terenkripsi seperti Restic, lalu simpan password pembuka repositori secara terpisah di pengelola kata sandi offline agar pemulihan tetap mungkin tanpa membocorkan kunci."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mengapa backup VPS wajib diuji pemulihannya walaupun jadwal backup otomatis tidak menampilkan error?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Backup yang belum pernah diuji pemulihannya bisa gagal diam-diam akibat repositori rusak, password salah, atau berkas penting terlewat dari daftar backup. Menjalankan restic check dengan opsi --read-data dan memulihkan snapshot terbaru ke folder sementara berizin ketat membuktikan berkas benar-benar bisa dibaca utuh, cocok checksum-nya, dan siap dipakai saat VPS bermasalah."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Jika memakai systemd-creds dari A3, apakah /etc/credstore.encrypted cukup dicadangkan sendirian?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tidak. Kamu harus mencadangkan /etc/credstore.encrypted bersama /var/lib/systemd/credential.secret di dalam backup terenkripsi bila memakai kunci host tanpa chip TPM2. Tanpa credential.secret, berkas terenkripsi tidak bisa dibuka di VPS baru. Jika kredensial diikat ke chip TPM2 perangkat keras lama, simpan juga nilai secret utamanya di pengelola kata sandi offline sebagai cadangan."
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body>
+<div lang="en" data-language="en" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="../../../" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="../../../#impact">Impact</a><a href="../../../#experience">Experience</a><a href="../../../#work">Work</a><a href="../../../blog/" aria-current="page">Blog</a><a href="../../../#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="./" data-l="id" hreflang="id" aria-current="false">ID</a><a href="../en/" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../../">Home</a><span aria-hidden="true">/</span><a href="../../../blog/">Blog</a><span aria-hidden="true">/</span><span>Security & Infrastructure</span></nav>
+      <p class="kicker">Beginner AI & Builder Tips · #5</p>
+      <h1>Back Up Your VPS App and Test the Restore</h1>
+      <p class="lead">Set up encrypted backups for your Ubuntu 24.04 VPS app using Restic and a systemd timer, keep off-site copies, and run an isolated restore test cleanly.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="../../../">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">Dec 8, 2026</time><span class="dot">·</span><span>13 min read</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../2026-12-08-a5-hero-a-v1.png" width="1672" height="941" alt="A glowing green arch links a server to a padlocked backup vault, and a curved arrow points from the vault to a test box in the foreground." fetchpriority="high" /><figcaption>AI-generated illustration.</figcaption></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">0. Map critical files and backup security rules</a></li><li><a href="#en-s2">1. Install Restic and initialize an encrypted repository</a></li><li><a href="#en-s3">2. Run your first backup and send a copy off-site</a></li><li><a href="#en-s4">3. Automate backups and retention with a systemd timer</a></li><li><a href="#en-s5">4. Test the restore and verify integrity</a></li><li><a href="#en-s6">5. Prepare disaster recovery and routine checks</a></li><li><a href="#en-s7">Final checklist</a></li><li><a href="#en-s8">Limits of these findings</a></li><li><a href="#en-s9">Sources and review date</a></li><li><a href="#en-s10">Frequently asked questions</a></li></ol></details>
+  <article class="prose">
+    <div class="quick"><h2>Quick summary</h2><ol><li><span>Inventory code, units, drop-ins, secrets, Caddy configuration, and TLS data.</span></li><li><span>Encrypt backups containing secrets; keep all secrets out of Git.</span></li><li><span>Store the Restic password separately in an offline password manager.</span></li><li><span>Create snapshots and keep an off-site copy.</span></li><li><span>Configure a timer, retention, and integrity checks.</span></li><li><span>Restore into a mode-700 folder, compare with diff and sha256sum, and remove the test copy.</span></li></ol></div>
+    <p>Your A2–A4 app, secrets, and HTTPS setup need recoverable backups. You will use Restic for encryption, systemd.timer for scheduling, off-site copies for VPS loss, and a temporary restore to verify the result.</p>
+<h2 id="en-s1">0. Map critical files and backup security rules</h2>
+<p>Decide what to back up, when, where, and how to recover it. Backups containing secrets must be encrypted. Secrets and repository passwords must stay out of Git. Keep the Restic unlock password separately in an offline password manager.</p>
+<p><em>Commands not yet tested on a real VPS; checked against official docs as of 8 Dec 2026.</em></p>
+<h3>0.1 — Inspect the A2–A4 paths</h3>
+<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<pre><code># Inspect existing A2-A4 paths and permissions before building the backup list
+sudo ls -ld /opt/app /etc/systemd/system/app.service /etc/app /etc/caddy/Caddyfile /var/lib/caddy/.local/share/caddy
+sudo stat -c '%a %U:%G %n' /etc/app/app.env
+
+# Optional: check whether A3 Path B (systemd-creds) files exist on this VPS
+sudo ls -ld /etc/credstore.encrypted /var/lib/systemd/credential.secret 2&gt;/dev/null || echo "Path B not present"</code></pre>
+<p><strong>Success check:</strong> Expect paths matching your A3 option. With credentials only, <code>/etc/app/app.env</code> may not exist; interpret that against the selected setup. Pair encrypted credentials with the host key when using host-key encryption. For TPM2, keep original secret values offline because the original chip does not move with a backup.</p>
+<h2 id="en-s2">1. Install Restic and initialize an encrypted repository</h2>
+<p>Restic is available through Ubuntu 24.04 apt and encrypts data and metadata by default. Repository format v2 supports compression. A local repository is useful for practice; a separate location protects against losing the VPS disk and its backups together.</p>
+<h3>1.1 — Install Restic</h3>
+<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<pre><code># Install Restic from Ubuntu 24.04's official repository and verify its version
+sudo apt update
+sudo apt install --yes restic
+restic version</code></pre>
+<p><strong>Success check:</strong> Expect <code>restic version</code> to show the installed version; Ubuntu 24.04 package records show the 0.16.4 series (S11). Resolve apt errors before proceeding.</p>
+<h3>1.2 — Generate and store the password offline</h3>
+<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<pre><code># Create a root-only backup config directory and generate a random repository password
+sudo install -d -m 700 -o root -g root /etc/backup
+sudo sh -c 'umask 077 &amp;&amp; openssl rand -base64 32 &gt; /etc/backup/restic.pass'
+sudo chmod 600 /etc/backup/restic.pass
+
+# Print the password once so you can copy it into an offline password manager
+sudo cat /etc/backup/restic.pass</code></pre>
+<p><strong>Success check:</strong> The configuration directory must be root-only and the password file mode 600. Copy the one-time output into an offline password manager in a private, unrecorded terminal. Never send the value to chat, Git, or logs. Clearing the screen does not erase scrollback or terminal recordings. Do not regenerate this file for an existing repository: replacing its password can cost you access.</p>
+<h3>1.3 — Write the repository configuration</h3>
+<p class="where"><strong>VPS configuration /etc/backup/restic.env — not a shell command</strong></p>
+<pre><code># Recommended for production: off-site SFTP repository (requires passwordless SSH key)
+# RESTIC_REPOSITORY=sftp:username@backup.example.com:/srv/restic-repo
+
+# Local practice repository (switch to SFTP or sync off-site before production)
+RESTIC_REPOSITORY=/var/backups/restic-repo
+RESTIC_PASSWORD_FILE=/etc/backup/restic.pass</code></pre>
+<p><strong>Success check:</strong> Save as root-owned <code>/etc/backup/restic.env</code>. Keep one active RESTIC_REPOSITORY. For SFTP, configure SSH-key authentication for the root process running backups and verify the destination host. The Restic password remains separate from SSH authentication.</p>
+<h3>1.4 — Restrict permissions and initialize</h3>
+<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<pre><code># Restrict permissions on restic.env, create the local repo directory, and initialize Restic
+sudo chmod 600 /etc/backup/restic.env
+sudo install -d -m 700 -o root -g root /var/backups/restic-repo
+sudo bash -c 'set -a; source /etc/backup/restic.env; set +a; restic init'</code></pre>
+<p><strong>Success check:</strong> Expect a repository-created message. Confirm the offline password copy before continuing. This local repository does not protect against losing the VPS; switch to SFTP or maintain an off-site copy.</p>
+<h3>1.5 — Brief alternative: BorgBackup</h3>
+<p>BorgBackup also offers deduplication and client-side encryption. Select encryption at initialization; an SSH destination needs Borg support. Restic uses standard SFTP without an additional backup binary on the destination. See S12 and S14 for the alternative.</p>
+<figure class="inline-fig"><img src="../2026-12-08-a5-isi-1-peta-enkripsi-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="File icons and an amber key follow glowing paths into a padlocked backup case, while the master key card sits in a separate safe." /><figcaption>AI-generated illustration.</figcaption></figure>
+<h2 id="en-s3">2. Run your first backup and send a copy off-site</h2>
+<p>Your path list determines what you can recover. Review its coverage before relying on automation. An off-site copy is part of the backup plan, not a replacement for a restore test.</p>
+<h3>2.1 — Write the backup path list</h3>
+<p class="where"><strong>VPS configuration /etc/backup/paths.txt — not a shell command</strong></p>
+<pre><code># Application files and systemd unit from A2
+/opt/app
+/etc/systemd/system/app.service
+
+# Application secrets directory and service drop-ins from A3
+/etc/app
+/etc/systemd/system/app.service.d
+
+# Uncomment both lines below only if you use A3 Path B (systemd-creds host key)
+# /etc/credstore.encrypted
+# /var/lib/systemd/credential.secret
+
+# Caddy config and persistent ACME data from A4
+/etc/caddy/Caddyfile
+/var/lib/caddy/.local/share/caddy</code></pre>
+<p><strong>Success check:</strong> Save only paths that exist. Enable both credential paths if used; adjust <code>/etc/app</code> if your A3 option does not use it. The A3 drop-ins at <code>/etc/systemd/system/app.service.d/</code> are already listed so the service-to-secret connection can be restored. Comments and empty lines are ignored.</p>
+<h3>2.2 — Write the exclude list</h3>
+<p class="where"><strong>VPS configuration /etc/backup/excludes.txt — not a shell command</strong></p>
+<pre><code># Skip rebuildable caches and temporary files
+__pycache__
+*.pyc
+*.tmp</code></pre>
+<p><strong>Success check:</strong> This list skips caches and temporary files. Check that patterns do not exclude required data. For a live database, create a consistent dump before the snapshot rather than relying on raw files being written.</p>
+<h3>2.3 — Run the first snapshot</h3>
+<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<pre><code># Run the first encrypted backup snapshot and verify what was recorded
+sudo bash -c 'set -a; source /etc/backup/restic.env; set +a; restic backup --files-from /etc/backup/paths.txt --exclude-file /etc/backup/excludes.txt --tag vps-app'
+sudo bash -c 'set -a; source /etc/backup/restic.env; set +a; restic snapshots'
+sudo bash -c 'set -a; source /etc/backup/restic.env; set +a; restic ls latest | head -n 40'</code></pre>
+<p><strong>Success check:</strong> Expect a saved snapshot, the vps-app tag, and critical paths in its contents. The head filter shows only part of the listing; review full coverage when needed. Restic 0.16.4 does not show a Size column in snapshots. Resolve unreadable paths before scheduling.</p>
+<h3>2.4 — Send the encrypted repository off-site</h3>
+<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<pre><code># Optional if using a local staging repo first: mirror the encrypted repo off-site over SSH
+sudo rsync -aH --delete /var/backups/restic-repo/ username@backup.example.com:/srv/restic-repo/</code></pre>
+<p><strong>Success check:</strong> Use this only with a local repository and a prepared SSH destination. <code>--delete</code> removes destination files missing from the source: confirm the target is dedicated to this repository. Avoid copying during backup or pruning. After transfer, test reading and restoring the off-site copy; transfer success alone does not prove recovery. The service in step 3 does not automate rsync.</p>
+<h2 id="en-s4">3. Automate backups and retention with a systemd timer</h2>
+<p>Pair a Type=oneshot service with a timer. ExecStart commands run in order and stop on failure, so a failed backup does not proceed to pruning.</p>
+<h3>3.1 — Write the backup service</h3>
+<p class="where"><strong>VPS configuration /etc/systemd/system/vps-backup.service — not a shell command</strong></p>
+<pre><code>[Unit]
+Description=Encrypted VPS app backup with Restic
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/backup/restic.env
+ExecStart=/usr/bin/restic backup --files-from /etc/backup/paths.txt --exclude-file /etc/backup/excludes.txt --tag vps-app
+ExecStart=/usr/bin/restic forget --keep-daily 7 --keep-weekly 4 --keep-monthly 6 --prune
+ExecStart=/usr/bin/restic check --read-data-subset=10%</code></pre>
+<p><strong>Success check:</strong> Save the unit and confirm the <code>/usr/bin/restic</code> binary path. The policy keeps daily 7, weekly 4, and monthly 6 snapshots before pruning; retention depends on groups and existing snapshots, not a guaranteed total count. The 10% check reads a subset, not the entire repository.</p>
+<h3>3.2 — Write the timer schedule</h3>
+<p class="where"><strong>VPS configuration /etc/systemd/system/vps-backup.timer — not a shell command</strong></p>
+<pre><code>[Unit]
+Description=Run VPS app backup daily
+
+[Timer]
+OnCalendar=*-*-* 03:00:00
+RandomizedDelaySec=15m
+Persistent=true
+
+[Install]
+WantedBy=timers.target</code></pre>
+<p><strong>Success check:</strong> The timer schedules 03:00 in the server time zone, with up to 15 minutes of random delay. Persistent catches up a missed schedule after downtime. Confirm the effective time in list-timers after enabling it.</p>
+<h3>3.3 — Enable and test one run</h3>
+<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<pre><code># Reload systemd, enable the daily timer, and verify the next scheduled run
+sudo systemctl daemon-reload
+sudo systemctl enable --now vps-backup.timer
+systemctl list-timers vps-backup.timer --no-pager
+
+# Trigger one immediate backup run and inspect its journal logs
+sudo systemctl start vps-backup.service
+sudo journalctl -u vps-backup.service -n 40 --no-pager</code></pre>
+<p><strong>Success check:</strong> Expect a NEXT schedule and successful backup, prune, and check logs. Deactivated successfully or an inactive state after completion is normal for this oneshot service. Resolve errors before relying on the timer.</p>
+<figure class="inline-fig"><img src="../2026-12-08-a5-isi-2-timer-retensi-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A round clock sits beside three green backup capsules, while an amber arrow shows an older copy lifting off the rack." /><figcaption>AI-generated illustration.</figcaption></figure>
+<h2 id="en-s5">4. Test the restore and verify integrity</h2>
+<p>Restore into a temporary root-owned directory with mode 700 rather than over the live system. Restored files include plaintext secrets and private keys; verify them and remove them promptly afterward.</p>
+<h3>4.1 — Run a full check and temporary restore</h3>
+<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<pre><code># 1. Verify full repository integrity (reads and authenticates all pack data)
+sudo bash -c 'set -a; source /etc/backup/restic.env; set +a; restic check --read-data'
+
+# 2. Create a root-only isolated restore directory (mode 700) to protect restored secrets
+sudo rm -rf /tmp/restore-test
+sudo install -d -m 700 -o root -g root /tmp/restore-test
+
+# 3. Restore the latest snapshot into the isolated directory (never over live / during a test)
+sudo bash -c 'set -a; source /etc/backup/restic.env; set +a; restic restore latest --target /tmp/restore-test'</code></pre>
+<p><strong>Success check:</strong> Proceed with the restore only after the full check passes. Confirm <code>/tmp/restore-test</code> is dedicated to this exercise before its initial deletion. Expect no decryption errors and a protected target directory. If the check fails, stop and investigate rather than blindly continuing the following lines.</p>
+<h3>4.2 — Compare content, hashes, and permissions</h3>
+<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<pre><code># Compare restored application files, Caddyfile, and systemd unit against live copies
+sudo diff -rq --exclude='__pycache__' /opt/app /tmp/restore-test/opt/app
+sudo diff -u /etc/caddy/Caddyfile /tmp/restore-test/etc/caddy/Caddyfile
+sudo diff -u /etc/systemd/system/app.service /tmp/restore-test/etc/systemd/system/app.service
+
+# Compare SHA-256 checksums and file permissions of the A3 secret file
+sudo sha256sum /etc/app/app.env /tmp/restore-test/etc/app/app.env
+sudo stat -c '%a %U:%G %n' /etc/app/app.env /tmp/restore-test/etc/app/app.env</code></pre>
+<p><strong>Success check:</strong> Expect no diff output, matching 64-character hashes, and mode 600 with the expected secret ownership. Compare against source files unchanged since the snapshot. Excluded caches or changes after backup may explain differences; investigate before concluding corruption. With credentials only, compare the credential paths actually used.</p>
+<h3>4.3 — Remove the test restore</h3>
+<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<pre><code># Delete the temporary restored copy so plaintext secrets do not remain in /tmp
+sudo rm -rf /tmp/restore-test
+ls -la /tmp/restore-test || true</code></pre>
+<p><strong>Success check:</strong> Expect No such file or directory. Because <code>|| true</code> masks the exit status, inspect the message. Confirm the test directory is gone; ordinary deletion here is not a claim of forensic media erasure.</p>
+<figure class="inline-fig"><img src="../2026-12-08-a5-isi-3-uji-restore-verifikasi-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="An arrow from a vault points to a file in a fenced test box, beside a magnifying glass with a check mark and a small waste bin." /><figcaption>AI-generated illustration.</figcaption></figure>
+<h2 id="en-s6">5. Prepare disaster recovery and routine checks</h2>
+<p>Keep a recovery sequence you can follow without the original VPS. Review snapshots, logs, capacity, and restore tests regularly and whenever the critical file list changes.</p>
+<h3>5.1 — Disaster recovery sequence</h3>
+<p class="where"><strong>Replacement VPS — as sudo user (username)</strong></p>
+<ol><li>Prepare Ubuntu 24.04, SSH, the app account, firewall, Caddy, and Restic using A1–A4.</li><li>Retrieve the password from your offline password manager and connect the off-site repository.</li><li>Restore into a root-only temporary folder, verify integrity, and put code, units, drop-ins, secrets, and configuration in place. Check ownership and permissions before starting services.</li><li>Recreate TPM2-bound credentials from offline master values when changing machines.</li><li>Reload systemd, start services, update DNS for example.com, and test the application GET and HTTPS trust using A4. Remove the temporary restored files afterward.</li></ol>
+<p><strong>Success check:</strong> services work with the recovered configuration and secrets. Restoring a few files alone does not prove the entire application is recovered.</p>
+<h3>5.2 — Review backup health</h3>
+<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<pre><code># Check timer schedule, recent backup logs, latest snapshots, and local disk usage
+systemctl status vps-backup.timer --no-pager
+sudo journalctl -u vps-backup.service -n 20 --no-pager
+sudo bash -c 'set -a; source /etc/backup/restic.env; set +a; restic snapshots | tail -n 10'
+df -h /var/backups</code></pre>
+<p><strong>Success check:</strong> Expect an active (waiting) timer, snapshots matching the schedule, clean logs, and enough capacity. With SFTP, also check destination capacity; local df does not measure remote space. Repeat restore testing periodically, for example monthly.</p>
+<h2 id="en-s7">Final checklist</h2>
+<ul><li>☐ The repository password has mode 600 and a separate offline password-manager copy.</li><li>☐ Secrets stay out of Git; backups containing secrets are encrypted.</li><li>☐ Coverage includes code, units, A3 drop-ins, secrets, Caddy, and host-key pairs where used.</li><li>☐ An off-site copy exists and has passed a restore test.</li><li>☐ The timer is enabled, logs are clean, retention is reviewed, and capacity is sufficient.</li><li>☐ Full integrity, diff, hash, and restored permission checks have been reviewed.</li><li>☐ The /tmp/restore-test directory has been removed.</li></ul>
+<h2 id="en-s8">Limits of these findings</h2>
+<p>Commands not yet tested on a real VPS; checked against official docs as of 8 Dec 2026. Expected outcomes are not a report of a real backup or recovery.</p>
+<p>This example focuses on files and configuration. Live databases need consistent dumps. A snapshot taken while data changes is not automatically application-consistent.</p>
+<p>Local backups alone do not protect against losing the VPS. SFTP requires working SSH access for the backup process; the rsync route remains manual here. Do not rely on an untested off-site copy.</p>
+<p>TPM2-bound credentials do not move simply by copying files. Protect master values and the repository password separately. Two CISA documents could not be fully read during research; off-site guidance uses Ubuntu Server Documentation instead.</p>
+<p>This guide covers one VPS. Failure monitoring follows in A6. Versions and documentation change quickly; check official sources.</p>
+<h2 id="en-s9">Sources and review date</h2>
+<p>All sources below were checked on 8 Dec 2026; missing publication dates are not inferred.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Source</th><th>Publication/update</th><th>Checked</th></tr></thead><tbody><tr><td>S1 — Restic Documentation — Installation (Debian/Ubuntu) — <a href="https://restic.readthedocs.io/en/stable/020_installation.html" rel="noopener">S1</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S2 — Restic Documentation — Introduction — <a href="https://restic.readthedocs.io/en/stable/010_introduction.html" rel="noopener">S2</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S3 — Restic Documentation — Preparing a new repository — <a href="https://restic.readthedocs.io/en/stable/030_preparing_a_new_repo.html" rel="noopener">S3</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S4 — Restic Documentation — Backing up — <a href="https://restic.readthedocs.io/en/stable/040_backup.html" rel="noopener">S4</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S5 — Restic Documentation — Working with repositories — <a href="https://restic.readthedocs.io/en/stable/045_working_with_repos.html" rel="noopener">S5</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S6 — Restic Documentation — Restoring from backup — <a href="https://restic.readthedocs.io/en/stable/050_restore.html" rel="noopener">S6</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S7 — Restic Documentation — Removing backup snapshots &amp; References (Design) — <a href="https://restic.readthedocs.io/en/stable/060_forget.html" rel="noopener">S7.1</a> · <a href="https://restic.readthedocs.io/en/stable/100_references.html" rel="noopener">S7.2</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S8 — Restic Documentation — Scripting (Environment variables) — <a href="https://restic.readthedocs.io/en/stable/075_scripting.html" rel="noopener">S8</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S9 — systemd v255 Manpages — <code>systemd.timer(5)</code>, <code>systemd.time(7)</code>, <code>systemd.service(5)</code>, <code>systemd-creds(1)</code> — <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.timer.html" rel="noopener">S9.1</a> · <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.time.html" rel="noopener">S9.2</a> · <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.service.html" rel="noopener">S9.3</a> · <a href="https://www.freedesktop.org/software/systemd/man/255/systemd-creds.html" rel="noopener">S9.4</a></td><td>systemd 255 (Ubuntu 24.04 branch)</td><td>8 Dec 2026</td></tr><tr><td>S10 — Ubuntu Server Documentation — Backups and version control &amp; Back up using shell scripts — <a href="https://documentation.ubuntu.com/server/how-to/backups/" rel="noopener">S10.1</a> · <a href="https://documentation.ubuntu.com/server/how-to/backups/back-up-using-shell-scripts/" rel="noopener">S10.2</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S11 — Ubuntu Changelogs (official) — Package listing <code>restic</code> (<code>universe</code>) — <a href="https://changelogs.ubuntu.com/changelogs/pool/universe/r/restic/" rel="noopener">S11</a></td><td>Latest 24.04 branch <code>restic_0.16.4-2ubuntu0.24.04.3/</code> dated 21 Jul 2025</td><td>8 Dec 2026</td></tr><tr><td>S12 — Ubuntu Changelogs (official) — Package listing <code>borgbackup</code> (<code>universe</code>) — <a href="https://changelogs.ubuntu.com/changelogs/pool/universe/b/borgbackup/" rel="noopener">S12</a></td><td>24.04 branch <code>borgbackup_1.2.7-2build3/</code> dated 1 Apr 2024</td><td>8 Dec 2026</td></tr><tr><td>S13 — Ubuntu Changelogs (official) — Package listing <code>rsync</code> &amp; <code>tar</code> (<code>main</code>) — <a href="https://changelogs.ubuntu.com/changelogs/pool/main/r/rsync/" rel="noopener">S13.1</a> · <a href="https://changelogs.ubuntu.com/changelogs/pool/main/t/tar/" rel="noopener">S13.2</a></td><td><code>rsync_3.2.8-0ubuntu0.24.04.1/</code> (30 Nov 2026); <code>tar_1.35+dfsg-3ubuntu0.4/</code> (22 Jul 2026)</td><td>8 Dec 2026</td></tr><tr><td>S14 — BorgBackup Official Documentation — Quick Start (v1.4.5) — <a href="https://borgbackup.readthedocs.io/en/stable/quickstart.html" rel="noopener">S14</a></td><td>Not stated on the page (documentation version <code>1.4.5</code>)</td><td>8 Dec 2026</td></tr><tr><td>S15 — Linux man-pages — <code>sha256sum(1)</code> &amp; <code>diff(1)</code> — <a href="https://man7.org/linux/man-pages/man1/sha256sum.1.html" rel="noopener">S15.1</a> · <a href="https://man7.org/linux/man-pages/man1/diff.1.html" rel="noopener">S15.2</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S16 — RFC Editor — RFC 2606 &amp; RFC 5737 — <a href="https://www.rfc-editor.org/rfc/rfc2606" rel="noopener">S16.1</a> · <a href="https://www.rfc-editor.org/rfc/rfc5737" rel="noopener">S16.2</a></td><td>RFC 2606: Jun 1999; RFC 5737: Jan 2010</td><td>8 Dec 2026</td></tr></tbody></table></div>
+<h2 id="en-s10">Frequently asked questions</h2>
+<div class="faq-list"><details class="faq-item"><summary>Why does this guide choose Restic over BorgBackup or plain tar scripts as the primary path?</summary><p>Restic is available in the official Ubuntu 24.04 repository and encrypts every snapshot by default using AES-256 CTR with Poly1305-AES authentication. It also provides deduplication, compression, and off-site SFTP storage without installing extra backup software on the remote host. BorgBackup remains a solid alternative when you control the remote server software.</p></details>
+<details class="faq-item"><summary>Can I store secrets like app.env or the Restic backup password in Git so they stay backed up?</summary><p>No, secrets such as app.env, TLS private keys, or your Restic repository password must never enter Git because commit history is hard to purge. Store application secrets inside an encrypted backup repository like Restic, and keep the repository unlock password separately in an offline password manager so recovery works without exposing keys.</p></details>
+<details class="faq-item"><summary>Why must I test restoring my VPS backup even when scheduled backup runs show no errors?</summary><p>An untested backup can fail silently due to repository corruption, a wrong password, or critical files missing from the backup list. Running restic check with --read-data and restoring the latest snapshot into a locked temporary directory proves your files decrypt cleanly, match original checksums, and remain usable during a real VPS outage.</p></details>
+<details class="faq-item"><summary>If I use systemd-creds from A3, is backing up /etc/credstore.encrypted alone enough?</summary><p>No. You must back up /etc/credstore.encrypted together with /var/lib/systemd/credential.secret inside an encrypted backup when using host-key encryption without TPM2. Without credential.secret, those encrypted files cannot be decrypted on a new VPS. If credentials are bound to a hardware TPM2 chip, also keep master values in an offline password manager.</p></details></div>
+<p>This changes quickly; check official sources for your installed version.</p>
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Continue to A6: coming soon</h2><p>Once backups and restore tests pass, continue to A6 to monitor the app, detect backup failures, and manage security updates.</p></div><a class="btn btn-lime" href="#en-s7">Review the checklist</a></div>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Checklist</p><h3>Restore test passed?</h3><p>Match your result against the final checklist before moving on to A6.</p><a class="btn btn-lime btn-block" href="#en-s7">Open the checklist</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>Beginner AI & Builder Tips</h3><p>This is part 5. Part 1 is live and parts 2–4 are in preview; the next parts are in progress.</p><a class="more" href="../../../blog/">See all articles →</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../../preview/store-secrets-and-api-keys-safely-vps/" tabindex="-1" aria-hidden="true"><img src="../../../preview/store-secrets-and-api-keys-safely-vps/2026-12-08-a3-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="../../../preview/store-secrets-and-api-keys-safely-vps/">Store Secrets and API Keys Safely on a VPS</a></h3><p><a class="more" href="../../../preview/store-secrets-and-api-keys-safely-vps/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../../preview/connect-domain-and-https-on-vps/" tabindex="-1" aria-hidden="true"><img src="../../../preview/connect-domain-and-https-on-vps/2026-12-08-a4-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="../../../preview/connect-domain-and-https-on-vps/">Connect Your Domain and Enable HTTPS on a VPS</a></h3><p><a class="more" href="../../../preview/connect-domain-and-https-on-vps/">Read article →</a></p></div></article><article class="card soon"><div class="soon-media"><span>Coming soon</span></div><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3>Monitor VPS Apps and Manage Security Updates</h3><p>In progress. Not published yet.</p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Preview · not indexed</span></div></footer>
+</div>
+<div lang="id" data-language="id">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="../../../" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="../../../#impact">Dampak</a><a href="../../../#experience">Pengalaman</a><a href="../../../#work">Karya</a><a href="../../../blog/" aria-current="page">Blog</a><a href="../../../#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="./" data-l="id" hreflang="id" aria-current="true">ID</a><a href="../en/" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../../">Beranda</a><span aria-hidden="true">/</span><a href="../../../blog/">Blog</a><span aria-hidden="true">/</span><span>Keamanan & Infrastruktur</span></nav>
+      <p class="kicker">Seri Tips Pemula AI & Builder · #5</p>
+      <h1>Backup Aplikasi VPS dan Uji Pemulihannya</h1>
+      <p class="lead">Siapkan backup terenkripsi aplikasi VPS Ubuntu 24.04 dengan Restic dan systemd timer, kirim salinan off-site, lalu uji pemulihan ke folder sementara aman.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="../../../">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">8 Des 2026</time><span class="dot">·</span><span>12 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../2026-12-08-a5-hero-a-v1.png" width="1672" height="941" alt="Lengkungan hijau bercahaya menghubungkan server ke brankas cadangan bergembok, lalu panah melengkung mengarah ke kotak uji di depan." fetchpriority="high" /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">0. Petakan berkas penting dan aturan keamanan backup</a></li><li><a href="#id-s2">1. Pasang Restic dan siapkan repositori terenkripsi</a></li><li><a href="#id-s3">2. Jalankan backup pertama dan kirim salinan off-site</a></li><li><a href="#id-s4">3. Otomatiskan backup dan retensi dengan systemd timer</a></li><li><a href="#id-s5">4. Uji pemulihan dan verifikasi integritas</a></li><li><a href="#id-s6">5. Siapkan pemulihan darurat dan pemeriksaan rutin</a></li><li><a href="#id-s7">Daftar periksa akhir</a></li><li><a href="#id-s8">Batas dari temuan ini</a></li><li><a href="#id-s9">Sumber dan tanggal tinjauan</a></li><li><a href="#id-s10">Tanya jawab</a></li></ol></details>
+  <article class="prose">
+    <div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Petakan kode, unit, drop-in, secret, konfigurasi Caddy, dan data TLS.</span></li><li><span>Enkripsi backup yang berisi secret; jauhkan semua secret dari Git.</span></li><li><span>Simpan password Restic terpisah di pengelola kata sandi offline.</span></li><li><span>Buat snapshot dan salinan di luar VPS.</span></li><li><span>Atur timer, retensi, dan pemeriksaan integritas.</span></li><li><span>Pulihkan ke folder 700, bandingkan dengan diff dan sha256sum, lalu hapus hasil uji.</span></li></ol></div>
+    <p>Aplikasi, secret, dan HTTPS dari A2–A4 perlu cadangan yang bisa dipulihkan. Kamu akan memakai Restic untuk enkripsi, systemd.timer untuk jadwal, salinan off-site untuk kehilangan VPS, dan restore sementara untuk memeriksa hasilnya.</p>
+<h2 id="id-s1">0. Petakan berkas penting dan aturan keamanan backup</h2>
+<p>Tentukan apa yang dicadangkan, kapan, di mana, dan bagaimana memulihkannya. Backup yang berisi secret wajib terenkripsi. Secret dan password repositori tidak boleh masuk Git. Simpan password pembuka Restic secara terpisah di pengelola kata sandi offline.</p>
+<p><em>Perintah belum diuji di VPS sungguhan; diverifikasi terhadap dokumentasi resmi per 8 Des 2026.</em></p>
+<h3>0.1 — Periksa jalur A2–A4</h3>
+<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<pre><code># Inspect existing A2-A4 paths and permissions before building the backup list
+sudo ls -ld /opt/app /etc/systemd/system/app.service /etc/app /etc/caddy/Caddyfile /var/lib/caddy/.local/share/caddy
+sudo stat -c '%a %U:%G %n' /etc/app/app.env
+
+# Optional: check whether A3 Path B (systemd-creds) files exist on this VPS
+sudo ls -ld /etc/credstore.encrypted /var/lib/systemd/credential.secret 2&gt;/dev/null || echo "Path B not present"</code></pre>
+<p><strong>Tanda berhasil:</strong> Harapkan jalur yang sesuai pilihan A3 tersedia. Jika memakai credentials saja, <code>/etc/app/app.env</code> dapat tidak ada; jangan menganggapnya gagal tanpa melihat opsi yang dipakai. Dua jalur credentials dan kunci host perlu dipasangkan jika memakai enkripsi kunci host. Untuk TPM2, simpan nilai secret utama secara offline karena chip asal tidak ikut berpindah.</p>
+<h2 id="id-s2">1. Pasang Restic dan siapkan repositori terenkripsi</h2>
+<p>Restic tersedia lewat apt Ubuntu 24.04 dan mengenkripsi data serta metadata secara bawaan. Format repositori v2 mendukung kompresi. Gunakan repositori lokal untuk latihan, lalu siapkan lokasi terpisah agar backup tidak hilang bersama disk VPS.</p>
+<h3>1.1 — Pasang Restic</h3>
+<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<pre><code># Install Restic from Ubuntu 24.04's official repository and verify its version
+sudo apt update
+sudo apt install --yes restic
+restic version</code></pre>
+<p><strong>Tanda berhasil:</strong> Harapkan <code>restic version</code> menampilkan versi terpasang; catatan paket Ubuntu 24.04 menunjukkan seri 0.16.4 (S11). Jika apt gagal, selesaikan error repositori sebelum lanjut.</p>
+<h3>1.2 — Buat dan simpan password secara offline</h3>
+<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<pre><code># Create a root-only backup config directory and generate a random repository password
+sudo install -d -m 700 -o root -g root /etc/backup
+sudo sh -c 'umask 077 &amp;&amp; openssl rand -base64 32 &gt; /etc/backup/restic.pass'
+sudo chmod 600 /etc/backup/restic.pass
+
+# Print the password once so you can copy it into an offline password manager
+sudo cat /etc/backup/restic.pass</code></pre>
+<p><strong>Tanda berhasil:</strong> Direktori konfigurasi harus root-only dan password berizin 600. Salin keluaran sekali ke pengelola kata sandi offline di terminal privat tanpa perekaman. Jangan kirim nilainya ke chat, Git, atau log. Membersihkan layar tidak menghapus scrollback atau rekaman terminal. Jangan jalankan ulang pembangkit ini untuk repositori yang sudah ada: menimpa password dapat membuatmu kehilangan akses.</p>
+<h3>1.3 — Tulis konfigurasi repositori</h3>
+<p class="where"><strong>Konfigurasi /etc/backup/restic.env di VPS — bukan perintah shell</strong></p>
+<pre><code># Recommended for production: off-site SFTP repository (requires passwordless SSH key)
+# RESTIC_REPOSITORY=sftp:username@backup.example.com:/srv/restic-repo
+
+# Local practice repository (switch to SFTP or sync off-site before production)
+RESTIC_REPOSITORY=/var/backups/restic-repo
+RESTIC_PASSWORD_FILE=/etc/backup/restic.pass</code></pre>
+<p><strong>Tanda berhasil:</strong> Simpan sebagai <code>/etc/backup/restic.env</code>, milik root. Pilih satu RESTIC_REPOSITORY aktif. Untuk SFTP, siapkan autentikasi SSH key bagi proses root yang menjalankan backup dan verifikasi host tujuan. Password Restic tetap dibutuhkan, terpisah dari autentikasi SSH.</p>
+<h3>1.4 — Batasi izin dan inisialisasi</h3>
+<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<pre><code># Restrict permissions on restic.env, create the local repo directory, and initialize Restic
+sudo chmod 600 /etc/backup/restic.env
+sudo install -d -m 700 -o root -g root /var/backups/restic-repo
+sudo bash -c 'set -a; source /etc/backup/restic.env; set +a; restic init'</code></pre>
+<p><strong>Tanda berhasil:</strong> Harapkan pesan repositori berhasil dibuat. Pastikan password offline sudah tersimpan sebelum lanjut. Repositori lokal ini belum melindungi dari kehilangan VPS; alihkan ke SFTP atau buat salinan off-site.</p>
+<h3>1.5 — Alternatif singkat: BorgBackup</h3>
+<p>BorgBackup juga menawarkan deduplikasi dan enkripsi sisi klien. Pilih enkripsi saat inisialisasi; untuk tujuan SSH, server tujuan perlu mendukung Borg. Restic memakai SFTP standar sehingga tidak membutuhkan biner backup tambahan di tujuan. Rujukan alternatif tersedia di S12 dan S14.</p>
+<figure class="inline-fig"><img src="../2026-12-08-a5-isi-1-peta-enkripsi-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Ikon berkas dan kunci amber mengikuti jalur cahaya menuju koper cadangan bergembok, sementara kartu kunci utama berada di brankas terpisah." /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+<h2 id="id-s3">2. Jalankan backup pertama dan kirim salinan off-site</h2>
+<p>Daftar jalur menentukan apa yang bisa kamu pulihkan. Periksa cakupannya sebelum mengandalkan jadwal otomatis. Salinan di luar VPS adalah bagian rencana backup, bukan pengganti uji pemulihan.</p>
+<h3>2.1 — Tulis daftar jalur backup</h3>
+<p class="where"><strong>Konfigurasi /etc/backup/paths.txt di VPS — bukan perintah shell</strong></p>
+<pre><code># Application files and systemd unit from A2
+/opt/app
+/etc/systemd/system/app.service
+
+# Application secrets directory and service drop-ins from A3
+/etc/app
+/etc/systemd/system/app.service.d
+
+# Uncomment both lines below only if you use A3 Path B (systemd-creds host key)
+# /etc/credstore.encrypted
+# /var/lib/systemd/credential.secret
+
+# Caddy config and persistent ACME data from A4
+/etc/caddy/Caddyfile
+/var/lib/caddy/.local/share/caddy</code></pre>
+<p><strong>Tanda berhasil:</strong> Simpan hanya jalur yang memang ada. Aktifkan kedua baris credentials bila dipakai; bila opsi A3 tidak memakai <code>/etc/app</code>, sesuaikan daftar. Drop-in A3 di <code>/etc/systemd/system/app.service.d/</code> sudah ikut didaftarkan agar hubungan secret ke layanan ikut pulih. Komentar dan baris kosong diabaikan.</p>
+<h3>2.2 — Tulis daftar pengecualian</h3>
+<p class="where"><strong>Konfigurasi /etc/backup/excludes.txt di VPS — bukan perintah shell</strong></p>
+<pre><code># Skip rebuildable caches and temporary files
+__pycache__
+*.pyc
+*.tmp</code></pre>
+<p><strong>Tanda berhasil:</strong> Daftar ini melewatkan cache dan berkas sementara. Pastikan pola tidak mengecualikan data yang dibutuhkan. Jika ada database aktif, buat dump konsisten sebelum snapshot; jangan mengandalkan salinan mentah yang sedang ditulis.</p>
+<h3>2.3 — Jalankan snapshot pertama</h3>
+<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<pre><code># Run the first encrypted backup snapshot and verify what was recorded
+sudo bash -c 'set -a; source /etc/backup/restic.env; set +a; restic backup --files-from /etc/backup/paths.txt --exclude-file /etc/backup/excludes.txt --tag vps-app'
+sudo bash -c 'set -a; source /etc/backup/restic.env; set +a; restic snapshots'
+sudo bash -c 'set -a; source /etc/backup/restic.env; set +a; restic ls latest | head -n 40'</code></pre>
+<p><strong>Tanda berhasil:</strong> Harapkan <code>snapshot ... saved</code>, snapshot bertag vps-app, dan jalur penting pada daftar isi. Tampilan head hanya menunjukkan sebagian daftar; tinjau seluruh cakupan bila perlu. Restic 0.16.4 belum menampilkan kolom Size pada snapshots. Jika ada jalur gagal dibaca, perbaiki sebelum menjadwalkan.</p>
+<h3>2.4 — Kirim repositori terenkripsi ke luar VPS</h3>
+<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<pre><code># Optional if using a local staging repo first: mirror the encrypted repo off-site over SSH
+sudo rsync -aH --delete /var/backups/restic-repo/ username@backup.example.com:/srv/restic-repo/</code></pre>
+<p><strong>Tanda berhasil:</strong> Jalankan hanya bila memakai repositori lokal dan tujuan SSH sudah disiapkan. <code>--delete</code> menghapus berkas tujuan yang tidak ada di sumber: pastikan direktori tujuan khusus repositori ini. Hindari sinkronisasi saat backup atau prune berjalan. Setelah transfer sukses, uji pembacaan dan restore dari salinan off-site; kode keluar transfer saja belum membuktikan pemulihan. Unit di langkah 3 tidak menjalankan rsync otomatis.</p>
+<h2 id="id-s4">3. Otomatiskan backup dan retensi dengan systemd timer</h2>
+<p>Pasangkan layanan Type=oneshot dengan timer. ExecStart berjalan berurutan dan berhenti jika satu perintah gagal, sehingga backup yang gagal tidak diteruskan ke tahap pemangkasan.</p>
+<h3>3.1 — Tulis layanan backup</h3>
+<p class="where"><strong>Konfigurasi /etc/systemd/system/vps-backup.service di VPS — bukan perintah shell</strong></p>
+<pre><code>[Unit]
+Description=Encrypted VPS app backup with Restic
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/backup/restic.env
+ExecStart=/usr/bin/restic backup --files-from /etc/backup/paths.txt --exclude-file /etc/backup/excludes.txt --tag vps-app
+ExecStart=/usr/bin/restic forget --keep-daily 7 --keep-weekly 4 --keep-monthly 6 --prune
+ExecStart=/usr/bin/restic check --read-data-subset=10%</code></pre>
+<p><strong>Tanda berhasil:</strong> Simpan unit dan cocokkan jalur biner <code>/usr/bin/restic</code>. Kebijakan menyimpan snapshot harian 7, mingguan 4, bulanan 6 lalu prune; penilaian mengikuti kelompok dan snapshot yang ada, bukan jaminan jumlah total tertentu. Pemeriksaan 10% mengambil sebagian data, bukan seluruh repositori.</p>
+<h3>3.2 — Tulis jadwal timer</h3>
+<p class="where"><strong>Konfigurasi /etc/systemd/system/vps-backup.timer di VPS — bukan perintah shell</strong></p>
+<pre><code>[Unit]
+Description=Run VPS app backup daily
+
+[Timer]
+OnCalendar=*-*-* 03:00:00
+RandomizedDelaySec=15m
+Persistent=true
+
+[Install]
+WantedBy=timers.target</code></pre>
+<p><strong>Tanda berhasil:</strong> Timer menjadwalkan pukul 03:00 menurut zona waktu server, ditambah jeda acak hingga 15 menit. Persistent mengejar jadwal yang terlewat ketika server mati. Cocokkan waktu pada list-timers setelah diaktifkan.</p>
+<h3>3.3 — Aktifkan dan uji satu kali jalan</h3>
+<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<pre><code># Reload systemd, enable the daily timer, and verify the next scheduled run
+sudo systemctl daemon-reload
+sudo systemctl enable --now vps-backup.timer
+systemctl list-timers vps-backup.timer --no-pager
+
+# Trigger one immediate backup run and inspect its journal logs
+sudo systemctl start vps-backup.service
+sudo journalctl -u vps-backup.service -n 40 --no-pager</code></pre>
+<p><strong>Tanda berhasil:</strong> Harapkan jadwal NEXT dan log backup, prune, serta pemeriksaan tanpa error. Deactivated successfully atau status inactive setelah selesai normal untuk oneshot ini. Jika gagal, baca error sebelum mengandalkan timer.</p>
+<figure class="inline-fig"><img src="../2026-12-08-a5-isi-2-timer-retensi-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Jam bundar berada di samping tiga kapsul cadangan hijau, sementara panah amber menunjukkan salinan lama terangkat dari rak." /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+<h2 id="id-s5">4. Uji pemulihan dan verifikasi integritas</h2>
+<p>Pulihkan ke folder sementara milik root berizin 700, bukan langsung ke sistem aktif. Hasil restore berisi secret teks biasa dan kunci privat; periksa lalu hapus segera setelah selesai.</p>
+<h3>4.1 — Periksa penuh dan pulihkan sementara</h3>
+<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<pre><code># 1. Verify full repository integrity (reads and authenticates all pack data)
+sudo bash -c 'set -a; source /etc/backup/restic.env; set +a; restic check --read-data'
+
+# 2. Create a root-only isolated restore directory (mode 700) to protect restored secrets
+sudo rm -rf /tmp/restore-test
+sudo install -d -m 700 -o root -g root /tmp/restore-test
+
+# 3. Restore the latest snapshot into the isolated directory (never over live / during a test)
+sudo bash -c 'set -a; source /etc/backup/restic.env; set +a; restic restore latest --target /tmp/restore-test'</code></pre>
+<p><strong>Tanda berhasil:</strong> Lanjutkan restore hanya setelah pemeriksaan penuh lulus. Pastikan <code>/tmp/restore-test</code> khusus latihan sebelum menjalankan penghapusan awal. Harapkan restore tanpa error dekripsi dan folder tetap terlindungi. Jika pemeriksaan gagal, hentikan alur dan selidiki; jangan menjalankan baris berikutnya secara membabi buta.</p>
+<h3>4.2 — Bandingkan isi, hash, dan izin</h3>
+<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<pre><code># Compare restored application files, Caddyfile, and systemd unit against live copies
+sudo diff -rq --exclude='__pycache__' /opt/app /tmp/restore-test/opt/app
+sudo diff -u /etc/caddy/Caddyfile /tmp/restore-test/etc/caddy/Caddyfile
+sudo diff -u /etc/systemd/system/app.service /tmp/restore-test/etc/systemd/system/app.service
+
+# Compare SHA-256 checksums and file permissions of the A3 secret file
+sudo sha256sum /etc/app/app.env /tmp/restore-test/etc/app/app.env
+sudo stat -c '%a %U:%G %n' /etc/app/app.env /tmp/restore-test/etc/app/app.env</code></pre>
+<p><strong>Tanda berhasil:</strong> Harapkan diff tanpa perbedaan, hash 64 karakter yang sama, dan izin secret 600 dengan kepemilikan sesuai A3. Bandingkan dengan sumber yang tidak berubah sejak snapshot. Cache yang dikecualikan atau perubahan data sesudah backup dapat menjelaskan perbedaan; selidiki, jangan langsung menyimpulkan korupsi. Untuk credentials-only, bandingkan jalur credentials yang benar-benar dipakai.</p>
+<h3>4.3 — Hapus hasil uji</h3>
+<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<pre><code># Delete the temporary restored copy so plaintext secrets do not remain in /tmp
+sudo rm -rf /tmp/restore-test
+ls -la /tmp/restore-test || true</code></pre>
+<p><strong>Tanda berhasil:</strong> Harapkan No such file or directory. <code>|| true</code> menyamarkan kode keluar, jadi baca pesannya. Pastikan direktori uji tidak tersisa; penghapusan biasa ini bukan klaim penghapusan forensik pada media.</p>
+<figure class="inline-fig"><img src="../2026-12-08-a5-isi-3-uji-restore-verifikasi-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Panah dari brankas mengarah ke berkas di kotak uji berpagar, dengan kaca pembesar bertanda centang dan tempat sampah di sebelahnya." /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+<h2 id="id-s6">5. Siapkan pemulihan darurat dan pemeriksaan rutin</h2>
+<p>Simpan urutan pemulihan yang bisa diikuti ketika VPS asal tidak tersedia. Periksa snapshot, log, kapasitas, dan hasil uji restore secara berkala serta setelah mengubah daftar berkas penting.</p>
+<h3>5.1 — Urutan pemulihan darurat</h3>
+<p class="where"><strong>VPS pengganti — sebagai user sudo (username)</strong></p>
+<ol><li>Siapkan Ubuntu 24.04, SSH, akun app, firewall, Caddy, dan Restic mengikuti A1–A4.</li><li>Ambil password dari pengelola kata sandi offline dan hubungkan repositori off-site.</li><li>Pulihkan ke folder sementara root-only, periksa integritas, lalu tempatkan kode, unit, drop-in, secret, dan konfigurasi sesuai jalurnya. Periksa kepemilikan serta izin sebelum menyalakan layanan.</li><li>Untuk credentials TPM2, buat ulang dari nilai utama offline bila pindah mesin.</li><li>Muat ulang systemd, nyalakan layanan, sesuaikan DNS example.com, dan uji GET aplikasi serta kepercayaan HTTPS sesuai A4. Hapus hasil restore sementara setelah selesai.</li></ol>
+<p><strong>Tanda berhasil:</strong> layanan berfungsi memakai konfigurasi dan secret hasil pemulihan. Pemulihan beberapa berkas saja belum membuktikan seluruh aplikasi pulih.</p>
+<h3>5.2 — Periksa kesehatan backup</h3>
+<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<pre><code># Check timer schedule, recent backup logs, latest snapshots, and local disk usage
+systemctl status vps-backup.timer --no-pager
+sudo journalctl -u vps-backup.service -n 20 --no-pager
+sudo bash -c 'set -a; source /etc/backup/restic.env; set +a; restic snapshots | tail -n 10'
+df -h /var/backups</code></pre>
+<p><strong>Tanda berhasil:</strong> Harapkan timer active (waiting), snapshot terbaru sesuai jadwal, log bebas error, dan kapasitas memadai. Jika memakai SFTP, periksa kapasitas tujuan juga; df lokal tidak mengukur ruang remote. Ulangi uji restore berkala, misalnya bulanan.</p>
+<h2 id="id-s7">Daftar periksa akhir</h2>
+<ul><li>☐ Password repo berizin 600 dan tersedia terpisah dalam pengelola kata sandi offline.</li><li>☐ Secret tidak masuk Git; backup berisi secret terenkripsi.</li><li>☐ Daftar mencakup kode, unit, drop-in A3, secret, Caddy, dan pasangan kunci host bila digunakan.</li><li>☐ Salinan off-site ada dan berhasil dipakai untuk uji restore.</li><li>☐ Timer enabled, log bersih, retensi ditinjau, dan kapasitas cukup.</li><li>☐ Pemeriksaan penuh, diff, hash, serta izin hasil restore sudah diperiksa.</li><li>☐ Folder /tmp/restore-test sudah dihapus.</li></ul>
+<h2 id="id-s8">Batas dari temuan ini</h2>
+<p>Perintah belum diuji di VPS sungguhan; diverifikasi terhadap dokumentasi resmi per 8 Des 2026. Hasil yang diharapkan bukan laporan backup atau pemulihan nyata.</p>
+<p>Contoh ini berfokus pada berkas dan konfigurasi. Database aktif perlu dump konsisten. Snapshot saat data berubah tidak otomatis menjadi salinan aplikasi yang konsisten.</p>
+<p>Backup lokal saja tidak melindungi dari hilangnya VPS. Jalur SFTP memerlukan SSH yang bekerja untuk proses backup; jalur rsync masih manual dalam contoh ini. Jangan mengandalkan salinan off-site yang belum diuji.</p>
+<p>Kredensial yang terikat TPM2 tidak berpindah hanya dengan menyalin berkas. Lindungi nilai utama dan password repo secara terpisah. Dua dokumen CISA tidak terbaca penuh saat riset; prinsip off-site dirujuk ke Ubuntu Server Documentation.</p>
+<p>Panduan ini untuk satu VPS. Pemantauan kegagalan dibahas di A6. Versi dan dokumentasi cepat berubah, cek sumber resmi.</p>
+<h2 id="id-s9">Sumber dan tanggal tinjauan</h2>
+<p>Semua sumber di bawah diperiksa pada 8 Des 2026; tanggal terbit yang tidak tercantum tidak ditebak.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Sumber</th><th>Terbit/pembaruan</th><th>Dicek</th></tr></thead><tbody><tr><td>S1 — Restic Documentation — Installation (Debian/Ubuntu) — <a href="https://restic.readthedocs.io/en/stable/020_installation.html" rel="noopener">S1</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S2 — Restic Documentation — Introduction — <a href="https://restic.readthedocs.io/en/stable/010_introduction.html" rel="noopener">S2</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S3 — Restic Documentation — Preparing a new repository — <a href="https://restic.readthedocs.io/en/stable/030_preparing_a_new_repo.html" rel="noopener">S3</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S4 — Restic Documentation — Backing up — <a href="https://restic.readthedocs.io/en/stable/040_backup.html" rel="noopener">S4</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S5 — Restic Documentation — Working with repositories — <a href="https://restic.readthedocs.io/en/stable/045_working_with_repos.html" rel="noopener">S5</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S6 — Restic Documentation — Restoring from backup — <a href="https://restic.readthedocs.io/en/stable/050_restore.html" rel="noopener">S6</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S7 — Restic Documentation — Removing backup snapshots &amp; References (Design) — <a href="https://restic.readthedocs.io/en/stable/060_forget.html" rel="noopener">S7.1</a> · <a href="https://restic.readthedocs.io/en/stable/100_references.html" rel="noopener">S7.2</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S8 — Restic Documentation — Scripting (Environment variables) — <a href="https://restic.readthedocs.io/en/stable/075_scripting.html" rel="noopener">S8</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S9 — systemd v255 Manpages — <code>systemd.timer(5)</code>, <code>systemd.time(7)</code>, <code>systemd.service(5)</code>, <code>systemd-creds(1)</code> — <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.timer.html" rel="noopener">S9.1</a> · <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.time.html" rel="noopener">S9.2</a> · <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.service.html" rel="noopener">S9.3</a> · <a href="https://www.freedesktop.org/software/systemd/man/255/systemd-creds.html" rel="noopener">S9.4</a></td><td>Versi systemd 255 (cabang Ubuntu 24.04)</td><td>8 Des 2026</td></tr><tr><td>S10 — Ubuntu Server Documentation — Backups and version control &amp; Back up using shell scripts — <a href="https://documentation.ubuntu.com/server/how-to/backups/" rel="noopener">S10.1</a> · <a href="https://documentation.ubuntu.com/server/how-to/backups/back-up-using-shell-scripts/" rel="noopener">S10.2</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S11 — Ubuntu Changelogs (resmi) — Daftar paket <code>restic</code> (<code>universe</code>) — <a href="https://changelogs.ubuntu.com/changelogs/pool/universe/r/restic/" rel="noopener">S11</a></td><td>Cabang 24.04 terakhir <code>restic_0.16.4-2ubuntu0.24.04.3/</code> bertanggal 21 Jul 2025</td><td>8 Des 2026</td></tr><tr><td>S12 — Ubuntu Changelogs (resmi) — Daftar paket <code>borgbackup</code> (<code>universe</code>) — <a href="https://changelogs.ubuntu.com/changelogs/pool/universe/b/borgbackup/" rel="noopener">S12</a></td><td>Cabang 24.04 <code>borgbackup_1.2.7-2build3/</code> bertanggal 1 Apr 2024</td><td>8 Des 2026</td></tr><tr><td>S13 — Ubuntu Changelogs (resmi) — Daftar paket <code>rsync</code> &amp; <code>tar</code> (<code>main</code>) — <a href="https://changelogs.ubuntu.com/changelogs/pool/main/r/rsync/" rel="noopener">S13.1</a> · <a href="https://changelogs.ubuntu.com/changelogs/pool/main/t/tar/" rel="noopener">S13.2</a></td><td><code>rsync_3.2.8-0ubuntu0.24.04.1/</code> (30 Nov 2026); <code>tar_1.35+dfsg-3ubuntu0.4/</code> (22 Jul 2026)</td><td>8 Des 2026</td></tr><tr><td>S14 — BorgBackup Official Documentation — Quick Start (v1.4.5) — <a href="https://borgbackup.readthedocs.io/en/stable/quickstart.html" rel="noopener">S14</a></td><td>Tidak dicantumkan pada halaman (versi dok <code>1.4.5</code>)</td><td>8 Des 2026</td></tr><tr><td>S15 — Linux man-pages — <code>sha256sum(1)</code> &amp; <code>diff(1)</code> — <a href="https://man7.org/linux/man-pages/man1/sha256sum.1.html" rel="noopener">S15.1</a> · <a href="https://man7.org/linux/man-pages/man1/diff.1.html" rel="noopener">S15.2</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S16 — RFC Editor — RFC 2606 &amp; RFC 5737 — <a href="https://www.rfc-editor.org/rfc/rfc2606" rel="noopener">S16.1</a> · <a href="https://www.rfc-editor.org/rfc/rfc5737" rel="noopener">S16.2</a></td><td>RFC 2606: Jun 1999; RFC 5737: Jan 2010</td><td>8 Des 2026</td></tr></tbody></table></div>
+<h2 id="id-s10">Tanya jawab</h2>
+<div class="faq-list"><details class="faq-item"><summary>Mengapa panduan ini memilih Restic sebagai jalur utama dibanding BorgBackup atau skrip tar?</summary><p>Restic tersedia langsung di repositori resmi Ubuntu 24.04 dan mengenkripsi setiap snapshot secara bawaan memakai AES-256 CTR serta autentikasi Poly1305-AES. Selain itu, Restic mendukung deduplikasi, kompresi, dan penyimpanan jarak jauh lewat SFTP biasa tanpa memasang perangkat lunak tambahan di server tujuan. BorgBackup tetap menjadi alternatif kuat jika server tujuan bisa dipasangi Borg.</p></details>
+<details class="faq-item"><summary>Bolehkah secret seperti app.env atau password backup Restic disimpan di Git agar ikut tercadangkan?</summary><p>Tidak, secret seperti app.env, kunci privat TLS, atau password repositori Restic tidak boleh masuk ke Git karena riwayat komit mudah bocor. Simpan berkas secret di dalam repositori backup terenkripsi seperti Restic, lalu simpan password pembuka repositori secara terpisah di pengelola kata sandi offline agar pemulihan tetap mungkin tanpa membocorkan kunci.</p></details>
+<details class="faq-item"><summary>Mengapa backup VPS wajib diuji pemulihannya walaupun jadwal backup otomatis tidak menampilkan error?</summary><p>Backup yang belum pernah diuji pemulihannya bisa gagal diam-diam akibat repositori rusak, password salah, atau berkas penting terlewat dari daftar backup. Menjalankan restic check dengan opsi --read-data dan memulihkan snapshot terbaru ke folder sementara berizin ketat membuktikan berkas benar-benar bisa dibaca utuh, cocok checksum-nya, dan siap dipakai saat VPS bermasalah.</p></details>
+<details class="faq-item"><summary>Jika memakai systemd-creds dari A3, apakah /etc/credstore.encrypted cukup dicadangkan sendirian?</summary><p>Tidak. Kamu harus mencadangkan /etc/credstore.encrypted bersama /var/lib/systemd/credential.secret di dalam backup terenkripsi bila memakai kunci host tanpa chip TPM2. Tanpa credential.secret, berkas terenkripsi tidak bisa dibuka di VPS baru. Jika kredensial diikat ke chip TPM2 perangkat keras lama, simpan juga nilai secret utamanya di pengelola kata sandi offline sebagai cadangan.</p></details></div>
+<p>Informasi ini cepat berubah; cek sumber resmi untuk versi yang terpasang.</p>
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke A6: segera hadir</h2><p>Setelah backup dan uji pemulihan lolos, lanjutkan ke A6 untuk memantau aplikasi, mendeteksi kegagalan backup, dan mengelola pembaruan keamanan.</p></div><a class="btn btn-lime" href="#id-s7">Cek daftar periksa</a></div>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Checklist</p><h3>Uji pemulihan berhasil?</h3><p>Cocokkan hasilmu dengan daftar periksa akhir sebelum lanjut ke A6.</p><a class="btn btn-lime btn-block" href="#id-s7">Buka checklist</a></div>
+    <div class="side-card"><p class="kicker">// Seri</p><h3>Tips Pemula AI & Builder</h3><p>Ini bagian 5. Bagian 1 sudah terbit dan bagian 2–4 masih pratinjau; bagian berikutnya sedang disiapkan.</p><a class="more" href="../../../blog/">Lihat semua artikel →</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../../preview/store-secrets-and-api-keys-safely-vps/" tabindex="-1" aria-hidden="true"><img src="../../../preview/store-secrets-and-api-keys-safely-vps/2026-12-08-a3-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="../../../preview/store-secrets-and-api-keys-safely-vps/">Simpan Secret dan Kunci API dengan Aman di VPS</a></h3><p><a class="more" href="../../../preview/store-secrets-and-api-keys-safely-vps/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../../preview/connect-domain-and-https-on-vps/" tabindex="-1" aria-hidden="true"><img src="../../../preview/connect-domain-and-https-on-vps/2026-12-08-a4-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="../../../preview/connect-domain-and-https-on-vps/">Hubungkan Domain dan Aktifkan HTTPS di VPS</a></h3><p><a class="more" href="../../../preview/connect-domain-and-https-on-vps/">Baca artikel →</a></p></div></article><article class="card soon"><div class="soon-media"><span>Segera hadir</span></div><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3>Pantau Aplikasi VPS dan Kelola Pembaruan Keamanan</h3><p>Sedang disiapkan. Belum terbit.</p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script>(function(){
+const config={"titles":{"en":"Back Up Your VPS App and Test the Restore","id":"Backup Aplikasi VPS dan Uji Pemulihannya"},"descriptions":{"en":"Set up encrypted backups for your Ubuntu 24.04 VPS app using Restic and a systemd timer, keep off-site copies, and run an isolated restore test cleanly.","id":"Siapkan backup terenkripsi aplikasi VPS Ubuntu 24.04 dengan Restic dan systemd timer, kirim salinan off-site, lalu uji pemulihan ke folder sementara aman."},"faq":{"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Why does this guide choose Restic over BorgBackup or plain tar scripts as the primary path?","acceptedAnswer":{"@type":"Answer","text":"Restic is available in the official Ubuntu 24.04 repository and encrypts every snapshot by default using AES-256 CTR with Poly1305-AES authentication. It also provides deduplication, compression, and off-site SFTP storage without installing extra backup software on the remote host. BorgBackup remains a solid alternative when you control the remote server software."}},{"@type":"Question","name":"Can I store secrets like app.env or the Restic backup password in Git so they stay backed up?","acceptedAnswer":{"@type":"Answer","text":"No, secrets such as app.env, TLS private keys, or your Restic repository password must never enter Git because commit history is hard to purge. Store application secrets inside an encrypted backup repository like Restic, and keep the repository unlock password separately in an offline password manager so recovery works without exposing keys."}},{"@type":"Question","name":"Why must I test restoring my VPS backup even when scheduled backup runs show no errors?","acceptedAnswer":{"@type":"Answer","text":"An untested backup can fail silently due to repository corruption, a wrong password, or critical files missing from the backup list. Running restic check with --read-data and restoring the latest snapshot into a locked temporary directory proves your files decrypt cleanly, match original checksums, and remain usable during a real VPS outage."}},{"@type":"Question","name":"If I use systemd-creds from A3, is backing up /etc/credstore.encrypted alone enough?","acceptedAnswer":{"@type":"Answer","text":"No. You must back up /etc/credstore.encrypted together with /var/lib/systemd/credential.secret inside an encrypted backup when using host-key encryption without TPM2. Without credential.secret, those encrypted files cannot be decrypted on a new VPS. If credentials are bound to a hardware TPM2 chip, also keep master values in an offline password manager."}}]},"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Mengapa panduan ini memilih Restic sebagai jalur utama dibanding BorgBackup atau skrip tar?","acceptedAnswer":{"@type":"Answer","text":"Restic tersedia langsung di repositori resmi Ubuntu 24.04 dan mengenkripsi setiap snapshot secara bawaan memakai AES-256 CTR serta autentikasi Poly1305-AES. Selain itu, Restic mendukung deduplikasi, kompresi, dan penyimpanan jarak jauh lewat SFTP biasa tanpa memasang perangkat lunak tambahan di server tujuan. BorgBackup tetap menjadi alternatif kuat jika server tujuan bisa dipasangi Borg."}},{"@type":"Question","name":"Bolehkah secret seperti app.env atau password backup Restic disimpan di Git agar ikut tercadangkan?","acceptedAnswer":{"@type":"Answer","text":"Tidak, secret seperti app.env, kunci privat TLS, atau password repositori Restic tidak boleh masuk ke Git karena riwayat komit mudah bocor. Simpan berkas secret di dalam repositori backup terenkripsi seperti Restic, lalu simpan password pembuka repositori secara terpisah di pengelola kata sandi offline agar pemulihan tetap mungkin tanpa membocorkan kunci."}},{"@type":"Question","name":"Mengapa backup VPS wajib diuji pemulihannya walaupun jadwal backup otomatis tidak menampilkan error?","acceptedAnswer":{"@type":"Answer","text":"Backup yang belum pernah diuji pemulihannya bisa gagal diam-diam akibat repositori rusak, password salah, atau berkas penting terlewat dari daftar backup. Menjalankan restic check dengan opsi --read-data dan memulihkan snapshot terbaru ke folder sementara berizin ketat membuktikan berkas benar-benar bisa dibaca utuh, cocok checksum-nya, dan siap dipakai saat VPS bermasalah."}},{"@type":"Question","name":"Jika memakai systemd-creds dari A3, apakah /etc/credstore.encrypted cukup dicadangkan sendirian?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Kamu harus mencadangkan /etc/credstore.encrypted bersama /var/lib/systemd/credential.secret di dalam backup terenkripsi bila memakai kunci host tanpa chip TPM2. Tanpa credential.secret, berkas terenkripsi tidak bisa dibuka di VPS baru. Jika kredensial diikat ke chip TPM2 perangkat keras lama, simpan juga nilai secret utamanya di pengelola kata sandi offline sebagai cadangan."}}]}}};
+function setLang(l){
+ l=l==='id'?'id':'en';
+ document.documentElement.lang=l;
+ document.querySelectorAll('[data-language]').forEach(function(e){e.hidden=e.dataset.language!==l;});
+ document.querySelectorAll('[data-l]').forEach(function(a){a.setAttribute('aria-current',String(a.dataset.l===l));});
+ document.title=config.titles[l];
+ document.querySelector('meta[name="description"]').content=config.descriptions[l];
+ ['og:title','twitter:title','og:description','twitter:description'].forEach(function(key){document.querySelector('meta['+(key.startsWith('og:')?'property':'name')+'="'+key+'"]').content=key.endsWith('title')?config.titles[l]:config.descriptions[l];});
+ document.querySelector('meta[property="og:locale"]').content=l==='en'?'en_US':'id_ID';
+ document.querySelector('meta[property="og:locale:alternate"]').content=l==='en'?'id_ID':'en_US';
+ const node=document.getElementById('structured-data'),data=JSON.parse(node.textContent);
+ data['@graph']=data['@graph'].map(function(x){return x['@type']==='FAQPage'?config.faq[l]:x;});node.textContent=JSON.stringify(data);
+ try{localStorage.setItem('fw-lang',l);}catch(e){}
+}
+window.setLang=setLang;
+function fromLocation(){setLang('id');}
+fromLocation();
+})();</script>
+<script>(function(){
+function u(){return location.href.split('#')[0];}
+document.querySelectorAll('[data-share]').forEach(function(a){
+ a.addEventListener('click',function(e){var k=a.dataset.share,url=encodeURIComponent(u()),t=encodeURIComponent(document.title);
+  if(k==='copy'){e.preventDefault();var s=a.closest('.side-card').querySelector('.share-status');(navigator.clipboard?navigator.clipboard.writeText(u()):Promise.reject()).then(function(){s.textContent=a.dataset.done;},function(){s.textContent=u();});return;}
+  a.href=k==='wa'?'https://wa.me/?text='+t+'%20'+url:k==='li'?'https://www.linkedin.com/sharing/share-offsite/?url='+url:'https://x.com/intent/post?url='+url+'&text='+t;});});
+var mq=window.matchMedia('(max-width: 900px)');function tocMode(){document.querySelectorAll('details.toc').forEach(function(d){d.open=!mq.matches;});}
+tocMode();mq.addEventListener&&mq.addEventListener('change',tocMode);
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){if(mq.matches)a.closest('details').open=false;});});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.id;document.querySelectorAll('.toc a').forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});}});},{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('.prose h2[id]').forEach(function(h){io.observe(h);});}
+var LL={id:{c:'Salin',d:'Tersalin',f:'Gagal menyalin',a:'Salin perintah'},en:{c:'Copy',d:'Copied!',f:'Copy failed',a:'Copy command'}},cnt={};
+function cleanCode(t){return t.replace(/\r/g,'').split('\n').map(function(x){return x.replace(/[ \t ]+$/,'');}).join('\n').replace(/^\n+|\n+$/g,'');}
+function fallback(t){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);return ok;}
+function copyText(t){if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).catch(function(){if(!fallback(t))throw new Error('x');});}return new Promise(function(ok,no){fallback(t)?ok():no(new Error('x'));});}
+document.querySelectorAll('.prose pre').forEach(function(pre){var code=pre.querySelector('code')||pre;var box=pre.closest('[data-language]');var lg=((box&&box.dataset.language)||document.documentElement.lang||'en').slice(0,2)==='id'?'id':'en';var L=LL[lg];cnt[lg]=(cnt[lg]||0)+1;var i=cnt[lg]-1;
+ var w=document.createElement('div');w.className='code-block';pre.parentNode.insertBefore(w,pre);w.appendChild(pre);
+ var b=document.createElement('button');b.type='button';b.className='copy-btn';b.textContent=L.c;b.setAttribute('aria-label',L.a+' '+(i+1));
+ var live=document.createElement('span');live.className='sr-only';live.setAttribute('aria-live','polite');
+ var tm;b.addEventListener('click',function(){copyText(cleanCode(code.textContent)).then(function(){b.textContent=L.d;b.classList.add('done');live.textContent=L.d;},function(){b.textContent=L.f;live.textContent=L.f;}).then(function(){clearTimeout(tm);tm=setTimeout(function(){b.textContent=L.c;b.classList.remove('done');live.textContent='';},2000);});});
+ w.appendChild(b);w.appendChild(live);});
+})();</script>
+</body></html>
