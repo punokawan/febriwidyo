@@ -148,7 +148,7 @@
   </div>
 </div></section>
 <div class="shell post-layout">
-  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">0. Prepare a recovery path</a></li><li><a href="#en-s2">1. Update the system</a></li><li><a href="#en-s3">2. Create a non-root account</a></li><li><a href="#en-s4">3. Create and test an SSH key</a></li><li><a href="#en-s5">4. Restrict SSH authentication</a></li><li><a href="#en-s6">5. Allow SSH before enabling UFW</a></li><li><a href="#en-s7">6. Install Fail2ban</a></li><li><a href="#en-s8">7. Enable automatic updates</a></li><li><a href="#en-s9">8. Restrict application ports</a></li><li><a href="#en-s10">9. Restrict the bot account and protect secrets</a></li><li><a href="#en-s11">10. Check logs</a></li><li><a href="#en-s12">11. Schedule backups and test recovery</a></li><li><a href="#en-s13">12. Final checklist</a></li><li><a href="#en-s14">Summary of 6 action groups</a></li><li><a href="#en-s15">Limits of these findings</a></li><li><a href="#en-s16">Sources and review date</a></li><li><a href="#en-s17">FAQ</a></li></ol></details>
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">0. Prepare a recovery path</a></li><li><a href="#en-s2">1. Update the system</a></li><li><a href="#en-s3">2. Create a non-root account</a></li><li><a href="#en-s4">3. Create and test an SSH key</a></li><li><a href="#en-s5">4. Restrict SSH authentication</a></li><li><a href="#en-s6">5. Allow SSH before enabling UFW</a></li><li><a href="#en-s7">6. Install Fail2ban</a></li><li><a href="#en-s8">7. Enable automatic updates</a></li><li><a href="#en-s9">8. Restrict application ports</a></li><li><a href="#en-s10">9. Restrict the bot account and protect secrets</a></li><li><a href="#en-s11">10. Check logs</a></li><li><a href="#en-s12">11. Schedule backups and test recovery</a></li><li><a href="#en-s13">12. Final checklist</a></li><li><a href="#en-agent">Apply it with your AI agent</a></li><li><a href="#en-s14">Summary of 6 action groups</a></li><li><a href="#en-s15">Limits of these findings</a></li><li><a href="#en-s16">Sources and review date</a></li><li><a href="#en-s17">FAQ</a></li></ol></details>
   <article class="prose">
     <div class="quick"><h2>Quick summary</h2><p>Prepare VPS access and basic protection before using it for production.</p><ol><li><span>Update the system and use a daily account other than root.</span></li><li><span>Set up an SSH key, then test login before disabling password auth.</span></li><li><span>Enable the firewall only after SSH access is allowed.</span></li><li><span>Restrict access to databases, AI gateways, and secret files.</span></li><li><span>Set up automatic updates, log checks, and backups.</span></li></ol></div>
     <p>Getting your first VPS ready for production? Your workload might be a Telegram bot, an AI agent, an API gateway like LiteLLM, or a web application.</p>
@@ -193,6 +193,73 @@ sudo chmod 600 /opt/bot/.env</code></pre><p><strong>Success check:</strong> Run 
             </tbody>
           </table>
 
+          <h2 id="en-agent">Apply it with your AI agent</h2><p>Want help from an AI agent such as Claude Code, ChatGPT/Codex, or Gemini? Copy the prompt below as your first message, then fill in the placeholders with your own values. The agent still works on your server, so read every command before you approve it.</p><div class="warn-box"><p><strong>Note:</strong> the commands in this guide were checked against documentation but not yet tested on a real VPS. Do not paste passwords, private keys, or tokens into the agent chat. This prompt does not guarantee results; you still decide every risky step.</p></div><p class="where"><strong>AI agent — paste as your first message; not a shell command</strong></p><pre><code>Help me secure a new Ubuntu 24.04 LTS VPS (SSH port 22) before
+production use, following the guide "Secure Your First VPS
+Before Using It for Production".
+
+My values (I will fill them in; do not guess):
+- username        = the daily account to create
+- your_vps_ip     = my VPS IP address
+- you@example.com = label for the SSH key
+
+Working rules:
+1. Work step by step, one section per turn. Before running
+   anything, show the command, briefly explain what it does, and
+   wait for me to reply "continue".
+2. Ask for explicit confirmation before risky steps: changing SSH
+   configuration, restarting ssh, enabling UFW, deleting or
+   overwriting files, and rebooting.
+3. Do not lock me out: make sure I have tested a VPS snapshot and
+   the provider console, the old SSH session stays open, key login
+   works from a second terminal before SSH passwords are disabled,
+   and the OpenSSH rule exists before UFW is enabled.
+4. Never print, display, or store secrets (private keys,
+   passwords, .env contents, tokens, API keys) in chat, logs, or
+   your notes. Write secrets directly to files with tight
+   permissions.
+5. After each step, compare the result with the success check.
+   If the result differs, an error appears, or you are unsure:
+   stop and ask me. Do not attempt fixes on your own.
+6. This guide's commands were checked against documentation but
+   not yet tested on a real VPS. Inspect my server first, and do
+   not promise that it will be fully secure.
+
+Order:
+0. Ask whether the snapshot is complete and the provider
+   console/recovery has been tested (I do this in the panel).
+1. Update packages: apt update &amp;&amp; apt upgrade (not a release
+   upgrade).
+2. Create the username account with adduser and add it to sudo.
+3. On the laptop: create a passphrase-protected ed25519 SSH key
+   without overwriting old keys, install it for
+   username@your_vps_ip, test key login from a second terminal,
+   then test sudo whoami = root in that session.
+4. Write /etc/ssh/sshd_config.d/00-hardening.conf with
+   PasswordAuthentication no, KbdInteractiveAuthentication no,
+   PermitRootLogin prohibit-password. Check with sudo sshd -t and
+   sudo sshd -T, restart ssh only after I agree, then test key
+   login again from a new session.
+5. UFW: allow OpenSSH, ufw show added, enable after I agree, check
+   ufw status verbose and IPv6. Remind me to check the provider
+   firewall in the panel.
+6. Install fail2ban, write /etc/fail2ban/jail.local (banaction
+   = ufw; sshd jail: enabled = true, backend = systemd),
+   restart fail2ban, check fail2ban-client status sshd. Do not
+   trigger a ban from my IP.
+7. Install unattended-upgrades and run
+   dpkg-reconfigure --priority=low unattended-upgrades; remind
+   me that kernel patches may need a scheduled reboot.
+8. Review sudo ss -tulpn; propose binding app ports (e.g. port
+   4000), databases, and AI gateways to 127.0.0.1, then access
+   via an SSH tunnel. Do not change configs without approval.
+9. Create a bot service account (system, home /opt/bot, no sudo,
+   no docker group); set /opt/bot/.env owned by bot:bot with
+   mode 600 without reading its contents.
+10. Show how to watch logs: sudo journalctl -u ssh -f.
+11. Remind me to set up backups and test recovery in a separate
+    environment.
+Finish with a summary of steps 0-11: mark each as passed, not
+yet, or needs my manual check.</code></pre><p><strong>Success check:</strong> The agent asks about the snapshot and console first, explains the first command, and waits for you to reply "continue" before running it.</p>
           <div class="diagram-card"><figure><img src="./2026-12-07-vps-isi-1-ringkasan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Six icons in order: circular update arrows, a user, a key, a padlock with a block sign, a shield behind a brick wall, and a clock with a backup drive and check mark." /></figure><h2 id="en-s14">Summary of 6 action groups</h2><p>These six groups summarize the article’s 12 sections, rather than six complete steps.</p>
             <ol style="padding: 12px 20px; margin: 0; font-size: 14px; color: var(--muted);">
               <li>Update the system</li>
@@ -262,7 +329,7 @@ sudo chmod 600 /opt/bot/.env</code></pre><p><strong>Success check:</strong> Run 
   </div>
 </div></section>
 <div class="shell post-layout">
-  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">0. Siapkan jalan pemulihan</a></li><li><a href="#id-s2">1. Perbarui sistem</a></li><li><a href="#id-s3">2. Buat akun selain root</a></li><li><a href="#id-s4">3. Buat dan uji SSH key</a></li><li><a href="#id-s5">4. Batasi autentikasi SSH</a></li><li><a href="#id-s6">5. Izinkan SSH sebelum mengaktifkan UFW</a></li><li><a href="#id-s7">6. Pasang Fail2ban</a></li><li><a href="#id-s8">7. Aktifkan pembaruan otomatis</a></li><li><a href="#id-s9">8. Batasi port aplikasi</a></li><li><a href="#id-s10">9. Batasi akun bot dan lindungi secret</a></li><li><a href="#id-s11">10. Periksa log</a></li><li><a href="#id-s12">11. Jadwalkan backup dan uji pemulihan</a></li><li><a href="#id-s13">12. Checklist akhir</a></li><li><a href="#id-s14">Ringkasan 6 kelompok tindakan</a></li><li><a href="#id-s15">Batas dari temuan ini</a></li><li><a href="#id-s16">Sumber dan tanggal pemeriksaan</a></li><li><a href="#id-s17">Tanya jawab</a></li></ol></details>
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">0. Siapkan jalan pemulihan</a></li><li><a href="#id-s2">1. Perbarui sistem</a></li><li><a href="#id-s3">2. Buat akun selain root</a></li><li><a href="#id-s4">3. Buat dan uji SSH key</a></li><li><a href="#id-s5">4. Batasi autentikasi SSH</a></li><li><a href="#id-s6">5. Izinkan SSH sebelum mengaktifkan UFW</a></li><li><a href="#id-s7">6. Pasang Fail2ban</a></li><li><a href="#id-s8">7. Aktifkan pembaruan otomatis</a></li><li><a href="#id-s9">8. Batasi port aplikasi</a></li><li><a href="#id-s10">9. Batasi akun bot dan lindungi secret</a></li><li><a href="#id-s11">10. Periksa log</a></li><li><a href="#id-s12">11. Jadwalkan backup dan uji pemulihan</a></li><li><a href="#id-s13">12. Checklist akhir</a></li><li><a href="#id-agent">Terapkan lewat agent-mu</a></li><li><a href="#id-s14">Ringkasan 6 kelompok tindakan</a></li><li><a href="#id-s15">Batas dari temuan ini</a></li><li><a href="#id-s16">Sumber dan tanggal pemeriksaan</a></li><li><a href="#id-s17">Tanya jawab</a></li></ol></details>
   <article class="prose">
     <div class="quick"><h2>Ringkasan cepat</h2><p>Siapkan akses dan perlindungan dasar VPS sebelum dipakai untuk produksi.</p><ol><li><span>Perbarui sistem dan gunakan akun harian selain root.</span></li><li><span>Pasang SSH key, lalu uji login sebelum menonaktifkan password.</span></li><li><span>Aktifkan firewall setelah akses SSH diizinkan.</span></li><li><span>Batasi akses database, gateway AI, dan file berisi secret.</span></li><li><span>Siapkan pembaruan otomatis, pemeriksaan log, dan backup.</span></li></ol></div>
     <p>Sedang menyiapkan VPS pertamamu untuk produksi? Beban kerjanya bisa berupa bot Telegram, AI agent, API gateway seperti LiteLLM, atau aplikasi web.</p>
@@ -307,6 +374,70 @@ sudo chmod 600 /opt/bot/.env</code></pre><p><strong>Tanda berhasil:</strong> Jal
             </tbody>
           </table>
 
+          <h2 id="id-agent">Terapkan lewat agent-mu</h2><p>Ingin dibantu agent AI seperti Claude Code, ChatGPT/Codex, atau Gemini? Salin prompt di bawah sebagai pesan pertama, lalu isi placeholder dengan datamu sendiri. Agent tetap bekerja di server milikmu, jadi baca setiap perintah sebelum menyetujuinya.</p><div class="warn-box"><p><strong>Catatan:</strong> perintah di panduan ini sudah dicocokkan dengan dokumentasi tetapi belum diuji di VPS nyata. Jangan menempelkan password, key privat, atau token ke chat agent. Prompt ini tidak menjamin hasil; kamu tetap yang memutuskan setiap langkah berisiko.</p></div><p class="where"><strong>Agent AI — tempel sebagai pesan pertama; bukan perintah shell</strong></p><pre><code>Kamu membantu saya mengamankan VPS baru Ubuntu 24.04 LTS
+(SSH port 22) sebelum dipakai untuk produksi, mengikuti panduan
+"Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi".
+
+Data saya (ganti sendiri; jangan menebak):
+- username        = nama akun harian yang akan dibuat
+- your_vps_ip     = alamat IP VPS saya
+- you@example.com = label untuk SSH key
+
+Aturan kerja:
+1. Kerjakan bertahap, satu bagian per giliran. Sebelum menjalankan,
+   tunjukkan perintahnya, jelaskan singkat gunanya, lalu tunggu
+   saya menjawab "lanjut".
+2. Minta konfirmasi eksplisit sebelum langkah berisiko: mengubah
+   konfigurasi SSH, restart ssh, mengaktifkan UFW, menghapus atau
+   menimpa berkas, dan reboot.
+3. Jangan sampai saya terkunci: pastikan snapshot VPS dan konsol
+   penyedia sudah saya uji, sesi SSH lama tetap terbuka, login
+   dengan key berhasil dari terminal kedua sebelum password SSH
+   dimatikan, dan aturan OpenSSH sudah ada sebelum UFW aktif.
+4. Jangan mencetak, menampilkan, atau menyimpan rahasia (key
+   privat, password, isi .env, token, API key) di chat, log, atau
+   catatanmu. Secret dibuat langsung ke berkas berizin terbatas.
+5. Setelah tiap langkah, cocokkan hasil dengan tanda berhasil.
+   Jika hasil berbeda, ada error, atau ragu: berhenti dan tanya
+   saya. Jangan mencoba perbaikan sendiri.
+6. Perintah panduan ini sudah dicocokkan dengan dokumentasi
+   tetapi belum diuji di VPS nyata. Periksa dulu kondisi server
+   saya, dan jangan menjanjikan server menjadi aman sepenuhnya.
+
+Urutan:
+0. Tanyakan apakah snapshot sudah selesai dan konsol/recovery
+   penyedia sudah diuji (saya kerjakan sendiri di panel).
+1. Perbarui paket: apt update &amp;&amp; apt upgrade (bukan upgrade rilis).
+2. Buat akun username dengan adduser dan masukkan ke grup sudo.
+3. Di laptop: buat SSH key ed25519 berpassphrase tanpa menimpa
+   key lama, pasang ke username@your_vps_ip, uji login key dari
+   terminal kedua, lalu uji sudo whoami = root di sesi itu.
+4. Tulis /etc/ssh/sshd_config.d/00-hardening.conf berisi
+   PasswordAuthentication no, KbdInteractiveAuthentication no,
+   PermitRootLogin prohibit-password. Cek dengan sudo sshd -t dan
+   sudo sshd -T, restart ssh hanya setelah saya setuju, lalu uji
+   login key lagi dari sesi baru.
+5. UFW: allow OpenSSH, ufw show added, aktifkan setelah saya
+   setuju, cek ufw status verbose dan IPv6. Ingatkan saya
+   memeriksa firewall di panel penyedia.
+6. Pasang fail2ban, tulis /etc/fail2ban/jail.local (banaction =
+   ufw; jail sshd: enabled = true, backend = systemd), restart
+   fail2ban, cek fail2ban-client status sshd. Jangan picu ban
+   dari IP saya.
+7. Pasang unattended-upgrades dan jalankan
+   dpkg-reconfigure --priority=low unattended-upgrades; ingatkan
+   bahwa patch kernel bisa perlu reboot terjadwal.
+8. Tinjau sudo ss -tulpn; usulkan binding 127.0.0.1 untuk port
+   aplikasi (contoh port 4000), database, dan gateway AI, lalu
+   akses lewat SSH tunnel. Jangan ubah konfigurasi tanpa izin.
+9. Buat akun layanan bot (system, home /opt/bot, tanpa sudo dan
+   tanpa grup docker); atur /opt/bot/.env milik bot:bot dengan
+   izin 600 tanpa membaca isinya.
+10. Tunjukkan cara memantau log: sudo journalctl -u ssh -f.
+11. Ingatkan saya mengatur backup dan menguji pemulihan di
+    lingkungan terpisah.
+Akhiri dengan ringkasan langkah 0-11: tandai lolos, belum, atau
+perlu saya cek manual.</code></pre><p><strong>Tanda berhasil:</strong> Agent menanyakan snapshot dan konsol lebih dulu, menjelaskan perintah pertama, lalu menunggu jawaban "lanjut" sebelum menjalankannya.</p>
           <div class="diagram-card"><figure><img src="./2026-12-07-vps-isi-1-ringkasan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Enam ikon berurutan: panah pembaruan melingkar, sosok pengguna, kunci, gembok dengan tanda larangan, perisai di balik tembok bata, serta jam dengan drive cadangan dan tanda centang." /></figure><h2 id="id-s14">Ringkasan 6 kelompok tindakan</h2><p>Enam kelompok ini merangkum 12 bagian artikel, bukan enam langkah lengkap.</p>
             <ol style="padding: 12px 20px; margin: 0; font-size: 14px; color: var(--muted);">
               <li>Perbarui sistem</li>
