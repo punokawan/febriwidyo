@@ -94,13 +94,13 @@
       <p class="kicker">Beginner AI & Builder Tips · #4</p>
       <h1>Connect Your Domain and Enable HTTPS on a VPS</h1>
       <p class="lead">Connect a domain to your Ubuntu 24.04 VPS with Caddy automatic HTTPS: point DNS A/AAAA records, open UFW ports 80/443, proxy 127.0.0.1:3000, verify TLS.</p>
-      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="../../">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">Dec 8, 2026</time><span class="dot">·</span><span>11 min read</span></div>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="../../">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">Dec 8, 2026</time><span class="dot">·</span><span>13 min read</span></div>
     </div>
     <figure class="hero-figure"><img src="./2026-12-08-a4-hero-a-v1.png" width="1672" height="941" alt="A glowing green bridge with a glass padlock at its center connects a miniature globe to a cream server tower." fetchpriority="high" /></figure>
   </div>
 </div></section>
 <div class="shell post-layout">
-  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">0. Confirm your A2 app is ready for a proxy</a></li><li><a href="#en-s2">1. Point your domain DNS records to the VPS IP</a></li><li><a href="#en-s3">2. Open ports 80 and 443 in the UFW firewall</a></li><li><a href="#en-s4">3. Install Caddy from the official stable repository</a></li><li><a href="#en-s5">4. Configure the reverse proxy and automatic HTTPS</a></li><li><a href="#en-s6">5. Verify HTTPS and automatic renewal readiness</a></li><li><a href="#en-s7">Final checklist</a></li><li><a href="#en-s8">Limits of these findings</a></li><li><a href="#en-s9">Sources and review date</a></li><li><a href="#en-s10">Frequently asked questions</a></li></ol></details>
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">0. Confirm your A2 app is ready for a proxy</a></li><li><a href="#en-s2">1. Point your domain DNS records to the VPS IP</a></li><li><a href="#en-s3">2. Open ports 80 and 443 in the UFW firewall</a></li><li><a href="#en-s4">3. Install Caddy from the official stable repository</a></li><li><a href="#en-s5">4. Configure the reverse proxy and automatic HTTPS</a></li><li><a href="#en-s6">5. Verify HTTPS and automatic renewal readiness</a></li><li><a href="#en-s7">Final checklist</a></li><li><a href="#en-agent">Apply it with your AI agent</a></li><li><a href="#en-s8">Limits of these findings</a></li><li><a href="#en-s9">Sources and review date</a></li><li><a href="#en-s10">Frequently asked questions</a></li></ol></details>
   <article class="prose">
     <div class="quick"><h2>Quick summary</h2><ol><li><span>Keep the backend on <code>127.0.0.1:3000</code>; do not expose port <code>3000</code>.</span></li><li><span>Point the DNS A record to the VPS IPv4; add AAAA only with working IPv6.</span></li><li><span>Allow TCP <code>80</code> and <code>443</code> in UFW and the provider firewall.</span></li><li><span>Install Caddy from its official stable repository.</span></li><li><span>Configure the domain and proxy, then validate before reloading.</span></li><li><span>Check redirects, an application GET, certificate trust, and renewal readiness.</span></li></ol></div>
     <p>Your A2 app runs on <code>127.0.0.1:3000</code>, with secrets handled through A3. Now you will add a domain and Caddy as the public HTTPS entry point while keeping the application port local.</p>
@@ -234,6 +234,64 @@ sudo ls -la /var/lib/caddy/.local/share/caddy/certificates/</code></pre>
 <figure class="inline-fig"><img src="./2026-12-08-a4-isi-3-cek-tls-renew-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Two circular arrows surround a certificate seal with a green check mark, with a glowing green indicator above it." /></figure>
 <h2 id="en-s7">Final checklist</h2>
 <ul><li>☐ DNS A matches the VPS IPv4; AAAA is configured only with working IPv6.</li><li>☐ UFW and provider rules allow SSH, TCP <code>80</code>, and TCP <code>443</code>; port <code>3000</code> is not exposed.</li><li>☐ The backend remains on <code>127.0.0.1:3000</code>; Caddy is active and enabled.</li><li>☐ HTTP redirects to HTTPS with <code>308</code>.</li><li>☐ The application GET succeeds and certificate trust passes without <code>-k</code>.</li><li>☐ Persistent certificate data exists and logs show no recurring ACME errors.</li></ul>
+<h2 id="en-agent">Apply it with your AI agent</h2>
+<p>Copy the prompt below as the first message to your chosen agent. Fill in the article’s non-secret placeholders yourself, then provide the article text. Read every command before approving it.</p>
+<div class="warn-box"><p>Commands have not been tested on a real VPS. Do not paste tokens, passwords, or keys into the agent chat. This prompt does not guarantee results; check each stage’s output.</p></div>
+<p class="where"><strong>AI agent — paste as the first message; not a shell command</strong></p>
+<pre><code>Help me apply this article on Ubuntu 24.04 LTS:
+"Connect Your Domain and Enable HTTPS on a VPS".
+I fill in only the non-secret placeholders already in the article.
+Do not add placeholders or guess my personal values.
+
+Working rules:
+1. Ask for the full article if it is unavailable. Use only its
+   exact code, paths, filenames, and options. Do not add commands
+   or guess missing configuration.
+2. Work on one stage per turn. Show commands without secrets,
+   explain them briefly, and wait for my reply "continue".
+3. Request explicit confirmation before systemd or firewall
+   changes, permissions, overwrites, deletions, restarts, reboots,
+   or restores. Earlier approval does not authorize a new risk.
+4. Before changes, confirm a suitable snapshot or backup exists
+   and I have checked recovery-console access. Keep the old SSH
+   session open and test access from a second session.
+   Stop if prerequisites are missing. Do not invent snapshot
+   commands or SSH changes that are absent from the article.
+5. Never print, display, or store passwords, tokens, API keys,
+   private keys, or secret contents in chat, logs, notes, or files
+   you create. I enter and copy secrets locally myself without
+   the agent seeing or recording their values. Never ask me to
+   paste secrets in chat.
+6. Compare each result with the success check. If it differs,
+   an error occurs, or you are unsure, stop and ask me.
+   Do not attempt fixes yourself. Keep secret values out of reports.
+7. Commands have not been tested on a real VPS; they were checked
+   against official sources as of 8 Dec 2026. Inspect the server
+   first. Do not promise results or complete security.
+
+Follow the article's H2 order without additional commands:
+0. Check A2 app.service on 127.0.0.1:3000 and its network setup.
+1. I fill in example.com, optional www.example.com, IPv4
+   203.0.113.10, optional IPv6 2001:db8::10, and you@example.com
+   myself. These are examples, not my actual personal values.
+   I configure DNS in the panel; check A and AAAA as documented.
+2. Preserve SSH; after confirmation allow 80/tcp and 443/tcp in
+   UFW as documented. Do not expose 3000. I check the provider
+   firewall; use AAAA only with working IPv6.
+3. Install Caddy from the official stable repository using the
+   exact article block. Do not switch to Nginx + Certbot yourself.
+4. Back up /etc/caddy/Caddyfile to /etc/caddy/Caddyfile.bak.
+   Ask before overwriting. Use the exact article configuration;
+   enable optional www only with working DNS. Use caddy fmt
+   --overwrite /etc/caddy/Caddyfile and validate as documented.
+   Ask approval before systemctl reload caddy.
+5. Test the HTTP 308 redirect, application GET, trusted TLS, logs,
+   and /var/lib/caddy/.local/share/caddy/certificates/.
+   Distinguish HEAD from GET for the A2 Python example as explained.
+   Renewal readiness is not proof of a tested renewal.
+
+Finish with each stage marked passed, pending, or manual check.</code></pre>
+<p><strong>Success check:</strong> The agent follows the article order, waits for “continue”, and requests specific confirmation before risky steps. Results are checked without exposing secrets. If a result differs or an error occurs, the agent stops and asks.</p>
 <h2 id="en-s8">Limits of these findings</h2>
 <p>Commands not yet tested on a real VPS; checked against official docs as of 8 Dec 2026. Success checks describe results you must verify, not a completed live deployment.</p>
 <p>Ubuntu Packages pages and some Nginx documentation could not be read during research. Package checks used official Ubuntu changelogs, Ubuntu Server Documentation, and nginx.org instead.</p>
@@ -249,7 +307,7 @@ sudo ls -la /var/lib/caddy/.local/share/caddy/certificates/</code></pre>
 <details class="faq-item"><summary>How does Caddy renew TLS certificates automatically and when does renewal start?</summary><p>Caddy manages certificate renewal inside the caddy.service daemon without a separate cron job or Certbot timer. Using its default renewal_window_ratio of 0.3333, Caddy begins renewing a 90-day certificate when 30 days or less remain, or follows the issuer's ACME Renewal Information window, without dropping active user connections.</p></details>
 <details class="faq-item"><summary>How do I avoid hitting Let's Encrypt rate limits while testing or troubleshooting?</summary><p>Let's Encrypt enforces production limits, including 5 certificates per exact set of identifiers every 7 days and 5 authorization failures per identifier per hour as of August 5, 2026. During repeated tests, point Caddy's global acme_ca option to the Let's Encrypt staging endpoint first, then remove it before going live.</p></details></div>
 <p>This changes quickly; check official sources for your installed version.</p>
-    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Continue to A5: coming soon</h2><p>Once DNS, HTTPS, and the application response pass their checks, continue to A5 to back up the app and VPS configuration, then test recovery.</p></div><a class="btn btn-lime" href="#en-s7">Review the checklist</a></div>
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Continue to A5</h2><p>Once DNS, HTTPS, and the application response pass their checks, continue to A5 to back up the app and VPS configuration, then test recovery.</p></div><a class="btn btn-lime" href="#en-s7">Review the checklist</a></div>
   </article>
   <aside class="aside">
     <div class="cta-dark"><p class="kicker">// Checklist</p><h3>HTTPS up and running?</h3><p>Match your result against the 6-item final checklist before moving on to A5.</p><a class="btn btn-lime btn-block" href="#en-s7">Open the checklist</a></div>
@@ -262,7 +320,7 @@ sudo ls -la /var/lib/caddy/.local/share/caddy/certificates/</code></pre>
     </div><p class="share-status" aria-live="polite"></p></div>
   </aside>
 </div>
-<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../preview/deploy-app-on-vps-with-systemd/" tabindex="-1" aria-hidden="true"><img src="../../preview/deploy-app-on-vps-with-systemd/2026-12-08-a2-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="../../preview/deploy-app-on-vps-with-systemd/">Deploy Your First App on a VPS with systemd</a></h3><p><a class="more" href="../../preview/deploy-app-on-vps-with-systemd/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../preview/store-secrets-and-api-keys-safely-vps/" tabindex="-1" aria-hidden="true"><img src="../../preview/store-secrets-and-api-keys-safely-vps/2026-12-08-a3-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="../../preview/store-secrets-and-api-keys-safely-vps/">Store Secrets and API Keys Safely on a VPS</a></h3><p><a class="more" href="../../preview/store-secrets-and-api-keys-safely-vps/">Read article →</a></p></div></article><article class="card soon"><div class="soon-media"><span>Coming soon</span></div><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3>Back Up Your VPS App and Test Recovery</h3><p>In progress. Not published yet.</p></div></article></div></div></section>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../preview/deploy-app-on-vps-with-systemd/" tabindex="-1" aria-hidden="true"><img src="../../preview/deploy-app-on-vps-with-systemd/2026-12-08-a2-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="../../preview/deploy-app-on-vps-with-systemd/">Deploy Your First App on a VPS with systemd</a></h3><p><a class="more" href="../../preview/deploy-app-on-vps-with-systemd/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../preview/store-secrets-and-api-keys-safely-vps/" tabindex="-1" aria-hidden="true"><img src="../../preview/store-secrets-and-api-keys-safely-vps/2026-12-08-a3-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="../../preview/store-secrets-and-api-keys-safely-vps/">Store Secrets and API Keys Safely on a VPS</a></h3><p><a class="more" href="../../preview/store-secrets-and-api-keys-safely-vps/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../preview/backup-vps-app-and-test-restore/" tabindex="-1" aria-hidden="true"><img src="../../preview/backup-vps-app-and-test-restore/2026-12-08-a5-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="../../preview/backup-vps-app-and-test-restore/">Back Up Your VPS App and Test Recovery</a></h3><p><a class="more" href="../../preview/backup-vps-app-and-test-restore/">Read article →</a></p></div></article></div></div></section>
 </main>
 <footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Preview · not indexed</span></div></footer>
 </div>
@@ -280,13 +338,13 @@ sudo ls -la /var/lib/caddy/.local/share/caddy/certificates/</code></pre>
       <p class="kicker">Seri Tips Pemula AI & Builder · #4</p>
       <h1>Hubungkan Domain dan Aktifkan HTTPS di VPS</h1>
       <p class="lead">Hubungkan domain ke VPS Ubuntu 24.04 dan aktifkan HTTPS otomatis lewat Caddy reverse proxy: atur DNS A/AAAA, buka UFW 80/443, redirect 308, dan cek TLS.</p>
-      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="../../">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">8 Des 2026</time><span class="dot">·</span><span>10 menit baca</span></div>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="../../">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">8 Des 2026</time><span class="dot">·</span><span>12 menit baca</span></div>
     </div>
     <figure class="hero-figure"><img src="./2026-12-08-a4-hero-a-v1.png" width="1672" height="941" alt="Jembatan hijau bercahaya dengan gembok kaca di tengah menghubungkan bola dunia mini ke menara server krem." fetchpriority="high" /></figure>
   </div>
 </div></section>
 <div class="shell post-layout">
-  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">0. Pastikan aplikasi A2 siap menerima proxy</a></li><li><a href="#id-s2">1. Arahkan catatan DNS domain ke IP VPS</a></li><li><a href="#id-s3">2. Buka port 80 dan 443 di firewall UFW</a></li><li><a href="#id-s4">3. Pasang Caddy dari repositori stabil resmi</a></li><li><a href="#id-s5">4. Konfigurasi reverse proxy dan HTTPS otomatis</a></li><li><a href="#id-s6">5. Verifikasi HTTPS dan kesiapan pembaruan otomatis</a></li><li><a href="#id-s7">Daftar periksa akhir</a></li><li><a href="#id-s8">Batas dari temuan ini</a></li><li><a href="#id-s9">Sumber dan tanggal tinjauan</a></li><li><a href="#id-s10">Tanya jawab</a></li></ol></details>
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">0. Pastikan aplikasi A2 siap menerima proxy</a></li><li><a href="#id-s2">1. Arahkan catatan DNS domain ke IP VPS</a></li><li><a href="#id-s3">2. Buka port 80 dan 443 di firewall UFW</a></li><li><a href="#id-s4">3. Pasang Caddy dari repositori stabil resmi</a></li><li><a href="#id-s5">4. Konfigurasi reverse proxy dan HTTPS otomatis</a></li><li><a href="#id-s6">5. Verifikasi HTTPS dan kesiapan pembaruan otomatis</a></li><li><a href="#id-s7">Daftar periksa akhir</a></li><li><a href="#id-agent">Terapkan lewat agent-mu</a></li><li><a href="#id-s8">Batas dari temuan ini</a></li><li><a href="#id-s9">Sumber dan tanggal tinjauan</a></li><li><a href="#id-s10">Tanya jawab</a></li></ol></details>
   <article class="prose">
     <div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Pertahankan backend di <code>127.0.0.1:3000</code>; jangan buka port <code>3000</code>.</span></li><li><span>Arahkan DNS A ke IPv4 VPS; pasang AAAA hanya jika IPv6 berfungsi.</span></li><li><span>Buka TCP <code>80</code> dan <code>443</code> di UFW serta firewall penyedia.</span></li><li><span>Pasang Caddy dari repositori stabil resminya.</span></li><li><span>Tulis domain dan reverse proxy, lalu validasi sebelum reload.</span></li><li><span>Periksa redirect, GET aplikasi, sertifikat tepercaya, dan kesiapan pembaruan.</span></li></ol></div>
     <p>Aplikasi A2 sudah berjalan di <code>127.0.0.1:3000</code>, dan secret sudah dipisahkan lewat A3. Sekarang kamu menambahkan domain dan Caddy sebagai pintu masuk HTTPS publik, sambil mempertahankan port aplikasi hanya untuk akses lokal.</p>
@@ -420,6 +478,64 @@ sudo ls -la /var/lib/caddy/.local/share/caddy/certificates/</code></pre>
 <figure class="inline-fig"><img src="./2026-12-08-a4-isi-3-cek-tls-renew-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Segel sertifikat bertanda centang hijau dikelilingi dua panah melingkar, dengan lampu indikator hijau di atasnya." /></figure>
 <h2 id="id-s7">Daftar periksa akhir</h2>
 <ul><li>☐ DNS A cocok dengan IPv4 VPS; AAAA hanya dipasang jika IPv6 bekerja.</li><li>☐ UFW dan firewall penyedia mengizinkan SSH, TCP <code>80</code>, dan TCP <code>443</code>; port <code>3000</code> tidak dibuka.</li><li>☐ Backend tetap di <code>127.0.0.1:3000</code>, Caddy aktif dan enabled.</li><li>☐ HTTP beralih ke HTTPS dengan <code>308</code>.</li><li>☐ GET aplikasi berhasil dan kepercayaan sertifikat lulus tanpa <code>-k</code>.</li><li>☐ Data sertifikat persisten tersedia dan log bebas galat ACME berulang.</li></ul>
+<h2 id="id-agent">Terapkan lewat agent-mu</h2>
+<p>Salin prompt berikut sebagai pesan pertama ke agent pilihanmu. Isi sendiri placeholder non-rahasia dari artikel, lalu sediakan teks artikelnya. Baca setiap perintah sebelum menyetujuinya.</p>
+<div class="warn-box"><p>Perintah belum diuji di VPS nyata. Jangan tempel token, password, atau key ke chat agent. Prompt ini tidak menjamin hasil; periksa keluaran setiap tahap.</p></div>
+<p class="where"><strong>Agent AI — tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<pre><code>Bantu saya menerapkan artikel berikut di Ubuntu 24.04 LTS:
+"Hubungkan Domain dan Aktifkan HTTPS di VPS".
+Saya mengisi sendiri placeholder non-rahasia yang ada di artikel.
+Jangan menambahkan placeholder atau menebak nilai pribadi saya.
+
+Aturan kerja:
+1. Minta teks artikel lengkap jika belum tersedia. Gunakan hanya
+   kode, jalur, nama berkas, dan opsi persis dari artikel itu.
+   Jangan menambah perintah atau menebak konfigurasi yang hilang.
+2. Kerjakan satu tahap per giliran. Tunjukkan perintah tanpa
+   rahasia, jelaskan singkat, lalu tunggu saya menjawab "lanjut".
+3. Minta konfirmasi eksplisit sebelum mengubah systemd, firewall,
+   izin berkas, menimpa, menghapus, restart, reboot, atau restore.
+   Persetujuan tahap sebelumnya tidak berlaku untuk risiko baru.
+4. Sebelum perubahan, pastikan snapshot atau backup yang sesuai
+   tersedia dan akses konsol pemulihan sudah saya periksa.
+   Pertahankan sesi SSH lama; uji akses melalui sesi kedua.
+   Jika prasyarat belum siap, berhenti. Jangan membuat perintah
+   snapshot atau perubahan SSH yang tidak ada di artikel.
+5. Jangan mencetak, menampilkan, atau menyimpan password, token,
+   API key, kunci privat, atau isi secret di chat, log, catatan,
+   maupun berkas buatanmu. Saya mengisi dan menyalin secret
+   sendiri secara lokal tanpa agent melihat atau merekam nilainya.
+   Jangan meminta saya menempelkan rahasia ke chat.
+6. Cocokkan tiap hasil dengan tanda berhasil. Jika berbeda,
+   ada error, atau ragu, berhenti dan tanya saya. Jangan mencoba
+   perbaikan sendiri. Laporan tidak boleh memuat nilai rahasia.
+7. Perintah belum diuji di VPS nyata; dicocokkan dengan sumber
+   resmi per 8 Des 2026. Periksa kondisi server terlebih dahulu.
+   Jangan menjanjikan hasil atau keamanan penuh.
+
+Urutan sesuai H2 artikel, tanpa perintah baru:
+0. Periksa app.service di 127.0.0.1:3000 dan jaringan dari A2.
+1. Saya mengisi domain example.com, opsional www.example.com,
+   IPv4 203.0.113.10, IPv6 opsional 2001:db8::10, serta email
+   you@example.com sendiri. Itu contoh, bukan data nyata saya.
+   Saya mengatur DNS di panel; periksa A dan AAAA sesuai artikel.
+2. Pertahankan SSH; setelah konfirmasi, izinkan 80/tcp dan 443/tcp
+   di UFW sesuai artikel. Jangan buka 3000. Saya memeriksa firewall
+   penyedia; AAAA hanya dipakai bila IPv6 bekerja.
+3. Pasang Caddy dari repositori stabil resmi memakai blok artikel.
+   Jangan beralih ke alternatif Nginx + Certbot secara otomatis.
+4. Cadangkan /etc/caddy/Caddyfile ke /etc/caddy/Caddyfile.bak.
+   Minta izin sebelum menimpa. Gunakan konfigurasi persis artikel,
+   opsional www hanya bila DNS-nya siap. Jalankan caddy fmt
+   --overwrite /etc/caddy/Caddyfile dan validasi sesuai artikel.
+   Minta izin sebelum systemctl reload caddy.
+5. Uji redirect HTTP 308, GET aplikasi, sertifikat tepercaya, log,
+   dan /var/lib/caddy/.local/share/caddy/certificates/.
+   Bedakan HEAD dari GET pada contoh Python A2 sesuai artikel.
+   Jangan menganggap kesiapan renewal sebagai renewal yang teruji.
+
+Akhiri dengan status setiap tahap: lolos, belum, atau cek manual.</code></pre>
+<p><strong>Tanda berhasil:</strong> Agent mengikuti urutan artikel, menunggu “lanjut”, dan meminta konfirmasi khusus sebelum langkah berisiko. Hasil diperiksa tanpa menampilkan secret. Jika hasil berbeda atau ada error, agent berhenti dan bertanya.</p>
 <h2 id="id-s8">Batas dari temuan ini</h2>
 <p>Perintah belum diuji di VPS sungguhan; diverifikasi ke dokumentasi resmi per 8 Des 2026. Tanda berhasil adalah hasil yang perlu kamu periksa, bukan laporan deploy nyata.</p>
 <p>Halaman Ubuntu Packages dan sebagian dokumentasi Nginx tidak terbaca saat riset. Rujukan paket diganti dengan changelog resmi Ubuntu, Ubuntu Server Documentation, dan nginx.org.</p>
@@ -435,7 +551,7 @@ sudo ls -la /var/lib/caddy/.local/share/caddy/certificates/</code></pre>
 <details class="faq-item"><summary>Bagaimana Caddy memperbarui sertifikat TLS secara otomatis dan kapan pembaruan dimulai?</summary><p>Caddy mengelola pembaruan sertifikat langsung di dalam layanan caddy.service tanpa cron atau timer Certbot terpisah. Dengan rasio bawaan renewal_window_ratio 0.3333, Caddy mulai memperbarui sertifikat 90 hari saat sisa masa berlaku 30 hari atau kurang, atau mengikuti jadwal ACME Renewal Information dari otoritas sertifikat, tanpa memutus koneksi aktif.</p></details>
 <details class="faq-item"><summary>Bagaimana cara menghindari batas permintaan (rate limit) Let's Encrypt saat belajar atau uji coba?</summary><p>Let's Encrypt menerapkan batas permintaan produksi, seperti 5 sertifikat per set identifier persis sama per 7 hari dan 5 kegagalan otorisasi per identifier per jam per 5 Agt 2026. Saat uji coba berulang, arahkan opsi global acme_ca ke endpoint staging Let's Encrypt dulu, lalu hapus baris tersebut setelah konfigurasi siap.</p></details></div>
 <p>Informasi ini cepat berubah; cek sumber resmi untuk versi yang terpasang.</p>
-    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke A5: segera hadir</h2><p>Setelah DNS, HTTPS, dan respons aplikasi lolos pemeriksaan, lanjutkan ke A5 untuk mencadangkan aplikasi serta konfigurasi VPS dan menguji pemulihannya.</p></div><a class="btn btn-lime" href="#id-s7">Cek daftar periksa</a></div>
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke A5</h2><p>Setelah DNS, HTTPS, dan respons aplikasi lolos pemeriksaan, lanjutkan ke A5 untuk mencadangkan aplikasi serta konfigurasi VPS dan menguji pemulihannya.</p></div><a class="btn btn-lime" href="#id-s7">Cek daftar periksa</a></div>
   </article>
   <aside class="aside">
     <div class="cta-dark"><p class="kicker">// Checklist</p><h3>HTTPS sudah aktif?</h3><p>Cocokkan hasilmu dengan daftar periksa akhir 6 butir sebelum lanjut ke A5.</p><a class="btn btn-lime btn-block" href="#id-s7">Buka checklist</a></div>
@@ -448,7 +564,7 @@ sudo ls -la /var/lib/caddy/.local/share/caddy/certificates/</code></pre>
     </div><p class="share-status" aria-live="polite"></p></div>
   </aside>
 </div>
-<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../preview/deploy-app-on-vps-with-systemd/" tabindex="-1" aria-hidden="true"><img src="../../preview/deploy-app-on-vps-with-systemd/2026-12-08-a2-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="../../preview/deploy-app-on-vps-with-systemd/">Deploy Aplikasi Pertamamu di VPS dengan systemd</a></h3><p><a class="more" href="../../preview/deploy-app-on-vps-with-systemd/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../preview/store-secrets-and-api-keys-safely-vps/" tabindex="-1" aria-hidden="true"><img src="../../preview/store-secrets-and-api-keys-safely-vps/2026-12-08-a3-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="../../preview/store-secrets-and-api-keys-safely-vps/">Simpan Secret dan Kunci API dengan Aman di VPS</a></h3><p><a class="more" href="../../preview/store-secrets-and-api-keys-safely-vps/">Baca artikel →</a></p></div></article><article class="card soon"><div class="soon-media"><span>Segera hadir</span></div><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3>Backup Aplikasi VPS dan Uji Pemulihannya</h3><p>Sedang disiapkan. Belum terbit.</p></div></article></div></div></section>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../preview/deploy-app-on-vps-with-systemd/" tabindex="-1" aria-hidden="true"><img src="../../preview/deploy-app-on-vps-with-systemd/2026-12-08-a2-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="../../preview/deploy-app-on-vps-with-systemd/">Deploy Aplikasi Pertamamu di VPS dengan systemd</a></h3><p><a class="more" href="../../preview/deploy-app-on-vps-with-systemd/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../preview/store-secrets-and-api-keys-safely-vps/" tabindex="-1" aria-hidden="true"><img src="../../preview/store-secrets-and-api-keys-safely-vps/2026-12-08-a3-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="../../preview/store-secrets-and-api-keys-safely-vps/">Simpan Secret dan Kunci API dengan Aman di VPS</a></h3><p><a class="more" href="../../preview/store-secrets-and-api-keys-safely-vps/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../preview/backup-vps-app-and-test-restore/" tabindex="-1" aria-hidden="true"><img src="../../preview/backup-vps-app-and-test-restore/2026-12-08-a5-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="../../preview/backup-vps-app-and-test-restore/">Backup Aplikasi VPS dan Uji Pemulihannya</a></h3><p><a class="more" href="../../preview/backup-vps-app-and-test-restore/">Baca artikel →</a></p></div></article></div></div></section>
 </main>
 <footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Pratinjau · tidak diindeks</span></div></footer>
 </div>

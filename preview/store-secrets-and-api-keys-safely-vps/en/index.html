@@ -94,13 +94,13 @@
       <p class="kicker">Beginner AI & Builder Tips · #3</p>
       <h1>Store Secrets and API Keys Safely on a VPS</h1>
       <p class="lead">Store API keys safely on an Ubuntu 24.04 VPS: compare EnvironmentFile 600 vs encrypted systemd credentials, keep secrets out of Git, rotate keys, set caps.</p>
-      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="../../../">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">Dec 8, 2026</time><span class="dot">·</span><span>11 min read</span></div>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="../../../">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">Dec 8, 2026</time><span class="dot">·</span><span>14 min read</span></div>
     </div>
     <figure class="hero-figure"><img src="../2026-12-08-a3-hero-a-v1.png" width="1672" height="941" alt="An amber key sits inside a padlocked green glass vault attached to the side of a server." fetchpriority="high" /></figure>
   </div>
 </div></section>
 <div class="shell post-layout">
-  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">0. Confirm your A2 service and check your systemd version</a></li><li><a href="#en-s2">1. Keep secrets out of source code and Git</a></li><li><a href="#en-s3">2. Option 1: <code>EnvironmentFile=</code> with <code>600</code> permissions</a></li><li><a href="#en-s4">3. Option 2: encrypted credentials with systemd</a></li><li><a href="#en-s5">4. Regular rotation, leaked-key response, and spending caps</a></li><li><a href="#en-s6">5. How to verify your secrets setup and final checklist</a></li><li><a href="#en-s7">Final checklist</a></li><li><a href="#en-s8">Limits of these findings</a></li><li><a href="#en-s9">Sources and review date</a></li><li><a href="#en-s10">Frequently asked questions</a></li></ol></details>
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">0. Confirm your A2 service and check your systemd version</a></li><li><a href="#en-s2">1. Keep secrets out of source code and Git</a></li><li><a href="#en-s3">2. Option 1: <code>EnvironmentFile=</code> with <code>600</code> permissions</a></li><li><a href="#en-s4">3. Option 2: encrypted credentials with systemd</a></li><li><a href="#en-s5">4. Regular rotation, leaked-key response, and spending caps</a></li><li><a href="#en-s6">5. How to verify your secrets setup and final checklist</a></li><li><a href="#en-s7">Final checklist</a></li><li><a href="#en-agent">Apply it with your AI agent</a></li><li><a href="#en-s8">Limits of these findings</a></li><li><a href="#en-s9">Sources and review date</a></li><li><a href="#en-s10">Frequently asked questions</a></li></ol></details>
   <article class="prose">
     <div class="quick"><h2>Quick summary</h2><ol><li><span>Keep secrets out of code and Git; commit only placeholder examples.</span></li><li><span>Do not write secret values directly into a unit’s <code>Environment=</code> setting.</span></li><li><span>Choose mode-<code>600</code> <code>EnvironmentFile=</code> if the app only reads environment variables.</span></li><li><span>Choose <code>LoadCredentialEncrypted=</code> if the app can read credential files.</span></li><li><span>Revoke a leaked key first, then replace it and clean up its traces.</span></li><li><span>Configure least privilege, separate environments, alerts, and available spending controls.</span></li></ol></div>
     <p>Before you expose your A2 app through a public domain in A4, decide where API keys, webhook tokens, and database passwords belong. You will choose one storage method, then prepare rotation, revocation, and usage controls.</p>
@@ -220,6 +220,69 @@ sudo journalctl -u app.service -n 30 --no-pager</code></pre>
 <figure class="inline-fig"><img src="../2026-12-08-a3-isi-3-cek-kebersihan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Three green check badges mark a repository branch icon, a padlocked file, and a log scroll." /></figure>
 <h2 id="en-s7">Final checklist</h2>
 <ul><li>☐ <code>.gitignore</code> includes secret patterns and the <code>.env.example</code> exception; tracked files have been reviewed.</li><li>☐ No secret value appears in the unit’s <code>Environment=</code> settings.</li><li>☐ One option is configured for the key: mode-<code>600</code> <code>EnvironmentFile=</code> or <code>LoadCredentialEncrypted=</code>.</li><li>☐ <code>app.service</code> is active and reviewed logs do not display secrets.</li><li>☐ You have tested an application operation that uses the key.</li><li>☐ Least privilege, separate environments, alerts, and available limits have been checked.</li><li>☐ Rotation and emergency revocation procedures are documented.</li></ul>
+<h2 id="en-agent">Apply it with your AI agent</h2>
+<p>Copy the prompt below as the first message to your chosen agent. Fill in the article’s non-secret placeholders yourself, then provide the article text. Read every command before approving it.</p>
+<div class="warn-box"><p>Commands have not been tested on a real VPS. Do not paste tokens, passwords, or keys into the agent chat. This prompt does not guarantee results; check each stage’s output.</p></div>
+<p class="where"><strong>AI agent — paste as the first message; not a shell command</strong></p>
+<pre><code>Help me apply this article on Ubuntu 24.04 LTS:
+"Store Secrets and API Keys Safely on a VPS".
+I fill in only the non-secret placeholders already in the article.
+Do not add placeholders or guess my personal values.
+
+Working rules:
+1. Ask for the full article if it is unavailable. Use only its
+   exact code, paths, filenames, and options. Do not add commands
+   or guess missing configuration.
+2. Work on one stage per turn. Show commands without secrets,
+   explain them briefly, and wait for my reply "continue".
+3. Request explicit confirmation before systemd or firewall
+   changes, permissions, overwrites, deletions, restarts, reboots,
+   or restores. Earlier approval does not authorize a new risk.
+4. Before changes, confirm a suitable snapshot or backup exists
+   and I have checked recovery-console access. Keep the old SSH
+   session open and test access from a second session.
+   Stop if prerequisites are missing. Do not invent snapshot
+   commands or SSH changes that are absent from the article.
+5. Never print, display, or store passwords, tokens, API keys,
+   private keys, or secret contents in chat, logs, notes, or files
+   you create. I enter and copy secrets locally myself without
+   the agent seeing or recording their values. Never ask me to
+   paste secrets in chat.
+6. Compare each result with the success check. If it differs,
+   an error occurs, or you are unsure, stop and ask me.
+   Do not attempt fixes yourself. Keep secret values out of reports.
+7. Commands have not been tested on a real VPS; they were checked
+   against official sources as of 8 Dec 2026. Inspect the server
+   first. Do not promise results or complete security.
+
+Follow the article's H2 order without additional commands:
+0. Check A2 app.service, the systemd version, and TPM2 support.
+1. Use the article's exact .gitignore and .env.example patterns.
+   REPLACE_WITH_YOUR_KEY stays a marker, never a key in chat.
+   Check Git tracking; revoke an exposed key first.
+2. EnvironmentFile= option: choose it if the app needs env vars.
+   Use /etc/app/app.env as 600 root:root in a mode-700 directory,
+   and /etc/systemd/system/app.service.d/10-env.conf.
+   I enter secrets locally myself without you seeing them.
+   Ask approval for daemon-reload and restarting app.service.
+3. LoadCredentialEncrypted= option: choose it if the app can read
+   files. Use systemd-creds encrypt --name=api-key exactly as
+   documented and /etc/credstore.encrypted/api-key.
+   Write /etc/systemd/system/app.service.d/20-credentials.conf.
+   Use the exact CREDENTIALS_DIRECTORY reader in the article;
+   ask approval for daemon-reload and restarting app.service.
+   Select one option for the same key, not both.
+4. Explain routine rotation, leak revocation, and spend controls.
+   I perform provider-console steps myself; do not alter provider
+   accounts or create keys without my approval.
+   Routine rotation: install the new key, restart after approval,
+   test, then revoke the old key. For a leak, revoke first.
+5. Check permission metadata, effective settings, logs, and Git.
+   Never read secret values. Clean tracked filenames do not prove
+   that all contents or history are free of secrets.
+
+Finish with each stage marked passed, pending, or manual check.</code></pre>
+<p><strong>Success check:</strong> The agent follows the article order, waits for “continue”, and requests specific confirmation before risky steps. Results are checked without exposing secrets. If a result differs or an error occurs, the agent stops and asks.</p>
 <h2 id="en-s8">Limits of these findings</h2>
 <p>Commands not yet tested on a real VPS; checked against official docs as of 8 Dec 2026. The checks above describe expected results, not a live test report.</p>
 <p>Ubuntu Manpages for Noble did not respond during research. Version matching used Ubuntu release notes, package changelogs, and the systemd 255 manuals.</p>
@@ -235,7 +298,7 @@ sudo journalctl -u app.service -n 30 --no-pager</code></pre>
 <details class="faq-item"><summary>What is the very first thing to do if an API key is accidentally pushed to GitHub?</summary><p>Your first step should be revoking the exposed key immediately in your provider dashboard, rather than trying to scrub Git history first. Any secret committed to a repository should be treated as compromised. Once revoked, generate a replacement key, deploy it to your VPS, and inspect provider logs for unauthorized usage.</p></details>
 <details class="faq-item"><summary>Is deleting the secret from the file and making a new commit enough to fix a leak?</summary><p>Deleting a key from a file and making a new commit does not erase the secret because earlier versions stay visible in Git history. That is why any committed credential must be revoked immediately at the provider, even after you add the file pattern to .gitignore to prevent future accidental commits.</p></details></div>
 <p>This changes quickly; check official sources for your installed version.</p>
-    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Continue to A4: coming soon</h2><p>Once your chosen setup passes its checks and the application test succeeds, continue to A4 to connect a domain and enable HTTPS through a reverse proxy. Keep secrets on the server rather than in public configuration or browser code.</p></div><a class="btn btn-lime" href="#en-s7">Review the checklist</a></div>
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Continue to A4</h2><p>Once your chosen setup passes its checks and the application test succeeds, continue to A4 to connect a domain and enable HTTPS through a reverse proxy. Keep secrets on the server rather than in public configuration or browser code.</p></div><a class="btn btn-lime" href="#en-s7">Review the checklist</a></div>
   </article>
   <aside class="aside">
     <div class="cta-dark"><p class="kicker">// Checklist</p><h3>Secrets in place?</h3><p>Match your result against the 7-item final checklist before moving on to A4.</p><a class="btn btn-lime btn-block" href="#en-s7">Open the checklist</a></div>
@@ -248,7 +311,7 @@ sudo journalctl -u app.service -n 30 --no-pager</code></pre>
     </div><p class="share-status" aria-live="polite"></p></div>
   </aside>
 </div>
-<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../../blog/secure-your-first-vps/" tabindex="-1" aria-hidden="true"><img src="../../../blog/secure-your-first-vps/2026-12-07-vps-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="../../../blog/secure-your-first-vps/">Secure Your First VPS Before Using It for Production</a></h3><p><a class="more" href="../../../blog/secure-your-first-vps/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../../preview/deploy-app-on-vps-with-systemd/" tabindex="-1" aria-hidden="true"><img src="../../../preview/deploy-app-on-vps-with-systemd/2026-12-08-a2-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="../../../preview/deploy-app-on-vps-with-systemd/">Deploy Your First App on a VPS with systemd</a></h3><p><a class="more" href="../../../preview/deploy-app-on-vps-with-systemd/">Read article →</a></p></div></article><article class="card soon"><div class="soon-media"><span>Coming soon</span></div><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3>Connect Your Domain and Enable HTTPS on a VPS</h3><p>In progress. Not published yet.</p></div></article></div></div></section>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../../blog/secure-your-first-vps/" tabindex="-1" aria-hidden="true"><img src="../../../blog/secure-your-first-vps/2026-12-07-vps-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="../../../blog/secure-your-first-vps/">Secure Your First VPS Before Using It for Production</a></h3><p><a class="more" href="../../../blog/secure-your-first-vps/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../../preview/deploy-app-on-vps-with-systemd/" tabindex="-1" aria-hidden="true"><img src="../../../preview/deploy-app-on-vps-with-systemd/2026-12-08-a2-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="../../../preview/deploy-app-on-vps-with-systemd/">Deploy Your First App on a VPS with systemd</a></h3><p><a class="more" href="../../../preview/deploy-app-on-vps-with-systemd/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../../preview/connect-domain-and-https-on-vps/" tabindex="-1" aria-hidden="true"><img src="../../../preview/connect-domain-and-https-on-vps/2026-12-08-a4-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="../../../preview/connect-domain-and-https-on-vps/">Connect Your Domain and Enable HTTPS on a VPS</a></h3><p><a class="more" href="../../../preview/connect-domain-and-https-on-vps/">Read article →</a></p></div></article></div></div></section>
 </main>
 <footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Preview · not indexed</span></div></footer>
 </div>
@@ -266,13 +329,13 @@ sudo journalctl -u app.service -n 30 --no-pager</code></pre>
       <p class="kicker">Seri Tips Pemula AI & Builder · #3</p>
       <h1>Simpan Secret dan Kunci API dengan Aman di VPS</h1>
       <p class="lead">Cara aman simpan kunci API di VPS Ubuntu 24.04: bandingkan EnvironmentFile 600 vs systemd credentials terenkripsi, hindari bocor di Git, rotasi, dan limit.</p>
-      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="../../../">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">8 Des 2026</time><span class="dot">·</span><span>10 menit baca</span></div>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="../../../">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">8 Des 2026</time><span class="dot">·</span><span>13 menit baca</span></div>
     </div>
     <figure class="hero-figure"><img src="../2026-12-08-a3-hero-a-v1.png" width="1672" height="941" alt="Kunci berwarna amber terlihat di dalam brankas kaca hijau bergembok yang terpasang di sisi server." fetchpriority="high" /></figure>
   </div>
 </div></section>
 <div class="shell post-layout">
-  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">0. Pastikan layanan dari A2 berjalan dan cek versi systemd</a></li><li><a href="#id-s2">1. Jauhkan secret dari kode sumber dan Git</a></li><li><a href="#id-s3">2. Opsi 1: <code>EnvironmentFile=</code> dengan izin <code>600</code></a></li><li><a href="#id-s4">3. Opsi 2: credentials terenkripsi dengan systemd</a></li><li><a href="#id-s5">4. Rotasi berkala, respons kunci bocor, dan batas belanja</a></li><li><a href="#id-s6">5. Cara memeriksa keamanan secret dan daftar periksa akhir</a></li><li><a href="#id-s7">Daftar periksa akhir</a></li><li><a href="#id-s8">Batas dari temuan ini</a></li><li><a href="#id-s9">Sumber dan tanggal tinjauan</a></li><li><a href="#id-s10">Tanya jawab</a></li></ol></details>
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">0. Pastikan layanan dari A2 berjalan dan cek versi systemd</a></li><li><a href="#id-s2">1. Jauhkan secret dari kode sumber dan Git</a></li><li><a href="#id-s3">2. Opsi 1: <code>EnvironmentFile=</code> dengan izin <code>600</code></a></li><li><a href="#id-s4">3. Opsi 2: credentials terenkripsi dengan systemd</a></li><li><a href="#id-s5">4. Rotasi berkala, respons kunci bocor, dan batas belanja</a></li><li><a href="#id-s6">5. Cara memeriksa keamanan secret dan daftar periksa akhir</a></li><li><a href="#id-s7">Daftar periksa akhir</a></li><li><a href="#id-agent">Terapkan lewat agent-mu</a></li><li><a href="#id-s8">Batas dari temuan ini</a></li><li><a href="#id-s9">Sumber dan tanggal tinjauan</a></li><li><a href="#id-s10">Tanya jawab</a></li></ol></details>
   <article class="prose">
     <div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Jauhkan secret dari kode dan Git; commit hanya contoh berisi placeholder.</span></li><li><span>Jangan menulis nilai secret langsung di <code>Environment=</code> dalam unit.</span></li><li><span>Pilih <code>EnvironmentFile=</code> berizin <code>600</code> jika aplikasi hanya membaca environment variable.</span></li><li><span>Pilih <code>LoadCredentialEncrypted=</code> jika aplikasi bisa membaca berkas kredensial.</span></li><li><span>Jika kunci bocor, cabut dahulu; setelah itu ganti dan bersihkan jejaknya.</span></li><li><span>Atur izin minimal, pemisahan lingkungan, notifikasi, dan batas belanja yang tersedia.</span></li></ol></div>
     <p>Sebelum aplikasi A2 dibuka ke domain publik di A4, rapikan tempat menyimpan kunci API, token webhook, dan password database. Kamu akan memilih salah satu cara penyimpanan, lalu menyiapkan rotasi, pencabutan kunci, dan pengendalian pemakaian.</p>
@@ -392,6 +455,69 @@ sudo journalctl -u app.service -n 30 --no-pager</code></pre>
 <figure class="inline-fig"><img src="../2026-12-08-a3-isi-3-cek-kebersihan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Tiga lencana centang hijau menandai ikon cabang repositori, berkas bergembok, dan gulungan log." /></figure>
 <h2 id="id-s7">Daftar periksa akhir</h2>
 <ul><li>☐ <code>.gitignore</code> memuat pola secret dan pengecualian <code>.env.example</code>; berkas yang dilacak sudah diperiksa.</li><li>☐ Tidak ada nilai secret di <code>Environment=</code> pada unit.</li><li>☐ Satu opsi terpasang untuk kunci yang sama: <code>EnvironmentFile=</code> berizin <code>600</code>, atau <code>LoadCredentialEncrypted=</code>.</li><li>☐ <code>app.service</code> aktif dan log yang ditinjau tidak menampilkan secret.</li><li>☐ Operasi aplikasi yang memakai kunci berhasil diuji oleh kamu.</li><li>☐ Izin minimal, pemisahan lingkungan, notifikasi, dan batas yang tersedia sudah diperiksa.</li><li>☐ Prosedur rotasi dan pencabutan cepat tersimpan.</li></ul>
+<h2 id="id-agent">Terapkan lewat agent-mu</h2>
+<p>Salin prompt berikut sebagai pesan pertama ke agent pilihanmu. Isi sendiri placeholder non-rahasia dari artikel, lalu sediakan teks artikelnya. Baca setiap perintah sebelum menyetujuinya.</p>
+<div class="warn-box"><p>Perintah belum diuji di VPS nyata. Jangan tempel token, password, atau key ke chat agent. Prompt ini tidak menjamin hasil; periksa keluaran setiap tahap.</p></div>
+<p class="where"><strong>Agent AI — tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<pre><code>Bantu saya menerapkan artikel berikut di Ubuntu 24.04 LTS:
+"Simpan Secret dan Kunci API dengan Aman di VPS".
+Saya mengisi sendiri placeholder non-rahasia yang ada di artikel.
+Jangan menambahkan placeholder atau menebak nilai pribadi saya.
+
+Aturan kerja:
+1. Minta teks artikel lengkap jika belum tersedia. Gunakan hanya
+   kode, jalur, nama berkas, dan opsi persis dari artikel itu.
+   Jangan menambah perintah atau menebak konfigurasi yang hilang.
+2. Kerjakan satu tahap per giliran. Tunjukkan perintah tanpa
+   rahasia, jelaskan singkat, lalu tunggu saya menjawab "lanjut".
+3. Minta konfirmasi eksplisit sebelum mengubah systemd, firewall,
+   izin berkas, menimpa, menghapus, restart, reboot, atau restore.
+   Persetujuan tahap sebelumnya tidak berlaku untuk risiko baru.
+4. Sebelum perubahan, pastikan snapshot atau backup yang sesuai
+   tersedia dan akses konsol pemulihan sudah saya periksa.
+   Pertahankan sesi SSH lama; uji akses melalui sesi kedua.
+   Jika prasyarat belum siap, berhenti. Jangan membuat perintah
+   snapshot atau perubahan SSH yang tidak ada di artikel.
+5. Jangan mencetak, menampilkan, atau menyimpan password, token,
+   API key, kunci privat, atau isi secret di chat, log, catatan,
+   maupun berkas buatanmu. Saya mengisi dan menyalin secret
+   sendiri secara lokal tanpa agent melihat atau merekam nilainya.
+   Jangan meminta saya menempelkan rahasia ke chat.
+6. Cocokkan tiap hasil dengan tanda berhasil. Jika berbeda,
+   ada error, atau ragu, berhenti dan tanya saya. Jangan mencoba
+   perbaikan sendiri. Laporan tidak boleh memuat nilai rahasia.
+7. Perintah belum diuji di VPS nyata; dicocokkan dengan sumber
+   resmi per 8 Des 2026. Periksa kondisi server terlebih dahulu.
+   Jangan menjanjikan hasil atau keamanan penuh.
+
+Urutan sesuai H2 artikel, tanpa perintah baru:
+0. Periksa app.service dari A2, versi systemd, dan dukungan TPM2.
+1. Ikuti pola .gitignore dan .env.example persis dari artikel.
+   REPLACE_WITH_YOUR_KEY tetap penanda, bukan nilai kunci di chat.
+   Periksa pelacakan Git; jika kunci bocor, cabut dahulu.
+2. Opsi EnvironmentFile=: saya pilih bila aplikasi perlu env var.
+   Gunakan /etc/app/app.env berizin 600 root:root, direktori 700,
+   dan /etc/systemd/system/app.service.d/10-env.conf.
+   Saya mengisi secret sendiri di editor lokal tanpa kamu melihat.
+   Minta izin untuk daemon-reload dan restart app.service.
+3. Opsi LoadCredentialEncrypted=: saya pilih jika aplikasi dapat
+   membaca berkas. Gunakan systemd-creds encrypt --name=api-key
+   sesuai blok artikel dan /etc/credstore.encrypted/api-key.
+   Tulis /etc/systemd/system/app.service.d/20-credentials.conf.
+   Terapkan pembaca CREDENTIALS_DIRECTORY persis dari artikel;
+   minta izin untuk daemon-reload dan restart app.service.
+   Pilih satu opsi untuk kunci yang sama, bukan keduanya.
+4. Jelaskan rotasi rutin, pencabutan saat bocor, dan batas belanja.
+   Langkah konsol penyedia saya kerjakan sendiri; jangan menyentuh
+   akun penyedia atau membuat kunci tanpa persetujuan saya.
+   Rotasi rutin: pasang kunci baru, restart setelah izin, uji,
+   lalu cabut kunci lama. Saat bocor: cabut dahulu, baru ganti.
+5. Periksa metadata izin, konfigurasi efektif, log, dan Git.
+   Jangan membaca nilai secret. Hasil nama berkas Git yang bersih
+   tidak membuktikan seluruh isi atau riwayat bebas secret.
+
+Akhiri dengan status setiap tahap: lolos, belum, atau cek manual.</code></pre>
+<p><strong>Tanda berhasil:</strong> Agent mengikuti urutan artikel, menunggu “lanjut”, dan meminta konfirmasi khusus sebelum langkah berisiko. Hasil diperiksa tanpa menampilkan secret. Jika hasil berbeda atau ada error, agent berhenti dan bertanya.</p>
 <h2 id="id-s8">Batas dari temuan ini</h2>
 <p>Perintah belum diuji di VPS sungguhan; diverifikasi ke dokumentasi resmi per 8 Des 2026. Hasil di atas adalah tanda yang perlu kamu periksa, bukan laporan pengujian langsung.</p>
 <p>Ubuntu Manpages untuk Noble tidak merespons saat riset. Kecocokan versi diperiksa melalui catatan rilis Ubuntu, changelog paket, dan manual systemd 255.</p>
@@ -407,7 +533,7 @@ sudo journalctl -u app.service -n 30 --no-pager</code></pre>
 <details class="faq-item"><summary>Apa langkah pertama yang wajib dilakukan jika kunci API terlanjur bocor ke GitHub?</summary><p>Langkah pertama yang harus dilakukan adalah segera mencabut atau revoke kunci yang bocor di dashboard penyedia layanan, bukan menghapus commit Git lebih dulu. Kunci yang pernah masuk repositori publik harus dianggap sudah diketahui pihak luar. Setelah dicabut, buat kunci baru, pasang di VPS, lalu periksa log penggunaan untuk mendeteksi pemakaian tidak sah.</p></details>
 <details class="faq-item"><summary>Apakah menghapus kunci dari file lalu melakukan commit baru sudah cukup mengamankan kunci yang bocor?</summary><p>Menghapus baris kunci dari file dan membuat commit baru tidak menghilangkan rahasia tersebut karena isi lama tetap tersimpan di riwayat Git. Itulah sebabnya rahasia yang terlanjur di-commit harus segera dicabut di sisi penyedia, meskipun kamu juga menambahkan file tersebut ke .gitignore untuk mencegah kebocoran terulang pada commit berikutnya.</p></details></div>
 <p>Informasi ini cepat berubah; cek sumber resmi untuk versi yang terpasang.</p>
-    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke A4: segera hadir</h2><p>Jika pemeriksaan opsi pilihanmu dan pengujian aplikasi berhasil, lanjutkan ke A4 untuk menghubungkan domain serta mengaktifkan HTTPS melalui reverse proxy. Secret tetap berada di server; jangan membawanya ke konfigurasi publik atau kode browser.</p></div><a class="btn btn-lime" href="#id-s7">Cek daftar periksa</a></div>
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke A4</h2><p>Jika pemeriksaan opsi pilihanmu dan pengujian aplikasi berhasil, lanjutkan ke A4 untuk menghubungkan domain serta mengaktifkan HTTPS melalui reverse proxy. Secret tetap berada di server; jangan membawanya ke konfigurasi publik atau kode browser.</p></div><a class="btn btn-lime" href="#id-s7">Cek daftar periksa</a></div>
   </article>
   <aside class="aside">
     <div class="cta-dark"><p class="kicker">// Checklist</p><h3>Secret sudah aman?</h3><p>Cocokkan hasilmu dengan daftar periksa akhir 7 butir sebelum lanjut ke A4.</p><a class="btn btn-lime btn-block" href="#id-s7">Buka checklist</a></div>
@@ -420,7 +546,7 @@ sudo journalctl -u app.service -n 30 --no-pager</code></pre>
     </div><p class="share-status" aria-live="polite"></p></div>
   </aside>
 </div>
-<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../../blog/secure-your-first-vps/" tabindex="-1" aria-hidden="true"><img src="../../../blog/secure-your-first-vps/2026-12-07-vps-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="../../../blog/secure-your-first-vps/">Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi</a></h3><p><a class="more" href="../../../blog/secure-your-first-vps/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../../preview/deploy-app-on-vps-with-systemd/" tabindex="-1" aria-hidden="true"><img src="../../../preview/deploy-app-on-vps-with-systemd/2026-12-08-a2-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="../../../preview/deploy-app-on-vps-with-systemd/">Deploy Aplikasi Pertamamu di VPS dengan systemd</a></h3><p><a class="more" href="../../../preview/deploy-app-on-vps-with-systemd/">Baca artikel →</a></p></div></article><article class="card soon"><div class="soon-media"><span>Segera hadir</span></div><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3>Hubungkan Domain dan Aktifkan HTTPS di VPS</h3><p>Sedang disiapkan. Belum terbit.</p></div></article></div></div></section>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../../blog/secure-your-first-vps/" tabindex="-1" aria-hidden="true"><img src="../../../blog/secure-your-first-vps/2026-12-07-vps-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="../../../blog/secure-your-first-vps/">Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi</a></h3><p><a class="more" href="../../../blog/secure-your-first-vps/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../../preview/deploy-app-on-vps-with-systemd/" tabindex="-1" aria-hidden="true"><img src="../../../preview/deploy-app-on-vps-with-systemd/2026-12-08-a2-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="../../../preview/deploy-app-on-vps-with-systemd/">Deploy Aplikasi Pertamamu di VPS dengan systemd</a></h3><p><a class="more" href="../../../preview/deploy-app-on-vps-with-systemd/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../../preview/connect-domain-and-https-on-vps/" tabindex="-1" aria-hidden="true"><img src="../../../preview/connect-domain-and-https-on-vps/2026-12-08-a4-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="../../../preview/connect-domain-and-https-on-vps/">Hubungkan Domain dan Aktifkan HTTPS di VPS</a></h3><p><a class="more" href="../../../preview/connect-domain-and-https-on-vps/">Baca artikel →</a></p></div></article></div></div></section>
 </main>
 <footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Pratinjau · tidak diindeks</span></div></footer>
 </div>

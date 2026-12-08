@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
 <link rel="stylesheet" href="../blog-v3.css" />
+<style>.prose .tbl-wrap{overflow-x:auto;margin:14px 0 24px}.prose .tbl-wrap table{margin:0;min-width:520px}.prose table.tbl td:last-child,.prose table.tbl th:last-child{text-align:left;width:auto}</style>
 <!-- Saat terbit: canonical, hreflang, og:url, og:image (absolut) diisi dengan alamat final. Pratinjau sengaja tanpa alamat absolut. -->
 <meta property="og:type" content="article" />
 <meta property="og:title" content="Deploy Aplikasi Pertamamu di VPS dengan systemd" />
@@ -93,13 +94,13 @@
       <p class="kicker">Beginner AI & Builder Tips · #2</p>
       <h1>Deploy Your First App on a VPS with systemd</h1>
       <p class="lead">Deploy your first web app on an Ubuntu 24.04 VPS with systemd: non-sudo service user, safe hardening, journalctl logs, version updates, and simple rollback.</p>
-      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="../../../">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">Dec 8, 2026</time><span class="dot">·</span><span>10 min read</span></div>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="../../../">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">Dec 8, 2026</time><span class="dot">·</span><span>12 min read</span></div>
     </div>
     <figure class="hero-figure"><img src="../2026-12-08-a2-hero-a-v1.png" width="1672" height="941" alt="An app package slides into a green server slot beside a small amber gear and a circular arrow." fetchpriority="high" /></figure>
   </div>
 </div></section>
 <div class="shell post-layout">
-  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">0. Verify your A1 VPS setup and runtime</a></li><li><a href="#en-s2">1. Create a non-sudo service user and <code>/opt/app</code> folder</a></li><li><a href="#en-s3">2. Place a small web app listening on <code>127.0.0.1:3000</code></a></li><li><a href="#en-s4">3. Write the systemd unit file with beginner-safe hardening</a></li><li><a href="#en-s5">4. Enable the service, check status, and read logs with <code>journalctl</code></a></li><li><a href="#en-s6">5. Deploy a new version and perform a simple rollback</a></li><li><a href="#en-s7">6. How to verify your deployment and final checklist</a></li><li><a href="#en-s8">Final checklist</a></li><li><a href="#en-s9">Limits of these findings</a></li><li><a href="#en-s10">Sources and review date</a></li><li><a href="#en-s11">Frequently asked questions</a></li></ol></details>
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">0. Verify your A1 VPS setup and runtime</a></li><li><a href="#en-s2">1. Create a non-sudo service user and <code>/opt/app</code> folder</a></li><li><a href="#en-s3">2. Place a small web app listening on <code>127.0.0.1:3000</code></a></li><li><a href="#en-s4">3. Write the systemd unit file with beginner-safe hardening</a></li><li><a href="#en-s5">4. Enable the service, check status, and read logs with <code>journalctl</code></a></li><li><a href="#en-s6">5. Deploy a new version and perform a simple rollback</a></li><li><a href="#en-s7">6. How to verify your deployment and final checklist</a></li><li><a href="#en-s8">Final checklist</a></li><li><a href="#en-agent">Apply it with your AI agent</a></li><li><a href="#en-s9">Limits of these findings</a></li><li><a href="#en-s10">Sources and review date</a></li><li><a href="#en-s11">Frequently asked questions</a></li></ol></details>
   <article class="prose">
     <div class="quick"><h2>Quick summary</h2><ol><li><span>Separate your sudo user <code>username</code> from the <code>app</code> service account in <code>/opt/app</code>.</span></li><li><span>Bind to <code>127.0.0.1:3000</code> until HTTPS arrives in A4.</span></li><li><span>Use a systemd unit with <code>Type=exec</code>, <code>Restart=on-failure</code>, and basic hardening.</span></li><li><span>Start now and enable at boot with <code>systemctl enable --now app.service</code>.</span></li><li><span>Check status and logs with <code>systemctl</code> and <code>journalctl</code>.</span></li><li><span>Keep separate releases and select one through <code>/opt/app/current</code>.</span></li></ol></div>
     <p>With your Ubuntu 24.04 VPS secured through A1, you can run an app as a background service. You will use a small web app on <code>127.0.0.1:3000</code>, a non-sudo account, central logs, and a simple update and rollback flow.</p>
@@ -271,6 +272,63 @@ systemd-analyze security app.service --no-pager | tail -n 5</code></pre>
 <p><strong>Success check:</strong> Expect <code>HTTP/1.0 200 OK</code>, a JSON body with <code>"status": "ok"</code>, and an <code>Overall exposure level for app.service:</code> summary. A lower score means tighter systemd isolation; it is not an application security audit.</p>
 <h2 id="en-s8">Final checklist</h2>
 <ul><li>☐ The <code>app</code> account has no <code>sudo</code> rights and uses <code>/usr/sbin/nologin</code>.</li><li>☐ Code is in <code>/opt/app/releases/v1</code>, owned by <code>root:app</code>, with <code>/opt/app/current</code> selecting the release.</li><li>☐ The unit passes validation and uses <code>Restart=on-failure</code> with basic hardening.</li><li>☐ Status checks return <code>active</code> and <code>enabled</code>.</li><li>☐ The listener is bound only to <code>127.0.0.1:3000</code>.</li><li>☐ You have checked the update to <code>v2</code> and rollback to <code>v1</code>.</li></ul>
+<h2 id="en-agent">Apply it with your AI agent</h2>
+<p>Copy the prompt below as the first message to your chosen agent. Fill in the article’s non-secret placeholders yourself, then provide the article text. Read every command before approving it.</p>
+<div class="warn-box"><p>Commands have not been tested on a real VPS. Do not paste tokens, passwords, or keys into the agent chat. This prompt does not guarantee results; check each stage’s output.</p></div>
+<p class="where"><strong>AI agent — paste as the first message; not a shell command</strong></p>
+<pre><code>Help me apply this article on Ubuntu 24.04 LTS:
+"Deploy Your First App on a VPS with systemd".
+I fill in only the non-secret placeholders already in the article.
+Do not add placeholders or guess my personal values.
+
+Working rules:
+1. Ask for the full article if it is unavailable. Use only its
+   exact code, paths, filenames, and options. Do not add commands
+   or guess missing configuration.
+2. Work on one stage per turn. Show commands without secrets,
+   explain them briefly, and wait for my reply "continue".
+3. Request explicit confirmation before systemd or firewall
+   changes, permissions, overwrites, deletions, restarts, reboots,
+   or restores. Earlier approval does not authorize a new risk.
+4. Before changes, confirm a suitable snapshot or backup exists
+   and I have checked recovery-console access. Keep the old SSH
+   session open and test access from a second session.
+   Stop if prerequisites are missing. Do not invent snapshot
+   commands or SSH changes that are absent from the article.
+5. Never print, display, or store passwords, tokens, API keys,
+   private keys, or secret contents in chat, logs, notes, or files
+   you create. I enter and copy secrets locally myself without
+   the agent seeing or recording their values. Never ask me to
+   paste secrets in chat.
+6. Compare each result with the success check. If it differs,
+   an error occurs, or you are unsure, stop and ask me.
+   Do not attempt fixes yourself. Keep secret values out of reports.
+7. Commands have not been tested on a real VPS; they were checked
+   against official sources as of 8 Dec 2026. Inspect the server
+   first. Do not promise results or complete security.
+
+Follow the article's H2 order without additional commands:
+0. Check username, systemd, and Python using the A1 setup.
+1. Create the non-sudo app service account and /opt/app layout
+   exactly as documented; check code and /opt/app/data permissions.
+2. Save /opt/app/releases/v1/server.py exactly as in the article.
+   Point /opt/app/current to /opt/app/releases/v1.
+   Keep the listener on local-only 127.0.0.1:3000.
+3. Write /etc/systemd/system/app.service with Type=exec,
+   Restart=on-failure and the documented hardening. Validate it.
+4. After approval, use daemon-reload and enable --now for
+   app.service as documented. Check status and
+   journalctl -u app.service -n 30 --no-pager.
+5. Prepare /opt/app/releases/v2, switch the link as documented,
+   restart app.service after confirmation, and test its response.
+   Confirm again before rollback to /opt/app/releases/v1,
+   restart again, and check the response. This rolls back code only.
+6. Check is-active, is-enabled, the listener, local HTTP, and
+   systemd-analyze security app.service --no-pager as documented.
+   Do not expose port 3000 or add new configuration.
+
+Finish with each stage marked passed, pending, or manual check.</code></pre>
+<p><strong>Success check:</strong> The agent follows the article order, waits for “continue”, and requests specific confirmation before risky steps. Results are checked without exposing secrets. If a result differs or an error occurs, the agent stops and asks.</p>
 <h2 id="en-s9">Limits of these findings</h2>
 <p>Commands not yet tested on a real VPS; checked against official docs as of 8 Dec 2026. This manuscript does not report a live service test.</p>
 <p>The Ubuntu Manpages page for Noble timed out. Version matching used Ubuntu release notes, package changelogs, and the systemd 255 documentation instead.</p>
@@ -285,7 +343,7 @@ systemd-analyze security app.service --no-pager | tail -n 5</code></pre>
 <details class="faq-item"><summary>Why bind the application to <code>127.0.0.1:3000</code> instead of exposing it publicly right away?</summary><p>Binding your app to 127.0.0.1 ensures it only accepts connections from inside the VPS itself rather than exposing unencrypted HTTP directly to the public internet. Keeping it local protects the port while you configure secrets in A3, before adding an HTTPS reverse proxy in A4 to serve public traffic.</p></details>
 <details class="faq-item"><summary>What if my app is written in Node.js or uses a Python virtual environment?</summary><p>The systemd unit pattern in this guide works the same way for Node.js, Go, or Python apps inside a virtual environment. Simply update ExecStart and WorkingDirectory to point to your runtime binary and entry file, such as /usr/bin/node or your virtualenv interpreter, and add ReadWritePaths if your app writes files.</p></details></div>
 <p>This changes quickly; check official sources for your installed version.</p>
-    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Continue to A3: coming soon</h2><p>Once the checks pass, continue to A3 to store secrets and API keys safely. Complete that before opening public access through a domain and HTTPS in A4.</p></div><a class="btn btn-lime" href="#en-s8">Review the checklist</a></div>
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Continue to A3</h2><p>Once the checks pass, continue to A3 to store secrets and API keys safely. Complete that before opening public access through a domain and HTTPS in A4.</p></div><a class="btn btn-lime" href="#en-s8">Review the checklist</a></div>
   </article>
   <aside class="aside">
     <div class="cta-dark"><p class="kicker">// Checklist</p><h3>Finished the deploy?</h3><p>Match your result against the 6-item final checklist before moving on to A3.</p><a class="btn btn-lime btn-block" href="#en-s8">Open the checklist</a></div>
@@ -298,7 +356,7 @@ systemd-analyze security app.service --no-pager | tail -n 5</code></pre>
     </div><p class="share-status" aria-live="polite"></p></div>
   </aside>
 </div>
-<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../../blog/secure-your-first-vps/" tabindex="-1" aria-hidden="true"><img src="../../../blog/secure-your-first-vps/2026-12-07-vps-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="../../../blog/secure-your-first-vps/">Secure Your First VPS Before Using It for Production</a></h3><p><a class="more" href="../../../blog/secure-your-first-vps/">Read article →</a></p></div></article><article class="card soon"><div class="soon-media"><span>Coming soon</span></div><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3>Store Secrets and API Keys Safely on a VPS</h3><p>In progress. Not published yet.</p></div></article><article class="card soon"><div class="soon-media"><span>Coming soon</span></div><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3>Connect Your Domain and Enable HTTPS on a VPS</h3><p>In progress. Not published yet.</p></div></article></div></div></section>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../../blog/secure-your-first-vps/" tabindex="-1" aria-hidden="true"><img src="../../../blog/secure-your-first-vps/2026-12-07-vps-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="../../../blog/secure-your-first-vps/">Secure Your First VPS Before Using It for Production</a></h3><p><a class="more" href="../../../blog/secure-your-first-vps/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../../preview/store-secrets-and-api-keys-safely-vps/" tabindex="-1" aria-hidden="true"><img src="../../../preview/store-secrets-and-api-keys-safely-vps/2026-12-08-a3-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="../../../preview/store-secrets-and-api-keys-safely-vps/">Store Secrets and API Keys Safely on a VPS</a></h3><p><a class="more" href="../../../preview/store-secrets-and-api-keys-safely-vps/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../../preview/connect-domain-and-https-on-vps/" tabindex="-1" aria-hidden="true"><img src="../../../preview/connect-domain-and-https-on-vps/2026-12-08-a4-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="../../../preview/connect-domain-and-https-on-vps/">Connect Your Domain and Enable HTTPS on a VPS</a></h3><p><a class="more" href="../../../preview/connect-domain-and-https-on-vps/">Read article →</a></p></div></article></div></div></section>
 </main>
 <footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Preview · not indexed</span></div></footer>
 </div>
@@ -316,13 +374,13 @@ systemd-analyze security app.service --no-pager | tail -n 5</code></pre>
       <p class="kicker">Seri Tips Pemula AI & Builder · #2</p>
       <h1>Deploy Aplikasi Pertamamu di VPS dengan systemd</h1>
       <p class="lead">Panduan deploy aplikasi web pertamamu di VPS Ubuntu 24.04 memakai systemd: akun non-sudo, hardening dasar, log journalctl, update versi, dan rollback aman.</p>
-      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="../../../">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">8 Des 2026</time><span class="dot">·</span><span>10 menit baca</span></div>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="../../../">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">8 Des 2026</time><span class="dot">·</span><span>12 menit baca</span></div>
     </div>
     <figure class="hero-figure"><img src="../2026-12-08-a2-hero-a-v1.png" width="1672" height="941" alt="Paket aplikasi masuk ke slot server hijau, di samping roda gigi kecil dan panah melingkar berwarna amber." fetchpriority="high" /></figure>
   </div>
 </div></section>
 <div class="shell post-layout">
-  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">0. Siapkan VPS dari A1 dan cek lingkungan</a></li><li><a href="#id-s2">1. Buat akun layanan non-sudo dan folder <code>/opt/app</code></a></li><li><a href="#id-s3">2. Pasang aplikasi web kecil di <code>127.0.0.1:3000</code></a></li><li><a href="#id-s4">3. Tulis file unit systemd dengan hardening dasar</a></li><li><a href="#id-s5">4. Aktifkan layanan, cek status, dan baca log dengan <code>journalctl</code></a></li><li><a href="#id-s6">5. Update ke versi baru dan lakukan rollback sederhana</a></li><li><a href="#id-s7">6. Cara memeriksa hasil deploy dan daftar periksa akhir</a></li><li><a href="#id-s8">Daftar periksa akhir</a></li><li><a href="#id-s9">Batas dari temuan ini</a></li><li><a href="#id-s10">Sumber dan tanggal tinjauan</a></li><li><a href="#id-s11">Tanya jawab</a></li></ol></details>
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">0. Siapkan VPS dari A1 dan cek lingkungan</a></li><li><a href="#id-s2">1. Buat akun layanan non-sudo dan folder <code>/opt/app</code></a></li><li><a href="#id-s3">2. Pasang aplikasi web kecil di <code>127.0.0.1:3000</code></a></li><li><a href="#id-s4">3. Tulis file unit systemd dengan hardening dasar</a></li><li><a href="#id-s5">4. Aktifkan layanan, cek status, dan baca log dengan <code>journalctl</code></a></li><li><a href="#id-s6">5. Update ke versi baru dan lakukan rollback sederhana</a></li><li><a href="#id-s7">6. Cara memeriksa hasil deploy dan daftar periksa akhir</a></li><li><a href="#id-s8">Daftar periksa akhir</a></li><li><a href="#id-agent">Terapkan lewat agent-mu</a></li><li><a href="#id-s9">Batas dari temuan ini</a></li><li><a href="#id-s10">Sumber dan tanggal tinjauan</a></li><li><a href="#id-s11">Tanya jawab</a></li></ol></details>
   <article class="prose">
     <div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Pisahkan user sudo <code>username</code> dari akun layanan <code>app</code> di <code>/opt/app</code>.</span></li><li><span>Ikat aplikasi ke <code>127.0.0.1:3000</code> sampai HTTPS di A4.</span></li><li><span>Gunakan unit systemd dengan <code>Type=exec</code>, <code>Restart=on-failure</code>, dan hardening dasar.</span></li><li><span>Aktifkan layanan sekarang dan saat boot dengan <code>systemctl enable --now app.service</code>.</span></li><li><span>Periksa status dan log lewat <code>systemctl</code> serta <code>journalctl</code>.</span></li><li><span>Simpan rilis terpisah dan pilih versi melalui <code>/opt/app/current</code>.</span></li></ol></div>
     <p>Setelah mengamankan VPS Ubuntu 24.04 lewat A1, kamu bisa menjalankan aplikasi sebagai layanan latar belakang. Kita memakai aplikasi web kecil di <code>127.0.0.1:3000</code>, akun non-sudo, log terpusat, serta alur update dan rollback sederhana.</p>
@@ -499,6 +557,63 @@ systemd-analyze security app.service --no-pager | tail -n 5</code></pre>
 <p><strong>Tanda berhasil:</strong> <code>curl</code> membalas <code>HTTP/1.0 200 OK</code> dengan JSON <code>{"status": "ok", ...}</code>. Output <code>systemd-analyze security</code> menampilkan baris ringkasan <code>Overall exposure level for app.service:</code> (skor lebih rendah berarti isolasi lebih ketat; ini perkiraan lapisan systemd saja, bukan audit keamanan aplikasi menyeluruh).</p>
 <h2 id="id-s8">Daftar periksa akhir</h2>
 <ul><li>☐ Akun <code>app</code> tanpa <code>sudo</code>, dengan <code>/usr/sbin/nologin</code>.</li><li>☐ Kode di <code>/opt/app/releases/v1</code>, milik <code>root:app</code>, dengan symlink <code>/opt/app/current</code>.</li><li>☐ Unit lolos validasi, memakai <code>Restart=on-failure</code> dan hardening dasar.</li><li>☐ Status <code>active</code> dan <code>enabled</code>.</li><li>☐ Port hanya mendengarkan di <code>127.0.0.1:3000</code>.</li><li>☐ Update ke <code>v2</code> dan rollback ke <code>v1</code> sudah kamu periksa.</li></ul>
+<h2 id="id-agent">Terapkan lewat agent-mu</h2>
+<p>Salin prompt berikut sebagai pesan pertama ke agent pilihanmu. Isi sendiri placeholder non-rahasia dari artikel, lalu sediakan teks artikelnya. Baca setiap perintah sebelum menyetujuinya.</p>
+<div class="warn-box"><p>Perintah belum diuji di VPS nyata. Jangan tempel token, password, atau key ke chat agent. Prompt ini tidak menjamin hasil; periksa keluaran setiap tahap.</p></div>
+<p class="where"><strong>Agent AI — tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<pre><code>Bantu saya menerapkan artikel berikut di Ubuntu 24.04 LTS:
+"Deploy Aplikasi Pertamamu di VPS dengan systemd".
+Saya mengisi sendiri placeholder non-rahasia yang ada di artikel.
+Jangan menambahkan placeholder atau menebak nilai pribadi saya.
+
+Aturan kerja:
+1. Minta teks artikel lengkap jika belum tersedia. Gunakan hanya
+   kode, jalur, nama berkas, dan opsi persis dari artikel itu.
+   Jangan menambah perintah atau menebak konfigurasi yang hilang.
+2. Kerjakan satu tahap per giliran. Tunjukkan perintah tanpa
+   rahasia, jelaskan singkat, lalu tunggu saya menjawab "lanjut".
+3. Minta konfirmasi eksplisit sebelum mengubah systemd, firewall,
+   izin berkas, menimpa, menghapus, restart, reboot, atau restore.
+   Persetujuan tahap sebelumnya tidak berlaku untuk risiko baru.
+4. Sebelum perubahan, pastikan snapshot atau backup yang sesuai
+   tersedia dan akses konsol pemulihan sudah saya periksa.
+   Pertahankan sesi SSH lama; uji akses melalui sesi kedua.
+   Jika prasyarat belum siap, berhenti. Jangan membuat perintah
+   snapshot atau perubahan SSH yang tidak ada di artikel.
+5. Jangan mencetak, menampilkan, atau menyimpan password, token,
+   API key, kunci privat, atau isi secret di chat, log, catatan,
+   maupun berkas buatanmu. Saya mengisi dan menyalin secret
+   sendiri secara lokal tanpa agent melihat atau merekam nilainya.
+   Jangan meminta saya menempelkan rahasia ke chat.
+6. Cocokkan tiap hasil dengan tanda berhasil. Jika berbeda,
+   ada error, atau ragu, berhenti dan tanya saya. Jangan mencoba
+   perbaikan sendiri. Laporan tidak boleh memuat nilai rahasia.
+7. Perintah belum diuji di VPS nyata; dicocokkan dengan sumber
+   resmi per 8 Des 2026. Periksa kondisi server terlebih dahulu.
+   Jangan menjanjikan hasil atau keamanan penuh.
+
+Urutan sesuai H2 artikel, tanpa perintah baru:
+0. Periksa akun username, versi systemd, dan Python dari A1.
+1. Buat akun layanan app tanpa sudo dan struktur /opt/app sesuai
+   artikel; periksa izin kode serta /opt/app/data.
+2. Simpan /opt/app/releases/v1/server.py persis dari artikel.
+   Arahkan /opt/app/current ke /opt/app/releases/v1.
+   Pertahankan listener 127.0.0.1:3000 hanya lokal.
+3. Tulis /etc/systemd/system/app.service dengan Type=exec,
+   Restart=on-failure dan hardening artikel. Validasi unit.
+4. Setelah izin saya, jalankan daemon-reload dan enable --now
+   untuk app.service sesuai blok artikel. Periksa status dan
+   journalctl -u app.service -n 30 --no-pager.
+5. Siapkan /opt/app/releases/v2; ganti symlink sesuai artikel,
+   restart app.service setelah konfirmasi, lalu uji respons.
+   Uji rollback ke /opt/app/releases/v1 dengan konfirmasi baru,
+   restart lagi, dan periksa respons. Ini rollback kode saja.
+6. Periksa is-active, is-enabled, alamat port, HTTP lokal, dan
+   systemd-analyze security app.service --no-pager sesuai artikel.
+   Jangan membuka port 3000 atau menambahkan konfigurasi baru.
+
+Akhiri dengan status setiap tahap: lolos, belum, atau cek manual.</code></pre>
+<p><strong>Tanda berhasil:</strong> Agent mengikuti urutan artikel, menunggu “lanjut”, dan meminta konfirmasi khusus sebelum langkah berisiko. Hasil diperiksa tanpa menampilkan secret. Jika hasil berbeda atau ada error, agent berhenti dan bertanya.</p>
 <h2 id="id-s9">Batas dari temuan ini</h2>
 <p>Perintah belum diuji di VPS sungguhan; diverifikasi terhadap dokumentasi resmi per 8 Des 2026.</p>
 <p>Halaman Ubuntu Manpages untuk Noble tidak terbaca karena timeout. Versi dicocokkan melalui catatan rilis Ubuntu, changelog paket, dan dokumentasi systemd 255.</p>
@@ -513,7 +628,7 @@ systemd-analyze security app.service --no-pager | tail -n 5</code></pre>
 <details class="faq-item"><summary>Mengapa aplikasi diikat ke <code>127.0.0.1:3000</code> dan belum dibuka ke alamat publik?</summary><p>Mengikat aplikasi ke 127.0.0.1 membuat aplikasi hanya menerima koneksi dari dalam VPS itu sendiri, bukan langsung dari internet tanpa enkripsi. Di tahap A2, ini menjaga port aplikasi tetap tertutup saat kamu menata layanan dan secret di A3. Nanti di A4, reverse proxy HTTPS akan meneruskan trafik publik dengan aman.</p></details>
 <details class="faq-item"><summary>Bagaimana jika aplikasiku ditulis dengan Node.js atau memakai Python virtualenv?</summary><p>Pola unit systemd di artikel ini sama untuk Node.js, Go, atau aplikasi Python ber-virtualenv. Kamu cukup menyesuaikan baris ExecStart dan WorkingDirectory dengan jalur runtime aplikasi kamu, misalnya /usr/bin/node atau biner di dalam folder virtualenv. Jika aplikasi perlu menulis file lokal, tambahkan jalur foldernya di direktif ReadWritePaths.</p></details></div>
 <p>Informasi ini cepat berubah; cek sumber resmi untuk versi yang terpasang.</p>
-    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke A3: segera hadir</h2><p>Jika semua pemeriksaan lolos, lanjutkan ke A3 untuk menyimpan secret dan kunci API dengan aman. Selesaikan itu sebelum membuka akses publik melalui domain dan HTTPS di A4.</p></div><a class="btn btn-lime" href="#id-s8">Cek daftar periksa</a></div>
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke A3</h2><p>Jika semua pemeriksaan lolos, lanjutkan ke A3 untuk menyimpan secret dan kunci API dengan aman. Selesaikan itu sebelum membuka akses publik melalui domain dan HTTPS di A4.</p></div><a class="btn btn-lime" href="#id-s8">Cek daftar periksa</a></div>
   </article>
   <aside class="aside">
     <div class="cta-dark"><p class="kicker">// Checklist</p><h3>Sudah selesai deploy?</h3><p>Cocokkan hasilmu dengan daftar periksa akhir 6 butir sebelum lanjut ke A3.</p><a class="btn btn-lime btn-block" href="#id-s8">Buka checklist</a></div>
@@ -526,7 +641,7 @@ systemd-analyze security app.service --no-pager | tail -n 5</code></pre>
     </div><p class="share-status" aria-live="polite"></p></div>
   </aside>
 </div>
-<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../../blog/secure-your-first-vps/" tabindex="-1" aria-hidden="true"><img src="../../../blog/secure-your-first-vps/2026-12-07-vps-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="../../../blog/secure-your-first-vps/">Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi</a></h3><p><a class="more" href="../../../blog/secure-your-first-vps/">Baca artikel →</a></p></div></article><article class="card soon"><div class="soon-media"><span>Segera hadir</span></div><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3>Simpan Secret dan Kunci API dengan Aman di VPS</h3><p>Sedang disiapkan. Belum terbit.</p></div></article><article class="card soon"><div class="soon-media"><span>Segera hadir</span></div><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3>Hubungkan Domain dan Aktifkan HTTPS di VPS</h3><p>Sedang disiapkan. Belum terbit.</p></div></article></div></div></section>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../../blog/secure-your-first-vps/" tabindex="-1" aria-hidden="true"><img src="../../../blog/secure-your-first-vps/2026-12-07-vps-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="../../../blog/secure-your-first-vps/">Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi</a></h3><p><a class="more" href="../../../blog/secure-your-first-vps/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../../preview/store-secrets-and-api-keys-safely-vps/" tabindex="-1" aria-hidden="true"><img src="../../../preview/store-secrets-and-api-keys-safely-vps/2026-12-08-a3-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="../../../preview/store-secrets-and-api-keys-safely-vps/">Simpan Secret dan Kunci API dengan Aman di VPS</a></h3><p><a class="more" href="../../../preview/store-secrets-and-api-keys-safely-vps/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../../preview/connect-domain-and-https-on-vps/" tabindex="-1" aria-hidden="true"><img src="../../../preview/connect-domain-and-https-on-vps/2026-12-08-a4-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="../../../preview/connect-domain-and-https-on-vps/">Hubungkan Domain dan Aktifkan HTTPS di VPS</a></h3><p><a class="more" href="../../../preview/connect-domain-and-https-on-vps/">Baca artikel →</a></p></div></article></div></div></section>
 </main>
 <footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Pratinjau · tidak diindeks</span></div></footer>
 </div>
