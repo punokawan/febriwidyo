@@ -191,7 +191,7 @@ sudo chmod 600 /opt/bot/.env</code></pre><p><strong>Success check:</strong> Run 
             </tbody>
           </table>
 
-          <h2 id="en-agent">Apply it with your AI agent</h2><p>Want help from an AI agent such as Claude Code, ChatGPT/Codex, or Gemini? Copy the prompt below as your first message, then fill in the placeholders with your own values. The agent still works on your server, so read every command before you approve it.</p><div class="warn-box"><p><strong>Note:</strong> the commands in this guide were checked against documentation but not yet tested on a real VPS. Do not paste passwords, private keys, or tokens into the agent chat. This prompt does not guarantee results; you still decide every risky step.</p></div><p class="where"><strong>AI agent — paste as your first message; not a shell command</strong></p><pre><code>Help me secure a new Ubuntu 24.04 LTS VPS (SSH port 22) before
+          <h2 id="en-agent">Apply it with your AI agent</h2><p>Want help from an AI agent such as Claude Code, ChatGPT/Codex, or Gemini? Copy the prompt below as your first message, then fill in the placeholders with your own values. The agent still works on your server, so read every command before you approve it.</p><div class="warn-box"><p><strong>Note:</strong> the core commands were tested on a public Ubuntu 24.04.5 VPS on 8 Dec 2026; a real Fail2ban ban, reboot, the provider panel firewall, tunnel/Docker, and backup and restore were not tested (details in “Limits of these findings”). Do not paste passwords, private keys, or tokens into the agent chat. This prompt does not guarantee results; you still decide every risky step.</p></div><p class="where"><strong>AI agent — paste as your first message; not a shell command</strong></p><pre><code>Help me secure a new Ubuntu 24.04 LTS VPS (SSH port 22) before
 production use, following the guide "Secure Your First VPS
 Before Using It for Production".
 
@@ -218,9 +218,11 @@ Working rules:
 5. After each step, compare the result with the success check.
    If the result differs, an error appears, or you are unsure:
    stop and ask me. Do not attempt fixes on your own.
-6. This guide's commands were checked against documentation but
-   not yet tested on a real VPS. Inspect my server first, and do
-   not promise that it will be fully secure.
+6. This guide's core commands were tested on a public Ubuntu
+   24.04.5 VPS on 8 Dec 2026; a real Fail2ban ban, reboot, the
+   provider panel firewall, tunnel/Docker, and backup and restore
+   were not tested. Inspect my server first, and do not promise
+   that it will be fully secure.
 
 Order:
 0. Ask whether the snapshot is complete and the provider
@@ -400,7 +402,7 @@ sudo chmod 600 /opt/bot/.env</code></pre><p><strong>Tanda berhasil:</strong> Jal
             </tbody>
           </table>
 
-          <h2 id="id-agent">Terapkan lewat agent-mu</h2><p>Ingin dibantu agent AI seperti Claude Code, ChatGPT/Codex, atau Gemini? Salin prompt di bawah sebagai pesan pertama, lalu isi placeholder dengan datamu sendiri. Agent tetap bekerja di server milikmu, jadi baca setiap perintah sebelum menyetujuinya.</p><div class="warn-box"><p><strong>Catatan:</strong> perintah di panduan ini sudah dicocokkan dengan dokumentasi tetapi belum diuji di VPS nyata. Jangan menempelkan password, key privat, atau token ke chat agent. Prompt ini tidak menjamin hasil; kamu tetap yang memutuskan setiap langkah berisiko.</p></div><p class="where"><strong>Agent AI — tempel sebagai pesan pertama; bukan perintah shell</strong></p><pre><code>Kamu membantu saya mengamankan VPS baru Ubuntu 24.04 LTS
+          <h2 id="id-agent">Terapkan lewat agent-mu</h2><p>Ingin dibantu agent AI seperti Claude Code, ChatGPT/Codex, atau Gemini? Salin prompt di bawah sebagai pesan pertama, lalu isi placeholder dengan datamu sendiri. Agent tetap bekerja di server milikmu, jadi baca setiap perintah sebelum menyetujuinya.</p><div class="warn-box"><p><strong>Catatan:</strong> perintah inti diuji di VPS publik Ubuntu 24.04.5 pada 8 Des 2026; ban Fail2ban nyata, reboot, firewall panel penyedia, tunnel/Docker, serta backup dan restore belum diuji (rincian di bagian “Batas dari temuan ini”). Jangan menempelkan password, key privat, atau token ke chat agent. Prompt ini tidak menjamin hasil; kamu tetap yang memutuskan setiap langkah berisiko.</p></div><p class="where"><strong>Agent AI — tempel sebagai pesan pertama; bukan perintah shell</strong></p><pre><code>Kamu membantu saya mengamankan VPS baru Ubuntu 24.04 LTS
 (SSH port 22) sebelum dipakai untuk produksi, mengikuti panduan
 "Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi".
 
@@ -426,9 +428,11 @@ Aturan kerja:
 5. Setelah tiap langkah, cocokkan hasil dengan tanda berhasil.
    Jika hasil berbeda, ada error, atau ragu: berhenti dan tanya
    saya. Jangan mencoba perbaikan sendiri.
-6. Perintah panduan ini sudah dicocokkan dengan dokumentasi
-   tetapi belum diuji di VPS nyata. Periksa dulu kondisi server
-   saya, dan jangan menjanjikan server menjadi aman sepenuhnya.
+6. Perintah inti panduan ini diuji di VPS publik Ubuntu 24.04.5
+   pada 8 Des 2026; ban Fail2ban nyata, reboot, firewall panel
+   penyedia, tunnel/Docker, serta backup dan restore belum diuji.
+   Periksa dulu kondisi server saya, dan jangan menjanjikan
+   server menjadi aman sepenuhnya.
 
 Urutan:
 0. Tanyakan apakah snapshot sudah selesai dan konsol/recovery
