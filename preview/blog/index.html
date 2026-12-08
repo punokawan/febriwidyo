@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<title>Blog — Febrianto Widyoutomo</title>
+<meta name="description" content="Practical notes on AI, future tech, and the systems behind them, for AI beginners and builders." />
+<link rel="icon" href="../favicon-green.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="./blog-v3.css" />
+<style>
+.ig-wrap{margin:0 0 48px}
+.ig-tabs{display:flex;justify-content:center;gap:clamp(28px,8vw,72px);border-top:1px solid var(--line-strong);margin:4px 0 26px}
+.ig-tab{appearance:none;background:none;border:0;border-top:2px solid transparent;margin-top:-1px;padding:14px 2px 12px;font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.ig-tab:hover{color:var(--ink-2)}
+.ig-tab[aria-selected="true"]{color:var(--ink);border-top-color:var(--ink)}
+.ig-tab b{font-weight:500;font-size:11px;letter-spacing:0;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:0 7px;line-height:18px}
+.ig-tab[aria-selected="true"] b{background:var(--lime);color:var(--dark);border-color:var(--lime)}
+.ig-panel{min-width:0}
+.ig-panel + .ig-panel{margin-top:32px}
+.ig-tabs:not([hidden]) ~ .ig-panel + .ig-panel{margin-top:0}
+.ig-panel .card-grid{margin-bottom:0}
+.s-cover{position:relative;aspect-ratio:16/9;display:grid;place-items:center;text-decoration:none;background:repeating-linear-gradient(135deg,rgba(169,255,104,.06) 0 12px,transparent 12px 24px),var(--dark);overflow:hidden}
+.s-cover::before,.s-cover::after,.s-letter{position:absolute;left:50%;top:50%;height:68%;aspect-ratio:3/4;border-radius:10px;background:var(--dark-2)}
+.s-cover::before,.s-cover::after{content:"";border:1px solid rgba(169,255,104,.3)}
+.s-cover::before{transform:translate(-50%,-50%) translate(22px,-6px) rotate(8deg);opacity:.5}
+.s-cover::after{transform:translate(-50%,-50%) translate(11px,-3px) rotate(4deg);opacity:.8}
+.s-letter{z-index:1;transform:translate(-50%,-50%);display:grid;place-items:center;border:1px solid var(--lime);color:var(--lime);font-family:var(--serif);font-style:italic;font-size:clamp(48px,6vw,72px);line-height:1}
+.s-parts{position:absolute;z-index:1;left:14px;bottom:12px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dark);background:var(--lime);padding:3px 8px;border-radius:6px}
+.s-meta{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.s-bar{height:6px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+.s-bar span{display:block;height:100%;background:var(--green)}
+.s-card .btn{display:inline-block}
+@media (max-width:600px){.ig-tab{font-size:12px}.s-card .btn{display:block;text-align:center}}
+</style>
+<style>.pv-banner{position:relative;z-index:60;background:var(--dark,#0b1410);color:var(--lime,#b5f86b);font:600 12px/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 12px}</style>
+</head><body>
+<div class="pv-banner" role="note"><span lang="id">Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">Preview, not live</span></div>
+<div lang="en" data-language="en">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="./" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="#id" data-l="id" hreflang="id" aria-current="false">ID</a><a href="#en" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="list-hero">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><span>Blog</span></nav>
+    <p class="kicker">// 2 articles · 8 topic groups</p>
+    <h1>Blog <span class="accent">Febrianto Widyoutomo.</span></h1>
+    <p class="sub">Practical notes on AI, future tech, and the systems behind them, written for AI beginners and builders.</p>
+  </div>
+  <div class="search-card" role="search">
+    <h2>What are you looking for?</h2>
+    <div class="search-row">
+      <div class="field"><label for="q-en">Search articles</label><div class="input-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q-en" type="search" data-q placeholder="Search titles, summaries, or topics" autocomplete="off" /></div></div>
+      <div class="field"><label for="c-en">Category</label><select id="c-en" data-c><option value="">All categories</option><option value="security">Security &amp; Infrastructure</option><option value="builder">Beginner builders</option><option value="ai-tools">AI tools</option><option value="developer">Developer</option><option value="productivity">Productivity</option><option value="news">Releases &amp; news</option><option value="tutorial">Tutorials</option><option value="opinion">Opinion</option></select></div>
+      <div class="field"><label for="t-en">Tag</label><select id="t-en" data-t><option value="">All tags</option><option value="vps">VPS</option><option value="ssh">SSH</option><option value="firewall">Firewall</option><option value="ubuntu">Ubuntu</option><option value="ai agent">AI agent</option></select></div>
+    </div>
+    <p class="result-line" aria-live="polite" data-result><strong>2</strong> published articles shown</p>
+  </div>
+</div></section>
+<div class="shell">
+  <article class="featured" data-post data-cat="security" data-tags="vps ubuntu" data-text="deploy your first app on a vps with systemd deploy your first web app on an ubuntu 24.04 vps with systemd: non-sudo service user, safe hardening, journalctl logs, version updates, and simple rollback. security &amp; infrastructure">
+    <a class="featured-media" href="./deploy-app-on-vps-with-systemd/en/" tabindex="-1" aria-hidden="true"><img src="./deploy-app-on-vps-with-systemd/2026-12-08-a2-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a>
+    <div class="featured-body">
+      <div class="meta-line"><span class="cat">Security & Infrastructure</span><span class="badge-new">New</span></div>
+      <h2><a href="./deploy-app-on-vps-with-systemd/en/">Deploy Your First App on a VPS with systemd</a></h2>
+      <p>Deploy your first web app on an Ubuntu 24.04 VPS with systemd: non-sudo service user, safe hardening, journalctl logs, version updates, and simple rollback.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><span>Febrianto Widyoutomo</span><span class="dot">·</span><time datetime="2026-12-08">Dec 8, 2026</time><span class="dot">·</span><span>12 min read</span></div>
+      <div><a class="btn btn-dark" href="./deploy-app-on-vps-with-systemd/en/">Read article →</a></div>
+    </div>
+  </article>
+  <div class="ig-wrap" data-tabs>
+  <div class="ig-tabs" role="tablist" aria-label="Content view" hidden><button type="button" role="tab" class="ig-tab" id="tab-posts-en" data-tab="posts" aria-controls="panel-posts-en" aria-selected="true" tabindex="0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Posts</span><b>2</b></button><button type="button" role="tab" class="ig-tab" id="tab-series-en" data-tab="series" aria-controls="panel-series-en" aria-selected="false" tabindex="-1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M6 5h12M9 2h6"/></svg><span>Series</span><b>1</b></button></div>
+  <div class="ig-panel" role="tabpanel" id="panel-posts-en" data-panel="posts" aria-labelledby="tab-posts-en">
+  <div class="topics"><span>Pick a topic</span><div class="chips" role="group" aria-label="Pick a topic"><button type="button" class="chip" data-cat="" aria-pressed="true">All <b>2</b></button><button type="button" class="chip" data-cat="security" aria-pressed="false">Security &amp; Infrastructure <b>2</b></button><button type="button" class="chip zero" data-cat="builder" aria-pressed="false">Beginner builders <b>0</b></button><button type="button" class="chip zero" data-cat="ai-tools" aria-pressed="false">AI tools <b>0</b></button><button type="button" class="chip zero" data-cat="developer" aria-pressed="false">Developer <b>0</b></button><button type="button" class="chip zero" data-cat="productivity" aria-pressed="false">Productivity <b>0</b></button><button type="button" class="chip zero" data-cat="news" aria-pressed="false">Releases &amp; news <b>0</b></button><button type="button" class="chip zero" data-cat="tutorial" aria-pressed="false">Tutorials <b>0</b></button><button type="button" class="chip zero" data-cat="opinion" aria-pressed="false">Opinion <b>0</b></button></div></div>
+  <div class="card-grid"><article class="card" data-card data-cat="security" data-tags="vps ubuntu" data-text="deploy your first app on a vps with systemd deploy your first web app on an ubuntu 24.04 vps with systemd: non-sudo service user, safe hardening, journalctl logs, version updates, and simple rollback. security &amp; infrastructure"><a class="card-media" href="./deploy-app-on-vps-with-systemd/en/" tabindex="-1" aria-hidden="true"><img src="./deploy-app-on-vps-with-systemd/2026-12-08-a2-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="./deploy-app-on-vps-with-systemd/en/">Deploy Your First App on a VPS with systemd</a></h3><p>Deploy your first web app on an Ubuntu 24.04 VPS with systemd: non-sudo service user, safe hardening, journalctl logs, version updates, and simple rollback.</p><p class="meta-line"><time datetime="2026-12-08">Dec 8, 2026</time><span>·</span><span>12 min read</span></p></div></article><article class="card" data-post data-cat="security" data-tags="vps ssh firewall ubuntu ai agent" data-text="secure your first vps before using it for production secure your first vps before production: ssh keys, firewall, automatic updates, protected secrets, and tested backups for apps, apis, or the web. security &amp; infrastructure"><a class="card-media" href="./secure-your-first-vps/en/" tabindex="-1" aria-hidden="true"><img src="./secure-your-first-vps/2026-12-07-vps-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="./secure-your-first-vps/en/">Secure Your First VPS Before Using It for Production</a></h3><p>Secure your first VPS before production: SSH keys, firewall, automatic updates, protected secrets, and tested backups for apps, APIs, or the web.</p><p class="meta-line"><time datetime="2026-12-06">Dec 6, 2026</time><span>·</span><span>9 min read</span></p></div></article><p class="empty" data-empty hidden>No published article matches yet. Try another category or keyword.</p></div>
+  </div>
+  <div class="ig-panel" role="tabpanel" id="panel-series-en" data-panel="series" aria-labelledby="tab-series-en">
+  <div class="card-grid s-grid"><article class="card s-card"><a class="s-cover" href="./series-secure-vps-to-ai-agents/en/" tabindex="-1" aria-hidden="true"><span class="s-letter">A</span><span class="s-parts">9 parts</span></a><div class="card-body"><div class="card-top"><span class="cat">Series A</span></div><h3><a href="./series-secure-vps-to-ai-agents/en/">A Secure VPS, from Apps to AI Agents</a></h3><p>Secure a VPS, run apps, then move on to bots and AI agents.</p><p class="s-meta">9 parts, 2 published</p><div class="s-bar" role="img" aria-label="Series progress: 9 parts, 2 published"><span style="width:22%"></span></div><p><a class="btn btn-dark" href="./series-secure-vps-to-ai-agents/en/">See series →</a></p></div></article></div>
+  </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span></div></footer>
+</div>
+<div lang="id" data-language="id" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="./" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="#id" data-l="id" hreflang="id" aria-current="true">ID</a><a href="#en" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="list-hero">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><span>Blog</span></nav>
+    <p class="kicker">// 2 artikel · 8 kelompok topik</p>
+    <h1>Blog <span class="accent">Febrianto Widyoutomo.</span></h1>
+    <p class="sub">Catatan praktis tentang AI, future tech, dan sistem di baliknya, ditulis untuk pemula AI dan builder.</p>
+  </div>
+  <div class="search-card" role="search">
+    <h2>Apa yang kamu cari?</h2>
+    <div class="search-row">
+      <div class="field"><label for="q-id">Cari artikel</label><div class="input-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q-id" type="search" data-q placeholder="Cari judul, ringkasan, atau topik" autocomplete="off" /></div></div>
+      <div class="field"><label for="c-id">Kategori</label><select id="c-id" data-c><option value="">Semua kategori</option><option value="security">Keamanan &amp; Infrastruktur</option><option value="builder">Builder pemula</option><option value="ai-tools">AI tools</option><option value="developer">Developer</option><option value="productivity">Produktivitas</option><option value="news">Rilis &amp; berita</option><option value="tutorial">Tutorial</option><option value="opinion">Opini</option></select></div>
+      <div class="field"><label for="t-id">Tag</label><select id="t-id" data-t><option value="">Semua tag</option><option value="vps">VPS</option><option value="ssh">SSH</option><option value="firewall">Firewall</option><option value="ubuntu">Ubuntu</option><option value="ai agent">AI agent</option></select></div>
+    </div>
+    <p class="result-line" aria-live="polite" data-result><strong>2</strong> artikel terbit ditampilkan</p>
+  </div>
+</div></section>
+<div class="shell">
+  <article class="featured" data-post data-cat="security" data-tags="vps ubuntu" data-text="deploy aplikasi pertamamu di vps dengan systemd panduan deploy aplikasi web pertamamu di vps ubuntu 24.04 memakai systemd: akun non-sudo, hardening dasar, log journalctl, update versi, dan rollback aman. keamanan &amp; infrastruktur">
+    <a class="featured-media" href="./deploy-app-on-vps-with-systemd/id/" tabindex="-1" aria-hidden="true"><img src="./deploy-app-on-vps-with-systemd/2026-12-08-a2-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a>
+    <div class="featured-body">
+      <div class="meta-line"><span class="cat">Keamanan & Infrastruktur</span><span class="badge-new">Baru</span></div>
+      <h2><a href="./deploy-app-on-vps-with-systemd/id/">Deploy Aplikasi Pertamamu di VPS dengan systemd</a></h2>
+      <p>Panduan deploy aplikasi web pertamamu di VPS Ubuntu 24.04 memakai systemd: akun non-sudo, hardening dasar, log journalctl, update versi, dan rollback aman.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><span>Febrianto Widyoutomo</span><span class="dot">·</span><time datetime="2026-12-08">8 Des 2026</time><span class="dot">·</span><span>12 menit baca</span></div>
+      <div><a class="btn btn-dark" href="./deploy-app-on-vps-with-systemd/id/">Baca artikel →</a></div>
+    </div>
+  </article>
+  <div class="ig-wrap" data-tabs>
+  <div class="ig-tabs" role="tablist" aria-label="Tampilan konten" hidden><button type="button" role="tab" class="ig-tab" id="tab-posts-id" data-tab="posts" aria-controls="panel-posts-id" aria-selected="true" tabindex="0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Tulisan</span><b>2</b></button><button type="button" role="tab" class="ig-tab" id="tab-series-id" data-tab="series" aria-controls="panel-series-id" aria-selected="false" tabindex="-1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M6 5h12M9 2h6"/></svg><span>Serial</span><b>1</b></button></div>
+  <div class="ig-panel" role="tabpanel" id="panel-posts-id" data-panel="posts" aria-labelledby="tab-posts-id">
+  <div class="topics"><span>Pilih topik</span><div class="chips" role="group" aria-label="Pilih topik"><button type="button" class="chip" data-cat="" aria-pressed="true">Semua <b>2</b></button><button type="button" class="chip" data-cat="security" aria-pressed="false">Keamanan &amp; Infrastruktur <b>2</b></button><button type="button" class="chip zero" data-cat="builder" aria-pressed="false">Builder pemula <b>0</b></button><button type="button" class="chip zero" data-cat="ai-tools" aria-pressed="false">AI tools <b>0</b></button><button type="button" class="chip zero" data-cat="developer" aria-pressed="false">Developer <b>0</b></button><button type="button" class="chip zero" data-cat="productivity" aria-pressed="false">Produktivitas <b>0</b></button><button type="button" class="chip zero" data-cat="news" aria-pressed="false">Rilis &amp; berita <b>0</b></button><button type="button" class="chip zero" data-cat="tutorial" aria-pressed="false">Tutorial <b>0</b></button><button type="button" class="chip zero" data-cat="opinion" aria-pressed="false">Opini <b>0</b></button></div></div>
+  <div class="card-grid"><article class="card" data-card data-cat="security" data-tags="vps ubuntu" data-text="deploy aplikasi pertamamu di vps dengan systemd panduan deploy aplikasi web pertamamu di vps ubuntu 24.04 memakai systemd: akun non-sudo, hardening dasar, log journalctl, update versi, dan rollback aman. keamanan &amp; infrastruktur"><a class="card-media" href="./deploy-app-on-vps-with-systemd/id/" tabindex="-1" aria-hidden="true"><img src="./deploy-app-on-vps-with-systemd/2026-12-08-a2-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="./deploy-app-on-vps-with-systemd/id/">Deploy Aplikasi Pertamamu di VPS dengan systemd</a></h3><p>Panduan deploy aplikasi web pertamamu di VPS Ubuntu 24.04 memakai systemd: akun non-sudo, hardening dasar, log journalctl, update versi, dan rollback aman.</p><p class="meta-line"><time datetime="2026-12-08">8 Des 2026</time><span>·</span><span>12 menit baca</span></p></div></article><article class="card" data-post data-cat="security" data-tags="vps ssh firewall ubuntu ai agent" data-text="mengamankan vps pertamamu sebelum dipakai untuk produksi amankan vps pertama sebelum dipakai untuk produksi: ssh key, firewall, pembaruan otomatis, perlindungan secret, dan backup teruji untuk aplikasi, api, atau web. keamanan &amp; infrastruktur"><a class="card-media" href="./secure-your-first-vps/id/" tabindex="-1" aria-hidden="true"><img src="./secure-your-first-vps/2026-12-07-vps-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="./secure-your-first-vps/id/">Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi</a></h3><p>Amankan VPS pertama sebelum dipakai untuk produksi: SSH key, firewall, pembaruan otomatis, perlindungan secret, dan backup teruji untuk aplikasi, API, atau web.</p><p class="meta-line"><time datetime="2026-12-06">6 Des 2026</time><span>·</span><span>8 menit baca</span></p></div></article><p class="empty" data-empty hidden>Belum ada artikel terbit yang cocok. Coba kategori atau kata kunci lain.</p></div>
+  </div>
+  <div class="ig-panel" role="tabpanel" id="panel-series-id" data-panel="series" aria-labelledby="tab-series-id">
+  <div class="card-grid s-grid"><article class="card s-card"><a class="s-cover" href="./series-secure-vps-to-ai-agents/id/" tabindex="-1" aria-hidden="true"><span class="s-letter">A</span><span class="s-parts">9 bagian</span></a><div class="card-body"><div class="card-top"><span class="cat">Serial A</span></div><h3><a href="./series-secure-vps-to-ai-agents/id/">VPS Aman, dari Aplikasi ke Agent AI</a></h3><p>Amankan VPS, jalankan aplikasi, lalu lanjut ke bot dan agent AI.</p><p class="s-meta">9 bagian, 2 terbit</p><div class="s-bar" role="img" aria-label="Kemajuan serial: 9 bagian, 2 terbit"><span style="width:22%"></span></div><p><a class="btn btn-dark" href="./series-secure-vps-to-ai-agents/id/">Lihat serial →</a></p></div></article></div>
+  </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span></div></footer>
+</div>
+<script>(function(){
+var T={"en":{"title":"Blog — Febrianto Widyoutomo","desc":"Practical notes on AI, future tech, and the systems behind them, for AI beginners and builders."},"id":{"title":"Blog — Febrianto Widyoutomo","desc":"Catatan praktis tentang AI, future tech, dan sistem di baliknya, untuk pemula AI dan builder."}};
+var shown={en:function(n){return '<strong>'+n+'</strong> published article'+(n===1?'':'s')+' shown';},id:function(n){return '<strong>'+n+'</strong> artikel terbit ditampilkan';}};
+function setLang(l){l=l==='id'?'id':'en';document.documentElement.lang=l;document.querySelectorAll('[data-language]').forEach(function(e){e.hidden=e.dataset.language!==l;});document.querySelectorAll('[data-l]').forEach(function(a){a.setAttribute('aria-current',String(a.dataset.l===l));});document.title=T[l].title;document.querySelector('meta[name="description"]').content=T[l].desc;try{localStorage.setItem('fw-lang',l);}catch(e){}}
+function fromLocation(){var s='en';try{s=localStorage.getItem('fw-lang')||'en';}catch(e){}setLang(/^#id(-|$)/.test(location.hash)?'id':/^#en(-|$)/.test(location.hash)?'en':s);}
+document.querySelectorAll('[data-l]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();history.replaceState(null,'',location.pathname+'#'+a.dataset.l+(/(^#|-)series$/.test(location.hash)?'-series':''));setLang(a.dataset.l);});});
+window.addEventListener('hashchange',fromLocation);fromLocation();
+document.querySelectorAll('[data-language]').forEach(function(root){var lang=root.dataset.language,q=root.querySelector('[data-q]'),c=root.querySelector('[data-c]'),t=root.querySelector('[data-t]');
+ function apply(){var qv=q.value.trim().toLowerCase(),cv=c.value,tv=t.value,n=0,vis=0;
+  root.querySelectorAll('[data-post]').forEach(function(el){var ok=(!cv||el.dataset.cat===cv)&&(!tv||el.dataset.tags.indexOf(tv)>-1)&&(!qv||el.dataset.text.indexOf(qv)>-1);el.hidden=!ok;if(ok)n++;});
+  root.querySelectorAll('[data-card]').forEach(function(el){el.hidden=!((!cv||el.dataset.cat===cv)&&(!tv||el.dataset.tags.indexOf(tv)>-1)&&(!qv||el.dataset.text.indexOf(qv)>-1));});
+  root.querySelectorAll('[data-soon]').forEach(function(el){var ok=(!cv||el.dataset.cat===cv)&&!tv&&(!qv||el.textContent.toLowerCase().indexOf(qv)>-1);el.hidden=!ok;if(ok)vis++;});
+  root.querySelector('[data-empty]').hidden=(n+vis)>0;root.querySelector('[data-result]').innerHTML=shown[lang](n);
+  root.querySelectorAll('.chip').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.cat===cv));});}
+ q.addEventListener('input',apply);c.addEventListener('change',apply);t.addEventListener('change',apply);
+ root.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){c.value=b.dataset.cat;apply();});});});
+})();</script>
+<script>(function(){
+function cur(){return /(^#|-)series$/.test(location.hash)?'series':'posts';}
+function show(t,focus){document.querySelectorAll('[data-tabs]').forEach(function(w){
+ w.querySelectorAll('[role="tab"]').forEach(function(b){var on=b.dataset.tab===t;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;if(on&&focus&&!w.closest('[hidden]'))b.focus();});
+ w.querySelectorAll('[role="tabpanel"]').forEach(function(p){p.hidden=p.dataset.panel!==t;});});}
+function setHash(t){var m=location.hash.match(/^#(id|en)(-|$)/),lg=m?m[1]:'';var n=t==='series'?(lg?lg+'-':'')+'series':lg;history.replaceState(null,'',location.pathname+location.search+(n?'#'+n:''));}
+function go(t,focus){setHash(t);show(t,focus);}
+document.querySelectorAll('[data-tabs]').forEach(function(w){var bar=w.querySelector('[role="tablist"]');bar.hidden=false;
+ var tabs=[].slice.call(bar.querySelectorAll('[role="tab"]'));
+ tabs.forEach(function(b,i){b.addEventListener('click',function(){go(b.dataset.tab,false);});
+  b.addEventListener('keydown',function(e){var j=null;if(e.key==='ArrowRight')j=(i+1)%tabs.length;else if(e.key==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=tabs.length-1;if(j!==null){e.preventDefault();go(tabs[j].dataset.tab,true);}});});});
+document.querySelectorAll('[data-language]').forEach(function(root){var back=function(){if(cur()!=='posts')go('posts',false);};
+ root.querySelectorAll('[data-q]').forEach(function(e){e.addEventListener('input',back);});root.querySelectorAll('[data-c],[data-t]').forEach(function(e){e.addEventListener('change',back);});});
+window.addEventListener('hashchange',function(){show(cur(),false);});
+show(cur(),false);
+if(cur()==='series'){var v=document.querySelector('[data-language]:not([hidden]) [role="tablist"]');if(v)v.scrollIntoView();}
+})();</script>
+</body></html>
