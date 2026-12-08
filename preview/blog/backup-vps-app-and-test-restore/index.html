@@ -165,6 +165,7 @@ sudo install -d -m 700 -o root -g root /var/backups/restic-repo
 sudo bash -c 'set -a; source /etc/backup/restic.env; set +a; restic init'</code></pre>
 <p><strong>Success check:</strong> Expect a repository-created message. Confirm the offline password copy before continuing. This local repository does not protect against losing the VPS; switch to SFTP or maintain an off-site copy.</p>
 <h3>1.5 — Brief alternative: BorgBackup</h3>
+<p><strong>When to use this:</strong> only if you already use Borg or control the software on the remote server; otherwise stay with Restic as in this guide. <strong>What changes:</strong> nothing in the steps here; skipping it changes nothing.</p>
 <p>BorgBackup also offers deduplication and client-side encryption. Select encryption at initialization; an SSH destination needs Borg support. Restic uses standard SFTP without an additional backup binary on the destination. See S12 and S14 for the alternative.</p>
 <figure class="inline-fig"><img src="./2026-12-08-a5-isi-1-peta-enkripsi-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="File icons and an amber key follow glowing paths into a padlocked backup case, while the master key card sits in a separate safe." /></figure>
 <h2 id="en-s3">2. Run your first backup and send a copy off-site</h2>
@@ -464,6 +465,7 @@ sudo install -d -m 700 -o root -g root /var/backups/restic-repo
 sudo bash -c 'set -a; source /etc/backup/restic.env; set +a; restic init'</code></pre>
 <p><strong>Tanda berhasil:</strong> Harapkan pesan repositori berhasil dibuat. Pastikan password offline sudah tersimpan sebelum lanjut. Repositori lokal ini belum melindungi dari kehilangan VPS; alihkan ke SFTP atau buat salinan off-site.</p>
 <h3>1.5 — Alternatif singkat: BorgBackup</h3>
+<p><strong>Kapan dipakai:</strong> hanya bila kamu sudah memakai Borg atau mengendalikan perangkat lunak di server tujuan; selain itu tetap pakai Restic seperti di panduan ini. <strong>Yang berubah:</strong> tidak ada pada langkah di sini; bila dilewati, tidak ada yang berubah.</p>
 <p>BorgBackup juga menawarkan deduplikasi dan enkripsi sisi klien. Pilih enkripsi saat inisialisasi; untuk tujuan SSH, server tujuan perlu mendukung Borg. Restic memakai SFTP standar sehingga tidak membutuhkan biner backup tambahan di tujuan. Rujukan alternatif tersedia di S12 dan S14.</p>
 <figure class="inline-fig"><img src="./2026-12-08-a5-isi-1-peta-enkripsi-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Ikon berkas dan kunci amber mengikuti jalur cahaya menuju koper cadangan bergembok, sementara kartu kunci utama berada di brankas terpisah." /></figure>
 <h2 id="id-s3">2. Jalankan backup pertama dan kirim salinan off-site</h2>
