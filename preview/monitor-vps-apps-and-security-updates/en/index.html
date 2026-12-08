@@ -96,7 +96,7 @@
       <p class="lead">Monitor your Ubuntu 24.04 VPS services with systemd and Caddy logs, cap log growth, and manage automatic security updates and reboots without guesswork.</p>
       <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="../../../">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">Dec 8, 2026</time><span class="dot">·</span><span>12 min read</span></div>
     </div>
-    <figure class="hero-figure"><img src="../2026-12-08-a6-hero-a-v1.png" width="1672" height="941" alt="A glowing green pulse wraps around a server tower beside an update shield and three indicator lights." fetchpriority="high" /><figcaption>AI-generated illustration.</figcaption></figure>
+    <figure class="hero-figure"><img src="../2026-12-08-a6-hero-a-v1.png" width="1672" height="941" alt="A glowing green pulse wraps around a server tower beside an update shield and three indicator lights." fetchpriority="high" /></figure>
   </div>
 </div></section>
 <div class="shell post-layout">
@@ -150,7 +150,7 @@ sudo systemctl restart systemd-journald
 sudo journalctl --rotate --vacuum-size=200M
 sudo journalctl --disk-usage</code></pre>
 <p><strong>Success check:</strong> Save the drop-in before restarting. Vacuum removes archives; rotate archives active files first. Review usage afterward and confirm journald remains active; active files can keep totals from being exactly 200M. Removing archives reduces available investigation history.</p>
-<figure class="inline-fig"><img src="../2026-12-08-a6-isi-1-kesehatan-log-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A gauge needle points into the green zone beside a stack of log scrolls contained by a low fence." /><figcaption>AI-generated illustration.</figcaption></figure>
+<figure class="inline-fig"><img src="../2026-12-08-a6-isi-1-kesehatan-log-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A gauge needle points into the green zone beside a stack of log scrolls contained by a low fence." /></figure>
 <h2 id="en-s3">2. Enable Caddy access logs and check externally</h2>
 <p>Caddy runtime logs differ from HTTP access logs. Enable access logging to inspect requests, bound its rotation, and test HTTPS from another machine to include DNS and the public network path.</p>
 <h3>2.1 — Add rotating access logs</h3>
@@ -223,7 +223,7 @@ systemctl show -p OnFailure app.service vps-backup.service
 sudo systemctl start vps-alert@app.service
 sudo journalctl -t vps-alert -n 10 --no-pager</code></pre>
 <p><strong>Success check:</strong> The OnFailure property should contain the template unit expanded from %n. The manual test should write a vps-alert entry without disrupting the app. This proves the template runs, not that automatic failure triggering has been tested end to end.</p>
-<figure class="inline-fig"><img src="../2026-12-08-a6-isi-2-deteksi-kegagalan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Two service units connect to an amber alert bell along glowing green lines, with a magnifying glass in front of the lines." /><figcaption>AI-generated illustration.</figcaption></figure>
+<figure class="inline-fig"><img src="../2026-12-08-a6-isi-2-deteksi-kegagalan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Two service units connect to an amber alert bell along glowing green lines, with a magnifying glass in front of the lines." /></figure>
 <h2 id="en-s5">4. Manage security updates and planned reboots</h2>
 <p>Inspect the update configuration actually installed, then run a simulation. Ubuntu 24.04 can restart affected services through needrestart even with automatic reboot disabled. Distinguish service restarts from a full VPS reboot.</p>
 <h3>4.1 — Inspect updates and run a dry-run</h3>
@@ -258,7 +258,7 @@ grep -E 'Automatic-Reboot' /etc/apt/apt.conf.d/50unattended-upgrades</code></pre
 <p><strong>Success check:</strong> If the reboot marker exists, confirm a recent backup and choose a maintenance window. Grep may show commented or overridden settings; do not treat it as sole proof of the effective Automatic-Reboot value. Reconnect after reboot and repeat service checks and the HTTPS GET.</p>
 <h3>4.4 — Optional note: Ubuntu Pro and Livepatch</h3>
 <p>Livepatch can patch high and critical kernel vulnerabilities without an immediate reboot. It requires Ubuntu Pro, snapd, and a supported kernel. Check compatibility and memory requirements in S12–S13. It does not permanently replace service restarts or planned reboots.</p>
-<figure class="inline-fig"><img src="../2026-12-08-a6-isi-3-pembaruan-reboot-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A patch tile is guided toward a server slot beside a green shield, an amber reboot arrow, a calendar, and a clock." /><figcaption>AI-generated illustration.</figcaption></figure>
+<figure class="inline-fig"><img src="../2026-12-08-a6-isi-3-pembaruan-reboot-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A patch tile is guided toward a server slot beside a green shield, an amber reboot arrow, a calendar, and a clock." /></figure>
 <h2 id="en-s6">5. Establish maintenance routines and complete A1–A6</h2>
 <p>A1–A6 establishes a general application foundation: access, services, secrets, HTTPS, backups, and maintenance. Success depends on real checks against your application, not simply reaching the end of the tutorial.</p>
 <h3>5.1 — Run the weekly checks</h3>
@@ -322,7 +322,7 @@ ls -l /var/run/reboot-required 2&gt;/dev/null || echo "No reboot required"</code
       <p class="lead">Pantau kesehatan layanan VPS Ubuntu 24.04 lewat systemd dan Caddy, batasi ukuran log, lalu kelola pembaruan keamanan serta jadwal reboot dengan tenang.</p>
       <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="../../../">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">8 Des 2026</time><span class="dot">·</span><span>11 menit baca</span></div>
     </div>
-    <figure class="hero-figure"><img src="../2026-12-08-a6-hero-a-v1.png" width="1672" height="941" alt="Garis detak hijau bercahaya melingkari menara server di samping perisai pembaruan dan tiga lampu indikator." fetchpriority="high" /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+    <figure class="hero-figure"><img src="../2026-12-08-a6-hero-a-v1.png" width="1672" height="941" alt="Garis detak hijau bercahaya melingkari menara server di samping perisai pembaruan dan tiga lampu indikator." fetchpriority="high" /></figure>
   </div>
 </div></section>
 <div class="shell post-layout">
@@ -376,7 +376,7 @@ sudo systemctl restart systemd-journald
 sudo journalctl --rotate --vacuum-size=200M
 sudo journalctl --disk-usage</code></pre>
 <p><strong>Tanda berhasil:</strong> Pastikan drop-in sudah tersimpan sebelum restart. Vacuum menghapus arsip; rotate mengarsipkan berkas aktif terlebih dahulu. Tinjau ukuran sesudahnya dan pastikan journald tetap aktif; ruang aktif dapat membuat total tidak tepat 200M. Penghapusan arsip mengurangi riwayat yang bisa diselidiki.</p>
-<figure class="inline-fig"><img src="../2026-12-08-a6-isi-1-kesehatan-log-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Jarum pengukur menunjuk ke zona hijau di samping tumpukan gulungan log yang dibatasi pagar rendah." /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+<figure class="inline-fig"><img src="../2026-12-08-a6-isi-1-kesehatan-log-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Jarum pengukur menunjuk ke zona hijau di samping tumpukan gulungan log yang dibatasi pagar rendah." /></figure>
 <h2 id="id-s3">2. Aktifkan log akses Caddy dan cek dari luar VPS</h2>
 <p>Log runtime Caddy berbeda dari log akses HTTP. Tambahkan log akses untuk melihat permintaan, batasi rotasinya, dan periksa HTTPS dari mesin lain agar DNS serta jalur publik ikut diuji.</p>
 <h3>2.1 — Tambahkan log akses berotasi</h3>
@@ -449,7 +449,7 @@ systemctl show -p OnFailure app.service vps-backup.service
 sudo systemctl start vps-alert@app.service
 sudo journalctl -t vps-alert -n 10 --no-pager</code></pre>
 <p><strong>Tanda berhasil:</strong> Properti OnFailure harus memuat unit templat hasil perluasan %n. Journal uji manual menampilkan pesan bertag vps-alert tanpa merusak aplikasi. Uji ini membuktikan templat dapat berjalan, belum membuktikan pemicu kegagalan otomatis ujung ke ujung.</p>
-<figure class="inline-fig"><img src="../2026-12-08-a6-isi-2-deteksi-kegagalan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Dua unit layanan terhubung ke lonceng peringatan amber melalui jalur hijau bercahaya, dengan kaca pembesar di depan jalur." /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+<figure class="inline-fig"><img src="../2026-12-08-a6-isi-2-deteksi-kegagalan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Dua unit layanan terhubung ke lonceng peringatan amber melalui jalur hijau bercahaya, dengan kaca pembesar di depan jalur." /></figure>
 <h2 id="id-s5">4. Kelola pembaruan keamanan dan reboot terencana</h2>
 <p>Periksa konfigurasi update yang benar-benar terpasang, lalu uji simulasi. Ubuntu 24.04 dapat me-restart layanan terdampak lewat needrestart meskipun reboot otomatis dinonaktifkan. Bedakan restart layanan dari reboot seluruh VPS.</p>
 <h3>4.1 — Periksa update dan jalankan dry-run</h3>
@@ -484,7 +484,7 @@ grep -E 'Automatic-Reboot' /etc/apt/apt.conf.d/50unattended-upgrades</code></pre
 <p><strong>Tanda berhasil:</strong> Jika penanda reboot ada, pastikan backup terbaru dan pilih jam perawatan. Baris grep dapat berupa komentar atau ditimpa konfigurasi lain; jangan menganggapnya bukti tunggal nilai efektif Automatic-Reboot. Setelah reboot, masuk kembali dan ulangi cek layanan serta GET HTTPS.</p>
 <h3>4.4 — Catatan opsional: Ubuntu Pro dan Livepatch</h3>
 <p>Livepatch dapat menambal kerentanan kernel tingkat high dan critical tanpa reboot segera. Ini memerlukan Ubuntu Pro, snapd, serta kernel yang didukung. Periksa kompatibilitas dan kapasitas memori di S12–S13. Livepatch bukan pengganti restart layanan atau reboot terencana selamanya.</p>
-<figure class="inline-fig"><img src="../2026-12-08-a6-isi-3-pembaruan-reboot-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Keping pembaruan diarahkan ke slot server di samping perisai hijau, panah reboot berwarna amber, kalender, dan jam." /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+<figure class="inline-fig"><img src="../2026-12-08-a6-isi-3-pembaruan-reboot-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Keping pembaruan diarahkan ke slot server di samping perisai hijau, panah reboot berwarna amber, kalender, dan jam." /></figure>
 <h2 id="id-s6">5. Susun rutinitas perawatan dan tutup jalur A1–A6</h2>
 <p>A1–A6 menjadi fondasi pengelolaan aplikasi umum: akses, layanan, secret, HTTPS, backup, lalu perawatan. Keberhasilannya ditentukan oleh pemeriksaan nyata pada aplikasimu, bukan hanya selesainya membaca tutorial.</p>
 <h3>5.1 — Jalankan pemeriksaan mingguan</h3>

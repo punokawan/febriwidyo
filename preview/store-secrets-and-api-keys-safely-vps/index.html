@@ -96,7 +96,7 @@
       <p class="lead">Store API keys safely on an Ubuntu 24.04 VPS: compare EnvironmentFile 600 vs encrypted systemd credentials, keep secrets out of Git, rotate keys, set caps.</p>
       <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="../../">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">Dec 8, 2026</time><span class="dot">·</span><span>11 min read</span></div>
     </div>
-    <figure class="hero-figure"><img src="./2026-12-08-a3-hero-a-v1.png" width="1672" height="941" alt="An amber key sits inside a padlocked green glass vault attached to the side of a server." fetchpriority="high" /><figcaption>AI-generated illustration.</figcaption></figure>
+    <figure class="hero-figure"><img src="./2026-12-08-a3-hero-a-v1.png" width="1672" height="941" alt="An amber key sits inside a padlocked green glass vault attached to the side of a server." fetchpriority="high" /></figure>
   </div>
 </div></section>
 <div class="shell post-layout">
@@ -185,7 +185,7 @@ def read_secret(name: str) -&gt; str:
 # api_key = read_secret("api-key")  # Never print(api_key) to logs!</code></pre>
 <p><strong>Success check:</strong> This snippet defines a secret reader without printing the value. Connect it to the application code that needs the API. The A2 web example does not use an API, so adding the drop-in alone does not prove authentication works. Test an operation that actually uses the key without logging it.</p>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Aspect</th><th><code>EnvironmentFile=</code> (<code>600</code>)</th><th><code>LoadCredentialEncrypted=</code></th></tr></thead><tbody><tr><td>At rest</td><td>Plaintext, protected by permissions</td><td>AES256-GCM encrypted and authenticated</td></tr><tr><td>App access</td><td>Environment variable</td><td>Read-only file in <code>$CREDENTIALS_DIRECTORY</code></td></tr><tr><td>Value inherited by child processes</td><td>Yes</td><td>Not through an environment variable</td></tr><tr><td>Suitable for</td><td>Apps limited to env vars</td><td>Apps able to read secret files</td></tr></tbody></table></div>
-<figure class="inline-fig"><img src="./2026-12-08-a3-isi-1-env-vs-creds-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A padlocked envelope sits beside a glass-layered vault that holds a green key and connects to an app cube." /><figcaption>AI-generated illustration.</figcaption></figure>
+<figure class="inline-fig"><img src="./2026-12-08-a3-isi-1-env-vs-creds-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A padlocked envelope sits beside a glass-layered vault that holds a green key and connects to an app cube." /></figure>
 <h2 id="en-s5">4. Regular rotation, leaked-key response, and spending caps</h2>
 <p>Secure storage still needs a replacement procedure and an incident response plan. Distinguish routine rotation, when the old key is still trusted, from emergency revocation after exposure.</p>
 <h3>4.1 — Routine rotation</h3>
@@ -200,7 +200,7 @@ def read_secret(name: str) -&gt; str:
 <p class="where"><strong>Provider dashboard — API/cloud administrator</strong></p>
 <p>Enable spending controls that the provider actually supports, usage alerts, and least-privilege scopes. Separate production keys from laptop experiments and test environments. Check whether a setting is a hard limit or only a notification; a notification alone does not stop usage.</p>
 <p><strong>Success check:</strong> you understand the available controls and have a documented revocation procedure. Check provider availability and rules; this guide does not promise every provider offers a hard cap.</p>
-<figure class="inline-fig"><img src="./2026-12-08-a3-isi-2-rotasi-cabut-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A green key points into an open vault, while the old amber key sits in a separate tray beside a usage-limit gauge." /><figcaption>AI-generated illustration.</figcaption></figure>
+<figure class="inline-fig"><img src="./2026-12-08-a3-isi-2-rotasi-cabut-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A green key points into an open vault, while the old amber key sits in a separate tray beside a usage-limit gauge." /></figure>
 <h2 id="en-s6">5. How to verify your secrets setup and final checklist</h2>
 <p>Check permissions, effective configuration, logs, and Git tracking without displaying secret values. Apply the checks for the option you chose. An <code>active</code> service alone does not prove the app can use its key.</p>
 <h3>5.1 — Check permissions and effective configuration</h3>
@@ -217,7 +217,7 @@ sudo journalctl -u app.service -n 30 --no-pager</code></pre>
 <p class="where"><strong>Laptop — your local account (inside your Git repository)</strong></p>
 <pre><code>git ls-files | grep -E '(^|/)\.env($|\.)|\.cred$|\.key$|\.pem$' | grep -v '\.env\.example$' || echo "AMAN: tidak ada berkas secret terlacak Git"</code></pre>
 <p><strong>Success check:</strong> Expect <code>AMAN: tidak ada berkas secret terlacak Git</code>. Investigate any listed files and revoke exposed keys before cleaning Git. This check only matches filenames; a clean result does not prove source contents or history contain no secrets. Secret scanning adds another layer.</p>
-<figure class="inline-fig"><img src="./2026-12-08-a3-isi-3-cek-kebersihan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Three green check badges mark a repository branch icon, a padlocked file, and a log scroll." /><figcaption>AI-generated illustration.</figcaption></figure>
+<figure class="inline-fig"><img src="./2026-12-08-a3-isi-3-cek-kebersihan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Three green check badges mark a repository branch icon, a padlocked file, and a log scroll." /></figure>
 <h2 id="en-s7">Final checklist</h2>
 <ul><li>☐ <code>.gitignore</code> includes secret patterns and the <code>.env.example</code> exception; tracked files have been reviewed.</li><li>☐ No secret value appears in the unit’s <code>Environment=</code> settings.</li><li>☐ One option is configured for the key: mode-<code>600</code> <code>EnvironmentFile=</code> or <code>LoadCredentialEncrypted=</code>.</li><li>☐ <code>app.service</code> is active and reviewed logs do not display secrets.</li><li>☐ You have tested an application operation that uses the key.</li><li>☐ Least privilege, separate environments, alerts, and available limits have been checked.</li><li>☐ Rotation and emergency revocation procedures are documented.</li></ul>
 <h2 id="en-s8">Limits of these findings</h2>
@@ -268,7 +268,7 @@ sudo journalctl -u app.service -n 30 --no-pager</code></pre>
       <p class="lead">Cara aman simpan kunci API di VPS Ubuntu 24.04: bandingkan EnvironmentFile 600 vs systemd credentials terenkripsi, hindari bocor di Git, rotasi, dan limit.</p>
       <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="../../">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">8 Des 2026</time><span class="dot">·</span><span>10 menit baca</span></div>
     </div>
-    <figure class="hero-figure"><img src="./2026-12-08-a3-hero-a-v1.png" width="1672" height="941" alt="Kunci berwarna amber terlihat di dalam brankas kaca hijau bergembok yang terpasang di sisi server." fetchpriority="high" /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+    <figure class="hero-figure"><img src="./2026-12-08-a3-hero-a-v1.png" width="1672" height="941" alt="Kunci berwarna amber terlihat di dalam brankas kaca hijau bergembok yang terpasang di sisi server." fetchpriority="high" /></figure>
   </div>
 </div></section>
 <div class="shell post-layout">
@@ -357,7 +357,7 @@ def read_secret(name: str) -&gt; str:
 # api_key = read_secret("api-key")  # Never print(api_key) to logs!</code></pre>
 <p><strong>Tanda berhasil:</strong> Potongan ini mendefinisikan pembaca secret tanpa mencetak nilainya. Sambungkan pemanggilannya ke kode aplikasi yang membutuhkan API. Contoh web A2 belum memakai API, jadi penambahan drop-in saja tidak membuktikan autentikasi berhasil. Uji permintaan yang memang menggunakan kunci, tanpa mencatat kuncinya.</p>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Aspek</th><th><code>EnvironmentFile=</code> (<code>600</code>)</th><th><code>LoadCredentialEncrypted=</code></th></tr></thead><tbody><tr><td>Di disk</td><td>Teks biasa, dibatasi izin</td><td>Terenkripsi dan terautentikasi AES256-GCM</td></tr><tr><td>Dibaca aplikasi</td><td>Environment variable</td><td>Berkas read-only di <code>$CREDENTIALS_DIRECTORY</code></td></tr><tr><td>Pewarisan nilai ke proses anak</td><td>Ya</td><td>Tidak melalui environment variable</td></tr><tr><td>Cocok untuk</td><td>Aplikasi yang hanya membaca env var</td><td>Aplikasi yang bisa membaca berkas secret</td></tr></tbody></table></div>
-<figure class="inline-fig"><img src="./2026-12-08-a3-isi-1-env-vs-creds-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Amplop bergembok berada di samping brankas berlapis kaca yang menyimpan kunci hijau dan terhubung ke kubus aplikasi." /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+<figure class="inline-fig"><img src="./2026-12-08-a3-isi-1-env-vs-creds-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Amplop bergembok berada di samping brankas berlapis kaca yang menyimpan kunci hijau dan terhubung ke kubus aplikasi." /></figure>
 <h2 id="id-s5">4. Rotasi berkala, respons kunci bocor, dan batas belanja</h2>
 <p>Secret yang disimpan rapi tetap membutuhkan prosedur pergantian dan respons insiden. Bedakan rotasi rutin, ketika kunci lama belum bocor, dari pencabutan darurat ketika kunci sudah terpapar.</p>
 <h3>4.1 — Rotasi rutin</h3>
@@ -372,7 +372,7 @@ def read_secret(name: str) -&gt; str:
 <p class="where"><strong>Dashboard penyedia — akun pengelola API/cloud</strong></p>
 <p>Aktifkan batas belanja yang benar-benar didukung, notifikasi pemakaian, dan izin minimal. Pisahkan kunci produksi dari eksperimen laptop dan lingkungan uji. Periksa apakah pengaturan merupakan batas keras atau hanya notifikasi; notifikasi sendiri tidak menghentikan pemakaian.</p>
 <p><strong>Tanda berhasil:</strong> kamu memahami perilaku pengendalian yang tersedia dan menyimpan prosedur pencabutan. Ketersediaan serta aturan penyedia perlu dicek; naskah ini tidak menjanjikan semua penyedia menawarkan batas keras.</p>
-<figure class="inline-fig"><img src="./2026-12-08-a3-isi-2-rotasi-cabut-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Kunci hijau mengarah ke brankas terbuka, sementara kunci lama berwarna amber berada di wadah terpisah di samping pengukur batas pemakaian." /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+<figure class="inline-fig"><img src="./2026-12-08-a3-isi-2-rotasi-cabut-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Kunci hijau mengarah ke brankas terbuka, sementara kunci lama berwarna amber berada di wadah terpisah di samping pengukur batas pemakaian." /></figure>
 <h2 id="id-s6">5. Cara memeriksa keamanan secret dan daftar periksa akhir</h2>
 <p>Periksa izin, konfigurasi efektif, log, dan pelacakan Git tanpa menampilkan nilai secret. Jalankan pemeriksaan sesuai opsi yang kamu pilih. Hasil layanan <code>active</code> saja belum membuktikan aplikasi berhasil memakai kunci.</p>
 <h3>5.1 — Cek izin dan konfigurasi efektif</h3>
@@ -389,7 +389,7 @@ sudo journalctl -u app.service -n 30 --no-pager</code></pre>
 <p class="where"><strong>Laptop — akun lokal kamu (di folder repositori Git)</strong></p>
 <pre><code>git ls-files | grep -E '(^|/)\.env($|\.)|\.cred$|\.key$|\.pem$' | grep -v '\.env\.example$' || echo "AMAN: tidak ada berkas secret terlacak Git"</code></pre>
 <p><strong>Tanda berhasil:</strong> Harapkan <code>AMAN: tidak ada berkas secret terlacak Git</code>. Jika nama berkas muncul, selidiki dan cabut kunci yang terpapar sebelum membersihkan Git. Pemeriksaan ini hanya mencari pola nama berkas; hasil bersih tidak membuktikan isi kode atau riwayat bebas secret. Secret scanning menjadi lapisan tambahan.</p>
-<figure class="inline-fig"><img src="./2026-12-08-a3-isi-3-cek-kebersihan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Tiga lencana centang hijau menandai ikon cabang repositori, berkas bergembok, dan gulungan log." /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+<figure class="inline-fig"><img src="./2026-12-08-a3-isi-3-cek-kebersihan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Tiga lencana centang hijau menandai ikon cabang repositori, berkas bergembok, dan gulungan log." /></figure>
 <h2 id="id-s7">Daftar periksa akhir</h2>
 <ul><li>☐ <code>.gitignore</code> memuat pola secret dan pengecualian <code>.env.example</code>; berkas yang dilacak sudah diperiksa.</li><li>☐ Tidak ada nilai secret di <code>Environment=</code> pada unit.</li><li>☐ Satu opsi terpasang untuk kunci yang sama: <code>EnvironmentFile=</code> berizin <code>600</code>, atau <code>LoadCredentialEncrypted=</code>.</li><li>☐ <code>app.service</code> aktif dan log yang ditinjau tidak menampilkan secret.</li><li>☐ Operasi aplikasi yang memakai kunci berhasil diuji oleh kamu.</li><li>☐ Izin minimal, pemisahan lingkungan, notifikasi, dan batas yang tersedia sudah diperiksa.</li><li>☐ Prosedur rotasi dan pencabutan cepat tersimpan.</li></ul>
 <h2 id="id-s8">Batas dari temuan ini</h2>

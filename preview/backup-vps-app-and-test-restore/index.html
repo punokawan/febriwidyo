@@ -96,7 +96,7 @@
       <p class="lead">Set up encrypted backups for your Ubuntu 24.04 VPS app using Restic and a systemd timer, keep off-site copies, and run an isolated restore test cleanly.</p>
       <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="../../">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">Dec 8, 2026</time><span class="dot">·</span><span>13 min read</span></div>
     </div>
-    <figure class="hero-figure"><img src="./2026-12-08-a5-hero-a-v1.png" width="1672" height="941" alt="A glowing green arch links a server to a padlocked backup vault, and a curved arrow points from the vault to a test box in the foreground." fetchpriority="high" /><figcaption>AI-generated illustration.</figcaption></figure>
+    <figure class="hero-figure"><img src="./2026-12-08-a5-hero-a-v1.png" width="1672" height="941" alt="A glowing green arch links a server to a padlocked backup vault, and a curved arrow points from the vault to a test box in the foreground." fetchpriority="high" /></figure>
   </div>
 </div></section>
 <div class="shell post-layout">
@@ -153,7 +153,7 @@ sudo bash -c 'set -a; source /etc/backup/restic.env; set +a; restic init'</code>
 <p><strong>Success check:</strong> Expect a repository-created message. Confirm the offline password copy before continuing. This local repository does not protect against losing the VPS; switch to SFTP or maintain an off-site copy.</p>
 <h3>1.5 — Brief alternative: BorgBackup</h3>
 <p>BorgBackup also offers deduplication and client-side encryption. Select encryption at initialization; an SSH destination needs Borg support. Restic uses standard SFTP without an additional backup binary on the destination. See S12 and S14 for the alternative.</p>
-<figure class="inline-fig"><img src="./2026-12-08-a5-isi-1-peta-enkripsi-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="File icons and an amber key follow glowing paths into a padlocked backup case, while the master key card sits in a separate safe." /><figcaption>AI-generated illustration.</figcaption></figure>
+<figure class="inline-fig"><img src="./2026-12-08-a5-isi-1-peta-enkripsi-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="File icons and an amber key follow glowing paths into a padlocked backup case, while the master key card sits in a separate safe." /></figure>
 <h2 id="en-s3">2. Run your first backup and send a copy off-site</h2>
 <p>Your path list determines what you can recover. Review its coverage before relying on automation. An off-site copy is part of the backup plan, not a replacement for a restore test.</p>
 <h3>2.1 — Write the backup path list</h3>
@@ -233,7 +233,7 @@ systemctl list-timers vps-backup.timer --no-pager
 sudo systemctl start vps-backup.service
 sudo journalctl -u vps-backup.service -n 40 --no-pager</code></pre>
 <p><strong>Success check:</strong> Expect a NEXT schedule and successful backup, prune, and check logs. Deactivated successfully or an inactive state after completion is normal for this oneshot service. Resolve errors before relying on the timer.</p>
-<figure class="inline-fig"><img src="./2026-12-08-a5-isi-2-timer-retensi-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A round clock sits beside three green backup capsules, while an amber arrow shows an older copy lifting off the rack." /><figcaption>AI-generated illustration.</figcaption></figure>
+<figure class="inline-fig"><img src="./2026-12-08-a5-isi-2-timer-retensi-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A round clock sits beside three green backup capsules, while an amber arrow shows an older copy lifting off the rack." /></figure>
 <h2 id="en-s5">4. Test the restore and verify integrity</h2>
 <p>Restore into a temporary root-owned directory with mode 700 rather than over the live system. Restored files include plaintext secrets and private keys; verify them and remove them promptly afterward.</p>
 <h3>4.1 — Run a full check and temporary restore</h3>
@@ -265,7 +265,7 @@ sudo stat -c '%a %U:%G %n' /etc/app/app.env /tmp/restore-test/etc/app/app.env</c
 sudo rm -rf /tmp/restore-test
 ls -la /tmp/restore-test || true</code></pre>
 <p><strong>Success check:</strong> Expect No such file or directory. Because <code>|| true</code> masks the exit status, inspect the message. Confirm the test directory is gone; ordinary deletion here is not a claim of forensic media erasure.</p>
-<figure class="inline-fig"><img src="./2026-12-08-a5-isi-3-uji-restore-verifikasi-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="An arrow from a vault points to a file in a fenced test box, beside a magnifying glass with a check mark and a small waste bin." /><figcaption>AI-generated illustration.</figcaption></figure>
+<figure class="inline-fig"><img src="./2026-12-08-a5-isi-3-uji-restore-verifikasi-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="An arrow from a vault points to a file in a fenced test box, beside a magnifying glass with a check mark and a small waste bin." /></figure>
 <h2 id="en-s6">5. Prepare disaster recovery and routine checks</h2>
 <p>Keep a recovery sequence you can follow without the original VPS. Review snapshots, logs, capacity, and restore tests regularly and whenever the critical file list changes.</p>
 <h3>5.1 — Disaster recovery sequence</h3>
@@ -330,7 +330,7 @@ df -h /var/backups</code></pre>
       <p class="lead">Siapkan backup terenkripsi aplikasi VPS Ubuntu 24.04 dengan Restic dan systemd timer, kirim salinan off-site, lalu uji pemulihan ke folder sementara aman.</p>
       <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="../../">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">8 Des 2026</time><span class="dot">·</span><span>12 menit baca</span></div>
     </div>
-    <figure class="hero-figure"><img src="./2026-12-08-a5-hero-a-v1.png" width="1672" height="941" alt="Lengkungan hijau bercahaya menghubungkan server ke brankas cadangan bergembok, lalu panah melengkung mengarah ke kotak uji di depan." fetchpriority="high" /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+    <figure class="hero-figure"><img src="./2026-12-08-a5-hero-a-v1.png" width="1672" height="941" alt="Lengkungan hijau bercahaya menghubungkan server ke brankas cadangan bergembok, lalu panah melengkung mengarah ke kotak uji di depan." fetchpriority="high" /></figure>
   </div>
 </div></section>
 <div class="shell post-layout">
@@ -387,7 +387,7 @@ sudo bash -c 'set -a; source /etc/backup/restic.env; set +a; restic init'</code>
 <p><strong>Tanda berhasil:</strong> Harapkan pesan repositori berhasil dibuat. Pastikan password offline sudah tersimpan sebelum lanjut. Repositori lokal ini belum melindungi dari kehilangan VPS; alihkan ke SFTP atau buat salinan off-site.</p>
 <h3>1.5 — Alternatif singkat: BorgBackup</h3>
 <p>BorgBackup juga menawarkan deduplikasi dan enkripsi sisi klien. Pilih enkripsi saat inisialisasi; untuk tujuan SSH, server tujuan perlu mendukung Borg. Restic memakai SFTP standar sehingga tidak membutuhkan biner backup tambahan di tujuan. Rujukan alternatif tersedia di S12 dan S14.</p>
-<figure class="inline-fig"><img src="./2026-12-08-a5-isi-1-peta-enkripsi-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Ikon berkas dan kunci amber mengikuti jalur cahaya menuju koper cadangan bergembok, sementara kartu kunci utama berada di brankas terpisah." /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+<figure class="inline-fig"><img src="./2026-12-08-a5-isi-1-peta-enkripsi-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Ikon berkas dan kunci amber mengikuti jalur cahaya menuju koper cadangan bergembok, sementara kartu kunci utama berada di brankas terpisah." /></figure>
 <h2 id="id-s3">2. Jalankan backup pertama dan kirim salinan off-site</h2>
 <p>Daftar jalur menentukan apa yang bisa kamu pulihkan. Periksa cakupannya sebelum mengandalkan jadwal otomatis. Salinan di luar VPS adalah bagian rencana backup, bukan pengganti uji pemulihan.</p>
 <h3>2.1 — Tulis daftar jalur backup</h3>
@@ -467,7 +467,7 @@ systemctl list-timers vps-backup.timer --no-pager
 sudo systemctl start vps-backup.service
 sudo journalctl -u vps-backup.service -n 40 --no-pager</code></pre>
 <p><strong>Tanda berhasil:</strong> Harapkan jadwal NEXT dan log backup, prune, serta pemeriksaan tanpa error. Deactivated successfully atau status inactive setelah selesai normal untuk oneshot ini. Jika gagal, baca error sebelum mengandalkan timer.</p>
-<figure class="inline-fig"><img src="./2026-12-08-a5-isi-2-timer-retensi-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Jam bundar berada di samping tiga kapsul cadangan hijau, sementara panah amber menunjukkan salinan lama terangkat dari rak." /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+<figure class="inline-fig"><img src="./2026-12-08-a5-isi-2-timer-retensi-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Jam bundar berada di samping tiga kapsul cadangan hijau, sementara panah amber menunjukkan salinan lama terangkat dari rak." /></figure>
 <h2 id="id-s5">4. Uji pemulihan dan verifikasi integritas</h2>
 <p>Pulihkan ke folder sementara milik root berizin 700, bukan langsung ke sistem aktif. Hasil restore berisi secret teks biasa dan kunci privat; periksa lalu hapus segera setelah selesai.</p>
 <h3>4.1 — Periksa penuh dan pulihkan sementara</h3>
@@ -499,7 +499,7 @@ sudo stat -c '%a %U:%G %n' /etc/app/app.env /tmp/restore-test/etc/app/app.env</c
 sudo rm -rf /tmp/restore-test
 ls -la /tmp/restore-test || true</code></pre>
 <p><strong>Tanda berhasil:</strong> Harapkan No such file or directory. <code>|| true</code> menyamarkan kode keluar, jadi baca pesannya. Pastikan direktori uji tidak tersisa; penghapusan biasa ini bukan klaim penghapusan forensik pada media.</p>
-<figure class="inline-fig"><img src="./2026-12-08-a5-isi-3-uji-restore-verifikasi-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Panah dari brankas mengarah ke berkas di kotak uji berpagar, dengan kaca pembesar bertanda centang dan tempat sampah di sebelahnya." /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+<figure class="inline-fig"><img src="./2026-12-08-a5-isi-3-uji-restore-verifikasi-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Panah dari brankas mengarah ke berkas di kotak uji berpagar, dengan kaca pembesar bertanda centang dan tempat sampah di sebelahnya." /></figure>
 <h2 id="id-s6">5. Siapkan pemulihan darurat dan pemeriksaan rutin</h2>
 <p>Simpan urutan pemulihan yang bisa diikuti ketika VPS asal tidak tersedia. Periksa snapshot, log, kapasitas, dan hasil uji restore secara berkala serta setelah mengubah daftar berkas penting.</p>
 <h3>5.1 — Urutan pemulihan darurat</h3>

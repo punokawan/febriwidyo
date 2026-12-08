@@ -96,7 +96,7 @@
       <p class="lead">Connect a domain to your Ubuntu 24.04 VPS with Caddy automatic HTTPS: point DNS A/AAAA records, open UFW ports 80/443, proxy 127.0.0.1:3000, verify TLS.</p>
       <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="../../../">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">Dec 8, 2026</time><span class="dot">·</span><span>11 min read</span></div>
     </div>
-    <figure class="hero-figure"><img src="../2026-12-08-a4-hero-a-v1.png" width="1672" height="941" alt="A glowing green bridge with a glass padlock at its center connects a miniature globe to a cream server tower." fetchpriority="high" /><figcaption>AI-generated illustration.</figcaption></figure>
+    <figure class="hero-figure"><img src="../2026-12-08-a4-hero-a-v1.png" width="1672" height="941" alt="A glowing green bridge with a glass padlock at its center connects a miniature globe to a cream server tower." fetchpriority="high" /></figure>
   </div>
 </div></section>
 <div class="shell post-layout">
@@ -142,7 +142,7 @@ sudo ufw allow 443/tcp
 # Verify active firewall rules (SSH, 80/tcp, and 443/tcp only; port 3000 stays closed)
 sudo ufw status verbose</code></pre>
 <p><strong>Success check:</strong> Expect active UFW rules allowing SSH, <code>80/tcp</code>, and <code>443/tcp</code>, with no rule exposing <code>3000</code>. If public access fails, also check the provider firewall and any published IPv6 address.</p>
-<figure class="inline-fig"><img src="../2026-12-08-a4-isi-1-dns-ufw-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A signpost directs paths from a globe to two open green shield-shaped gates, while a small amber door stays locked." /><figcaption>AI-generated illustration.</figcaption></figure>
+<figure class="inline-fig"><img src="../2026-12-08-a4-isi-1-dns-ufw-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A signpost directs paths from a globe to two open green shield-shaped gates, while a small amber door stays locked." /></figure>
 <h2 id="en-s4">3. Install Caddy from the official stable repository</h2>
 <p>Caddy keeps proxy configuration short and manages HTTPS within its service. This guide uses the official stable Caddy repository. Ubuntu 24.04 package records still show the <code>2.6.2</code> series as of 21 Jul 2025 (S13); do not assume the distribution package matches the stable Caddy repository.</p>
 <h3>3.1 — Install the package and check the service</h3>
@@ -203,7 +203,7 @@ sudo systemctl reload caddy
 sudo systemctl status caddy --no-pager</code></pre>
 <p><strong>Success check:</strong> Expect <code>Valid configuration</code> and <code>active (running)</code>. If validation fails, fix the error before reloading. Caddy retains the running configuration if a new configuration cannot be loaded.</p>
 <p>For repeated experiments, the documentation recommends the ACME staging endpoint to avoid exhausting production limits (S11). Browsers do not trust staging certificates. Configure the global <code>acme_ca</code> option as documented, then remove the staging setting and reload before production checks.</p>
-<figure class="inline-fig"><img src="../2026-12-08-a4-isi-2-caddy-proxy-https-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A glowing line connects a capsule containing a padlock to a cream app cube through a green-and-cream gateway." /><figcaption>AI-generated illustration.</figcaption></figure>
+<figure class="inline-fig"><img src="../2026-12-08-a4-isi-2-caddy-proxy-https-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A glowing line connects a capsule containing a padlock to a cream app cube through a green-and-cream gateway." /></figure>
 <h2 id="en-s6">5. Verify HTTPS and automatic renewal readiness</h2>
 <p>Test from your local computer so requests pass through public DNS and the public entry point. Check redirects, application responses, certificate trust, and renewal readiness separately.</p>
 <h3>5.1 — Test redirects and the application response</h3>
@@ -231,7 +231,7 @@ sudo journalctl -u caddy -n 40 --no-pager
 # Confirm managed certificates are stored in Caddy's persistent data directory
 sudo ls -la /var/lib/caddy/.local/share/caddy/certificates/</code></pre>
 <p><strong>Success check:</strong> Expect <code>enabled</code>, successful issuance logs without recurring ACME errors, and certificates in persistent storage. Caddy manages renewal within its daemon without a separate Certbot timer. These checks establish readiness, not proof that a real renewal cycle has completed.</p>
-<figure class="inline-fig"><img src="../2026-12-08-a4-isi-3-cek-tls-renew-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Two circular arrows surround a certificate seal with a green check mark, with a glowing green indicator above it." /><figcaption>AI-generated illustration.</figcaption></figure>
+<figure class="inline-fig"><img src="../2026-12-08-a4-isi-3-cek-tls-renew-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Two circular arrows surround a certificate seal with a green check mark, with a glowing green indicator above it." /></figure>
 <h2 id="en-s7">Final checklist</h2>
 <ul><li>☐ DNS A matches the VPS IPv4; AAAA is configured only with working IPv6.</li><li>☐ UFW and provider rules allow SSH, TCP <code>80</code>, and TCP <code>443</code>; port <code>3000</code> is not exposed.</li><li>☐ The backend remains on <code>127.0.0.1:3000</code>; Caddy is active and enabled.</li><li>☐ HTTP redirects to HTTPS with <code>308</code>.</li><li>☐ The application GET succeeds and certificate trust passes without <code>-k</code>.</li><li>☐ Persistent certificate data exists and logs show no recurring ACME errors.</li></ul>
 <h2 id="en-s8">Limits of these findings</h2>
@@ -282,7 +282,7 @@ sudo ls -la /var/lib/caddy/.local/share/caddy/certificates/</code></pre>
       <p class="lead">Hubungkan domain ke VPS Ubuntu 24.04 dan aktifkan HTTPS otomatis lewat Caddy reverse proxy: atur DNS A/AAAA, buka UFW 80/443, redirect 308, dan cek TLS.</p>
       <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="../../../">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">8 Des 2026</time><span class="dot">·</span><span>10 menit baca</span></div>
     </div>
-    <figure class="hero-figure"><img src="../2026-12-08-a4-hero-a-v1.png" width="1672" height="941" alt="Jembatan hijau bercahaya dengan gembok kaca di tengah menghubungkan bola dunia mini ke menara server krem." fetchpriority="high" /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+    <figure class="hero-figure"><img src="../2026-12-08-a4-hero-a-v1.png" width="1672" height="941" alt="Jembatan hijau bercahaya dengan gembok kaca di tengah menghubungkan bola dunia mini ke menara server krem." fetchpriority="high" /></figure>
   </div>
 </div></section>
 <div class="shell post-layout">
@@ -328,7 +328,7 @@ sudo ufw allow 443/tcp
 # Verify active firewall rules (SSH, 80/tcp, and 443/tcp only; port 3000 stays closed)
 sudo ufw status verbose</code></pre>
 <p><strong>Tanda berhasil:</strong> Harapkan UFW <code>active</code>, izin SSH, <code>80/tcp</code>, dan <code>443/tcp</code>, tanpa aturan yang membuka <code>3000</code>. Jika akses publik gagal, periksa pula firewall penyedia dan alamat IPv6 yang dipublikasikan.</p>
-<figure class="inline-fig"><img src="../2026-12-08-a4-isi-1-dns-ufw-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Papan panah mengarahkan jalur dari bola dunia ke dua gerbang perisai hijau yang terbuka, sementara pintu kecil berwarna amber tetap terkunci." /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+<figure class="inline-fig"><img src="../2026-12-08-a4-isi-1-dns-ufw-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Papan panah mengarahkan jalur dari bola dunia ke dua gerbang perisai hijau yang terbuka, sementara pintu kecil berwarna amber tetap terkunci." /></figure>
 <h2 id="id-s4">3. Pasang Caddy dari repositori stabil resmi</h2>
 <p>Caddy dipilih karena konfigurasi proxy ringkas dan pengelolaan HTTPS tersedia di dalam layanan. Panduan memakai repositori stabil resmi Caddy. Catatan paket Ubuntu 24.04 masih menunjukkan seri <code>2.6.2</code> per 21 Jul 2025 (S13); jangan menganggap paket bawaan sama dengan rilis stabil di repositori Caddy.</p>
 <h3>3.1 — Pasang paket dan cek layanan</h3>
@@ -389,7 +389,7 @@ sudo systemctl reload caddy
 sudo systemctl status caddy --no-pager</code></pre>
 <p><strong>Tanda berhasil:</strong> Harapkan <code>Valid configuration</code> dan layanan <code>active (running)</code>. Jika validasi gagal, perbaiki error sebelum reload. Caddy mempertahankan konfigurasi berjalan ketika reload konfigurasi baru gagal.</p>
 <p>Untuk percobaan berulang, dokumentasi menyarankan endpoint staging ACME agar tidak menghabiskan batas produksi (S11). Sertifikat staging tidak dipercaya browser. Gunakan opsi global <code>acme_ca</code> sesuai dokumentasi, kemudian hapus pengaturan staging dan reload sebelum pemeriksaan produksi.</p>
-<figure class="inline-fig"><img src="../2026-12-08-a4-isi-2-caddy-proxy-https-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Jalur bercahaya menghubungkan kapsul bergembok ke kubus aplikasi krem melalui gerbang hijau-krem." /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+<figure class="inline-fig"><img src="../2026-12-08-a4-isi-2-caddy-proxy-https-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Jalur bercahaya menghubungkan kapsul bergembok ke kubus aplikasi krem melalui gerbang hijau-krem." /></figure>
 <h2 id="id-s6">5. Verifikasi HTTPS dan kesiapan pembaruan otomatis</h2>
 <p>Uji dari komputer lokal agar koneksi melewati DNS dan pintu masuk publik. Pisahkan pemeriksaan redirect, respons aplikasi, kepercayaan sertifikat, dan kesiapan pembaruan.</p>
 <h3>5.1 — Uji redirect dan respons aplikasi</h3>
@@ -417,7 +417,7 @@ sudo journalctl -u caddy -n 40 --no-pager
 # Confirm managed certificates are stored in Caddy's persistent data directory
 sudo ls -la /var/lib/caddy/.local/share/caddy/certificates/</code></pre>
 <p><strong>Tanda berhasil:</strong> Harapkan <code>enabled</code>, log penerbitan berhasil tanpa galat ACME berulang, serta sertifikat pada direktori persisten. Caddy mengelola pembaruan di dalam daemon, tanpa timer Certbot terpisah. Ini memeriksa kesiapan; belum membuktikan satu siklus pembaruan nyata sudah terjadi.</p>
-<figure class="inline-fig"><img src="../2026-12-08-a4-isi-3-cek-tls-renew-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Segel sertifikat bertanda centang hijau dikelilingi dua panah melingkar, dengan lampu indikator hijau di atasnya." /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+<figure class="inline-fig"><img src="../2026-12-08-a4-isi-3-cek-tls-renew-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Segel sertifikat bertanda centang hijau dikelilingi dua panah melingkar, dengan lampu indikator hijau di atasnya." /></figure>
 <h2 id="id-s7">Daftar periksa akhir</h2>
 <ul><li>☐ DNS A cocok dengan IPv4 VPS; AAAA hanya dipasang jika IPv6 bekerja.</li><li>☐ UFW dan firewall penyedia mengizinkan SSH, TCP <code>80</code>, dan TCP <code>443</code>; port <code>3000</code> tidak dibuka.</li><li>☐ Backend tetap di <code>127.0.0.1:3000</code>, Caddy aktif dan enabled.</li><li>☐ HTTP beralih ke HTTPS dengan <code>308</code>.</li><li>☐ GET aplikasi berhasil dan kepercayaan sertifikat lulus tanpa <code>-k</code>.</li><li>☐ Data sertifikat persisten tersedia dan log bebas galat ACME berulang.</li></ul>
 <h2 id="id-s8">Batas dari temuan ini</h2>

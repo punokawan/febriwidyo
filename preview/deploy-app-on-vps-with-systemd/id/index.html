@@ -95,7 +95,7 @@
       <p class="lead">Deploy your first web app on an Ubuntu 24.04 VPS with systemd: non-sudo service user, safe hardening, journalctl logs, version updates, and simple rollback.</p>
       <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="../../../">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">Dec 8, 2026</time><span class="dot">·</span><span>10 min read</span></div>
     </div>
-    <figure class="hero-figure"><img src="../2026-12-08-a2-hero-a-v1.png" width="1672" height="941" alt="An app package slides into a green server slot beside a small amber gear and a circular arrow." fetchpriority="high" /><figcaption>AI-generated illustration.</figcaption></figure>
+    <figure class="hero-figure"><img src="../2026-12-08-a2-hero-a-v1.png" width="1672" height="941" alt="An app package slides into a green server slot beside a small amber gear and a circular arrow." fetchpriority="high" /></figure>
   </div>
 </div></section>
 <div class="shell post-layout">
@@ -128,7 +128,7 @@ sudo chmod 750 /opt/app /opt/app/releases /opt/app/releases/v1
 sudo chown app:app /opt/app/data
 sudo chmod 750 /opt/app/data</code></pre>
 <p><strong>Success check:</strong> Release code should belong to <code>root:app</code>; only <code>/opt/app/data</code> should belong to <code>app:app</code>. This lets the service read its code without owning it. If permissions fail, review ownership and directory traversal permissions.</p>
-<figure class="inline-fig"><img src="../2026-12-08-a2-isi-1-pemisahan-akun-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A large green key and a green app cube sit in separate glass compartments on a cream base." /><figcaption>AI-generated illustration.</figcaption></figure>
+<figure class="inline-fig"><img src="../2026-12-08-a2-isi-1-pemisahan-akun-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A large green key and a green app cube sit in separate glass compartments on a cream base." /></figure>
 <h2 id="en-s3">2. Place a small web app listening on <code>127.0.0.1:3000</code></h2>
 <p>This small Python 3 example needs no third-party packages. Binding to <code>127.0.0.1:3000</code> keeps it reachable from inside the VPS while you prepare for an HTTPS reverse proxy in A4. For Node.js, the same unit pattern can point <code>ExecStart=</code> to <code>/usr/bin/node /opt/app/current/server.js</code>, with <code>server.js</code> listening on the same local address.</p>
 <h3>2.1 — Write release <code>v1</code></h3>
@@ -217,7 +217,7 @@ WantedBy=multi-user.target
 EOF
 sudo systemd-analyze verify /etc/systemd/system/app.service</code></pre>
 <p><strong>Success check:</strong> Expect no errors or warnings for <code>app.service</code> and exit code 0. If validation fails, check directive spelling and the <code>/usr/bin/python3</code> path. The unit block in 3.1 includes explanatory comments; the shell block above writes the same configuration without them.</p>
-<figure class="inline-fig"><img src="../2026-12-08-a2-isi-2-hardening-sandbox-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A green app cube sits under a glass dome, surrounded by cream filing cabinets with one green drawer open." /><figcaption>AI-generated illustration.</figcaption></figure>
+<figure class="inline-fig"><img src="../2026-12-08-a2-isi-2-hardening-sandbox-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A green app cube sits under a glass dome, surrounded by cream filing cabinets with one green drawer open." /></figure>
 <h2 id="en-s5">4. Enable the service, check status, and read logs with <code>journalctl</code></h2>
 <p>After creating or changing a unit file, reload the systemd configuration. Then enable the service at boot and start it now. Use the status and journal together: a running process still needs a working HTTP response.</p>
 <h3>4.1 — Reload, enable, and start</h3>
@@ -256,7 +256,7 @@ curl -fsS http://127.0.0.1:3000</code></pre>
 sudo systemctl restart app.service
 curl -fsS http://127.0.0.1:3000</code></pre>
 <p><strong>Success check:</strong> Expect <code>{"status": "ok", "version": "v1"}</code> again. This restores application code only. Database schema changes need backups and a separate migration rollback plan, covered in A5.</p>
-<figure class="inline-fig"><img src="../2026-12-08-a2-isi-3-symlink-rollback-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Between two version blocks, an amber arrow-shaped lever points toward the bright green block." /><figcaption>AI-generated illustration.</figcaption></figure>
+<figure class="inline-fig"><img src="../2026-12-08-a2-isi-3-symlink-rollback-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Between two version blocks, an amber arrow-shaped lever points toward the bright green block." /></figure>
 <h2 id="en-s7">6. How to verify your deployment and final checklist</h2>
 <p>Before A3, check that the service is active and enabled, the listener stays on <code>127.0.0.1:3000</code>, and HTTP responds successfully. Review the sandboxing report as a separate check.</p>
 <h3>6.1 — Check activation and the listening address</h3>
@@ -318,7 +318,7 @@ systemd-analyze security app.service --no-pager | tail -n 5</code></pre>
       <p class="lead">Panduan deploy aplikasi web pertamamu di VPS Ubuntu 24.04 memakai systemd: akun non-sudo, hardening dasar, log journalctl, update versi, dan rollback aman.</p>
       <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="../../../">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">8 Des 2026</time><span class="dot">·</span><span>10 menit baca</span></div>
     </div>
-    <figure class="hero-figure"><img src="../2026-12-08-a2-hero-a-v1.png" width="1672" height="941" alt="Paket aplikasi masuk ke slot server hijau, di samping roda gigi kecil dan panah melingkar berwarna amber." fetchpriority="high" /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+    <figure class="hero-figure"><img src="../2026-12-08-a2-hero-a-v1.png" width="1672" height="941" alt="Paket aplikasi masuk ke slot server hijau, di samping roda gigi kecil dan panah melingkar berwarna amber." fetchpriority="high" /></figure>
   </div>
 </div></section>
 <div class="shell post-layout">
@@ -353,7 +353,7 @@ sudo chmod 750 /opt/app /opt/app/releases /opt/app/releases/v1
 sudo chown app:app /opt/app/data
 sudo chmod 750 /opt/app/data</code></pre>
 <p><strong>Tanda berhasil:</strong> Menjalankan <code>ls -ld /opt/app /opt/app/releases/v1 /opt/app/data</code> menampilkan <code>root app</code> untuk kode rilis (proses <code>app</code> hanya bisa membaca, tidak bisa menimpa kode sendiri) dan <code>app app</code> khusus pada <code>/opt/app/data</code>.</p>
-<figure class="inline-fig"><img src="../2026-12-08-a2-isi-1-pemisahan-akun-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Kunci hijau besar dan kubus aplikasi hijau berada di dua ruang kaca terpisah di atas alas krem." /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+<figure class="inline-fig"><img src="../2026-12-08-a2-isi-1-pemisahan-akun-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Kunci hijau besar dan kubus aplikasi hijau berada di dua ruang kaca terpisah di atas alas krem." /></figure>
 <h2 id="id-s3">2. Pasang aplikasi web kecil di <code>127.0.0.1:3000</code></h2>
 <p>Kita memakai contoh aplikasi web Python 3 kecil tanpa pustaka tambahan yang hanya mendengarkan di <code>127.0.0.1:3000</code>. Mengikat ke loopback <code>127.0.0.1</code> (bukan <code>0.0.0.0</code>) menjaga aplikasi hanya bisa diakses dari dalam VPS sendiri sampai kamu memasang reverse proxy HTTPS di A4. <em>(Catatan netral: jika kamu memakai Node.js, letakkan <code>server.js</code> dengan <code>server.listen(3000, '127.0.0.1')</code> di folder yang sama dan arahkan <code>ExecStart=</code> ke <code>/usr/bin/node /opt/app/current/server.js</code>.)</em></p>
 <h3>2.1 — Tulis kode aplikasi rilis <code>v1</code> di <code>/opt/app/releases/v1/server.py</code></h3>
@@ -443,7 +443,7 @@ EOF
 sudo systemd-analyze verify /etc/systemd/system/app.service</code></pre>
 <p><strong>Tanda berhasil:</strong> <code>systemd-analyze verify</code> tidak menampilkan pesan error atau peringatan apa pun untuk <code>app.service</code> (kode keluar 0).</p>
 <p><strong>Kalau gagal:</strong> Periksa salah ketik nama direktif atau jalur biner <code>/usr/bin/python3</code> (<code>which python3</code>).</p>
-<figure class="inline-fig"><img src="../2026-12-08-a2-isi-2-hardening-sandbox-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Kubus aplikasi hijau berada di bawah kubah kaca, dikelilingi lemari berkas krem dengan satu laci hijau terbuka." /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+<figure class="inline-fig"><img src="../2026-12-08-a2-isi-2-hardening-sandbox-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Kubus aplikasi hijau berada di bawah kubah kaca, dikelilingi lemari berkas krem dengan satu laci hijau terbuka." /></figure>
 <h2 id="id-s5">4. Aktifkan layanan, cek status, dan baca log dengan <code>journalctl</code></h2>
 <p>Setiap kali membuat atau mengubah berkas di <code>/etc/systemd/system/</code>, kamu perlu memberi tahu <code>systemd</code> agar membaca ulang konfigurasi (<code>daemon-reload</code>). Setelah itu, <code>enable --now</code> menyalakan aplikasi sekarang juga sekaligus mendaftarkannya agar ikut hidup otomatis saat VPS reboot.</p>
 <h3>4.1 — Muat ulang systemd lalu aktifkan dan nyalakan layanan</h3>
@@ -484,7 +484,7 @@ sudo systemctl restart app.service
 curl -fsS http://127.0.0.1:3000</code></pre>
 <p><strong>Tanda berhasil:</strong> Output <code>curl</code> langsung kembali menampilkan <code>{"status": "ok", "version": "v1"}</code>, dan <code>sudo systemctl is-active app.service</code> menjawab <code>active</code>.</p>
 <p>Rollback ini hanya mengembalikan kode aplikasi. Perubahan skema database memerlukan backup dan rencana migrasi mundur tersendiri di A5.</p>
-<figure class="inline-fig"><img src="../2026-12-08-a2-isi-3-symlink-rollback-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Di antara dua balok versi, tuas berbentuk panah amber menunjuk ke balok hijau cerah." /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+<figure class="inline-fig"><img src="../2026-12-08-a2-isi-3-symlink-rollback-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Di antara dua balok versi, tuas berbentuk panah amber menunjuk ke balok hijau cerah." /></figure>
 <h2 id="id-s7">6. Cara memeriksa hasil deploy dan daftar periksa akhir</h2>
 <p>Sebelum lanjut ke A3 (mengamankan secret dan kunci API), pastikan empat hal: layanan aktif dan auto-start saat boot, port hanya terbuka di <code>127.0.0.1:3000</code>, aplikasi menjawab HTTP 200, dan profil hardening terbaca oleh <code>systemd</code>.</p>
 <h3>6.1 — Cek status aktif, auto-start, dan alamat port yang didengarkan</h3>
