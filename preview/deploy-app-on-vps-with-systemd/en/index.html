@@ -79,6 +79,21 @@
     }
   ]
 }</script>
+<style id="fw-checklist-css">
+[data-fw-checklist] label{cursor:pointer}
+.fwc-head{margin:12px 0 8px}
+.fwc-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.fwc-count{font-family:var(--mono,monospace);font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--green-ink,#24540f)}
+.fwc-reset{font:inherit;font-size:14px;line-height:1.2;padding:7px 12px;min-height:36px;border:1px solid var(--line-strong,#c7cec6);border-radius:8px;background:var(--surface,#fffdf8);color:var(--ink,#0c1511);cursor:pointer}
+.fwc-reset:hover{border-color:var(--ink,#0c1511)}
+.fwc-note{margin:4px 0 0;font-size:13px;color:var(--muted,#56625d)}
+.fwc-box{width:20px;height:20px;margin:0;accent-color:var(--green,#2f6b14);cursor:pointer;flex:0 0 auto}
+.fwc-box:focus-visible,.fwc-reset:focus-visible{outline:3px solid var(--green,#2f6b14);outline-offset:2px}
+tr.fwc-done td:first-child label,li.fwc-done label{color:var(--muted,#56625d);text-decoration:line-through;text-decoration-thickness:1px}
+ul.fwc-list,ol.fwc-list{list-style:none;padding-left:0}
+.fwc-list>li{display:flex;align-items:flex-start;gap:10px}
+.fwc-list>li>.fwc-box{margin-top:3px}
+</style>
 </head><body>
 <div lang="en" data-language="en">
 <header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
@@ -271,7 +286,7 @@ sudo ss -tlnp | grep 3000</code></pre>
 systemd-analyze security app.service --no-pager | tail -n 5</code></pre>
 <p><strong>Success check:</strong> Expect <code>HTTP/1.0 200 OK</code>, a JSON body with <code>"status": "ok"</code>, and an <code>Overall exposure level for app.service:</code> summary. A lower score means tighter systemd isolation; it is not an application security audit.</p>
 <h2 id="en-s8">Final checklist</h2>
-<ul><li>☐ The <code>app</code> account has no <code>sudo</code> rights and uses <code>/usr/sbin/nologin</code>.</li><li>☐ Code is in <code>/opt/app/releases/v1</code>, owned by <code>root:app</code>, with <code>/opt/app/current</code> selecting the release.</li><li>☐ The unit passes validation and uses <code>Restart=on-failure</code> with basic hardening.</li><li>☐ Status checks return <code>active</code> and <code>enabled</code>.</li><li>☐ The listener is bound only to <code>127.0.0.1:3000</code>.</li><li>☐ You have checked the update to <code>v2</code> and rollback to <code>v1</code>.</li></ul>
+<ul data-fw-checklist="deploy-app-on-vps-with-systemd"><li>☐ The <code>app</code> account has no <code>sudo</code> rights and uses <code>/usr/sbin/nologin</code>.</li><li>☐ Code is in <code>/opt/app/releases/v1</code>, owned by <code>root:app</code>, with <code>/opt/app/current</code> selecting the release.</li><li>☐ The unit passes validation and uses <code>Restart=on-failure</code> with basic hardening.</li><li>☐ Status checks return <code>active</code> and <code>enabled</code>.</li><li>☐ The listener is bound only to <code>127.0.0.1:3000</code>.</li><li>☐ You have checked the update to <code>v2</code> and rollback to <code>v1</code>.</li></ul>
 <h2 id="en-agent">Apply it with your AI agent</h2>
 <p>Copy the prompt below as the first message to your chosen agent. Fill in the article’s non-secret placeholders yourself, then provide the article text. Read every command before approving it.</p>
 <div class="warn-box"><p>Commands have not been tested on a real VPS. Do not paste tokens, passwords, or keys into the agent chat. This prompt does not guarantee results; check each stage’s output.</p></div>
@@ -556,7 +571,7 @@ sudo ss -tlnp | grep 3000</code></pre>
 systemd-analyze security app.service --no-pager | tail -n 5</code></pre>
 <p><strong>Tanda berhasil:</strong> <code>curl</code> membalas <code>HTTP/1.0 200 OK</code> dengan JSON <code>{"status": "ok", ...}</code>. Output <code>systemd-analyze security</code> menampilkan baris ringkasan <code>Overall exposure level for app.service:</code> (skor lebih rendah berarti isolasi lebih ketat; ini perkiraan lapisan systemd saja, bukan audit keamanan aplikasi menyeluruh).</p>
 <h2 id="id-s8">Daftar periksa akhir</h2>
-<ul><li>☐ Akun <code>app</code> tanpa <code>sudo</code>, dengan <code>/usr/sbin/nologin</code>.</li><li>☐ Kode di <code>/opt/app/releases/v1</code>, milik <code>root:app</code>, dengan symlink <code>/opt/app/current</code>.</li><li>☐ Unit lolos validasi, memakai <code>Restart=on-failure</code> dan hardening dasar.</li><li>☐ Status <code>active</code> dan <code>enabled</code>.</li><li>☐ Port hanya mendengarkan di <code>127.0.0.1:3000</code>.</li><li>☐ Update ke <code>v2</code> dan rollback ke <code>v1</code> sudah kamu periksa.</li></ul>
+<ul data-fw-checklist="deploy-app-on-vps-with-systemd"><li>☐ Akun <code>app</code> tanpa <code>sudo</code>, dengan <code>/usr/sbin/nologin</code>.</li><li>☐ Kode di <code>/opt/app/releases/v1</code>, milik <code>root:app</code>, dengan symlink <code>/opt/app/current</code>.</li><li>☐ Unit lolos validasi, memakai <code>Restart=on-failure</code> dan hardening dasar.</li><li>☐ Status <code>active</code> dan <code>enabled</code>.</li><li>☐ Port hanya mendengarkan di <code>127.0.0.1:3000</code>.</li><li>☐ Update ke <code>v2</code> dan rollback ke <code>v1</code> sudah kamu periksa.</li></ul>
 <h2 id="id-agent">Terapkan lewat agent-mu</h2>
 <p>Salin prompt berikut sebagai pesan pertama ke agent pilihanmu. Isi sendiri placeholder non-rahasia dari artikel, lalu sediakan teks artikelnya. Baca setiap perintah sebelum menyetujuinya.</p>
 <div class="warn-box"><p>Perintah belum diuji di VPS nyata. Jangan tempel token, password, atau key ke chat agent. Prompt ini tidak menjamin hasil; periksa keluaran setiap tahap.</p></div>
@@ -686,5 +701,29 @@ document.querySelectorAll('.prose pre').forEach(function(pre){var code=pre.query
  var live=document.createElement('span');live.className='sr-only';live.setAttribute('aria-live','polite');
  var tm;b.addEventListener('click',function(){copyText(cleanCode(code.textContent)).then(function(){b.textContent=L.d;b.classList.add('done');live.textContent=L.d;},function(){b.textContent=L.f;live.textContent=L.f;}).then(function(){clearTimeout(tm);tm=setTimeout(function(){b.textContent=L.c;b.classList.remove('done');live.textContent='';},2000);});});
  w.appendChild(b);w.appendChild(live);});
+})();</script>
+<script id="fw-checklist-js">(function(){
+var T={id:{c:function(x,n){return x+' dari '+n+' selesai';},r:'Reset centang',n:'Centangmu hanya tersimpan di browser ini.'},en:{c:function(x,n){return x+' of '+n+' done';},r:'Reset checks',n:'Your checks are saved only in this browser.'}};
+function load(k){try{var v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}}
+function save(k,v){try{if(v.length)localStorage.setItem(k,JSON.stringify(v));else localStorage.removeItem(k);}catch(e){}}
+document.querySelectorAll('[data-fw-checklist]').forEach(function(box){
+ var slug=box.getAttribute('data-fw-checklist'),wrap=box.closest('[data-language]'),lg=(wrap&&wrap.getAttribute('data-language'))==='id'?'id':'en',L=T[lg],key='fw-checklist:'+slug+':'+lg;
+ var isT=box.tagName==='TABLE',rows=isT?box.querySelectorAll('tbody tr'):box.children,saved=load(key),cbs=[];
+ Array.prototype.forEach.call(rows,function(r,i){
+  var id='fwc-'+slug+'-'+lg+'-'+(i+1),cb=document.createElement('input'),lab=document.createElement('label');
+  cb.type='checkbox';cb.id=id;cb.className='fwc-box';cb.checked=saved.indexOf(i)>-1;lab.htmlFor=id;
+  if(isT){var td=r.querySelectorAll('td');if(td.length<2)return;while(td[0].firstChild)lab.appendChild(td[0].firstChild);td[0].appendChild(lab);td[td.length-1].textContent='';td[td.length-1].appendChild(cb);}
+  else{var f=r.firstChild;if(f&&f.nodeType===3)f.nodeValue=f.nodeValue.replace(/^\s*☐\s*/,'');while(r.firstChild)lab.appendChild(r.firstChild);r.appendChild(cb);r.appendChild(lab);}
+  r.classList.toggle('fwc-done',cb.checked);cbs.push({cb:cb,r:r,i:i});});
+ if(!cbs.length)return;
+ if(!isT)box.classList.add('fwc-list');
+ var head=document.createElement('div');head.className='fwc-head';
+ head.innerHTML='<div class="fwc-bar"><span class="fwc-count" aria-live="polite"></span><button type="button" class="fwc-reset"></button></div><p class="fwc-note"></p>';
+ var cnt=head.querySelector('.fwc-count'),btn=head.querySelector('.fwc-reset');btn.textContent=L.r;head.querySelector('.fwc-note').textContent=L.n;
+ box.parentNode.insertBefore(head,box);
+ function upd(){var on=[];cbs.forEach(function(o){o.r.classList.toggle('fwc-done',o.cb.checked);if(o.cb.checked)on.push(o.i);});cnt.textContent=L.c(on.length,cbs.length);return on;}
+ cbs.forEach(function(o){o.cb.addEventListener('change',function(){save(key,upd());});});
+ btn.addEventListener('click',function(){cbs.forEach(function(o){o.cb.checked=false;});save(key,upd());});
+ upd();});
 })();</script>
 </body></html>
