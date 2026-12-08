@@ -386,12 +386,11 @@ tocMode();mq.addEventListener&&mq.addEventListener('change',tocMode);
 document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){if(mq.matches)a.closest('details').open=false;});});
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.id;document.querySelectorAll('.toc a').forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});}});},{rootMargin:'-20% 0px -70% 0px'});
 document.querySelectorAll('.prose h2[id]').forEach(function(h){io.observe(h);});}
-var idl=(document.documentElement.lang||'en').slice(0,2)==='id';
-var L=idl?{c:'Salin',d:'Tersalin',f:'Gagal menyalin',a:'Salin perintah'}:{c:'Copy',d:'Copied!',f:'Copy failed',a:'Copy command'};
+var LL={id:{c:'Salin',d:'Tersalin',f:'Gagal menyalin',a:'Salin perintah'},en:{c:'Copy',d:'Copied!',f:'Copy failed',a:'Copy command'}},cnt={};
 function cleanCode(t){return t.replace(/\r/g,'').split('\n').map(function(x){return x.replace(/[ \t ]+$/,'');}).join('\n').replace(/^\n+|\n+$/g,'');}
 function fallback(t){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);return ok;}
 function copyText(t){if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).catch(function(){if(!fallback(t))throw new Error('x');});}return new Promise(function(ok,no){fallback(t)?ok():no(new Error('x'));});}
-document.querySelectorAll('.prose pre').forEach(function(pre,i){var code=pre.querySelector('code')||pre;
+document.querySelectorAll('.prose pre').forEach(function(pre){var code=pre.querySelector('code')||pre;var box=pre.closest('[data-language]');var lg=((box&&box.dataset.language)||document.documentElement.lang||'en').slice(0,2)==='id'?'id':'en';var L=LL[lg];cnt[lg]=(cnt[lg]||0)+1;var i=cnt[lg]-1;
  var w=document.createElement('div');w.className='code-block';pre.parentNode.insertBefore(w,pre);w.appendChild(pre);
  var b=document.createElement('button');b.type='button';b.className='copy-btn';b.textContent=L.c;b.setAttribute('aria-label',L.a+' '+(i+1));
  var live=document.createElement('span');live.className='sr-only';live.setAttribute('aria-live','polite');
