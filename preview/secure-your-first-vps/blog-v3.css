@@ -303,3 +303,13 @@ a { color: inherit; }
 .prose .inline-fig { margin: 18px 0 22px; }
 .prose .inline-fig img { width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--surface); }
 .prose .inline-fig figcaption { font-size: 12.5px; color: var(--muted); margin-top: 6px; text-align: right; }
+
+/* Tombol salin di blok perintah */
+.prose .code-block { position: relative; margin: 10px 0 18px; }
+.prose .code-block pre { margin: 0; padding-top: 46px; }
+.prose .code-block .copy-btn { position: absolute; top: 8px; right: 8px; z-index: 1; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .02em; line-height: 1; min-height: 30px; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.22); background: var(--dark-2); color: #e6efe9; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+.prose .code-block .copy-btn:hover { background: var(--green); border-color: var(--green); color: #fff; }
+.prose .code-block .copy-btn:focus-visible { outline: 3px solid #9fd27a; outline-offset: 2px; }
+.prose .code-block .copy-btn.done { background: var(--green); border-color: #9fd27a; color: #fff; }
+.prose .code-block .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 600px) { .prose .code-block { margin-left: -16px; margin-right: -16px; } .prose .code-block pre { margin: 0; padding-top: 44px; } .prose .code-block .copy-btn { top: 7px; right: 8px; } }
