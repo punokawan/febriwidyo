@@ -208,7 +208,7 @@ sudo chmod 600 /opt/app/.env</code></pre><p><strong>Success check:</strong> Run 
             </tbody>
           </table>
 
-          <h2 id="en-agent">Apply it with your AI agent</h2><p>Want help from an AI agent such as Claude Code, ChatGPT/Codex, or Gemini? Copy the prompt below as your first message, then fill in the placeholders with your own values. The agent still works on your server, so read every command before you approve it.</p><div class="warn-box"><p><strong>Note:</strong> the commands in this guide were checked against documentation but not yet tested on a real VPS. Do not paste passwords, private keys, or tokens into the agent chat. This prompt does not guarantee results; you still decide every risky step.</p></div><p class="where"><strong>AI agent — paste as your first message; not a shell command</strong></p><pre><code>Help me secure a new Ubuntu 24.04 LTS VPS (SSH port 22) before
+          <h2 id="en-agent">Apply it with your AI agent</h2><p>Want help from an AI agent such as Claude Code, ChatGPT/Codex, or Gemini? Copy the prompt below as your first message, then fill in the placeholders with your own values. The agent still works on your server, so read every command before you approve it.</p><div class="warn-box"><p><strong>Note:</strong> the commands were tested on a public Ubuntu 24.04.5 VPS on 8 Dec 2026; the provider-panel parts and off-site copies follow the providers’ official documentation and were not tested (details in “Limits of these findings”). Do not paste passwords, private keys, or tokens into the agent chat. This prompt does not guarantee results; you still decide every risky step.</p></div><p class="where"><strong>AI agent — paste as your first message; not a shell command</strong></p><pre><code>Help me secure a new Ubuntu 24.04 LTS VPS (SSH port 22) before
 production use, following the guide "Secure Your First VPS
 Before Using It for Production".
 
@@ -235,9 +235,11 @@ Working rules:
 5. After each step, compare the result with the success check.
    If the result differs, an error appears, or you are unsure:
    stop and ask me. Do not attempt fixes on your own.
-6. This guide's commands were checked against documentation but
-   not yet tested on a real VPS. Inspect my server first, and do
-   not promise that it will be fully secure.
+6. This guide's commands were tested on a public Ubuntu 24.04.5
+   VPS on 8 Dec 2026; the provider-panel parts and off-site copies
+   follow the providers' official documentation and were not
+   tested. Inspect my server first, and do not promise that it
+   will be fully secure.
 
 Order:
 0. Ask whether the snapshot is complete and the provider
@@ -287,10 +289,43 @@ yet, or needs my manual check.</code></pre><p><strong>Success check:</strong> Th
           </div>
 
           <h2 id="en-s15">Limits of these findings</h2>
+          <p><strong>Tested on 8 December 2026</strong> on one real public VPS running Ubuntu 24.04.5 LTS (upgraded from 24.04.4 by <code>apt upgrade</code> during the test), in two test rounds on the same day. Results on other providers, Ubuntu versions, or configurations may differ.</p>
+          <p><strong>Proven in the test:</strong></p>
           <ul>
-            <li>Commands have been checked against documentation but have not been tested on a real VPS; results depend on installed configuration.</li>
+            <li>SSH hardening: <code>sshd -t</code> passed and <code>sshd -T</code> showed <code>passwordauthentication no</code>. Key login still worked and password login was refused.</li>
+            <li>UFW is active with default deny for incoming traffic; only OpenSSH (22/tcp, IPv4 and IPv6) is allowed, and a new connection got through.</li>
+            <li>Fail2ban is installed (with <code>python3-systemd</code>) and the <code>sshd</code> jail is active with the systemd backend.</li>
+            <li>A real Fail2ban ban: 7 failed login attempts from one IP made the <code>sshd</code> jail ban it (Currently banned: 1) and UFW added a <code>REJECT</code> rule for that IP. A new connection from that IP was refused (<code>ECONNREFUSED</code>), the session that was already open stayed alive, and after <code>fail2ban-client unban</code> the IP could log in again.</li>
+            <li>A reboot (kernel 6.8.0-138 to 6.8.0-155; the reboot-required flag disappeared): ssh, ufw, and fail2ban started on their own, <code>passwordauthentication no</code> still held, key login worked, and password login was refused.</li>
+            <li>SSH tunnel to <code>127.0.0.1:4000</code>: through the tunnel the response was <code>HTTP/1.0 200 OK</code>, while a direct connection to the IP on port 4000 from outside timed out (closed by UFW).</li>
+            <li>Docker with <code>-p 127.0.0.1:4000:4000</code>: the container was not reachable from outside but answered <code>200 OK</code> through the tunnel. In contrast, a container with <code>-p 4001:4001</code> (without <code>127.0.0.1</code>) was open from outside even though UFW was active, which confirms that Docker bypasses UFW.</li>
+            <li><code>journalctl -u ssh</code> was populated with logins and sessions, and <code>/var/log/auth.log</code> exists.</li>
+            <li>Backup and restore of the <code>/opt/app</code> files (a local simulation: tar, then restore into another directory): the contents were identical and <code>.env</code> stayed <code>app:app 600</code>. This is not a provider-panel backup and not an off-site copy.</li>
+            <li>unattended-upgrades is configured (<code>Update-Package-Lists</code> and <code>Unattended-Upgrade</code> set to "1") and the dry run exited with code 0.</li>
+            <li>The <code>app</code> account has no shell and no sudo rights; <code>/opt/app/.env</code> is <code>600</code>, owned by <code>app</code>, and readable by that account.</li>
+            <li>A fresh login session still worked after SSH, UFW, and Fail2ban were all configured.</li>
+          </ul>
+          <p><strong>Not tested:</strong></p>
+          <ul>
+            <li>The provider's own firewall and snapshots in the control panel, which are separate from UFW. These parts follow the providers' official documentation.</li>
+            <li>Scheduled backups and off-site copies.</li>
+            <li>Real scheduled automatic updates: only the dry run was tested.</li>
+            <li><code>.gitignore</code>, revoking a leaked key, and API spending limits.</li>
+            <li><code>ssh-copy-id</code>: the test server had no OpenSSH client, so the key was added to <code>authorized_keys</code> by hand, which is the manual fallback in this article.</li>
+            <li>Interactive <code>adduser</code>: the test passed the password through a pipe, so the real interactive prompts were not observed.</li>
+          </ul>
+          <p><strong>Observed during the test:</strong></p>
+          <ul>
+            <li><code>/etc/ssh/sshd_config.d/50-cloud-init.conf</code> contained <code>PasswordAuthentication yes</code>. The <code>00-hardening.conf</code> file won because it is read first, and <code>sshd -T</code> confirmed the final value is <code>no</code>. Always check the effective value, not only your own file.</li>
+            <li><code>PermitRootLogin prohibit-password</code> appears as <code>without-password</code> in <code>sshd -T</code>; it is an alias for the same setting.</li>
+            <li><code>/opt/app</code> was created with permissions <code>750</code>, not <code>755</code>.</li>
+            <li><code>chown</code> on <code>/opt/app/.env</code> failed (exit 1) while the file did not exist yet, as this article notes.</li>
+            <li>A public VPS receives many login attempts from the internet: the journal held more than 200,000 lines matching the <code>sshd</code> filter on this server.</li>
+          </ul>
+          <p><strong>General limits:</strong></p>
+          <ul>
             <li><code>0.0.0.0</code> does not prove public access. Provider firewall rules and Docker port mappings also need checking.</li>
-            <li>An active Fail2ban service does not prove that the SSH jail reads logs and blocks correctly.</li>
+            <li>An active Fail2ban status alone does not prove that the SSH jail blocks correctly; a real ban was verified only on this test server.</li>
             <li><code>PermitRootLogin prohibit-password</code> still allows root login with a key; additional SSH configuration can affect the final result.</li>
             <li><code>/var/log/auth.log</code> may be unavailable if the system uses only the systemd journal. Failed logins alone do not prove a compromise.</li>
             <li><code>.env</code> is not encryption, automatic updates do not cover every application, and backup recovery needs testing.</li>
@@ -389,7 +424,7 @@ sudo chmod 600 /opt/app/.env</code></pre><p><strong>Tanda berhasil:</strong> Jal
             </tbody>
           </table>
 
-          <h2 id="id-agent">Terapkan lewat agent-mu</h2><p>Ingin dibantu agent AI seperti Claude Code, ChatGPT/Codex, atau Gemini? Salin prompt di bawah sebagai pesan pertama, lalu isi placeholder dengan datamu sendiri. Agent tetap bekerja di server milikmu, jadi baca setiap perintah sebelum menyetujuinya.</p><div class="warn-box"><p><strong>Catatan:</strong> perintah di panduan ini sudah dicocokkan dengan dokumentasi tetapi belum diuji di VPS nyata. Jangan menempelkan password, key privat, atau token ke chat agent. Prompt ini tidak menjamin hasil; kamu tetap yang memutuskan setiap langkah berisiko.</p></div><p class="where"><strong>Agent AI — tempel sebagai pesan pertama; bukan perintah shell</strong></p><pre><code>Kamu membantu saya mengamankan VPS baru Ubuntu 24.04 LTS
+          <h2 id="id-agent">Terapkan lewat agent-mu</h2><p>Ingin dibantu agent AI seperti Claude Code, ChatGPT/Codex, atau Gemini? Salin prompt di bawah sebagai pesan pertama, lalu isi placeholder dengan datamu sendiri. Agent tetap bekerja di server milikmu, jadi baca setiap perintah sebelum menyetujuinya.</p><div class="warn-box"><p><strong>Catatan:</strong> perintah diuji di VPS publik Ubuntu 24.04.5 pada 8 Des 2026; bagian panel penyedia dan salinan off-site mengikuti dokumentasi resmi penyedia dan belum diuji (rincian di bagian “Batas dari temuan ini”). Jangan menempelkan password, key privat, atau token ke chat agent. Prompt ini tidak menjamin hasil; kamu tetap yang memutuskan setiap langkah berisiko.</p></div><p class="where"><strong>Agent AI — tempel sebagai pesan pertama; bukan perintah shell</strong></p><pre><code>Kamu membantu saya mengamankan VPS baru Ubuntu 24.04 LTS
 (SSH port 22) sebelum dipakai untuk produksi, mengikuti panduan
 "Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi".
 
@@ -415,9 +450,11 @@ Aturan kerja:
 5. Setelah tiap langkah, cocokkan hasil dengan tanda berhasil.
    Jika hasil berbeda, ada error, atau ragu: berhenti dan tanya
    saya. Jangan mencoba perbaikan sendiri.
-6. Perintah panduan ini sudah dicocokkan dengan dokumentasi
-   tetapi belum diuji di VPS nyata. Periksa dulu kondisi server
-   saya, dan jangan menjanjikan server menjadi aman sepenuhnya.
+6. Perintah panduan ini diuji di VPS publik Ubuntu 24.04.5 pada
+   8 Des 2026; bagian panel penyedia dan salinan off-site
+   mengikuti dokumentasi resmi penyedia dan belum diuji. Periksa
+   dulu kondisi server saya, dan jangan menjanjikan server menjadi
+   aman sepenuhnya.
 
 Urutan:
 0. Tanyakan apakah snapshot sudah selesai dan konsol/recovery
@@ -465,10 +502,43 @@ perlu saya cek manual.</code></pre><p><strong>Tanda berhasil:</strong> Agent men
           </div>
 
           <h2 id="id-s15">Batas dari temuan ini</h2>
+          <p><strong>Diuji pada 8 Desember 2026</strong> di satu VPS publik sungguhan dengan Ubuntu 24.04.5 LTS (naik dari 24.04.4 lewat <code>apt upgrade</code> saat pengujian), dalam dua tahap pengujian pada hari yang sama. Hasil di penyedia, versi Ubuntu, atau konfigurasi lain bisa berbeda.</p>
+          <p><strong>Terbukti diuji:</strong></p>
           <ul>
-            <li>Perintah sudah dicocokkan dengan dokumentasi tetapi belum diuji di VPS nyata; hasil bergantung pada konfigurasi terpasang.</li>
+            <li>Pengerasan SSH: <code>sshd -t</code> lulus dan <code>sshd -T</code> menunjukkan <code>passwordauthentication no</code>. Login dengan key tetap berhasil dan login dengan password ditolak.</li>
+            <li>UFW aktif dengan default tolak untuk lalu lintas masuk; hanya OpenSSH (22/tcp, IPv4 dan IPv6) yang diizinkan, dan koneksi baru lolos.</li>
+            <li>Fail2ban terpasang (beserta <code>python3-systemd</code>) dan jail <code>sshd</code> aktif dengan backend systemd.</li>
+            <li>Pemblokiran nyata oleh Fail2ban: 7 percobaan login gagal dari satu IP membuat jail <code>sshd</code> memblokirnya (Currently banned: 1) dan UFW menambah aturan <code>REJECT</code> untuk IP itu. Koneksi baru dari IP tersebut ditolak (<code>ECONNREFUSED</code>), sesi yang sudah terbuka tetap hidup, dan setelah <code>fail2ban-client unban</code> IP itu bisa masuk lagi.</li>
+            <li>Reboot (kernel 6.8.0-138 ke 6.8.0-155; penanda reboot-required hilang): ssh, ufw, dan fail2ban aktif sendiri, <code>passwordauthentication no</code> tetap berlaku, login dengan key berhasil, dan login dengan password ditolak.</li>
+            <li>Tunnel SSH ke <code>127.0.0.1:4000</code>: lewat tunnel responsnya <code>HTTP/1.0 200 OK</code>, sedangkan koneksi langsung ke IP port 4000 dari luar kehabisan waktu (ditutup UFW).</li>
+            <li>Docker dengan <code>-p 127.0.0.1:4000:4000</code>: container tidak terjangkau dari luar tetapi menjawab <code>200 OK</code> lewat tunnel. Sebaliknya, container dengan <code>-p 4001:4001</code> (tanpa <code>127.0.0.1</code>) terbuka dari luar walau UFW aktif, yang membuktikan Docker melewati UFW.</li>
+            <li><code>journalctl -u ssh</code> terisi login dan sesi, dan <code>/var/log/auth.log</code> ada.</li>
+            <li>Backup dan restore berkas <code>/opt/app</code> (simulasi lokal: tar, lalu restore ke direktori lain): isinya identik dan <code>.env</code> tetap <code>app:app 600</code>. Ini bukan backup panel penyedia dan bukan salinan off-site.</li>
+            <li>unattended-upgrades terkonfigurasi (<code>Update-Package-Lists</code> dan <code>Unattended-Upgrade</code> bernilai "1") dan dry run selesai dengan kode 0.</li>
+            <li>Akun <code>app</code> tanpa shell dan tanpa hak sudo; <code>/opt/app/.env</code> berizin <code>600</code>, dimiliki <code>app</code>, dan bisa dibaca akun itu.</li>
+            <li>Sesi login baru tetap berhasil setelah SSH, UFW, dan Fail2ban selesai dikonfigurasi.</li>
+          </ul>
+          <p><strong>Belum diuji:</strong></p>
+          <ul>
+            <li>Firewall dan snapshot milik penyedia di panel kontrol, yang terpisah dari UFW. Bagian ini mengikuti dokumentasi resmi penyedia.</li>
+            <li>Backup terjadwal dan salinan off-site.</li>
+            <li>Pembaruan otomatis terjadwal sungguhan: yang diuji hanya dry run.</li>
+            <li><code>.gitignore</code>, pencabutan key yang bocor, dan batas biaya API.</li>
+            <li><code>ssh-copy-id</code>: server uji tidak punya klien OpenSSH, jadi key dipasang manual ke <code>authorized_keys</code>, yaitu jalur cadangan di artikel ini.</li>
+            <li><code>adduser</code> interaktif: pengujian memasukkan password lewat pipe, sehingga tampilan interaktif aslinya belum teramati.</li>
+          </ul>
+          <p><strong>Temuan selama pengujian:</strong></p>
+          <ul>
+            <li><code>/etc/ssh/sshd_config.d/50-cloud-init.conf</code> berisi <code>PasswordAuthentication yes</code>. Berkas <code>00-hardening.conf</code> menang karena dibaca lebih dulu, dan <code>sshd -T</code> memastikan nilai akhirnya <code>no</code>. Selalu cek nilai efektifnya, bukan hanya berkasmu sendiri.</li>
+            <li><code>PermitRootLogin prohibit-password</code> tampil sebagai <code>without-password</code> di <code>sshd -T</code>; itu nama lain untuk pengaturan yang sama.</li>
+            <li><code>/opt/app</code> terbentuk dengan izin <code>750</code>, bukan <code>755</code>.</li>
+            <li><code>chown</code> pada <code>/opt/app/.env</code> gagal (exit 1) saat berkasnya belum ada, sesuai catatan di artikel ini.</li>
+            <li>VPS publik menerima banyak percobaan login dari internet: journal di server ini memuat lebih dari 200.000 baris yang cocok dengan filter <code>sshd</code>.</li>
+          </ul>
+          <p><strong>Batas umum:</strong></p>
+          <ul>
             <li><code>0.0.0.0</code> belum membuktikan akses publik. Firewall penyedia dan pemetaan port Docker juga perlu diperiksa.</li>
-            <li>Status Fail2ban aktif belum membuktikan jail SSH membaca log dan memblokir dengan benar.</li>
+            <li>Status Fail2ban aktif saja belum membuktikan jail SSH memblokir dengan benar; pemblokiran nyata hanya terbukti di server uji ini.</li>
             <li><code>PermitRootLogin prohibit-password</code> masih mengizinkan root login dengan key; konfigurasi tambahan SSH dapat memengaruhi hasil akhir.</li>
             <li><code>/var/log/auth.log</code> mungkin tidak tersedia jika sistem hanya memakai systemd journal. Login gagal saja belum membuktikan kompromi.</li>
             <li><code>.env</code> bukan enkripsi, pembaruan otomatis tidak mencakup semua aplikasi, dan backup perlu diuji pemulihannya.</li>
