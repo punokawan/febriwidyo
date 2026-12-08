@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<title>Hubungkan Domain dan Aktifkan HTTPS di VPS</title>
+<meta name="description" content="Hubungkan domain ke VPS Ubuntu 24.04 dan aktifkan HTTPS otomatis lewat Caddy reverse proxy: atur DNS A/AAAA, buka UFW 80/443, redirect 308, dan cek TLS." />
+<link rel="icon" href="../favicon-green.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../blog-v3.css" />
+<style>.prose .tbl-wrap{overflow-x:auto;margin:14px 0 24px}.prose .tbl-wrap table{margin:0;min-width:520px}.prose table.tbl td:last-child,.prose table.tbl th:last-child{text-align:left;width:auto}</style>
+<!-- Saat terbit: canonical, hreflang, og:url, og:image (absolut) diisi dengan alamat final. Pratinjau sengaja tanpa alamat absolut. -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Hubungkan Domain dan Aktifkan HTTPS di VPS" />
+<meta property="og:description" content="Hubungkan domain ke VPS Ubuntu 24.04 dan aktifkan HTTPS otomatis lewat Caddy reverse proxy: atur DNS A/AAAA, buka UFW 80/443, redirect 308, dan cek TLS." />
+<meta property="og:image:alt" content="Bola dunia mini dan server krem dihubungkan oleh jembatan hijau bergembok di bawah lengkungan kaca." />
+<meta property="og:locale" content="id_ID" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Hubungkan Domain dan Aktifkan HTTPS di VPS" />
+<meta name="twitter:description" content="Hubungkan domain ke VPS Ubuntu 24.04 dan aktifkan HTTPS otomatis lewat Caddy reverse proxy: atur DNS A/AAAA, buka UFW 80/443, redirect 308, dan cek TLS." />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Hubungkan Domain dan Aktifkan HTTPS di VPS",
+      "alternativeHeadline": "Connect Your Domain and Enable HTTPS on a VPS",
+      "description": "Hubungkan domain ke VPS Ubuntu 24.04 dan aktifkan HTTPS otomatis lewat Caddy reverse proxy: atur DNS A/AAAA, buka UFW 80/443, redirect 308, dan cek TLS.",
+      "inLanguage": "id",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo"
+      },
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "id",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Mengapa panduan ini memilih Caddy sebagai jalur utama dibanding Nginx dan Certbot?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Caddy lebih ramah pemula di Ubuntu 24.04 karena konfigurasi reverse proxy cukup beberapa baris di Caddyfile. Caddy otomatis menerbitkan sertifikat ACME, mengalihkan HTTP ke HTTPS dengan kode 308, dan memperbarui sertifikat di latar belakang tanpa memasang Certbot atau timer terpisah. Nginx dan Certbot tetap cocok sebagai alternatif jika tim sudah terbiasa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mengapa port 80 harus tetap dibuka di UFW jika situs sudah memakai HTTPS di port 443?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Port 80 tetap diperlukan untuk dua hal penting. Pertama, tantangan validasi domain HTTP-01 dari Let's Encrypt hanya berjalan melalui port 80 saat penerbitan maupun pembaruan sertifikat. Kedua, pengunjung yang mengetik alamat tanpa https tetap mendarat di port 80 terlebih dahulu agar Caddy dapat mengalihkan mereka otomatis ke HTTPS di port 443."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bagaimana Caddy memperbarui sertifikat TLS secara otomatis dan kapan pembaruan dimulai?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Caddy mengelola pembaruan sertifikat langsung di dalam layanan caddy.service tanpa cron atau timer Certbot terpisah. Dengan rasio bawaan renewal_window_ratio 0.3333, Caddy mulai memperbarui sertifikat 90 hari saat sisa masa berlaku 30 hari atau kurang, atau mengikuti jadwal ACME Renewal Information dari otoritas sertifikat, tanpa memutus koneksi aktif."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bagaimana cara menghindari batas permintaan (rate limit) Let's Encrypt saat belajar atau uji coba?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Let's Encrypt menerapkan batas permintaan produksi, seperti 5 sertifikat per set identifier persis sama per 7 hari dan 5 kegagalan otorisasi per identifier per jam per 5 Agt 2026. Saat uji coba berulang, arahkan opsi global acme_ca ke endpoint staging Let's Encrypt dulu, lalu hapus baris tersebut setelah konfigurasi siap."
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body>
+<div lang="en" data-language="en" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="../../../" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="../../../#impact">Impact</a><a href="../../../#experience">Experience</a><a href="../../../#work">Work</a><a href="../../../blog/" aria-current="page">Blog</a><a href="../../../#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="./" data-l="id" hreflang="id" aria-current="false">ID</a><a href="../en/" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../../">Home</a><span aria-hidden="true">/</span><a href="../../../blog/">Blog</a><span aria-hidden="true">/</span><span>Security & Infrastructure</span></nav>
+      <p class="kicker">Beginner AI & Builder Tips · #4</p>
+      <h1>Connect Your Domain and Enable HTTPS on a VPS</h1>
+      <p class="lead">Connect a domain to your Ubuntu 24.04 VPS with Caddy automatic HTTPS: point DNS A/AAAA records, open UFW ports 80/443, proxy 127.0.0.1:3000, verify TLS.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="../../../">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">Dec 8, 2026</time><span class="dot">·</span><span>11 min read</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../2026-12-08-a4-hero-a-v1.png" width="1672" height="941" alt="A glowing green bridge with a glass padlock at its center connects a miniature globe to a cream server tower." fetchpriority="high" /><figcaption>AI-generated illustration.</figcaption></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">0. Confirm your A2 app is ready for a proxy</a></li><li><a href="#en-s2">1. Point your domain DNS records to the VPS IP</a></li><li><a href="#en-s3">2. Open ports 80 and 443 in the UFW firewall</a></li><li><a href="#en-s4">3. Install Caddy from the official stable repository</a></li><li><a href="#en-s5">4. Configure the reverse proxy and automatic HTTPS</a></li><li><a href="#en-s6">5. Verify HTTPS and automatic renewal readiness</a></li><li><a href="#en-s7">Final checklist</a></li><li><a href="#en-s8">Limits of these findings</a></li><li><a href="#en-s9">Sources and review date</a></li><li><a href="#en-s10">Frequently asked questions</a></li></ol></details>
+  <article class="prose">
+    <div class="quick"><h2>Quick summary</h2><ol><li><span>Keep the backend on <code>127.0.0.1:3000</code>; do not expose port <code>3000</code>.</span></li><li><span>Point the DNS A record to the VPS IPv4; add AAAA only with working IPv6.</span></li><li><span>Allow TCP <code>80</code> and <code>443</code> in UFW and the provider firewall.</span></li><li><span>Install Caddy from its official stable repository.</span></li><li><span>Configure the domain and proxy, then validate before reloading.</span></li><li><span>Check redirects, an application GET, certificate trust, and renewal readiness.</span></li></ol></div>
+    <p>Your A2 app runs on <code>127.0.0.1:3000</code>, with secrets handled through A3. Now you will add a domain and Caddy as the public HTTPS entry point while keeping the application port local.</p>
+<h2 id="en-s1">0. Confirm your A2 app is ready for a proxy</h2>
+<p>Check the A2 service before adding a proxy. Caddy receives public connections and forwards them to <code>127.0.0.1:3000</code>; the app does not need a public listening port.</p>
+<p><em>Commands not yet tested on a real VPS; checked against official docs as of 8 Dec 2026.</em></p>
+<h3>0.1 — Check the backend and network</h3>
+<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<pre><code># Confirm the A2 app service is active and listening only on loopback 127.0.0.1:3000
+systemctl is-active app.service
+curl -fsS http://127.0.0.1:3000 | head -n 5
+ss -tlnp | grep 3000 || true
+
+# List server network interfaces to confirm your public IPv4 (and IPv6 if present)
+ip -br addr</code></pre>
+<p><strong>Success check:</strong> Expect <code>active</code>, an app response, and a listener on <code>127.0.0.1:3000</code>. Empty <code>ss</code> output is not a pass even though <code>|| true</code> masks failure. If the backend fails, return to A2. Use <code>ip -br addr</code> to inspect interfaces and confirm the public address in the provider dashboard.</p>
+<h2 id="en-s2">1. Point your domain DNS records to the VPS IP</h2>
+<p>The certificate authority must find the right server through public DNS. Use a domain you control and your VPS public address from the provider dashboard.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Type</th><th>Name</th><th>Example value</th><th>Requirement</th></tr></thead><tbody><tr><td>A</td><td><code>example.com</code></td><td><code>203.0.113.10</code></td><td>Replace with the VPS IPv4</td></tr><tr><td>AAAA</td><td><code>example.com</code></td><td><code>2001:db8::10</code></td><td>Optional; IPv6 and public ports must work</td></tr><tr><td>CNAME</td><td><code>www.example.com</code></td><td><code>example.com</code></td><td>Optional; for the www redirect</td></tr></tbody></table></div>
+<h3>1.1 — Check DNS resolution</h3>
+<p class="where"><strong>Local computer — your local account</strong></p>
+<pre><code># Check DNS resolution for example.com (replace with your real domain)
+getent ahosts example.com
+
+# Optional: query A and AAAA records explicitly if dig is installed
+dig +short A example.com
+dig +short AAAA example.com</code></pre>
+<p><strong>Success check:</strong> The A result should match the VPS IPv4. Empty AAAA output is normal without IPv6. If the old address remains, allow for its TTL and check again. The optional <code>dig</code> checks require that tool to be installed.</p>
+<h2 id="en-s3">2. Open ports 80 and 443 in the UFW firewall</h2>
+<p>HTTP-01 uses port <code>80</code>; HTTPS and TLS-ALPN-01 use port <code>443</code>. Preserve SSH access from A1 and allow these two ports, including in the provider network firewall if present. Keep port <code>3000</code> closed.</p>
+<h3>2.1 — Allow HTTP and HTTPS</h3>
+<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<pre><code># Allow HTTP (port 80) for ACME HTTP-01 validation and HTTP-to-HTTPS redirects
+sudo ufw allow 80/tcp
+
+# Allow HTTPS (port 443) for encrypted traffic and ACME TLS-ALPN-01
+sudo ufw allow 443/tcp
+
+# Verify active firewall rules (SSH, 80/tcp, and 443/tcp only; port 3000 stays closed)
+sudo ufw status verbose</code></pre>
+<p><strong>Success check:</strong> Expect active UFW rules allowing SSH, <code>80/tcp</code>, and <code>443/tcp</code>, with no rule exposing <code>3000</code>. If public access fails, also check the provider firewall and any published IPv6 address.</p>
+<figure class="inline-fig"><img src="../2026-12-08-a4-isi-1-dns-ufw-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A signpost directs paths from a globe to two open green shield-shaped gates, while a small amber door stays locked." /><figcaption>AI-generated illustration.</figcaption></figure>
+<h2 id="en-s4">3. Install Caddy from the official stable repository</h2>
+<p>Caddy keeps proxy configuration short and manages HTTPS within its service. This guide uses the official stable Caddy repository. Ubuntu 24.04 package records still show the <code>2.6.2</code> series as of 21 Jul 2025 (S13); do not assume the distribution package matches the stable Caddy repository.</p>
+<h3>3.1 — Install the package and check the service</h3>
+<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<pre><code># Install prerequisites for adding Caddy's official apt repository
+sudo apt update
+sudo apt install --yes debian-keyring debian-archive-keyring apt-transport-https curl
+
+# Add Caddy's official GPG key and stable Debian/Ubuntu repository
+curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | sudo gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' | sudo tee /etc/apt/sources.list.d/caddy-stable.list
+sudo chmod o+r /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+sudo chmod o+r /etc/apt/sources.list.d/caddy-stable.list
+
+# Install Caddy and verify its version and systemd service
+sudo apt update
+sudo apt install --yes caddy
+caddy version
+systemctl is-active caddy</code></pre>
+<p><strong>Success check:</strong> Expect the installed Caddy version and an <code>active</code> service. The official package sets up the <code>caddy</code> account and systemd service. Resolve repository or startup errors before continuing.</p>
+<h3>3.2 — Brief alternative: Nginx + Certbot</h3>
+<p>If your team already uses Nginx, that remains a suitable route with a separate proxy configuration and Certbot. EFF and Ubuntu document snap installation, Nginx certificate setup, the renewal timer, and a dry-run test (S8, S16). Choose one public-facing server; this section is not an instruction to run both together.</p>
+<h2 id="en-s5">4. Configure the reverse proxy and automatic HTTPS</h2>
+<p>Put the domain name in the Caddyfile to activate automatic HTTPS. Caddy forwards standard proxy headers to the application. Finish DNS and firewall setup before requesting a certificate.</p>
+<h3>4.1 — Back up and edit the Caddyfile</h3>
+<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<pre><code># Back up the default Caddyfile before replacing its contents
+sudo cp /etc/caddy/Caddyfile /etc/caddy/Caddyfile.bak
+sudo nano /etc/caddy/Caddyfile</code></pre>
+<p><strong>Success check:</strong> A <code>.bak</code> copy exists before editing. If the file already configures other sites, review it first to avoid overwriting them accidentally.</p>
+<h3>4.2 — Write the main configuration</h3>
+<p class="where"><strong>VPS configuration /etc/caddy/Caddyfile — not a shell command</strong></p>
+<pre><code># Global ACME contact email for certificate notices
+{
+	email you@example.com
+}
+
+# Reverse proxy public HTTPS traffic to the A2 app on 127.0.0.1:3000
+example.com {
+	reverse_proxy 127.0.0.1:3000
+}</code></pre>
+<p><strong>Success check:</strong> Replace <code>example.com</code> and <code>you@example.com</code> with your domain and email. Do not prefix the site name with <code>http://</code>, which disables automatic HTTPS. This is configuration, not a shell command; validate it and test HTTPS below.</p>
+<h3>4.3 — Add a www redirect if needed</h3>
+<p class="where"><strong>VPS configuration /etc/caddy/Caddyfile — not a shell command</strong></p>
+<pre><code># Optional: redirect www to the apex domain (enable only if www DNS record exists)
+www.example.com {
+	redir https://example.com{uri} permanent
+}</code></pre>
+<p><strong>Success check:</strong> Add this block only after DNS for <code>www.example.com</code> points correctly. It redirects www to the apex domain; distinguish this explicit redirect from the automatic HTTP-to-HTTPS redirect.</p>
+<h3>4.4 — Validate and reload</h3>
+<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<pre><code># Format and validate the Caddyfile before reloading the live service
+sudo caddy fmt --overwrite /etc/caddy/Caddyfile
+sudo caddy validate --config /etc/caddy/Caddyfile
+
+# Reload Caddy gracefully without dropping active connections
+sudo systemctl reload caddy
+sudo systemctl status caddy --no-pager</code></pre>
+<p><strong>Success check:</strong> Expect <code>Valid configuration</code> and <code>active (running)</code>. If validation fails, fix the error before reloading. Caddy retains the running configuration if a new configuration cannot be loaded.</p>
+<p>For repeated experiments, the documentation recommends the ACME staging endpoint to avoid exhausting production limits (S11). Browsers do not trust staging certificates. Configure the global <code>acme_ca</code> option as documented, then remove the staging setting and reload before production checks.</p>
+<figure class="inline-fig"><img src="../2026-12-08-a4-isi-2-caddy-proxy-https-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A glowing line connects a capsule containing a padlock to a cream app cube through a green-and-cream gateway." /><figcaption>AI-generated illustration.</figcaption></figure>
+<h2 id="en-s6">5. Verify HTTPS and automatic renewal readiness</h2>
+<p>Test from your local computer so requests pass through public DNS and the public entry point. Check redirects, application responses, certificate trust, and renewal readiness separately.</p>
+<h3>5.1 — Test redirects and the application response</h3>
+<p class="where"><strong>Local computer — your local account</strong></p>
+<pre><code># Confirm HTTP (port 80) redirects automatically to HTTPS (308 Permanent Redirect)
+curl -I http://example.com
+
+# Confirm HTTPS (port 443) returns a valid response from the app
+curl -I https://example.com
+
+# Follow the redirect end-to-end and inspect the first lines of the app response
+curl -fsSL http://example.com | head -n 5</code></pre>
+<p><strong>Success check:</strong> HTTP should redirect to HTTPS with <code>308</code> and a Location header. The final GET should return the application JSON. A2 compatibility note: its Python example implements GET only, so an HTTPS HEAD request through <code>curl -I</code> can return <code>501</code> instead of <code>200</code> even when the proxy works. Use the GET result to check the app. For <code>502</code>, inspect the local backend and port.</p>
+<h3>5.2 — Inspect the TLS certificate</h3>
+<p class="where"><strong>Local computer — your local account</strong></p>
+<pre><code># Inspect TLS version, certificate issuer, validity window, and trust verification
+curl -Iv https://example.com 2&gt;&amp;1 | grep -E "SSL connection using|subject:|start date:|expire date:|issuer:|SSL certificate verify"</code></pre>
+<p><strong>Success check:</strong> Inspect the TLS version, public issuer, validity dates, and trust verification without <code>-k</code>. Output varies with the curl/TLS build; empty filtered output proves neither success nor failure. Certificate profiles vary, so inspect the actual dates.</p>
+<h3>5.3 — Check logs and persistent storage</h3>
+<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<pre><code># Confirm Caddy starts automatically on reboot and review recent ACME logs
+systemctl is-enabled caddy
+sudo journalctl -u caddy -n 40 --no-pager
+
+# Confirm managed certificates are stored in Caddy's persistent data directory
+sudo ls -la /var/lib/caddy/.local/share/caddy/certificates/</code></pre>
+<p><strong>Success check:</strong> Expect <code>enabled</code>, successful issuance logs without recurring ACME errors, and certificates in persistent storage. Caddy manages renewal within its daemon without a separate Certbot timer. These checks establish readiness, not proof that a real renewal cycle has completed.</p>
+<figure class="inline-fig"><img src="../2026-12-08-a4-isi-3-cek-tls-renew-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Two circular arrows surround a certificate seal with a green check mark, with a glowing green indicator above it." /><figcaption>AI-generated illustration.</figcaption></figure>
+<h2 id="en-s7">Final checklist</h2>
+<ul><li>☐ DNS A matches the VPS IPv4; AAAA is configured only with working IPv6.</li><li>☐ UFW and provider rules allow SSH, TCP <code>80</code>, and TCP <code>443</code>; port <code>3000</code> is not exposed.</li><li>☐ The backend remains on <code>127.0.0.1:3000</code>; Caddy is active and enabled.</li><li>☐ HTTP redirects to HTTPS with <code>308</code>.</li><li>☐ The application GET succeeds and certificate trust passes without <code>-k</code>.</li><li>☐ Persistent certificate data exists and logs show no recurring ACME errors.</li></ul>
+<h2 id="en-s8">Limits of these findings</h2>
+<p>Commands not yet tested on a real VPS; checked against official docs as of 8 Dec 2026. Success checks describe results you must verify, not a completed live deployment.</p>
+<p>Ubuntu Packages pages and some Nginx documentation could not be read during research. Package checks used official Ubuntu changelogs, Ubuntu Server Documentation, and nginx.org instead.</p>
+<p>UFW is not the only network layer. Provider firewalls, incorrect IPv6, or a CDN can affect reachability and ACME validation. This guide covers one VPS rather than a multi-server or load-balancer design.</p>
+<p>Wildcard certificates require DNS-01 and additional configuration; this route uses specific domain names. Renewal readiness does not prove a renewal has occurred. Certificate profiles, renewal schedules, and rate limits change quickly; check official sources.</p>
+<p>HTTPS does not turn the A2 <code>http.server</code> example into a production application server. The A2 example’s limits still apply.</p>
+<h2 id="en-s9">Sources and review date</h2>
+<p>All official sources below were checked on 8 Dec 2026; missing publication dates are not inferred.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Source</th><th>Publication/update date</th><th>Review date</th></tr></thead><tbody><tr><td>S1 — Caddy Documentation — Install (Debian, Ubuntu, Raspbian) — <a href="https://caddyserver.com/docs/install" rel="noopener">S1</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S2 — Caddy Documentation — Automatic HTTPS — <a href="https://caddyserver.com/docs/automatic-https" rel="noopener">S2</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S3 — Caddy Documentation — Reverse proxy quick-start — <a href="https://caddyserver.com/docs/quick-starts/reverse-proxy" rel="noopener">S3</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S4 — Caddy Documentation — Keep Caddy Running (Linux Service) — <a href="https://caddyserver.com/docs/running" rel="noopener">S4</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S5 — Caddy Documentation — Global options (<code>email</code>, <code>acme_ca</code>, <code>renewal_window_ratio</code>) — <a href="https://caddyserver.com/docs/caddyfile/options" rel="noopener">S5</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S6 — Caddy Documentation — <code>reverse_proxy</code> directive &amp; Command Line (<code>caddy validate</code>, <code>caddy fmt</code>) — <a href="https://caddyserver.com/docs/caddyfile/directives/reverse_proxy" rel="noopener">S6.1</a> · <a href="https://caddyserver.com/docs/command-line" rel="noopener">S6.2</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S7 — Caddy Documentation — <code>redir</code> directive &amp; Caddyfile Concepts — <a href="https://caddyserver.com/docs/caddyfile/directives/redir" rel="noopener">S7.1</a> · <a href="https://caddyserver.com/docs/caddyfile/concepts" rel="noopener">S7.2</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S8 — Ubuntu Server Documentation — Firewall (UFW) &amp; Obtain TLS certificates — <a href="https://documentation.ubuntu.com/server/how-to/security/firewalls/" rel="noopener">S8.1</a> · <a href="https://documentation.ubuntu.com/server/how-to/security/obtain-tls-certificates/" rel="noopener">S8.2</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S9 — Let's Encrypt Documentation — How It Works &amp; Challenge Types — <a href="https://letsencrypt.org/how-it-works/" rel="noopener">S9.1</a> · <a href="https://letsencrypt.org/docs/challenge-types/" rel="noopener">S9.2</a></td><td>How It Works: 2 Aug 2025; Challenge Types: 12 Feb 2026</td><td>8 Dec 2026</td></tr><tr><td>S10 — Let's Encrypt Documentation — Profiles &amp; FAQ — <a href="https://letsencrypt.org/docs/profiles/" rel="noopener">S10.1</a> · <a href="https://letsencrypt.org/docs/faq/" rel="noopener">S10.2</a></td><td>Profiles: 4 Oct 2026; FAQ: 28 Apr 2025</td><td>8 Dec 2026</td></tr><tr><td>S11 — Let's Encrypt Documentation — Rate Limits &amp; Staging Environment — <a href="https://letsencrypt.org/docs/rate-limits/" rel="noopener">S11.1</a> · <a href="https://letsencrypt.org/docs/staging-environment/" rel="noopener">S11.2</a></td><td>Rate Limits: 5 Aug 2026; Staging: 10 Apr 2026</td><td>8 Dec 2026</td></tr><tr><td>S12 — RFC Editor — RFC 2606, RFC 5737, RFC 3849 — <a href="https://www.rfc-editor.org/rfc/rfc2606" rel="noopener">S12.1</a> · <a href="https://www.rfc-editor.org/rfc/rfc5737" rel="noopener">S12.2</a> · <a href="https://www.rfc-editor.org/rfc/rfc3849" rel="noopener">S12.3</a></td><td>RFC 2606: Jun 1999; RFC 5737: Jan 2010; RFC 3849: Jul 2004</td><td>8 Dec 2026</td></tr><tr><td>S13 — Ubuntu Changelogs (official) — Package listing <code>caddy</code> (<code>universe</code>) — <a href="https://changelogs.ubuntu.com/changelogs/pool/universe/c/caddy/" rel="noopener">S13</a></td><td>Latest 24.04 branch <code>caddy_2.6.2-6ubuntu0.24.04.3/</code> dated 21 Jul 2025</td><td>8 Dec 2026</td></tr><tr><td>S14 — Ubuntu Changelogs (official) — Package listing <code>nginx</code> (<code>main</code>) — <a href="https://changelogs.ubuntu.com/changelogs/pool/main/n/nginx/" rel="noopener">S14</a></td><td>Latest 24.04 branch <code>nginx_1.24.0-2ubuntu7.21/</code> dated 20 Nov 2026</td><td>8 Dec 2026</td></tr><tr><td>S15 — Ubuntu Changelogs (official) — Package listing <code>python-certbot</code> (<code>universe</code>) — <a href="https://changelogs.ubuntu.com/changelogs/pool/universe/p/python-certbot/" rel="noopener">S15</a></td><td>24.04 branch <code>python-certbot_2.9.0-1/</code> (15 Feb 2024); <code>2.9.0-1.1/</code> (24 Jul 2024)</td><td>8 Dec 2026</td></tr><tr><td>S16 — EFF Certbot Instructions (Nginx on Linux/snap) — <a href="https://certbot.eff.org/instructions?ws=nginx&amp;os=snap" rel="noopener">S16</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S17 — Nginx Official Docs (<code>ngx_http_proxy_module</code>), <code>curl</code> Manpage, <code>getent(1)</code> — <a href="https://nginx.org/en/docs/http/ngx_http_proxy_module.html" rel="noopener">S17.1</a> · <a href="https://curl.se/docs/manpage.html" rel="noopener">S17.2</a> · <a href="https://man7.org/linux/man-pages/man1/getent.1.html" rel="noopener">S17.3</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr></tbody></table></div>
+<h2 id="en-s10">Frequently asked questions</h2>
+<div class="faq-list"><details class="faq-item"><summary>Why does this guide choose Caddy over Nginx and Certbot as the primary path?</summary><p>Caddy is friendlier for beginners on Ubuntu 24.04 because a reverse proxy takes just a few lines in the Caddyfile. It automatically obtains ACME certificates, redirects HTTP to HTTPS with status 308, and renews certificates in the background without installing Certbot or a separate timer. Nginx with Certbot remains a solid alternative.</p></details>
+<details class="faq-item"><summary>Why must port 80 stay open in UFW when the site already uses HTTPS on port 443?</summary><p>Port 80 remains necessary for two practical reasons. First, the Let's Encrypt HTTP-01 domain validation challenge only runs over port 80 during both issuance and renewal. Second, visitors who type a bare domain arrive on port 80 first, allowing Caddy to automatically redirect their request to HTTPS on port 443.</p></details>
+<details class="faq-item"><summary>How does Caddy renew TLS certificates automatically and when does renewal start?</summary><p>Caddy manages certificate renewal inside the caddy.service daemon without a separate cron job or Certbot timer. Using its default renewal_window_ratio of 0.3333, Caddy begins renewing a 90-day certificate when 30 days or less remain, or follows the issuer's ACME Renewal Information window, without dropping active user connections.</p></details>
+<details class="faq-item"><summary>How do I avoid hitting Let's Encrypt rate limits while testing or troubleshooting?</summary><p>Let's Encrypt enforces production limits, including 5 certificates per exact set of identifiers every 7 days and 5 authorization failures per identifier per hour as of August 5, 2026. During repeated tests, point Caddy's global acme_ca option to the Let's Encrypt staging endpoint first, then remove it before going live.</p></details></div>
+<p>This changes quickly; check official sources for your installed version.</p>
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Continue to A5: coming soon</h2><p>Once DNS, HTTPS, and the application response pass their checks, continue to A5 to back up the app and VPS configuration, then test recovery.</p></div><a class="btn btn-lime" href="#en-s7">Review the checklist</a></div>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Checklist</p><h3>HTTPS up and running?</h3><p>Match your result against the 6-item final checklist before moving on to A5.</p><a class="btn btn-lime btn-block" href="#en-s7">Open the checklist</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>Beginner AI & Builder Tips</h3><p>This is part 4. Part 1 is live and parts 2–3 are in preview; the next parts are in progress.</p><a class="more" href="../../../blog/">See all articles →</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../../preview/deploy-app-on-vps-with-systemd/" tabindex="-1" aria-hidden="true"><img src="../../../preview/deploy-app-on-vps-with-systemd/2026-12-08-a2-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="../../../preview/deploy-app-on-vps-with-systemd/">Deploy Your First App on a VPS with systemd</a></h3><p><a class="more" href="../../../preview/deploy-app-on-vps-with-systemd/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../../preview/store-secrets-and-api-keys-safely-vps/" tabindex="-1" aria-hidden="true"><img src="../../../preview/store-secrets-and-api-keys-safely-vps/2026-12-08-a3-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="../../../preview/store-secrets-and-api-keys-safely-vps/">Store Secrets and API Keys Safely on a VPS</a></h3><p><a class="more" href="../../../preview/store-secrets-and-api-keys-safely-vps/">Read article →</a></p></div></article><article class="card soon"><div class="soon-media"><span>Coming soon</span></div><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3>Back Up Your VPS App and Test Recovery</h3><p>In progress. Not published yet.</p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Preview · not indexed</span></div></footer>
+</div>
+<div lang="id" data-language="id">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="../../../" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="../../../#impact">Dampak</a><a href="../../../#experience">Pengalaman</a><a href="../../../#work">Karya</a><a href="../../../blog/" aria-current="page">Blog</a><a href="../../../#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="./" data-l="id" hreflang="id" aria-current="true">ID</a><a href="../en/" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../../">Beranda</a><span aria-hidden="true">/</span><a href="../../../blog/">Blog</a><span aria-hidden="true">/</span><span>Keamanan & Infrastruktur</span></nav>
+      <p class="kicker">Seri Tips Pemula AI & Builder · #4</p>
+      <h1>Hubungkan Domain dan Aktifkan HTTPS di VPS</h1>
+      <p class="lead">Hubungkan domain ke VPS Ubuntu 24.04 dan aktifkan HTTPS otomatis lewat Caddy reverse proxy: atur DNS A/AAAA, buka UFW 80/443, redirect 308, dan cek TLS.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="../../../">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">8 Des 2026</time><span class="dot">·</span><span>10 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../2026-12-08-a4-hero-a-v1.png" width="1672" height="941" alt="Jembatan hijau bercahaya dengan gembok kaca di tengah menghubungkan bola dunia mini ke menara server krem." fetchpriority="high" /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">0. Pastikan aplikasi A2 siap menerima proxy</a></li><li><a href="#id-s2">1. Arahkan catatan DNS domain ke IP VPS</a></li><li><a href="#id-s3">2. Buka port 80 dan 443 di firewall UFW</a></li><li><a href="#id-s4">3. Pasang Caddy dari repositori stabil resmi</a></li><li><a href="#id-s5">4. Konfigurasi reverse proxy dan HTTPS otomatis</a></li><li><a href="#id-s6">5. Verifikasi HTTPS dan kesiapan pembaruan otomatis</a></li><li><a href="#id-s7">Daftar periksa akhir</a></li><li><a href="#id-s8">Batas dari temuan ini</a></li><li><a href="#id-s9">Sumber dan tanggal tinjauan</a></li><li><a href="#id-s10">Tanya jawab</a></li></ol></details>
+  <article class="prose">
+    <div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Pertahankan backend di <code>127.0.0.1:3000</code>; jangan buka port <code>3000</code>.</span></li><li><span>Arahkan DNS A ke IPv4 VPS; pasang AAAA hanya jika IPv6 berfungsi.</span></li><li><span>Buka TCP <code>80</code> dan <code>443</code> di UFW serta firewall penyedia.</span></li><li><span>Pasang Caddy dari repositori stabil resminya.</span></li><li><span>Tulis domain dan reverse proxy, lalu validasi sebelum reload.</span></li><li><span>Periksa redirect, GET aplikasi, sertifikat tepercaya, dan kesiapan pembaruan.</span></li></ol></div>
+    <p>Aplikasi A2 sudah berjalan di <code>127.0.0.1:3000</code>, dan secret sudah dipisahkan lewat A3. Sekarang kamu menambahkan domain dan Caddy sebagai pintu masuk HTTPS publik, sambil mempertahankan port aplikasi hanya untuk akses lokal.</p>
+<h2 id="id-s1">0. Pastikan aplikasi A2 siap menerima proxy</h2>
+<p>Pastikan layanan dari A2 berjalan sebelum menambah proxy. Caddy menerima koneksi publik dan meneruskannya ke <code>127.0.0.1:3000</code>; aplikasi tidak perlu membuka port langsung ke internet.</p>
+<p><em>Perintah belum diuji di VPS sungguhan; diverifikasi ke dokumentasi resmi per 8 Des 2026.</em></p>
+<h3>0.1 — Cek backend dan jaringan</h3>
+<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<pre><code># Confirm the A2 app service is active and listening only on loopback 127.0.0.1:3000
+systemctl is-active app.service
+curl -fsS http://127.0.0.1:3000 | head -n 5
+ss -tlnp | grep 3000 || true
+
+# List server network interfaces to confirm your public IPv4 (and IPv6 if present)
+ip -br addr</code></pre>
+<p><strong>Tanda berhasil:</strong> Harapkan <code>active</code>, respons aplikasi, dan listener <code>127.0.0.1:3000</code>. Baris kosong dari <code>ss</code> bukan hasil lolos meskipun <code>|| true</code> membuat perintah berhasil. Jika backend gagal, kembali ke pemeriksaan A2. <code>ip -br addr</code> membantu memeriksa antarmuka; cocokkan IP publik dengan panel penyedia.</p>
+<h2 id="id-s2">1. Arahkan catatan DNS domain ke IP VPS</h2>
+<p>Otoritas sertifikat perlu menemukan server yang benar lewat DNS publik. Gunakan domain yang kamu kelola dan alamat publik VPS dari panel penyedia.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tipe</th><th>Nama</th><th>Nilai contoh</th><th>Syarat</th></tr></thead><tbody><tr><td>A</td><td><code>example.com</code></td><td><code>203.0.113.10</code></td><td>Ganti dengan IPv4 VPS</td></tr><tr><td>AAAA</td><td><code>example.com</code></td><td><code>2001:db8::10</code></td><td>Opsional; IPv6 dan port publik harus bekerja</td></tr><tr><td>CNAME</td><td><code>www.example.com</code></td><td><code>example.com</code></td><td>Opsional; untuk redirect www</td></tr></tbody></table></div>
+<h3>1.1 — Periksa resolusi DNS</h3>
+<p class="where"><strong>Komputer lokal — akun lokal kamu</strong></p>
+<pre><code># Check DNS resolution for example.com (replace with your real domain)
+getent ahosts example.com
+
+# Optional: query A and AAAA records explicitly if dig is installed
+dig +short A example.com
+dig +short AAAA example.com</code></pre>
+<p><strong>Tanda berhasil:</strong> Hasil A harus cocok dengan IPv4 VPS. AAAA kosong normal jika IPv6 tidak dipasang. Jika alamat masih lama, tunggu sesuai TTL lalu periksa lagi. <code>dig</code> bersifat opsional dan memerlukan pemasangan tersendiri jika belum tersedia.</p>
+<h2 id="id-s3">2. Buka port 80 dan 443 di firewall UFW</h2>
+<p>HTTP-01 memakai port <code>80</code>; HTTPS dan TLS-ALPN-01 memakai port <code>443</code>. Pertahankan akses SSH dari A1 dan buka kedua port ini, termasuk di firewall jaringan penyedia jika ada. Port <code>3000</code> tetap tertutup.</p>
+<h3>2.1 — Izinkan HTTP dan HTTPS</h3>
+<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<pre><code># Allow HTTP (port 80) for ACME HTTP-01 validation and HTTP-to-HTTPS redirects
+sudo ufw allow 80/tcp
+
+# Allow HTTPS (port 443) for encrypted traffic and ACME TLS-ALPN-01
+sudo ufw allow 443/tcp
+
+# Verify active firewall rules (SSH, 80/tcp, and 443/tcp only; port 3000 stays closed)
+sudo ufw status verbose</code></pre>
+<p><strong>Tanda berhasil:</strong> Harapkan UFW <code>active</code>, izin SSH, <code>80/tcp</code>, dan <code>443/tcp</code>, tanpa aturan yang membuka <code>3000</code>. Jika akses publik gagal, periksa pula firewall penyedia dan alamat IPv6 yang dipublikasikan.</p>
+<figure class="inline-fig"><img src="../2026-12-08-a4-isi-1-dns-ufw-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Papan panah mengarahkan jalur dari bola dunia ke dua gerbang perisai hijau yang terbuka, sementara pintu kecil berwarna amber tetap terkunci." /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+<h2 id="id-s4">3. Pasang Caddy dari repositori stabil resmi</h2>
+<p>Caddy dipilih karena konfigurasi proxy ringkas dan pengelolaan HTTPS tersedia di dalam layanan. Panduan memakai repositori stabil resmi Caddy. Catatan paket Ubuntu 24.04 masih menunjukkan seri <code>2.6.2</code> per 21 Jul 2025 (S13); jangan menganggap paket bawaan sama dengan rilis stabil di repositori Caddy.</p>
+<h3>3.1 — Pasang paket dan cek layanan</h3>
+<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<pre><code># Install prerequisites for adding Caddy's official apt repository
+sudo apt update
+sudo apt install --yes debian-keyring debian-archive-keyring apt-transport-https curl
+
+# Add Caddy's official GPG key and stable Debian/Ubuntu repository
+curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | sudo gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' | sudo tee /etc/apt/sources.list.d/caddy-stable.list
+sudo chmod o+r /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+sudo chmod o+r /etc/apt/sources.list.d/caddy-stable.list
+
+# Install Caddy and verify its version and systemd service
+sudo apt update
+sudo apt install --yes caddy
+caddy version
+systemctl is-active caddy</code></pre>
+<p><strong>Tanda berhasil:</strong> Harapkan versi Caddy yang terpasang dan status <code>active</code>. Paket resmi menyiapkan akun <code>caddy</code> serta layanan systemd. Jika pemasangan atau startup gagal, baca error repositori atau layanan sebelum lanjut.</p>
+<h3>3.2 — Alternatif singkat: Nginx + Certbot</h3>
+<p>Jika tim sudah memakai Nginx, pertahankan jalur itu dengan konfigurasi proxy dan Certbot terpisah. Dokumentasi EFF serta Ubuntu menjelaskan pemasangan Certbot melalui snap, penerbitan untuk Nginx, timer pembaruan, dan pengujian dry-run (S8, S16). Pilih satu server untuk port publik; bagian ini bukan instruksi menjalankan keduanya sekaligus.</p>
+<h2 id="id-s5">4. Konfigurasi reverse proxy dan HTTPS otomatis</h2>
+<p>Tulis nama domain di Caddyfile agar HTTPS otomatis aktif. Caddy meneruskan header proxy standar ke aplikasi. Selesaikan DNS dan firewall sebelum meminta sertifikat.</p>
+<h3>4.1 — Cadangkan dan edit Caddyfile</h3>
+<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<pre><code># Back up the default Caddyfile before replacing its contents
+sudo cp /etc/caddy/Caddyfile /etc/caddy/Caddyfile.bak
+sudo nano /etc/caddy/Caddyfile</code></pre>
+<p><strong>Tanda berhasil:</strong> Salinan <code>.bak</code> tersedia sebelum pengeditan. Jika berkas sudah berisi konfigurasi situs lain, tinjau terlebih dahulu agar tidak menimpanya tanpa sengaja.</p>
+<h3>4.2 — Isi konfigurasi utama</h3>
+<p class="where"><strong>Konfigurasi /etc/caddy/Caddyfile di VPS — bukan perintah shell</strong></p>
+<pre><code># Global ACME contact email for certificate notices
+{
+	email you@example.com
+}
+
+# Reverse proxy public HTTPS traffic to the A2 app on 127.0.0.1:3000
+example.com {
+	reverse_proxy 127.0.0.1:3000
+}</code></pre>
+<p><strong>Tanda berhasil:</strong> Ganti <code>example.com</code> dan <code>you@example.com</code> dengan domain serta email milikmu. Jangan memberi awalan <code>http://</code> pada nama situs karena itu mematikan HTTPS otomatis. Blok ini adalah konfigurasi, bukan perintah shell; keberhasilannya diperiksa saat validasi dan pengujian HTTPS.</p>
+<h3>4.3 — Tambahkan redirect www jika diperlukan</h3>
+<p class="where"><strong>Konfigurasi /etc/caddy/Caddyfile di VPS — bukan perintah shell</strong></p>
+<pre><code># Optional: redirect www to the apex domain (enable only if www DNS record exists)
+www.example.com {
+	redir https://example.com{uri} permanent
+}</code></pre>
+<p><strong>Tanda berhasil:</strong> Tambahkan blok ini hanya jika DNS <code>www.example.com</code> sudah mengarah dengan benar. Ini redirect www ke domain utama; jangan menyamakan kode redirect eksplisit ini dengan redirect otomatis HTTP ke HTTPS.</p>
+<h3>4.4 — Validasi lalu muat ulang</h3>
+<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<pre><code># Format and validate the Caddyfile before reloading the live service
+sudo caddy fmt --overwrite /etc/caddy/Caddyfile
+sudo caddy validate --config /etc/caddy/Caddyfile
+
+# Reload Caddy gracefully without dropping active connections
+sudo systemctl reload caddy
+sudo systemctl status caddy --no-pager</code></pre>
+<p><strong>Tanda berhasil:</strong> Harapkan <code>Valid configuration</code> dan layanan <code>active (running)</code>. Jika validasi gagal, perbaiki error sebelum reload. Caddy mempertahankan konfigurasi berjalan ketika reload konfigurasi baru gagal.</p>
+<p>Untuk percobaan berulang, dokumentasi menyarankan endpoint staging ACME agar tidak menghabiskan batas produksi (S11). Sertifikat staging tidak dipercaya browser. Gunakan opsi global <code>acme_ca</code> sesuai dokumentasi, kemudian hapus pengaturan staging dan reload sebelum pemeriksaan produksi.</p>
+<figure class="inline-fig"><img src="../2026-12-08-a4-isi-2-caddy-proxy-https-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Jalur bercahaya menghubungkan kapsul bergembok ke kubus aplikasi krem melalui gerbang hijau-krem." /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+<h2 id="id-s6">5. Verifikasi HTTPS dan kesiapan pembaruan otomatis</h2>
+<p>Uji dari komputer lokal agar koneksi melewati DNS dan pintu masuk publik. Pisahkan pemeriksaan redirect, respons aplikasi, kepercayaan sertifikat, dan kesiapan pembaruan.</p>
+<h3>5.1 — Uji redirect dan respons aplikasi</h3>
+<p class="where"><strong>Komputer lokal — akun lokal kamu</strong></p>
+<pre><code># Confirm HTTP (port 80) redirects automatically to HTTPS (308 Permanent Redirect)
+curl -I http://example.com
+
+# Confirm HTTPS (port 443) returns a valid response from the app
+curl -I https://example.com
+
+# Follow the redirect end-to-end and inspect the first lines of the app response
+curl -fsSL http://example.com | head -n 5</code></pre>
+<p><strong>Tanda berhasil:</strong> HTTP harus beralih ke HTTPS dengan <code>308</code> dan header <code>Location</code>. GET terakhir harus mengembalikan JSON aplikasi. Catatan kesinambungan A2: contoh Python hanya mengimplementasikan GET; pemeriksaan HEAD lewat <code>curl -I</code> pada HTTPS dapat membalas <code>501</code>, bukan <code>200</code>, meskipun proxy bekerja. Gunakan hasil GET untuk memeriksa aplikasi. Jika muncul <code>502</code>, periksa backend lokal dan portnya.</p>
+<h3>5.2 — Periksa sertifikat TLS</h3>
+<p class="where"><strong>Komputer lokal — akun lokal kamu</strong></p>
+<pre><code># Inspect TLS version, certificate issuer, validity window, and trust verification
+curl -Iv https://example.com 2&gt;&amp;1 | grep -E "SSL connection using|subject:|start date:|expire date:|issuer:|SSL certificate verify"</code></pre>
+<p><strong>Tanda berhasil:</strong> Periksa versi TLS, penerbit publik, masa berlaku, dan verifikasi kepercayaan tanpa <code>-k</code>. Bentuk keluaran bergantung pada build curl/TLS; baris grep kosong bukan bukti sertifikat gagal atau berhasil. Profil sertifikat dapat berbeda, jadi baca tanggal sebenarnya.</p>
+<h3>5.3 — Periksa log dan penyimpanan persisten</h3>
+<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<pre><code># Confirm Caddy starts automatically on reboot and review recent ACME logs
+systemctl is-enabled caddy
+sudo journalctl -u caddy -n 40 --no-pager
+
+# Confirm managed certificates are stored in Caddy's persistent data directory
+sudo ls -la /var/lib/caddy/.local/share/caddy/certificates/</code></pre>
+<p><strong>Tanda berhasil:</strong> Harapkan <code>enabled</code>, log penerbitan berhasil tanpa galat ACME berulang, serta sertifikat pada direktori persisten. Caddy mengelola pembaruan di dalam daemon, tanpa timer Certbot terpisah. Ini memeriksa kesiapan; belum membuktikan satu siklus pembaruan nyata sudah terjadi.</p>
+<figure class="inline-fig"><img src="../2026-12-08-a4-isi-3-cek-tls-renew-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Segel sertifikat bertanda centang hijau dikelilingi dua panah melingkar, dengan lampu indikator hijau di atasnya." /><figcaption>Ilustrasi buatan AI.</figcaption></figure>
+<h2 id="id-s7">Daftar periksa akhir</h2>
+<ul><li>☐ DNS A cocok dengan IPv4 VPS; AAAA hanya dipasang jika IPv6 bekerja.</li><li>☐ UFW dan firewall penyedia mengizinkan SSH, TCP <code>80</code>, dan TCP <code>443</code>; port <code>3000</code> tidak dibuka.</li><li>☐ Backend tetap di <code>127.0.0.1:3000</code>, Caddy aktif dan enabled.</li><li>☐ HTTP beralih ke HTTPS dengan <code>308</code>.</li><li>☐ GET aplikasi berhasil dan kepercayaan sertifikat lulus tanpa <code>-k</code>.</li><li>☐ Data sertifikat persisten tersedia dan log bebas galat ACME berulang.</li></ul>
+<h2 id="id-s8">Batas dari temuan ini</h2>
+<p>Perintah belum diuji di VPS sungguhan; diverifikasi ke dokumentasi resmi per 8 Des 2026. Tanda berhasil adalah hasil yang perlu kamu periksa, bukan laporan deploy nyata.</p>
+<p>Halaman Ubuntu Packages dan sebagian dokumentasi Nginx tidak terbaca saat riset. Rujukan paket diganti dengan changelog resmi Ubuntu, Ubuntu Server Documentation, dan nginx.org.</p>
+<p>UFW bukan satu-satunya lapisan jaringan. Firewall penyedia, IPv6 yang keliru, atau CDN dapat mengubah akses dan validasi ACME. Panduan ini membahas satu VPS, bukan arsitektur multi-server atau load balancer.</p>
+<p>Sertifikat wildcard membutuhkan DNS-01 dan konfigurasi tambahan; jalur ini memakai domain spesifik. Kesiapan pembaruan bukan bukti pembaruan nyata sudah terjadi. Profil sertifikat, jadwal pembaruan, dan batas permintaan cepat berubah, cek sumber resmi.</p>
+<p>HTTPS juga tidak mengubah contoh <code>http.server</code> A2 menjadi server aplikasi produksi. Batas contoh A2 tetap berlaku.</p>
+<h2 id="id-s9">Sumber dan tanggal tinjauan</h2>
+<p>Semua sumber resmi di bawah diperiksa pada 8 Des 2026; tanggal terbit yang tidak tercantum tidak ditebak.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Sumber</th><th>Tanggal terbit/pembaruan</th><th>Tanggal pemeriksaan</th></tr></thead><tbody><tr><td>S1 — Caddy Documentation — Install (Debian, Ubuntu, Raspbian) — <a href="https://caddyserver.com/docs/install" rel="noopener">S1</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S2 — Caddy Documentation — Automatic HTTPS — <a href="https://caddyserver.com/docs/automatic-https" rel="noopener">S2</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S3 — Caddy Documentation — Reverse proxy quick-start — <a href="https://caddyserver.com/docs/quick-starts/reverse-proxy" rel="noopener">S3</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S4 — Caddy Documentation — Keep Caddy Running (Linux Service) — <a href="https://caddyserver.com/docs/running" rel="noopener">S4</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S5 — Caddy Documentation — Global options (<code>email</code>, <code>acme_ca</code>, <code>renewal_window_ratio</code>) — <a href="https://caddyserver.com/docs/caddyfile/options" rel="noopener">S5</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S6 — Caddy Documentation — <code>reverse_proxy</code> directive &amp; Command Line (<code>caddy validate</code>, <code>caddy fmt</code>) — <a href="https://caddyserver.com/docs/caddyfile/directives/reverse_proxy" rel="noopener">S6.1</a> · <a href="https://caddyserver.com/docs/command-line" rel="noopener">S6.2</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S7 — Caddy Documentation — <code>redir</code> directive &amp; Caddyfile Concepts — <a href="https://caddyserver.com/docs/caddyfile/directives/redir" rel="noopener">S7.1</a> · <a href="https://caddyserver.com/docs/caddyfile/concepts" rel="noopener">S7.2</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S8 — Ubuntu Server Documentation — Firewall (UFW) &amp; Obtain TLS certificates — <a href="https://documentation.ubuntu.com/server/how-to/security/firewalls/" rel="noopener">S8.1</a> · <a href="https://documentation.ubuntu.com/server/how-to/security/obtain-tls-certificates/" rel="noopener">S8.2</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S9 — Let's Encrypt Documentation — How It Works &amp; Challenge Types — <a href="https://letsencrypt.org/how-it-works/" rel="noopener">S9.1</a> · <a href="https://letsencrypt.org/docs/challenge-types/" rel="noopener">S9.2</a></td><td>How It Works: 2 Agt 2025; Challenge Types: 12 Feb 2026</td><td>8 Des 2026</td></tr><tr><td>S10 — Let's Encrypt Documentation — Profiles &amp; FAQ — <a href="https://letsencrypt.org/docs/profiles/" rel="noopener">S10.1</a> · <a href="https://letsencrypt.org/docs/faq/" rel="noopener">S10.2</a></td><td>Profiles: 4 Okt 2026; FAQ: 28 Apr 2025</td><td>8 Des 2026</td></tr><tr><td>S11 — Let's Encrypt Documentation — Rate Limits &amp; Staging Environment — <a href="https://letsencrypt.org/docs/rate-limits/" rel="noopener">S11.1</a> · <a href="https://letsencrypt.org/docs/staging-environment/" rel="noopener">S11.2</a></td><td>Rate Limits: 5 Agt 2026; Staging: 10 Apr 2026</td><td>8 Des 2026</td></tr><tr><td>S12 — RFC Editor — RFC 2606, RFC 5737, RFC 3849 — <a href="https://www.rfc-editor.org/rfc/rfc2606" rel="noopener">S12.1</a> · <a href="https://www.rfc-editor.org/rfc/rfc5737" rel="noopener">S12.2</a> · <a href="https://www.rfc-editor.org/rfc/rfc3849" rel="noopener">S12.3</a></td><td>RFC 2606: Jun 1999; RFC 5737: Jan 2010; RFC 3849: Jul 2004</td><td>8 Des 2026</td></tr><tr><td>S13 — Ubuntu Changelogs (resmi) — Daftar paket <code>caddy</code> (<code>universe</code>) — <a href="https://changelogs.ubuntu.com/changelogs/pool/universe/c/caddy/" rel="noopener">S13</a></td><td>Cabang 24.04 terakhir <code>caddy_2.6.2-6ubuntu0.24.04.3/</code> bertanggal 21 Jul 2025</td><td>8 Des 2026</td></tr><tr><td>S14 — Ubuntu Changelogs (resmi) — Daftar paket <code>nginx</code> (<code>main</code>) — <a href="https://changelogs.ubuntu.com/changelogs/pool/main/n/nginx/" rel="noopener">S14</a></td><td>Cabang 24.04 terakhir <code>nginx_1.24.0-2ubuntu7.21/</code> bertanggal 20 Nov 2026</td><td>8 Des 2026</td></tr><tr><td>S15 — Ubuntu Changelogs (resmi) — Daftar paket <code>python-certbot</code> (<code>universe</code>) — <a href="https://changelogs.ubuntu.com/changelogs/pool/universe/p/python-certbot/" rel="noopener">S15</a></td><td>Cabang 24.04 <code>python-certbot_2.9.0-1/</code> (15 Feb 2024) &amp; <code>2.9.0-1.1/</code> (24 Jul 2024)</td><td>8 Des 2026</td></tr><tr><td>S16 — EFF Certbot Instructions (Nginx on Linux/snap) — <a href="https://certbot.eff.org/instructions?ws=nginx&amp;os=snap" rel="noopener">S16</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S17 — Nginx Official Docs (<code>ngx_http_proxy_module</code>), <code>curl</code> Manpage, <code>getent(1)</code> — <a href="https://nginx.org/en/docs/http/ngx_http_proxy_module.html" rel="noopener">S17.1</a> · <a href="https://curl.se/docs/manpage.html" rel="noopener">S17.2</a> · <a href="https://man7.org/linux/man-pages/man1/getent.1.html" rel="noopener">S17.3</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr></tbody></table></div>
+<h2 id="id-s10">Tanya jawab</h2>
+<div class="faq-list"><details class="faq-item"><summary>Mengapa panduan ini memilih Caddy sebagai jalur utama dibanding Nginx dan Certbot?</summary><p>Caddy lebih ramah pemula di Ubuntu 24.04 karena konfigurasi reverse proxy cukup beberapa baris di Caddyfile. Caddy otomatis menerbitkan sertifikat ACME, mengalihkan HTTP ke HTTPS dengan kode 308, dan memperbarui sertifikat di latar belakang tanpa memasang Certbot atau timer terpisah. Nginx dan Certbot tetap cocok sebagai alternatif jika tim sudah terbiasa.</p></details>
+<details class="faq-item"><summary>Mengapa port 80 harus tetap dibuka di UFW jika situs sudah memakai HTTPS di port 443?</summary><p>Port 80 tetap diperlukan untuk dua hal penting. Pertama, tantangan validasi domain HTTP-01 dari Let's Encrypt hanya berjalan melalui port 80 saat penerbitan maupun pembaruan sertifikat. Kedua, pengunjung yang mengetik alamat tanpa https tetap mendarat di port 80 terlebih dahulu agar Caddy dapat mengalihkan mereka otomatis ke HTTPS di port 443.</p></details>
+<details class="faq-item"><summary>Bagaimana Caddy memperbarui sertifikat TLS secara otomatis dan kapan pembaruan dimulai?</summary><p>Caddy mengelola pembaruan sertifikat langsung di dalam layanan caddy.service tanpa cron atau timer Certbot terpisah. Dengan rasio bawaan renewal_window_ratio 0.3333, Caddy mulai memperbarui sertifikat 90 hari saat sisa masa berlaku 30 hari atau kurang, atau mengikuti jadwal ACME Renewal Information dari otoritas sertifikat, tanpa memutus koneksi aktif.</p></details>
+<details class="faq-item"><summary>Bagaimana cara menghindari batas permintaan (rate limit) Let's Encrypt saat belajar atau uji coba?</summary><p>Let's Encrypt menerapkan batas permintaan produksi, seperti 5 sertifikat per set identifier persis sama per 7 hari dan 5 kegagalan otorisasi per identifier per jam per 5 Agt 2026. Saat uji coba berulang, arahkan opsi global acme_ca ke endpoint staging Let's Encrypt dulu, lalu hapus baris tersebut setelah konfigurasi siap.</p></details></div>
+<p>Informasi ini cepat berubah; cek sumber resmi untuk versi yang terpasang.</p>
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke A5: segera hadir</h2><p>Setelah DNS, HTTPS, dan respons aplikasi lolos pemeriksaan, lanjutkan ke A5 untuk mencadangkan aplikasi serta konfigurasi VPS dan menguji pemulihannya.</p></div><a class="btn btn-lime" href="#id-s7">Cek daftar periksa</a></div>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Checklist</p><h3>HTTPS sudah aktif?</h3><p>Cocokkan hasilmu dengan daftar periksa akhir 6 butir sebelum lanjut ke A5.</p><a class="btn btn-lime btn-block" href="#id-s7">Buka checklist</a></div>
+    <div class="side-card"><p class="kicker">// Seri</p><h3>Tips Pemula AI & Builder</h3><p>Ini bagian 4. Bagian 1 sudah terbit dan bagian 2–3 masih pratinjau; bagian berikutnya sedang disiapkan.</p><a class="more" href="../../../blog/">Lihat semua artikel →</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../../preview/deploy-app-on-vps-with-systemd/" tabindex="-1" aria-hidden="true"><img src="../../../preview/deploy-app-on-vps-with-systemd/2026-12-08-a2-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="../../../preview/deploy-app-on-vps-with-systemd/">Deploy Aplikasi Pertamamu di VPS dengan systemd</a></h3><p><a class="more" href="../../../preview/deploy-app-on-vps-with-systemd/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../../preview/store-secrets-and-api-keys-safely-vps/" tabindex="-1" aria-hidden="true"><img src="../../../preview/store-secrets-and-api-keys-safely-vps/2026-12-08-a3-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="../../../preview/store-secrets-and-api-keys-safely-vps/">Simpan Secret dan Kunci API dengan Aman di VPS</a></h3><p><a class="more" href="../../../preview/store-secrets-and-api-keys-safely-vps/">Baca artikel →</a></p></div></article><article class="card soon"><div class="soon-media"><span>Segera hadir</span></div><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3>Backup Aplikasi VPS dan Uji Pemulihannya</h3><p>Sedang disiapkan. Belum terbit.</p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script>(function(){
+const config={"titles":{"en":"Connect Your Domain and Enable HTTPS on a VPS","id":"Hubungkan Domain dan Aktifkan HTTPS di VPS"},"descriptions":{"en":"Connect a domain to your Ubuntu 24.04 VPS with Caddy automatic HTTPS: point DNS A/AAAA records, open UFW ports 80/443, proxy 127.0.0.1:3000, verify TLS.","id":"Hubungkan domain ke VPS Ubuntu 24.04 dan aktifkan HTTPS otomatis lewat Caddy reverse proxy: atur DNS A/AAAA, buka UFW 80/443, redirect 308, dan cek TLS."},"faq":{"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Why does this guide choose Caddy over Nginx and Certbot as the primary path?","acceptedAnswer":{"@type":"Answer","text":"Caddy is friendlier for beginners on Ubuntu 24.04 because a reverse proxy takes just a few lines in the Caddyfile. It automatically obtains ACME certificates, redirects HTTP to HTTPS with status 308, and renews certificates in the background without installing Certbot or a separate timer. Nginx with Certbot remains a solid alternative."}},{"@type":"Question","name":"Why must port 80 stay open in UFW when the site already uses HTTPS on port 443?","acceptedAnswer":{"@type":"Answer","text":"Port 80 remains necessary for two practical reasons. First, the Let's Encrypt HTTP-01 domain validation challenge only runs over port 80 during both issuance and renewal. Second, visitors who type a bare domain arrive on port 80 first, allowing Caddy to automatically redirect their request to HTTPS on port 443."}},{"@type":"Question","name":"How does Caddy renew TLS certificates automatically and when does renewal start?","acceptedAnswer":{"@type":"Answer","text":"Caddy manages certificate renewal inside the caddy.service daemon without a separate cron job or Certbot timer. Using its default renewal_window_ratio of 0.3333, Caddy begins renewing a 90-day certificate when 30 days or less remain, or follows the issuer's ACME Renewal Information window, without dropping active user connections."}},{"@type":"Question","name":"How do I avoid hitting Let's Encrypt rate limits while testing or troubleshooting?","acceptedAnswer":{"@type":"Answer","text":"Let's Encrypt enforces production limits, including 5 certificates per exact set of identifiers every 7 days and 5 authorization failures per identifier per hour as of August 5, 2026. During repeated tests, point Caddy's global acme_ca option to the Let's Encrypt staging endpoint first, then remove it before going live."}}]},"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Mengapa panduan ini memilih Caddy sebagai jalur utama dibanding Nginx dan Certbot?","acceptedAnswer":{"@type":"Answer","text":"Caddy lebih ramah pemula di Ubuntu 24.04 karena konfigurasi reverse proxy cukup beberapa baris di Caddyfile. Caddy otomatis menerbitkan sertifikat ACME, mengalihkan HTTP ke HTTPS dengan kode 308, dan memperbarui sertifikat di latar belakang tanpa memasang Certbot atau timer terpisah. Nginx dan Certbot tetap cocok sebagai alternatif jika tim sudah terbiasa."}},{"@type":"Question","name":"Mengapa port 80 harus tetap dibuka di UFW jika situs sudah memakai HTTPS di port 443?","acceptedAnswer":{"@type":"Answer","text":"Port 80 tetap diperlukan untuk dua hal penting. Pertama, tantangan validasi domain HTTP-01 dari Let's Encrypt hanya berjalan melalui port 80 saat penerbitan maupun pembaruan sertifikat. Kedua, pengunjung yang mengetik alamat tanpa https tetap mendarat di port 80 terlebih dahulu agar Caddy dapat mengalihkan mereka otomatis ke HTTPS di port 443."}},{"@type":"Question","name":"Bagaimana Caddy memperbarui sertifikat TLS secara otomatis dan kapan pembaruan dimulai?","acceptedAnswer":{"@type":"Answer","text":"Caddy mengelola pembaruan sertifikat langsung di dalam layanan caddy.service tanpa cron atau timer Certbot terpisah. Dengan rasio bawaan renewal_window_ratio 0.3333, Caddy mulai memperbarui sertifikat 90 hari saat sisa masa berlaku 30 hari atau kurang, atau mengikuti jadwal ACME Renewal Information dari otoritas sertifikat, tanpa memutus koneksi aktif."}},{"@type":"Question","name":"Bagaimana cara menghindari batas permintaan (rate limit) Let's Encrypt saat belajar atau uji coba?","acceptedAnswer":{"@type":"Answer","text":"Let's Encrypt menerapkan batas permintaan produksi, seperti 5 sertifikat per set identifier persis sama per 7 hari dan 5 kegagalan otorisasi per identifier per jam per 5 Agt 2026. Saat uji coba berulang, arahkan opsi global acme_ca ke endpoint staging Let's Encrypt dulu, lalu hapus baris tersebut setelah konfigurasi siap."}}]}}};
+function setLang(l){
+ l=l==='id'?'id':'en';
+ document.documentElement.lang=l;
+ document.querySelectorAll('[data-language]').forEach(function(e){e.hidden=e.dataset.language!==l;});
+ document.querySelectorAll('[data-l]').forEach(function(a){a.setAttribute('aria-current',String(a.dataset.l===l));});
+ document.title=config.titles[l];
+ document.querySelector('meta[name="description"]').content=config.descriptions[l];
+ ['og:title','twitter:title','og:description','twitter:description'].forEach(function(key){document.querySelector('meta['+(key.startsWith('og:')?'property':'name')+'="'+key+'"]').content=key.endsWith('title')?config.titles[l]:config.descriptions[l];});
+ document.querySelector('meta[property="og:locale"]').content=l==='en'?'en_US':'id_ID';
+ document.querySelector('meta[property="og:locale:alternate"]').content=l==='en'?'id_ID':'en_US';
+ const node=document.getElementById('structured-data'),data=JSON.parse(node.textContent);
+ data['@graph']=data['@graph'].map(function(x){return x['@type']==='FAQPage'?config.faq[l]:x;});node.textContent=JSON.stringify(data);
+ try{localStorage.setItem('fw-lang',l);}catch(e){}
+}
+window.setLang=setLang;
+function fromLocation(){setLang('id');}
+fromLocation();
+})();</script>
+<script>(function(){
+function u(){return location.href.split('#')[0];}
+document.querySelectorAll('[data-share]').forEach(function(a){
+ a.addEventListener('click',function(e){var k=a.dataset.share,url=encodeURIComponent(u()),t=encodeURIComponent(document.title);
+  if(k==='copy'){e.preventDefault();var s=a.closest('.side-card').querySelector('.share-status');(navigator.clipboard?navigator.clipboard.writeText(u()):Promise.reject()).then(function(){s.textContent=a.dataset.done;},function(){s.textContent=u();});return;}
+  a.href=k==='wa'?'https://wa.me/?text='+t+'%20'+url:k==='li'?'https://www.linkedin.com/sharing/share-offsite/?url='+url:'https://x.com/intent/post?url='+url+'&text='+t;});});
+var mq=window.matchMedia('(max-width: 900px)');function tocMode(){document.querySelectorAll('details.toc').forEach(function(d){d.open=!mq.matches;});}
+tocMode();mq.addEventListener&&mq.addEventListener('change',tocMode);
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){if(mq.matches)a.closest('details').open=false;});});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.id;document.querySelectorAll('.toc a').forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});}});},{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('.prose h2[id]').forEach(function(h){io.observe(h);});}
+var LL={id:{c:'Salin',d:'Tersalin',f:'Gagal menyalin',a:'Salin perintah'},en:{c:'Copy',d:'Copied!',f:'Copy failed',a:'Copy command'}},cnt={};
+function cleanCode(t){return t.replace(/\r/g,'').split('\n').map(function(x){return x.replace(/[ \t ]+$/,'');}).join('\n').replace(/^\n+|\n+$/g,'');}
+function fallback(t){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);return ok;}
+function copyText(t){if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).catch(function(){if(!fallback(t))throw new Error('x');});}return new Promise(function(ok,no){fallback(t)?ok():no(new Error('x'));});}
+document.querySelectorAll('.prose pre').forEach(function(pre){var code=pre.querySelector('code')||pre;var box=pre.closest('[data-language]');var lg=((box&&box.dataset.language)||document.documentElement.lang||'en').slice(0,2)==='id'?'id':'en';var L=LL[lg];cnt[lg]=(cnt[lg]||0)+1;var i=cnt[lg]-1;
+ var w=document.createElement('div');w.className='code-block';pre.parentNode.insertBefore(w,pre);w.appendChild(pre);
+ var b=document.createElement('button');b.type='button';b.className='copy-btn';b.textContent=L.c;b.setAttribute('aria-label',L.a+' '+(i+1));
+ var live=document.createElement('span');live.className='sr-only';live.setAttribute('aria-live','polite');
+ var tm;b.addEventListener('click',function(){copyText(cleanCode(code.textContent)).then(function(){b.textContent=L.d;b.classList.add('done');live.textContent=L.d;},function(){b.textContent=L.f;live.textContent=L.f;}).then(function(){clearTimeout(tm);tm=setTimeout(function(){b.textContent=L.c;b.classList.remove('done');live.textContent='';},2000);});});
+ w.appendChild(b);w.appendChild(live);});
+})();</script>
+</body></html>
