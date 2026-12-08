@@ -328,7 +328,8 @@ Follow the article's H2 order without additional commands:
 2. Write /etc/backup/paths.txt and /etc/backup/excludes.txt exactly
    as documented, including /etc/systemd/system/app.service.d.
    Run the snapshot and review coverage as documented.
-   The SFTP route uses username@backup.example.com:/srv/restic-repo.
+   SFTP uses sftp:username@backup.example.com:/srv/restic-repo
+   in restic.env; rsync uses the exact SSH target in the article.
    Confirm the target before rsync -aH --delete; do not mirror
    during backup or prune. The example does not schedule rsync;
    do not invent additional commands.
@@ -629,7 +630,8 @@ Urutan sesuai H2 artikel, tanpa perintah baru:
 2. Tulis /etc/backup/paths.txt dan /etc/backup/excludes.txt persis
    artikel, termasuk /etc/systemd/system/app.service.d.
    Jalankan snapshot dan tinjau cakupannya sesuai artikel.
-   Pilihan SFTP memakai username@backup.example.com:/srv/restic-repo.
+   SFTP memakai sftp:username@backup.example.com:/srv/restic-repo
+   di restic.env; rsync memakai tujuan SSH persis artikel.
    Konfirmasikan tujuan sebelum rsync -aH --delete; jangan menyalin
    repo saat backup atau prune berjalan. Tidak ada jadwal rsync
    otomatis dalam contoh; jangan membuat perintah tambahan.

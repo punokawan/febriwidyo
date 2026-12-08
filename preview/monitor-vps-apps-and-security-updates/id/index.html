@@ -334,7 +334,7 @@ Follow the article's H2 order without additional commands:
    do not apply it without my choice and a manual restart plan.
    Check /var/run/reboot-required and reboot configuration.
    Reboot only after approval and a recent backup; reconnect
-   through a second SSH session and check services and responses.
+   over SSH, then recheck services and the HTTPS GET.
    Ubuntu Pro and Livepatch remain optional notes.
 5. Follow weekly, monthly, and post-change checks.
    Include A5 restore tests; do not declare production readiness
@@ -626,8 +626,8 @@ Urutan sesuai H2 artikel, tanpa perintah baru:
    Pengecualian /etc/needrestart/conf.d/90-app-manual.conf opsional;
    jangan terapkan tanpa keputusan saya dan rencana restart manual.
    Periksa /var/run/reboot-required dan konfigurasi reboot.
-   Reboot hanya setelah izin dan backup terbaru; sesudahnya uji
-   layanan dari sesi SSH kedua serta respons aplikasi.
+   Reboot hanya setelah izin dan backup terbaru; sesudahnya masuk
+   kembali lewat SSH, lalu uji layanan serta GET HTTPS.
    Ubuntu Pro dan Livepatch hanya catatan opsional.
 5. Ikuti pemeriksaan mingguan, bulanan, dan pasca-perubahan.
    Sertakan uji pemulihan A5; jangan menyatakan siap produksi
