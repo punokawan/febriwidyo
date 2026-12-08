@@ -202,6 +202,7 @@ curl -fsS -I --max-time 10 https://example.com | head -n 5</code></pre>
 <p><strong>Success check:</strong> For an app supporting HEAD, expect a successful response within 10 seconds. The A2 Python example only handles GET: HEAD may return 501 even when the proxy and TLS work. Confirm with GET as in A4 rather than concluding the VPS is down. The head pipeline also does not automatically preserve curl’s exit code.</p>
 <p>A one-off external check is not continuous monitoring; periodic checks need a separate tool or schedule.</p>
 <h3>2.5 — Brief alternative for multiple servers</h3>
+<p><strong>When to use this:</strong> when you run several servers, or want an alert if the whole VPS goes down. <strong>What changes:</strong> checks and alerts move to a separate tool; one VPS with the checks above does not need it.</p>
 <p>Uptime Kuma or Prometheus with Grafana can provide a later route to periodic checks, notifications, or metric charts. Place monitoring on another machine if it must detect a complete production VPS outage. This guide does not install an additional dashboard.</p>
 <h2 id="en-s4">3. Record service failures with OnFailure=</h2>
 <p>OnFailure activates another unit when a service enters the failed state. Use separate 90-onfailure.conf drop-ins to preserve A3 secret settings. This example records local alerts rather than sending external notifications.</p>
@@ -271,6 +272,7 @@ fi
 grep -E 'Automatic-Reboot' /etc/apt/apt.conf.d/50unattended-upgrades</code></pre>
 <p><strong>Success check:</strong> If the reboot marker exists, confirm a recent backup and choose a maintenance window. Grep may show commented or overridden settings; do not treat it as sole proof of the effective Automatic-Reboot value. Reconnect after reboot and repeat service checks and the HTTPS GET.</p>
 <h3>4.4 — Optional note: Ubuntu Pro and Livepatch</h3>
+<p><strong>When to use this:</strong> when you cannot reboot soon after a kernel fix and you already use Ubuntu Pro. <strong>What changes:</strong> some kernel fixes apply without an immediate reboot; if you skip it, you reboot as planned in 4.3.</p>
 <p>Livepatch can patch high and critical kernel vulnerabilities without an immediate reboot. It requires Ubuntu Pro, snapd, and a supported kernel. Check compatibility and memory requirements in S12–S13. It does not permanently replace service restarts or planned reboots.</p>
 <figure class="inline-fig"><img src="./2026-12-08-a6-isi-3-pembaruan-reboot-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A patch tile is guided toward a server slot beside a green shield, an amber reboot arrow, a calendar, and a clock." /></figure>
 <h2 id="en-s6">5. Establish maintenance routines and complete A1–A6</h2>
@@ -493,6 +495,7 @@ curl -fsS -I --max-time 10 https://example.com | head -n 5</code></pre>
 <p><strong>Tanda berhasil:</strong> Untuk aplikasi yang mendukung HEAD, harapkan respons sukses dalam 10 detik. Contoh Python A2 hanya menangani GET: HEAD dapat membalas 501 meskipun proxy dan TLS bekerja. Konfirmasikan dengan GET sesuai A4, bukan langsung menyimpulkan VPS mati. Pipeline head juga tidak otomatis mempertahankan kode keluar curl.</p>
 <p>Pengecekan dari luar sekali jalan bukan pemantauan berkelanjutan; pengecekan berkala butuh alat atau jadwal terpisah.</p>
 <h3>2.5 — Alternatif singkat untuk banyak server</h3>
+<p><strong>Kapan dipakai:</strong> saat kamu menjalankan beberapa server, atau ingin peringatan bila seluruh VPS mati. <strong>Yang berubah:</strong> pengecekan dan peringatan pindah ke alat terpisah; satu VPS dengan pengecekan di atas tidak membutuhkannya.</p>
 <p>Uptime Kuma atau Prometheus + Grafana dapat menjadi jalur lanjutan untuk pemeriksaan berkala, notifikasi, atau grafik metrik. Tempatkan pemantauan di mesin berbeda bila kamu perlu tetap mendeteksi VPS produksi yang mati total. Panduan ini tidak memasang dasbor tambahan.</p>
 <h2 id="id-s4">3. Catat kegagalan layanan lewat OnFailure=</h2>
 <p>OnFailure memicu unit lain ketika layanan masuk status failed. Gunakan drop-in 90-onfailure.conf tersendiri agar konfigurasi secret A3 tetap utuh. Contoh ini mencatat peringatan lokal, bukan mengirim notifikasi keluar.</p>
@@ -562,6 +565,7 @@ fi
 grep -E 'Automatic-Reboot' /etc/apt/apt.conf.d/50unattended-upgrades</code></pre>
 <p><strong>Tanda berhasil:</strong> Jika penanda reboot ada, pastikan backup terbaru dan pilih jam perawatan. Baris grep dapat berupa komentar atau ditimpa konfigurasi lain; jangan menganggapnya bukti tunggal nilai efektif Automatic-Reboot. Setelah reboot, masuk kembali dan ulangi cek layanan serta GET HTTPS.</p>
 <h3>4.4 — Catatan opsional: Ubuntu Pro dan Livepatch</h3>
+<p><strong>Kapan dipakai:</strong> saat kamu tidak bisa segera reboot setelah perbaikan kernel dan sudah memakai Ubuntu Pro. <strong>Yang berubah:</strong> sebagian perbaikan kernel berlaku tanpa reboot segera; bila dilewati, kamu reboot sesuai rencana di 4.3.</p>
 <p>Livepatch dapat menambal kerentanan kernel tingkat high dan critical tanpa reboot segera. Ini memerlukan Ubuntu Pro, snapd, serta kernel yang didukung. Periksa kompatibilitas dan kapasitas memori di S12–S13. Livepatch bukan pengganti restart layanan atau reboot terencana selamanya.</p>
 <figure class="inline-fig"><img src="./2026-12-08-a6-isi-3-pembaruan-reboot-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Keping pembaruan diarahkan ke slot server di samping perisai hijau, panah reboot berwarna amber, kalender, dan jam." /></figure>
 <h2 id="id-s6">5. Susun rutinitas perawatan dan tutup jalur A1–A6</h2>
