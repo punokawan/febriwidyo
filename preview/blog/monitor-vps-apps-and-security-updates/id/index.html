@@ -127,23 +127,23 @@ ul.fwc-list,ol.fwc-list{list-style:none;padding-left:0}
   </div>
 </div></section>
 <div class="shell post-layout">
-  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">0. Map service health and VPS resources</a></li><li><a href="#en-s2">1. Inspect logs and cap systemd-journald usage</a></li><li><a href="#en-s3">2. Enable Caddy access logs and check externally</a></li><li><a href="#en-s4">3. Record service failures with OnFailure=</a></li><li><a href="#en-s5">4. Manage security updates and planned reboots</a></li><li><a href="#en-s6">5. Establish maintenance routines and complete A1–A6</a></li><li><a href="#en-s7">Final checklist</a></li><li><a href="#en-agent">Apply it with your AI agent</a></li><li><a href="#en-s9">Sources and review date</a></li><li><a href="#en-s10">Frequently asked questions</a></li></ol></details>
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">0. Map service health and VPS resources</a></li><li><a href="#en-s2">1. Inspect logs and cap systemd-journald usage</a></li><li><a href="#en-s3">2. Enable Caddy access logs and check externally</a></li><li><a href="#en-s4">3. Record service failures with OnFailure=</a></li><li><a href="#en-s5">4. Manage security updates and planned reboots</a></li><li><a href="#en-s6">5. Establish maintenance routines and complete A1-A6</a></li><li><a href="#en-s7">Final checklist</a></li><li><a href="#en-agent">Apply it with your AI agent</a></li><li><a href="#en-s9">Sources and review date</a></li><li><a href="#en-s10">Frequently asked questions</a></li></ol></details>
   <article class="prose">
     <div class="quick"><h2>Quick summary</h2><ol><li><span>Review failed units, services, disk, memory, and load.</span></li><li><span>Filter errors and cap journal retention.</span></li><li><span>Enable rotating Caddy access logs and test from outside the VPS.</span></li><li><span>Add OnFailure using drop-ins separate from A3 secrets.</span></li><li><span>Test unattended-upgrades and understand needrestart service restarts.</span></li><li><span>Plan reboots, recheck the app, and repeat A5 restore tests.</span></li></ol></div>
-    <p>With services, secrets, HTTPS, and backups configured, you need a routine to maintain the VPS. This guide uses systemd, Caddy logs, and Ubuntu 24.04 updates to complete the general application track A1–A6.</p>
+    <p>With services, secrets, HTTPS, and backups configured, you need a routine to maintain the VPS. This guide uses systemd, Caddy logs, and Ubuntu 24.04 updates to complete the general application track A1-A6.</p>
 <h2 id="en-s1">0. Map service health and VPS resources</h2>
-<p>Start with the services you installed in A2–A5. Process state, public responses, recent backups, and server capacity answer different questions; a single green indicator cannot replace them all.</p>
+<p>Start with the services you installed in A2-A5. Process state, public responses, recent backups, and server capacity answer different questions; a single green indicator cannot replace them all.</p>
 
-<h3>0.1 — Check failed units and core services</h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h3>0.1 Check failed units and core services</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code># List any failed systemd units across the VPS
 systemctl --failed --no-pager
 
 # Verify core A2-A5 services and Ubuntu update timers are active
 systemctl is-active app.service caddy.service vps-backup.timer apt-daily-upgrade.timer</code></pre>
 <p><strong>Success check:</strong> Expect no failed units and active for all four units. Inspect the status and journal of any failed unit. An active backup timer does not prove the latest snapshot succeeded.</p>
-<h3>0.2 — Check disk, memory, and load</h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h3>0.2 Check disk, memory, and load</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code># Inspect real filesystem usage, RAM availability, and 1/5/15-minute load averages
 df -h -x tmpfs -x devtmpfs
 free -h
@@ -151,24 +151,24 @@ uptime</code></pre>
 <p><strong>Success check:</strong> Review free disk space, available memory, swap, and the 1/5/15-minute load trend. Interpret these against VPS capacity and normal workload. Address a nearly full disk before the next update or backup.</p>
 <h2 id="en-s2">1. Inspect logs and cap systemd-journald usage</h2>
 <p>The journal collects service output, including the app, Caddy runtime, and backups. Filter errors first, then set storage limits that fit the disk.</p>
-<h3>1.1 — Filter recent errors</h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h3>1.1 Filter recent errors</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code># Show error-level and more severe entries (err..emerg) from the last 24 hours
 sudo journalctl -p err..emerg --since "24 hours ago" --no-pager
 
 # Inspect the latest 40 log lines across A2, A4, and A5 units
 sudo journalctl -u app.service -u caddy.service -u vps-backup.service -n 40 --no-pager</code></pre>
 <p><strong>Success check:</strong> Review reported errors; empty output is not a complete audit. Look for repeated crashes or permission failures. Check for exposed secrets before sharing logs.</p>
-<h3>1.2 — Write the journal retention drop-in</h3>
-<p class="where"><strong>VPS configuration /etc/systemd/journald.conf.d/10-retention.conf — not a shell command</strong></p>
+<h3>1.2 Write the journal retention drop-in</h3>
+<p class="where"><strong>VPS configuration /etc/systemd/journald.conf.d/10-retention.conf, not a shell command</strong></p>
 <pre><code># Persistent journal size and retention limits for a single VPS
 [Journal]
 SystemMaxUse=200M
 SystemKeepFree=1G
 MaxRetentionSec=1month</code></pre>
 <p><strong>Success check:</strong> Save this in /etc/systemd/journald.conf.d/10-retention.conf. Create the directory first with <code>sudo install -d -m 755 -o root -g root /etc/systemd/journald.conf.d</code>. These are example persistent-journal limits, not caps for all of /var/log or guarantees against a full disk.</p>
-<h3>1.3 — Apply settings and clean archives</h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h3>1.3 Apply settings and clean archives</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code># Check current journal size, apply the drop-in, and vacuum archived logs immediately
 sudo journalctl --disk-usage
 sudo install -d -m 755 -o root -g root /etc/systemd/journald.conf.d
@@ -180,8 +180,8 @@ sudo journalctl --disk-usage</code></pre>
 <figure class="inline-fig"><img src="../2026-12-08-a6-isi-1-kesehatan-log-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A gauge needle points into the green zone beside a stack of log scrolls contained by a low fence." /></figure>
 <h2 id="en-s3">2. Enable Caddy access logs and check externally</h2>
 <p>Caddy runtime logs differ from HTTP access logs. Enable access logging to inspect requests, bound its rotation, and test HTTPS from another machine to include DNS and the public network path.</p>
-<h3>2.1 — Add rotating access logs</h3>
-<p class="where"><strong>VPS configuration /etc/caddy/Caddyfile — not a shell command</strong></p>
+<h3>2.1 Add rotating access logs</h3>
+<p class="where"><strong>VPS configuration /etc/caddy/Caddyfile, not a shell command</strong></p>
 <pre><code>example.com {
     reverse_proxy 127.0.0.1:3000
 
@@ -195,8 +195,8 @@ sudo journalctl --disk-usage</code></pre>
     }
 }</code></pre>
 <p><strong>Success check:</strong> Add logging to the A4 site block while preserving needed global settings and redirects. This is configuration, not a shell command. The 20MiB, 5-archive, and 336h settings bound rotation; total usage also includes the active log.</p>
-<h3>2.2 — Validate and restart Caddy</h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h3>2.2 Validate and restart Caddy</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code># Ensure /var/log/caddy exists and is writable by the caddy user
 sudo install -d -m 750 -o caddy -g caddy /var/log/caddy
 
@@ -205,25 +205,25 @@ sudo caddy validate --config /etc/caddy/Caddyfile
 sudo systemctl restart caddy
 systemctl is-active caddy.service</code></pre>
 <p><strong>Success check:</strong> Expect Valid configuration and active. Fix validation errors before restarting. Changing options for an existing log file requires a Caddy restart rather than just reload; choose an appropriate time for a brief interruption.</p>
-<h3>2.3 — Read Caddy logs</h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h3>2.3 Read Caddy logs</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code># Inspect the last 20 Caddy access log entries and recent Caddy runtime events
 sudo tail -n 20 /var/log/caddy/access.log
 sudo journalctl -u caddy.service -n 20 --no-pager</code></pre>
 <p><strong>Success check:</strong> After a request, expect new access-log entries and no configuration errors in the journal. If the file is absent, make an external request first and inspect it again.</p>
-<h3>2.4 — Test HTTPS from outside the VPS</h3>
-<p class="where"><strong>Local computer or another machine outside the VPS — regular user account, any terminal</strong></p>
+<h3>2.4 Test HTTPS from outside the VPS</h3>
+<p class="where"><strong>Local computer or another machine outside the VPS: regular user account, any terminal</strong></p>
 <pre><code># Lightweight external HTTPS health check (no paid monitoring service required)
 curl -fsS -I --max-time 10 https://example.com | head -n 5</code></pre>
 <p><strong>Success check:</strong> For an app supporting HEAD, expect a successful response within 10 seconds. The A2 Python example only handles GET: HEAD may return 501 even when the proxy and TLS work. Confirm with GET as in A4 rather than concluding the VPS is down. The head pipeline also does not automatically preserve curl’s exit code.</p>
 <p>A one-off external check is not continuous monitoring; periodic checks need a separate tool or schedule.</p>
-<h3>2.5 — Brief alternative for multiple servers</h3>
+<h3>2.5 Brief alternative for multiple servers</h3>
 <p><strong>When to use this:</strong> when you run several servers, or want an alert if the whole VPS goes down. <strong>What changes:</strong> checks and alerts move to a separate tool; one VPS with the checks above does not need it.</p>
 <p>Uptime Kuma or Prometheus with Grafana can provide a later route to periodic checks, notifications, or metric charts. Place monitoring on another machine if it must detect a complete production VPS outage. This guide does not install an additional dashboard.</p>
 <h2 id="en-s4">3. Record service failures with OnFailure=</h2>
 <p>OnFailure activates another unit when a service enters the failed state. Use separate 90-onfailure.conf drop-ins to preserve A3 secret settings. This example records local alerts rather than sending external notifications.</p>
-<h3>3.1 — Write the alert template unit</h3>
-<p class="where"><strong>VPS configuration /etc/systemd/system/vps-alert@.service — not a shell command</strong></p>
+<h3>3.1 Write the alert template unit</h3>
+<p class="where"><strong>VPS configuration /etc/systemd/system/vps-alert@.service, not a shell command</strong></p>
 <pre><code># Template unit invoked automatically by OnFailure= when a monitored service fails
 [Unit]
 Description=Record failure alert for %i
@@ -232,14 +232,14 @@ Description=Record failure alert for %i
 Type=oneshot
 ExecStart=/usr/bin/logger -t vps-alert -p user.err "ALERT: systemd unit %i entered failed state on %H"</code></pre>
 <p><strong>Success check:</strong> Save as /etc/systemd/system/vps-alert@.service. Logger records the vps-alert tag at error priority; %i is the instance and %H the hostname. Do not put notification tokens in this unit.</p>
-<h3>3.2 — Write both OnFailure drop-ins</h3>
-<p class="where"><strong>VPS configuration /etc/systemd/system/app.service.d/90-onfailure.conf + /etc/systemd/system/vps-backup.service.d/90-onfailure.conf — not a shell command</strong></p>
+<h3>3.2 Write both OnFailure drop-ins</h3>
+<p class="where"><strong>VPS configuration /etc/systemd/system/app.service.d/90-onfailure.conf + /etc/systemd/system/vps-backup.service.d/90-onfailure.conf, not a shell command</strong></p>
 <pre><code># Trigger vps-alert@.service whenever this unit enters the failed state
 [Unit]
 OnFailure=vps-alert@%n.service</code></pre>
 <p><strong>Success check:</strong> Save the same content at both drop-in locations in the label. Create both directories first with the <code>sudo install -d</code> command shown in step 3.3. Preserve the A3 secret drop-ins. OnFailure applies when a unit enters failed; it does not check HTTP responses or cover every restart event.</p>
-<h3>3.3 — Reload and test the template</h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h3>3.3 Reload and test the template</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code># Create drop-in directories without touching existing A3 drop-in files
 sudo install -d -m 755 -o root -g root /etc/systemd/system/app.service.d /etc/systemd/system/vps-backup.service.d
 # (After saving vps-alert@.service and both 90-onfailure.conf files)
@@ -256,8 +256,8 @@ sudo journalctl -t vps-alert -n 10 --no-pager</code></pre>
 <p>OnFailure alerts here are local records only: when the VPS or network is completely down, the journal cannot send a message externally.</p>
 <h2 id="en-s5">4. Manage security updates and planned reboots</h2>
 <p>Inspect the update configuration actually installed, then run a simulation. Ubuntu 24.04 can restart affected services through needrestart even with automatic reboot disabled. Distinguish service restarts from a full VPS reboot.</p>
-<h3>4.1 — Inspect updates and run a dry-run</h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h3>4.1 Inspect updates and run a dry-run</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code># Inspect auto-upgrade switches and active APT timers
 cat /etc/apt/apt.conf.d/20auto-upgrades
 systemctl list-timers apt-daily.timer apt-daily-upgrade.timer --no-pager
@@ -267,15 +267,15 @@ sudo unattended-upgrade -v --dry-run
 sudo tail -n 25 /var/log/unattended-upgrades/unattended-upgrades.log</code></pre>
 <p><strong>Success check:</strong> Check that both APT switches are 1, both timers are scheduled, and the dry-run completes without errors. If the VPS image lacks packages or settings, complete setup using S1 before proceeding. A simulation does not install real patches.</p>
 <p>Logging rules, packages, provider images, and application needs vary, so inspect effective settings before relying on automation; this guide covers one VPS, and HTTPS and maintenance do not turn the A2 Python example into a production server.</p>
-<h3>4.2 — Optional: exclude a service from automatic restart</h3>
-<p class="where"><strong>VPS configuration /etc/needrestart/conf.d/90-app-manual.conf — not a shell command</strong></p>
+<h3>4.2 Optional: exclude a service from automatic restart</h3>
+<p class="where"><strong>VPS configuration /etc/needrestart/conf.d/90-app-manual.conf, not a shell command</strong></p>
 <pre><code># Optional: exclude app.service from automatic needrestart restarts (restart it during maintenance)
 $nrconf{override_rc} = {
     qr(^app\.service$) =&gt; 0,
 };</code></pre>
 <p><strong>Success check:</strong> Save this only if you will manage app.service restarts manually. Needrestart normally restarts affected services; excluding one can leave it using old libraries until maintenance. Review existing exclusion configuration before applying this example.</p>
-<h3>4.3 — Check whether a reboot is needed</h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h3>4.3 Check whether a reboot is needed</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code># Check whether Ubuntu requests a planned reboot and which packages triggered it
 if [ -f /var/run/reboot-required ]; then
     cat /var/run/reboot-required
@@ -287,14 +287,14 @@ fi
 # Confirm automatic reboot remains disabled unless you intentionally schedule one
 grep -E 'Automatic-Reboot' /etc/apt/apt.conf.d/50unattended-upgrades</code></pre>
 <p><strong>Success check:</strong> If the reboot marker exists, confirm a recent backup and choose a maintenance window. Grep may show commented or overridden settings; do not treat it as sole proof of the effective Automatic-Reboot value. Reconnect after reboot and repeat service checks and the HTTPS GET.</p>
-<h3>4.4 — Optional note: Ubuntu Pro and Livepatch</h3>
+<h3>4.4 Optional note: Ubuntu Pro and Livepatch</h3>
 <p><strong>When to use this:</strong> when you cannot reboot soon after a kernel fix and you already use Ubuntu Pro. <strong>What changes:</strong> some kernel fixes apply without an immediate reboot; if you skip it, you reboot as planned in 4.3.</p>
-<p>Livepatch can patch high and critical kernel vulnerabilities without an immediate reboot. It requires Ubuntu Pro, snapd, and a supported kernel. Check compatibility and memory requirements in S12–S13. It does not permanently replace service restarts or planned reboots.</p>
+<p>Livepatch can patch high and critical kernel vulnerabilities without an immediate reboot. It requires Ubuntu Pro, snapd, and a supported kernel. Check compatibility and memory requirements in S12-S13. It does not permanently replace service restarts or planned reboots.</p>
 <figure class="inline-fig"><img src="../2026-12-08-a6-isi-3-pembaruan-reboot-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A patch tile is guided toward a server slot beside a green shield, an amber reboot arrow, a calendar, and a clock." /></figure>
-<h2 id="en-s6">5. Establish maintenance routines and complete A1–A6</h2>
-<p>A1–A6 establishes a general application foundation: access, services, secrets, HTTPS, backups, and maintenance. Success depends on real checks against your application, not simply reaching the end of the tutorial.</p>
-<h3>5.1 — Run the weekly checks</h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h2 id="en-s6">5. Establish maintenance routines and complete A1-A6</h2>
+<p>A1-A6 establishes a general application foundation: access, services, secrets, HTTPS, backups, and maintenance. Measure progress by the checks you run against your own application.</p>
+<h3>5.1 Run the weekly checks</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code># Quick weekly VPS health summary: failed units, alerts, backup timer, disk, RAM, reboot flag
 systemctl --failed --no-pager
 sudo journalctl -t vps-alert --since "7 days ago" --no-pager
@@ -303,7 +303,7 @@ df -h -x tmpfs -x devtmpfs
 free -h
 ls -l /var/run/reboot-required 2&gt;/dev/null || echo "No reboot required"</code></pre>
 <p><strong>Success check:</strong> Expect no unresolved failed units, a waiting timer, and adequate capacity. Review new alerts and the reboot marker. No alert entries does not prove every service or network path has remained healthy.</p>
-<h3>5.2 — A simple maintenance schedule</h3>
+<h3>5.2 A simple maintenance schedule</h3>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>When</th><th>Checks</th></tr></thead><tbody><tr><td>Weekly</td><td>Failed units, alerts, backup timer, disk, memory, and an external HTTPS GET</td></tr><tr><td>Monthly</td><td>Update logs, journal and Caddy usage, plus an A5 restore test and cleanup</td></tr><tr><td>After configuration changes or reboot</td><td>Validate Caddy and check services, application responses, and the next backup</td></tr></tbody></table></div>
 <h2 id="en-s7">Final checklist</h2>
 <table data-fw-checklist="monitor-vps-apps-and-security-updates">
@@ -314,7 +314,7 @@ ls -l /var/run/reboot-required 2&gt;/dev/null || echo "No reboot required"</code
 <tr><td>2. Trusted HTTPS and rotating access logs have been checked (A4); Caddy rotation uses <code>20MiB</code>, 5 archives, and <code>336h</code> after a planned restart</td><td>☐</td></tr>
 <tr><td>3. The alert template and both drop-ins are installed; the manual test appears in the journal</td><td>☐</td></tr>
 <tr><td>4. The update dry-run passes; restart and reboot responsibilities are understood</td><td>☐</td></tr>
-<tr><td>5. A1–A5 stay maintained: SSH access, sudo user <code>username</code>, and restricted firewall access (A1); secrets outside Git and secret drop-ins preserved (A3); recent off-site backups and periodic restore tests passing (A5)</td><td>☐</td></tr>
+<tr><td>5. A1-A5 stay maintained: SSH access, sudo user <code>username</code>, and restricted firewall access (A1); secrets outside Git and secret drop-ins preserved (A3); recent off-site backups and periodic restore tests passing (A5)</td><td>☐</td></tr>
 <tr><td>Entire checklist reviewed before continuing to A7</td><td>☐</td></tr>
 </tbody>
 </table>
@@ -323,7 +323,7 @@ ls -l /var/run/reboot-required 2&gt;/dev/null || echo "No reboot required"</code
 <div class="pm-toggle" role="group" aria-label="Prompt version" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Ready to use</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Fill in yourself</button></div>
 <div data-pm-panel="ready">
 <p>Nothing to fill in: copy the whole block below as the first message to your chosen agent. It uses default values (Guided mode, beginner, local journal alerts only (as in the article); the agent checks services with read-only commands). After pasting, give the agent the article text. Read every command before approving it. Want to set your own environment? Choose “Fill in yourself”.</p>
-<p class="where"><strong>AI agent — paste as the first message; not a shell command</strong></p>
+<p class="where"><strong>AI agent: paste as the first message; not a shell command</strong></p>
 <pre><code>Hi! Please help me apply this article on my own server:
 "Monitor VPS Apps and Manage Security Updates".
 The article uses Ubuntu 24.04 LTS as its example. My setup may differ,
@@ -447,7 +447,7 @@ the article.</code></pre>
 <p>Replace every <code>[FILL: ...]</code> with your own value, then copy the whole block below as the first message to your chosen agent. Anything you leave blank or answer “not sure”, the agent checks with read-only commands. After pasting, give the agent the article text. Read every command before approving it.</p>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Field</th><th>Example</th><th>May be blank?</th></tr></thead><tbody><tr><td>OS and version</td><td>Ubuntu 24.04 / Debian 12 / not sure</td><td>Yes, the agent checks with read-only commands</td></tr><tr><td>Sudo user</td><td><code>ubuntu</code></td><td>Yes, the agent checks</td></tr><tr><td>Services to watch</td><td><code>app.service</code>, <code>caddy.service</code></td><td>Yes, blank means the article list</td></tr><tr><td>Alert channel</td><td>local journal only</td><td>Yes, blank means local journal only</td></tr><tr><td>Site domain in the Caddyfile</td><td><code>example.com</code></td><td>Yes, the agent checks</td></tr><tr><td>Server size (RAM and disk)</td><td>2 GB RAM / 40 GB disk</td><td>Yes, the agent checks</td></tr><tr><td>Maintenance window for reboots</td><td>Sunday 02:00</td><td>Yes, the agent asks before any reboot</td></tr><tr><td>Snapshot or backup exists</td><td>yes / no / not sure</td><td>Yes, the agent still asks before changing anything</td></tr><tr><td>Provider web console access</td><td>yes / no / not sure</td><td>Yes</td></tr><tr><td>My experience</td><td>beginner / intermediate / advanced</td><td>Yes, blank means beginner</td></tr><tr><td>MODE</td><td>Strict / Guided / Fast</td><td>Yes, blank means Guided</td></tr></tbody></table></div>
 <p>Never put passwords, tokens, or keys in any field.</p>
-<p class="where"><strong>AI agent — paste as the first message; not a shell command</strong></p>
+<p class="where"><strong>AI agent: paste as the first message; not a shell command</strong></p>
 <pre><code>Hi! Please help me apply this article on my own server:
 "Monitor VPS Apps and Manage Security Updates".
 The article uses Ubuntu 24.04 LTS as its example. My setup may differ,
@@ -571,14 +571,14 @@ the article.</code></pre>
 <p><strong>Success check:</strong> The agent starts by summarizing your environment and mode, checks the server with read-only commands, labels any adaptation of the article, and asks for specific confirmation before every system-changing step. If a result differs or an error occurs, it runs read-only checks, proposes a fix, and waits for your confirmation. Results are checked without exposing secrets.</p>
 <h2 id="en-s9">Sources and review date</h2>
 
-<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Source</th><th>Publication/update</th><th>Checked</th></tr></thead><tbody><tr><td>S1 — Ubuntu Server Documentation — Automatic updates — <a href="https://documentation.ubuntu.com/server/how-to/software/automatic-updates/" rel="noopener">S1</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S2 — Ubuntu Server Documentation — Package management — <a href="https://documentation.ubuntu.com/server/how-to/software/package-management/" rel="noopener">S2</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S3 — Ubuntu Changelogs (official) — Package listing <code>unattended-upgrades</code> (<code>main</code>) — <a href="https://changelogs.ubuntu.com/changelogs/pool/main/u/unattended-upgrades/" rel="noopener">S3</a></td><td>24.04 branch <code>unattended-upgrades_2.9.1+nmu4ubuntu1/</code> dated 12 Feb 2024</td><td>8 Dec 2026</td></tr><tr><td>S4 — Ubuntu Changelogs (official) — Package listing <code>needrestart</code> (<code>main</code>) — <a href="https://changelogs.ubuntu.com/changelogs/pool/main/n/needrestart/" rel="noopener">S4</a></td><td>24.04 branch <code>needrestart_3.6-7ubuntu4/</code> (4 Apr 2024) through <code>needrestart_3.6-7ubuntu4.6/</code> (17 Nov 2026)</td><td>8 Dec 2026</td></tr><tr><td>S5 — systemd v255 Manpage — <code>systemctl(1)</code> — <a href="https://www.freedesktop.org/software/systemd/man/255/systemctl.html" rel="noopener">S5</a></td><td>systemd 255 (Ubuntu 24.04 branch)</td><td>8 Dec 2026</td></tr><tr><td>S6 — systemd v255 Manpage — <code>journalctl(1)</code> — <a href="https://www.freedesktop.org/software/systemd/man/255/journalctl.html" rel="noopener">S6</a></td><td>systemd 255 (Ubuntu 24.04 branch)</td><td>8 Dec 2026</td></tr><tr><td>S7 — systemd v255 Manpage — <code>journald.conf(5)</code> — <a href="https://www.freedesktop.org/software/systemd/man/255/journald.conf.html" rel="noopener">S7</a></td><td>systemd 255 (Ubuntu 24.04 branch)</td><td>8 Dec 2026</td></tr><tr><td>S8 — systemd v255 Manpage — <code>systemd.unit(5)</code> — <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.unit.html" rel="noopener">S8</a></td><td>systemd 255 (Ubuntu 24.04 branch)</td><td>8 Dec 2026</td></tr><tr><td>S9 — Caddy Documentation — <code>log</code> (Caddyfile directive) — <a href="https://caddyserver.com/docs/caddyfile/directives/log" rel="noopener">S9</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S10 — Caddy Documentation — Logging — <a href="https://caddyserver.com/docs/logging" rel="noopener">S10</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S11 — Linux man-pages — <code>df(1)</code>, <code>free(1)</code>, <code>uptime(1)</code> — <a href="https://man7.org/linux/man-pages/man1/df.1.html" rel="noopener">S11.1</a> · <a href="https://man7.org/linux/man-pages/man1/free.1.html" rel="noopener">S11.2</a> · <a href="https://man7.org/linux/man-pages/man1/uptime.1.html" rel="noopener">S11.3</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S12 — Canonical Livepatch Documentation — Overview — <a href="https://ubuntu.com/security/livepatch/docs" rel="noopener">S12</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S13 — Ubuntu Pro Client Documentation — How to manage Livepatch &amp; Which services are for me? — <a href="https://documentation.ubuntu.com/pro-client/en/docs/howtoguides/enable_livepatch/" rel="noopener">S13.1</a> · <a href="https://documentation.ubuntu.com/pro-client/en/docs/explanations/which_services/" rel="noopener">S13.2</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S14 — RFC Editor — RFC 2606 &amp; RFC 5737 — <a href="https://www.rfc-editor.org/rfc/rfc2606" rel="noopener">S14.1</a> · <a href="https://www.rfc-editor.org/rfc/rfc5737" rel="noopener">S14.2</a></td><td>RFC 2606: Jun 1999; RFC 5737: Jan 2010</td><td>8 Dec 2026</td></tr><tr><td>S15 — Ubuntu Manpages (Noble 24.04) — <code>needrestart(1)</code> &amp; <code>unattended-upgrade(8)</code> — <a href="https://manpages.ubuntu.com/manpages/noble/en/man1/needrestart.1.html" rel="noopener">S15.1</a> · <a href="https://manpages.ubuntu.com/manpages/noble/en/man8/unattended-upgrade.8.html" rel="noopener">S15.2</a></td><td>—</td><td>8 Dec 2026 — additional reference; unreadable, not evidence</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Source</th><th>Publication/update</th><th>Checked</th></tr></thead><tbody><tr><td>S1: Ubuntu Server Documentation, Automatic updates, <a href="https://documentation.ubuntu.com/server/how-to/software/automatic-updates/" rel="noopener">S1</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S2: Ubuntu Server Documentation, Package management, <a href="https://documentation.ubuntu.com/server/how-to/software/package-management/" rel="noopener">S2</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S3: Ubuntu Changelogs (official), Package listing <code>unattended-upgrades</code> (<code>main</code>), <a href="https://changelogs.ubuntu.com/changelogs/pool/main/u/unattended-upgrades/" rel="noopener">S3</a></td><td>24.04 branch <code>unattended-upgrades_2.9.1+nmu4ubuntu1/</code> dated 12 Feb 2024</td><td>8 Dec 2026</td></tr><tr><td>S4: Ubuntu Changelogs (official), Package listing <code>needrestart</code> (<code>main</code>), <a href="https://changelogs.ubuntu.com/changelogs/pool/main/n/needrestart/" rel="noopener">S4</a></td><td>24.04 branch <code>needrestart_3.6-7ubuntu4/</code> (4 Apr 2024) through <code>needrestart_3.6-7ubuntu4.6/</code> (17 Nov 2026)</td><td>8 Dec 2026</td></tr><tr><td>S5: systemd v255 Manpage, <code>systemctl(1)</code>, <a href="https://www.freedesktop.org/software/systemd/man/255/systemctl.html" rel="noopener">S5</a></td><td>systemd 255 (Ubuntu 24.04 branch)</td><td>8 Dec 2026</td></tr><tr><td>S6: systemd v255 Manpage, <code>journalctl(1)</code>, <a href="https://www.freedesktop.org/software/systemd/man/255/journalctl.html" rel="noopener">S6</a></td><td>systemd 255 (Ubuntu 24.04 branch)</td><td>8 Dec 2026</td></tr><tr><td>S7: systemd v255 Manpage, <code>journald.conf(5)</code>, <a href="https://www.freedesktop.org/software/systemd/man/255/journald.conf.html" rel="noopener">S7</a></td><td>systemd 255 (Ubuntu 24.04 branch)</td><td>8 Dec 2026</td></tr><tr><td>S8: systemd v255 Manpage, <code>systemd.unit(5)</code>, <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.unit.html" rel="noopener">S8</a></td><td>systemd 255 (Ubuntu 24.04 branch)</td><td>8 Dec 2026</td></tr><tr><td>S9: Caddy Documentation, <code>log</code> (Caddyfile directive), <a href="https://caddyserver.com/docs/caddyfile/directives/log" rel="noopener">S9</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S10: Caddy Documentation, Logging, <a href="https://caddyserver.com/docs/logging" rel="noopener">S10</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S11: Linux man-pages, <code>df(1)</code>, <code>free(1)</code>, <code>uptime(1)</code>, <a href="https://man7.org/linux/man-pages/man1/df.1.html" rel="noopener">S11.1</a> · <a href="https://man7.org/linux/man-pages/man1/free.1.html" rel="noopener">S11.2</a> · <a href="https://man7.org/linux/man-pages/man1/uptime.1.html" rel="noopener">S11.3</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S12: Canonical Livepatch Documentation, Overview, <a href="https://ubuntu.com/security/livepatch/docs" rel="noopener">S12</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S13: Ubuntu Pro Client Documentation, How to manage Livepatch &amp; Which services are for me?, <a href="https://documentation.ubuntu.com/pro-client/en/docs/howtoguides/enable_livepatch/" rel="noopener">S13.1</a> · <a href="https://documentation.ubuntu.com/pro-client/en/docs/explanations/which_services/" rel="noopener">S13.2</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S14: RFC Editor, RFC 2606 &amp; RFC 5737, <a href="https://www.rfc-editor.org/rfc/rfc2606" rel="noopener">S14.1</a> · <a href="https://www.rfc-editor.org/rfc/rfc5737" rel="noopener">S14.2</a></td><td>RFC 2606: Jun 1999; RFC 5737: Jan 2010</td><td>8 Dec 2026</td></tr><tr><td>S15: Ubuntu Manpages (Noble 24.04), <code>needrestart(1)</code> &amp; <code>unattended-upgrade(8)</code>, <a href="https://manpages.ubuntu.com/manpages/noble/en/man1/needrestart.1.html" rel="noopener">S15.1</a> · <a href="https://manpages.ubuntu.com/manpages/noble/en/man8/unattended-upgrade.8.html" rel="noopener">S15.2</a></td><td>Unknown</td><td>8 Dec 2026: additional reference; unreadable, not evidence</td></tr></tbody></table></div>
 <h2 id="en-s10">Frequently asked questions</h2>
 <div class="faq-list"><details class="faq-item"><summary>Does a single beginner VPS need Grafana or a paid monitoring service?</summary><p>No, on a single VPS you can start with built-in Ubuntu 24.04 tools: systemctl, journalctl, Caddy access logs, and df or free. This setup stays lightweight with no extra cost. Consider Uptime Kuma or Prometheus with Grafana later when you run multiple servers or need long-term metric dashboards.</p></details>
 <details class="faq-item"><summary>How do I stop systemd and Caddy access logs from filling up my VPS disk?</summary><p>Cap systemd-journald using a drop-in under /etc/systemd/journald.conf.d/ with SystemMaxUse and SystemKeepFree, and clean old archives with journalctl --rotate --vacuum-size. For Caddy, configure roll_size, roll_keep, and roll_keep_for inside the log block, then restart the Caddy service because existing log file options require a full restart.</p></details>
 <details class="faq-item"><summary>Does unattended-upgrades on Ubuntu 24.04 automatically reboot the VPS after security updates?</summary><p>No by default, because Unattended-Upgrade::Automatic-Reboot is set to false. However, starting with Ubuntu 24.04 LTS, needrestart automatically restarts affected services after shared libraries update. When a kernel update needs a full reboot, Ubuntu creates /var/run/reboot-required so you can schedule a clean reboot during low-traffic hours.</p></details>
 <details class="faq-item"><summary>Is Ubuntu Pro Livepatch required to keep a VPS secure?</summary><p>No, built-in unattended-upgrades paired with planned reboots is already solid for most single-VPS setups. Livepatch is optional for patching high and critical kernel vulnerabilities without immediate reboots, but it requires an Ubuntu Pro subscription, snapd, and a supported kernel, may not fit very low-memory VPSes, and never replaces planned reboots permanently.</p></details></div>
 <p>This changes quickly; check official sources for your installed version.</p>
-    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Continue to A7</h2><p>A1–A6 completes the general application guide sequence. Once real checks pass, you can continue to A7 for an AI bot on a VPS, or choose A8 as the optional Docker and Docker Compose route. Keep the maintenance routine for any application.</p></div><a class="btn btn-lime" href="#en-s7">Review the checklist</a></div>
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Continue to A7</h2><p>A1-A6 completes the general application guide sequence. Once real checks pass, you can continue to A7 for an AI bot on a VPS, or choose A8 as the optional Docker and Docker Compose route. Keep the maintenance routine for any application.</p></div><a class="btn btn-lime" href="#en-s7">Review the checklist</a></div>
   </article>
   <aside class="aside">
     <div class="cta-dark"><p class="kicker">// Checklist</p><h3>Monitoring and updates in place?</h3><p>Match your result against the final checklist before moving on to A7.</p><a class="btn btn-lime btn-block" href="#en-s7">Open the checklist</a></div>
@@ -615,23 +615,23 @@ the article.</code></pre>
   </div>
 </div></section>
 <div class="shell post-layout">
-  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">0. Petakan kesehatan layanan dan sumber daya VPS</a></li><li><a href="#id-s2">1. Baca log dan batasi ukuran systemd-journald</a></li><li><a href="#id-s3">2. Aktifkan log akses Caddy dan cek dari luar VPS</a></li><li><a href="#id-s4">3. Catat kegagalan layanan lewat OnFailure=</a></li><li><a href="#id-s5">4. Kelola pembaruan keamanan dan reboot terencana</a></li><li><a href="#id-s6">5. Susun rutinitas perawatan dan tutup jalur A1–A6</a></li><li><a href="#id-s7">Checklist akhir</a></li><li><a href="#id-agent">Terapkan lewat agent-mu</a></li><li><a href="#id-s9">Sumber dan tanggal tinjauan</a></li><li><a href="#id-s10">Tanya jawab</a></li></ol></details>
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">0. Petakan kesehatan layanan dan sumber daya VPS</a></li><li><a href="#id-s2">1. Baca log dan batasi ukuran systemd-journald</a></li><li><a href="#id-s3">2. Aktifkan log akses Caddy dan cek dari luar VPS</a></li><li><a href="#id-s4">3. Catat kegagalan layanan lewat OnFailure=</a></li><li><a href="#id-s5">4. Kelola pembaruan keamanan dan reboot terencana</a></li><li><a href="#id-s6">5. Susun rutinitas perawatan dan tutup jalur A1-A6</a></li><li><a href="#id-s7">Checklist akhir</a></li><li><a href="#id-agent">Terapkan lewat agent-mu</a></li><li><a href="#id-s9">Sumber dan tanggal tinjauan</a></li><li><a href="#id-s10">Tanya jawab</a></li></ol></details>
   <article class="prose">
     <div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Periksa unit gagal, layanan, disk, RAM, dan beban.</span></li><li><span>Saring error dan batasi retensi journal.</span></li><li><span>Aktifkan log akses Caddy berotasi; uji dari luar VPS.</span></li><li><span>Pasang OnFailure lewat drop-in yang terpisah dari secret A3.</span></li><li><span>Uji unattended-upgrades dan pahami restart layanan oleh needrestart.</span></li><li><span>Rencanakan reboot, cek ulang aplikasi, dan ulangi uji pemulihan A5.</span></li></ol></div>
-    <p>Setelah layanan, secret, HTTPS, dan backup disiapkan, kamu perlu rutinitas untuk menjaga VPS tetap terawat. Panduan ini memakai systemd, log Caddy, dan pembaruan Ubuntu 24.04 untuk menutup jalur aplikasi umum A1–A6.</p>
+    <p>Setelah layanan, secret, HTTPS, dan backup disiapkan, kamu perlu rutinitas untuk menjaga VPS tetap terawat. Panduan ini memakai systemd, log Caddy, dan pembaruan Ubuntu 24.04 untuk menutup jalur aplikasi umum A1-A6.</p>
 <h2 id="id-s1">0. Petakan kesehatan layanan dan sumber daya VPS</h2>
-<p>Mulai dari layanan yang sudah kamu pasang di A2–A5. Status proses, respons publik, backup terbaru, dan kapasitas server menjawab pertanyaan berbeda; jangan mengganti semuanya dengan satu indikator hijau.</p>
+<p>Mulai dari layanan yang sudah kamu pasang di A2-A5. Status proses, respons publik, backup terbaru, dan kapasitas server menjawab pertanyaan berbeda; jangan mengganti semuanya dengan satu indikator hijau.</p>
 
-<h3>0.1 — Periksa unit gagal dan layanan inti</h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<h3>0.1 Periksa unit gagal dan layanan inti</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code># List any failed systemd units across the VPS
 systemctl --failed --no-pager
 
 # Verify core A2-A5 services and Ubuntu update timers are active
 systemctl is-active app.service caddy.service vps-backup.timer apt-daily-upgrade.timer</code></pre>
 <p><strong>Tanda berhasil:</strong> Harapkan nol unit gagal dan active untuk keempat unit. Jika ada kegagalan, baca status dan journal unit tersebut. Timer backup aktif belum membuktikan snapshot terakhir berhasil.</p>
-<h3>0.2 — Cek disk, RAM, dan beban</h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<h3>0.2 Cek disk, RAM, dan beban</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code># Inspect real filesystem usage, RAM availability, and 1/5/15-minute load averages
 df -h -x tmpfs -x devtmpfs
 free -h
@@ -639,24 +639,24 @@ uptime</code></pre>
 <p><strong>Tanda berhasil:</strong> Periksa ruang kosong, kolom available, swap, serta tren load 1/5/15 menit. Sesuaikan penilaian dengan kapasitas VPS dan beban normalnya. Disk yang hampir penuh perlu ditangani sebelum update atau backup berikutnya.</p>
 <h2 id="id-s2">1. Baca log dan batasi ukuran systemd-journald</h2>
 <p>Journal mengumpulkan keluaran layanan, termasuk aplikasi, runtime Caddy, dan backup. Saring error terlebih dahulu, kemudian tetapkan batas penyimpanan yang sesuai ukuran disk.</p>
-<h3>1.1 — Saring error terbaru</h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<h3>1.1 Saring error terbaru</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code># Show error-level and more severe entries (err..emerg) from the last 24 hours
 sudo journalctl -p err..emerg --since "24 hours ago" --no-pager
 
 # Inspect the latest 40 log lines across A2, A4, and A5 units
 sudo journalctl -u app.service -u caddy.service -u vps-backup.service -n 40 --no-pager</code></pre>
 <p><strong>Tanda berhasil:</strong> Tinjau error yang muncul; keluaran kosong saja bukan audit lengkap. Pastikan tidak ada crash atau error izin berulang. Jangan membagikan log sebelum memeriksa apakah ada secret yang tercetak.</p>
-<h3>1.2 — Tulis drop-in retensi journal</h3>
-<p class="where"><strong>Konfigurasi /etc/systemd/journald.conf.d/10-retention.conf di VPS — bukan perintah shell</strong></p>
+<h3>1.2 Tulis drop-in retensi journal</h3>
+<p class="where"><strong>Konfigurasi /etc/systemd/journald.conf.d/10-retention.conf di VPS, bukan perintah shell</strong></p>
 <pre><code># Persistent journal size and retention limits for a single VPS
 [Journal]
 SystemMaxUse=200M
 SystemKeepFree=1G
 MaxRetentionSec=1month</code></pre>
 <p><strong>Tanda berhasil:</strong> Simpan isi ini di /etc/systemd/journald.conf.d/10-retention.conf. Buat direktorinya dulu dengan <code>sudo install -d -m 755 -o root -g root /etc/systemd/journald.conf.d</code>. Angka ini contoh batas journal persisten, bukan batas seluruh /var/log atau jaminan disk tidak penuh.</p>
-<h3>1.3 — Terapkan dan bersihkan arsip</h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<h3>1.3 Terapkan dan bersihkan arsip</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code># Check current journal size, apply the drop-in, and vacuum archived logs immediately
 sudo journalctl --disk-usage
 sudo install -d -m 755 -o root -g root /etc/systemd/journald.conf.d
@@ -668,8 +668,8 @@ sudo journalctl --disk-usage</code></pre>
 <figure class="inline-fig"><img src="../2026-12-08-a6-isi-1-kesehatan-log-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Jarum pengukur menunjuk ke zona hijau di samping tumpukan gulungan log yang dibatasi pagar rendah." /></figure>
 <h2 id="id-s3">2. Aktifkan log akses Caddy dan cek dari luar VPS</h2>
 <p>Log runtime Caddy berbeda dari log akses HTTP. Tambahkan log akses untuk melihat permintaan, batasi rotasinya, dan periksa HTTPS dari mesin lain agar DNS serta jalur publik ikut diuji.</p>
-<h3>2.1 — Tambahkan log akses berotasi</h3>
-<p class="where"><strong>Konfigurasi /etc/caddy/Caddyfile di VPS — bukan perintah shell</strong></p>
+<h3>2.1 Tambahkan log akses berotasi</h3>
+<p class="where"><strong>Konfigurasi /etc/caddy/Caddyfile di VPS, bukan perintah shell</strong></p>
 <pre><code>example.com {
     reverse_proxy 127.0.0.1:3000
 
@@ -683,8 +683,8 @@ sudo journalctl --disk-usage</code></pre>
     }
 }</code></pre>
 <p><strong>Tanda berhasil:</strong> Tambahkan log pada blok situs A4; pertahankan konfigurasi global dan redirect lain yang masih diperlukan. Ini konfigurasi, bukan perintah shell. Batas 20MiB, 5 arsip, dan 336h membatasi rotasi; ukuran total juga mencakup log aktif.</p>
-<h3>2.2 — Validasi dan restart Caddy</h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<h3>2.2 Validasi dan restart Caddy</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code># Ensure /var/log/caddy exists and is writable by the caddy user
 sudo install -d -m 750 -o caddy -g caddy /var/log/caddy
 
@@ -693,25 +693,25 @@ sudo caddy validate --config /etc/caddy/Caddyfile
 sudo systemctl restart caddy
 systemctl is-active caddy.service</code></pre>
 <p><strong>Tanda berhasil:</strong> Harapkan Valid configuration dan active. Jika validasi gagal, perbaiki sebelum restart. Perubahan opsi berkas log yang sudah ada memerlukan restart Caddy, bukan sekadar reload; pilih waktu yang sesuai untuk gangguan singkat.</p>
-<h3>2.3 — Baca log Caddy</h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<h3>2.3 Baca log Caddy</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code># Inspect the last 20 Caddy access log entries and recent Caddy runtime events
 sudo tail -n 20 /var/log/caddy/access.log
 sudo journalctl -u caddy.service -n 20 --no-pager</code></pre>
 <p><strong>Tanda berhasil:</strong> Setelah ada permintaan, log akses menampilkan entri baru dan journal tidak menunjukkan error konfigurasi. Bila berkas belum ada, buat permintaan dari luar dahulu lalu periksa lagi.</p>
-<h3>2.4 — Uji HTTPS dari luar VPS</h3>
-<p class="where"><strong>Komputer lokal atau mesin lain di luar VPS — akun user biasa, terminal mana saja</strong></p>
+<h3>2.4 Uji HTTPS dari luar VPS</h3>
+<p class="where"><strong>Komputer lokal atau mesin lain di luar VPS: akun user biasa, terminal mana saja</strong></p>
 <pre><code># Lightweight external HTTPS health check (no paid monitoring service required)
 curl -fsS -I --max-time 10 https://example.com | head -n 5</code></pre>
 <p><strong>Tanda berhasil:</strong> Untuk aplikasi yang mendukung HEAD, harapkan respons sukses dalam 10 detik. Contoh Python A2 hanya menangani GET: HEAD dapat membalas 501 meskipun proxy dan TLS bekerja. Konfirmasikan dengan GET sesuai A4, bukan langsung menyimpulkan VPS mati. Pipeline head juga tidak otomatis mempertahankan kode keluar curl.</p>
 <p>Pengecekan dari luar sekali jalan bukan pemantauan berkelanjutan; pengecekan berkala butuh alat atau jadwal terpisah.</p>
-<h3>2.5 — Alternatif singkat untuk banyak server</h3>
+<h3>2.5 Alternatif singkat untuk banyak server</h3>
 <p><strong>Kapan dipakai:</strong> saat kamu menjalankan beberapa server, atau ingin peringatan bila seluruh VPS mati. <strong>Yang berubah:</strong> pengecekan dan peringatan pindah ke alat terpisah; satu VPS dengan pengecekan di atas tidak membutuhkannya.</p>
 <p>Uptime Kuma atau Prometheus + Grafana dapat menjadi jalur lanjutan untuk pemeriksaan berkala, notifikasi, atau grafik metrik. Tempatkan pemantauan di mesin berbeda bila kamu perlu tetap mendeteksi VPS produksi yang mati total. Panduan ini tidak memasang dasbor tambahan.</p>
 <h2 id="id-s4">3. Catat kegagalan layanan lewat OnFailure=</h2>
 <p>OnFailure memicu unit lain ketika layanan masuk status failed. Gunakan drop-in 90-onfailure.conf tersendiri agar konfigurasi secret A3 tetap utuh. Contoh ini mencatat peringatan lokal, bukan mengirim notifikasi keluar.</p>
-<h3>3.1 — Tulis unit templat peringatan</h3>
-<p class="where"><strong>Konfigurasi /etc/systemd/system/vps-alert@.service di VPS — bukan perintah shell</strong></p>
+<h3>3.1 Tulis unit templat peringatan</h3>
+<p class="where"><strong>Konfigurasi /etc/systemd/system/vps-alert@.service di VPS, bukan perintah shell</strong></p>
 <pre><code># Template unit invoked automatically by OnFailure= when a monitored service fails
 [Unit]
 Description=Record failure alert for %i
@@ -720,14 +720,14 @@ Description=Record failure alert for %i
 Type=oneshot
 ExecStart=/usr/bin/logger -t vps-alert -p user.err "ALERT: systemd unit %i entered failed state on %H"</code></pre>
 <p><strong>Tanda berhasil:</strong> Simpan di /etc/systemd/system/vps-alert@.service. Logger mencatat tag vps-alert dan prioritas error; %i menjadi instance, %H hostname. Jangan menaruh token notifikasi pada unit ini.</p>
-<h3>3.2 — Tulis kedua drop-in OnFailure</h3>
-<p class="where"><strong>Konfigurasi /etc/systemd/system/app.service.d/90-onfailure.conf + /etc/systemd/system/vps-backup.service.d/90-onfailure.conf di VPS — bukan perintah shell</strong></p>
+<h3>3.2 Tulis kedua drop-in OnFailure</h3>
+<p class="where"><strong>Konfigurasi /etc/systemd/system/app.service.d/90-onfailure.conf + /etc/systemd/system/vps-backup.service.d/90-onfailure.conf di VPS, bukan perintah shell</strong></p>
 <pre><code># Trigger vps-alert@.service whenever this unit enters the failed state
 [Unit]
 OnFailure=vps-alert@%n.service</code></pre>
 <p><strong>Tanda berhasil:</strong> Simpan isi yang sama pada kedua lokasi drop-in yang disebut label. Buat kedua direktorinya dulu dengan perintah <code>sudo install -d</code> di langkah 3.3. Jangan menimpa drop-in secret A3. OnFailure berlaku ketika unit masuk failed; ini bukan pemeriksaan respons HTTP atau seluruh kejadian restart.</p>
-<h3>3.3 — Muat ulang dan uji templat</h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<h3>3.3 Muat ulang dan uji templat</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code># Create drop-in directories without touching existing A3 drop-in files
 sudo install -d -m 755 -o root -g root /etc/systemd/system/app.service.d /etc/systemd/system/vps-backup.service.d
 # (After saving vps-alert@.service and both 90-onfailure.conf files)
@@ -744,8 +744,8 @@ sudo journalctl -t vps-alert -n 10 --no-pager</code></pre>
 <p>Peringatan OnFailure di sini hanya catatan lokal: bila VPS atau jaringan benar-benar mati, journal tidak bisa mengirim pesan keluar.</p>
 <h2 id="id-s5">4. Kelola pembaruan keamanan dan reboot terencana</h2>
 <p>Periksa konfigurasi update yang benar-benar terpasang, lalu uji simulasi. Ubuntu 24.04 dapat me-restart layanan terdampak lewat needrestart meskipun reboot otomatis dinonaktifkan. Bedakan restart layanan dari reboot seluruh VPS.</p>
-<h3>4.1 — Periksa update dan jalankan dry-run</h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<h3>4.1 Periksa update dan jalankan dry-run</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code># Inspect auto-upgrade switches and active APT timers
 cat /etc/apt/apt.conf.d/20auto-upgrades
 systemctl list-timers apt-daily.timer apt-daily-upgrade.timer --no-pager
@@ -755,15 +755,15 @@ sudo unattended-upgrade -v --dry-run
 sudo tail -n 25 /var/log/unattended-upgrades/unattended-upgrades.log</code></pre>
 <p><strong>Tanda berhasil:</strong> Periksa kedua opsi APT bernilai 1, kedua timer terjadwal, dan dry-run selesai tanpa error. Jika paket atau konfigurasi tidak ada pada image VPS, selesaikan penyiapan menurut S1 sebelum melanjutkan. Simulasi bukan pemasangan patch nyata.</p>
 <p>Aturan log, paket, image penyedia, dan kebutuhan aplikasi berbeda-beda, jadi periksa pengaturan yang berlaku sebelum mengandalkan otomatisasi; panduan ini untuk satu VPS, dan HTTPS serta perawatan tidak mengubah contoh Python A2 menjadi server produksi.</p>
-<h3>4.2 — Opsional: kecualikan layanan dari restart otomatis</h3>
-<p class="where"><strong>Konfigurasi /etc/needrestart/conf.d/90-app-manual.conf di VPS — bukan perintah shell</strong></p>
+<h3>4.2 Opsional: kecualikan layanan dari restart otomatis</h3>
+<p class="where"><strong>Konfigurasi /etc/needrestart/conf.d/90-app-manual.conf di VPS, bukan perintah shell</strong></p>
 <pre><code># Optional: exclude app.service from automatic needrestart restarts (restart it during maintenance)
 $nrconf{override_rc} = {
     qr(^app\.service$) =&gt; 0,
 };</code></pre>
 <p><strong>Tanda berhasil:</strong> Simpan hanya bila kamu memang mengambil tanggung jawab restart app.service secara manual. Needrestart biasanya me-restart layanan terdampak; pengecualian dapat membuat proses terus memakai pustaka lama sampai dijadwalkan ulang. Tinjau konfigurasi pengecualian yang sudah ada sebelum menerapkan contoh ini.</p>
-<h3>4.3 — Periksa kebutuhan reboot</h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<h3>4.3 Periksa kebutuhan reboot</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code># Check whether Ubuntu requests a planned reboot and which packages triggered it
 if [ -f /var/run/reboot-required ]; then
     cat /var/run/reboot-required
@@ -775,14 +775,14 @@ fi
 # Confirm automatic reboot remains disabled unless you intentionally schedule one
 grep -E 'Automatic-Reboot' /etc/apt/apt.conf.d/50unattended-upgrades</code></pre>
 <p><strong>Tanda berhasil:</strong> Jika penanda reboot ada, pastikan backup terbaru dan pilih jam perawatan. Baris grep dapat berupa komentar atau ditimpa konfigurasi lain; jangan menganggapnya bukti tunggal nilai efektif Automatic-Reboot. Setelah reboot, masuk kembali dan ulangi cek layanan serta GET HTTPS.</p>
-<h3>4.4 — Catatan opsional: Ubuntu Pro dan Livepatch</h3>
+<h3>4.4 Catatan opsional: Ubuntu Pro dan Livepatch</h3>
 <p><strong>Kapan dipakai:</strong> saat kamu tidak bisa segera reboot setelah perbaikan kernel dan sudah memakai Ubuntu Pro. <strong>Yang berubah:</strong> sebagian perbaikan kernel berlaku tanpa reboot segera; bila dilewati, kamu reboot sesuai rencana di 4.3.</p>
-<p>Livepatch dapat menambal kerentanan kernel tingkat high dan critical tanpa reboot segera. Ini memerlukan Ubuntu Pro, snapd, serta kernel yang didukung. Periksa kompatibilitas dan kapasitas memori di S12–S13. Livepatch bukan pengganti restart layanan atau reboot terencana selamanya.</p>
+<p>Livepatch dapat menambal kerentanan kernel tingkat high dan critical tanpa reboot segera. Ini memerlukan Ubuntu Pro, snapd, serta kernel yang didukung. Periksa kompatibilitas dan kapasitas memori di S12-S13. Livepatch bukan pengganti restart layanan atau reboot terencana selamanya.</p>
 <figure class="inline-fig"><img src="../2026-12-08-a6-isi-3-pembaruan-reboot-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Keping pembaruan diarahkan ke slot server di samping perisai hijau, panah reboot berwarna amber, kalender, dan jam." /></figure>
-<h2 id="id-s6">5. Susun rutinitas perawatan dan tutup jalur A1–A6</h2>
-<p>A1–A6 menjadi fondasi pengelolaan aplikasi umum: akses, layanan, secret, HTTPS, backup, lalu perawatan. Keberhasilannya ditentukan oleh pemeriksaan nyata pada aplikasimu, bukan hanya selesainya membaca tutorial.</p>
-<h3>5.1 — Jalankan pemeriksaan mingguan</h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<h2 id="id-s6">5. Susun rutinitas perawatan dan tutup jalur A1-A6</h2>
+<p>A1-A6 menjadi fondasi pengelolaan aplikasi umum: akses, layanan, secret, HTTPS, backup, lalu perawatan. Ukurannya adalah hasil pemeriksaan pada aplikasimu sendiri.</p>
+<h3>5.1 Jalankan pemeriksaan mingguan</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code># Quick weekly VPS health summary: failed units, alerts, backup timer, disk, RAM, reboot flag
 systemctl --failed --no-pager
 sudo journalctl -t vps-alert --since "7 days ago" --no-pager
@@ -791,7 +791,7 @@ df -h -x tmpfs -x devtmpfs
 free -h
 ls -l /var/run/reboot-required 2&gt;/dev/null || echo "No reboot required"</code></pre>
 <p><strong>Tanda berhasil:</strong> Harapkan tidak ada unit gagal yang belum ditangani, timer menunggu, dan kapasitas cukup. Tinjau peringatan baru dan penanda reboot. Tidak adanya catatan alert tidak membuktikan semua layanan atau jaringan selalu sehat.</p>
-<h3>5.2 — Jadwal perawatan sederhana</h3>
+<h3>5.2 Jadwal perawatan sederhana</h3>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Kapan</th><th>Pemeriksaan</th></tr></thead><tbody><tr><td>Mingguan</td><td>Unit gagal, alert, timer backup, disk, RAM, dan GET HTTPS dari luar</td></tr><tr><td>Bulanan</td><td>Log update, ukuran journal dan Caddy, serta restore A5 dan pembersihannya</td></tr><tr><td>Sesudah konfigurasi berubah atau reboot</td><td>Validasi Caddy, cek layanan, respons aplikasi, dan backup berikutnya</td></tr></tbody></table></div>
 <h2 id="id-s7">Checklist akhir</h2>
 <table data-fw-checklist="monitor-vps-apps-and-security-updates">
@@ -802,7 +802,7 @@ ls -l /var/run/reboot-required 2&gt;/dev/null || echo "No reboot required"</code
 <tr><td>2. HTTPS tepercaya dan log akses berotasi sudah diperiksa (A4); rotasi Caddy <code>20MiB</code>, 5 arsip, <code>336h</code> diterapkan setelah restart yang direncanakan</td><td>☐</td></tr>
 <tr><td>3. Templat alert dan kedua drop-in terpasang; uji manual terlihat di journal</td><td>☐</td></tr>
 <tr><td>4. Dry-run update lulus; tanggung jawab restart dan reboot dipahami</td><td>☐</td></tr>
-<tr><td>5. A1–A5 tetap terpelihara: akses SSH, user sudo <code>username</code>, dan pembatasan firewall (A1); secret di luar Git dan drop-in secret tidak ditimpa (A3); backup off-site terbaru dan uji pemulihan berkala lulus (A5)</td><td>☐</td></tr>
+<tr><td>5. A1-A5 tetap terpelihara: akses SSH, user sudo <code>username</code>, dan pembatasan firewall (A1); secret di luar Git dan drop-in secret tidak ditimpa (A3); backup off-site terbaru dan uji pemulihan berkala lulus (A5)</td><td>☐</td></tr>
 <tr><td>Seluruh checklist ditinjau sebelum lanjut ke A7</td><td>☐</td></tr>
 </tbody>
 </table>
@@ -811,7 +811,7 @@ ls -l /var/run/reboot-required 2&gt;/dev/null || echo "No reboot required"</code
 <div class="pm-toggle" role="group" aria-label="Versi prompt" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Siap pakai</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Isi sendiri</button></div>
 <div data-pm-panel="ready">
 <p>Tanpa mengisi apa pun: salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu. Blok ini memakai nilai bawaan (mode Pandu, pemula, peringatan hanya di journal lokal (seperti di artikel); agent memeriksa layanan lewat perintah baca-saja). Setelah menempel, berikan teks artikelnya ke agent. Baca setiap perintah sebelum menyetujuinya. Ingin mengatur lingkunganmu sendiri? Pilih “Isi sendiri”.</p>
-<p class="where"><strong>Agent AI — tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<p class="where"><strong>Agent AI: tempel sebagai pesan pertama; bukan perintah shell</strong></p>
 <pre><code>Halo! Tolong bantu saya menerapkan artikel ini di server saya sendiri:
 "Pantau Aplikasi VPS dan Kelola Pembaruan Keamanan".
 Artikel memakai Ubuntu 24.04 LTS sebagai contoh. Lingkungan saya bisa
@@ -941,7 +941,7 @@ cek manual, plus daftar singkat semua tempat kamu menyesuaikan artikel.</code></
 <p>Ganti setiap <code>[ISI: ...]</code> dengan nilaimu sendiri, lalu salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu. Isian yang kamu kosongkan atau jawab “tidak tahu” akan diperiksa agent lewat perintah baca-saja. Setelah menempel, berikan teks artikelnya ke agent. Baca setiap perintah sebelum menyetujuinya.</p>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Isian</th><th>Contoh</th><th>Boleh kosong?</th></tr></thead><tbody><tr><td>OS dan versi</td><td>Ubuntu 24.04 / Debian 12 / tidak tahu</td><td>Boleh, agent memeriksa lewat perintah baca-saja</td></tr><tr><td>User sudo</td><td><code>ubuntu</code></td><td>Boleh, agent memeriksa</td></tr><tr><td>Layanan yang dipantau</td><td><code>app.service</code>, <code>caddy.service</code></td><td>Boleh, kosong berarti daftar artikel</td></tr><tr><td>Kanal peringatan</td><td>hanya journal lokal</td><td>Boleh, kosong berarti hanya journal lokal</td></tr><tr><td>Domain situs di Caddyfile</td><td><code>example.com</code></td><td>Boleh, agent memeriksa</td></tr><tr><td>Ukuran server (RAM dan disk)</td><td>RAM 2 GB / disk 40 GB</td><td>Boleh, agent memeriksa</td></tr><tr><td>Jendela pemeliharaan untuk reboot</td><td>Minggu 02:00</td><td>Boleh, agent bertanya sebelum reboot apa pun</td></tr><tr><td>Snapshot atau backup sudah ada</td><td>ya / tidak / tidak tahu</td><td>Boleh, agent tetap bertanya sebelum mengubah apa pun</td></tr><tr><td>Akses konsol web penyedia</td><td>ya / tidak / tidak tahu</td><td>Boleh</td></tr><tr><td>Pengalaman saya</td><td>pemula / menengah / mahir</td><td>Boleh, kosong berarti pemula</td></tr><tr><td>MODE</td><td>Ketat / Pandu / Cepat</td><td>Boleh, kosong berarti Pandu</td></tr></tbody></table></div>
 <p>Jangan isi password, token, atau key di isian mana pun.</p>
-<p class="where"><strong>Agent AI — tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<p class="where"><strong>Agent AI: tempel sebagai pesan pertama; bukan perintah shell</strong></p>
 <pre><code>Halo! Tolong bantu saya menerapkan artikel ini di server saya sendiri:
 "Pantau Aplikasi VPS dan Kelola Pembaruan Keamanan".
 Artikel memakai Ubuntu 24.04 LTS sebagai contoh. Lingkungan saya bisa
@@ -1072,14 +1072,14 @@ cek manual, plus daftar singkat semua tempat kamu menyesuaikan artikel.</code></
 <p><strong>Tanda berhasil:</strong> Agent memulai dengan meringkas lingkungan dan mode kamu, memeriksa server lewat perintah baca-saja, memberi label pada setiap penyesuaian dari artikel, dan meminta konfirmasi khusus sebelum setiap langkah yang mengubah sistem. Jika hasil berbeda atau ada error, agent menjalankan pemeriksaan baca-saja, mengusulkan perbaikan, dan menunggu konfirmasi kamu. Hasil diperiksa tanpa menampilkan secret.</p>
 <h2 id="id-s9">Sumber dan tanggal tinjauan</h2>
 
-<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Sumber</th><th>Terbit/pembaruan</th><th>Dicek</th></tr></thead><tbody><tr><td>S1 — Ubuntu Server Documentation — Automatic updates — <a href="https://documentation.ubuntu.com/server/how-to/software/automatic-updates/" rel="noopener">S1</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S2 — Ubuntu Server Documentation — Package management — <a href="https://documentation.ubuntu.com/server/how-to/software/package-management/" rel="noopener">S2</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S3 — Ubuntu Changelogs (resmi) — Daftar paket <code>unattended-upgrades</code> (<code>main</code>) — <a href="https://changelogs.ubuntu.com/changelogs/pool/main/u/unattended-upgrades/" rel="noopener">S3</a></td><td>Cabang 24.04 <code>unattended-upgrades_2.9.1+nmu4ubuntu1/</code> bertanggal 12 Feb 2024</td><td>8 Des 2026</td></tr><tr><td>S4 — Ubuntu Changelogs (resmi) — Daftar paket <code>needrestart</code> (<code>main</code>) — <a href="https://changelogs.ubuntu.com/changelogs/pool/main/n/needrestart/" rel="noopener">S4</a></td><td>Cabang 24.04 <code>needrestart_3.6-7ubuntu4/</code> (4 Apr 2024) hingga <code>needrestart_3.6-7ubuntu4.6/</code> (17 Nov 2026)</td><td>8 Des 2026</td></tr><tr><td>S5 — systemd v255 Manpage — <code>systemctl(1)</code> — <a href="https://www.freedesktop.org/software/systemd/man/255/systemctl.html" rel="noopener">S5</a></td><td>Versi systemd 255 (cabang Ubuntu 24.04)</td><td>8 Des 2026</td></tr><tr><td>S6 — systemd v255 Manpage — <code>journalctl(1)</code> — <a href="https://www.freedesktop.org/software/systemd/man/255/journalctl.html" rel="noopener">S6</a></td><td>Versi systemd 255 (cabang Ubuntu 24.04)</td><td>8 Des 2026</td></tr><tr><td>S7 — systemd v255 Manpage — <code>journald.conf(5)</code> — <a href="https://www.freedesktop.org/software/systemd/man/255/journald.conf.html" rel="noopener">S7</a></td><td>Versi systemd 255 (cabang Ubuntu 24.04)</td><td>8 Des 2026</td></tr><tr><td>S8 — systemd v255 Manpage — <code>systemd.unit(5)</code> — <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.unit.html" rel="noopener">S8</a></td><td>Versi systemd 255 (cabang Ubuntu 24.04)</td><td>8 Des 2026</td></tr><tr><td>S9 — Caddy Documentation — <code>log</code> (Caddyfile directive) — <a href="https://caddyserver.com/docs/caddyfile/directives/log" rel="noopener">S9</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S10 — Caddy Documentation — Logging — <a href="https://caddyserver.com/docs/logging" rel="noopener">S10</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S11 — Linux man-pages — <code>df(1)</code>, <code>free(1)</code>, <code>uptime(1)</code> — <a href="https://man7.org/linux/man-pages/man1/df.1.html" rel="noopener">S11.1</a> · <a href="https://man7.org/linux/man-pages/man1/free.1.html" rel="noopener">S11.2</a> · <a href="https://man7.org/linux/man-pages/man1/uptime.1.html" rel="noopener">S11.3</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S12 — Canonical Livepatch Documentation — Overview — <a href="https://ubuntu.com/security/livepatch/docs" rel="noopener">S12</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S13 — Ubuntu Pro Client Documentation — How to manage Livepatch &amp; Which services are for me? — <a href="https://documentation.ubuntu.com/pro-client/en/docs/howtoguides/enable_livepatch/" rel="noopener">S13.1</a> · <a href="https://documentation.ubuntu.com/pro-client/en/docs/explanations/which_services/" rel="noopener">S13.2</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S14 — RFC Editor — RFC 2606 &amp; RFC 5737 — <a href="https://www.rfc-editor.org/rfc/rfc2606" rel="noopener">S14.1</a> · <a href="https://www.rfc-editor.org/rfc/rfc5737" rel="noopener">S14.2</a></td><td>RFC 2606: Jun 1999; RFC 5737: Jan 2010</td><td>8 Des 2026</td></tr><tr><td>S15 — Ubuntu Manpages (Noble 24.04) — <code>needrestart(1)</code> &amp; <code>unattended-upgrade(8)</code> — <a href="https://manpages.ubuntu.com/manpages/noble/en/man1/needrestart.1.html" rel="noopener">S15.1</a> · <a href="https://manpages.ubuntu.com/manpages/noble/en/man8/unattended-upgrade.8.html" rel="noopener">S15.2</a></td><td>—</td><td>8 Des 2026 — rujukan tambahan; tidak terbaca, bukan dasar klaim</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Sumber</th><th>Terbit/pembaruan</th><th>Dicek</th></tr></thead><tbody><tr><td>S1: Ubuntu Server Documentation, Automatic updates, <a href="https://documentation.ubuntu.com/server/how-to/software/automatic-updates/" rel="noopener">S1</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S2: Ubuntu Server Documentation, Package management, <a href="https://documentation.ubuntu.com/server/how-to/software/package-management/" rel="noopener">S2</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S3: Ubuntu Changelogs (resmi), Daftar paket <code>unattended-upgrades</code> (<code>main</code>), <a href="https://changelogs.ubuntu.com/changelogs/pool/main/u/unattended-upgrades/" rel="noopener">S3</a></td><td>Cabang 24.04 <code>unattended-upgrades_2.9.1+nmu4ubuntu1/</code> bertanggal 12 Feb 2024</td><td>8 Des 2026</td></tr><tr><td>S4: Ubuntu Changelogs (resmi), Daftar paket <code>needrestart</code> (<code>main</code>), <a href="https://changelogs.ubuntu.com/changelogs/pool/main/n/needrestart/" rel="noopener">S4</a></td><td>Cabang 24.04 <code>needrestart_3.6-7ubuntu4/</code> (4 Apr 2024) hingga <code>needrestart_3.6-7ubuntu4.6/</code> (17 Nov 2026)</td><td>8 Des 2026</td></tr><tr><td>S5: systemd v255 Manpage, <code>systemctl(1)</code>, <a href="https://www.freedesktop.org/software/systemd/man/255/systemctl.html" rel="noopener">S5</a></td><td>Versi systemd 255 (cabang Ubuntu 24.04)</td><td>8 Des 2026</td></tr><tr><td>S6: systemd v255 Manpage, <code>journalctl(1)</code>, <a href="https://www.freedesktop.org/software/systemd/man/255/journalctl.html" rel="noopener">S6</a></td><td>Versi systemd 255 (cabang Ubuntu 24.04)</td><td>8 Des 2026</td></tr><tr><td>S7: systemd v255 Manpage, <code>journald.conf(5)</code>, <a href="https://www.freedesktop.org/software/systemd/man/255/journald.conf.html" rel="noopener">S7</a></td><td>Versi systemd 255 (cabang Ubuntu 24.04)</td><td>8 Des 2026</td></tr><tr><td>S8: systemd v255 Manpage, <code>systemd.unit(5)</code>, <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.unit.html" rel="noopener">S8</a></td><td>Versi systemd 255 (cabang Ubuntu 24.04)</td><td>8 Des 2026</td></tr><tr><td>S9: Caddy Documentation, <code>log</code> (Caddyfile directive), <a href="https://caddyserver.com/docs/caddyfile/directives/log" rel="noopener">S9</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S10: Caddy Documentation, Logging, <a href="https://caddyserver.com/docs/logging" rel="noopener">S10</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S11: Linux man-pages, <code>df(1)</code>, <code>free(1)</code>, <code>uptime(1)</code>, <a href="https://man7.org/linux/man-pages/man1/df.1.html" rel="noopener">S11.1</a> · <a href="https://man7.org/linux/man-pages/man1/free.1.html" rel="noopener">S11.2</a> · <a href="https://man7.org/linux/man-pages/man1/uptime.1.html" rel="noopener">S11.3</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S12: Canonical Livepatch Documentation, Overview, <a href="https://ubuntu.com/security/livepatch/docs" rel="noopener">S12</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S13: Ubuntu Pro Client Documentation, How to manage Livepatch &amp; Which services are for me?, <a href="https://documentation.ubuntu.com/pro-client/en/docs/howtoguides/enable_livepatch/" rel="noopener">S13.1</a> · <a href="https://documentation.ubuntu.com/pro-client/en/docs/explanations/which_services/" rel="noopener">S13.2</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S14: RFC Editor, RFC 2606 &amp; RFC 5737, <a href="https://www.rfc-editor.org/rfc/rfc2606" rel="noopener">S14.1</a> · <a href="https://www.rfc-editor.org/rfc/rfc5737" rel="noopener">S14.2</a></td><td>RFC 2606: Jun 1999; RFC 5737: Jan 2010</td><td>8 Des 2026</td></tr><tr><td>S15: Ubuntu Manpages (Noble 24.04), <code>needrestart(1)</code> &amp; <code>unattended-upgrade(8)</code>, <a href="https://manpages.ubuntu.com/manpages/noble/en/man1/needrestart.1.html" rel="noopener">S15.1</a> · <a href="https://manpages.ubuntu.com/manpages/noble/en/man8/unattended-upgrade.8.html" rel="noopener">S15.2</a></td><td>Tidak diketahui</td><td>8 Des 2026: rujukan tambahan; tidak terbaca, bukan dasar klaim</td></tr></tbody></table></div>
 <h2 id="id-s10">Tanya jawab</h2>
 <div class="faq-list"><details class="faq-item"><summary>Apakah satu VPS pemula perlu memasang Grafana atau layanan pemantauan berbayar?</summary><p>Tidak, untuk satu VPS kamu bisa memulai dengan alat bawaan Ubuntu 24.04: systemctl, journalctl, log akses Caddy, dan df atau free. Kombinasi ini ringan tanpa biaya tambahan. Pertimbangkan Uptime Kuma atau Prometheus dan Grafana baru ketika kamu mengelola banyak server atau membutuhkan dasbor grafik jangka panjang.</p></details>
 <details class="faq-item"><summary>Bagaimana mencegah log systemd dan log akses Caddy memenuhi disk VPS?</summary><p>Batasi ukuran systemd-journald memakai berkas drop-in di /etc/systemd/journald.conf.d/ dengan SystemMaxUse dan SystemKeepFree, lalu jalankan journalctl --rotate --vacuum-size saat perlu. Untuk Caddy, aktifkan rotasi roll_size, roll_keep, dan roll_keep_for pada blok log, kemudian restart layanan Caddy agar perubahan opsi berkas log benar-benar diterapkan.</p></details>
 <details class="faq-item"><summary>Apakah unattended-upgrades di Ubuntu 24.04 otomatis me-reboot VPS setelah update keamanan?</summary><p>Tidak secara bawaan, karena Unattended-Upgrade::Automatic-Reboot bernilai false. Namun sejak Ubuntu 24.04 LTS, needrestart otomatis me-restart layanan terdampak setelah pustaka diperbarui. Untuk pembaruan kernel, sistem membuat berkas /var/run/reboot-required agar kamu bisa menjadwalkan reboot terencana pada jam sepi sambil memantau layanan kembali aktif.</p></details>
 <details class="faq-item"><summary>Apakah Ubuntu Pro Livepatch wajib dipakai agar keamanan VPS tetap terjaga?</summary><p>Tidak wajib; unattended-upgrades bawaan ditambah jadwal reboot terencana sudah cukup aman bagi sebagian besar VPS tunggal. Livepatch bersifat opsional untuk menambal kerentanan kernel kritis tanpa reboot segera, tetapi memerlukan langganan Ubuntu Pro, snapd, dan kernel yang didukung, serta tidak cocok untuk VPS bermemori sangat kecil atau pengganti reboot selamanya.</p></details></div>
 <p>Informasi ini cepat berubah; cek sumber resmi untuk versi yang terpasang.</p>
-    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke A7</h2><p>Jalur aplikasi umum A1–A6 selesai sebagai rangkaian panduan. Setelah pemeriksaan nyata lolos, kamu bisa lanjut ke A7 untuk bot AI di VPS, atau memilih A8 sebagai jalur opsional Docker dan Docker Compose. Pertahankan rutinitas perawatan untuk aplikasi apa pun.</p></div><a class="btn btn-lime" href="#id-s7">Cek daftar periksa</a></div>
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke A7</h2><p>Jalur aplikasi umum A1-A6 selesai sebagai rangkaian panduan. Setelah pemeriksaan nyata lolos, kamu bisa lanjut ke A7 untuk bot AI di VPS, atau memilih A8 sebagai jalur opsional Docker dan Docker Compose. Pertahankan rutinitas perawatan untuk aplikasi apa pun.</p></div><a class="btn btn-lime" href="#id-s7">Cek daftar periksa</a></div>
   </article>
   <aside class="aside">
     <div class="cta-dark"><p class="kicker">// Checklist</p><h3>Pemantauan dan pembaruan sudah jalan?</h3><p>Cocokkan hasilmu dengan checklist akhir sebelum lanjut ke A7.</p><a class="btn btn-lime btn-block" href="#id-s7">Buka checklist</a></div>
