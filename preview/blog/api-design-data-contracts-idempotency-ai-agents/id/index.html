@@ -140,7 +140,7 @@ ul.fwc-list,ol.fwc-list{list-style:none;padding-left:0}
       <p class="lead">Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key.</p>
       <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-09">Dec 9, 2026</time><span class="dot">·</span><span>7 min read</span></div>
     </div>
-    <figure class="hero-figure"><img src="../2026-12-09-sd2-hero-a-v1.png" width="1672" height="941" alt="A robot agent and a server gripper hold a contract with a green seal as arrows from two identical request icons merge into a single result box." fetchpriority="high" /></figure>
+    <figure class="hero-figure"><img src="../2026-12-09-sd2-hero-a-v2.png" width="1672" height="941" alt="A robot agent and a server gripper hold a contract with a green seal as arrows from two identical request icons merge into a single result box." fetchpriority="high" /></figure>
   </div>
 </div></section>
 <div class="shell post-layout">
@@ -259,7 +259,7 @@ def validate_ticket_payload(payload: object) -&gt; list[str]:
 
     return errors</code></pre>
 <p><strong>Success check:</strong> Valid input returns []; invalid input returns errors suitable for a 422 response.</p>
-<figure class="inline-fig"><img src="../2026-12-09-sd2-isi-1-gerbang-validasi-skema-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A validation gate lets round, square, and triangular green pieces through while an irregular amber piece bounces away." /></figure>
+<figure class="inline-fig"><img src="../2026-12-09-sd2-isi-1-gerbang-validasi-skema-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Illustration of a data contract filter gate: matching geometric shapes pass cleanly to the right, while an unexpected amber shape is blocked at the gate." /></figure>
 <h2 id="en-s4">3. Protect POST retries</h2>
 <h3>3.1 Send one key per intended action</h3>
 <p>Reason: Reusing a key after a timeout lets the server recognize the same intended action.</p>
@@ -344,7 +344,7 @@ class InMemoryIdempotencyStore:
         }
         return 201, body</code></pre>
 <p><strong>Success check:</strong> Sequential calls return 201, then 200 for the same payload, or 409 for a changed payload.</p>
-<figure class="inline-fig"><img src="../2026-12-09-sd2-isi-2-alur-idempotency-key-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="The upper panel shows one new result card, and the lower panel shows a retry with the same green key reusing the saved result." /></figure>
+<figure class="inline-fig"><img src="../2026-12-09-sd2-isi-2-alur-idempotency-key-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Two packets marked with the same lock approach an agent station. A green path leads to the saved result." /></figure>
 <h2 id="en-s5">4. Check failure scenarios locally</h2>
 <h3>4.1 Run the contract checks</h3>
 <p>Reason: A local check makes rejection, replay, and conflict behavior visible.</p>
@@ -373,7 +373,7 @@ print("Case 3 (same retry):", store.handle_create_ticket(key, valid))
 print("Case 4 (key reuse):", store.handle_create_ticket(key, {**valid, "priority": "high"}))
 EOF</code></pre>
 <p><strong>Success check:</strong> Expected statuses are 422, 201, 200, 409; the middle responses share tkt_00001.</p>
-<figure class="inline-fig"><img src="../2026-12-09-sd2-isi-3-deteksi-konflik-payload-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A green check marks matching keys with identical seals in the top row, while an amber shield marks a conflict between different seals in the bottom row." /></figure>
+<figure class="inline-fig"><img src="../2026-12-09-sd2-isi-3-deteksi-konflik-payload-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Comparison of two idempotency key checks: matching keys with identical payload seals pass on the top track, while matching keys with mismatched seals trigger an amber shield on the bottom track." /></figure>
 <h2 id="en-s6">Final checklist</h2>
 <table data-fw-checklist="api-design-data-contracts-idempotency-ai-agents">
 <thead><tr><th>Step</th><th>Done?</th></tr></thead>
@@ -520,7 +520,7 @@ run) and note what must move to persistent storage in SD3.</code></pre>
     </div><p class="share-status" aria-live="polite"></p></div>
   </aside>
 </div>
-<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../system-design-basics-for-ai-builders/id/" tabindex="-1" aria-hidden="true"><img src="../../system-design-basics-for-ai-builders/2026-12-09-sd1-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span></div><h3><a href="../../system-design-basics-for-ai-builders/id/">System Design Basics for AI Beginners and Builders</a></h3><p><a class="more" href="../../system-design-basics-for-ai-builders/id/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../limit-ai-agent-permissions-and-check-security/id/" tabindex="-1" aria-hidden="true"><img src="../../limit-ai-agent-permissions-and-check-security/2026-12-09-a9-hero-a-v2.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Agents & Integrations</span></div><h3><a href="../../limit-ai-agent-permissions-and-check-security/id/">Limit AI Agent Permissions and Check Its Security</a></h3><p><a class="more" href="../../limit-ai-agent-permissions-and-check-security/id/">Read article →</a></p></div></article></div></div></section>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../system-design-basics-for-ai-builders/id/" tabindex="-1" aria-hidden="true"><img src="../../system-design-basics-for-ai-builders/2026-12-09-sd1-hero-b-v2.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span></div><h3><a href="../../system-design-basics-for-ai-builders/id/">System Design Basics for AI Beginners and Builders</a></h3><p><a class="more" href="../../system-design-basics-for-ai-builders/id/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../limit-ai-agent-permissions-and-check-security/id/" tabindex="-1" aria-hidden="true"><img src="../../limit-ai-agent-permissions-and-check-security/2026-12-09-a9-hero-a-v2.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Agents & Integrations</span></div><h3><a href="../../limit-ai-agent-permissions-and-check-security/id/">Limit AI Agent Permissions and Check Its Security</a></h3><p><a class="more" href="../../limit-ai-agent-permissions-and-check-security/id/">Read article →</a></p></div></article></div></div></section>
 </main>
 <footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
 </div>
@@ -540,7 +540,7 @@ run) and note what must move to persistent storage in SD3.</code></pre>
       <p class="lead">Panduan desain REST API untuk aplikasi dan agent AI: kontrak data JSON Schema ketat, validasi server, kode status HTTP tepat, dan Idempotency-Key anti-ganda.</p>
       <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-09">9 Des 2026</time><span class="dot">·</span><span>8 menit baca</span></div>
     </div>
-    <figure class="hero-figure"><img src="../2026-12-09-sd2-hero-a-v1.png" width="1672" height="941" alt="Robot agen dan penjepit server memegang kontrak bersegel hijau, sementara panah dari dua ikon permintaan yang sama bergabung menuju satu kotak hasil." fetchpriority="high" /></figure>
+    <figure class="hero-figure"><img src="../2026-12-09-sd2-hero-a-v2.png" width="1672" height="941" alt="Robot agen dan penjepit server memegang kontrak bersegel hijau, sementara panah dari dua ikon permintaan yang sama bergabung menuju satu kotak hasil." fetchpriority="high" /></figure>
   </div>
 </div></section>
 <div class="shell post-layout">
@@ -659,7 +659,7 @@ def validate_ticket_payload(payload: object) -&gt; list[str]:
 
     return errors</code></pre>
 <p><strong>Tanda berhasil:</strong> Fungsi mengembalikan daftar kosong <code>[]</code> untuk payload sah dan daftar pesan error spesifik (siap dikembalikan sebagai HTTP <code>422</code>) untuk field berlebih, field hilang, atau judul terlalu pendek/panjang.</p>
-<figure class="inline-fig"><img src="../2026-12-09-sd2-isi-1-gerbang-validasi-skema-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Gerbang validasi meloloskan bentuk bulat, persegi, dan segitiga hijau, sementara bentuk tak beraturan berwarna kuning jingga terpental." /></figure>
+<figure class="inline-fig"><img src="../2026-12-09-sd2-isi-1-gerbang-validasi-skema-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Ilustrasi gerbang penyaring kontrak data: bentuk geometris yang sesuai lolos mulus ke sisi kanan, sedangkan bentuk asing berwarna amber tertahan di depan gerbang." /></figure>
 <h2 id="id-s4">3. Lindungi aksi <code>POST</code> dengan header <code>Idempotency-Key</code></h2>
 <h3>3.1 Kirim permintaan tulis dengan kunci idempotency unik buatan klien</h3>
 <p>Merujuk Stripe API Docs (dicek 9 Des 2026), klien atau orkestrator agent membuat satu kunci acak (UUID v4, maksimal 255 karakter, tanpa email atau data pribadi) untuk satu niat aksi lalu memakai kunci yang sama bila perlu mengulang karena timeout.</p>
@@ -744,7 +744,7 @@ class InMemoryIdempotencyStore:
         }
         return 201, body</code></pre>
 <p><strong>Tanda berhasil:</strong> Validasi gagal (<code>422</code>) tidak disimpan ke tabel idempotency sehingga klien bisa memperbaiki payload dan mengulang, replay dengan kunci dan isi sama membalas <code>200</code> dengan <code>ticket_id</code> identik, dan kunci sama dengan isi berbeda ditolak <code>409 Conflict</code>.</p>
-<figure class="inline-fig"><img src="../2026-12-09-sd2-isi-2-alur-idempotency-key-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Panel atas menunjukkan satu kartu hasil baru, dan panel bawah menunjukkan permintaan ulang dengan kunci hijau yang sama menggunakan hasil tersimpan." /></figure>
+<figure class="inline-fig"><img src="../2026-12-09-sd2-isi-2-alur-idempotency-key-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Dua paket berkunci sama bergerak ke loket agen. Satu jalur hijau mengarah ke hasil tersimpan." /></figure>
 <h2 id="id-s5">4. Uji tiga skenario kegagalan kontrak di laptop</h2>
 <h3>4.1 Jalankan skrip verifikasi tiga skenario kontrak</h3>
 <p>Membuktikan secara cepat di mesin lokal bahwa kontrak data menolak field asing, tidak menggandakan record pada retry, dan mendeteksi penyalahgunaan kunci idempotency sebelum kamu memindahkan penyimpanan kunci ke database (SD3).</p>
@@ -773,7 +773,7 @@ print("Case 3 (same retry):", store.handle_create_ticket(key, valid))
 print("Case 4 (key reuse):", store.handle_create_ticket(key, {**valid, "priority": "high"}))
 EOF</code></pre>
 <p><strong>Tanda berhasil:</strong> Keluaran berturut-turut menampilkan status <code>422</code>, <code>201</code> (<code>tkt_00001</code>), <code>200</code> (<code>tkt_00001</code> yang sama, bukan <code>tkt_00002</code>), dan <code>409</code> (<code>idempotency_conflict</code>).</p>
-<figure class="inline-fig"><img src="../2026-12-09-sd2-isi-3-deteksi-konflik-payload-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Centang hijau menandai pasangan kunci dengan segel identik di baris atas, sementara perisai kuning jingga menandai konflik dua segel berbeda di baris bawah." /></figure>
+<figure class="inline-fig"><img src="../2026-12-09-sd2-isi-3-deteksi-konflik-payload-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Perbandingan dua pemeriksaan kunci idempotency: kunci sama dengan segel payload identik diteruskan di baris atas, sedangkan kunci sama dengan segel berbeda ditahan perisai amber di baris bawah." /></figure>
 <h2 id="id-s6">Checklist akhir</h2>
 <table data-fw-checklist="api-design-data-contracts-idempotency-ai-agents">
 <thead><tr><th>Langkah</th><th>Sudah?</th></tr></thead>
@@ -928,7 +928,7 @@ database permanen pada SD3.</code></pre>
     </div><p class="share-status" aria-live="polite"></p></div>
   </aside>
 </div>
-<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../system-design-basics-for-ai-builders/id/" tabindex="-1" aria-hidden="true"><img src="../../system-design-basics-for-ai-builders/2026-12-09-sd1-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span></div><h3><a href="../../system-design-basics-for-ai-builders/id/">Peta Dasar System Design untuk Pemula AI dan Builder</a></h3><p><a class="more" href="../../system-design-basics-for-ai-builders/id/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../limit-ai-agent-permissions-and-check-security/id/" tabindex="-1" aria-hidden="true"><img src="../../limit-ai-agent-permissions-and-check-security/2026-12-09-a9-hero-a-v2.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Agent & Integrasi</span></div><h3><a href="../../limit-ai-agent-permissions-and-check-security/id/">Batasi Wewenang dan Periksa Keamanan Agent AI</a></h3><p><a class="more" href="../../limit-ai-agent-permissions-and-check-security/id/">Baca artikel →</a></p></div></article></div></div></section>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../system-design-basics-for-ai-builders/id/" tabindex="-1" aria-hidden="true"><img src="../../system-design-basics-for-ai-builders/2026-12-09-sd1-hero-b-v2.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span></div><h3><a href="../../system-design-basics-for-ai-builders/id/">Peta Dasar System Design untuk Pemula AI dan Builder</a></h3><p><a class="more" href="../../system-design-basics-for-ai-builders/id/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../limit-ai-agent-permissions-and-check-security/id/" tabindex="-1" aria-hidden="true"><img src="../../limit-ai-agent-permissions-and-check-security/2026-12-09-a9-hero-a-v2.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Agent & Integrasi</span></div><h3><a href="../../limit-ai-agent-permissions-and-check-security/id/">Batasi Wewenang dan Periksa Keamanan Agent AI</a></h3><p><a class="more" href="../../limit-ai-agent-permissions-and-check-security/id/">Baca artikel →</a></p></div></article></div></div></section>
 </main>
 <footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
 </div>
