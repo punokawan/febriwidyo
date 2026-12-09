@@ -387,7 +387,9 @@ sleep 1
 curl -fsS http://127.0.0.1:3000</code></pre>
 <p><strong>Success check:</strong> Expect <code>{"status":"ok","version":"node-v1"}</code>. The process runs as the <code>app</code> user from <code>/usr/bin/node</code>. To return to the Python example, set <code>ExecStart=</code> back to <code>/usr/bin/python3 /opt/app/current/server.py</code> and point <code>/opt/app/current</code> at <code>/opt/app/releases/v1</code>.</p>
 <h2 id="en-agent">Apply it with your AI agent</h2>
-<p>Copy the prompt below as the first message to your chosen agent. Replace the sample values in “My environment” with your own, pick a mode, then provide the article text. Anything you leave blank, the agent checks with read-only commands. Read every command before approving it.</p>
+<p>Replace every <code>[FILL: ...]</code> with your own value, then copy the whole block below as the first message to your chosen agent. Anything you leave blank or answer “not sure”, the agent checks with read-only commands. After pasting, give the agent the article text. Read every command before approving it.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Field</th><th>Example</th><th>May be blank?</th></tr></thead><tbody><tr><td>OS and version</td><td>Ubuntu 24.04 / Debian 12 / not sure</td><td>Yes, the agent checks with read-only commands</td></tr><tr><td>VPS provider</td><td>DigitalOcean / Hetzner / Biznet Gio</td><td>Yes</td></tr><tr><td>Sudo user</td><td><code>ubuntu</code></td><td>Yes, the agent checks</td></tr><tr><td>App type</td><td>Python / Node.js / Go / other</td><td>Yes, blank means the article’s sample app</td></tr><tr><td>App port</td><td><code>3000</code></td><td>Yes, blank means 3000</td></tr><tr><td>Snapshot or backup</td><td>yes / no / not sure</td><td>Yes, the agent still asks before changing anything</td></tr><tr><td>Provider web console</td><td>yes / no / not sure</td><td>Yes</td></tr><tr><td>Experience</td><td>beginner / intermediate / advanced</td><td>Yes, blank means beginner</td></tr><tr><td>Mode</td><td>Strict / Guided / Fast</td><td>Yes, blank means Guided</td></tr></tbody></table></div>
+<p>Never put passwords, tokens, or keys in any field.</p>
 <div class="warn-box"><p>Do not paste tokens, passwords, or keys into the agent chat. This prompt does not guarantee results; check each stage’s output.</p></div>
 <p class="where"><strong>AI agent — paste as the first message; not a shell command</strong></p>
 <pre><code>Hi! Please help me apply this article on my own server:
@@ -395,18 +397,19 @@ curl -fsS http://127.0.0.1:3000</code></pre>
 The article uses Ubuntu 24.04 LTS as its example. My setup may differ,
 so help me adapt it, and be clear about what you changed.
 
-MY ENVIRONMENT (sample values: replace them with mine; leave blank
-if unsure and check with read-only commands, asking me when in doubt)
-- OS and version: Ubuntu 24.04 LTS
-- VPS provider: (for example DigitalOcean, Hetzner, Biznet Gio)
-- Sudo user: ubuntu
-- App type: Python http.server example (or Python with venv,
-  Node.js, other)
-- App port: 3000, local only (127.0.0.1)
-- Snapshot or backup exists: yes / no / not sure
-- Provider web console access: yes / no / not sure
-- My experience: beginner / intermediate / advanced
-- MODE: Guided
+MY ENVIRONMENT (I replaced each [FILL: ...] with my own value; never
+put passwords, tokens, or keys in these fields. A field left blank,
+left as [FILL: ...], or answered "not sure" means: check it yourself
+with read-only commands, and ask me when in doubt.)
+- OS and version: [FILL: Ubuntu 24.04 / Debian 12 / not sure]
+- VPS provider: [FILL: DigitalOcean / Hetzner / Biznet Gio / other / not sure]
+- Sudo user: [FILL: your sudo username, e.g. ubuntu]
+- App type: [FILL: Python / Node.js / Go / other; blank = the article's sample app]
+- App port: [FILL: local port, e.g. 3000; blank = 3000], local only (127.0.0.1)
+- Snapshot or backup exists: [FILL: yes / no / not sure]
+- Provider web console access: [FILL: yes / no / not sure]
+- My experience: [FILL: beginner / intermediate / advanced; blank = beginner]
+- MODE: [FILL: Strict / Guided / Fast; blank = Guided]
 
 FIXED RULES (apply in every mode; no mode, experience level,
 adaptation, or error fix can relax them)
@@ -786,7 +789,9 @@ sleep 1
 curl -fsS http://127.0.0.1:3000</code></pre>
 <p><strong>Tanda berhasil:</strong> Hasilnya <code>{"status":"ok","version":"node-v1"}</code>. Proses berjalan sebagai user <code>app</code> dari <code>/usr/bin/node</code>. Untuk kembali ke contoh Python, kembalikan <code>ExecStart=</code> ke <code>/usr/bin/python3 /opt/app/current/server.py</code> dan arahkan <code>/opt/app/current</code> ke <code>/opt/app/releases/v1</code>.</p>
 <h2 id="id-agent">Terapkan lewat agent-mu</h2>
-<p>Salin prompt berikut sebagai pesan pertama ke agent pilihanmu. Ganti nilai contoh di “Lingkungan saya” dengan milikmu, pilih mode, lalu sediakan teks artikelnya. Isian yang kamu kosongkan akan diperiksa agent lewat perintah baca-saja. Baca setiap perintah sebelum menyetujuinya.</p>
+<p>Ganti setiap <code>[ISI: ...]</code> dengan nilaimu sendiri, lalu salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu. Isian yang kamu kosongkan atau jawab “tidak tahu” akan diperiksa agent lewat perintah baca-saja. Setelah menempel, berikan teks artikelnya ke agent. Baca setiap perintah sebelum menyetujuinya.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Isian</th><th>Contoh</th><th>Boleh kosong?</th></tr></thead><tbody><tr><td>OS dan versi</td><td>Ubuntu 24.04 / Debian 12 / tidak tahu</td><td>Boleh, agent memeriksa lewat perintah baca-saja</td></tr><tr><td>Penyedia VPS</td><td>DigitalOcean / Hetzner / Biznet Gio</td><td>Boleh</td></tr><tr><td>User sudo</td><td><code>ubuntu</code></td><td>Boleh, agent memeriksa</td></tr><tr><td>Jenis aplikasi</td><td>Python / Node.js / Go / lainnya</td><td>Boleh, kosong berarti aplikasi contoh artikel</td></tr><tr><td>Port aplikasi</td><td><code>3000</code></td><td>Boleh, kosong berarti 3000</td></tr><tr><td>Snapshot atau backup</td><td>ya / tidak / tidak tahu</td><td>Boleh, agent tetap bertanya sebelum mengubah apa pun</td></tr><tr><td>Konsol web penyedia</td><td>ya / tidak / tidak tahu</td><td>Boleh</td></tr><tr><td>Pengalaman</td><td>pemula / menengah / mahir</td><td>Boleh, kosong berarti pemula</td></tr><tr><td>Mode</td><td>Ketat / Pandu / Cepat</td><td>Boleh, kosong berarti Pandu</td></tr></tbody></table></div>
+<p>Jangan isi password, token, atau key di isian mana pun.</p>
 <div class="warn-box"><p>Jangan tempel token, password, atau key ke chat agent. Prompt ini tidak menjamin hasil; periksa keluaran setiap tahap.</p></div>
 <p class="where"><strong>Agent AI — tempel sebagai pesan pertama; bukan perintah shell</strong></p>
 <pre><code>Halo! Tolong bantu saya menerapkan artikel ini di server saya sendiri:
@@ -795,19 +800,20 @@ Artikel memakai Ubuntu 24.04 LTS sebagai contoh. Lingkungan saya bisa
 berbeda, jadi bantu saya menyesuaikannya dan sebutkan dengan jelas
 apa yang kamu ubah.
 
-LINGKUNGAN SAYA (nilai contoh: ganti dengan milik saya; kosongkan
-bila tidak tahu, periksa dengan perintah baca-saja, dan tanya saya
-bila ragu)
-- OS dan versi: Ubuntu 24.04 LTS
-- Penyedia VPS: (mis. DigitalOcean, Hetzner, Biznet Gio)
-- User sudo: ubuntu
-- Jenis aplikasi: contoh Python http.server (atau Python dengan venv,
-  Node.js, lainnya)
-- Port aplikasi: 3000, hanya lokal (127.0.0.1)
-- Snapshot atau backup sudah ada: ya / tidak / tidak tahu
-- Akses konsol web penyedia: ya / tidak / tidak tahu
-- Pengalaman saya: pemula / menengah / mahir
-- MODE: Pandu
+LINGKUNGAN SAYA (setiap [ISI: ...] sudah saya ganti dengan nilai saya;
+jangan pernah isi password, token, atau key di isian ini. Isian yang
+dikosongkan, tetap berupa [ISI: ...], atau dijawab "tidak tahu"
+berarti: periksa sendiri dengan perintah baca-saja, dan tanya saya
+bila ragu.)
+- OS dan versi: [ISI: Ubuntu 24.04 / Debian 12 / tidak tahu]
+- Penyedia VPS: [ISI: DigitalOcean / Hetzner / Biznet Gio / lainnya / tidak tahu]
+- User sudo: [ISI: nama user sudo kamu, mis. ubuntu]
+- Jenis aplikasi: [ISI: Python / Node.js / Go / lainnya; kosong = aplikasi contoh artikel]
+- Port aplikasi: [ISI: port lokal, mis. 3000; kosong = 3000], hanya lokal (127.0.0.1)
+- Snapshot atau backup sudah ada: [ISI: ya / tidak / tidak tahu]
+- Akses konsol web penyedia: [ISI: ya / tidak / tidak tahu]
+- Pengalaman saya: [ISI: pemula / menengah / mahir; kosong = pemula]
+- MODE: [ISI: Ketat / Pandu / Cepat; kosong = Pandu]
 
 ATURAN TETAP (berlaku di semua mode; mode, tingkat pengalaman,
 penyesuaian, atau perbaikan error tidak boleh melonggarkannya)
