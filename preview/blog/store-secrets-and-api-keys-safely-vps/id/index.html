@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
 <link rel="stylesheet" href="../blog-v3.css" />
+<style>.pm-toggle{display:inline-flex;padding:3px;gap:2px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);margin:6px 0 14px}.pm-toggle[hidden]{display:none}.pm-btn{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:9px 14px;min-height:36px;line-height:1;cursor:pointer}.pm-btn[aria-pressed="true"]{background:var(--dark);color:var(--surface)}.pm-btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}[data-pm-panel][hidden]{display:none}</style>
 <style>.prose .tbl-wrap{overflow-x:auto;margin:14px 0 24px}.prose .tbl-wrap table{margin:0;min-width:520px}.prose table.tbl td:last-child,.prose table.tbl th:last-child{text-align:left;width:auto}</style>
 <!-- Saat terbit: canonical, hreflang, og:url, og:image (absolut) diisi dengan alamat final. Pratinjau sengaja tanpa alamat absolut. -->
 <meta property="og:type" content="article" />
@@ -143,7 +144,7 @@ git check-ignore -v .env
 git status --short</code></pre>
 <p><strong>Success check:</strong> <code>git check-ignore -v .env</code> should show the matching rule. In a clean project, this tutorial adds only <code>.gitignore</code> and <code>.env.example</code>; inspect any other changes. If <code>.env</code> is tracked or contained a committed key, revoke the key first, then address tracking and history through the incident procedure.</p>
 <h2 id="en-s3">2. Option 1: <code>EnvironmentFile=</code> with <code>600</code> permissions</h2>
-<p>Choose this option if your app only accepts environment variables. Keep values outside the code in a <code>root:root</code> file with mode <code>600</code>. The service manager reads the file before starting the <code>User=app</code> process, so <code>app</code> does not need direct access to the source file. Do not put secret values directly in a unit’s <code>Environment=</code> setting.</p>
+<p>Choose this option if your app only accepts environment variables. Keep values outside the code in a <code>root:root</code> file with mode <code>600</code>. The service manager reads the file before starting the <code>User=app</code> process, so <code>app</code> does not need direct access to the source file. Do not put secret values directly in a unit’s <code>Environment=</code> setting. If you already stored the key in A1’s <code>/opt/app/.env</code>, move the value to <code>/etc/app/app.env</code> and delete the old file so no second copy remains.</p>
 <h3>2.1 — Create the directory and open the secret file</h3>
 <p class="where"><strong>VPS — as sudo user (username)</strong></p>
 <pre><code>sudo install -d -m 700 -o root -g root /etc/app
@@ -231,52 +232,106 @@ systemctl show -p EnvironmentFiles -p LoadCredentialEncrypted app.service</code>
 <p><strong>Success check:</strong> Used directories should be mode <code>700</code>, owned by <code>root:root</code>; the <code>.env</code> file should be mode <code>600</code>. Encrypted credentials sit in a root-only directory. systemd properties show paths or IDs, not secret values. This command suppresses missing-path errors: empty output is not proof of success. Check the paths for the option you actually installed.</p>
 <h3>5.2 — Check direct access and logs</h3>
 <p class="where"><strong>VPS — as sudo user (username)</strong></p>
-<pre><code>sudo -u app test -r /etc/app/app.env &amp;&amp; echo "PERLU PERBAIKAN: app bisa membaca file .env" || echo "AMAN: akses baca langsung ditolak"
+<pre><code>sudo -u app test -r /etc/app/app.env &amp;&amp; echo "NEEDS FIX: app can read .env" || echo "SAFE: direct read denied"
 sudo journalctl -u app.service -n 30 --no-pager</code></pre>
-<p><strong>Success check:</strong> For option 1, expect <code>AMAN: akses baca langsung ditolak</code> after confirming the file exists in step 5.1. The same message can appear if the file is missing. Review logs locally before sharing them. If a key appears, follow the incident response in step 4.</p>
+<p><strong>Success check:</strong> For option 1, expect <code>SAFE: direct read denied</code> after confirming the file exists in step 5.1. The same message can appear if the file is missing. Review logs locally before sharing them. If a key appears, follow the incident response in step 4.</p>
 <h3>5.3 — Check tracked filenames in Git</h3>
 <p class="where"><strong>Laptop — your local account (inside your Git repository)</strong></p>
-<pre><code>git ls-files | grep -E '(^|/)\.env($|\.)|\.cred$|\.key$|\.pem$' | grep -v '\.env\.example$' || echo "AMAN: tidak ada berkas secret terlacak Git"</code></pre>
-<p><strong>Success check:</strong> Expect <code>AMAN: tidak ada berkas secret terlacak Git</code>. Investigate any listed files and revoke exposed keys before cleaning Git. This check only matches filenames; a clean result does not prove source contents or history contain no secrets. Secret scanning adds another layer.</p>
+<pre><code>git ls-files | grep -E '(^|/)\.env($|\.)|\.cred$|\.key$|\.pem$' | grep -v '\.env\.example$' || echo "SAFE: no secret files tracked by Git"</code></pre>
+<p><strong>Success check:</strong> Expect <code>SAFE: no secret files tracked by Git</code>. Investigate any listed files and revoke exposed keys before cleaning Git. This check only matches filenames; a clean result does not prove source contents or history contain no secrets. Secret scanning adds another layer.</p>
 <figure class="inline-fig"><img src="../2026-12-08-a3-isi-3-cek-kebersihan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Three green check badges mark a repository branch icon, a padlocked file, and a log scroll." /></figure>
 <h2 id="en-s7">Final checklist</h2>
 <ul><li>☐ <code>.gitignore</code> includes secret patterns and the <code>.env.example</code> exception; tracked files have been reviewed.</li><li>☐ No secret value appears in the unit’s <code>Environment=</code> settings.</li><li>☐ One option is configured for the key: mode-<code>600</code> <code>EnvironmentFile=</code> or <code>LoadCredentialEncrypted=</code>.</li><li>☐ <code>app.service</code> is active and reviewed logs do not display secrets.</li><li>☐ You have tested an application operation that uses the key.</li><li>☐ Least privilege, separate environments, alerts, and available limits have been checked.</li><li>☐ Rotation and emergency revocation procedures are documented.</li></ul>
 <h2 id="en-agent">Apply it with your AI agent</h2>
-<p>Copy the prompt below as the first message to your chosen agent. Fill in the article’s non-secret placeholders yourself, then provide the article text. Read every command before approving it.</p>
 <div class="warn-box"><p>Do not paste tokens, passwords, or keys into the agent chat.</p></div>
+<div class="pm-toggle" role="group" aria-label="Prompt version" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Ready to use</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Fill in yourself</button></div>
+<div data-pm-panel="ready">
+<p>Nothing to fill in: copy the whole block below as the first message to your chosen agent. It uses default values (Guided mode, beginner, service app.service from A2; the agent explains both storage options and you choose), and the agent checks the rest with read-only commands. After pasting, give the agent the article text. Read every command before approving it. Want to set your own environment? Choose “Fill in yourself”.</p>
 <p class="where"><strong>AI agent — paste as the first message; not a shell command</strong></p>
-<pre><code>Help me apply this article on Ubuntu 24.04 LTS:
+<pre><code>Hi! Please help me apply this article on my own server:
 "Store Secrets and API Keys Safely on a VPS".
-I fill in only the non-secret placeholders already in the article.
-Do not add placeholders or guess my personal values.
+The article uses Ubuntu 24.04 LTS as its example. My setup may differ,
+so help me adapt it, and be clear about what you changed.
 
-Working rules:
-1. Ask for the full article if it is unavailable. Use only its
-   exact code, paths, filenames, and options. Do not add commands
-   or guess missing configuration.
-2. Work on one stage per turn. Show commands without secrets,
-   explain them briefly, and wait for my reply "continue".
-3. Request explicit confirmation before systemd or firewall
-   changes, permissions, overwrites, deletions, restarts, reboots,
-   or restores. Earlier approval does not authorize a new risk.
-4. Before changes, confirm a suitable snapshot or backup exists
-   and I have checked recovery-console access. Keep the old SSH
-   session open and test access from a second session.
-   Stop if prerequisites are missing. Do not invent snapshot
-   commands or SSH changes that are absent from the article.
-5. Never print, display, or store passwords, tokens, API keys,
-   private keys, or secret contents in chat, logs, notes, or files
-   you create. I enter and copy secrets locally myself without
-   the agent seeing or recording their values. Never ask me to
-   paste secrets in chat.
-6. Compare each result with the success check. If it differs,
-   an error occurs, or you are unsure, stop and ask me.
-   Do not attempt fixes yourself. Keep secret values out of reports.
-7. Commands have not been tested on a real VPS; they were checked
-   against official sources as of 8 Dec 2026. Inspect the server
-   first. Do not promise results or complete security.
+MY ENVIRONMENT (ready-to-use values; nothing to fill in. "Check it
+yourself" means: check with read-only commands, and ask me when in
+doubt.)
+- OS and version: check it yourself
+- Sudo user: check it yourself
+- App service name (from A2): app.service
+- Storage option: explain both, then I choose
+- How my app reads the key: check it yourself, then ask me
+- Key provider (name only): ask me
+- Project uses Git: ask me
+- Snapshot or backup exists: check it yourself, then ask me
+- Provider web console access: check it yourself, then ask me
+- My experience: beginner
+- MODE: Guided
 
-Follow the article's H2 order without additional commands:
+FIXED RULES (apply in every mode; no mode, experience level,
+adaptation, or error fix can relax them)
+- Every system-changing command (useradd, chown/chmod, writing or
+  overwriting files, symlinks, apt install, systemd, firewall,
+  restarts, reboots, restores, deletions) needs my confirmation per
+  step. Show the exact command, what it changes, and how to undo it.
+  "Continue" only means move to the next step, not permission to run it.
+- Never, unless I ask in writing after you explain the risk: put a
+  secret value in a unit's Environment= setting, a command
+  argument, or shell history; bind to 0.0.0.0; change or disable
+  the firewall; run the service as root or the sudo user; use
+  chmod 777; change SSH config; or run downloaded scripts
+  (curl | sh).
+- If a fix weakens security, label it "WEAKENS SECURITY" and offer a
+  safer alternative.
+- Never print, display, or store passwords, tokens, API keys,
+  private keys, or secret contents in chat, logs, or notes. I enter
+  secrets locally myself. Read-only checks must not display secrets
+  either (no cat .env, printenv, or systemctl show -p Environment;
+  filter logs if needed).
+- Read-only results outrank the values above. If they differ, say so
+  and ask me.
+- If you cannot run commands yourself, give me the commands and I
+  will paste the output (without secrets). Never invent output.
+- I type secret values myself, in the editor or the password
+  prompt. Use one storage option for the same key, not both. If a
+  key may have leaked, tell me to revoke it first at the provider.
+- My experience level changes how much you explain, not how many
+  confirmations you ask for.
+
+MODES (use the one I chose; if blank, use Guided). Modes only control
+adaptation and how read-only checks are grouped; the fixed rules
+always apply.
+- Strict: use the article's commands as written, one stage per turn.
+  If something does not fit my server, stop, explain the difference,
+  and ask whether I want to switch to Guided. Do not adapt on your own.
+- Guided: you may adapt commands to my environment; label each one
+  "from the article" or "my adaptation" and explain why.
+- Fast: like Guided, but you may group several read-only checks in
+  one turn.
+
+How to work:
+1. Start by summarizing my environment and mode, then wait for me to
+   confirm. Ask for the full article if you do not have it; it is the
+   main reference. Check my server with read-only commands (for example systemctl is-active app.service, systemctl --version) and compare with my environment above.
+2. Explain each stage briefly in plain language, matched to my
+   experience level.
+3. Before changes, check that I have a snapshot or backup, and that
+   I know how to reach my provider's web console. If I choose to
+   continue without a snapshot, ask me to write that I accept the
+   risk, then continue. Keep the current SSH session open; if a step
+   could affect SSH or the firewall, test access from a second
+   session before closing the old one.
+4. Compare each result with the article's success check. If it
+   differs or an error appears, do not change anything yet: run
+   read-only checks (status, logs, versions), explain the likely
+   cause, propose a fix, and wait for my confirmation. If two fixes
+   in a row fail, stop, summarize what was tried, and suggest a
+   rollback or human help.
+5. Be honest about uncertainty. Do not promise results or complete
+   security.
+
+Stages, in the article's order. Stages 2 and 3 change the system, so
+the confirmation rule applies at every step.
 0. Check A2 app.service, the systemd version, and TPM2 support.
 1. Use the article's exact .gitignore and .env.example patterns.
    REPLACE_WITH_YOUR_KEY stays a marker, never a key in chat.
@@ -302,8 +357,138 @@ Follow the article's H2 order without additional commands:
    Never read secret values. Clean tracked filenames do not prove
    that all contents or history are free of secrets.
 
-Finish with each stage marked passed, pending, or manual check.</code></pre>
-<p><strong>Success check:</strong> The agent follows the article order, waits for “continue”, and requests specific confirmation before risky steps. Results are checked without exposing secrets. If a result differs or an error occurs, the agent stops and asks.</p>
+Optional section "Beyond one VPS" (not numbered): explain it only if
+I ask. Do not sign up for, install, or connect any outside secrets
+service; for one small VPS, stay with Option 1 or 2.
+
+Finish with each stage marked passed, failed, pending, skipped, or
+manual check, plus a short list of every place where you adapted
+the article.</code></pre>
+</div>
+<div data-pm-panel="fill">
+<p>Replace every <code>[FILL: ...]</code> with your own value, then copy the whole block below as the first message to your chosen agent. Anything you leave blank or answer “not sure”, the agent checks with read-only commands. After pasting, give the agent the article text. Read every command before approving it.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Field</th><th>Example</th><th>May be blank?</th></tr></thead><tbody><tr><td>OS and version</td><td>Ubuntu 24.04 / Debian 12 / not sure</td><td>Yes, the agent checks with read-only commands</td></tr><tr><td>Sudo user</td><td><code>ubuntu</code></td><td>Yes, the agent checks</td></tr><tr><td>App service name (from A2)</td><td><code>app.service</code></td><td>Yes, blank means app.service</td></tr><tr><td>Storage option</td><td>1 / 2 / not sure</td><td>Yes, blank means explain both first</td></tr><tr><td>How my app reads the key</td><td>environment variable / secret file / not sure</td><td>Yes</td></tr><tr><td>Key provider (name only)</td><td>OpenAI / Anthropic / other</td><td>Yes</td></tr><tr><td>Project uses Git</td><td>yes / no</td><td>Yes, then the agent asks before stage 1</td></tr><tr><td>Snapshot or backup exists</td><td>yes / no / not sure</td><td>Yes, the agent still asks before changing anything</td></tr><tr><td>Provider web console access</td><td>yes / no / not sure</td><td>Yes</td></tr><tr><td>My experience</td><td>beginner / intermediate / advanced</td><td>Yes, blank means beginner</td></tr><tr><td>MODE</td><td>Strict / Guided / Fast</td><td>Yes, blank means Guided</td></tr></tbody></table></div>
+<p>Never put passwords, tokens, or keys in any field.</p>
+<p class="where"><strong>AI agent — paste as the first message; not a shell command</strong></p>
+<pre><code>Hi! Please help me apply this article on my own server:
+"Store Secrets and API Keys Safely on a VPS".
+The article uses Ubuntu 24.04 LTS as its example. My setup may differ,
+so help me adapt it, and be clear about what you changed.
+
+MY ENVIRONMENT (I replaced each [FILL: ...] with my own value; never
+put passwords, tokens, or keys in these fields. A field left blank,
+left as [FILL: ...], or answered "not sure" means: check it yourself
+with read-only commands, and ask me when in doubt.)
+- OS and version: [FILL: Ubuntu 24.04 / Debian 12 / not sure]
+- Sudo user: [FILL: your sudo username, e.g. ubuntu]
+- App service name (from A2): [FILL: service name; blank = app.service]
+- Storage option: [FILL: 1 = EnvironmentFile / 2 = encrypted credentials / not sure]
+- How my app reads the key: [FILL: environment variable / secret file / not sure]
+- Key provider (name only): [FILL: e.g. OpenAI / Anthropic / other; never the key itself]
+- Project uses Git: [FILL: yes / no]
+- Snapshot or backup exists: [FILL: yes / no / not sure]
+- Provider web console access: [FILL: yes / no / not sure]
+- My experience: [FILL: beginner / intermediate / advanced; blank = beginner]
+- MODE: [FILL: Strict / Guided / Fast; blank = Guided]
+
+FIXED RULES (apply in every mode; no mode, experience level,
+adaptation, or error fix can relax them)
+- Every system-changing command (useradd, chown/chmod, writing or
+  overwriting files, symlinks, apt install, systemd, firewall,
+  restarts, reboots, restores, deletions) needs my confirmation per
+  step. Show the exact command, what it changes, and how to undo it.
+  "Continue" only means move to the next step, not permission to run it.
+- Never, unless I ask in writing after you explain the risk: put a
+  secret value in a unit's Environment= setting, a command
+  argument, or shell history; bind to 0.0.0.0; change or disable
+  the firewall; run the service as root or the sudo user; use
+  chmod 777; change SSH config; or run downloaded scripts
+  (curl | sh).
+- If a fix weakens security, label it "WEAKENS SECURITY" and offer a
+  safer alternative.
+- Never print, display, or store passwords, tokens, API keys,
+  private keys, or secret contents in chat, logs, or notes. I enter
+  secrets locally myself. Read-only checks must not display secrets
+  either (no cat .env, printenv, or systemctl show -p Environment;
+  filter logs if needed).
+- Read-only results outrank the values above. If they differ, say so
+  and ask me.
+- If you cannot run commands yourself, give me the commands and I
+  will paste the output (without secrets). Never invent output.
+- I type secret values myself, in the editor or the password
+  prompt. Use one storage option for the same key, not both. If a
+  key may have leaked, tell me to revoke it first at the provider.
+- My experience level changes how much you explain, not how many
+  confirmations you ask for.
+
+MODES (use the one I chose; if blank, use Guided). Modes only control
+adaptation and how read-only checks are grouped; the fixed rules
+always apply.
+- Strict: use the article's commands as written, one stage per turn.
+  If something does not fit my server, stop, explain the difference,
+  and ask whether I want to switch to Guided. Do not adapt on your own.
+- Guided: you may adapt commands to my environment; label each one
+  "from the article" or "my adaptation" and explain why.
+- Fast: like Guided, but you may group several read-only checks in
+  one turn.
+
+How to work:
+1. Start by summarizing my environment and mode, then wait for me to
+   confirm. Ask for the full article if you do not have it; it is the
+   main reference. Check my server with read-only commands (for example systemctl is-active app.service, systemctl --version) and compare with my environment above.
+2. Explain each stage briefly in plain language, matched to my
+   experience level.
+3. Before changes, check that I have a snapshot or backup, and that
+   I know how to reach my provider's web console. If I choose to
+   continue without a snapshot, ask me to write that I accept the
+   risk, then continue. Keep the current SSH session open; if a step
+   could affect SSH or the firewall, test access from a second
+   session before closing the old one.
+4. Compare each result with the article's success check. If it
+   differs or an error appears, do not change anything yet: run
+   read-only checks (status, logs, versions), explain the likely
+   cause, propose a fix, and wait for my confirmation. If two fixes
+   in a row fail, stop, summarize what was tried, and suggest a
+   rollback or human help.
+5. Be honest about uncertainty. Do not promise results or complete
+   security.
+
+Stages, in the article's order. Stages 2 and 3 change the system, so
+the confirmation rule applies at every step.
+0. Check A2 app.service, the systemd version, and TPM2 support.
+1. Use the article's exact .gitignore and .env.example patterns.
+   REPLACE_WITH_YOUR_KEY stays a marker, never a key in chat.
+   Check Git tracking; revoke an exposed key first.
+2. EnvironmentFile= option: choose it if the app needs env vars.
+   Use /etc/app/app.env as 600 root:root in a mode-700 directory,
+   and /etc/systemd/system/app.service.d/10-env.conf.
+   I enter secrets locally myself without you seeing them.
+   Ask approval for daemon-reload and restarting app.service.
+3. LoadCredentialEncrypted= option: choose it if the app can read
+   files. Use systemd-creds encrypt --name=api-key exactly as
+   documented and /etc/credstore.encrypted/api-key.
+   Write /etc/systemd/system/app.service.d/20-credentials.conf.
+   Use the exact CREDENTIALS_DIRECTORY reader in the article;
+   ask approval for daemon-reload and restarting app.service.
+   Select one option for the same key, not both.
+4. Explain routine rotation, leak revocation, and spend controls.
+   I perform provider-console steps myself; do not alter provider
+   accounts or create keys without my approval.
+   Routine rotation: install the new key, restart after approval,
+   test, then revoke the old key. For a leak, revoke first.
+5. Check permission metadata, effective settings, logs, and Git.
+   Never read secret values. Clean tracked filenames do not prove
+   that all contents or history are free of secrets.
+
+Optional section "Beyond one VPS" (not numbered): explain it only if
+I ask. Do not sign up for, install, or connect any outside secrets
+service; for one small VPS, stay with Option 1 or 2.
+
+Finish with each stage marked passed, failed, pending, skipped, or
+manual check, plus a short list of every place where you adapted
+the article.</code></pre>
+</div>
+<p><strong>Success check:</strong> The agent starts by summarizing your environment and mode, checks the server with read-only commands, labels any adaptation of the article, and asks for specific confirmation before every system-changing step. If a result differs or an error occurs, it runs read-only checks, proposes a fix, and waits for your confirmation. Results are checked without exposing secrets.</p>
 <h2 id="en-s9">Sources and review date</h2>
 
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Source</th><th>Publication/update date</th><th>Review date</th></tr></thead><tbody><tr><td>S1 — System and Service Credentials — systemd.io — <a href="https://systemd.io/CREDENTIALS/" rel="noopener">S1</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S2 — systemd.exec(5) — freedesktop.org, systemd 255 — <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.exec.html" rel="noopener">S2</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S3 — systemd.exec(5) — freedesktop.org, systemd 262 — <a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html" rel="noopener">S3</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S4 — systemd-creds(1) — freedesktop.org, systemd 255 — <a href="https://www.freedesktop.org/software/systemd/man/255/systemd-creds.html" rel="noopener">S4</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S5 — systemd-creds(1) — freedesktop.org, systemd 262 — <a href="https://www.freedesktop.org/software/systemd/man/latest/systemd-creds.html" rel="noopener">S5</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S6 — systemd.unit(5) — freedesktop.org, systemd 262 — <a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html" rel="noopener">S6</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S7 — systemctl(1), journalctl(1) — freedesktop.org, systemd 262 — <a href="https://www.freedesktop.org/software/systemd/man/latest/systemctl.html" rel="noopener">S7.1</a> · <a href="https://www.freedesktop.org/software/systemd/man/latest/journalctl.html" rel="noopener">S7.2</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S8 — OWASP Secrets Management Cheat Sheet — <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" rel="noopener">S8</a></td><td>Copyright 2026; no edit date stated</td><td>8 Dec 2026</td></tr><tr><td>S9 — Ubuntu 24.04 LTS (Noble Numbat) Release Notes — Ubuntu Discourse — <a href="https://discourse.ubuntu.com/t/ubuntu-24-04-lts-noble-numbat-release-notes/39890" rel="noopener">S9</a></td><td>11 Apr 2024</td><td>8 Dec 2026</td></tr><tr><td>S10 — Ubuntu Changelogs — systemd — <a href="https://changelogs.ubuntu.com/changelogs/pool/main/s/systemd/" rel="noopener">S10</a></td><td>Package 255.4-1ubuntu8.19 update: 6 Nov 2026</td><td>8 Dec 2026</td></tr><tr><td>S11 — Ubuntu Server Documentation — Security suggestions; User management — <a href="https://documentation.ubuntu.com/server/explanation/security/security_suggestions/" rel="noopener">S11.1</a> · <a href="https://documentation.ubuntu.com/server/how-to/security/user-management/" rel="noopener">S11.2</a></td><td>Copyright 2026; no edit date stated</td><td>8 Dec 2026</td></tr><tr><td>S12 — gitignore(5) — Git Official Documentation — <a href="https://git-scm.com/docs/gitignore" rel="noopener">S12</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S13 — chmod(1) — Linux man-pages, man7.org — <a href="https://man7.org/linux/man-pages/man1/chmod.1.html" rel="noopener">S13</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S14 — About secret scanning — GitHub Docs — <a href="https://docs.github.com/en/code-security/secret-scanning/about-secret-scanning" rel="noopener">S14</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S15 — systemd-creds(1), systemd.exec(5) — Ubuntu Manpages, Noble — <a href="https://manpages.ubuntu.com/manpages/noble/man1/systemd-creds.1.html" rel="noopener">S15.1</a> · <a href="https://manpages.ubuntu.com/manpages/noble/man5/systemd.exec.5.html" rel="noopener">S15.2</a></td><td>Unavailable; page timed out</td><td>8 Dec 2026 — additional reference; unreadable; not a sole basis for claims</td></tr><tr><td>S16 — Infisical docs: machine identities; audit logs; secret rotation; self-hosting — <a href="https://infisical.com/docs/documentation/platform/identities/machine-identities" rel="noopener">S16.1</a> · <a href="https://infisical.com/docs/documentation/platform/audit-logs" rel="noopener">S16.2</a> · <a href="https://infisical.com/docs/documentation/platform/secret-rotation/overview" rel="noopener">S16.3</a> · <a href="https://infisical.com/docs/self-hosting/overview" rel="noopener">S16.4</a></td><td>Not stated on the pages</td><td>9 Dec 2026</td></tr><tr><td>S17 — Doppler docs: service tokens; rotated secrets — <a href="https://docs.doppler.com/docs/service-tokens" rel="noopener">S17.1</a> · <a href="https://docs.doppler.com/docs/secrets-rotation" rel="noopener">S17.2</a></td><td>29 May 2025; 22 Oct 2025 (page metadata)</td><td>9 Dec 2026</td></tr><tr><td>S18 — 1Password docs: service accounts — <a href="https://developer.1password.com/docs/service-accounts/" rel="noopener">S18</a></td><td>Not stated on the page</td><td>9 Dec 2026</td></tr><tr><td>S19 — OpenBao docs and license — <a href="https://openbao.org/docs/what-is-openbao/" rel="noopener">S19.1</a> · <a href="https://openbao.org/docs/audit/" rel="noopener">S19.2</a> · <a href="https://github.com/openbao/openbao/blob/main/LICENSE" rel="noopener">S19.3</a></td><td>Not stated on the pages</td><td>9 Dec 2026</td></tr><tr><td>S20 — HashiCorp Vault docs: audit logging — <a href="https://developer.hashicorp.com/vault/docs/audit" rel="noopener">S20</a></td><td>Not stated on the page</td><td>9 Dec 2026</td></tr><tr><td>S21 — AWS Secrets Manager User Guide: What is Secrets Manager? — <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html" rel="noopener">S21</a></td><td>Not stated on the page</td><td>9 Dec 2026</td></tr><tr><td>S22 — SOPS — GitHub (getsops) — <a href="https://github.com/getsops/sops" rel="noopener">S22</a></td><td>Not stated on the page</td><td>9 Dec 2026</td></tr><tr><td>S23 — age — GitHub (FiloSottile) — <a href="https://github.com/FiloSottile/age" rel="noopener">S23</a></td><td>Not stated on the page</td><td>9 Dec 2026</td></tr></tbody></table></div>
@@ -382,7 +567,7 @@ git check-ignore -v .env
 git status --short</code></pre>
 <p><strong>Tanda berhasil:</strong> <code>git check-ignore -v .env</code> menunjukkan pola yang cocok. Pada proyek bersih, perubahan tutorial ini hanya memuat <code>.gitignore</code> dan <code>.env.example</code>; perubahan lain perlu kamu periksa. Jika <code>.env</code> sudah dilacak atau pernah berisi kunci yang ter-commit, cabut kunci terlebih dahulu, lalu bersihkan pelacakan dan riwayat sesuai prosedur insiden.</p>
 <h2 id="id-s3">2. Opsi 1: <code>EnvironmentFile=</code> dengan izin <code>600</code></h2>
-<p>Pilih opsi ini jika aplikasi hanya menerima environment variable. Simpan nilainya di luar kode, dalam berkas <code>root:root</code> berizin <code>600</code>. Service manager membaca berkas sebelum menjalankan proses <code>User=app</code>, sehingga akun <code>app</code> tidak perlu bisa membuka berkas sumbernya. Jangan menaruh nilai secret langsung di <code>Environment=</code> dalam unit.</p>
+<p>Pilih opsi ini jika aplikasi hanya menerima environment variable. Simpan nilainya di luar kode, dalam berkas <code>root:root</code> berizin <code>600</code>. Service manager membaca berkas sebelum menjalankan proses <code>User=app</code>, sehingga akun <code>app</code> tidak perlu bisa membuka berkas sumbernya. Jangan menaruh nilai secret langsung di <code>Environment=</code> dalam unit. Bila kunci tadinya kamu simpan di <code>/opt/app/.env</code> dari A1, pindahkan nilainya ke <code>/etc/app/app.env</code> lalu hapus berkas lama itu agar tidak ada salinan kedua.</p>
 <h3>2.1 — Buat direktori dan buka berkas secret</h3>
 <p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
 <pre><code>sudo install -d -m 700 -o root -g root /etc/app
@@ -481,41 +666,103 @@ sudo journalctl -u app.service -n 30 --no-pager</code></pre>
 <h2 id="id-s7">Daftar periksa akhir</h2>
 <ul><li>☐ <code>.gitignore</code> memuat pola secret dan pengecualian <code>.env.example</code>; berkas yang dilacak sudah diperiksa.</li><li>☐ Tidak ada nilai secret di <code>Environment=</code> pada unit.</li><li>☐ Satu opsi terpasang untuk kunci yang sama: <code>EnvironmentFile=</code> berizin <code>600</code>, atau <code>LoadCredentialEncrypted=</code>.</li><li>☐ <code>app.service</code> aktif dan log yang ditinjau tidak menampilkan secret.</li><li>☐ Operasi aplikasi yang memakai kunci berhasil diuji oleh kamu.</li><li>☐ Izin minimal, pemisahan lingkungan, notifikasi, dan batas yang tersedia sudah diperiksa.</li><li>☐ Prosedur rotasi dan pencabutan cepat tersimpan.</li></ul>
 <h2 id="id-agent">Terapkan lewat agent-mu</h2>
-<p>Salin prompt berikut sebagai pesan pertama ke agent pilihanmu. Isi sendiri placeholder non-rahasia dari artikel, lalu sediakan teks artikelnya. Baca setiap perintah sebelum menyetujuinya.</p>
 <div class="warn-box"><p>Jangan tempel token, password, atau key ke chat agent.</p></div>
+<div class="pm-toggle" role="group" aria-label="Versi prompt" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Siap pakai</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Isi sendiri</button></div>
+<div data-pm-panel="ready">
+<p>Tanpa mengisi apa pun: salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu. Blok ini memakai nilai bawaan (mode Pandu, pemula, layanan app.service dari A2; agent menjelaskan kedua opsi penyimpanan dan kamu yang memilih), dan sisanya diperiksa agent lewat perintah baca-saja. Setelah menempel, berikan teks artikelnya ke agent. Baca setiap perintah sebelum menyetujuinya. Ingin mengatur lingkunganmu sendiri? Pilih “Isi sendiri”.</p>
 <p class="where"><strong>Agent AI — tempel sebagai pesan pertama; bukan perintah shell</strong></p>
-<pre><code>Bantu saya menerapkan artikel berikut di Ubuntu 24.04 LTS:
-"Simpan Secret dan Kunci API dengan Aman di VPS".
-Saya mengisi sendiri placeholder non-rahasia yang ada di artikel.
-Jangan menambahkan placeholder atau menebak nilai pribadi saya.
+<pre><code>Halo! Tolong bantu saya menerapkan artikel ini di server saya sendiri:
+"Store Secrets and API Keys Safely on a VPS".
+Artikel memakai Ubuntu 24.04 LTS sebagai contoh. Lingkungan saya bisa
+berbeda, jadi bantu saya menyesuaikannya dan sebutkan dengan jelas
+apa yang kamu ubah.
 
-Aturan kerja:
-1. Minta teks artikel lengkap jika belum tersedia. Gunakan hanya
-   kode, jalur, nama berkas, dan opsi persis dari artikel itu.
-   Jangan menambah perintah atau menebak konfigurasi yang hilang.
-2. Kerjakan satu tahap per giliran. Tunjukkan perintah tanpa
-   rahasia, jelaskan singkat, lalu tunggu saya menjawab "lanjut".
-3. Minta konfirmasi eksplisit sebelum mengubah systemd, firewall,
-   izin berkas, menimpa, menghapus, restart, reboot, atau restore.
-   Persetujuan tahap sebelumnya tidak berlaku untuk risiko baru.
-4. Sebelum perubahan, pastikan snapshot atau backup yang sesuai
-   tersedia dan akses konsol pemulihan sudah saya periksa.
-   Pertahankan sesi SSH lama; uji akses melalui sesi kedua.
-   Jika prasyarat belum siap, berhenti. Jangan membuat perintah
-   snapshot atau perubahan SSH yang tidak ada di artikel.
-5. Jangan mencetak, menampilkan, atau menyimpan password, token,
-   API key, kunci privat, atau isi secret di chat, log, catatan,
-   maupun berkas buatanmu. Saya mengisi dan menyalin secret
-   sendiri secara lokal tanpa agent melihat atau merekam nilainya.
-   Jangan meminta saya menempelkan rahasia ke chat.
-6. Cocokkan tiap hasil dengan tanda berhasil. Jika berbeda,
-   ada error, atau ragu, berhenti dan tanya saya. Jangan mencoba
-   perbaikan sendiri. Laporan tidak boleh memuat nilai rahasia.
-7. Perintah belum diuji di VPS nyata; dicocokkan dengan sumber
-   resmi per 8 Des 2026. Periksa kondisi server terlebih dahulu.
-   Jangan menjanjikan hasil atau keamanan penuh.
+LINGKUNGAN SAYA (nilai siap pakai; tidak ada yang perlu diisi.
+"Periksa sendiri" berarti: periksa dengan perintah baca-saja, dan
+tanya saya bila ragu.)
+- OS dan versi: periksa sendiri
+- User sudo: periksa sendiri
+- Nama layanan aplikasi (dari A2): app.service
+- Opsi penyimpanan: jelaskan keduanya, lalu saya pilih
+- Cara aplikasiku membaca key: periksa sendiri, lalu tanya saya
+- Penyedia key (nama saja): tanya saya
+- Proyek memakai Git: tanya saya
+- Snapshot atau backup sudah ada: periksa sendiri, lalu tanya saya
+- Akses konsol web penyedia: periksa sendiri, lalu tanya saya
+- Pengalaman saya: pemula
+- MODE: Pandu
 
-Urutan sesuai H2 artikel, tanpa perintah baru:
+ATURAN TETAP (berlaku di semua mode; mode, tingkat pengalaman,
+penyesuaian, atau perbaikan error tidak boleh melonggarkannya)
+- Setiap perintah yang mengubah sistem (useradd, chown/chmod, menulis
+  atau menimpa berkas, symlink, apt install, systemd, firewall,
+  restart, reboot, restore, hapus) butuh konfirmasi saya per
+  langkah. Tunjukkan dulu perintah persisnya, apa yang berubah, dan
+  cara membatalkannya. "Lanjut" hanya berarti pindah ke langkah
+  berikutnya, bukan izin untuk menjalankannya.
+- Jangan pernah, kecuali saya minta tertulis setelah kamu jelaskan
+  risikonya: menaruh nilai secret di pengaturan Environment= unit,
+  argumen perintah, atau riwayat shell; mengikat ke 0.0.0.0;
+  mengubah atau mematikan firewall; menjalankan layanan sebagai
+  root atau user sudo; memakai chmod 777; mengubah konfigurasi SSH;
+  atau menjalankan skrip unduhan (curl | sh).
+- Bila sebuah perbaikan melonggarkan keamanan, beri label
+  "MELONGGARKAN KEAMANAN" dan tawarkan alternatif yang lebih aman.
+- Jangan mencetak, menampilkan, atau menyimpan password, token,
+  API key, kunci privat, atau isi secret di chat, log, atau catatan.
+  Saya memasukkan secret sendiri secara lokal. Pemeriksaan baca-saja
+  juga tidak boleh menampilkan secret (jangan cat .env, printenv,
+  atau systemctl show -p Environment; saring log bila perlu).
+- Hasil perintah baca-saja lebih dipercaya daripada isian di atas.
+  Bila berbeda, sebutkan dan tanya saya.
+- Bila kamu tidak bisa menjalankan perintah sendiri, berikan
+  perintahnya dan saya tempel hasilnya (tanpa secret). Jangan pernah
+  mengarang output.
+- Nilai secret saya ketik sendiri, di editor atau prompt password.
+  Pakai satu opsi penyimpanan untuk key yang sama, bukan keduanya.
+  Bila sebuah key mungkin bocor, minta saya mencabutnya dulu di
+  penyedia.
+- Tingkat pengalaman saya hanya mengubah kedalaman penjelasan, bukan
+  jumlah konfirmasi.
+
+MODE (pakai yang saya pilih; bila kosong, pakai Pandu). Mode hanya
+mengatur penyesuaian dan cara pemeriksaan baca-saja dikelompokkan;
+aturan tetap selalu berlaku.
+- Ketat: pakai perintah artikel apa adanya, satu tahap per giliran.
+  Bila ada yang tidak cocok dengan server saya, berhenti, jelaskan
+  bedanya, dan tanya apakah saya mau pindah ke Pandu. Jangan
+  menyesuaikan sendiri.
+- Pandu: kamu boleh menyesuaikan perintah ke lingkungan saya; beri
+  label tiap perintah "dari artikel" atau "penyesuaianku" dan
+  jelaskan alasannya.
+- Cepat: seperti Pandu, tetapi beberapa pemeriksaan baca-saja boleh
+  digabung dalam satu giliran.
+
+Cara bekerja:
+1. Mulailah dengan meringkas lingkungan dan mode saya, lalu tunggu
+   saya membenarkannya. Minta teks artikel lengkap bila belum ada;
+   itu acuan utama. Periksa server saya dengan perintah baca-saja
+   (mis. systemctl is-active app.service, systemctl --version)
+   dan cocokkan dengan lingkungan saya di atas.
+2. Jelaskan tiap tahap singkat dengan bahasa sederhana, sesuai
+   tingkat pengalaman saya.
+3. Sebelum perubahan, pastikan saya punya snapshot atau backup dan
+   tahu cara membuka konsol web penyedia. Bila saya memilih lanjut
+   tanpa snapshot, minta saya menulis bahwa saya menerima risikonya,
+   lalu lanjutkan. Pertahankan sesi SSH yang sedang terbuka; bila
+   sebuah langkah bisa memengaruhi SSH atau firewall, uji akses dari
+   sesi kedua sebelum menutup sesi lama.
+4. Cocokkan tiap hasil dengan tanda berhasil di artikel. Jika berbeda
+   atau muncul error, jangan mengubah apa pun dulu: jalankan
+   pemeriksaan baca-saja (status, log, versi), jelaskan dugaan
+   penyebabnya, usulkan perbaikan, lalu tunggu konfirmasi saya. Bila
+   dua usulan perbaikan berturut-turut gagal, berhenti, ringkas yang
+   sudah dicoba, dan sarankan rollback atau bantuan manusia.
+5. Jujur soal ketidakpastian. Jangan menjanjikan hasil atau keamanan
+   penuh.
+
+Tahap, sesuai urutan artikel. Tahap 2 dan 3 mengubah sistem,
+jadi aturan konfirmasi berlaku di setiap langkahnya.
 0. Periksa app.service dari A2, versi systemd, dan dukungan TPM2.
 1. Ikuti pola .gitignore dan .env.example persis dari artikel.
    REPLACE_WITH_YOUR_KEY tetap penanda, bukan nilai kunci di chat.
@@ -541,8 +788,147 @@ Urutan sesuai H2 artikel, tanpa perintah baru:
    Jangan membaca nilai secret. Hasil nama berkas Git yang bersih
    tidak membuktikan seluruh isi atau riwayat bebas secret.
 
-Akhiri dengan status setiap tahap: lolos, belum, atau cek manual.</code></pre>
-<p><strong>Tanda berhasil:</strong> Agent mengikuti urutan artikel, menunggu “lanjut”, dan meminta konfirmasi khusus sebelum langkah berisiko. Hasil diperiksa tanpa menampilkan secret. Jika hasil berbeda atau ada error, agent berhenti dan bertanya.</p>
+Bagian opsional "Di luar satu VPS" (tanpa nomor): jelaskan hanya
+bila saya minta. Jangan mendaftar, memasang, atau menyambungkan
+layanan secret pihak ketiga; untuk satu VPS kecil, tetap pakai
+Opsi 1 atau 2.
+
+Akhiri dengan status tiap tahap: lolos, gagal, belum, dilewati, atau
+cek manual, plus daftar singkat semua tempat kamu menyesuaikan artikel.</code></pre>
+</div>
+<div data-pm-panel="fill">
+<p>Ganti setiap <code>[ISI: ...]</code> dengan nilaimu sendiri, lalu salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu. Isian yang kamu kosongkan atau jawab “tidak tahu” akan diperiksa agent lewat perintah baca-saja. Setelah menempel, berikan teks artikelnya ke agent. Baca setiap perintah sebelum menyetujuinya.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Isian</th><th>Contoh</th><th>Boleh kosong?</th></tr></thead><tbody><tr><td>OS dan versi</td><td>Ubuntu 24.04 / Debian 12 / tidak tahu</td><td>Boleh, agent memeriksa lewat perintah baca-saja</td></tr><tr><td>User sudo</td><td><code>ubuntu</code></td><td>Boleh, agent memeriksa</td></tr><tr><td>Nama layanan aplikasi (dari A2)</td><td><code>app.service</code></td><td>Boleh, kosong berarti app.service</td></tr><tr><td>Opsi penyimpanan</td><td>1 / 2 / tidak tahu</td><td>Boleh, kosong berarti dijelaskan dulu</td></tr><tr><td>Cara aplikasiku membaca key</td><td>variabel lingkungan / berkas secret / tidak tahu</td><td>Boleh</td></tr><tr><td>Penyedia key (nama saja)</td><td>OpenAI / Anthropic / lainnya</td><td>Boleh</td></tr><tr><td>Proyek memakai Git</td><td>ya / tidak</td><td>Boleh, agent bertanya sebelum tahap 1</td></tr><tr><td>Snapshot atau backup sudah ada</td><td>ya / tidak / tidak tahu</td><td>Boleh, agent tetap bertanya sebelum mengubah apa pun</td></tr><tr><td>Akses konsol web penyedia</td><td>ya / tidak / tidak tahu</td><td>Boleh</td></tr><tr><td>Pengalaman saya</td><td>pemula / menengah / mahir</td><td>Boleh, kosong berarti pemula</td></tr><tr><td>MODE</td><td>Ketat / Pandu / Cepat</td><td>Boleh, kosong berarti Pandu</td></tr></tbody></table></div>
+<p>Jangan isi password, token, atau key di isian mana pun.</p>
+<p class="where"><strong>Agent AI — tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<pre><code>Halo! Tolong bantu saya menerapkan artikel ini di server saya sendiri:
+"Store Secrets and API Keys Safely on a VPS".
+Artikel memakai Ubuntu 24.04 LTS sebagai contoh. Lingkungan saya bisa
+berbeda, jadi bantu saya menyesuaikannya dan sebutkan dengan jelas
+apa yang kamu ubah.
+
+LINGKUNGAN SAYA (setiap [ISI: ...] sudah saya ganti dengan nilai saya;
+jangan pernah isi password, token, atau key di isian ini. Isian yang
+dikosongkan, tetap berupa [ISI: ...], atau dijawab "tidak tahu"
+berarti: periksa sendiri dengan perintah baca-saja, dan tanya saya
+bila ragu.)
+- OS dan versi: [ISI: Ubuntu 24.04 / Debian 12 / tidak tahu]
+- User sudo: [ISI: nama user sudo-mu, mis. ubuntu]
+- Nama layanan aplikasi (dari A2): [ISI: nama layanan; kosong = app.service]
+- Opsi penyimpanan: [ISI: 1 = EnvironmentFile / 2 = credentials terenkripsi / tidak tahu]
+- Cara aplikasiku membaca key: [ISI: variabel lingkungan / berkas secret / tidak tahu]
+- Penyedia key (nama saja): [ISI: mis. OpenAI / Anthropic / lainnya; jangan isi key-nya]
+- Proyek memakai Git: [ISI: ya / tidak]
+- Snapshot atau backup sudah ada: [ISI: ya / tidak / tidak tahu]
+- Akses konsol web penyedia: [ISI: ya / tidak / tidak tahu]
+- Pengalaman saya: [ISI: pemula / menengah / mahir; kosong = pemula]
+- MODE: [ISI: Ketat / Pandu / Cepat; kosong = Pandu]
+
+ATURAN TETAP (berlaku di semua mode; mode, tingkat pengalaman,
+penyesuaian, atau perbaikan error tidak boleh melonggarkannya)
+- Setiap perintah yang mengubah sistem (useradd, chown/chmod, menulis
+  atau menimpa berkas, symlink, apt install, systemd, firewall,
+  restart, reboot, restore, hapus) butuh konfirmasi saya per
+  langkah. Tunjukkan dulu perintah persisnya, apa yang berubah, dan
+  cara membatalkannya. "Lanjut" hanya berarti pindah ke langkah
+  berikutnya, bukan izin untuk menjalankannya.
+- Jangan pernah, kecuali saya minta tertulis setelah kamu jelaskan
+  risikonya: menaruh nilai secret di pengaturan Environment= unit,
+  argumen perintah, atau riwayat shell; mengikat ke 0.0.0.0;
+  mengubah atau mematikan firewall; menjalankan layanan sebagai
+  root atau user sudo; memakai chmod 777; mengubah konfigurasi SSH;
+  atau menjalankan skrip unduhan (curl | sh).
+- Bila sebuah perbaikan melonggarkan keamanan, beri label
+  "MELONGGARKAN KEAMANAN" dan tawarkan alternatif yang lebih aman.
+- Jangan mencetak, menampilkan, atau menyimpan password, token,
+  API key, kunci privat, atau isi secret di chat, log, atau catatan.
+  Saya memasukkan secret sendiri secara lokal. Pemeriksaan baca-saja
+  juga tidak boleh menampilkan secret (jangan cat .env, printenv,
+  atau systemctl show -p Environment; saring log bila perlu).
+- Hasil perintah baca-saja lebih dipercaya daripada isian di atas.
+  Bila berbeda, sebutkan dan tanya saya.
+- Bila kamu tidak bisa menjalankan perintah sendiri, berikan
+  perintahnya dan saya tempel hasilnya (tanpa secret). Jangan pernah
+  mengarang output.
+- Nilai secret saya ketik sendiri, di editor atau prompt password.
+  Pakai satu opsi penyimpanan untuk key yang sama, bukan keduanya.
+  Bila sebuah key mungkin bocor, minta saya mencabutnya dulu di
+  penyedia.
+- Tingkat pengalaman saya hanya mengubah kedalaman penjelasan, bukan
+  jumlah konfirmasi.
+
+MODE (pakai yang saya pilih; bila kosong, pakai Pandu). Mode hanya
+mengatur penyesuaian dan cara pemeriksaan baca-saja dikelompokkan;
+aturan tetap selalu berlaku.
+- Ketat: pakai perintah artikel apa adanya, satu tahap per giliran.
+  Bila ada yang tidak cocok dengan server saya, berhenti, jelaskan
+  bedanya, dan tanya apakah saya mau pindah ke Pandu. Jangan
+  menyesuaikan sendiri.
+- Pandu: kamu boleh menyesuaikan perintah ke lingkungan saya; beri
+  label tiap perintah "dari artikel" atau "penyesuaianku" dan
+  jelaskan alasannya.
+- Cepat: seperti Pandu, tetapi beberapa pemeriksaan baca-saja boleh
+  digabung dalam satu giliran.
+
+Cara bekerja:
+1. Mulailah dengan meringkas lingkungan dan mode saya, lalu tunggu
+   saya membenarkannya. Minta teks artikel lengkap bila belum ada;
+   itu acuan utama. Periksa server saya dengan perintah baca-saja
+   (mis. systemctl is-active app.service, systemctl --version)
+   dan cocokkan dengan lingkungan saya di atas.
+2. Jelaskan tiap tahap singkat dengan bahasa sederhana, sesuai
+   tingkat pengalaman saya.
+3. Sebelum perubahan, pastikan saya punya snapshot atau backup dan
+   tahu cara membuka konsol web penyedia. Bila saya memilih lanjut
+   tanpa snapshot, minta saya menulis bahwa saya menerima risikonya,
+   lalu lanjutkan. Pertahankan sesi SSH yang sedang terbuka; bila
+   sebuah langkah bisa memengaruhi SSH atau firewall, uji akses dari
+   sesi kedua sebelum menutup sesi lama.
+4. Cocokkan tiap hasil dengan tanda berhasil di artikel. Jika berbeda
+   atau muncul error, jangan mengubah apa pun dulu: jalankan
+   pemeriksaan baca-saja (status, log, versi), jelaskan dugaan
+   penyebabnya, usulkan perbaikan, lalu tunggu konfirmasi saya. Bila
+   dua usulan perbaikan berturut-turut gagal, berhenti, ringkas yang
+   sudah dicoba, dan sarankan rollback atau bantuan manusia.
+5. Jujur soal ketidakpastian. Jangan menjanjikan hasil atau keamanan
+   penuh.
+
+Tahap, sesuai urutan artikel. Tahap 2 dan 3 mengubah sistem,
+jadi aturan konfirmasi berlaku di setiap langkahnya.
+0. Periksa app.service dari A2, versi systemd, dan dukungan TPM2.
+1. Ikuti pola .gitignore dan .env.example persis dari artikel.
+   REPLACE_WITH_YOUR_KEY tetap penanda, bukan nilai kunci di chat.
+   Periksa pelacakan Git; jika kunci bocor, cabut dahulu.
+2. Opsi EnvironmentFile=: saya pilih bila aplikasi perlu env var.
+   Gunakan /etc/app/app.env berizin 600 root:root, direktori 700,
+   dan /etc/systemd/system/app.service.d/10-env.conf.
+   Saya mengisi secret sendiri di editor lokal tanpa kamu melihat.
+   Minta izin untuk daemon-reload dan restart app.service.
+3. Opsi LoadCredentialEncrypted=: saya pilih jika aplikasi dapat
+   membaca berkas. Gunakan systemd-creds encrypt --name=api-key
+   sesuai blok artikel dan /etc/credstore.encrypted/api-key.
+   Tulis /etc/systemd/system/app.service.d/20-credentials.conf.
+   Terapkan pembaca CREDENTIALS_DIRECTORY persis dari artikel;
+   minta izin untuk daemon-reload dan restart app.service.
+   Pilih satu opsi untuk kunci yang sama, bukan keduanya.
+4. Jelaskan rotasi rutin, pencabutan saat bocor, dan batas belanja.
+   Langkah konsol penyedia saya kerjakan sendiri; jangan menyentuh
+   akun penyedia atau membuat kunci tanpa persetujuan saya.
+   Rotasi rutin: pasang kunci baru, restart setelah izin, uji,
+   lalu cabut kunci lama. Saat bocor: cabut dahulu, baru ganti.
+5. Periksa metadata izin, konfigurasi efektif, log, dan Git.
+   Jangan membaca nilai secret. Hasil nama berkas Git yang bersih
+   tidak membuktikan seluruh isi atau riwayat bebas secret.
+
+Bagian opsional "Di luar satu VPS" (tanpa nomor): jelaskan hanya
+bila saya minta. Jangan mendaftar, memasang, atau menyambungkan
+layanan secret pihak ketiga; untuk satu VPS kecil, tetap pakai
+Opsi 1 atau 2.
+
+Akhiri dengan status tiap tahap: lolos, gagal, belum, dilewati, atau
+cek manual, plus daftar singkat semua tempat kamu menyesuaikan artikel.</code></pre>
+</div>
+<p><strong>Tanda berhasil:</strong> Agent memulai dengan meringkas lingkungan dan mode kamu, memeriksa server lewat perintah baca-saja, memberi label pada setiap penyesuaian dari artikel, dan meminta konfirmasi khusus sebelum setiap langkah yang mengubah sistem. Jika hasil berbeda atau ada error, agent menjalankan pemeriksaan baca-saja, mengusulkan perbaikan, dan menunggu konfirmasi kamu. Hasil diperiksa tanpa menampilkan secret.</p>
 <h2 id="id-s9">Sumber dan tanggal tinjauan</h2>
 
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Sumber</th><th>Tanggal terbit/pembaruan</th><th>Tanggal pemeriksaan</th></tr></thead><tbody><tr><td>S1 — System and Service Credentials — systemd.io — <a href="https://systemd.io/CREDENTIALS/" rel="noopener">S1</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S2 — systemd.exec(5) — freedesktop.org, systemd 255 — <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.exec.html" rel="noopener">S2</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S3 — systemd.exec(5) — freedesktop.org, systemd 262 — <a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html" rel="noopener">S3</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S4 — systemd-creds(1) — freedesktop.org, systemd 255 — <a href="https://www.freedesktop.org/software/systemd/man/255/systemd-creds.html" rel="noopener">S4</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S5 — systemd-creds(1) — freedesktop.org, systemd 262 — <a href="https://www.freedesktop.org/software/systemd/man/latest/systemd-creds.html" rel="noopener">S5</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S6 — systemd.unit(5) — freedesktop.org, systemd 262 — <a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html" rel="noopener">S6</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S7 — systemctl(1), journalctl(1) — freedesktop.org, systemd 262 — <a href="https://www.freedesktop.org/software/systemd/man/latest/systemctl.html" rel="noopener">S7.1</a> · <a href="https://www.freedesktop.org/software/systemd/man/latest/journalctl.html" rel="noopener">S7.2</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S8 — OWASP Secrets Management Cheat Sheet — <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" rel="noopener">S8</a></td><td>Copyright 2026; tanggal edit tidak tercantum</td><td>8 Des 2026</td></tr><tr><td>S9 — Ubuntu 24.04 LTS (Noble Numbat) Release Notes — Ubuntu Discourse — <a href="https://discourse.ubuntu.com/t/ubuntu-24-04-lts-noble-numbat-release-notes/39890" rel="noopener">S9</a></td><td>11 Apr 2024</td><td>8 Des 2026</td></tr><tr><td>S10 — Ubuntu Changelogs — systemd — <a href="https://changelogs.ubuntu.com/changelogs/pool/main/s/systemd/" rel="noopener">S10</a></td><td>Pembaruan paket 255.4-1ubuntu8.19: 6 Nov 2026</td><td>8 Des 2026</td></tr><tr><td>S11 — Ubuntu Server Documentation — Security suggestions; User management — <a href="https://documentation.ubuntu.com/server/explanation/security/security_suggestions/" rel="noopener">S11.1</a> · <a href="https://documentation.ubuntu.com/server/how-to/security/user-management/" rel="noopener">S11.2</a></td><td>Copyright 2026; tanggal edit tidak tercantum</td><td>8 Des 2026</td></tr><tr><td>S12 — gitignore(5) — Git Official Documentation — <a href="https://git-scm.com/docs/gitignore" rel="noopener">S12</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S13 — chmod(1) — Linux man-pages, man7.org — <a href="https://man7.org/linux/man-pages/man1/chmod.1.html" rel="noopener">S13</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S14 — About secret scanning — GitHub Docs — <a href="https://docs.github.com/en/code-security/secret-scanning/about-secret-scanning" rel="noopener">S14</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S15 — systemd-creds(1), systemd.exec(5) — Ubuntu Manpages, Noble — <a href="https://manpages.ubuntu.com/manpages/noble/man1/systemd-creds.1.html" rel="noopener">S15.1</a> · <a href="https://manpages.ubuntu.com/manpages/noble/man5/systemd.exec.5.html" rel="noopener">S15.2</a></td><td>Tidak tersedia; halaman timeout</td><td>8 Des 2026 — rujukan tambahan; tidak terbaca; bukan dasar klaim tunggal</td></tr><tr><td>S16 — Dokumentasi Infisical: machine identities; audit logs; secret rotation; self-hosting — <a href="https://infisical.com/docs/documentation/platform/identities/machine-identities" rel="noopener">S16.1</a> · <a href="https://infisical.com/docs/documentation/platform/audit-logs" rel="noopener">S16.2</a> · <a href="https://infisical.com/docs/documentation/platform/secret-rotation/overview" rel="noopener">S16.3</a> · <a href="https://infisical.com/docs/self-hosting/overview" rel="noopener">S16.4</a></td><td>Tidak dicantumkan pada halaman</td><td>9 Des 2026</td></tr><tr><td>S17 — Dokumentasi Doppler: service tokens; rotated secrets — <a href="https://docs.doppler.com/docs/service-tokens" rel="noopener">S17.1</a> · <a href="https://docs.doppler.com/docs/secrets-rotation" rel="noopener">S17.2</a></td><td>29 Mei 2025; 22 Okt 2025 (metadata halaman)</td><td>9 Des 2026</td></tr><tr><td>S18 — Dokumentasi 1Password: service accounts — <a href="https://developer.1password.com/docs/service-accounts/" rel="noopener">S18</a></td><td>Tidak dicantumkan pada halaman</td><td>9 Des 2026</td></tr><tr><td>S19 — Dokumentasi dan lisensi OpenBao — <a href="https://openbao.org/docs/what-is-openbao/" rel="noopener">S19.1</a> · <a href="https://openbao.org/docs/audit/" rel="noopener">S19.2</a> · <a href="https://github.com/openbao/openbao/blob/main/LICENSE" rel="noopener">S19.3</a></td><td>Tidak dicantumkan pada halaman</td><td>9 Des 2026</td></tr><tr><td>S20 — Dokumentasi HashiCorp Vault: audit logging — <a href="https://developer.hashicorp.com/vault/docs/audit" rel="noopener">S20</a></td><td>Tidak dicantumkan pada halaman</td><td>9 Des 2026</td></tr><tr><td>S21 — AWS Secrets Manager User Guide: What is Secrets Manager? — <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html" rel="noopener">S21</a></td><td>Tidak dicantumkan pada halaman</td><td>9 Des 2026</td></tr><tr><td>S22 — SOPS — GitHub (getsops) — <a href="https://github.com/getsops/sops" rel="noopener">S22</a></td><td>Tidak dicantumkan pada halaman</td><td>9 Des 2026</td></tr><tr><td>S23 — age — GitHub (FiloSottile) — <a href="https://github.com/FiloSottile/age" rel="noopener">S23</a></td><td>Tidak dicantumkan pada halaman</td><td>9 Des 2026</td></tr></tbody></table></div>
@@ -611,4 +997,9 @@ document.querySelectorAll('.prose pre').forEach(function(pre){var code=pre.query
  var tm;b.addEventListener('click',function(){copyText(cleanCode(code.textContent)).then(function(){b.textContent=L.d;b.classList.add('done');live.textContent=L.d;},function(){b.textContent=L.f;live.textContent=L.f;}).then(function(){clearTimeout(tm);tm=setTimeout(function(){b.textContent=L.c;b.classList.remove('done');live.textContent='';},2000);});});
  w.appendChild(b);w.appendChild(live);});
 })();</script>
+<script id="pm-toggle-js">(function(){var K='a3-pm',cur='ready';try{var v=sessionStorage.getItem(K);if(v==='fill')cur=v;}catch(e){}
+function apply(){document.querySelectorAll('[data-pm-panel]').forEach(function(p){p.hidden=p.getAttribute('data-pm-panel')!==cur;});document.querySelectorAll('.pm-btn').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-pm')===cur?'true':'false');});}
+document.querySelectorAll('.pm-toggle').forEach(function(t){t.hidden=false;});
+document.querySelectorAll('.pm-btn').forEach(function(b){b.addEventListener('click',function(){cur=b.getAttribute('data-pm');try{sessionStorage.setItem(K,cur);}catch(e){}apply();});});
+apply();})();</script>
 </body></html>
