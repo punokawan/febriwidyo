@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<title>API Design, Data Contracts, and Idempotency Around AI Agents</title>
+<meta name="description" content="Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key." />
+<link rel="icon" href="../favicon-green.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../blog-v3.css" />
+<style>.pm-toggle{display:inline-flex;padding:3px;gap:2px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);margin:6px 0 14px}.pm-toggle[hidden]{display:none}.pm-btn{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:9px 14px;min-height:36px;line-height:1;cursor:pointer}.pm-btn[aria-pressed="true"]{background:var(--dark);color:var(--surface)}.pm-btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}[data-pm-panel][hidden]{display:none}</style>
+<style>.prose .tbl-wrap{overflow-x:auto;margin:14px 0 24px}.prose .tbl-wrap table{margin:0;min-width:520px}.prose table.tbl td:last-child,.prose table.tbl th:last-child{text-align:left;width:auto}</style>
+<!-- Saat terbit: canonical, hreflang, og:url, og:image (absolut) diisi dengan alamat final. Pratinjau sengaja tanpa alamat absolut. -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="API Design, Data Contracts, and Idempotency Around AI Agents" />
+<meta property="og:description" content="Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key." />
+<meta property="og:image:alt" content="A robot agent and a server gripper hold a contract with a green seal as arrows from two identical request icons merge into a single result box." />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="API Design, Data Contracts, and Idempotency Around AI Agents" />
+<meta name="twitter:description" content="Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key." />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "API Design, Data Contracts, and Idempotency Around AI Agents",
+      "alternativeHeadline": "Desain API, Kontrak Data, dan Idempotency untuk Agent AI",
+      "description": "Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo"
+      },
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is an idempotency key and why does it matter when AI agents call APIs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An idempotency key is a client-generated unique identifier, such as a random UUID in the Idempotency-Key header, that lets a server recognize retried POST requests. When a network timeout occurs or an AI agent repeats a tool call, the server returns the original outcome instead of duplicating actions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why must a server still validate AI model outputs even when JSON Schema is enabled?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gemini API documentation notes that structured output mode enforces only a JSON Schema subset and ignores rules such as minLength, maxLength, or uniqueItems during token generation. Even syntactically valid JSON can carry wrong business values, so application code must validate every payload before triggering real actions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When should an API return HTTP 400, 422, or 409 status codes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under RFC 9110, return 400 Bad Request when the request syntax is malformed, such as broken JSON. Return 422 Unprocessable Content when JSON parses cleanly but fails semantic or schema validation. Return 409 Conflict for state clashes, such as reusing an idempotency key with a different payload."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do GET and DELETE requests also need an Idempotency-Key header?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Both RFC 9110 and Stripe documentation explain that safe methods such as GET, along with PUT and DELETE, are already idempotent by HTTP definition. Reserve Idempotency-Key for POST endpoints or actions that create new records and trigger external side effects."
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+<style>.pv-banner{position:relative;z-index:60;background:var(--dark,#0b1410);color:var(--lime,#b5f86b);font:600 12px/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 12px}</style>
+<style id="dr-css">/* Label draf (pratinjau) */
+.badge-draft{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#fde7b0;color:#6b4200;border:1px solid #e0a526;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.rm-node.is-draft .rm-code{background:#fde7b0;color:#6b4200;border:2px dashed #c98a0a;box-shadow:0 0 0 5px rgba(224,165,38,.18)}
+.rm-node.is-draft .rm-state{background:#fde7b0;color:#6b4200;padding:2px 7px;border-radius:6px}
+.rm-node.is-draft:not(:last-child)::after{border-top:2px dashed #c98a0a}
+@media (max-width:760px){.rm-node.is-draft:not(:last-child)::after{border-top:0;border-left:2px dashed #c98a0a}}
+.s-bar span.dr{background:repeating-linear-gradient(135deg,#e0a526 0 6px,#fde7b0 6px 12px)}
+.pv-banner.is-draft{background:#fde7b0;color:#6b4200}
+</style>
+<style id="fw-checklist-css">
+[data-fw-checklist] label{cursor:pointer}
+.fwc-head{margin:12px 0 8px}
+.fwc-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.fwc-count{font-family:var(--mono,monospace);font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--green-ink,#24540f)}
+.fwc-reset{font:inherit;font-size:14px;line-height:1.2;padding:7px 12px;min-height:36px;border:1px solid var(--line-strong,#c7cec6);border-radius:8px;background:var(--surface,#fffdf8);color:var(--ink,#0c1511);cursor:pointer}
+.fwc-reset:hover{border-color:var(--ink,#0c1511)}
+.fwc-note{margin:4px 0 0;font-size:13px;color:var(--muted,#56625d)}
+.fwc-box{width:20px;height:20px;margin:0;accent-color:var(--green,#2f6b14);cursor:pointer;flex:0 0 auto}
+.fwc-box:focus-visible,.fwc-reset:focus-visible{outline:3px solid var(--green,#2f6b14);outline-offset:2px}
+tr.fwc-done td:first-child label,li.fwc-done label{color:var(--muted,#56625d);text-decoration:line-through;text-decoration-thickness:1px}
+ul.fwc-list,ol.fwc-list{list-style:none;padding-left:0}
+.fwc-list>li{display:flex;align-items:flex-start;gap:10px}
+.fwc-list>li>.fwc-box{margin-top:3px}
+</style>
+<style id="sp-css">/* Navigasi serial Sebelumnya/Berikutnya */
+.series-pager{margin:28px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.series-pager a,.series-pager .sp-card{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius-lg,14px);background:var(--surface);color:inherit;text-decoration:none;min-height:84px;transition:border-color .15s ease,transform .15s ease}
+.series-pager a:hover{border-color:var(--green);transform:translateY(-1px)}
+.series-pager a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.series-pager .sp-next{text-align:right;grid-column:2}
+.series-pager .sp-dir{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+.series-pager .sp-title{font-weight:600;line-height:1.35}
+.series-pager .sp-soon{border-style:dashed;background:transparent;color:var(--muted)}
+.series-pager .sp-soon .sp-dir{color:var(--muted)}
+.series-pager .sp-empty{border-style:dashed;background:transparent;color:var(--muted);justify-content:center;font-size:14px}
+.sp-meta{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.sp-meta a{color:var(--green)}
+.card-glos .card-body{justify-content:flex-start}
+.card-glos .glos-media{text-decoration:none;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:var(--dark,#0c1511);color:var(--lime,#b5f86b);font:600 40px/1 var(--mono,monospace);letter-spacing:.04em}
+@media (max-width:640px){.series-pager{grid-template-columns:1fr}.series-pager .sp-next{grid-column:1;text-align:left}}
+</style>
+</head><body>
+<div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
+<div lang="en" data-language="en">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="../../" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="false">ID</a><a href="./" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="../../">Blog</a><span aria-hidden="true">/</span><span>System Design</span></nav>
+      <p class="kicker">Beginner AI & Builder Tips · #11</p>
+      <h1>API Design, Data Contracts, and Idempotency Around AI Agents</h1>
+      <p class="lead">Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-09">Dec 9, 2026</time><span class="dot">·</span><span>7 min read</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../2026-12-09-sd2-hero-a-v1.png" width="1672" height="941" alt="A robot agent and a server gripper hold a contract with a green seal as arrows from two identical request icons merge into a single result box." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">0. Map reads and writes</a></li><li><a href="#en-s2">1. Define HTTP methods and status codes</a></li><li><a href="#en-s3">2. Validate the data contract</a></li><li><a href="#en-s4">3. Protect POST retries</a></li><li><a href="#en-s5">4. Check failure scenarios locally</a></li><li><a href="#en-s6">Final checklist</a></li><li><a href="#en-agent">Apply with your agent</a></li><li><a href="#en-s8">Sources and review date</a></li><li><a href="#en-s9">Questions and answers</a></li></ol></details>
+  <article class="prose">
+    <div class="quick"><h2>Quick summary</h2><ol><li><span>Separate safe read endpoints (<code>GET</code>) from mutating endpoints (<code>POST</code>, <code>PUT</code>, <code>DELETE</code>) and return accurate HTTP status codes (<code>201</code>, <code>400</code>, <code>409</code>, <code>422</code>).</span></li><li><span>Lock down request and AI output formats using explicit JSON Schema with <code>required</code> and <code>"additionalProperties": false</code>.</span></li><li><span>Always revalidate payloads in server code even when the AI model uses structured output mode.</span></li><li><span>Protect <code>POST</code> actions with a client-generated <code>Idempotency-Key</code> header (random UUID, no personal data) so retries never duplicate work.</span></li><li><span>Store a payload hash alongside each idempotency key and return <code>409 Conflict</code> if the same key is reused with different parameters.</span></li></ol></div>
+    <p>Series A set up the host. Series B asks how the application should behave as load, data, and AI calls grow. Work on local design artifacts first, then choose the changes your project needs.</p>
+<h2 id="en-s1">0. Map reads and writes</h2>
+<h3>0.1 Inventory two example endpoints</h3>
+<p>Reason: Two concrete endpoints keep the contract exercise small enough to inspect.</p>
+<p>GET reads ticket state; POST creates a ticket and may trigger another system. Keep authorization checks on the server for both routes.</p>
+<p class="where"><strong>Local laptop, project owner account, design file, not a shell command</strong></p>
+<pre><code># Example API contract scope (replace example.com with your domain later)
+Base URL: https://api.example.com/v1
+
+1. Read endpoint (safe &amp; idempotent by HTTP semantics)
+   GET /v1/tickets/{ticket_id}
+   - Purpose: Read ticket status and summary
+   - Side effects: None (no Idempotency-Key needed)
+
+2. Write endpoint (non-idempotent by default -&gt; needs schema + Idempotency-Key)
+   POST /v1/tickets
+   - Purpose: Create a support ticket (called by web form or AI agent tool)
+   - Side effects: Inserts a record and notifies support queue</code></pre>
+<p><strong>Success check:</strong> Each endpoint has a documented intended effect.</p>
+<h2 id="en-s2">1. Define HTTP methods and status codes</h2>
+<h3>1.1 Choose explicit response semantics</h3>
+<p>Reference: <a href="https://www.rfc-editor.org/rfc/rfc9110.html" rel="noopener">RFC 9110</a>, checked 9 December 2026.</p>
+<p>Reason: Specific statuses help clients distinguish invalid input from a state conflict.</p>
+<p>Use RFC 9110 for method semantics. The 200 replay response is this tutorial's contract; an idempotent API can instead replay the original status. Stripe's storage pattern is inspiration, not an identical implementation.</p>
+<p class="where"><strong>Local laptop, project owner account, design file, not a shell command</strong></p>
+<pre><code># Minimal HTTP status contract for POST /v1/tickets (RFC 9110)
+201 Created                -&gt; New ticket created (first valid call for this key)
+200 OK                     -&gt; Replayed saved response for the same Idempotency-Key + same payload
+400 Bad Request            -&gt; Malformed JSON syntax or missing required Idempotency-Key header
+422 Unprocessable Content  -&gt; Valid JSON syntax, but fails schema or business rules
+409 Conflict               -&gt; Same Idempotency-Key reused with a different request payload</code></pre>
+<p><strong>Success check:</strong> The contract distinguishes 400, 422, and 409 instead of hiding all errors in 200 responses.</p>
+<h2 id="en-s3">2. Validate the data contract</h2>
+<h3>2.1 Write a strict JSON Schema</h3>
+<p>Reference: <a href="https://json-schema.org/understanding-json-schema/reference/object" rel="noopener">JSON Schema</a>, checked 9 December 2026.</p>
+<p>Reason: Required fields and a closed property set make the expected payload explicit.</p>
+<p>Use this schema as a contract for API input and model output, then validate again on the server. Model providers support different subsets of JSON Schema.</p>
+<p class="where"><strong>Local laptop, project owner account, design file, not a shell command</strong></p>
+<pre><code>{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CreateTicketPayload",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Short summary of the customer issue."
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["low", "medium", "high"],
+      "description": "Allowed ticket priority level."
+    },
+    "category": {
+      "type": "string",
+      "enum": ["billing", "technical", "account"],
+      "description": "Target support queue."
+    },
+    "customer_ref": {
+      "type": "string",
+      "description": "Opaque internal customer ID, never raw email."
+    }
+  },
+  "required": ["title", "priority", "category", "customer_ref"],
+  "additionalProperties": false
+}</code></pre>
+<p><strong>Success check:</strong> Types, enum, required, and additionalProperties are explicit.</p>
+<h3>2.2 Validate in application code</h3>
+<p>Reference: <a href="https://ai.google.dev/gemini-api/docs/structured-output" rel="noopener">Gemini structured outputs</a>, checked 9 December 2026.</p>
+<p>Reason: Server checks catch invalid values before a database write or tool action.</p>
+<p>Save validate_ticket.py beside idempotency_store.py in a local exercise folder. Check string types before set membership so arrays and objects produce validation errors rather than Python exceptions.</p>
+<p class="where"><strong>Local laptop, project owner account, file validate_ticket.py</strong></p>
+<pre><code>#!/usr/bin/env python3
+"""Minimal server-side contract validator using Python standard library only."""
+
+ALLOWED_KEYS = {"title", "priority", "category", "customer_ref"}
+ALLOWED_PRIORITIES = {"low", "medium", "high"}
+ALLOWED_CATEGORIES = {"billing", "technical", "account"}
+
+
+def validate_ticket_payload(payload: object) -&gt; list[str]:
+    errors: list[str] = []
+    if not isinstance(payload, dict):
+        return ["Payload must be a JSON object."]
+
+    # Reject unknown keys (mirrors JSON Schema additionalProperties: false)
+    extra_keys = set(payload.keys()) - ALLOWED_KEYS
+    if extra_keys:
+        errors.append(f"Unexpected fields: {sorted(extra_keys)}")
+
+    # Enforce required fields
+    missing_keys = ALLOWED_KEYS - set(payload.keys())
+    if missing_keys:
+        errors.append(f"Missing required fields: {sorted(missing_keys)}")
+        return errors
+
+    # Enforce string types and length bounds not enforced by LLM decoding
+    title = payload["title"]
+    if not isinstance(title, str) or not (5 &lt;= len(title.strip()) &lt;= 120):
+        errors.append("title must be a string between 5 and 120 characters.")
+
+    if not isinstance(payload["priority"], str) or payload["priority"] not in ALLOWED_PRIORITIES:
+        errors.append("priority must be one of: low, medium, high.")
+
+    if not isinstance(payload["category"], str) or payload["category"] not in ALLOWED_CATEGORIES:
+        errors.append("category must be one of: billing, technical, account.")
+
+    ref = payload["customer_ref"]
+    if not isinstance(ref, str) or not (3 &lt;= len(ref.strip()) &lt;= 64):
+        errors.append("customer_ref must be a string between 3 and 64 characters.")
+
+    return errors</code></pre>
+<p><strong>Success check:</strong> Valid input returns []; invalid input returns errors suitable for a 422 response.</p>
+<figure class="inline-fig"><img src="../2026-12-09-sd2-isi-1-gerbang-validasi-skema-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A validation gate lets round, square, and triangular green pieces through while an irregular amber piece bounces away." /></figure>
+<h2 id="en-s4">3. Protect POST retries</h2>
+<h3>3.1 Send one key per intended action</h3>
+<p>Reason: Reusing a key after a timeout lets the server recognize the same intended action.</p>
+<p>This curl illustrates the HTTP request shape; the code below does not start an HTTP server. Use it only after wiring your own authenticated endpoint. Use a fresh random UUID for each new action and keep that UUID for retries. Never put personal data or secrets in the key.</p>
+<p class="where"><strong>Local laptop or VPS, application owner account, terminal</strong></p>
+<pre><code># Example POST request with a client-generated UUID v4 Idempotency-Key (RFC 2606 domain)
+curl -i -X POST https://api.example.com/v1/tickets \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: 7c9e6679-7425-40de-944b-e07fc1f90ae7" \
+  -d '{
+    "title": "Invoice PDF fails to load",
+    "priority": "medium",
+    "category": "billing",
+    "customer_ref": "cust_000123"
+  }'</code></pre>
+<p><strong>Success check:</strong> An integrated endpoint creates one ticket on the first call and returns that ticket on a retry.</p>
+<h3>3.2 Compare a payload fingerprint</h3>
+<p>Reference: <a href="https://docs.stripe.com/api/idempotent_requests" rel="noopener">Stripe</a>, checked 9 December 2026.</p>
+<p>Reason: A stored fingerprint detects accidental reuse of a key with different input.</p>
+<p>This in-memory example demonstrates sequential calls in one process only. Restart, multiple workers, simultaneous calls, and expiry can permit duplicates. For a live service, scope keys by authenticated account and operation, and atomically commit the business write and key record in a database; coordinate external effects separately. The 24-hour TTL is an example policy.</p>
+<p class="where"><strong>Local laptop, project owner account, file idempotency_store.py</strong></p>
+<pre><code>#!/usr/bin/env python3
+"""Minimal idempotency handler with payload fingerprint check (stdlib only)."""
+
+from datetime import datetime, timedelta, timezone
+import hashlib
+import json
+from typing import Any
+
+from validate_ticket import validate_ticket_payload
+
+TTL_HOURS = 24  # Example pruning window inspired by Stripe API v1 pattern
+
+
+def payload_fingerprint(payload: dict[str, Any]) -&gt; str:
+    canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+class InMemoryIdempotencyStore:
+    """Demo store for local design checks; persist in SQLite/PostgreSQL in SD3."""
+
+    def __init__(self) -&gt; None:
+        self._records: dict[str, dict[str, Any]] = {}
+        self._counter = 0
+
+    def handle_create_ticket(
+        self, key: str, payload: dict[str, Any]
+    ) -&gt; tuple[int, dict[str, Any]]:
+        if not key or len(key) &gt; 255:
+            return 400, {"error": "Idempotency-Key must be 1 to 255 characters."}
+
+        # Do not cache invalid payloads before endpoint execution begins
+        errors = validate_ticket_payload(payload)
+        if errors:
+            return 422, {"error": "validation_failed", "details": errors}
+
+        now = datetime.now(timezone.utc)
+        fingerprint = payload_fingerprint(payload)
+        existing = self._records.get(key)
+
+        if existing and existing["expires_at"] &gt; now:
+            if existing["fingerprint"] != fingerprint:
+                return 409, {
+                    "error": "idempotency_conflict",
+                    "message": "Idempotency-Key reused with different payload.",
+                }
+            return 200, existing["response_body"]
+
+        # Simulate one sequential action for this live key
+        self._counter += 1
+        body = {
+            "ticket_id": f"tkt_{self._counter:05d}",
+            "title": payload["title"].strip(),
+            "priority": payload["priority"],
+            "category": payload["category"],
+        }
+        self._records[key] = {
+            "fingerprint": fingerprint,
+            "response_body": body,
+            "expires_at": now + timedelta(hours=TTL_HOURS),
+        }
+        return 201, body</code></pre>
+<p><strong>Success check:</strong> Sequential calls return 201, then 200 for the same payload, or 409 for a changed payload.</p>
+<figure class="inline-fig"><img src="../2026-12-09-sd2-isi-2-alur-idempotency-key-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="The upper panel shows one new result card, and the lower panel shows a retry with the same green key reusing the saved result." /></figure>
+<h2 id="en-s5">4. Check failure scenarios locally</h2>
+<h3>4.1 Run the contract checks</h3>
+<p>Reason: A local check makes rejection, replay, and conflict behavior visible.</p>
+<p>Run with Python 3.9 or later from the folder containing both files. The script covers 3 scenario groups across 4 calls; inspect the output against the expected statuses.</p>
+<p class="where"><strong>Local laptop or VPS, application owner account, terminal</strong></p>
+<pre><code># Run a quick local check covering 422 validation, 201/200 idempotent replay, and 409 conflict
+python3 - &lt;&lt;'EOF'
+from idempotency_store import InMemoryIdempotencyStore
+
+store = InMemoryIdempotencyStore()
+key = "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+valid = {
+    "title": "Invoice PDF fails to load",
+    "priority": "medium",
+    "category": "billing",
+    "customer_ref": "cust_000123",
+}
+
+# 1. Extra unexpected field -&gt; 422 (and key is NOT consumed)
+print("Case 1 (extra field):", store.handle_create_ticket(key, {**valid, "admin": True}))
+# 2. First valid request -&gt; 201 Created
+print("Case 2 (first call):", store.handle_create_ticket(key, valid))
+# 3. Safe retry with same key and payload -&gt; 200 OK with same ticket_id
+print("Case 3 (same retry):", store.handle_create_ticket(key, valid))
+# 4. Same key reused with modified payload -&gt; 409 Conflict
+print("Case 4 (key reuse):", store.handle_create_ticket(key, {**valid, "priority": "high"}))
+EOF</code></pre>
+<p><strong>Success check:</strong> Expected statuses are 422, 201, 200, 409; the middle responses share tkt_00001.</p>
+<figure class="inline-fig"><img src="../2026-12-09-sd2-isi-3-deteksi-konflik-payload-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A green check marks matching keys with identical seals in the top row, while an amber shield marks a conflict between different seals in the bottom row." /></figure>
+<h2 id="en-s6">Final checklist</h2>
+<table data-fw-checklist="api-design-data-contracts-idempotency-ai-agents">
+<thead><tr><th>Step</th><th>Done?</th></tr></thead>
+<tbody>
+<tr><td>0. Map reads and writes</td><td>☐</td></tr>
+<tr><td>1. Define HTTP methods and status codes</td><td>☐</td></tr>
+<tr><td>2. Validate the data contract</td><td>☐</td></tr>
+<tr><td>3. Protect POST retries</td><td>☐</td></tr>
+<tr><td>4. Check failure scenarios locally</td><td>☐</td></tr>
+<tr><td>Whole checklist reviewed</td><td>☐</td></tr>
+</tbody>
+</table>
+<h2 id="en-agent">Apply with your agent</h2>
+<div class="warn-box"><p>Choose one complete prompt. Start with local design; keep credentials out of chat.</p></div>
+<div class="pm-toggle" role="group" aria-label="Prompt version" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Ready to use</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Fill in yourself</button></div>
+<div data-pm-panel="ready">
+<p>Nothing to fill in: copy the whole block below as the first message to your chosen agent. It uses simulation-labelled examples you can change. After pasting, give the agent the article text. Read every proposal before approving it. Want to use your own data? Choose “Fill in yourself”.</p>
+<p class="where"><strong>AI agent: paste as the first message; not a shell command</strong></p>
+<pre><code>Hello! Please help me design and review my API contract following
+the article: "API Design, Data Contracts, and Idempotency Around AI
+Agents". We are working in my local project folder, not production.
+
+MY CONTEXT (ready to use; adjust if needed)
+- Example domain: api.example.com
+- Backend language: Python (stdlib)
+- Primary write action: POST /v1/tickets (create ticket)
+- API callers: web app + AI agent
+- Starter key store: in-memory (local demo)
+- Key TTL: 24 hours
+- Experience level: beginner
+- MODE: Guided
+
+FIXED RULES (apply in every mode)
+- Show file changes or local commands before writing and wait for
+  my confirmation. Never touch a production VPS.
+- Never put secrets, API keys, real emails, or personal data inside
+  sample payloads or Idempotency-Key values. Use example.com and
+  placeholder values only.
+- Every object JSON Schema must include required and
+  "additionalProperties": false, paired with server-side validation
+  for string lengths and business rules.
+- Never cache an idempotency key when payload validation fails
+  (400/422); return 409 Conflict if a key is reused with a
+  different payload.
+- Never invent command output. Ask me to run local checks if you
+  cannot run them yourself.
+- Work one stage per turn and wait for "continue".
+
+MODE (defaults to Guided if blank)
+- Strict: follow the article examples verbatim, one stage per turn.
+- Guided: adapt endpoints to my write action and explain changes.
+- Fast: combine stages 0 and 1 in one turn, then continue one stage
+  per turn.
+
+Stages (matching the article order):
+0. Separate my endpoints into safe reads and mutating actions.
+1. Define the HTTP method and status code table (200, 201, 400,
+   409, 422) for the primary write action.
+2. Draft the strict JSON Schema and a lightweight server validator.
+3. Build a sample curl request with Idempotency-Key plus the key
+   store and payload hash check.
+4. Prepare a 4-case local check (422 extra field, 201 initial
+   create, 200 safe replay, and 409 payload conflict).
+
+Finish with status per stage (passed, needs revision, or not yet
+run) and note what must move to persistent storage in SD3.</code></pre>
+</div>
+<div data-pm-panel="fill">
+<p>Replace every <code>[FILL: ...]</code> with your own value, then copy the whole block below as the first message to your chosen agent. Anything you leave blank or answer “not sure”, the agent asks about. After pasting, give the agent the article text. Read every proposal before approving it.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Field</th><th>Example</th><th>Can be blank?</th></tr></thead><tbody><tr><td>Example domain</td><td>api.example.com</td><td>No</td></tr><tr><td>Backend language</td><td>Python (stdlib)</td><td>No</td></tr><tr><td>Primary write action</td><td>POST /v1/tickets (create ticket)</td><td>No</td></tr><tr><td>API callers</td><td>web app + AI agent</td><td>No</td></tr><tr><td>Starter key store</td><td>in-memory (local demo)</td><td>No</td></tr><tr><td>Key TTL</td><td>24 hours</td><td>No</td></tr><tr><td>Experience level</td><td>beginner</td><td>No</td></tr><tr><td>MODE</td><td>Guided</td><td>No</td></tr></tbody></table></div>
+<p>Never put passwords, tokens, or keys in any field.</p>
+<p class="where"><strong>AI agent: paste as the first message; not a shell command</strong></p>
+<pre><code>Hello! Please help me design and review my API contract following
+the article: "API Design, Data Contracts, and Idempotency Around AI
+Agents". We are working in my local project folder, not production.
+
+MY CONTEXT (replace each [FILL: ...] for your project; never paste
+API keys, tokens, or real customer data)
+- Example domain: [FILL: example domain, e.g. api.example.com]
+- Backend language: [FILL: Python / TypeScript / Go / other]
+- Primary write action: [FILL: primary write action, e.g. create order]
+- API callers: [FILL: web / mobile / AI agent / webhook]
+- Starter key store: [FILL: in-memory / SQLite / PostgreSQL]
+- Key TTL: [FILL: key retention window, e.g. 24 hours]
+- Experience level: [FILL: beginner / intermediate / advanced]
+- MODE: [FILL: Strict / Guided / Fast]
+
+FIXED RULES (apply in every mode)
+- Show file changes or local commands before writing and wait for
+  my confirmation. Never touch a production VPS.
+- Never put secrets, API keys, real emails, or personal data inside
+  sample payloads or Idempotency-Key values. Use example.com and
+  placeholder values only.
+- Every object JSON Schema must include required and
+  "additionalProperties": false, paired with server-side validation
+  for string lengths and business rules.
+- Never cache an idempotency key when payload validation fails
+  (400/422); return 409 Conflict if a key is reused with a
+  different payload.
+- Never invent command output. Ask me to run local checks if you
+  cannot run them yourself.
+- Work one stage per turn and wait for "continue".
+
+MODE (defaults to Guided if blank)
+- Strict: follow the article examples verbatim, one stage per turn.
+- Guided: adapt endpoints to my write action and explain changes.
+- Fast: combine stages 0 and 1 in one turn, then continue one stage
+  per turn.
+
+Stages (matching the article order):
+0. Separate my endpoints into safe reads and mutating actions.
+1. Define the HTTP method and status code table (200, 201, 400,
+   409, 422) for the primary write action.
+2. Draft the strict JSON Schema and a lightweight server validator.
+3. Build a sample curl request with Idempotency-Key plus the key
+   store and payload hash check.
+4. Prepare a 4-case local check (422 extra field, 201 initial
+   create, 200 safe replay, and 409 payload conflict).
+
+Finish with status per stage (passed, needs revision, or not yet
+run) and note what must move to persistent storage in SD3.</code></pre>
+</div>
+<p><strong>Success check:</strong> the agent starts with the first design stage and respects the stated boundaries.</p>
+<h2 id="en-s8">Sources and review date</h2>
+<p>Official sources referenced, checked 9 December 2026.</p>
+<ul><li>RFC Editor: <a href="https://www.rfc-editor.org/rfc/rfc9110.html" rel="noopener">RFC</a>.</li><li>MDN Web Docs: <a href="https://developer.mozilla.org/en-US/docs/Glossary/Idempotent" rel="noopener">documentation</a>.</li><li>JSON Schema Docs: <a href="https://json-schema.org/overview/what-is-jsonschema" rel="noopener">documentation</a>, <a href="https://json-schema.org/understanding-json-schema/reference/object" rel="noopener">documentation</a>.</li><li>Google AI for Developers: <a href="https://ai.google.dev/gemini-api/docs/structured-output" rel="noopener">documentation</a>.</li><li>Stripe API Documentation: <a href="https://docs.stripe.com/api/idempotent_requests" rel="noopener">documentation</a>.</li><li>RFC Editor: <a href="https://www.rfc-editor.org/rfc/rfc2606" rel="noopener">RFC</a>, <a href="https://www.rfc-editor.org/rfc/rfc5737" rel="noopener">RFC</a>.</li></ul>
+<h2 id="en-s9">Questions and answers</h2>
+<div class="faq-list"><details class="faq-item"><summary>What is an idempotency key and why does it matter when AI agents call APIs?</summary><p>An idempotency key is a client-generated unique identifier, such as a random UUID in the <code>Idempotency-Key</code> header, that lets a server recognize retried <code>POST</code> requests. When a network timeout occurs or an AI agent repeats a tool call, the server returns the original outcome instead of duplicating actions.</p></details>
+<details class="faq-item"><summary>Why must a server still validate AI model outputs even when JSON Schema is enabled?</summary><p>Gemini API documentation notes that structured output mode enforces only a JSON Schema subset and ignores rules such as <code>minLength</code>, <code>maxLength</code>, or <code>uniqueItems</code> during token generation. Even syntactically valid JSON can carry wrong business values, so application code must validate every payload before triggering real actions.</p></details>
+<details class="faq-item"><summary>When should an API return HTTP <code>400</code>, <code>422</code>, or <code>409</code> status codes?</summary><p>Under RFC 9110, return <code>400 Bad Request</code> when the request syntax is malformed, such as broken JSON. Return <code>422 Unprocessable Content</code> when JSON parses cleanly but fails semantic or schema validation. Return <code>409 Conflict</code> for state clashes, such as reusing an idempotency key with a different payload.</p></details>
+<details class="faq-item"><summary>Do <code>GET</code> and <code>DELETE</code> requests also need an <code>Idempotency-Key</code> header?</summary><p>No. Both RFC 9110 and Stripe documentation explain that safe methods such as <code>GET</code>, along with <code>PUT</code> and <code>DELETE</code>, are already idempotent by HTTP definition. Reserve <code>Idempotency-Key</code> for <code>POST</code> endpoints or actions that create new records and trigger external side effects.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Continue to SD3</h2><p>Once the checklist is complete, continue to SD3: Choosing Data Storage: SQLite, Postgres, and Agent Memory.</p></div><a class="btn btn-lime" href="#en-s6">Review the checklist</a></div>
+      <nav class="series-pager" aria-label="Series B navigation"><a class="sp-prev" href="../../system-design-basics-for-ai-builders/en/" rel="prev"><span class="sp-dir">← Previous · SD1</span><span class="sp-title">System Design Basics for AI Beginners and Builders</span></a><a class="sp-next" href="../../choosing-data-storage-sqlite-postgres-agent-memory/en/" rel="next"><span class="sp-dir">Next · SD3 →</span><span class="sp-title">Choosing Data Storage: SQLite, Postgres, and Agent Memory</span></a></nav><p class="sp-meta">Series B · Part 2 of 8 · <a href="../../series-system-design-for-ai-builders/en/">See the whole series&nbsp;→</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Checklist</p><h3>Is your design in order?</h3><p>Match your result against the final checklist before moving on to SD3.</p><a class="btn btn-lime btn-block" href="#en-s6">Open the checklist</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>Beginner AI & Builder Tips</h3><p>Part 2 of 8.</p><a class="more" href="../../series-system-design-for-ai-builders/en/">See the whole Series B (8 parts)&nbsp;→</a><br><a class="more" href="../../">See all articles&nbsp;→</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../system-design-basics-for-ai-builders/en/" tabindex="-1" aria-hidden="true"><img src="../../system-design-basics-for-ai-builders/2026-12-09-sd1-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span></div><h3><a href="../../system-design-basics-for-ai-builders/en/">System Design Basics for AI Beginners and Builders</a></h3><p><a class="more" href="../../system-design-basics-for-ai-builders/en/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../limit-ai-agent-permissions-and-check-security/en/" tabindex="-1" aria-hidden="true"><img src="../../limit-ai-agent-permissions-and-check-security/2026-12-09-a9-hero-a-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Agents & Integrations</span></div><h3><a href="../../limit-ai-agent-permissions-and-check-security/en/">Limit AI Agent Permissions and Check Its Security</a></h3><p><a class="more" href="../../limit-ai-agent-permissions-and-check-security/en/">Read article →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
+</div>
+<div lang="id" data-language="id" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="../../" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="true">ID</a><a href="./" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="../../">Blog</a><span aria-hidden="true">/</span><span>System Design</span></nav>
+      <p class="kicker">Seri Tips Pemula AI & Builder · #11</p>
+      <h1>Desain API, Kontrak Data, dan Idempotency untuk Agent AI</h1>
+      <p class="lead">Panduan desain REST API untuk aplikasi dan agent AI: kontrak data JSON Schema ketat, validasi server, kode status HTTP tepat, dan Idempotency-Key anti-ganda.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-09">9 Des 2026</time><span class="dot">·</span><span>8 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../2026-12-09-sd2-hero-a-v1.png" width="1672" height="941" alt="Robot agen dan penjepit server memegang kontrak bersegel hijau, sementara panah dari dua ikon permintaan yang sama bergabung menuju satu kotak hasil." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">0. Petakan aksi baca dan aksi tulis di aplikasimu</a></li><li><a href="#id-s2">1. Tetapkan semantik metode HTTP dan kode status yang jujur</a></li><li><a href="#id-s3">2. Kunci kontrak data dengan JSON Schema dan validasi server</a></li><li><a href="#id-s4">3. Lindungi aksi <code>POST</code> dengan header <code>Idempotency-Key</code></a></li><li><a href="#id-s5">4. Uji tiga skenario kegagalan kontrak di laptop</a></li><li><a href="#id-s6">Checklist akhir</a></li><li><a href="#id-agent">Terapkan lewat agent-mu</a></li><li><a href="#id-s8">Sumber dan tanggal tinjauan</a></li><li><a href="#id-s9">Tanya jawab</a></li></ol></details>
+  <article class="prose">
+    <div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Pisahkan endpoint baca (<code>GET</code>) yang aman dari endpoint ubah data (<code>POST</code>, <code>PUT</code>, <code>DELETE</code>) dan kembalikan kode status HTTP secara konsisten (<code>201</code>, <code>400</code>, <code>409</code>, <code>422</code>).</span></li><li><span>Kunci format input dan output dengan JSON Schema eksplisit memakai <code>required</code> dan <code>"additionalProperties": false</code>.</span></li><li><span>Tetap validasi isi payload di kode server meskipun model AI sudah memakai fitur structured output.</span></li><li><span>Pasang header <code>Idempotency-Key</code> (UUID acak, tanpa data pribadi) pada aksi <code>POST</code> agar pengiriman ulang tidak membuat aksi ganda.</span></li><li><span>Simpan sidik jari (hash) payload bersama kunci idempotency dan balas <code>409 Conflict</code> bila kunci lama dipakai ulang dengan isi berbeda.</span></li></ol></div>
+    <p>Serial A menyiapkan mesin. Serial B membahas perilaku aplikasi saat beban, data, dan panggilan AI bertambah. Mulai dari rancangan lokal, lalu pilih perubahan yang dibutuhkan proyekmu.</p>
+<h2 id="id-s1">0. Petakan aksi baca dan aksi tulis di aplikasimu</h2>
+<h3>0.1 Daftar dua endpoint contoh sebagai ruang latihan kontrak</h3>
+<p>Memulai dari dua endpoint konkret (satu baca, satu tulis) memudahkan kamu menerapkan aturan semantik HTTP, JSON Schema, dan idempotency secara utuh tanpa kerumitan berlebih.</p>
+<p>GET membaca status tiket; POST membuat tiket dan dapat memicu sistem lain. Tetap periksa otorisasi di server untuk kedua rute.</p>
+<p class="where"><strong>Laptop lokal, akun pemilik proyek, berkas rancangan, bukan perintah shell</strong></p>
+<pre><code># Example API contract scope (replace example.com with your domain later)
+Base URL: https://api.example.com/v1
+
+1. Read endpoint (safe &amp; idempotent by HTTP semantics)
+   GET /v1/tickets/{ticket_id}
+   - Purpose: Read ticket status and summary
+   - Side effects: None (no Idempotency-Key needed)
+
+2. Write endpoint (non-idempotent by default -&gt; needs schema + Idempotency-Key)
+   POST /v1/tickets
+   - Purpose: Create a support ticket (called by web form or AI agent tool)
+   - Side effects: Inserts a record and notifies support queue</code></pre>
+<p><strong>Tanda berhasil:</strong> Setiap endpoint di proyekmu sudah dikelompokkan jelas menjadi endpoint baca (aman) atau endpoint tulis/aksi (wajib validasi ketat dan perlindungan pengulangan).</p>
+<h2 id="id-s2">1. Tetapkan semantik metode HTTP dan kode status yang jujur</h2>
+<h3>1.1 Pakai metode HTTP dan kode status sesuai RFC 9110</h3>
+<p>Rujukan: <a href="https://www.rfc-editor.org/rfc/rfc9110.html" rel="noopener">RFC 9110</a>, dicek 9 Desember 2026.</p>
+<p>Merujuk RFC 9110 (Jun 2022) dan MDN (diperbarui 24 Jul 2025), memakai metode dan kode status secara konsisten memungkinkan klien maupun agent AI membedakan kesalahan format, kesalahan isi, bentrokan state, dan gangguan sementara yang boleh diulang.</p>
+<p>Respons replay 200 adalah kontrak latihan ini; API idempoten juga bisa mengembalikan status awal. Pola penyimpanan Stripe dipakai sebagai rujukan, bukan implementasi yang identik.</p>
+<p class="where"><strong>Laptop lokal, akun pemilik proyek, berkas rancangan, bukan perintah shell</strong></p>
+<pre><code># Minimal HTTP status contract for POST /v1/tickets (RFC 9110)
+201 Created                -&gt; New ticket created (first valid call for this key)
+200 OK                     -&gt; Replayed saved response for the same Idempotency-Key + same payload
+400 Bad Request            -&gt; Malformed JSON syntax or missing required Idempotency-Key header
+422 Unprocessable Content  -&gt; Valid JSON syntax, but fails schema or business rules
+409 Conflict               -&gt; Same Idempotency-Key reused with a different request payload</code></pre>
+<p><strong>Tanda berhasil:</strong> Daftar kode status untuk endpoint tulismu sudah membedakan jelas antara <code>400</code> (format rusak), <code>422</code> (isi tidak sah), dan <code>409</code> (konflik kunci atau state), tanpa menyamarkan semua error sebagai <code>200 OK</code> berisi pesan gagal.</p>
+<h2 id="id-s3">2. Kunci kontrak data dengan JSON Schema dan validasi server</h2>
+<h3>2.1 Tulis JSON Schema ketat untuk input API dan output model AI</h3>
+<p>Rujukan: <a href="https://json-schema.org/understanding-json-schema/reference/object" rel="noopener">JSON Schema</a>, dicek 9 Desember 2026.</p>
+<p>Merujuk dokumentasi JSON Schema dan Gemini API Structured Outputs, mencantumkan <code>required</code> dan <code>"additionalProperties": false</code> mencegah field hilang atau field liar dari output model AI lolos diam-diam ke sistem belakang.</p>
+<p>Gunakan skema ini sebagai kontrak input API dan output model, lalu validasi ulang di server. Penyedia model mendukung subset JSON Schema yang berbeda.</p>
+<p class="where"><strong>Laptop lokal, akun pemilik proyek, berkas rancangan, bukan perintah shell</strong></p>
+<pre><code>{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CreateTicketPayload",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Short summary of the customer issue."
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["low", "medium", "high"],
+      "description": "Allowed ticket priority level."
+    },
+    "category": {
+      "type": "string",
+      "enum": ["billing", "technical", "account"],
+      "description": "Target support queue."
+    },
+    "customer_ref": {
+      "type": "string",
+      "description": "Opaque internal customer ID, never raw email."
+    }
+  },
+  "required": ["title", "priority", "category", "customer_ref"],
+  "additionalProperties": false
+}</code></pre>
+<p><strong>Tanda berhasil:</strong> Berkas skema mencantumkan tipe eksplisit, <code>enum</code> tertutup, daftar <code>required</code>, dan <code>"additionalProperties": false</code>, serta tetap datar agar mudah diterima baik oleh validator API maupun mode structured output LLM (menghindari penolakan <code>400 INVALID_ARGUMENT</code> pada skema terlalu dalam menurut dokumentasi Gemini API, dicek 9 Des 2026).</p>
+<h3>2.2 Tambahkan validasi sisi server tanpa dependensi berat</h3>
+<p>Rujukan: <a href="https://ai.google.dev/gemini-api/docs/structured-output" rel="noopener">Gemini structured outputs</a>, dicek 9 Desember 2026.</p>
+<p>Validasi eksplisit di server menangkap batas panjang teks, field tambahan, dan nilai bisnis yang tidak ditegakkan oleh penyedia model AI sebelum data masuk ke database atau memicu tool eksternal.</p>
+<p>Simpan validate_ticket.py di samping idempotency_store.py dalam folder latihan lokal. Periksa tipe string sebelum keanggotaan set agar array dan objek menjadi error validasi, bukan exception Python.</p>
+<p class="where"><strong>Laptop lokal, akun pemilik proyek, berkas validate_ticket.py</strong></p>
+<pre><code>#!/usr/bin/env python3
+"""Minimal server-side contract validator using Python standard library only."""
+
+ALLOWED_KEYS = {"title", "priority", "category", "customer_ref"}
+ALLOWED_PRIORITIES = {"low", "medium", "high"}
+ALLOWED_CATEGORIES = {"billing", "technical", "account"}
+
+
+def validate_ticket_payload(payload: object) -&gt; list[str]:
+    errors: list[str] = []
+    if not isinstance(payload, dict):
+        return ["Payload must be a JSON object."]
+
+    # Reject unknown keys (mirrors JSON Schema additionalProperties: false)
+    extra_keys = set(payload.keys()) - ALLOWED_KEYS
+    if extra_keys:
+        errors.append(f"Unexpected fields: {sorted(extra_keys)}")
+
+    # Enforce required fields
+    missing_keys = ALLOWED_KEYS - set(payload.keys())
+    if missing_keys:
+        errors.append(f"Missing required fields: {sorted(missing_keys)}")
+        return errors
+
+    # Enforce string types and length bounds not enforced by LLM decoding
+    title = payload["title"]
+    if not isinstance(title, str) or not (5 &lt;= len(title.strip()) &lt;= 120):
+        errors.append("title must be a string between 5 and 120 characters.")
+
+    if not isinstance(payload["priority"], str) or payload["priority"] not in ALLOWED_PRIORITIES:
+        errors.append("priority must be one of: low, medium, high.")
+
+    if not isinstance(payload["category"], str) or payload["category"] not in ALLOWED_CATEGORIES:
+        errors.append("category must be one of: billing, technical, account.")
+
+    ref = payload["customer_ref"]
+    if not isinstance(ref, str) or not (3 &lt;= len(ref.strip()) &lt;= 64):
+        errors.append("customer_ref must be a string between 3 and 64 characters.")
+
+    return errors</code></pre>
+<p><strong>Tanda berhasil:</strong> Fungsi mengembalikan daftar kosong <code>[]</code> untuk payload sah dan daftar pesan error spesifik (siap dikembalikan sebagai HTTP <code>422</code>) untuk field berlebih, field hilang, atau judul terlalu pendek/panjang.</p>
+<figure class="inline-fig"><img src="../2026-12-09-sd2-isi-1-gerbang-validasi-skema-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Gerbang validasi meloloskan bentuk bulat, persegi, dan segitiga hijau, sementara bentuk tak beraturan berwarna kuning jingga terpental." /></figure>
+<h2 id="id-s4">3. Lindungi aksi <code>POST</code> dengan header <code>Idempotency-Key</code></h2>
+<h3>3.1 Kirim permintaan tulis dengan kunci idempotency unik buatan klien</h3>
+<p>Merujuk Stripe API Docs (dicek 9 Des 2026), klien atau orkestrator agent membuat satu kunci acak (UUID v4, maksimal 255 karakter, tanpa email atau data pribadi) untuk satu niat aksi lalu memakai kunci yang sama bila perlu mengulang karena timeout.</p>
+<p>curl hanya memperlihatkan bentuk permintaan HTTP. Kode di bawah tidak menjalankan server HTTP; gunakan permintaan ini setelah endpoint milikmu terhubung dan memiliki autentikasi. Satu aksi baru memakai UUID acak baru; retry memakai UUID yang sama. Jangan masukkan data pribadi atau secret ke kunci.</p>
+<p class="where"><strong>Laptop lokal atau VPS, akun pemilik aplikasi, terminal</strong></p>
+<pre><code># Example POST request with a client-generated UUID v4 Idempotency-Key (RFC 2606 domain)
+curl -i -X POST https://api.example.com/v1/tickets \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: 7c9e6679-7425-40de-944b-e07fc1f90ae7" \
+  -d '{
+    "title": "Invoice PDF fails to load",
+    "priority": "medium",
+    "category": "billing",
+    "customer_ref": "cust_000123"
+  }'</code></pre>
+<p><strong>Tanda berhasil:</strong> Permintaan pertama menciptakan satu tiket (<code>201 Created</code>), dan mengirim ulang perintah <code>curl</code> yang sama persis dengan <code>Idempotency-Key</code> yang sama mengembalikan tiket yang sama tanpa membuat baris duplikat.</p>
+<h3>3.2 Implementasikan penyimpanan kunci dan pemeriksaan sidik jari payload</h3>
+<p>Rujukan: <a href="https://docs.stripe.com/api/idempotent_requests" rel="noopener">Stripe</a>, dicek 9 Desember 2026.</p>
+<p>Menyimpan hash SHA-256 dari payload bersama hasil eksekusi mencegah pemakaian ulang kunci secara tidak sengaja untuk permintaan yang berbeda isinya, sekaligus menjaga fungsi contoh tetap ringkas tanpa pustaka tambahan.</p>
+<p>Contoh di memori ini hanya untuk panggilan berurutan dalam satu proses. Restart, banyak worker, panggilan serentak, dan kedaluwarsa bisa membuka peluang duplikasi. Untuk layanan nyata, batasi lingkup kunci menurut akun terautentikasi dan operasi, lalu commit penulisan bisnis serta catatan kunci secara atomik di database. Efek eksternal perlu koordinasi tersendiri. TTL 24 jam adalah contoh kebijakan.</p>
+<p class="where"><strong>Laptop lokal, akun pemilik proyek, berkas idempotency_store.py</strong></p>
+<pre><code>#!/usr/bin/env python3
+"""Minimal idempotency handler with payload fingerprint check (stdlib only)."""
+
+from datetime import datetime, timedelta, timezone
+import hashlib
+import json
+from typing import Any
+
+from validate_ticket import validate_ticket_payload
+
+TTL_HOURS = 24  # Example pruning window inspired by Stripe API v1 pattern
+
+
+def payload_fingerprint(payload: dict[str, Any]) -&gt; str:
+    canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+class InMemoryIdempotencyStore:
+    """Demo store for local design checks; persist in SQLite/PostgreSQL in SD3."""
+
+    def __init__(self) -&gt; None:
+        self._records: dict[str, dict[str, Any]] = {}
+        self._counter = 0
+
+    def handle_create_ticket(
+        self, key: str, payload: dict[str, Any]
+    ) -&gt; tuple[int, dict[str, Any]]:
+        if not key or len(key) &gt; 255:
+            return 400, {"error": "Idempotency-Key must be 1 to 255 characters."}
+
+        # Do not cache invalid payloads before endpoint execution begins
+        errors = validate_ticket_payload(payload)
+        if errors:
+            return 422, {"error": "validation_failed", "details": errors}
+
+        now = datetime.now(timezone.utc)
+        fingerprint = payload_fingerprint(payload)
+        existing = self._records.get(key)
+
+        if existing and existing["expires_at"] &gt; now:
+            if existing["fingerprint"] != fingerprint:
+                return 409, {
+                    "error": "idempotency_conflict",
+                    "message": "Idempotency-Key reused with different payload.",
+                }
+            return 200, existing["response_body"]
+
+        # Simulate one sequential action for this live key
+        self._counter += 1
+        body = {
+            "ticket_id": f"tkt_{self._counter:05d}",
+            "title": payload["title"].strip(),
+            "priority": payload["priority"],
+            "category": payload["category"],
+        }
+        self._records[key] = {
+            "fingerprint": fingerprint,
+            "response_body": body,
+            "expires_at": now + timedelta(hours=TTL_HOURS),
+        }
+        return 201, body</code></pre>
+<p><strong>Tanda berhasil:</strong> Validasi gagal (<code>422</code>) tidak disimpan ke tabel idempotency sehingga klien bisa memperbaiki payload dan mengulang, replay dengan kunci dan isi sama membalas <code>200</code> dengan <code>ticket_id</code> identik, dan kunci sama dengan isi berbeda ditolak <code>409 Conflict</code>.</p>
+<figure class="inline-fig"><img src="../2026-12-09-sd2-isi-2-alur-idempotency-key-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Panel atas menunjukkan satu kartu hasil baru, dan panel bawah menunjukkan permintaan ulang dengan kunci hijau yang sama menggunakan hasil tersimpan." /></figure>
+<h2 id="id-s5">4. Uji tiga skenario kegagalan kontrak di laptop</h2>
+<h3>4.1 Jalankan skrip verifikasi tiga skenario kontrak</h3>
+<p>Membuktikan secara cepat di mesin lokal bahwa kontrak data menolak field asing, tidak menggandakan record pada retry, dan mendeteksi penyalahgunaan kunci idempotency sebelum kamu memindahkan penyimpanan kunci ke database (SD3).</p>
+<p>Jalankan dengan Python 3.9 atau lebih baru dari folder berisi kedua berkas. Ada 3 kelompok skenario dalam 4 panggilan; cocokkan keluarannya dengan status yang diharapkan.</p>
+<p class="where"><strong>Laptop lokal atau VPS, akun pemilik aplikasi, terminal</strong></p>
+<pre><code># Run a quick local check covering 422 validation, 201/200 idempotent replay, and 409 conflict
+python3 - &lt;&lt;'EOF'
+from idempotency_store import InMemoryIdempotencyStore
+
+store = InMemoryIdempotencyStore()
+key = "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+valid = {
+    "title": "Invoice PDF fails to load",
+    "priority": "medium",
+    "category": "billing",
+    "customer_ref": "cust_000123",
+}
+
+# 1. Extra unexpected field -&gt; 422 (and key is NOT consumed)
+print("Case 1 (extra field):", store.handle_create_ticket(key, {**valid, "admin": True}))
+# 2. First valid request -&gt; 201 Created
+print("Case 2 (first call):", store.handle_create_ticket(key, valid))
+# 3. Safe retry with same key and payload -&gt; 200 OK with same ticket_id
+print("Case 3 (same retry):", store.handle_create_ticket(key, valid))
+# 4. Same key reused with modified payload -&gt; 409 Conflict
+print("Case 4 (key reuse):", store.handle_create_ticket(key, {**valid, "priority": "high"}))
+EOF</code></pre>
+<p><strong>Tanda berhasil:</strong> Keluaran berturut-turut menampilkan status <code>422</code>, <code>201</code> (<code>tkt_00001</code>), <code>200</code> (<code>tkt_00001</code> yang sama, bukan <code>tkt_00002</code>), dan <code>409</code> (<code>idempotency_conflict</code>).</p>
+<figure class="inline-fig"><img src="../2026-12-09-sd2-isi-3-deteksi-konflik-payload-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Centang hijau menandai pasangan kunci dengan segel identik di baris atas, sementara perisai kuning jingga menandai konflik dua segel berbeda di baris bawah." /></figure>
+<h2 id="id-s6">Checklist akhir</h2>
+<table data-fw-checklist="api-design-data-contracts-idempotency-ai-agents">
+<thead><tr><th>Langkah</th><th>Sudah?</th></tr></thead>
+<tbody>
+<tr><td>0. Petakan aksi baca dan aksi tulis di aplikasimu</td><td>☐</td></tr>
+<tr><td>1. Tetapkan semantik metode HTTP dan kode status yang jujur</td><td>☐</td></tr>
+<tr><td>2. Kunci kontrak data dengan JSON Schema dan validasi server</td><td>☐</td></tr>
+<tr><td>3. Lindungi aksi <code>POST</code> dengan header <code>Idempotency-Key</code></td><td>☐</td></tr>
+<tr><td>4. Uji tiga skenario kegagalan kontrak di laptop</td><td>☐</td></tr>
+<tr><td>Seluruh checklist ditinjau</td><td>☐</td></tr>
+</tbody>
+</table>
+<h2 id="id-agent">Terapkan lewat agent-mu</h2>
+<div class="warn-box"><p>Pilih satu prompt lengkap. Mulai dari rancangan lokal dan jangan masukkan kredensial ke chat.</p></div>
+<div class="pm-toggle" role="group" aria-label="Versi prompt" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Siap pakai</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Isi sendiri</button></div>
+<div data-pm-panel="ready">
+<p>Tanpa mengisi apa pun: salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu. Blok memakai contoh berlabel simulasi yang bisa kamu ubah. Setelah menempel, berikan teks artikelnya ke agent. Baca setiap usulan sebelum menyetujuinya. Ingin memakai datamu sendiri? Pilih “Isi sendiri”.</p>
+<p class="where"><strong>Agent AI: tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<pre><code>Halo! Tolong bantu saya merancang dan meninjau kontrak API mengikuti
+artikel: "Desain API, Kontrak Data, dan Idempotency untuk Agent AI".
+Kita bekerja di folder proyek lokal saya, bukan di server produksi.
+
+KONTEKS SAYA (siap pakai; ubah bila perlu)
+- Nama domain contoh: api.example.com
+- Bahasa backend: Python (stdlib)
+- Aksi tulis utama: POST /v1/tickets (buat tiket)
+- Pemanggil API: web app + agent AI
+- Penyimpanan kunci awal: in-memory (demo lokal)
+- Masa simpan kunci: 24 jam
+- Pengalaman saya: pemula
+- MODE: Pandu
+
+ATURAN TETAP (berlaku di semua mode)
+- Tunjukkan perubahan berkas atau perintah lokal sebelum menulis
+  dan tunggu konfirmasi saya. Jangan menyentuh VPS produksi.
+- Jangan menaruh rahasia, API key, email nyata, atau data pribadi
+  di dalam contoh payload maupun nilai Idempotency-Key. Pakai
+  domain example.com dan nilai placeholder.
+- Setiap JSON Schema objek wajib menyertakan required dan
+  "additionalProperties": false, serta dilengkapi validasi server
+  untuk batas panjang string dan aturan bisnis.
+- Jangan menyimpan kunci idempotency bila validasi payload gagal
+  (400/422); kembalikan 409 Conflict bila kunci lama dipakai ulang
+  dengan payload berbeda.
+- Jangan mengarang hasil eksekusi. Minta saya menjalankan uji
+  lokal bila kamu tidak punya akses terminal.
+- Kerjakan satu tahap per giliran dan tunggu "lanjut".
+
+MODE (bila kosong, pakai Pandu)
+- Ketat: pakai contoh artikel apa adanya, satu tahap per giliran.
+- Pandu: sesuaikan endpoint ke aksi tulis saya dan jelaskan
+  perbedaannya.
+- Cepat: gabungkan tahap 0 dan 1 dalam satu giliran, lalu lanjut
+  satu tahap per giliran.
+
+Tahap (sesuai urutan artikel):
+0. Pisahkan daftar endpoint saya menjadi aksi baca (aman) dan aksi
+   tulis/eksternal.
+1. Susun tabel metode HTTP dan kode status (200, 201, 400, 409,
+   422) untuk aksi tulis utama.
+2. Tulis JSON Schema ketat dan validator sisi server tanpa
+   dependensi berat.
+3. Rancang contoh permintaan curl dengan Idempotency-Key dan kode
+   penyimpanan kunci + sidik jari hash payload.
+4. Susun uji lokal 4 kasus (422 field asing, 201 pertama, 200
+   replay aman, dan 409 konflik payload).
+
+Akhiri dengan status tiap tahap (lolos, perlu perbaikan, atau
+belum diuji) dan catatan bagian mana yang harus dipindah ke
+database permanen pada SD3.</code></pre>
+</div>
+<div data-pm-panel="fill">
+<p>Ganti setiap <code>[ISI: ...]</code> dengan nilaimu sendiri, lalu salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu. Isian yang kamu kosongkan atau jawab “tidak tahu” akan ditanyakan agent. Setelah menempel, berikan teks artikelnya ke agent. Baca setiap usulan sebelum menyetujuinya.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Isian</th><th>Contoh</th><th>Boleh kosong?</th></tr></thead><tbody><tr><td>Nama domain contoh</td><td>api.example.com</td><td>Tidak</td></tr><tr><td>Bahasa backend</td><td>Python (stdlib)</td><td>Tidak</td></tr><tr><td>Aksi tulis utama</td><td>POST /v1/tickets (buat tiket)</td><td>Tidak</td></tr><tr><td>Pemanggil API</td><td>web app + agent AI</td><td>Tidak</td></tr><tr><td>Penyimpanan kunci awal</td><td>in-memory (demo lokal)</td><td>Tidak</td></tr><tr><td>Masa simpan kunci</td><td>24 jam</td><td>Tidak</td></tr><tr><td>Pengalaman saya</td><td>pemula</td><td>Tidak</td></tr><tr><td>MODE</td><td>Pandu</td><td>Tidak</td></tr></tbody></table></div>
+<p>Jangan isi password, token, atau key di isian mana pun.</p>
+<p class="where"><strong>Agent AI: tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<pre><code>Halo! Tolong bantu saya merancang dan meninjau kontrak API mengikuti
+artikel: "Desain API, Kontrak Data, dan Idempotency untuk Agent AI".
+Kita bekerja di folder proyek lokal saya, bukan di server produksi.
+
+KONTEKS SAYA (ganti setiap [ISI: ...] sesuai proyekmu; jangan isi
+API key, token, atau data pelanggan nyata)
+- Nama domain contoh: [ISI: domain contoh, mis. api.example.com]
+- Bahasa backend: [ISI: Python / TypeScript / Go / lainnya]
+- Aksi tulis utama: [ISI: aksi tulis utama, mis. buat pesanan]
+- Pemanggil API: [ISI: web / mobile / agent AI / webhook]
+- Penyimpanan kunci awal: [ISI: in-memory / SQLite / PostgreSQL]
+- Masa simpan kunci: [ISI: durasi simpan kunci, mis. 24 jam]
+- Pengalaman saya: [ISI: pemula / menengah / mahir]
+- MODE: [ISI: Ketat / Pandu / Cepat]
+
+ATURAN TETAP (berlaku di semua mode)
+- Tunjukkan perubahan berkas atau perintah lokal sebelum menulis
+  dan tunggu konfirmasi saya. Jangan menyentuh VPS produksi.
+- Jangan menaruh rahasia, API key, email nyata, atau data pribadi
+  di dalam contoh payload maupun nilai Idempotency-Key. Pakai
+  domain example.com dan nilai placeholder.
+- Setiap JSON Schema objek wajib menyertakan required dan
+  "additionalProperties": false, serta dilengkapi validasi server
+  untuk batas panjang string dan aturan bisnis.
+- Jangan menyimpan kunci idempotency bila validasi payload gagal
+  (400/422); kembalikan 409 Conflict bila kunci lama dipakai ulang
+  dengan payload berbeda.
+- Jangan mengarang hasil eksekusi. Minta saya menjalankan uji
+  lokal bila kamu tidak punya akses terminal.
+- Kerjakan satu tahap per giliran dan tunggu "lanjut".
+
+MODE (bila kosong, pakai Pandu)
+- Ketat: pakai contoh artikel apa adanya, satu tahap per giliran.
+- Pandu: sesuaikan endpoint ke aksi tulis saya dan jelaskan
+  perbedaannya.
+- Cepat: gabungkan tahap 0 dan 1 dalam satu giliran, lalu lanjut
+  satu tahap per giliran.
+
+Tahap (sesuai urutan artikel):
+0. Pisahkan daftar endpoint saya menjadi aksi baca (aman) dan aksi
+   tulis/eksternal.
+1. Susun tabel metode HTTP dan kode status (200, 201, 400, 409,
+   422) untuk aksi tulis utama.
+2. Tulis JSON Schema ketat dan validator sisi server tanpa
+   dependensi berat.
+3. Rancang contoh permintaan curl dengan Idempotency-Key dan kode
+   penyimpanan kunci + sidik jari hash payload.
+4. Susun uji lokal 4 kasus (422 field asing, 201 pertama, 200
+   replay aman, dan 409 konflik payload).
+
+Akhiri dengan status tiap tahap (lolos, perlu perbaikan, atau
+belum diuji) dan catatan bagian mana yang harus dipindah ke
+database permanen pada SD3.</code></pre>
+</div>
+<p><strong>Tanda berhasil:</strong> agent memulai tahap rancangan pertama dan mematuhi aturan dalam prompt.</p>
+<h2 id="id-s8">Sumber dan tanggal tinjauan</h2>
+<p>Sumber resmi yang dirujuk, dicek 9 Desember 2026.</p>
+<ul><li>RFC Editor: <a href="https://www.rfc-editor.org/rfc/rfc9110.html" rel="noopener">RFC</a>.</li><li>MDN Web Docs: <a href="https://developer.mozilla.org/en-US/docs/Glossary/Idempotent" rel="noopener">dokumentasi</a>.</li><li>JSON Schema Docs: <a href="https://json-schema.org/overview/what-is-jsonschema" rel="noopener">dokumentasi</a>, <a href="https://json-schema.org/understanding-json-schema/reference/object" rel="noopener">dokumentasi</a>.</li><li>Google AI for Developers: <a href="https://ai.google.dev/gemini-api/docs/structured-output" rel="noopener">dokumentasi</a>.</li><li>Stripe API Documentation: <a href="https://docs.stripe.com/api/idempotent_requests" rel="noopener">dokumentasi</a>.</li><li>RFC Editor: <a href="https://www.rfc-editor.org/rfc/rfc2606" rel="noopener">RFC</a>, <a href="https://www.rfc-editor.org/rfc/rfc5737" rel="noopener">RFC</a>.</li></ul>
+<h2 id="id-s9">Tanya jawab</h2>
+<div class="faq-list"><details class="faq-item"><summary>Apa itu idempotency key dan mengapa sangat penting saat agent AI memanggil API?</summary><p>Idempotency key adalah pengenal unik buatan klien, misalnya UUID acak pada header <code>Idempotency-Key</code>, yang disimpan server untuk mengenali pengiriman ulang permintaan <code>POST</code> yang sama. Saat jaringan putus atau agent AI mengulang pemanggilan tool, server mengembalikan hasil permintaan pertama sehingga pembayaran, email, atau tiket tidak dibuat dua kali.</p></details>
+<details class="faq-item"><summary>Mengapa output model AI tetap harus divalidasi di server meski sudah memakai JSON Schema?</summary><p>Dokumentasi Gemini API mencatat bahwa mode structured output hanya menegakkan sebagian spesifikasi JSON Schema dan mengabaikan aturan seperti <code>minLength</code>, <code>maxLength</code>, atau <code>uniqueItems</code> saat generasi token. Selain itu, JSON yang valid secara sintaks tetap bisa berisi nilai bisnis yang salah, sehingga server wajib memvalidasi ulang sebelum menjalankan aksi.</p></details>
+<details class="faq-item"><summary>Kapan sebaiknya mengembalikan kode status HTTP <code>400</code>, <code>422</code>, atau <code>409</code>?</summary><p>Menurut RFC 9110, gunakan <code>400 Bad Request</code> saat format permintaan rusak seperti JSON tidak bisa diurai. Gunakan <code>422 Unprocessable Content</code> saat sintaks JSON benar tetapi melanggar aturan isi atau validasi. Gunakan <code>409 Conflict</code> saat permintaan bentrok dengan status sumber daya, misalnya kunci idempotency dipakai ulang untuk payload berbeda.</p></details>
+<details class="faq-item"><summary>Apakah permintaan <code>GET</code> dan <code>DELETE</code> juga perlu diberi header <code>Idempotency-Key</code>?</summary><p>Tidak perlu. RFC 9110 dan dokumentasi Stripe menjelaskan bahwa metode aman seperti <code>GET</code> serta metode <code>PUT</code> dan <code>DELETE</code> sudah bersifat idempoten menurut definisi HTTP. Fokuskan <code>Idempotency-Key</code> pada endpoint <code>POST</code> atau aksi yang membuat sumber daya baru dan memicu efek samping nyata di sistem luar.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke SD3</h2><p>Setelah checklist lengkap, lanjut ke SD3: Pilih Penyimpanan Data: SQLite, Postgres, dan Memori Agent.</p></div><a class="btn btn-lime" href="#id-s6">Cek daftar periksa</a></div>
+      <nav class="series-pager" aria-label="Navigasi Serial B"><a class="sp-prev" href="../../system-design-basics-for-ai-builders/en/" rel="prev"><span class="sp-dir">← Sebelumnya · SD1</span><span class="sp-title">Peta Dasar System Design untuk Pemula AI dan Builder</span></a><a class="sp-next" href="../../choosing-data-storage-sqlite-postgres-agent-memory/en/" rel="next"><span class="sp-dir">Berikutnya · SD3 →</span><span class="sp-title">Pilih Penyimpanan Data: SQLite, Postgres, dan Memori Agent</span></a></nav><p class="sp-meta">Serial B · Bagian 2 dari 8 · <a href="../../series-system-design-for-ai-builders/en/">Lihat seluruh serial&nbsp;→</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Checklist</p><h3>Rancangannya sudah rapi?</h3><p>Cocokkan hasilmu dengan checklist akhir sebelum lanjut ke SD3.</p><a class="btn btn-lime btn-block" href="#id-s6">Buka checklist</a></div>
+    <div class="side-card"><p class="kicker">// Seri</p><h3>Tips Pemula AI & Builder</h3><p>Bagian 2 dari 8.</p><a class="more" href="../../series-system-design-for-ai-builders/id/">Lihat seluruh Serial B (8 bagian)&nbsp;→</a><br><a class="more" href="../../">Lihat semua artikel&nbsp;→</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../system-design-basics-for-ai-builders/en/" tabindex="-1" aria-hidden="true"><img src="../../system-design-basics-for-ai-builders/2026-12-09-sd1-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span></div><h3><a href="../../system-design-basics-for-ai-builders/en/">Peta Dasar System Design untuk Pemula AI dan Builder</a></h3><p><a class="more" href="../../system-design-basics-for-ai-builders/en/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../limit-ai-agent-permissions-and-check-security/en/" tabindex="-1" aria-hidden="true"><img src="../../limit-ai-agent-permissions-and-check-security/2026-12-09-a9-hero-a-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Agent & Integrasi</span></div><h3><a href="../../limit-ai-agent-permissions-and-check-security/en/">Batasi Wewenang dan Periksa Keamanan Agent AI</a></h3><p><a class="more" href="../../limit-ai-agent-permissions-and-check-security/en/">Baca artikel →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script>(function(){
+const config={"titles":{"en":"API Design, Data Contracts, and Idempotency Around AI Agents","id":"Desain API, Kontrak Data, dan Idempotency untuk Agent AI"},"descriptions":{"en":"Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key.","id":"Panduan desain REST API untuk aplikasi dan agent AI: kontrak data JSON Schema ketat, validasi server, kode status HTTP tepat, dan Idempotency-Key anti-ganda."},"faq":{"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What is an idempotency key and why does it matter when AI agents call APIs?","acceptedAnswer":{"@type":"Answer","text":"An idempotency key is a client-generated unique identifier, such as a random UUID in the Idempotency-Key header, that lets a server recognize retried POST requests. When a network timeout occurs or an AI agent repeats a tool call, the server returns the original outcome instead of duplicating actions."}},{"@type":"Question","name":"Why must a server still validate AI model outputs even when JSON Schema is enabled?","acceptedAnswer":{"@type":"Answer","text":"Gemini API documentation notes that structured output mode enforces only a JSON Schema subset and ignores rules such as minLength, maxLength, or uniqueItems during token generation. Even syntactically valid JSON can carry wrong business values, so application code must validate every payload before triggering real actions."}},{"@type":"Question","name":"When should an API return HTTP 400, 422, or 409 status codes?","acceptedAnswer":{"@type":"Answer","text":"Under RFC 9110, return 400 Bad Request when the request syntax is malformed, such as broken JSON. Return 422 Unprocessable Content when JSON parses cleanly but fails semantic or schema validation. Return 409 Conflict for state clashes, such as reusing an idempotency key with a different payload."}},{"@type":"Question","name":"Do GET and DELETE requests also need an Idempotency-Key header?","acceptedAnswer":{"@type":"Answer","text":"No. Both RFC 9110 and Stripe documentation explain that safe methods such as GET, along with PUT and DELETE, are already idempotent by HTTP definition. Reserve Idempotency-Key for POST endpoints or actions that create new records and trigger external side effects."}}]},"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Apa itu idempotency key dan mengapa sangat penting saat agent AI memanggil API?","acceptedAnswer":{"@type":"Answer","text":"Idempotency key adalah pengenal unik buatan klien, misalnya UUID acak pada header Idempotency-Key, yang disimpan server untuk mengenali pengiriman ulang permintaan POST yang sama. Saat jaringan putus atau agent AI mengulang pemanggilan tool, server mengembalikan hasil permintaan pertama sehingga pembayaran, email, atau tiket tidak dibuat dua kali."}},{"@type":"Question","name":"Mengapa output model AI tetap harus divalidasi di server meski sudah memakai JSON Schema?","acceptedAnswer":{"@type":"Answer","text":"Dokumentasi Gemini API mencatat bahwa mode structured output hanya menegakkan sebagian spesifikasi JSON Schema dan mengabaikan aturan seperti minLength, maxLength, atau uniqueItems saat generasi token. Selain itu, JSON yang valid secara sintaks tetap bisa berisi nilai bisnis yang salah, sehingga server wajib memvalidasi ulang sebelum menjalankan aksi."}},{"@type":"Question","name":"Kapan sebaiknya mengembalikan kode status HTTP 400, 422, atau 409?","acceptedAnswer":{"@type":"Answer","text":"Menurut RFC 9110, gunakan 400 Bad Request saat format permintaan rusak seperti JSON tidak bisa diurai. Gunakan 422 Unprocessable Content saat sintaks JSON benar tetapi melanggar aturan isi atau validasi. Gunakan 409 Conflict saat permintaan bentrok dengan status sumber daya, misalnya kunci idempotency dipakai ulang untuk payload berbeda."}},{"@type":"Question","name":"Apakah permintaan GET dan DELETE juga perlu diberi header Idempotency-Key?","acceptedAnswer":{"@type":"Answer","text":"Tidak perlu. RFC 9110 dan dokumentasi Stripe menjelaskan bahwa metode aman seperti GET serta metode PUT dan DELETE sudah bersifat idempoten menurut definisi HTTP. Fokuskan Idempotency-Key pada endpoint POST atau aksi yang membuat sumber daya baru dan memicu efek samping nyata di sistem luar."}}]}}};
+function setLang(l){
+ l=l==='id'?'id':'en';
+ document.documentElement.lang=l;
+ document.querySelectorAll('[data-language]').forEach(function(e){e.hidden=e.dataset.language!==l;});
+ document.querySelectorAll('[data-l]').forEach(function(a){a.setAttribute('aria-current',String(a.dataset.l===l));});
+ document.title=config.titles[l];
+ document.querySelector('meta[name="description"]').content=config.descriptions[l];
+ ['og:title','twitter:title','og:description','twitter:description'].forEach(function(key){document.querySelector('meta['+(key.startsWith('og:')?'property':'name')+'="'+key+'"]').content=key.endsWith('title')?config.titles[l]:config.descriptions[l];});
+ document.querySelector('meta[property="og:locale"]').content=l==='en'?'en_US':'id_ID';
+ document.querySelector('meta[property="og:locale:alternate"]').content=l==='en'?'id_ID':'en_US';
+ const node=document.getElementById('structured-data'),data=JSON.parse(node.textContent);
+ data['@graph']=data['@graph'].map(function(x){return x['@type']==='FAQPage'?config.faq[l]:x;});node.textContent=JSON.stringify(data);
+ try{localStorage.setItem('fw-lang',l);}catch(e){}
+}
+window.setLang=setLang;
+function fromLocation(){setLang('en');}
+fromLocation();
+})();</script>
+<script>(function(){
+function u(){return location.href.split('#')[0];}
+document.querySelectorAll('[data-share]').forEach(function(a){
+ a.addEventListener('click',function(e){var k=a.dataset.share,url=encodeURIComponent(u()),t=encodeURIComponent(document.title);
+  if(k==='copy'){e.preventDefault();var s=a.closest('.side-card').querySelector('.share-status');(navigator.clipboard?navigator.clipboard.writeText(u()):Promise.reject()).then(function(){s.textContent=a.dataset.done;},function(){s.textContent=u();});return;}
+  a.href=k==='wa'?'https://wa.me/?text='+t+'%20'+url:k==='li'?'https://www.linkedin.com/sharing/share-offsite/?url='+url:'https://x.com/intent/post?url='+url+'&text='+t;});});
+var mq=window.matchMedia('(max-width: 900px)');function tocMode(){document.querySelectorAll('details.toc').forEach(function(d){d.open=!mq.matches;});}
+tocMode();mq.addEventListener&&mq.addEventListener('change',tocMode);
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){if(mq.matches)a.closest('details').open=false;});});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.id;document.querySelectorAll('.toc a').forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});}});},{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('.prose h2[id]').forEach(function(h){io.observe(h);});}
+var LL={id:{c:'Salin',d:'Tersalin',f:'Gagal menyalin',a:'Salin perintah'},en:{c:'Copy',d:'Copied!',f:'Copy failed',a:'Copy command'}},cnt={};
+function cleanCode(t){return t.replace(/\r/g,'').split('\n').map(function(x){return x.replace(/[ \t ]+$/,'');}).join('\n').replace(/^\n+|\n+$/g,'');}
+function fallback(t){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);return ok;}
+function copyText(t){if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).catch(function(){if(!fallback(t))throw new Error('x');});}return new Promise(function(ok,no){fallback(t)?ok():no(new Error('x'));});}
+document.querySelectorAll('.prose pre').forEach(function(pre){var code=pre.querySelector('code')||pre;var box=pre.closest('[data-language]');var lg=((box&&box.dataset.language)||document.documentElement.lang||'en').slice(0,2)==='id'?'id':'en';var L=LL[lg];cnt[lg]=(cnt[lg]||0)+1;var i=cnt[lg]-1;
+ var w=document.createElement('div');w.className='code-block';pre.parentNode.insertBefore(w,pre);w.appendChild(pre);
+ var b=document.createElement('button');b.type='button';b.className='copy-btn';b.textContent=L.c;b.setAttribute('aria-label',L.a+' '+(i+1));
+ var live=document.createElement('span');live.className='sr-only';live.setAttribute('aria-live','polite');
+ var tm;b.addEventListener('click',function(){copyText(cleanCode(code.textContent)).then(function(){b.textContent=L.d;b.classList.add('done');live.textContent=L.d;},function(){b.textContent=L.f;live.textContent=L.f;}).then(function(){clearTimeout(tm);tm=setTimeout(function(){b.textContent=L.c;b.classList.remove('done');live.textContent='';},2000);});});
+ w.appendChild(b);w.appendChild(live);});
+})();</script>
+<script id="fw-checklist-js">(function(){
+var T={id:{c:function(x,n){return x+' dari '+n+' selesai';},r:'Reset centang',n:'Centangmu hanya tersimpan di browser ini.'},en:{c:function(x,n){return x+' of '+n+' done';},r:'Reset checks',n:'Your checks are saved only in this browser.'}};
+function load(k){try{var v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}}
+function save(k,v){try{if(v.length)localStorage.setItem(k,JSON.stringify(v));else localStorage.removeItem(k);}catch(e){}}
+document.querySelectorAll('[data-fw-checklist]').forEach(function(box){
+ var slug=box.getAttribute('data-fw-checklist'),wrap=box.closest('[data-language]'),lg=(wrap&&wrap.getAttribute('data-language'))==='id'?'id':'en',L=T[lg],key='fw-checklist:'+slug+':'+lg;
+ var isT=box.tagName==='TABLE',rows=isT?box.querySelectorAll('tbody tr'):box.children,saved=load(key),cbs=[];
+ Array.prototype.forEach.call(rows,function(r,i){
+  var id='fwc-'+slug+'-'+lg+'-'+(i+1),cb=document.createElement('input'),lab=document.createElement('label');
+  cb.type='checkbox';cb.id=id;cb.className='fwc-box';cb.checked=saved.indexOf(i)>-1;lab.htmlFor=id;
+  if(isT){var td=r.querySelectorAll('td');if(td.length<2)return;while(td[0].firstChild)lab.appendChild(td[0].firstChild);td[0].appendChild(lab);td[td.length-1].textContent='';td[td.length-1].appendChild(cb);}
+  else{var f=r.firstChild;if(f&&f.nodeType===3)f.nodeValue=f.nodeValue.replace(/^\s*☐\s*/,'');while(r.firstChild)lab.appendChild(r.firstChild);r.appendChild(cb);r.appendChild(lab);}
+  r.classList.toggle('fwc-done',cb.checked);cbs.push({cb:cb,r:r,i:i});});
+ if(!cbs.length)return;
+ if(!isT)box.classList.add('fwc-list');
+ var head=document.createElement('div');head.className='fwc-head';
+ head.innerHTML='<div class="fwc-bar"><span class="fwc-count" aria-live="polite"></span><button type="button" class="fwc-reset"></button></div><p class="fwc-note"></p>';
+ var cnt=head.querySelector('.fwc-count'),btn=head.querySelector('.fwc-reset');btn.textContent=L.r;head.querySelector('.fwc-note').textContent=L.n;
+ box.parentNode.insertBefore(head,box);
+ function upd(){var on=[];cbs.forEach(function(o){o.r.classList.toggle('fwc-done',o.cb.checked);if(o.cb.checked)on.push(o.i);});cnt.textContent=L.c(on.length,cbs.length);return on;}
+ cbs.forEach(function(o){o.cb.addEventListener('change',function(){save(key,upd());});});
+ btn.addEventListener('click',function(){cbs.forEach(function(o){o.cb.checked=false;});save(key,upd());});
+ upd();});
+})();</script>
+<script id="pm-toggle-js">(function(){var K='sd2-pm',cur='ready';try{var v=sessionStorage.getItem(K);if(v==='fill')cur=v;}catch(e){}
+function apply(){document.querySelectorAll('[data-pm-panel]').forEach(function(p){p.hidden=p.getAttribute('data-pm-panel')!==cur;});document.querySelectorAll('.pm-btn').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-pm')===cur?'true':'false');});}
+document.querySelectorAll('.pm-toggle').forEach(function(t){t.hidden=false;});
+document.querySelectorAll('.pm-btn').forEach(function(b){b.addEventListener('click',function(){cur=b.getAttribute('data-pm');try{sessionStorage.setItem(K,cur);}catch(e){}apply();});});
+apply();})();</script>
+</body></html>
