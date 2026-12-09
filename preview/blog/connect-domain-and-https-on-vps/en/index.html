@@ -148,7 +148,7 @@ ip -br addr</code></pre>
 <p>The certificate authority must find the right server through public DNS. Use a domain you control and your VPS public address from the provider dashboard.</p>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Type</th><th>Name</th><th>Example value</th><th>Requirement</th></tr></thead><tbody><tr><td>A</td><td><code>example.com</code></td><td><code>203.0.113.10</code></td><td>Replace with the VPS IPv4</td></tr><tr><td>AAAA</td><td><code>example.com</code></td><td><code>2001:db8::10</code></td><td>Optional; IPv6 and public ports must work</td></tr><tr><td>CNAME</td><td><code>www.example.com</code></td><td><code>example.com</code></td><td>Optional; for the www redirect</td></tr></tbody></table></div>
 <h3>1.1 — Check DNS resolution</h3>
-<p class="where"><strong>Local computer — your local account</strong></p>
+<p class="where"><strong>Local computer — your own terminal, regular user account (not on the VPS)</strong></p>
 <pre><code># Check DNS resolution for example.com (replace with your real domain)
 getent ahosts example.com
 
@@ -236,7 +236,7 @@ sudo systemctl status caddy --no-pager</code></pre>
 <h2 id="en-s6">5. Verify HTTPS and automatic renewal readiness</h2>
 <p>Test from your local computer so requests pass through public DNS and the public entry point. Check redirects, application responses, certificate trust, and renewal readiness separately.</p>
 <h3>5.1 — Test redirects and the application response</h3>
-<p class="where"><strong>Local computer — your local account</strong></p>
+<p class="where"><strong>Local computer — your own terminal, regular user account (not on the VPS)</strong></p>
 <pre><code># Confirm HTTP (port 80) redirects automatically to HTTPS (308 Permanent Redirect)
 curl -I http://example.com
 
@@ -248,7 +248,7 @@ curl -fsSL http://example.com | head -n 5</code></pre>
 <p><strong>Success check:</strong> HTTP should redirect to HTTPS with <code>308</code> and a Location header. The final GET should return the application JSON. A2 compatibility note: its Python example implements GET only, so an HTTPS HEAD request through <code>curl -I</code> can return <code>501</code> instead of <code>200</code> even when the proxy works. Use the GET result to check the app. For <code>502</code>, inspect the local backend and port.</p>
 <p>HTTPS does not turn the A2 <code>http.server</code> example into a production application server, and renewal readiness does not prove a renewal has happened; certificate profiles, schedules, and rate limits change quickly, so check official sources.</p>
 <h3>5.2 — Inspect the TLS certificate</h3>
-<p class="where"><strong>Local computer — your local account</strong></p>
+<p class="where"><strong>Local computer — your own terminal, regular user account (not on the VPS)</strong></p>
 <pre><code># Inspect TLS version, certificate issuer, validity window, and trust verification
 curl -Iv https://example.com 2&gt;&amp;1 | grep -E "SSL connection using|subject:|start date:|expire date:|issuer:|SSL certificate verify"</code></pre>
 <p><strong>Success check:</strong> Inspect the TLS version, public issuer, validity dates, and trust verification without <code>-k</code>. Output varies with the curl/TLS build; empty filtered output proves neither success nor failure. Certificate profiles vary, so inspect the actual dates.</p>
@@ -571,7 +571,7 @@ ip -br addr</code></pre>
 <p>Otoritas sertifikat perlu menemukan server yang benar lewat DNS publik. Gunakan domain yang kamu kelola dan alamat publik VPS dari panel penyedia.</p>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tipe</th><th>Nama</th><th>Nilai contoh</th><th>Syarat</th></tr></thead><tbody><tr><td>A</td><td><code>example.com</code></td><td><code>203.0.113.10</code></td><td>Ganti dengan IPv4 VPS</td></tr><tr><td>AAAA</td><td><code>example.com</code></td><td><code>2001:db8::10</code></td><td>Opsional; IPv6 dan port publik harus bekerja</td></tr><tr><td>CNAME</td><td><code>www.example.com</code></td><td><code>example.com</code></td><td>Opsional; untuk redirect www</td></tr></tbody></table></div>
 <h3>1.1 — Periksa resolusi DNS</h3>
-<p class="where"><strong>Komputer lokal — akun lokal kamu</strong></p>
+<p class="where"><strong>Komputer lokal — terminal di komputermu, akun user biasa (bukan di VPS)</strong></p>
 <pre><code># Check DNS resolution for example.com (replace with your real domain)
 getent ahosts example.com
 
@@ -659,7 +659,7 @@ sudo systemctl status caddy --no-pager</code></pre>
 <h2 id="id-s6">5. Verifikasi HTTPS dan kesiapan pembaruan otomatis</h2>
 <p>Uji dari komputer lokal agar koneksi melewati DNS dan pintu masuk publik. Pisahkan pemeriksaan redirect, respons aplikasi, kepercayaan sertifikat, dan kesiapan pembaruan.</p>
 <h3>5.1 — Uji redirect dan respons aplikasi</h3>
-<p class="where"><strong>Komputer lokal — akun lokal kamu</strong></p>
+<p class="where"><strong>Komputer lokal — terminal di komputermu, akun user biasa (bukan di VPS)</strong></p>
 <pre><code># Confirm HTTP (port 80) redirects automatically to HTTPS (308 Permanent Redirect)
 curl -I http://example.com
 
@@ -671,7 +671,7 @@ curl -fsSL http://example.com | head -n 5</code></pre>
 <p><strong>Tanda berhasil:</strong> HTTP harus beralih ke HTTPS dengan <code>308</code> dan header <code>Location</code>. GET terakhir harus mengembalikan JSON aplikasi. Catatan kesinambungan A2: contoh Python hanya mengimplementasikan GET; pemeriksaan HEAD lewat <code>curl -I</code> pada HTTPS dapat membalas <code>501</code>, bukan <code>200</code>, meskipun proxy bekerja. Gunakan hasil GET untuk memeriksa aplikasi. Jika muncul <code>502</code>, periksa backend lokal dan portnya.</p>
 <p>HTTPS tidak mengubah contoh <code>http.server</code> dari A2 menjadi server aplikasi produksi, dan kesiapan perpanjangan tidak membuktikan perpanjangan sudah terjadi; profil sertifikat, jadwal, dan batas laju cepat berubah, jadi cek sumber resmi.</p>
 <h3>5.2 — Periksa sertifikat TLS</h3>
-<p class="where"><strong>Komputer lokal — akun lokal kamu</strong></p>
+<p class="where"><strong>Komputer lokal — terminal di komputermu, akun user biasa (bukan di VPS)</strong></p>
 <pre><code># Inspect TLS version, certificate issuer, validity window, and trust verification
 curl -Iv https://example.com 2&gt;&amp;1 | grep -E "SSL connection using|subject:|start date:|expire date:|issuer:|SSL certificate verify"</code></pre>
 <p><strong>Tanda berhasil:</strong> Periksa versi TLS, penerbit publik, masa berlaku, dan verifikasi kepercayaan tanpa <code>-k</code>. Bentuk keluaran bergantung pada build curl/TLS; baris grep kosong bukan bukti sertifikat gagal atau berhasil. Profil sertifikat dapat berbeda, jadi baca tanggal sebenarnya.</p>
