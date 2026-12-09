@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<title>Serial B: System Design untuk AI Builder | Febrianto Widyoutomo</title>
+<meta name="description" content="Serial B: 8 artikel bertahap tentang system design untuk aplikasi dan agent AI di VPS. Bagian 3 sudah tersedia di pratinjau." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/series-system-design-for-ai-builders/id/" />
+<meta property="og:title" content="Serial B: System Design untuk AI Builder | Febrianto Widyoutomo" />
+<meta property="og:description" content="Serial B: 8 artikel bertahap tentang system design untuk aplikasi dan agent AI di VPS. Bagian 3 sudah tersedia di pratinjau." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/2026-12-09-sd1-hero-b-v1.png" />
+<meta property="og:locale" content="id_ID" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Serial B: System Design untuk AI Builder","description":"Serial B: 8 artikel bertahap tentang system design untuk aplikasi dan agent AI di VPS. Bagian 3 sudah tersedia di pratinjau.","url":"https://punokawan.github.io/febriwidyo/blog/series-system-design-for-ai-builders/id/","inLanguage":"id","author":{"@type":"Person","name":"Febrianto Widyoutomo"},"dateModified":"2026-12-09","hasPart":[{"@type":"BlogPosting","headline":"Peta Dasar System Design untuk Pemula AI dan Builder","url":"https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/id/"},{"@type":"BlogPosting","headline":"Desain API, Kontrak Data, dan Idempotency untuk Agent AI","url":"https://punokawan.github.io/febriwidyo/blog/api-design-data-contracts-idempotency-ai-agents/id/"},{"@type":"BlogPosting","headline":"Pilih Penyimpanan Data: SQLite, Postgres, dan Memori Agent","url":"https://punokawan.github.io/febriwidyo/blog/choosing-data-storage-sqlite-postgres-agent-memory/id/"}]}</script>
+<link rel="icon" href="../../../favicon-green.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../../blog-v3.css" />
+<style>
+/* Peta jalur "Urutan baca" (khusus halaman series) */
+.route-map{margin:10px 0 14px;display:grid;gap:8px}
+.rm-lane{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:12px 16px 14px;box-shadow:var(--shadow)}
+.rm-main{border-color:var(--green);background:var(--green-soft)}
+.rm-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center;margin-bottom:10px}
+.rm-tag{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--green-ink);border:1px solid var(--line-strong);background:var(--surface);padding:2px 8px;border-radius:999px;display:inline-block;white-space:nowrap}
+.rm-main .rm-tag{background:var(--green);color:#fff;border-color:var(--green)}
+.rm-head h3{font-size:16px;line-height:1.3;margin:0;letter-spacing:-.01em}
+.rm-head p{grid-column:1/-1;margin:4px 0 0;color:var(--muted);font-size:13.5px;line-height:1.45}
+.rm-track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px 12px}
+.rm-node{display:flex;align-items:center;gap:9px;text-align:left;min-width:0}
+.rm-code{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:11.5px;font-weight:600;background:var(--surface);color:var(--muted);border:1.5px dashed var(--line-strong)}
+.is-live .rm-code{background:var(--green);color:var(--lime);border:1.5px solid var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.rm-text{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.rm-title{font-weight:600;font-size:13.5px;line-height:1.3;color:var(--ink-2)}
+.is-soon .rm-title{color:var(--muted)}
+.rm-title a{color:var(--green-ink);text-decoration:underline;text-underline-offset:3px}
+.rm-state{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.is-live .rm-state{background:var(--green-soft);color:var(--green-ink);border:1px solid var(--green);padding:1px 6px;border-radius:6px}
+.badge-new{background:var(--green-soft);color:var(--green-ink);border:1px solid var(--green);padding:2px 7px}
+.rm-fork{margin:0;display:flex;justify-content:center;padding:0}
+.rm-fork span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--green-ink);padding:0 4px}
+.rm-next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px}
+.rm-opt{border-style:dashed}
+@media (max-width:900px){.rm-main .rm-track{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){
+ .rm-lane{padding:12px 14px}
+ .rm-next{grid-template-columns:1fr}
+ .rm-main .rm-track,.rm-ai .rm-track{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+<style>.pv-banner{position:relative;z-index:60;background:var(--dark,#0b1410);color:var(--lime,#b5f86b);font:600 12px/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 12px}</style>
+<style id="dr-css">/* Label draf (pratinjau) */
+.badge-draft{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#fde7b0;color:#6b4200;border:1px solid #e0a526;padding:2px 8px;border-radius:6px;white-space:nowrap}
+@media (max-width:760px){.rm-node.is-draft:not(:last-child)::after{border-top:0;border-left:2px dashed #c98a0a}}
+.s-bar span.dr{background:repeating-linear-gradient(135deg,#e0a526 0 6px,#fde7b0 6px 12px)}
+.pv-banner.is-draft{background:#fde7b0;color:#6b4200}
+</style>
+<style id="sa-css">
+/* Slider lembar episode Serial A (pratinjau) */
+.sa{position:relative;min-width:0;margin:0}
+.sa-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;padding:4px 2px 10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;position:relative}
+.sa-track:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:12px}
+.sa-slide{flex:0 0 calc((100% - 32px)/3);min-width:0;scroll-snap-align:start}
+.sa-card{display:flex;flex-direction:column;height:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg,16px);overflow:hidden;text-decoration:none;color:inherit;box-shadow:var(--shadow)}
+a.sa-card:hover .sa-title{text-decoration:underline;text-underline-offset:3px}
+.sa-media{display:block;aspect-ratio:16/9;background:var(--dark);overflow:hidden}
+.sa-media img{width:100%;height:100%;object-fit:cover;display:block}
+.sa-ph{display:grid;place-items:center;align-content:center;gap:6px;height:100%;background:repeating-linear-gradient(135deg,rgba(169,255,104,.07) 0 12px,transparent 12px 24px),var(--dark);color:var(--lime)}
+.sa-ph b{font-family:var(--serif);font-style:italic;font-size:44px;line-height:1;font-weight:400}
+.sa-ph small{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.sa-cap{display:flex;flex-direction:column;gap:6px;padding:12px 14px 14px}
+.sa-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sa-code{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--green-ink)}
+.sa-badge{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line-strong);padding:2px 7px;border-radius:6px}
+.sa-badge.is-draft{background:#fde7b0;color:#6b4200;border-color:#e0a526}
+.sa-compact .sa-badge.is-draft{color:#6b4200;border-color:#e0a526}
+.sa-badge.is-live{background:var(--green-soft);color:var(--green-ink);border-color:var(--green)}
+.sa-title{font-weight:600;font-size:15px;line-height:1.3;color:var(--ink-2)}
+.is-soon .sa-title{color:var(--muted)}
+.sa-ctrl{display:none;align-items:center;gap:10px;margin-top:6px}
+.sa.sa-js .sa-ctrl{display:flex}
+.sa.sa-js .sa-track{scrollbar-width:none}
+.sa.sa-js .sa-track::-webkit-scrollbar{display:none}
+.sa-btn{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.sa-btn:hover:not(:disabled){background:var(--green);color:#fff;border-color:var(--green)}
+.sa-btn:disabled{opacity:.35;cursor:default}
+.sa-btn:focus-visible,.sa-dot:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.sa-dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;flex:1;min-width:0}
+.sa-dot{width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.sa-dot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line-strong);transition:width .2s}
+.sa-dot[aria-current="true"]::before{width:20px;border-radius:4px;background:var(--green)}
+.sa-status{font-family:var(--mono);font-size:11.5px;color:var(--muted);min-width:44px;text-align:center}
+.sa-hint{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.sa-wrap{margin:8px 0 34px}
+@media (max-width:900px){.sa-slide{flex-basis:calc((100% - 16px)/2)}}
+@media (max-width:600px){.sa-slide{flex-basis:86%}.sa-track{gap:12px}.sa-status{display:none}.sa-ctrl{gap:4px}.sa-dots{gap:0;flex-wrap:nowrap}.sa-dot{width:24px}.sa-dot[aria-current="true"]::before{width:14px}}
+/* Versi ringkas di kartu Serial A (tab Serial halaman Blog) */
+.sa-compact{border-bottom:1px solid var(--line);background:var(--dark)}
+.sa-compact .sa-track{gap:0;padding:0}
+.sa-compact .sa-slide{flex:0 0 100%}
+.sa-compact .sa-card{position:relative;border:0;border-radius:0;box-shadow:none;background:var(--dark)}
+.sa-compact .sa-cap{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 10px;background:linear-gradient(transparent,rgba(8,16,11,.86))}
+.sa-compact .sa-title{color:#fff;font-size:14px}
+.sa-compact .is-soon .sa-title{color:rgba(255,255,255,.8)}
+.sa-compact .sa-code{color:var(--lime)}
+.sa-compact .sa-badge{color:#fff;border-color:rgba(255,255,255,.5)}
+.sa-compact .sa-badge.is-live{color:var(--green-ink);border-color:var(--green)}
+.sa-compact .sa-ctrl{margin:0;padding:6px 10px;background:var(--surface)}
+.sa-compact .sa-btn{width:32px;height:32px;font-size:15px}
+.sa-compact .sa-status{display:none}
+</style>
+</head><body>
+<div class="pv-banner" role="note"><span lang="id">Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">Preview, not live</span></div>
+<div lang="id" data-language="id">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="../../">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="#id" data-l="id" hreflang="id">ID</a><a href="#en" data-l="en" hreflang="en">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="list-hero">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="../../">Blog</a><span aria-hidden="true">/</span><span>Serial B</span></nav>
+    <p class="kicker">// Serial B · 8 bagian · 3 draf pratinjau</p>
+    <h1>Serial B: <span class="accent">System Design untuk AI Builder.</span></h1>
+    <p class="sub">Delapan bagian untuk pemula dan builder: dari peta komponen dan desain API, penyimpanan data, caching, antrean, dan ketahanan, sampai observability dan skala. Dibangun di atas Serial A.</p>
+  </div>
+</div></section>
+<div class="shell">
+    <h2 id="id-order">Urutan baca</h2>
+  <div class="route-map"><section class="rm-lane rm-main" aria-labelledby="id-rm-1"><div class="rm-head"><span class="rm-tag">Jalur utama</span><h3 id="id-rm-1">Fondasi: peta, kontrak, dan penyimpanan</h3><p>Mulai dari SD1; SD2 dan SD3 membangun di atasnya.</p></div><ol class="rm-track" style="--n:3"><li class="rm-node is-draft"><span class="rm-code">SD1</span><span class="rm-text"><span class="rm-title"><a href="../../system-design-basics-for-ai-builders/id/">Dasar system design</a></span><span class="rm-state">Draf · Pratinjau</span></span></li><li class="rm-node is-draft"><span class="rm-code">SD2</span><span class="rm-text"><span class="rm-title"><a href="../../api-design-data-contracts-idempotency-ai-agents/id/">API, kontrak data, idempotency</a></span><span class="rm-state">Draf · Pratinjau</span></span></li><li class="rm-node is-draft"><span class="rm-code">SD3</span><span class="rm-text"><span class="rm-title"><a href="../../choosing-data-storage-sqlite-postgres-agent-memory/id/">Penyimpanan data</a></span><span class="rm-state">Draf · Pratinjau</span></span></li></ol></section><p class="rm-fork" aria-hidden="true"><span>Lanjutan, berurutan</span></p><div class="rm-next"><section class="rm-lane rm-opt" aria-labelledby="id-rm-2"><div class="rm-head"><span class="rm-tag">Lanjutan · setelah SD3</span><h3 id="id-rm-2">Andal dan hemat</h3><p>Caching, antrean, dan ketahanan agar sistem tetap stabil.</p></div><ol class="rm-track" style="--n:3"><li class="rm-node is-soon"><span class="rm-code">SD4</span><span class="rm-text"><span class="rm-title">Caching dan rate limiting</span><span class="rm-state">Segera hadir</span></span></li><li class="rm-node is-soon"><span class="rm-code">SD5</span><span class="rm-text"><span class="rm-title">Antrean dan worker asinkron</span><span class="rm-state">Segera hadir</span></span></li><li class="rm-node is-soon"><span class="rm-code">SD6</span><span class="rm-text"><span class="rm-title">Timeout, retry, fallback</span><span class="rm-state">Segera hadir</span></span></li></ol></section><section class="rm-lane rm-ai" aria-labelledby="id-rm-3"><div class="rm-head"><span class="rm-tag">Lanjutan · setelah SD6</span><h3 id="id-rm-3">Ukur dan tumbuh</h3><p>Pengamatan, evaluasi, dan skala bertahap.</p></div><ol class="rm-track" style="--n:2"><li class="rm-node is-soon"><span class="rm-code">SD7</span><span class="rm-text"><span class="rm-title">Observability dan evaluasi</span><span class="rm-state">Segera hadir</span></span></li><li class="rm-node is-soon"><span class="rm-code">SD8</span><span class="rm-text"><span class="rm-title">Skala dan multi-tenant</span><span class="rm-state">Segera hadir</span></span></li></ol></section></div></div>
+  <div class="warn-box"><p>Nama model, harga, kuota, dan versi perangkat lunak cepat berubah. Setiap artikel mencantumkan sumber dan tanggal tinjauannya.</p></div>
+  <h2 id="id-list" style="margin-top:32px">Daftar artikel</h2>
+  <div class="card-grid"><article class="card"><a class="card-media" href="../../system-design-basics-for-ai-builders/id/" tabindex="-1" aria-hidden="true"><img src="../../system-design-basics-for-ai-builders/2026-12-09-sd1-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Bagian 1 · SD1</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../system-design-basics-for-ai-builders/id/">Peta Dasar System Design untuk Pemula AI dan Builder</a></h3><p>Pelajari peta dasar system design untuk aplikasi dan agent AI: komponen inti, simulasi kapasitas VPS, latensi p95, dan target SLO awal sebelum memecah server.</p><p><a href="../../system-design-basics-for-ai-builders/id/">Baca draf →</a></p></div></article><article class="card"><a class="card-media" href="../../api-design-data-contracts-idempotency-ai-agents/id/" tabindex="-1" aria-hidden="true"><img src="../../api-design-data-contracts-idempotency-ai-agents/2026-12-09-sd2-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Bagian 2 · SD2</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../api-design-data-contracts-idempotency-ai-agents/id/">Desain API, Kontrak Data, dan Idempotency untuk Agent AI</a></h3><p>Panduan desain REST API untuk aplikasi dan agent AI: kontrak data JSON Schema ketat, validasi server, kode status HTTP tepat, dan Idempotency-Key anti-ganda.</p><p><a href="../../api-design-data-contracts-idempotency-ai-agents/id/">Baca draf →</a></p></div></article><article class="card"><a class="card-media" href="../../choosing-data-storage-sqlite-postgres-agent-memory/id/" tabindex="-1" aria-hidden="true"><img src="../../choosing-data-storage-sqlite-postgres-agent-memory/2026-12-09-sd3-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Bagian 3 · SD3</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../choosing-data-storage-sqlite-postgres-agent-memory/id/">Pilih Penyimpanan Data: SQLite, Postgres, dan Memori Agent</a></h3><p>Panduan memilih penyimpanan data di VPS: kapan SQLite WAL cukup, kapan pindah ke PostgreSQL 19.0 dan pgvector, pemisahan object storage, serta strategi backup.</p><p><a href="../../choosing-data-storage-sqlite-postgres-agent-memory/id/">Baca draf →</a></p></div></article><article class="card soon"><div class="soon-media"><span>Segera hadir</span></div><div class="card-body"><div class="card-top"><span class="cat">Bagian 4 · SD4</span></div><h3>Caching dan Rate Limiting untuk Aplikasi AI</h3><p>Cache respons dan prompt, batas laju, dan anggaran token agar biaya tetap terkendali.</p><p>Sedang disiapkan.</p></div></article><article class="card soon"><div class="soon-media"><span>Segera hadir</span></div><div class="card-body"><div class="card-top"><span class="cat">Bagian 5 · SD5</span></div><h3>Antrean Tugas dan Worker Asinkron untuk Agent AI</h3><p>Antrean tugas, worker asinkron, dan status tugas untuk pekerjaan agent yang berjalan lama.</p><p>Sedang disiapkan.</p></div></article><article class="card soon"><div class="soon-media"><span>Segera hadir</span></div><div class="card-body"><div class="card-top"><span class="cat">Bagian 6 · SD6</span></div><h3>Desain Tahan Gagal: Timeout, Retry, dan Fallback AI</h3><p>Timeout, retry dengan jeda, dan fallback agar layanan tetap hidup saat penyedia AI gagal.</p><p>Sedang disiapkan.</p></div></article><article class="card soon"><div class="soon-media"><span>Segera hadir</span></div><div class="card-body"><div class="card-top"><span class="cat">Bagian 7 · SD7</span></div><h3>Observability Sistem dan Evaluasi Agent AI</h3><p>Log, metrik, dan trace untuk sistem AI, plus evaluasi kualitas agent secara berkala.</p><p>Sedang disiapkan.</p></div></article><article class="card soon"><div class="soon-media"><span>Segera hadir</span></div><div class="card-body"><div class="card-top"><span class="cat">Bagian 8 · SD8</span></div><h3>Dari Satu VPS ke Multi-Layanan dan Multi-Tenant</h3><p>Kapan memecah satu VPS menjadi beberapa layanan, dan dasar pemisahan data antar tenant.</p><p>Sedang disiapkan.</p></div></article></div>
+  <p class="sub" style="margin:28px 0 48px"><time datetime="2026-12-09">9 Des 2026</time></p>
+</div>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span></div></footer>
+</div>
+<div lang="en" data-language="en">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="../../">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="#id" data-l="id" hreflang="id">ID</a><a href="#en" data-l="en" hreflang="en">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="list-hero">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="../../">Blog</a><span aria-hidden="true">/</span><span>Series B</span></nav>
+    <p class="kicker">// Series B · 8 parts · 3 preview drafts</p>
+    <h1>Series B: <span class="accent">System Design for AI Builders.</span></h1>
+    <p class="sub">Eight parts for beginners and builders: from a component map and API design to data storage, caching, queues, resilience, observability, and scaling. It builds on Series A.</p>
+  </div>
+</div></section>
+<div class="shell">
+    <h2 id="en-order">Reading order</h2>
+  <div class="route-map"><section class="rm-lane rm-main" aria-labelledby="en-rm-1"><div class="rm-head"><span class="rm-tag">Main track</span><h3 id="en-rm-1">Foundations: map, contracts, and storage</h3><p>Start with SD1; SD2 and SD3 build on it.</p></div><ol class="rm-track" style="--n:3"><li class="rm-node is-draft"><span class="rm-code">SD1</span><span class="rm-text"><span class="rm-title"><a href="../../system-design-basics-for-ai-builders/en/">System design basics</a></span><span class="rm-state">Draft · Preview</span></span></li><li class="rm-node is-draft"><span class="rm-code">SD2</span><span class="rm-text"><span class="rm-title"><a href="../../api-design-data-contracts-idempotency-ai-agents/en/">API, data contracts, idempotency</a></span><span class="rm-state">Draft · Preview</span></span></li><li class="rm-node is-draft"><span class="rm-code">SD3</span><span class="rm-text"><span class="rm-title"><a href="../../choosing-data-storage-sqlite-postgres-agent-memory/en/">Data storage</a></span><span class="rm-state">Draft · Preview</span></span></li></ol></section><p class="rm-fork" aria-hidden="true"><span>Next, in order</span></p><div class="rm-next"><section class="rm-lane rm-opt" aria-labelledby="en-rm-2"><div class="rm-head"><span class="rm-tag">Next · after SD3</span><h3 id="en-rm-2">Reliable and affordable</h3><p>Caching, queues, and resilience to keep the system stable.</p></div><ol class="rm-track" style="--n:3"><li class="rm-node is-soon"><span class="rm-code">SD4</span><span class="rm-text"><span class="rm-title">Caching and rate limiting</span><span class="rm-state">Coming soon</span></span></li><li class="rm-node is-soon"><span class="rm-code">SD5</span><span class="rm-text"><span class="rm-title">Queues and async workers</span><span class="rm-state">Coming soon</span></span></li><li class="rm-node is-soon"><span class="rm-code">SD6</span><span class="rm-text"><span class="rm-title">Timeouts, retries, fallbacks</span><span class="rm-state">Coming soon</span></span></li></ol></section><section class="rm-lane rm-ai" aria-labelledby="en-rm-3"><div class="rm-head"><span class="rm-tag">Next · after SD6</span><h3 id="en-rm-3">Measure and grow</h3><p>Observability, evaluation, and gradual scaling.</p></div><ol class="rm-track" style="--n:2"><li class="rm-node is-soon"><span class="rm-code">SD7</span><span class="rm-text"><span class="rm-title">Observability and evaluation</span><span class="rm-state">Coming soon</span></span></li><li class="rm-node is-soon"><span class="rm-code">SD8</span><span class="rm-text"><span class="rm-title">Scaling and multi-tenant</span><span class="rm-state">Coming soon</span></span></li></ol></section></div></div>
+  <div class="warn-box"><p>Model names, prices, quotas, and software versions change quickly. Each article lists its sources and review date.</p></div>
+  <h2 id="en-list" style="margin-top:32px">Article list</h2>
+  <div class="card-grid"><article class="card"><a class="card-media" href="../../system-design-basics-for-ai-builders/en/" tabindex="-1" aria-hidden="true"><img src="../../system-design-basics-for-ai-builders/2026-12-09-sd1-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Part 1 · SD1</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../system-design-basics-for-ai-builders/en/">System Design Basics for AI Beginners and Builders</a></h3><p>Learn system design basics for AI apps and agents: map core components, simulate single-VPS capacity, track p95 latency, and set practical starter SLO targets.</p><p><a href="../../system-design-basics-for-ai-builders/en/">Read draft →</a></p></div></article><article class="card"><a class="card-media" href="../../api-design-data-contracts-idempotency-ai-agents/en/" tabindex="-1" aria-hidden="true"><img src="../../api-design-data-contracts-idempotency-ai-agents/2026-12-09-sd2-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Part 2 · SD2</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../api-design-data-contracts-idempotency-ai-agents/en/">API Design, Data Contracts, and Idempotency for AI Agents</a></h3><p>Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key.</p><p><a href="../../api-design-data-contracts-idempotency-ai-agents/en/">Read draft →</a></p></div></article><article class="card"><a class="card-media" href="../../choosing-data-storage-sqlite-postgres-agent-memory/en/" tabindex="-1" aria-hidden="true"><img src="../../choosing-data-storage-sqlite-postgres-agent-memory/2026-12-09-sd3-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Part 3 · SD3</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../choosing-data-storage-sqlite-postgres-agent-memory/en/">Choosing Data Storage: SQLite, Postgres, and Agent Memory</a></h3><p>Choose the right data storage on a VPS: when SQLite WAL fits, when to adopt PostgreSQL 19.0 with pgvector, separating object storage, and clean backup patterns.</p><p><a href="../../choosing-data-storage-sqlite-postgres-agent-memory/en/">Read draft →</a></p></div></article><article class="card soon"><div class="soon-media"><span>Coming soon</span></div><div class="card-body"><div class="card-top"><span class="cat">Part 4 · SD4</span></div><h3>Caching and Rate Limiting for AI Apps</h3><p>Response and prompt caching, rate limits, and token budgets that keep costs under control.</p><p>In preparation.</p></div></article><article class="card soon"><div class="soon-media"><span>Coming soon</span></div><div class="card-body"><div class="card-top"><span class="cat">Part 5 · SD5</span></div><h3>Task Queues and Async Workers for AI Agents</h3><p>Task queues, async workers, and job status for long-running agent work.</p><p>In preparation.</p></div></article><article class="card soon"><div class="soon-media"><span>Coming soon</span></div><div class="card-body"><div class="card-top"><span class="cat">Part 6 · SD6</span></div><h3>Resilient Design: Timeouts, Retries, and AI Fallbacks</h3><p>Timeouts, retries with backoff, and fallbacks so your service stays up when an AI provider fails.</p><p>In preparation.</p></div></article><article class="card soon"><div class="soon-media"><span>Coming soon</span></div><div class="card-body"><div class="card-top"><span class="cat">Part 7 · SD7</span></div><h3>System Observability and AI Agent Evaluation</h3><p>Logs, metrics, and traces for AI systems, plus regular quality evaluation of your agents.</p><p>In preparation.</p></div></article><article class="card soon"><div class="soon-media"><span>Coming soon</span></div><div class="card-body"><div class="card-top"><span class="cat">Part 8 · SD8</span></div><h3>From One VPS to Multi-Service and Multi-Tenant</h3><p>When to split one VPS into several services, and the basics of separating tenant data.</p><p>In preparation.</p></div></article></div>
+  <p class="sub" style="margin:28px 0 48px"><time datetime="2026-12-09">Dec 9, 2026</time></p>
+</div>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span></div></footer>
+</div>
+<script>(function(){
+var T={"id":"Serial B: System Design untuk AI Builder | Febrianto Widyoutomo","en":"Series B: System Design for AI Builders | Febrianto Widyoutomo"},D="id";
+function setLang(l){l=l==='en'?'en':'id';document.documentElement.lang=l;document.querySelectorAll('[data-language]').forEach(function(e){e.hidden=e.dataset.language!==l;});document.querySelectorAll('[data-l]').forEach(function(a){a.setAttribute('aria-current',String(a.dataset.l===l));});document.title=T[l];try{localStorage.setItem('fw-lang',l);}catch(e){}}
+function fromLocation(){var s=D;if(!/\/(id|en)\/$/.test(location.pathname)){try{s=localStorage.getItem('fw-lang')||D;}catch(e){}}setLang(location.hash==='#en'?'en':location.hash==='#id'?'id':s);}
+document.querySelectorAll('[data-l]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();history.replaceState(null,'',location.pathname+'#'+a.dataset.l);setLang(a.dataset.l);});});
+window.addEventListener('hashchange',fromLocation);fromLocation();
+})();</script>
+</body></html>
