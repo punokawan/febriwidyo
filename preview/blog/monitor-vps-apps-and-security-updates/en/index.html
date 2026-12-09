@@ -212,7 +212,7 @@ sudo tail -n 20 /var/log/caddy/access.log
 sudo journalctl -u caddy.service -n 20 --no-pager</code></pre>
 <p><strong>Success check:</strong> After a request, expect new access-log entries and no configuration errors in the journal. If the file is absent, make an external request first and inspect it again.</p>
 <h3>2.4 — Test HTTPS from outside the VPS</h3>
-<p class="where"><strong>Local computer or host outside the VPS — your local account</strong></p>
+<p class="where"><strong>Local computer or another machine outside the VPS — regular user account, any terminal</strong></p>
 <pre><code># Lightweight external HTTPS health check (no paid monitoring service required)
 curl -fsS -I --max-time 10 https://example.com | head -n 5</code></pre>
 <p><strong>Success check:</strong> For an app supporting HEAD, expect a successful response within 10 seconds. The A2 Python example only handles GET: HEAD may return 501 even when the proxy and TLS work. Confirm with GET as in A4 rather than concluding the VPS is down. The head pipeline also does not automatically preserve curl’s exit code.</p>
@@ -700,7 +700,7 @@ sudo tail -n 20 /var/log/caddy/access.log
 sudo journalctl -u caddy.service -n 20 --no-pager</code></pre>
 <p><strong>Tanda berhasil:</strong> Setelah ada permintaan, log akses menampilkan entri baru dan journal tidak menunjukkan error konfigurasi. Bila berkas belum ada, buat permintaan dari luar dahulu lalu periksa lagi.</p>
 <h3>2.4 — Uji HTTPS dari luar VPS</h3>
-<p class="where"><strong>Komputer lokal atau mesin di luar VPS — akun lokal kamu</strong></p>
+<p class="where"><strong>Komputer lokal atau mesin lain di luar VPS — akun user biasa, terminal mana saja</strong></p>
 <pre><code># Lightweight external HTTPS health check (no paid monitoring service required)
 curl -fsS -I --max-time 10 https://example.com | head -n 5</code></pre>
 <p><strong>Tanda berhasil:</strong> Untuk aplikasi yang mendukung HEAD, harapkan respons sukses dalam 10 detik. Contoh Python A2 hanya menangani GET: HEAD dapat membalas 501 meskipun proxy dan TLS bekerja. Konfirmasikan dengan GET sesuai A4, bukan langsung menyimpulkan VPS mati. Pipeline head juga tidak otomatis mempertahankan kode keluar curl.</p>
