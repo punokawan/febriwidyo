@@ -134,8 +134,8 @@ ul.fwc-list,ol.fwc-list{list-style:none;padding-left:0}
 <h2 id="en-s1">0. Confirm your A2 app is ready for a proxy</h2>
 <p>Check the A2 service before adding a proxy. Caddy receives public connections and forwards them to <code>127.0.0.1:3000</code>; the app does not need a public listening port.</p>
 
-<h3>0.1 — Check the backend and network</h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h3>0.1 Check the backend and network</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code># Confirm the A2 app service is active and listening only on loopback 127.0.0.1:3000
 systemctl is-active app.service
 curl -fsS http://127.0.0.1:3000 | head -n 5
@@ -147,8 +147,8 @@ ip -br addr</code></pre>
 <h2 id="en-s2">1. Point your domain DNS records to the VPS IP</h2>
 <p>The certificate authority must find the right server through public DNS. Use a domain you control and your VPS public address from the provider dashboard.</p>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Type</th><th>Name</th><th>Example value</th><th>Requirement</th></tr></thead><tbody><tr><td>A</td><td><code>example.com</code></td><td><code>203.0.113.10</code></td><td>Replace with the VPS IPv4</td></tr><tr><td>AAAA</td><td><code>example.com</code></td><td><code>2001:db8::10</code></td><td>Optional; IPv6 and public ports must work</td></tr><tr><td>CNAME</td><td><code>www.example.com</code></td><td><code>example.com</code></td><td>Optional; for the www redirect</td></tr></tbody></table></div>
-<h3>1.1 — Check DNS resolution</h3>
-<p class="where"><strong>Local computer — your own terminal, regular user account (not on the VPS)</strong></p>
+<h3>1.1 Check DNS resolution</h3>
+<p class="where"><strong>Local computer: your own terminal, regular user account (not on the VPS)</strong></p>
 <pre><code># Check DNS resolution for example.com (replace with your real domain)
 getent ahosts example.com
 
@@ -159,8 +159,8 @@ dig +short AAAA example.com</code></pre>
 <p>Wildcard certificates require DNS-01 and extra configuration; this route uses specific domain names.</p>
 <h2 id="en-s3">2. Open ports 80 and 443 in the UFW firewall</h2>
 <p>HTTP-01 uses port <code>80</code>; HTTPS and TLS-ALPN-01 use port <code>443</code>. Preserve SSH access from A1 and allow these two ports, including in the provider network firewall if present. Keep port <code>3000</code> closed.</p>
-<h3>2.1 — Allow HTTP and HTTPS</h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h3>2.1 Allow HTTP and HTTPS</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code># Allow HTTP (port 80) for ACME HTTP-01 validation and HTTP-to-HTTPS redirects
 sudo ufw allow 80/tcp
 
@@ -174,8 +174,8 @@ sudo ufw status verbose</code></pre>
 <p>UFW is not the only network layer: provider firewalls, incorrect IPv6, or a CDN can affect reachability and ACME validation, and this guide covers one VPS rather than a multi-server or load-balancer design.</p>
 <h2 id="en-s4">3. Install Caddy from the official stable repository</h2>
 <p>Caddy keeps proxy configuration short and manages HTTPS within its service. This guide uses the official stable Caddy repository. Ubuntu 24.04 package records still show the <code>2.6.2</code> series as of 21 Jul 2025 (S13); do not assume the distribution package matches the stable Caddy repository.</p>
-<h3>3.1 — Install the package and check the service</h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h3>3.1 Install the package and check the service</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code># Install prerequisites for adding Caddy's official apt repository
 sudo apt update
 sudo apt install --yes debian-keyring debian-archive-keyring apt-transport-https curl
@@ -192,18 +192,18 @@ sudo apt install --yes caddy
 caddy version
 systemctl is-active caddy</code></pre>
 <p><strong>Success check:</strong> Expect the installed Caddy version and an <code>active</code> service. The official package sets up the <code>caddy</code> account and systemd service. Resolve repository or startup errors before continuing.</p>
-<h3>3.2 — Brief alternative: Nginx + Certbot</h3>
+<h3>3.2 Brief alternative: Nginx + Certbot</h3>
 <p>If your team already uses Nginx, that remains a suitable route with a separate proxy configuration and Certbot. EFF and Ubuntu document snap installation, Nginx certificate setup, the renewal timer, and a dry-run test (S8, S16). Choose one public-facing server; this section is not an instruction to run both together.</p>
 <h2 id="en-s5">4. Configure the reverse proxy and automatic HTTPS</h2>
 <p>Put the domain name in the Caddyfile to activate automatic HTTPS. Caddy forwards standard proxy headers to the application. Finish DNS and firewall setup before requesting a certificate.</p>
-<h3>4.1 — Back up and edit the Caddyfile</h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h3>4.1 Back up and edit the Caddyfile</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code># Back up the default Caddyfile before replacing its contents
 sudo cp /etc/caddy/Caddyfile /etc/caddy/Caddyfile.bak
 sudo nano /etc/caddy/Caddyfile</code></pre>
 <p><strong>Success check:</strong> A <code>.bak</code> copy exists before editing. If the file already configures other sites, review it first to avoid overwriting them accidentally.</p>
-<h3>4.2 — Write the main configuration</h3>
-<p class="where"><strong>VPS configuration /etc/caddy/Caddyfile — not a shell command</strong></p>
+<h3>4.2 Write the main configuration</h3>
+<p class="where"><strong>VPS configuration /etc/caddy/Caddyfile, not a shell command</strong></p>
 <pre><code># Global ACME contact email for certificate notices
 {
 	email you@example.com
@@ -214,15 +214,15 @@ example.com {
 	reverse_proxy 127.0.0.1:3000
 }</code></pre>
 <p><strong>Success check:</strong> Replace <code>example.com</code> and <code>you@example.com</code> with your domain and email. Do not prefix the site name with <code>http://</code>, which disables automatic HTTPS. This is configuration, not a shell command; validate it and test HTTPS below.</p>
-<h3>4.3 — Add a www redirect if needed</h3>
-<p class="where"><strong>VPS configuration /etc/caddy/Caddyfile — not a shell command</strong></p>
+<h3>4.3 Add a www redirect if needed</h3>
+<p class="where"><strong>VPS configuration /etc/caddy/Caddyfile, not a shell command</strong></p>
 <pre><code># Optional: redirect www to the apex domain (enable only if www DNS record exists)
 www.example.com {
 	redir https://example.com{uri} permanent
 }</code></pre>
 <p><strong>Success check:</strong> Add this block only after DNS for <code>www.example.com</code> points correctly. It redirects www to the apex domain; distinguish this explicit redirect from the automatic HTTP-to-HTTPS redirect.</p>
-<h3>4.4 — Validate and reload</h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h3>4.4 Validate and reload</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code># Format and validate the Caddyfile before reloading the live service
 sudo caddy fmt --overwrite /etc/caddy/Caddyfile
 sudo caddy validate --config /etc/caddy/Caddyfile
@@ -235,8 +235,8 @@ sudo systemctl status caddy --no-pager</code></pre>
 <figure class="inline-fig"><img src="./2026-12-08-a4-isi-2-caddy-proxy-https-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A glowing line connects a capsule containing a padlock to a cream app cube through a green-and-cream gateway." /></figure>
 <h2 id="en-s6">5. Verify HTTPS and automatic renewal readiness</h2>
 <p>Test from your local computer so requests pass through public DNS and the public entry point. Check redirects, application responses, certificate trust, and renewal readiness separately.</p>
-<h3>5.1 — Test redirects and the application response</h3>
-<p class="where"><strong>Local computer — your own terminal, regular user account (not on the VPS)</strong></p>
+<h3>5.1 Test redirects and the application response</h3>
+<p class="where"><strong>Local computer: your own terminal, regular user account (not on the VPS)</strong></p>
 <pre><code># Confirm HTTP (port 80) redirects automatically to HTTPS (308 Permanent Redirect)
 curl -I http://example.com
 
@@ -247,13 +247,13 @@ curl -I https://example.com
 curl -fsSL http://example.com | head -n 5</code></pre>
 <p><strong>Success check:</strong> HTTP should redirect to HTTPS with <code>308</code> and a Location header. The final GET should return the application JSON. A2 compatibility note: its Python example implements GET only, so an HTTPS HEAD request through <code>curl -I</code> can return <code>501</code> instead of <code>200</code> even when the proxy works. Use the GET result to check the app. For <code>502</code>, inspect the local backend and port.</p>
 <p>HTTPS does not turn the A2 <code>http.server</code> example into a production application server, and renewal readiness does not prove a renewal has happened; certificate profiles, schedules, and rate limits change quickly, so check official sources.</p>
-<h3>5.2 — Inspect the TLS certificate</h3>
-<p class="where"><strong>Local computer — your own terminal, regular user account (not on the VPS)</strong></p>
+<h3>5.2 Inspect the TLS certificate</h3>
+<p class="where"><strong>Local computer: your own terminal, regular user account (not on the VPS)</strong></p>
 <pre><code># Inspect TLS version, certificate issuer, validity window, and trust verification
 curl -Iv https://example.com 2&gt;&amp;1 | grep -E "SSL connection using|subject:|start date:|expire date:|issuer:|SSL certificate verify"</code></pre>
 <p><strong>Success check:</strong> Inspect the TLS version, public issuer, validity dates, and trust verification without <code>-k</code>. Output varies with the curl/TLS build; empty filtered output proves neither success nor failure. Certificate profiles vary, so inspect the actual dates.</p>
-<h3>5.3 — Check logs and persistent storage</h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h3>5.3 Check logs and persistent storage</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code># Confirm Caddy starts automatically on reboot and review recent ACME logs
 systemctl is-enabled caddy
 sudo journalctl -u caddy -n 40 --no-pager
@@ -280,7 +280,7 @@ sudo ls -la /var/lib/caddy/.local/share/caddy/certificates/</code></pre>
 <div class="pm-toggle" role="group" aria-label="Prompt version" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Ready to use</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Fill in yourself</button></div>
 <div data-pm-panel="ready">
 <p>Nothing to fill in: copy the whole block below as the first message to your chosen agent. It uses default values (Guided mode, beginner, no www redirect; the agent checks the IP with read-only commands and asks you for the domain). After pasting, give the agent the article text. Read every command before approving it. Want to set your own environment? Choose “Fill in yourself”.</p>
-<p class="where"><strong>AI agent — paste as the first message; not a shell command</strong></p>
+<p class="where"><strong>AI agent: paste as the first message; not a shell command</strong></p>
 <pre><code>Hi! Please help me apply this article on my own server:
 "Connect Your Domain and Enable HTTPS on a VPS".
 The article uses Ubuntu 24.04 LTS as its example. My setup may differ,
@@ -393,7 +393,7 @@ the article.</code></pre>
 <p>Replace every <code>[FILL: ...]</code> with your own value, then copy the whole block below as the first message to your chosen agent. Anything you leave blank or answer “not sure”, the agent checks with read-only commands. After pasting, give the agent the article text. Read every command before approving it.</p>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Field</th><th>Example</th><th>May be blank?</th></tr></thead><tbody><tr><td>OS and version</td><td>Ubuntu 24.04 / Debian 12 / not sure</td><td>Yes, the agent checks with read-only commands</td></tr><tr><td>Sudo user</td><td><code>ubuntu</code></td><td>Yes, the agent checks</td></tr><tr><td>Domain name (not secret)</td><td><code>example.com</code></td><td>No, the agent needs it for stages 1, 4, and 5</td></tr><tr><td>www redirect</td><td>yes / no</td><td>Yes, blank means no</td></tr><tr><td>VPS public IPv4</td><td><code>203.0.113.10</code> (example)</td><td>Yes, the agent checks</td></tr><tr><td>IPv6 in use</td><td>yes / no / not sure</td><td>Yes, blank means no</td></tr><tr><td>DNS provider</td><td>Cloudflare / registrar panel / other</td><td>Yes</td></tr><tr><td>Provider network firewall</td><td>yes / no / not sure</td><td>Yes</td></tr><tr><td>Snapshot or backup exists</td><td>yes / no / not sure</td><td>Yes, the agent still asks before changing anything</td></tr><tr><td>Provider web console access</td><td>yes / no / not sure</td><td>Yes</td></tr><tr><td>My experience</td><td>beginner / intermediate / advanced</td><td>Yes, blank means beginner</td></tr><tr><td>MODE</td><td>Strict / Guided / Fast</td><td>Yes, blank means Guided</td></tr></tbody></table></div>
 <p>Never put passwords, tokens, or keys in any field.</p>
-<p class="where"><strong>AI agent — paste as the first message; not a shell command</strong></p>
+<p class="where"><strong>AI agent: paste as the first message; not a shell command</strong></p>
 <pre><code>Hi! Please help me apply this article on my own server:
 "Connect Your Domain and Enable HTTPS on a VPS".
 The article uses Ubuntu 24.04 LTS as its example. My setup may differ,
@@ -506,7 +506,7 @@ the article.</code></pre>
 <p><strong>Success check:</strong> The agent starts by summarizing your environment and mode, checks the server with read-only commands, labels any adaptation of the article, and asks for specific confirmation before every system-changing step. If a result differs or an error occurs, it runs read-only checks, proposes a fix, and waits for your confirmation. Results are checked without exposing secrets.</p>
 <h2 id="en-s9">Sources and review date</h2>
 
-<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Source</th><th>Publication/update date</th><th>Review date</th></tr></thead><tbody><tr><td>S1 — Caddy Documentation — Install (Debian, Ubuntu, Raspbian) — <a href="https://caddyserver.com/docs/install" rel="noopener">S1</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S2 — Caddy Documentation — Automatic HTTPS — <a href="https://caddyserver.com/docs/automatic-https" rel="noopener">S2</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S3 — Caddy Documentation — Reverse proxy quick-start — <a href="https://caddyserver.com/docs/quick-starts/reverse-proxy" rel="noopener">S3</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S4 — Caddy Documentation — Keep Caddy Running (Linux Service) — <a href="https://caddyserver.com/docs/running" rel="noopener">S4</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S5 — Caddy Documentation — Global options (<code>email</code>, <code>acme_ca</code>, <code>renewal_window_ratio</code>) — <a href="https://caddyserver.com/docs/caddyfile/options" rel="noopener">S5</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S6 — Caddy Documentation — <code>reverse_proxy</code> directive &amp; Command Line (<code>caddy validate</code>, <code>caddy fmt</code>) — <a href="https://caddyserver.com/docs/caddyfile/directives/reverse_proxy" rel="noopener">S6.1</a> · <a href="https://caddyserver.com/docs/command-line" rel="noopener">S6.2</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S7 — Caddy Documentation — <code>redir</code> directive &amp; Caddyfile Concepts — <a href="https://caddyserver.com/docs/caddyfile/directives/redir" rel="noopener">S7.1</a> · <a href="https://caddyserver.com/docs/caddyfile/concepts" rel="noopener">S7.2</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S8 — Ubuntu Server Documentation — Firewall (UFW) &amp; Obtain TLS certificates — <a href="https://documentation.ubuntu.com/server/how-to/security/firewalls/" rel="noopener">S8.1</a> · <a href="https://documentation.ubuntu.com/server/how-to/security/obtain-tls-certificates/" rel="noopener">S8.2</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S9 — Let's Encrypt Documentation — How It Works &amp; Challenge Types — <a href="https://letsencrypt.org/how-it-works/" rel="noopener">S9.1</a> · <a href="https://letsencrypt.org/docs/challenge-types/" rel="noopener">S9.2</a></td><td>How It Works: 2 Aug 2025; Challenge Types: 12 Feb 2026</td><td>8 Dec 2026</td></tr><tr><td>S10 — Let's Encrypt Documentation — Profiles &amp; FAQ — <a href="https://letsencrypt.org/docs/profiles/" rel="noopener">S10.1</a> · <a href="https://letsencrypt.org/docs/faq/" rel="noopener">S10.2</a></td><td>Profiles: 4 Oct 2026; FAQ: 28 Apr 2025</td><td>8 Dec 2026</td></tr><tr><td>S11 — Let's Encrypt Documentation — Rate Limits &amp; Staging Environment — <a href="https://letsencrypt.org/docs/rate-limits/" rel="noopener">S11.1</a> · <a href="https://letsencrypt.org/docs/staging-environment/" rel="noopener">S11.2</a></td><td>Rate Limits: 5 Aug 2026; Staging: 10 Apr 2026</td><td>8 Dec 2026</td></tr><tr><td>S12 — RFC Editor — RFC 2606, RFC 5737, RFC 3849 — <a href="https://www.rfc-editor.org/rfc/rfc2606" rel="noopener">S12.1</a> · <a href="https://www.rfc-editor.org/rfc/rfc5737" rel="noopener">S12.2</a> · <a href="https://www.rfc-editor.org/rfc/rfc3849" rel="noopener">S12.3</a></td><td>RFC 2606: Jun 1999; RFC 5737: Jan 2010; RFC 3849: Jul 2004</td><td>8 Dec 2026</td></tr><tr><td>S13 — Ubuntu Changelogs (official) — Package listing <code>caddy</code> (<code>universe</code>) — <a href="https://changelogs.ubuntu.com/changelogs/pool/universe/c/caddy/" rel="noopener">S13</a></td><td>Latest 24.04 branch <code>caddy_2.6.2-6ubuntu0.24.04.3/</code> dated 21 Jul 2025</td><td>8 Dec 2026</td></tr><tr><td>S14 — Ubuntu Changelogs (official) — Package listing <code>nginx</code> (<code>main</code>) — <a href="https://changelogs.ubuntu.com/changelogs/pool/main/n/nginx/" rel="noopener">S14</a></td><td>Latest 24.04 branch <code>nginx_1.24.0-2ubuntu7.21/</code> dated 20 Nov 2026</td><td>8 Dec 2026</td></tr><tr><td>S15 — Ubuntu Changelogs (official) — Package listing <code>python-certbot</code> (<code>universe</code>) — <a href="https://changelogs.ubuntu.com/changelogs/pool/universe/p/python-certbot/" rel="noopener">S15</a></td><td>24.04 branch <code>python-certbot_2.9.0-1/</code> (15 Feb 2024); <code>2.9.0-1.1/</code> (24 Jul 2024)</td><td>8 Dec 2026</td></tr><tr><td>S16 — EFF Certbot Instructions (Nginx on Linux/snap) — <a href="https://certbot.eff.org/instructions?ws=nginx&amp;os=snap" rel="noopener">S16</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S17 — Nginx Official Docs (<code>ngx_http_proxy_module</code>), <code>curl</code> Manpage, <code>getent(1)</code> — <a href="https://nginx.org/en/docs/http/ngx_http_proxy_module.html" rel="noopener">S17.1</a> · <a href="https://curl.se/docs/manpage.html" rel="noopener">S17.2</a> · <a href="https://man7.org/linux/man-pages/man1/getent.1.html" rel="noopener">S17.3</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Source</th><th>Publication/update date</th><th>Review date</th></tr></thead><tbody><tr><td>S1: Caddy Documentation, Install (Debian, Ubuntu, Raspbian), <a href="https://caddyserver.com/docs/install" rel="noopener">S1</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S2: Caddy Documentation, Automatic HTTPS, <a href="https://caddyserver.com/docs/automatic-https" rel="noopener">S2</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S3: Caddy Documentation, Reverse proxy quick-start, <a href="https://caddyserver.com/docs/quick-starts/reverse-proxy" rel="noopener">S3</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S4: Caddy Documentation, Keep Caddy Running (Linux Service), <a href="https://caddyserver.com/docs/running" rel="noopener">S4</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S5: Caddy Documentation, Global options (<code>email</code>, <code>acme_ca</code>, <code>renewal_window_ratio</code>), <a href="https://caddyserver.com/docs/caddyfile/options" rel="noopener">S5</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S6: Caddy Documentation, <code>reverse_proxy</code> directive &amp; Command Line (<code>caddy validate</code>, <code>caddy fmt</code>), <a href="https://caddyserver.com/docs/caddyfile/directives/reverse_proxy" rel="noopener">S6.1</a> · <a href="https://caddyserver.com/docs/command-line" rel="noopener">S6.2</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S7: Caddy Documentation, <code>redir</code> directive &amp; Caddyfile Concepts, <a href="https://caddyserver.com/docs/caddyfile/directives/redir" rel="noopener">S7.1</a> · <a href="https://caddyserver.com/docs/caddyfile/concepts" rel="noopener">S7.2</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S8: Ubuntu Server Documentation, Firewall (UFW) &amp; Obtain TLS certificates, <a href="https://documentation.ubuntu.com/server/how-to/security/firewalls/" rel="noopener">S8.1</a> · <a href="https://documentation.ubuntu.com/server/how-to/security/obtain-tls-certificates/" rel="noopener">S8.2</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S9: Let's Encrypt Documentation, How It Works &amp; Challenge Types, <a href="https://letsencrypt.org/how-it-works/" rel="noopener">S9.1</a> · <a href="https://letsencrypt.org/docs/challenge-types/" rel="noopener">S9.2</a></td><td>How It Works: 2 Aug 2025; Challenge Types: 12 Feb 2026</td><td>8 Dec 2026</td></tr><tr><td>S10: Let's Encrypt Documentation, Profiles &amp; FAQ, <a href="https://letsencrypt.org/docs/profiles/" rel="noopener">S10.1</a> · <a href="https://letsencrypt.org/docs/faq/" rel="noopener">S10.2</a></td><td>Profiles: 4 Oct 2026; FAQ: 28 Apr 2025</td><td>8 Dec 2026</td></tr><tr><td>S11: Let's Encrypt Documentation, Rate Limits &amp; Staging Environment, <a href="https://letsencrypt.org/docs/rate-limits/" rel="noopener">S11.1</a> · <a href="https://letsencrypt.org/docs/staging-environment/" rel="noopener">S11.2</a></td><td>Rate Limits: 5 Aug 2026; Staging: 10 Apr 2026</td><td>8 Dec 2026</td></tr><tr><td>S12: RFC Editor, RFC 2606, RFC 5737, RFC 3849, <a href="https://www.rfc-editor.org/rfc/rfc2606" rel="noopener">S12.1</a> · <a href="https://www.rfc-editor.org/rfc/rfc5737" rel="noopener">S12.2</a> · <a href="https://www.rfc-editor.org/rfc/rfc3849" rel="noopener">S12.3</a></td><td>RFC 2606: Jun 1999; RFC 5737: Jan 2010; RFC 3849: Jul 2004</td><td>8 Dec 2026</td></tr><tr><td>S13: Ubuntu Changelogs (official), Package listing <code>caddy</code> (<code>universe</code>), <a href="https://changelogs.ubuntu.com/changelogs/pool/universe/c/caddy/" rel="noopener">S13</a></td><td>Latest 24.04 branch <code>caddy_2.6.2-6ubuntu0.24.04.3/</code> dated 21 Jul 2025</td><td>8 Dec 2026</td></tr><tr><td>S14: Ubuntu Changelogs (official), Package listing <code>nginx</code> (<code>main</code>), <a href="https://changelogs.ubuntu.com/changelogs/pool/main/n/nginx/" rel="noopener">S14</a></td><td>Latest 24.04 branch <code>nginx_1.24.0-2ubuntu7.21/</code> dated 20 Nov 2026</td><td>8 Dec 2026</td></tr><tr><td>S15: Ubuntu Changelogs (official), Package listing <code>python-certbot</code> (<code>universe</code>), <a href="https://changelogs.ubuntu.com/changelogs/pool/universe/p/python-certbot/" rel="noopener">S15</a></td><td>24.04 branch <code>python-certbot_2.9.0-1/</code> (15 Feb 2024); <code>2.9.0-1.1/</code> (24 Jul 2024)</td><td>8 Dec 2026</td></tr><tr><td>S16: EFF Certbot Instructions (Nginx on Linux/snap), <a href="https://certbot.eff.org/instructions?ws=nginx&amp;os=snap" rel="noopener">S16</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S17: Nginx Official Docs (<code>ngx_http_proxy_module</code>), <code>curl</code> Manpage, <code>getent(1)</code>, <a href="https://nginx.org/en/docs/http/ngx_http_proxy_module.html" rel="noopener">S17.1</a> · <a href="https://curl.se/docs/manpage.html" rel="noopener">S17.2</a> · <a href="https://man7.org/linux/man-pages/man1/getent.1.html" rel="noopener">S17.3</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr></tbody></table></div>
 <h2 id="en-s10">Frequently asked questions</h2>
 <div class="faq-list"><details class="faq-item"><summary>Why does this guide choose Caddy over Nginx and Certbot as the primary path?</summary><p>Caddy is friendlier for beginners on Ubuntu 24.04 because a reverse proxy takes just a few lines in the Caddyfile. It automatically obtains ACME certificates, redirects HTTP to HTTPS with status 308, and renews certificates in the background without installing Certbot or a separate timer. Nginx with Certbot remains a solid alternative.</p></details>
 <details class="faq-item"><summary>Why must port 80 stay open in UFW when the site already uses HTTPS on port 443?</summary><p>Port 80 remains necessary for two practical reasons. First, the Let's Encrypt HTTP-01 domain validation challenge only runs over port 80 during both issuance and renewal. Second, visitors who type a bare domain arrive on port 80 first, allowing Caddy to automatically redirect their request to HTTPS on port 443.</p></details>
@@ -557,8 +557,8 @@ the article.</code></pre>
 <h2 id="id-s1">0. Pastikan aplikasi A2 siap menerima proxy</h2>
 <p>Pastikan layanan dari A2 berjalan sebelum menambah proxy. Caddy menerima koneksi publik dan meneruskannya ke <code>127.0.0.1:3000</code>; aplikasi tidak perlu membuka port langsung ke internet.</p>
 
-<h3>0.1 — Cek backend dan jaringan</h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<h3>0.1 Cek backend dan jaringan</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code># Confirm the A2 app service is active and listening only on loopback 127.0.0.1:3000
 systemctl is-active app.service
 curl -fsS http://127.0.0.1:3000 | head -n 5
@@ -570,8 +570,8 @@ ip -br addr</code></pre>
 <h2 id="id-s2">1. Arahkan catatan DNS domain ke IP VPS</h2>
 <p>Otoritas sertifikat perlu menemukan server yang benar lewat DNS publik. Gunakan domain yang kamu kelola dan alamat publik VPS dari panel penyedia.</p>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tipe</th><th>Nama</th><th>Nilai contoh</th><th>Syarat</th></tr></thead><tbody><tr><td>A</td><td><code>example.com</code></td><td><code>203.0.113.10</code></td><td>Ganti dengan IPv4 VPS</td></tr><tr><td>AAAA</td><td><code>example.com</code></td><td><code>2001:db8::10</code></td><td>Opsional; IPv6 dan port publik harus bekerja</td></tr><tr><td>CNAME</td><td><code>www.example.com</code></td><td><code>example.com</code></td><td>Opsional; untuk redirect www</td></tr></tbody></table></div>
-<h3>1.1 — Periksa resolusi DNS</h3>
-<p class="where"><strong>Komputer lokal — terminal di komputermu, akun user biasa (bukan di VPS)</strong></p>
+<h3>1.1 Periksa resolusi DNS</h3>
+<p class="where"><strong>Komputer lokal: terminal di komputermu, akun user biasa (bukan di VPS)</strong></p>
 <pre><code># Check DNS resolution for example.com (replace with your real domain)
 getent ahosts example.com
 
@@ -582,8 +582,8 @@ dig +short AAAA example.com</code></pre>
 <p>Sertifikat wildcard memerlukan DNS-01 dan konfigurasi tambahan; jalur ini memakai nama domain spesifik.</p>
 <h2 id="id-s3">2. Buka port 80 dan 443 di firewall UFW</h2>
 <p>HTTP-01 memakai port <code>80</code>; HTTPS dan TLS-ALPN-01 memakai port <code>443</code>. Pertahankan akses SSH dari A1 dan buka kedua port ini, termasuk di firewall jaringan penyedia jika ada. Port <code>3000</code> tetap tertutup.</p>
-<h3>2.1 — Izinkan HTTP dan HTTPS</h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<h3>2.1 Izinkan HTTP dan HTTPS</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code># Allow HTTP (port 80) for ACME HTTP-01 validation and HTTP-to-HTTPS redirects
 sudo ufw allow 80/tcp
 
@@ -597,8 +597,8 @@ sudo ufw status verbose</code></pre>
 <p>UFW bukan satu-satunya lapisan jaringan: firewall penyedia, IPv6 yang salah, atau CDN dapat memengaruhi keterjangkauan dan validasi ACME, dan panduan ini untuk satu VPS, bukan desain multi-server atau load balancer.</p>
 <h2 id="id-s4">3. Pasang Caddy dari repositori stabil resmi</h2>
 <p>Caddy dipilih karena konfigurasi proxy ringkas dan pengelolaan HTTPS tersedia di dalam layanan. Panduan memakai repositori stabil resmi Caddy. Catatan paket Ubuntu 24.04 masih menunjukkan seri <code>2.6.2</code> per 21 Jul 2025 (S13); jangan menganggap paket bawaan sama dengan rilis stabil di repositori Caddy.</p>
-<h3>3.1 — Pasang paket dan cek layanan</h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<h3>3.1 Pasang paket dan cek layanan</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code># Install prerequisites for adding Caddy's official apt repository
 sudo apt update
 sudo apt install --yes debian-keyring debian-archive-keyring apt-transport-https curl
@@ -615,18 +615,18 @@ sudo apt install --yes caddy
 caddy version
 systemctl is-active caddy</code></pre>
 <p><strong>Tanda berhasil:</strong> Harapkan versi Caddy yang terpasang dan status <code>active</code>. Paket resmi menyiapkan akun <code>caddy</code> serta layanan systemd. Jika pemasangan atau startup gagal, baca error repositori atau layanan sebelum lanjut.</p>
-<h3>3.2 — Alternatif singkat: Nginx + Certbot</h3>
+<h3>3.2 Alternatif singkat: Nginx + Certbot</h3>
 <p>Jika tim sudah memakai Nginx, pertahankan jalur itu dengan konfigurasi proxy dan Certbot terpisah. Dokumentasi EFF serta Ubuntu menjelaskan pemasangan Certbot melalui snap, penerbitan untuk Nginx, timer pembaruan, dan pengujian dry-run (S8, S16). Pilih satu server untuk port publik; bagian ini bukan instruksi menjalankan keduanya sekaligus.</p>
 <h2 id="id-s5">4. Konfigurasi reverse proxy dan HTTPS otomatis</h2>
 <p>Tulis nama domain di Caddyfile agar HTTPS otomatis aktif. Caddy meneruskan header proxy standar ke aplikasi. Selesaikan DNS dan firewall sebelum meminta sertifikat.</p>
-<h3>4.1 — Cadangkan dan edit Caddyfile</h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<h3>4.1 Cadangkan dan edit Caddyfile</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code># Back up the default Caddyfile before replacing its contents
 sudo cp /etc/caddy/Caddyfile /etc/caddy/Caddyfile.bak
 sudo nano /etc/caddy/Caddyfile</code></pre>
 <p><strong>Tanda berhasil:</strong> Salinan <code>.bak</code> tersedia sebelum pengeditan. Jika berkas sudah berisi konfigurasi situs lain, tinjau terlebih dahulu agar tidak menimpanya tanpa sengaja.</p>
-<h3>4.2 — Isi konfigurasi utama</h3>
-<p class="where"><strong>Konfigurasi /etc/caddy/Caddyfile di VPS — bukan perintah shell</strong></p>
+<h3>4.2 Isi konfigurasi utama</h3>
+<p class="where"><strong>Konfigurasi /etc/caddy/Caddyfile di VPS, bukan perintah shell</strong></p>
 <pre><code># Global ACME contact email for certificate notices
 {
 	email you@example.com
@@ -637,15 +637,15 @@ example.com {
 	reverse_proxy 127.0.0.1:3000
 }</code></pre>
 <p><strong>Tanda berhasil:</strong> Ganti <code>example.com</code> dan <code>you@example.com</code> dengan domain serta email milikmu. Jangan memberi awalan <code>http://</code> pada nama situs karena itu mematikan HTTPS otomatis. Blok ini adalah konfigurasi, bukan perintah shell; keberhasilannya diperiksa saat validasi dan pengujian HTTPS.</p>
-<h3>4.3 — Tambahkan redirect www jika diperlukan</h3>
-<p class="where"><strong>Konfigurasi /etc/caddy/Caddyfile di VPS — bukan perintah shell</strong></p>
+<h3>4.3 Tambahkan redirect www jika diperlukan</h3>
+<p class="where"><strong>Konfigurasi /etc/caddy/Caddyfile di VPS, bukan perintah shell</strong></p>
 <pre><code># Optional: redirect www to the apex domain (enable only if www DNS record exists)
 www.example.com {
 	redir https://example.com{uri} permanent
 }</code></pre>
 <p><strong>Tanda berhasil:</strong> Tambahkan blok ini hanya jika DNS <code>www.example.com</code> sudah mengarah dengan benar. Ini redirect www ke domain utama; jangan menyamakan kode redirect eksplisit ini dengan redirect otomatis HTTP ke HTTPS.</p>
-<h3>4.4 — Validasi lalu muat ulang</h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<h3>4.4 Validasi lalu muat ulang</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code># Format and validate the Caddyfile before reloading the live service
 sudo caddy fmt --overwrite /etc/caddy/Caddyfile
 sudo caddy validate --config /etc/caddy/Caddyfile
@@ -658,8 +658,8 @@ sudo systemctl status caddy --no-pager</code></pre>
 <figure class="inline-fig"><img src="./2026-12-08-a4-isi-2-caddy-proxy-https-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Jalur bercahaya menghubungkan kapsul bergembok ke kubus aplikasi krem melalui gerbang hijau-krem." /></figure>
 <h2 id="id-s6">5. Verifikasi HTTPS dan kesiapan pembaruan otomatis</h2>
 <p>Uji dari komputer lokal agar koneksi melewati DNS dan pintu masuk publik. Pisahkan pemeriksaan redirect, respons aplikasi, kepercayaan sertifikat, dan kesiapan pembaruan.</p>
-<h3>5.1 — Uji redirect dan respons aplikasi</h3>
-<p class="where"><strong>Komputer lokal — terminal di komputermu, akun user biasa (bukan di VPS)</strong></p>
+<h3>5.1 Uji redirect dan respons aplikasi</h3>
+<p class="where"><strong>Komputer lokal: terminal di komputermu, akun user biasa (bukan di VPS)</strong></p>
 <pre><code># Confirm HTTP (port 80) redirects automatically to HTTPS (308 Permanent Redirect)
 curl -I http://example.com
 
@@ -670,13 +670,13 @@ curl -I https://example.com
 curl -fsSL http://example.com | head -n 5</code></pre>
 <p><strong>Tanda berhasil:</strong> HTTP harus beralih ke HTTPS dengan <code>308</code> dan header <code>Location</code>. GET terakhir harus mengembalikan JSON aplikasi. Catatan kesinambungan A2: contoh Python hanya mengimplementasikan GET; pemeriksaan HEAD lewat <code>curl -I</code> pada HTTPS dapat membalas <code>501</code>, bukan <code>200</code>, meskipun proxy bekerja. Gunakan hasil GET untuk memeriksa aplikasi. Jika muncul <code>502</code>, periksa backend lokal dan portnya.</p>
 <p>HTTPS tidak mengubah contoh <code>http.server</code> dari A2 menjadi server aplikasi produksi, dan kesiapan perpanjangan tidak membuktikan perpanjangan sudah terjadi; profil sertifikat, jadwal, dan batas laju cepat berubah, jadi cek sumber resmi.</p>
-<h3>5.2 — Periksa sertifikat TLS</h3>
-<p class="where"><strong>Komputer lokal — terminal di komputermu, akun user biasa (bukan di VPS)</strong></p>
+<h3>5.2 Periksa sertifikat TLS</h3>
+<p class="where"><strong>Komputer lokal: terminal di komputermu, akun user biasa (bukan di VPS)</strong></p>
 <pre><code># Inspect TLS version, certificate issuer, validity window, and trust verification
 curl -Iv https://example.com 2&gt;&amp;1 | grep -E "SSL connection using|subject:|start date:|expire date:|issuer:|SSL certificate verify"</code></pre>
 <p><strong>Tanda berhasil:</strong> Periksa versi TLS, penerbit publik, masa berlaku, dan verifikasi kepercayaan tanpa <code>-k</code>. Bentuk keluaran bergantung pada build curl/TLS; baris grep kosong bukan bukti sertifikat gagal atau berhasil. Profil sertifikat dapat berbeda, jadi baca tanggal sebenarnya.</p>
-<h3>5.3 — Periksa log dan penyimpanan persisten</h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<h3>5.3 Periksa log dan penyimpanan persisten</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code># Confirm Caddy starts automatically on reboot and review recent ACME logs
 systemctl is-enabled caddy
 sudo journalctl -u caddy -n 40 --no-pager
@@ -703,7 +703,7 @@ sudo ls -la /var/lib/caddy/.local/share/caddy/certificates/</code></pre>
 <div class="pm-toggle" role="group" aria-label="Versi prompt" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Siap pakai</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Isi sendiri</button></div>
 <div data-pm-panel="ready">
 <p>Tanpa mengisi apa pun: salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu. Blok ini memakai nilai bawaan (mode Pandu, pemula, tanpa pengalihan www; agent memeriksa IP lewat perintah baca-saja dan menanyakan domain kepadamu). Setelah menempel, berikan teks artikelnya ke agent. Baca setiap perintah sebelum menyetujuinya. Ingin mengatur lingkunganmu sendiri? Pilih “Isi sendiri”.</p>
-<p class="where"><strong>Agent AI — tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<p class="where"><strong>Agent AI: tempel sebagai pesan pertama; bukan perintah shell</strong></p>
 <pre><code>Halo! Tolong bantu saya menerapkan artikel ini di server saya sendiri:
 "Hubungkan Domain dan Aktifkan HTTPS di VPS".
 Artikel memakai Ubuntu 24.04 LTS sebagai contoh. Lingkungan saya bisa
@@ -824,7 +824,7 @@ cek manual, plus daftar singkat semua tempat kamu menyesuaikan artikel.</code></
 <p>Ganti setiap <code>[ISI: ...]</code> dengan nilaimu sendiri, lalu salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu. Isian yang kamu kosongkan atau jawab “tidak tahu” akan diperiksa agent lewat perintah baca-saja. Setelah menempel, berikan teks artikelnya ke agent. Baca setiap perintah sebelum menyetujuinya.</p>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Isian</th><th>Contoh</th><th>Boleh kosong?</th></tr></thead><tbody><tr><td>OS dan versi</td><td>Ubuntu 24.04 / Debian 12 / tidak tahu</td><td>Boleh, agent memeriksa lewat perintah baca-saja</td></tr><tr><td>User sudo</td><td><code>ubuntu</code></td><td>Boleh, agent memeriksa</td></tr><tr><td>Nama domain (bukan rahasia)</td><td><code>example.com</code></td><td>Tidak, agent membutuhkannya di tahap 1, 4, dan 5</td></tr><tr><td>Pengalihan www</td><td>ya / tidak</td><td>Boleh, kosong berarti tidak</td></tr><tr><td>IPv4 publik VPS</td><td><code>203.0.113.10</code> (contoh)</td><td>Boleh, agent memeriksa</td></tr><tr><td>IPv6 dipakai</td><td>ya / tidak / tidak tahu</td><td>Boleh, kosong berarti tidak</td></tr><tr><td>Penyedia DNS</td><td>Cloudflare / panel registrar / lainnya</td><td>Boleh</td></tr><tr><td>Firewall jaringan penyedia</td><td>ada / tidak ada / tidak tahu</td><td>Boleh</td></tr><tr><td>Snapshot atau backup sudah ada</td><td>ya / tidak / tidak tahu</td><td>Boleh, agent tetap bertanya sebelum mengubah apa pun</td></tr><tr><td>Akses konsol web penyedia</td><td>ya / tidak / tidak tahu</td><td>Boleh</td></tr><tr><td>Pengalaman saya</td><td>pemula / menengah / mahir</td><td>Boleh, kosong berarti pemula</td></tr><tr><td>MODE</td><td>Ketat / Pandu / Cepat</td><td>Boleh, kosong berarti Pandu</td></tr></tbody></table></div>
 <p>Jangan isi password, token, atau key di isian mana pun.</p>
-<p class="where"><strong>Agent AI — tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<p class="where"><strong>Agent AI: tempel sebagai pesan pertama; bukan perintah shell</strong></p>
 <pre><code>Halo! Tolong bantu saya menerapkan artikel ini di server saya sendiri:
 "Hubungkan Domain dan Aktifkan HTTPS di VPS".
 Artikel memakai Ubuntu 24.04 LTS sebagai contoh. Lingkungan saya bisa
@@ -946,7 +946,7 @@ cek manual, plus daftar singkat semua tempat kamu menyesuaikan artikel.</code></
 <p><strong>Tanda berhasil:</strong> Agent memulai dengan meringkas lingkungan dan mode kamu, memeriksa server lewat perintah baca-saja, memberi label pada setiap penyesuaian dari artikel, dan meminta konfirmasi khusus sebelum setiap langkah yang mengubah sistem. Jika hasil berbeda atau ada error, agent menjalankan pemeriksaan baca-saja, mengusulkan perbaikan, dan menunggu konfirmasi kamu. Hasil diperiksa tanpa menampilkan secret.</p>
 <h2 id="id-s9">Sumber dan tanggal tinjauan</h2>
 
-<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Sumber</th><th>Tanggal terbit/pembaruan</th><th>Tanggal pemeriksaan</th></tr></thead><tbody><tr><td>S1 — Caddy Documentation — Install (Debian, Ubuntu, Raspbian) — <a href="https://caddyserver.com/docs/install" rel="noopener">S1</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S2 — Caddy Documentation — Automatic HTTPS — <a href="https://caddyserver.com/docs/automatic-https" rel="noopener">S2</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S3 — Caddy Documentation — Reverse proxy quick-start — <a href="https://caddyserver.com/docs/quick-starts/reverse-proxy" rel="noopener">S3</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S4 — Caddy Documentation — Keep Caddy Running (Linux Service) — <a href="https://caddyserver.com/docs/running" rel="noopener">S4</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S5 — Caddy Documentation — Global options (<code>email</code>, <code>acme_ca</code>, <code>renewal_window_ratio</code>) — <a href="https://caddyserver.com/docs/caddyfile/options" rel="noopener">S5</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S6 — Caddy Documentation — <code>reverse_proxy</code> directive &amp; Command Line (<code>caddy validate</code>, <code>caddy fmt</code>) — <a href="https://caddyserver.com/docs/caddyfile/directives/reverse_proxy" rel="noopener">S6.1</a> · <a href="https://caddyserver.com/docs/command-line" rel="noopener">S6.2</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S7 — Caddy Documentation — <code>redir</code> directive &amp; Caddyfile Concepts — <a href="https://caddyserver.com/docs/caddyfile/directives/redir" rel="noopener">S7.1</a> · <a href="https://caddyserver.com/docs/caddyfile/concepts" rel="noopener">S7.2</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S8 — Ubuntu Server Documentation — Firewall (UFW) &amp; Obtain TLS certificates — <a href="https://documentation.ubuntu.com/server/how-to/security/firewalls/" rel="noopener">S8.1</a> · <a href="https://documentation.ubuntu.com/server/how-to/security/obtain-tls-certificates/" rel="noopener">S8.2</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S9 — Let's Encrypt Documentation — How It Works &amp; Challenge Types — <a href="https://letsencrypt.org/how-it-works/" rel="noopener">S9.1</a> · <a href="https://letsencrypt.org/docs/challenge-types/" rel="noopener">S9.2</a></td><td>How It Works: 2 Agt 2025; Challenge Types: 12 Feb 2026</td><td>8 Des 2026</td></tr><tr><td>S10 — Let's Encrypt Documentation — Profiles &amp; FAQ — <a href="https://letsencrypt.org/docs/profiles/" rel="noopener">S10.1</a> · <a href="https://letsencrypt.org/docs/faq/" rel="noopener">S10.2</a></td><td>Profiles: 4 Okt 2026; FAQ: 28 Apr 2025</td><td>8 Des 2026</td></tr><tr><td>S11 — Let's Encrypt Documentation — Rate Limits &amp; Staging Environment — <a href="https://letsencrypt.org/docs/rate-limits/" rel="noopener">S11.1</a> · <a href="https://letsencrypt.org/docs/staging-environment/" rel="noopener">S11.2</a></td><td>Rate Limits: 5 Agt 2026; Staging: 10 Apr 2026</td><td>8 Des 2026</td></tr><tr><td>S12 — RFC Editor — RFC 2606, RFC 5737, RFC 3849 — <a href="https://www.rfc-editor.org/rfc/rfc2606" rel="noopener">S12.1</a> · <a href="https://www.rfc-editor.org/rfc/rfc5737" rel="noopener">S12.2</a> · <a href="https://www.rfc-editor.org/rfc/rfc3849" rel="noopener">S12.3</a></td><td>RFC 2606: Jun 1999; RFC 5737: Jan 2010; RFC 3849: Jul 2004</td><td>8 Des 2026</td></tr><tr><td>S13 — Ubuntu Changelogs (resmi) — Daftar paket <code>caddy</code> (<code>universe</code>) — <a href="https://changelogs.ubuntu.com/changelogs/pool/universe/c/caddy/" rel="noopener">S13</a></td><td>Cabang 24.04 terakhir <code>caddy_2.6.2-6ubuntu0.24.04.3/</code> bertanggal 21 Jul 2025</td><td>8 Des 2026</td></tr><tr><td>S14 — Ubuntu Changelogs (resmi) — Daftar paket <code>nginx</code> (<code>main</code>) — <a href="https://changelogs.ubuntu.com/changelogs/pool/main/n/nginx/" rel="noopener">S14</a></td><td>Cabang 24.04 terakhir <code>nginx_1.24.0-2ubuntu7.21/</code> bertanggal 20 Nov 2026</td><td>8 Des 2026</td></tr><tr><td>S15 — Ubuntu Changelogs (resmi) — Daftar paket <code>python-certbot</code> (<code>universe</code>) — <a href="https://changelogs.ubuntu.com/changelogs/pool/universe/p/python-certbot/" rel="noopener">S15</a></td><td>Cabang 24.04 <code>python-certbot_2.9.0-1/</code> (15 Feb 2024) &amp; <code>2.9.0-1.1/</code> (24 Jul 2024)</td><td>8 Des 2026</td></tr><tr><td>S16 — EFF Certbot Instructions (Nginx on Linux/snap) — <a href="https://certbot.eff.org/instructions?ws=nginx&amp;os=snap" rel="noopener">S16</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S17 — Nginx Official Docs (<code>ngx_http_proxy_module</code>), <code>curl</code> Manpage, <code>getent(1)</code> — <a href="https://nginx.org/en/docs/http/ngx_http_proxy_module.html" rel="noopener">S17.1</a> · <a href="https://curl.se/docs/manpage.html" rel="noopener">S17.2</a> · <a href="https://man7.org/linux/man-pages/man1/getent.1.html" rel="noopener">S17.3</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Sumber</th><th>Tanggal terbit/pembaruan</th><th>Tanggal pemeriksaan</th></tr></thead><tbody><tr><td>S1: Caddy Documentation, Install (Debian, Ubuntu, Raspbian), <a href="https://caddyserver.com/docs/install" rel="noopener">S1</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S2: Caddy Documentation, Automatic HTTPS, <a href="https://caddyserver.com/docs/automatic-https" rel="noopener">S2</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S3: Caddy Documentation, Reverse proxy quick-start, <a href="https://caddyserver.com/docs/quick-starts/reverse-proxy" rel="noopener">S3</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S4: Caddy Documentation, Keep Caddy Running (Linux Service), <a href="https://caddyserver.com/docs/running" rel="noopener">S4</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S5: Caddy Documentation, Global options (<code>email</code>, <code>acme_ca</code>, <code>renewal_window_ratio</code>), <a href="https://caddyserver.com/docs/caddyfile/options" rel="noopener">S5</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S6: Caddy Documentation, <code>reverse_proxy</code> directive &amp; Command Line (<code>caddy validate</code>, <code>caddy fmt</code>), <a href="https://caddyserver.com/docs/caddyfile/directives/reverse_proxy" rel="noopener">S6.1</a> · <a href="https://caddyserver.com/docs/command-line" rel="noopener">S6.2</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S7: Caddy Documentation, <code>redir</code> directive &amp; Caddyfile Concepts, <a href="https://caddyserver.com/docs/caddyfile/directives/redir" rel="noopener">S7.1</a> · <a href="https://caddyserver.com/docs/caddyfile/concepts" rel="noopener">S7.2</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S8: Ubuntu Server Documentation, Firewall (UFW) &amp; Obtain TLS certificates, <a href="https://documentation.ubuntu.com/server/how-to/security/firewalls/" rel="noopener">S8.1</a> · <a href="https://documentation.ubuntu.com/server/how-to/security/obtain-tls-certificates/" rel="noopener">S8.2</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S9: Let's Encrypt Documentation, How It Works &amp; Challenge Types, <a href="https://letsencrypt.org/how-it-works/" rel="noopener">S9.1</a> · <a href="https://letsencrypt.org/docs/challenge-types/" rel="noopener">S9.2</a></td><td>How It Works: 2 Agt 2025; Challenge Types: 12 Feb 2026</td><td>8 Des 2026</td></tr><tr><td>S10: Let's Encrypt Documentation, Profiles &amp; FAQ, <a href="https://letsencrypt.org/docs/profiles/" rel="noopener">S10.1</a> · <a href="https://letsencrypt.org/docs/faq/" rel="noopener">S10.2</a></td><td>Profiles: 4 Okt 2026; FAQ: 28 Apr 2025</td><td>8 Des 2026</td></tr><tr><td>S11: Let's Encrypt Documentation, Rate Limits &amp; Staging Environment, <a href="https://letsencrypt.org/docs/rate-limits/" rel="noopener">S11.1</a> · <a href="https://letsencrypt.org/docs/staging-environment/" rel="noopener">S11.2</a></td><td>Rate Limits: 5 Agt 2026; Staging: 10 Apr 2026</td><td>8 Des 2026</td></tr><tr><td>S12: RFC Editor, RFC 2606, RFC 5737, RFC 3849, <a href="https://www.rfc-editor.org/rfc/rfc2606" rel="noopener">S12.1</a> · <a href="https://www.rfc-editor.org/rfc/rfc5737" rel="noopener">S12.2</a> · <a href="https://www.rfc-editor.org/rfc/rfc3849" rel="noopener">S12.3</a></td><td>RFC 2606: Jun 1999; RFC 5737: Jan 2010; RFC 3849: Jul 2004</td><td>8 Des 2026</td></tr><tr><td>S13: Ubuntu Changelogs (resmi), Daftar paket <code>caddy</code> (<code>universe</code>), <a href="https://changelogs.ubuntu.com/changelogs/pool/universe/c/caddy/" rel="noopener">S13</a></td><td>Cabang 24.04 terakhir <code>caddy_2.6.2-6ubuntu0.24.04.3/</code> bertanggal 21 Jul 2025</td><td>8 Des 2026</td></tr><tr><td>S14: Ubuntu Changelogs (resmi), Daftar paket <code>nginx</code> (<code>main</code>), <a href="https://changelogs.ubuntu.com/changelogs/pool/main/n/nginx/" rel="noopener">S14</a></td><td>Cabang 24.04 terakhir <code>nginx_1.24.0-2ubuntu7.21/</code> bertanggal 20 Nov 2026</td><td>8 Des 2026</td></tr><tr><td>S15: Ubuntu Changelogs (resmi), Daftar paket <code>python-certbot</code> (<code>universe</code>), <a href="https://changelogs.ubuntu.com/changelogs/pool/universe/p/python-certbot/" rel="noopener">S15</a></td><td>Cabang 24.04 <code>python-certbot_2.9.0-1/</code> (15 Feb 2024) &amp; <code>2.9.0-1.1/</code> (24 Jul 2024)</td><td>8 Des 2026</td></tr><tr><td>S16: EFF Certbot Instructions (Nginx on Linux/snap), <a href="https://certbot.eff.org/instructions?ws=nginx&amp;os=snap" rel="noopener">S16</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S17: Nginx Official Docs (<code>ngx_http_proxy_module</code>), <code>curl</code> Manpage, <code>getent(1)</code>, <a href="https://nginx.org/en/docs/http/ngx_http_proxy_module.html" rel="noopener">S17.1</a> · <a href="https://curl.se/docs/manpage.html" rel="noopener">S17.2</a> · <a href="https://man7.org/linux/man-pages/man1/getent.1.html" rel="noopener">S17.3</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr></tbody></table></div>
 <h2 id="id-s10">Tanya jawab</h2>
 <div class="faq-list"><details class="faq-item"><summary>Mengapa panduan ini memilih Caddy sebagai jalur utama dibanding Nginx dan Certbot?</summary><p>Caddy lebih ramah pemula di Ubuntu 24.04 karena konfigurasi reverse proxy cukup beberapa baris di Caddyfile. Caddy otomatis menerbitkan sertifikat ACME, mengalihkan HTTP ke HTTPS dengan kode 308, dan memperbarui sertifikat di latar belakang tanpa memasang Certbot atau timer terpisah. Nginx dan Certbot tetap cocok sebagai alternatif jika tim sudah terbiasa.</p></details>
 <details class="faq-item"><summary>Mengapa port 80 harus tetap dibuka di UFW jika situs sudah memakai HTTPS di port 443?</summary><p>Port 80 tetap diperlukan untuk dua hal penting. Pertama, tantangan validasi domain HTTP-01 dari Let's Encrypt hanya berjalan melalui port 80 saat penerbitan maupun pembaruan sertifikat. Kedua, pengunjung yang mengetik alamat tanpa https tetap mendarat di port 80 terlebih dahulu agar Caddy dapat mengalihkan mereka otomatis ke HTTPS di port 443.</p></details>
