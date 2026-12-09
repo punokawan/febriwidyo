@@ -153,7 +153,7 @@ sudo systemd-creds has-tpm2 || true</code></pre>
 *.pem</code></pre>
 <p><strong>Success check:</strong> Save these patterns in <code>.gitignore</code>. The exception allows a placeholder-only <code>.env.example</code> to be tracked. Check the result in the next step.</p>
 <h3>1.2 — Create the example and check Git</h3>
-<p class="where"><strong>Laptop — your local account (inside your Git repository)</strong></p>
+<p class="where"><strong>Laptop — your own terminal, regular user account, inside your project’s Git folder</strong></p>
 <pre><code>printf 'API_KEY=REPLACE_WITH_YOUR_KEY\n' &gt; .env.example
 git check-ignore -v .env
 git status --short</code></pre>
@@ -218,15 +218,13 @@ def read_secret(name: str) -&gt; str:
 <h2 id="en-s5">4. Regular rotation, leaked-key response, and spending caps</h2>
 <p>Secure storage still needs a replacement procedure and an incident response plan. Distinguish routine rotation, when the old key is still trusted, from emergency revocation after exposure.</p>
 <h3>4.1 — Routine rotation</h3>
-<p class="where"><strong>Provider dashboard — API administrator; VPS — as sudo user (username)</strong></p>
-<ol><li>Create a new least-privilege key; keep the old key active during the transition.</li><li>Update the secret file or encrypt the replacement using your chosen option.</li><li>Restart the service so the process reads the new value.</li><li>Test an application operation that uses the replacement key.</li><li>Revoke the old key after confirming success.</li></ol>
+<ol><li><strong>API provider dashboard — your account that owns the key:</strong> create a new least-privilege key; keep the old key active during the transition.</li><li><strong>VPS — as sudo user (username):</strong> update the secret file or encrypt the replacement using your chosen option.</li><li><strong>VPS — as sudo user (username):</strong> restart the service so the process reads the new value.</li><li><strong>VPS — as sudo user (username):</strong> test an application operation that uses the replacement key.</li><li><strong>API provider dashboard — your account that owns the key:</strong> revoke the old key after confirming success.</li></ol>
 <p><strong>Success check:</strong> the app uses the new key and the old one is revoked. Phased rotation reduces authentication disruption; restarting a single process does not guarantee zero downtime.</p>
 <h3>4.2 — If a key leaks</h3>
-<p class="where"><strong>Provider dashboard — API administrator; VPS and repository — their respective administrators</strong></p>
-<ol><li>Revoke the exposed key immediately, before cleaning files or commits.</li><li>Create a least-privilege replacement, install it, and restart the service.</li><li>Remove values from configuration, logs, and Git. If history must be rewritten, coordinate changed commit links and collaborator synchronization.</li><li>Audit provider usage logs for the exposure window.</li></ol>
+<ol><li><strong>API provider dashboard — your account that owns the key:</strong> revoke the exposed key immediately, before cleaning files or commits.</li><li><strong>API provider dashboard — your account that owns the key:</strong> create a least-privilege replacement.</li><li><strong>VPS — as sudo user (username):</strong> install the replacement and restart the service.</li><li><strong>VPS — as sudo user (username):</strong> remove values from configuration and logs.</li><li><strong>Git repository — your account with write access:</strong> remove values from Git. If history must be rewritten, coordinate changed commit links and collaborator synchronization.</li><li><strong>API provider dashboard — your account that owns the key:</strong> audit provider usage logs for the exposure window.</li></ol>
 <p><strong>Success check:</strong> the old key is invalid, the replacement works, and suspicious usage has been reviewed. Deleting the key in a new commit leaves earlier values in history.</p>
 <h3>4.3 — Limit usage impact</h3>
-<p class="where"><strong>Provider dashboard — API/cloud administrator</strong></p>
+<p class="where"><strong>API provider dashboard — your own account that owns the key</strong></p>
 <p>Enable spending controls that the provider actually supports, usage alerts, and least-privilege scopes. Separate production keys from laptop experiments and test environments. Check whether a setting is a hard limit or only a notification; a notification alone does not stop usage.</p>
 <p><strong>Success check:</strong> you understand the available controls and have a documented revocation procedure. Check provider availability and rules; this guide does not promise every provider offers a hard cap.</p>
 <figure class="inline-fig"><img src="../2026-12-08-a3-isi-2-rotasi-cabut-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A green key points into an open vault, while the old amber key sits in a separate tray beside a usage-limit gauge." /></figure>
@@ -251,7 +249,7 @@ systemctl show -p EnvironmentFiles -p LoadCredentialEncrypted app.service</code>
 sudo journalctl -u app.service -n 30 --no-pager</code></pre>
 <p><strong>Success check:</strong> For option 1, expect <code>SAFE: direct read denied</code> after confirming the file exists in step 5.1. The same message can appear if the file is missing. Review logs locally before sharing them. If a key appears, follow the incident response in step 4.</p>
 <h3>5.3 — Check tracked filenames in Git</h3>
-<p class="where"><strong>Laptop — your local account (inside your Git repository)</strong></p>
+<p class="where"><strong>Laptop — your own terminal, regular user account, inside your project’s Git folder</strong></p>
 <pre><code>git ls-files | grep -E '(^|/)\.env($|\.)|\.cred$|\.key$|\.pem$' | grep -v '\.env\.example$' || echo "SAFE: no secret files tracked by Git"</code></pre>
 <p><strong>Success check:</strong> Expect <code>SAFE: no secret files tracked by Git</code>. Investigate any listed files and revoke exposed keys before cleaning Git. This check only matches filenames; a clean result does not prove source contents or history contain no secrets. Secret scanning adds another layer.</p>
 <figure class="inline-fig"><img src="../2026-12-08-a3-isi-3-cek-kebersihan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Three green check badges mark a repository branch icon, a padlocked file, and a log scroll." /></figure>
@@ -587,7 +585,7 @@ sudo systemd-creds has-tpm2 || true</code></pre>
 *.pem</code></pre>
 <p><strong>Tanda berhasil:</strong> Simpan pola ini di <code>.gitignore</code>. <code>.env.example</code> dikecualikan agar contoh tanpa nilai asli tetap bisa dilacak. Periksa hasilnya di langkah berikutnya.</p>
 <h3>1.2 — Buat contoh dan periksa Git</h3>
-<p class="where"><strong>Laptop — akun lokal kamu (di folder repositori Git)</strong></p>
+<p class="where"><strong>Laptop — terminal di laptopmu, akun user biasa, di dalam folder Git proyekmu</strong></p>
 <pre><code>printf 'API_KEY=REPLACE_WITH_YOUR_KEY\n' &gt; .env.example
 git check-ignore -v .env
 git status --short</code></pre>
@@ -652,15 +650,13 @@ def read_secret(name: str) -&gt; str:
 <h2 id="id-s5">4. Rotasi berkala, respons kunci bocor, dan batas belanja</h2>
 <p>Secret yang disimpan rapi tetap membutuhkan prosedur pergantian dan respons insiden. Bedakan rotasi rutin, ketika kunci lama belum bocor, dari pencabutan darurat ketika kunci sudah terpapar.</p>
 <h3>4.1 — Rotasi rutin</h3>
-<p class="where"><strong>Dashboard penyedia — akun pengelola API; VPS — sebagai user sudo (username)</strong></p>
-<ol><li>Buat kunci baru dengan izin minimal; biarkan kunci lama aktif selama transisi.</li><li>Perbarui berkas secret atau enkripsi kunci baru sesuai opsi yang kamu pakai.</li><li>Restart layanan agar proses membaca nilai baru.</li><li>Uji operasi aplikasi yang memakai kunci baru.</li><li>Cabut kunci lama setelah hasilnya benar.</li></ol>
+<ol><li><strong>Dashboard penyedia API — akunmu yang memiliki kunci:</strong> buat kunci baru dengan izin minimal; biarkan kunci lama aktif selama transisi.</li><li><strong>VPS — sebagai user sudo (username):</strong> perbarui berkas secret atau enkripsi kunci baru sesuai opsi yang kamu pakai.</li><li><strong>VPS — sebagai user sudo (username):</strong> restart layanan agar proses membaca nilai baru.</li><li><strong>VPS — sebagai user sudo (username):</strong> uji operasi aplikasi yang memakai kunci baru.</li><li><strong>Dashboard penyedia API — akunmu yang memiliki kunci:</strong> cabut kunci lama setelah hasilnya benar.</li></ol>
 <p><strong>Tanda berhasil:</strong> aplikasi memakai kunci baru dan kunci lama sudah dicabut. Rotasi bertahap mengurangi gangguan autentikasi; restart satu proses tidak menjamin layanan tanpa downtime.</p>
 <h3>4.2 — Jika kunci bocor</h3>
-<p class="where"><strong>Dashboard penyedia — akun pengelola API; VPS dan repositori — akun pengelola masing-masing</strong></p>
-<ol><li>Cabut kunci yang bocor segera, sebelum membersihkan file atau commit.</li><li>Buat pengganti berizin minimal, pasang, lalu restart layanan.</li><li>Bersihkan nilai dari konfigurasi, log, dan Git. Jika perlu menulis ulang riwayat, koordinasikan perubahan tautan commit dan sinkronisasi rekan kerja.</li><li>Audit log pemakaian penyedia selama jendela kebocoran.</li></ol>
+<ol><li><strong>Dashboard penyedia API — akunmu yang memiliki kunci:</strong> cabut kunci yang bocor segera, sebelum membersihkan file atau commit.</li><li><strong>Dashboard penyedia API — akunmu yang memiliki kunci:</strong> buat pengganti berizin minimal.</li><li><strong>VPS — sebagai user sudo (username):</strong> pasang pengganti, lalu restart layanan.</li><li><strong>VPS — sebagai user sudo (username):</strong> bersihkan nilai dari konfigurasi dan log.</li><li><strong>Repositori Git — akunmu yang punya hak tulis:</strong> bersihkan nilai dari Git. Jika perlu menulis ulang riwayat, koordinasikan perubahan tautan commit dan sinkronisasi rekan kerja.</li><li><strong>Dashboard penyedia API — akunmu yang memiliki kunci:</strong> audit log pemakaian penyedia selama jendela kebocoran.</li></ol>
 <p><strong>Tanda berhasil:</strong> kunci lama tidak berlaku, pengganti bekerja, dan pemakaian mencurigakan sudah ditinjau. Commit baru yang menghapus kunci tidak menghapus nilai di riwayat.</p>
 <h3>4.3 — Batasi dampak pemakaian</h3>
-<p class="where"><strong>Dashboard penyedia — akun pengelola API/cloud</strong></p>
+<p class="where"><strong>Dashboard penyedia API — akunmu sendiri yang memiliki kunci</strong></p>
 <p>Aktifkan batas belanja yang benar-benar didukung, notifikasi pemakaian, dan izin minimal. Pisahkan kunci produksi dari eksperimen laptop dan lingkungan uji. Periksa apakah pengaturan merupakan batas keras atau hanya notifikasi; notifikasi sendiri tidak menghentikan pemakaian.</p>
 <p><strong>Tanda berhasil:</strong> kamu memahami perilaku pengendalian yang tersedia dan menyimpan prosedur pencabutan. Ketersediaan serta aturan penyedia perlu dicek; naskah ini tidak menjanjikan semua penyedia menawarkan batas keras.</p>
 <figure class="inline-fig"><img src="../2026-12-08-a3-isi-2-rotasi-cabut-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Kunci hijau mengarah ke brankas terbuka, sementara kunci lama berwarna amber berada di wadah terpisah di samping pengukur batas pemakaian." /></figure>
@@ -685,7 +681,7 @@ systemctl show -p EnvironmentFiles -p LoadCredentialEncrypted app.service</code>
 sudo journalctl -u app.service -n 30 --no-pager</code></pre>
 <p><strong>Tanda berhasil:</strong> Untuk opsi 1, harapkan <code>AMAN: akses baca langsung ditolak</code> setelah memastikan berkas ada di langkah 5.1. Pesan itu juga bisa muncul jika berkas tidak ada. Periksa log secara lokal; jangan bagikan log sebelum memastikan nilainya bersih dari secret. Jika ada kunci tercetak, ikuti respons insiden di langkah 4.</p>
 <h3>5.3 — Periksa nama berkas yang dilacak Git</h3>
-<p class="where"><strong>Laptop — akun lokal kamu (di folder repositori Git)</strong></p>
+<p class="where"><strong>Laptop — terminal di laptopmu, akun user biasa, di dalam folder Git proyekmu</strong></p>
 <pre><code>git ls-files | grep -E '(^|/)\.env($|\.)|\.cred$|\.key$|\.pem$' | grep -v '\.env\.example$' || echo "AMAN: tidak ada berkas secret terlacak Git"</code></pre>
 <p><strong>Tanda berhasil:</strong> Harapkan <code>AMAN: tidak ada berkas secret terlacak Git</code>. Jika nama berkas muncul, selidiki dan cabut kunci yang terpapar sebelum membersihkan Git. Pemeriksaan ini hanya mencari pola nama berkas; hasil bersih tidak membuktikan isi kode atau riwayat bebas secret. Secret scanning menjadi lapisan tambahan.</p>
 <figure class="inline-fig"><img src="../2026-12-08-a3-isi-3-cek-kebersihan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Tiga lencana centang hijau menandai ikon cabang repositori, berkas bergembok, dan gulungan log." /></figure>
