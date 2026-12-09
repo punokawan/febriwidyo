@@ -155,23 +155,23 @@ ul.fwc-list,ol.fwc-list{list-style:none;padding-left:0}
     <p>With your Ubuntu 24.04 VPS secured through A1, you can run an app as a background service. You will use a small web app on <code>127.0.0.1:3000</code>, a non-sudo account, central logs, and a simple update and rollback flow.</p>
 <h2 id="en-s1">0. Verify your A1 VPS setup and runtime</h2>
 <p>Before you create a service, sign in as the sudo user <code>username</code> from A1. Ubuntu 24.04 LTS ships with systemd 255.4 and Python 3.12; check what your VPS actually has. This guide was written on 8 Dec 2026 on a fresh Ubuntu 24.04.4 LTS VPS (systemd 255.4, Python 3.12.3, default <code>ubuntu</code> sudo account); other distributions or versions and production use have not been tried.</p>
-<h3>0.1 — Check your account and runtime</h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h3>0.1 Check your account and runtime</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code>whoami &amp;&amp; systemctl --version | head -n 1 &amp;&amp; python3 --version
 grep PRETTY_NAME /etc/os-release</code></pre>
 <p><strong>Success check:</strong> Expect <code>username</code>, <code>systemd 255 (255.4-...)</code>, and <code>Python 3.12.x</code>. The last command should print <code>PRETTY_NAME="Ubuntu 24.04.4 LTS"</code> on Ubuntu 24.04.4 LTS (yours may show another 24.04.x). If you see <code>root</code>, sign out and reconnect as <code>username</code> using A1.</p>
 <h2 id="en-s2">1. Create a non-sudo service user and <code>/opt/app</code> folder</h2>
 <p>Give the application its own system account without sudo rights or an interactive login shell. A1 step 9 already uses the same <code>app</code> account and <code>/opt/app</code> folder, which keeps the example neutral for a web app or API. If you created it there, step 1.1 will report that <code>app</code> already exists; continue to the check in 1.2. The same separation can support an AI bot or agent later in A7.</p>
-<h3>1.1 — Create the service account</h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h3>1.1 Create the service account</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code>sudo useradd --system --no-create-home --shell /usr/sbin/nologin app</code></pre>
 <p><strong>Success check:</strong> The command should finish without an error. If <code>app</code> already exists, inspect it in the next step before continuing.</p>
-<h3>1.2 — Inspect the account</h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h3>1.2 Inspect the account</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code>id app &amp;&amp; getent passwd app</code></pre>
 <p><strong>Success check:</strong> Expect a system UID in the <code>100–999</code> range, no <code>sudo</code> group, and <code>/usr/sbin/nologin</code> at the end of the passwd entry. If these differ, resolve the existing account configuration before continuing.</p>
-<h3>1.3 — Create release and data folders</h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h3>1.3 Create release and data folders</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code>sudo mkdir -p /opt/app/releases/v1 /opt/app/data
 sudo chown root:app /opt/app /opt/app/releases /opt/app/releases/v1
 sudo chmod 750 /opt/app /opt/app/releases /opt/app/releases/v1
@@ -181,8 +181,8 @@ sudo chmod 750 /opt/app/data</code></pre>
 <figure class="inline-fig"><img src="./2026-12-08-a2-isi-1-pemisahan-akun-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A large green key and a green app cube sit in separate glass compartments on a cream base." /></figure>
 <h2 id="en-s3">2. Place a small web app listening on <code>127.0.0.1:3000</code></h2>
 <p>This small Python 3 example needs no third-party packages. It is for learning, not a production server for heavy traffic: real applications need a production server behind an HTTPS reverse proxy. Binding to <code>127.0.0.1:3000</code> keeps it reachable from inside the VPS while you prepare for an HTTPS reverse proxy in A4. For Node.js, the same unit pattern can point <code>ExecStart=</code> to <code>/usr/bin/node /opt/app/current/server.js</code>, with <code>server.js</code> listening on the same local address. This variant was tested; see “Optional variants tested on the same VPS”.</p>
-<h3>2.1 — Write release <code>v1</code></h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h3>2.1 Write release <code>v1</code></h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code>sudo tee /opt/app/releases/v1/server.py &gt; /dev/null &lt;&lt;'EOF'
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -209,14 +209,14 @@ sudo chown root:app /opt/app/releases/v1/server.py
 sudo chmod 640 /opt/app/releases/v1/server.py
 sudo ls -l /opt/app/releases/v1/server.py</code></pre>
 <p><strong>Success check:</strong> The file should have mode <code>640</code> and ownership <code>root:app</code>, and the service account should be able to read it. The <code>ls -l</code> line should start with <code>-rw-r-----</code> followed by owner <code>root</code> and group <code>app</code> (659 bytes here). If access fails, check both the file and its parent folders.</p>
-<h3>2.2 — Point current at <code>v1</code></h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h3>2.2 Point current at <code>v1</code></h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code>sudo ln -sfn /opt/app/releases/v1 /opt/app/current</code></pre>
 <p><strong>Success check:</strong> The <code>/opt/app/current</code> link should resolve to <code>/opt/app/releases/v1</code>. Check it with <code>sudo readlink -f /opt/app/current</code> (use <code>sudo</code>: your normal user cannot read that folder). If it does not, inspect the link before starting the service.</p>
 <h2 id="en-s4">3. Write the systemd unit file with beginner-safe hardening</h2>
 <p>A unit tells systemd how to start and supervise your process. <code>Type=exec</code> helps detect process setup failures. <code>Restart=on-failure</code> restarts it after a failure, with <code>RestartSec=5</code> between attempts; it does not restart a service you deliberately stop. The hardening options reduce what the process can access. See <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.service.html" rel="noopener"><code>systemd.service(5)</code></a> for <code>Type=</code> and <code>Restart=</code> and <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.exec.html" rel="noopener"><code>systemd.exec(5)</code></a> for the hardening options (S1 and S3, systemd 255, checked 8 Dec 2026).</p>
-<h3>3.1 — Read the unit configuration</h3>
-<p class="where"><strong>VPS configuration /etc/systemd/system/app.service — not a shell command</strong></p>
+<h3>3.1 Read the unit configuration</h3>
+<p class="where"><strong>VPS configuration /etc/systemd/system/app.service, not a shell command</strong></p>
 <pre><code>[Unit]
 Description=My First Web App
 After=network.target
@@ -241,8 +241,8 @@ ProtectSystem=strict
 [Install]
 WantedBy=multi-user.target</code></pre>
 <p><strong>Success check:</strong> This is configuration content, not a shell command. Compare the runtime, account, and working directory with the files you created. Uncomment <code>ReadWritePaths=/opt/app/data</code> only if your app needs that writable folder.</p>
-<h3>3.2 — Save and validate the unit</h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h3>3.2 Save and validate the unit</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code>sudo tee /etc/systemd/system/app.service &gt; /dev/null &lt;&lt;'EOF'
 [Unit]
 Description=My First Web App
@@ -271,24 +271,24 @@ sudo systemd-analyze verify /etc/systemd/system/app.service</code></pre>
 <figure class="inline-fig"><img src="./2026-12-08-a2-isi-2-hardening-sandbox-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A green app cube sits under a glass dome, surrounded by cream filing cabinets with one green drawer open." /></figure>
 <h2 id="en-s5">4. Enable the service, check status, and read logs with <code>journalctl</code></h2>
 <p>After creating or changing a unit file, reload the systemd configuration. Then enable the service at boot and start it now. Use the status and journal together: a running process still needs a working HTTP response.</p>
-<h3>4.1 — Reload, enable, and start</h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h3>4.1 Reload, enable, and start</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code>sudo systemctl daemon-reload
 sudo systemctl enable --now app.service</code></pre>
 <p><strong>Success check:</strong> On first enablement, expect a symlink message for <code>app.service</code> without an error. Confirm the actual running state next.</p>
-<h3>4.2 — Check service status</h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h3>4.2 Check service status</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code>sudo systemctl status app.service --no-pager</code></pre>
 <p><strong>Success check:</strong> Expect <code>enabled</code> on the Loaded line and <code>active (running)</code> with a <code>python3</code> PID. Because of <code>RestartSec=5</code>, when the main process was killed by force on our VPS, systemd started a new one in about 5 seconds. For <code>failed</code> or <code>activating (auto-restart)</code>, read the journal next.</p>
-<h3>4.3 — Read recent logs</h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h3>4.3 Read recent logs</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code>sudo journalctl -u app.service -n 30 --no-pager</code></pre>
 <p><strong>Success check:</strong> Expect the service startup and <code>Listening on http://127.0.0.1:3000 (v1)</code>. If startup fails, use the specific error in the journal to check paths, permissions, or a port conflict. To follow the log live, run <code>sudo journalctl -u app.service -f</code> and press <code>Ctrl+C</code> to exit.</p>
 <p>Beginner note: old journal lines from earlier attempts can appear in this output. Read the newest lines at the bottom.</p>
 <h2 id="en-s6">5. Deploy a new version and perform a simple rollback</h2>
 <p>Keep releases in separate folders instead of overwriting the live code. The <code>/opt/app/current</code> symlink selects the version to run. Restart the service after changing it, then check the response.</p>
-<h3>5.1 — Prepare release <code>v2</code></h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h3>5.1 Prepare release <code>v2</code></h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code>sudo mkdir -p /opt/app/releases/v2
 sudo cp /opt/app/releases/v1/server.py /opt/app/releases/v2/server.py
 sudo sed -i 's/VERSION = "v1"/VERSION = "v2"/' /opt/app/releases/v2/server.py
@@ -297,15 +297,15 @@ sudo chmod 750 /opt/app/releases/v2
 sudo chmod 640 /opt/app/releases/v2/server.py
 sudo grep '^VERSION' /opt/app/releases/v2/server.py</code></pre>
 <p><strong>Success check:</strong> The <code>grep</code> line should print only <code>VERSION = "v2"</code>; <code>v1</code> should remain unchanged. The <code>^</code> in the pattern limits the match to the line that starts with <code>VERSION</code>; without it, three lines come out. Check the release before switching the link.</p>
-<h3>5.2 — Switch to <code>v2</code> and test</h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h3>5.2 Switch to <code>v2</code> and test</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code>sudo ln -sfn /opt/app/releases/v2 /opt/app/current
 sudo systemctl restart app.service
 sleep 1
 curl -fsS http://127.0.0.1:3000</code></pre>
 <p><strong>Success check:</strong> Expect <code>{"status": "ok", "version": "v2"}</code>. The <code>sleep 1</code> matters: <code>systemctl restart</code> returns as soon as the process has started, before it opens port 3000. Running <code>curl</code> immediately after a restart once failed with <code>curl: (7) Failed to connect</code>, while the same command after <code>sleep 1</code> worked. If the request still fails, inspect service status and logs; the next step restores the earlier code.</p>
-<h3>5.3 — Roll back to <code>v1</code></h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h3>5.3 Roll back to <code>v1</code></h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code>sudo ln -sfn /opt/app/releases/v1 /opt/app/current
 sudo systemctl restart app.service
 sleep 1
@@ -314,13 +314,13 @@ curl -fsS http://127.0.0.1:3000</code></pre>
 <figure class="inline-fig"><img src="./2026-12-08-a2-isi-3-symlink-rollback-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Between two version blocks, an amber arrow-shaped lever points toward the bright green block." /></figure>
 <h2 id="en-s7">6. How to verify your deployment</h2>
 <p>Before A3, check that the service is active and enabled, the listener stays on <code>127.0.0.1:3000</code>, and HTTP responds successfully. Review the sandboxing report as a separate check.</p>
-<h3>6.1 — Check activation and the listening address</h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h3>6.1 Check activation and the listening address</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code>systemctl is-active app.service &amp;&amp; systemctl is-enabled app.service
 sudo ss -tlnp | grep 3000</code></pre>
 <p><strong>Success check:</strong> Expect <code>active</code>, then <code>enabled</code>. The listener must show <code>127.0.0.1:3000</code> with <code>python3</code>, rather than <code>0.0.0.0:3000</code> or <code>*:3000</code>. In the right-hand column, <code>0.0.0.0:*</code> is the peer address (who may connect from), not the listen address; what matters is the listener <code>127.0.0.1:3000</code>. If it differs, review the bind address before proceeding.</p>
-<h3>6.2 — Check HTTP and sandboxing</h3>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<h3>6.2 Check HTTP and sandboxing</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code>curl -i -fsS http://127.0.0.1:3000
 systemd-analyze security app.service --no-pager | tail -n 5</code></pre>
 <p><strong>Success check:</strong> Expect <code>HTTP/1.0 200 OK</code>, a JSON body with <code>"status": "ok"</code>, and an <code>Overall exposure level for app.service:</code> summary. On our VPS this basic hardening scored <code>Overall exposure level for app.service: 8.3 EXPOSED</code>. That is expected for a unit that enables only four basic options; the report lists many more that this guide does not use. Read it as a list of further hardening ideas: a high score does not mean the server is compromised, and a low score would not make the application secure.</p>
@@ -346,21 +346,21 @@ systemd-analyze security app.service --no-pager | tail -n 5</code></pre>
 <li><strong>Choose C</strong> if your app is Node.js. C changes <code>ExecStart=</code> to run <code>node</code>. Without it, the unit still starts Python and cannot run your Node.js app.</li>
 </ul>
 <p>A can be combined with B or C. B and C are alternatives (Python or Node.js), so use only one of them.</p>
-<h3>A — Let the app write to <code>/opt/app/data</code></h3>
+<h3>A. Let the app write to <code>/opt/app/data</code></h3>
 <p><strong>When to use this:</strong> when your app has to save files while it runs. <strong>What changes:</strong> one folder, <code>/opt/app/data</code>, becomes writable for the service; the rest of the system stays read-only.</p>
 <p>With <code>ProtectSystem=strict</code>, the service can read the system but cannot write to it; <code>ReadWritePaths=</code> allow-lists extra paths (<a href="https://www.freedesktop.org/software/systemd/man/255/systemd.exec.html" rel="noopener"><code>systemd.exec(5)</code></a>, S3, checked 8 Dec 2026). On our VPS, an app writing to <code>/opt/app/data</code> while the <code>ReadWritePaths=</code> line stayed commented out failed with <code>OSError: [Errno 30] Read-only file system</code>. Open <code>/etc/systemd/system/app.service</code> as a sudo user, remove the leading <code>#</code> so the line reads as below, then reload and restart:</p>
 <pre><code>ReadWritePaths=/opt/app/data</code></pre>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code>sudo systemctl daemon-reload
 sudo systemctl restart app.service
 sleep 1
 curl -fsS http://127.0.0.1:3000
 sudo ls -l /opt/app/data</code></pre>
 <p><strong>Success check:</strong> With the line enabled, the same write succeeded and the new file belonged to <code>app:app</code>. The folder <code>/opt/app/data</code> is the only extra writable path; the app still cannot write to <code>/opt/app/releases</code>.</p>
-<h3>B — Run a Python virtual environment</h3>
+<h3>B. Run a Python virtual environment</h3>
 <p><strong>When to use this:</strong> when your app is Python and needs libraries installed with pip. <strong>What changes:</strong> the service runs Python from <code>/opt/app/venv</code> instead of the system Python, so its libraries stay separate.</p>
 <p>What a virtual environment is: see the <a href="https://docs.python.org/3/library/venv.html" rel="noopener"><code>venv</code> documentation</a> (S19, last updated 8 Dec 2026, checked 8 Dec 2026).</p>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code>sudo apt update
 sudo apt install -y python3.12-venv
 sudo python3 -m venv /opt/app/venv
@@ -368,18 +368,18 @@ sudo chown -R root:app /opt/app/venv
 sudo chmod -R g+rX /opt/app/venv</code></pre>
 <p>Then change one line in the <code>[Service]</code> section of the unit (this is configuration, not a shell command) and run the same reload, restart, wait and test commands:</p>
 <pre><code>ExecStart=/opt/app/venv/bin/python /opt/app/current/server.py</code></pre>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code>sudo systemctl daemon-reload
 sudo systemctl restart app.service
 sleep 1
 curl -fsS http://127.0.0.1:3000</code></pre>
 <p><strong>Success check:</strong> Expect <code>{"status": "ok", "version": "v1"}</code> and <code>active</code> from <code>sudo systemctl is-active app.service</code>. The process runs as the <code>app</code> user from <code>/opt/app/venv/bin/python</code>. Run <code>sudo apt update</code> first: on a brand-new server, installing <code>python3.12-venv</code> without it once failed with a 404 because the package index was out of date. The <code>chown</code> and <code>chmod</code> lines let the <code>app</code> group read and run the environment, which <code>sudo</code> created as root.</p>
-<h3>C — Run a small Node.js app</h3>
+<h3>C. Run a small Node.js app</h3>
 <p><strong>When to use this:</strong> when your app is written in Node.js instead of Python. <strong>What changes:</strong> <code>ExecStart=</code> runs <code>node</code> with your <code>server.js</code> instead of Python.</p>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code>sudo apt install -y nodejs</code></pre>
 <p>Ubuntu 24.04's own package archive installs Node.js <code>v18.19.1</code>. Node.js 18 reached upstream end-of-life on 30 Apr 2025 (<a href="https://github.com/nodejs/Release/blob/main/schedule.json" rel="noopener">Node.js release schedule</a>, S18, checked 8 Dec 2026), so treat this as a learning setup and choose a supported Node.js version for real use; we did not try other versions. Then add the release, and change one line in the unit (configuration, not a shell command):</p>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code>sudo mkdir -p /opt/app/releases/n1
 sudo tee /opt/app/releases/n1/server.js &gt; /dev/null &lt;&lt;'EOF'
 const http = require('http');
@@ -393,7 +393,7 @@ sudo chmod 750 /opt/app/releases/n1
 sudo chmod 640 /opt/app/releases/n1/server.js
 sudo ln -sfn /opt/app/releases/n1 /opt/app/current</code></pre>
 <pre><code>ExecStart=/usr/bin/node /opt/app/current/server.js</code></pre>
-<p class="where"><strong>VPS — as sudo user (username)</strong></p>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code>sudo systemctl daemon-reload
 sudo systemctl restart app.service
 sleep 1
@@ -404,7 +404,7 @@ curl -fsS http://127.0.0.1:3000</code></pre>
 <div class="pm-toggle" role="group" aria-label="Prompt version" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Ready to use</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Fill in yourself</button></div>
 <div data-pm-panel="ready">
 <p>Nothing to fill in: copy the whole block below as the first message to your chosen agent. It uses default values (Guided mode, the article’s sample app, port 3000, beginner), and the agent checks the rest with read-only commands. After pasting, give the agent the article text. Read every command before approving it. Want to set your own environment? Choose “Fill in yourself”.</p>
-<p class="where"><strong>AI agent — paste as the first message; not a shell command</strong></p>
+<p class="where"><strong>AI agent: paste as the first message; not a shell command</strong></p>
 <pre><code>Hi! Please help me apply this article on my own server:
 "Deploy Your First App on a VPS with systemd".
 The article uses Ubuntu 24.04 LTS as its example. My setup may differ,
@@ -514,7 +514,7 @@ the article.</code></pre>
 <p>Replace every <code>[FILL: ...]</code> with your own value, then copy the whole block below as the first message to your chosen agent. Anything you leave blank or answer “not sure”, the agent checks with read-only commands. After pasting, give the agent the article text. Read every command before approving it.</p>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Field</th><th>Example</th><th>May be blank?</th></tr></thead><tbody><tr><td>OS and version</td><td>Ubuntu 24.04 / Debian 12 / not sure</td><td>Yes, the agent checks with read-only commands</td></tr><tr><td>VPS provider</td><td>DigitalOcean / Hetzner / Biznet Gio</td><td>Yes</td></tr><tr><td>Sudo user</td><td><code>ubuntu</code></td><td>Yes, the agent checks</td></tr><tr><td>App type</td><td>Python / Node.js / Go / other</td><td>Yes, blank means the article’s sample app</td></tr><tr><td>App port</td><td><code>3000</code></td><td>Yes, blank means 3000</td></tr><tr><td>Snapshot or backup</td><td>yes / no / not sure</td><td>Yes, the agent still asks before changing anything</td></tr><tr><td>Provider web console</td><td>yes / no / not sure</td><td>Yes</td></tr><tr><td>Experience</td><td>beginner / intermediate / advanced</td><td>Yes, blank means beginner</td></tr><tr><td>Mode</td><td>Strict / Guided / Fast</td><td>Yes, blank means Guided</td></tr></tbody></table></div>
 <p>Never put passwords, tokens, or keys in any field.</p>
-<p class="where"><strong>AI agent — paste as the first message; not a shell command</strong></p>
+<p class="where"><strong>AI agent: paste as the first message; not a shell command</strong></p>
 <pre><code>Hi! Please help me apply this article on my own server:
 "Deploy Your First App on a VPS with systemd".
 The article uses Ubuntu 24.04 LTS as its example. My setup may differ,
@@ -624,7 +624,7 @@ the article.</code></pre>
 <p><strong>Success check:</strong> The agent starts by summarizing your environment and mode, checks the server with read-only commands, labels any adaptation of the article, and asks for specific confirmation before every system-changing step. If a result differs or an error occurs, it runs read-only checks, proposes a fix, and waits for your confirmation. Results are checked without exposing secrets.</p>
 <h2 id="en-s10">Sources and review date</h2>
 
-<ul><li><a href="https://www.freedesktop.org/software/systemd/man/255/systemd.service.html" rel="noopener">S1</a> freedesktop.org — <code>systemd.service(5)</code> (version 255, matching Ubuntu 24.04) — Published/updated: systemd 255 release documentation (no page edit date stated). Checked: 8 Dec 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html" rel="noopener">S2</a> freedesktop.org — <code>systemd.service(5)</code> (latest: systemd 262) — Published/updated: Latest documentation (systemd 262; no date stated). Checked: 8 Dec 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/255/systemd.exec.html" rel="noopener">S3</a> freedesktop.org — <code>systemd.exec(5)</code> (version 255) — Published/updated: systemd 255 release documentation (no date stated). Checked: 8 Dec 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html" rel="noopener">S4</a> freedesktop.org — <code>systemd.exec(5)</code> (latest: systemd 262) — Published/updated: Latest documentation (systemd 262; no date stated). Checked: 8 Dec 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html" rel="noopener">S5</a> freedesktop.org — <code>systemd.unit(5)</code> — Published/updated: Latest documentation (systemd 262; no date stated). Checked: 8 Dec 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemctl.html" rel="noopener">S6</a> freedesktop.org — <code>systemctl(1)</code> — Published/updated: Latest documentation (systemd 262; no date stated). Checked: 8 Dec 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/journalctl.html" rel="noopener">S7</a> freedesktop.org — <code>journalctl(1)</code> — Published/updated: Latest documentation (systemd 262; no date stated). Checked: 8 Dec 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/255/systemd-analyze.html" rel="noopener">S8</a> freedesktop.org — <code>systemd-analyze(1)</code> (version 255) — Published/updated: systemd 255 release documentation (no date stated). Checked: 8 Dec 2026.</li><li><a href="https://discourse.ubuntu.com/t/ubuntu-24-04-lts-noble-numbat-release-notes/39890" rel="noopener">S9</a> Ubuntu Discourse (official Canonical) — Ubuntu 24.04 LTS (Noble Numbat) Release Notes — Published/updated: 11 Apr 2024. Checked: 8 Dec 2026.</li><li><a href="https://documentation.ubuntu.com/server/how-to/security/user-management/" rel="noopener">S11</a> Ubuntu Server Documentation — User management — Published/updated: No edit date stated (copyright 2026). Checked: 8 Dec 2026.</li><li><a href="https://documentation.ubuntu.com/server/explanation/security/security_suggestions/" rel="noopener">S12</a> Ubuntu Server Documentation — Security suggestions — Published/updated: No edit date stated (copyright 2026). Checked: 8 Dec 2026.</li><li><a href="https://man7.org/linux/man-pages/man8/useradd.8.html" rel="noopener">S13</a> Linux man-pages (<code>man7.org</code>) — <code>useradd(8)</code> — Published/updated: shadow-utils 4.19.0 (4 Aug 2026; HTML rendering 9 Sep 2026). Checked: 8 Dec 2026.</li><li><a href="https://man7.org/linux/man-pages/man8/ss.8.html" rel="noopener">S14</a> Linux man-pages (<code>man7.org</code>) — <code>ss(8)</code> — Published/updated: no man-page date stated (HTML rendering 9 Sep 2026). Checked: 8 Dec 2026.</li><li><a href="https://docs.python.org/3/library/http.server.html" rel="noopener">S15</a> Python 3 Official Documentation — <code>http.server</code> — Published/updated: active Python 3 documentation (last updated 8 Dec 2026). Checked: 8 Dec 2026.</li><li><a href="https://nodejs.org/api/http.html" rel="noopener">S16</a> Node.js Official Documentation — <code>http</code> module — Published/updated: Active documentation (no edit date stated). Checked: 8 Dec 2026.</li><li><a href="https://github.com/nodejs/Release/blob/main/schedule.json" rel="noopener">S18</a> Node.js Release Working Group — release schedule (<code>schedule.json</code>, Node.js 18 end-of-life 2025-04-30) — Published/updated: no page date stated. Checked: 8 Dec 2026.</li><li><a href="https://docs.python.org/3/library/venv.html" rel="noopener">S19</a> Python 3 Official Documentation — <code>venv</code> — Published/updated: active Python 3 documentation (last updated 8 Dec 2026). Checked: 8 Dec 2026.</li></ul>
+<ul><li><a href="https://www.freedesktop.org/software/systemd/man/255/systemd.service.html" rel="noopener">S1</a> freedesktop.org, <code>systemd.service(5)</code> (version 255, matching Ubuntu 24.04). Published/updated: systemd 255 release documentation (no page edit date stated). Checked: 8 Dec 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html" rel="noopener">S2</a> freedesktop.org, <code>systemd.service(5)</code> (latest: systemd 262). Published/updated: Latest documentation (systemd 262; no date stated). Checked: 8 Dec 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/255/systemd.exec.html" rel="noopener">S3</a> freedesktop.org, <code>systemd.exec(5)</code> (version 255). Published/updated: systemd 255 release documentation (no date stated). Checked: 8 Dec 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html" rel="noopener">S4</a> freedesktop.org, <code>systemd.exec(5)</code> (latest: systemd 262). Published/updated: Latest documentation (systemd 262; no date stated). Checked: 8 Dec 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html" rel="noopener">S5</a> freedesktop.org, <code>systemd.unit(5)</code>. Published/updated: Latest documentation (systemd 262; no date stated). Checked: 8 Dec 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemctl.html" rel="noopener">S6</a> freedesktop.org, <code>systemctl(1)</code>. Published/updated: Latest documentation (systemd 262; no date stated). Checked: 8 Dec 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/journalctl.html" rel="noopener">S7</a> freedesktop.org, <code>journalctl(1)</code>. Published/updated: Latest documentation (systemd 262; no date stated). Checked: 8 Dec 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/255/systemd-analyze.html" rel="noopener">S8</a> freedesktop.org, <code>systemd-analyze(1)</code> (version 255). Published/updated: systemd 255 release documentation (no date stated). Checked: 8 Dec 2026.</li><li><a href="https://discourse.ubuntu.com/t/ubuntu-24-04-lts-noble-numbat-release-notes/39890" rel="noopener">S9</a> Ubuntu Discourse (official Canonical), Ubuntu 24.04 LTS (Noble Numbat) Release Notes. Published/updated: 11 Apr 2024. Checked: 8 Dec 2026.</li><li><a href="https://documentation.ubuntu.com/server/how-to/security/user-management/" rel="noopener">S11</a> Ubuntu Server Documentation, User management. Published/updated: No edit date stated (copyright 2026). Checked: 8 Dec 2026.</li><li><a href="https://documentation.ubuntu.com/server/explanation/security/security_suggestions/" rel="noopener">S12</a> Ubuntu Server Documentation, Security suggestions. Published/updated: No edit date stated (copyright 2026). Checked: 8 Dec 2026.</li><li><a href="https://man7.org/linux/man-pages/man8/useradd.8.html" rel="noopener">S13</a> Linux man-pages (<code>man7.org</code>), <code>useradd(8)</code>. Published/updated: shadow-utils 4.19.0 (4 Aug 2026; HTML rendering 9 Sep 2026). Checked: 8 Dec 2026.</li><li><a href="https://man7.org/linux/man-pages/man8/ss.8.html" rel="noopener">S14</a> Linux man-pages (<code>man7.org</code>), <code>ss(8)</code>. Published/updated: no man-page date stated (HTML rendering 9 Sep 2026). Checked: 8 Dec 2026.</li><li><a href="https://docs.python.org/3/library/http.server.html" rel="noopener">S15</a> Python 3 Official Documentation, <code>http.server</code>. Published/updated: active Python 3 documentation (last updated 8 Dec 2026). Checked: 8 Dec 2026.</li><li><a href="https://nodejs.org/api/http.html" rel="noopener">S16</a> Node.js Official Documentation, <code>http</code> module. Published/updated: Active documentation (no edit date stated). Checked: 8 Dec 2026.</li><li><a href="https://github.com/nodejs/Release/blob/main/schedule.json" rel="noopener">S18</a> Node.js Release Working Group, release schedule (<code>schedule.json</code>, Node.js 18 end-of-life 2025-04-30). Published/updated: no page date stated. Checked: 8 Dec 2026.</li><li><a href="https://docs.python.org/3/library/venv.html" rel="noopener">S19</a> Python 3 Official Documentation, <code>venv</code>. Published/updated: active Python 3 documentation (last updated 8 Dec 2026). Checked: 8 Dec 2026.</li></ul>
 <h2 id="en-s11">Frequently asked questions</h2>
 <div class="faq-list"><details class="faq-item"><summary>Why isn't running the app inside an SSH session, tmux, or screen enough?</summary><p>A plain SSH session can lose its process when the connection drops. tmux or screen can preserve sessions, but do not replace service management across reboots. With systemd, you can configure startup, restarts on failure, process ownership, access restrictions, and central journalctl logs, making application operations easier to inspect.</p></details>
 <details class="faq-item"><summary>Do I still need a separate non-sudo service user if this VPS is just for a personal project?</summary><p>Yes, separating accounts is still recommended even on a personal VPS. If a vulnerability appears in your application code or a third-party dependency, a process running as a non-sudo service user cannot directly modify system configuration or read your sudo user home directory, keeping any damage tightly contained.</p></details>
@@ -673,27 +673,27 @@ the article.</code></pre>
     <div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Pisahkan user sudo <code>username</code> dari akun layanan <code>app</code> di <code>/opt/app</code>.</span></li><li><span>Ikat aplikasi ke <code>127.0.0.1:3000</code> sampai HTTPS di A4.</span></li><li><span>Gunakan unit systemd dengan <code>Type=exec</code>, <code>Restart=on-failure</code>, dan hardening dasar.</span></li><li><span>Aktifkan layanan sekarang dan saat boot dengan <code>systemctl enable --now app.service</code>.</span></li><li><span>Periksa status dan log lewat <code>systemctl</code> serta <code>journalctl</code>.</span></li><li><span>Simpan rilis terpisah dan pilih versi melalui <code>/opt/app/current</code>.</span></li></ol></div>
     <p>Setelah mengamankan VPS Ubuntu 24.04 lewat A1, kamu bisa menjalankan aplikasi sebagai layanan latar belakang. Kita memakai aplikasi web kecil di <code>127.0.0.1:3000</code>, akun non-sudo, log terpusat, serta alur update dan rollback sederhana.</p>
 <h2 id="id-s1">0. Siapkan VPS dari A1 dan cek lingkungan</h2>
-<p>Sebelum membuat layanan baru, pastikan kamu masuk sebagai user sudo <code>username</code> dari A1 dan mengecek versi <code>systemd</code> serta <code>python3</code> yang sudah tersedia di Ubuntu 24.04 LTS (secara resmi membawa systemd 255.4 dan Python 3.12). Jika aplikasimu memakai Node.js, alur unit systemd di artikel ini seharusnya sama—kamu hanya mengganti baris <code>ExecStart=</code>.</p>
+<p>Sebelum membuat layanan baru, pastikan kamu masuk sebagai user sudo <code>username</code> dari A1 dan mengecek versi <code>systemd</code> serta <code>python3</code> yang sudah tersedia di Ubuntu 24.04 LTS (secara resmi membawa systemd 255.4 dan Python 3.12). Jika aplikasimu memakai Node.js, alur unit systemd di artikel ini seharusnya sama: kamu hanya mengganti baris <code>ExecStart=</code>.</p>
 <p>Panduan ini ditulis pada 8 Des 2026 di VPS Ubuntu 24.04.4 LTS yang baru (systemd 255.4, Python 3.12.3, akun sudo bawaan <code>ubuntu</code>); distro atau versi lain dan pemakaian produksi belum dicoba.</p>
-<h3>0.1 — Cek akun dan runtime</h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<h3>0.1 Cek akun dan runtime</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code>whoami &amp;&amp; systemctl --version | head -n 1 &amp;&amp; python3 --version
 grep PRETTY_NAME /etc/os-release</code></pre>
 <p><strong>Tanda berhasil:</strong> Menampilkan <code>username</code>, baris <code>systemd 255 (255.4-...)</code>, dan <code>Python 3.12.x</code>. Perintah <code>grep</code> terakhir mencetak <code>PRETTY_NAME="Ubuntu 24.04.4 LTS"</code> di Ubuntu 24.04.4 LTS (di VPS-mu bisa 24.04.x lain).</p>
 <p><strong>Kalau gagal:</strong> Jika <code>whoami</code> menampilkan <code>root</code>, keluar lalu login lagi memakai user sudo <code>username</code> sesuai langkah A1.</p>
 <h2 id="id-s2">1. Buat akun layanan non-sudo dan folder <code>/opt/app</code></h2>
 <p>Aplikasi yang selalu menyala sebaiknya berjalan di bawah akun sistem khusus tanpa hak <code>sudo</code> dan tanpa akses login shell. Langkah 9 di A1 sudah memakai akun <code>app</code> dan folder <code>/opt/app</code> yang sama, nama netral untuk aplikasi web biasa. Jika akun itu sudah kamu buat di A1, langkah 1.1 akan memberi tahu bahwa <code>app</code> sudah ada; lanjutkan ke pengecekan 1.2. Polanya identik dan bisa dipakai ulang untuk API maupun bot AI nanti di A7.</p>
-<h3>1.1 — Buat akun sistem <code>app</code> tanpa sudo dan tanpa login shell</h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<h3>1.1 Buat akun sistem <code>app</code> tanpa sudo dan tanpa login shell</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code>sudo useradd --system --no-create-home --shell /usr/sbin/nologin app</code></pre>
 <p><strong>Tanda berhasil:</strong> Perintah selesai tanpa pesan error (kode keluar 0).</p>
 <p><strong>Kalau gagal:</strong> Jika muncul <code>useradd: user 'app' already exists</code>, akun <code>app</code> sudah ada; lanjutkan ke perintah pengecekan 1.2.</p>
-<h3>1.2 — Pastikan akun <code>app</code> ada, UID sistem, dan bukan anggota grup <code>sudo</code></h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<h3>1.2 Pastikan akun <code>app</code> ada, UID sistem, dan bukan anggota grup <code>sudo</code></h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code>id app &amp;&amp; getent passwd app</code></pre>
 <p><strong>Tanda berhasil:</strong> <code>uid</code> berada di rentang akun sistem (<code>100–999</code>), tidak ada grup <code>sudo</code> pada output <code>id app</code>, dan shell di ujung baris adalah <code>/usr/sbin/nologin</code>.</p>
-<h3>1.3 — Buat struktur folder rilis dan data di <code>/opt/app</code></h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<h3>1.3 Buat struktur folder rilis dan data di <code>/opt/app</code></h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code>sudo mkdir -p /opt/app/releases/v1 /opt/app/data
 sudo chown root:app /opt/app /opt/app/releases /opt/app/releases/v1
 sudo chmod 750 /opt/app /opt/app/releases /opt/app/releases/v1
@@ -703,8 +703,8 @@ sudo chmod 750 /opt/app/data</code></pre>
 <figure class="inline-fig"><img src="./2026-12-08-a2-isi-1-pemisahan-akun-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Kunci hijau besar dan kubus aplikasi hijau berada di dua ruang kaca terpisah di atas alas krem." /></figure>
 <h2 id="id-s3">2. Pasang aplikasi web kecil di <code>127.0.0.1:3000</code></h2>
 <p>Kita memakai contoh aplikasi web Python 3 kecil tanpa pustaka tambahan (untuk belajar, bukan server produksi beban tinggi; aplikasi nyata butuh server produksi di belakang reverse proxy HTTPS) yang hanya mendengarkan di <code>127.0.0.1:3000</code>. Mengikat ke loopback <code>127.0.0.1</code> (bukan <code>0.0.0.0</code>) menjaga aplikasi hanya bisa diakses dari dalam VPS sendiri sampai kamu memasang reverse proxy HTTPS di A4. Varian Node.js, virtualenv, dan <code>ReadWritePaths=</code> ada di “Varian opsional yang diuji di VPS yang sama”.</p>
-<h3>2.1 — Tulis kode aplikasi rilis <code>v1</code> di <code>/opt/app/releases/v1/server.py</code></h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<h3>2.1 Tulis kode aplikasi rilis <code>v1</code> di <code>/opt/app/releases/v1/server.py</code></h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code>sudo tee /opt/app/releases/v1/server.py &gt; /dev/null &lt;&lt;'EOF'
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -731,14 +731,14 @@ sudo chown root:app /opt/app/releases/v1/server.py
 sudo chmod 640 /opt/app/releases/v1/server.py
 sudo ls -l /opt/app/releases/v1/server.py</code></pre>
 <p><strong>Tanda berhasil:</strong> Berkas memiliki izin <code>640</code>, milik <code>root:app</code>, dan dapat dibaca akun <code>app</code>. Baris <code>ls -l</code> diawali <code>-rw-r-----</code> lalu pemilik <code>root</code> dan grup <code>app</code> (659 byte di sini). Jika tidak terbaca, periksa izin berkas serta direktori induknya.</p>
-<h3>2.2 — Buat symlink <code>/opt/app/current</code> menuju rilis <code>v1</code></h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<h3>2.2 Buat symlink <code>/opt/app/current</code> menuju rilis <code>v1</code></h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code>sudo ln -sfn /opt/app/releases/v1 /opt/app/current</code></pre>
 <p><strong>Tanda berhasil:</strong> Menjalankan <code>sudo readlink -f /opt/app/current</code> mencetak <code>/opt/app/releases/v1</code> (pakai <code>sudo</code>: user biasa tidak bisa membaca folder itu).</p>
 <h2 id="id-s4">3. Tulis file unit systemd dengan hardening dasar</h2>
 <p>Unit systemd memberi tahu sistem operasi cara menyalakan, memantau, dan membatasi ruang gerak aplikasimu. Di sini kita memakai <code>Type=exec</code> (direkomendasikan <code>systemd.service(5)</code> agar kegagalan setup proses terdeteksi), <code>Restart=on-failure</code> agar aplikasi bangun lagi bila crash, serta empat lapisan hardening dasar yang aman bagi pemula (<code>NoNewPrivileges=yes</code>, <code>PrivateTmp=yes</code>, <code>ProtectHome=yes</code>, <code>ProtectSystem=strict</code>). Bila aplikasimu perlu menulis database lokal atau unggahan file ke <code>/opt/app/data</code>, hapus tanda <code>#</code> pada baris <code>ReadWritePaths=/opt/app/data</code>. Penjelasan resminya ada di <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.service.html" rel="noopener"><code>systemd.service(5)</code></a> untuk <code>Type=</code> dan <code>Restart=</code>, serta <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.exec.html" rel="noopener"><code>systemd.exec(5)</code></a> untuk opsi hardening (S1 dan S3, systemd 255, dicek 8 Des 2026).</p>
-<h3>3.1 — Isi berkas unit <code>/etc/systemd/system/app.service</code></h3>
-<p class="where"><strong>Konfigurasi /etc/systemd/system/app.service di VPS — bukan perintah shell</strong></p>
+<h3>3.1 Isi berkas unit <code>/etc/systemd/system/app.service</code></h3>
+<p class="where"><strong>Konfigurasi /etc/systemd/system/app.service di VPS, bukan perintah shell</strong></p>
 <pre><code>[Unit]
 Description=My First Web App
 After=network.target
@@ -763,8 +763,8 @@ ProtectSystem=strict
 [Install]
 WantedBy=multi-user.target</code></pre>
 <p><strong>Tanda berhasil:</strong> Ini isi konfigurasi, bukan perintah shell. Cocokkan akun, runtime, dan direktori kerja sebelum menyimpannya lewat langkah berikutnya.</p>
-<h3>3.2 — Simpan file unit dan validasi sintaksnya sebelum dijalankan</h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<h3>3.2 Simpan file unit dan validasi sintaksnya sebelum dijalankan</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code>sudo tee /etc/systemd/system/app.service &gt; /dev/null &lt;&lt;'EOF'
 [Unit]
 Description=My First Web App
@@ -794,25 +794,25 @@ sudo systemd-analyze verify /etc/systemd/system/app.service</code></pre>
 <figure class="inline-fig"><img src="./2026-12-08-a2-isi-2-hardening-sandbox-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Kubus aplikasi hijau berada di bawah kubah kaca, dikelilingi lemari berkas krem dengan satu laci hijau terbuka." /></figure>
 <h2 id="id-s5">4. Aktifkan layanan, cek status, dan baca log dengan <code>journalctl</code></h2>
 <p>Setiap kali membuat atau mengubah berkas di <code>/etc/systemd/system/</code>, kamu perlu memberi tahu <code>systemd</code> agar membaca ulang konfigurasi (<code>daemon-reload</code>). Setelah itu, <code>enable --now</code> menyalakan aplikasi sekarang juga sekaligus mendaftarkannya agar ikut hidup otomatis saat VPS reboot.</p>
-<h3>4.1 — Muat ulang systemd lalu aktifkan dan nyalakan layanan</h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<h3>4.1 Muat ulang systemd lalu aktifkan dan nyalakan layanan</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code>sudo systemctl daemon-reload
 sudo systemctl enable --now app.service</code></pre>
 <p><strong>Tanda berhasil:</strong> Muncul pesan <code>Created symlink /etc/systemd/system/multi-user.target.wants/app.service → /etc/systemd/system/app.service.</code> tanpa error.</p>
-<h3>4.2 — Periksa status layanan</h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<h3>4.2 Periksa status layanan</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code>sudo systemctl status app.service --no-pager</code></pre>
 <p><strong>Tanda berhasil:</strong> Baris <code>Loaded:</code> memuat <code>enabled</code>, dan baris <code>Active:</code> menampilkan <code>active (running)</code> beserta PID proses <code>python3</code>. Karena <code>RestartSec=5</code>, saat proses utama dimatikan paksa di VPS kami, systemd menyalakan proses baru dalam sekitar 5 detik.</p>
 <p><strong>Kalau gagal:</strong> Jika berstatus <code>failed</code> atau <code>activating (auto-restart)</code>, langsung baca log di perintah 4.3 untuk melihat baris error persisnya.</p>
-<h3>4.3 — Baca log aplikasi dari <code>journalctl</code></h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<h3>4.3 Baca log aplikasi dari <code>journalctl</code></h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code>sudo journalctl -u app.service -n 30 --no-pager</code></pre>
 <p><strong>Tanda berhasil:</strong> Menampilkan baris <code>Started app.service - My First Web App.</code> diikuti <code>Listening on http://127.0.0.1:3000 (v1)</code>. <em>(Catatan: gunakan <code>sudo journalctl -u app.service -f</code> untuk memantau log secara langsung, lalu tekan <code>Ctrl+C</code> untuk keluar; <code>--no-pager</code> disarankan saat memakai <code>sudo</code> sesuai dokumentasi <code>journalctl(1)</code>.)</em></p>
 <p>Catatan pemula: baris journal lama dari percobaan sebelumnya bisa ikut muncul. Baca baris terbaru di bagian bawah.</p>
 <h2 id="id-s6">5. Update ke versi baru dan lakukan rollback sederhana</h2>
-<p>Menimpa berkas langsung di satu folder membuat kamu repot jika versi baru ternyata rusak. Dengan menyimpan tiap versi di <code>/opt/app/releases/v1</code>, <code>v2</code>, dan mengarahkan symlink <code>/opt/app/current</code>, kamu bisa memindahkan versi secara rapi—dan kembali ke versi sebelumnya dalam hitungan detik bila ada masalah.</p>
-<h3>5.1 — Siapkan rilis <code>v2</code> di folder terpisah</h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<p>Menimpa berkas langsung di satu folder membuat kamu repot jika versi baru ternyata rusak. Dengan menyimpan tiap versi di <code>/opt/app/releases/v1</code>, <code>v2</code>, dan mengarahkan symlink <code>/opt/app/current</code>, kamu bisa memindahkan versi secara rapi dan kembali ke versi sebelumnya dalam hitungan detik bila ada masalah.</p>
+<h3>5.1 Siapkan rilis <code>v2</code> di folder terpisah</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code>sudo mkdir -p /opt/app/releases/v2
 sudo cp /opt/app/releases/v1/server.py /opt/app/releases/v2/server.py
 sudo sed -i 's/VERSION = "v1"/VERSION = "v2"/' /opt/app/releases/v2/server.py
@@ -821,15 +821,15 @@ sudo chmod 750 /opt/app/releases/v2
 sudo chmod 640 /opt/app/releases/v2/server.py
 sudo grep '^VERSION' /opt/app/releases/v2/server.py</code></pre>
 <p><strong>Tanda berhasil:</strong> Perintah <code>grep</code> menampilkan hanya <code>VERSION = "v2"</code>, sedangkan <code>v1</code> tetap utuh. Tanda <code>^</code> di pola membatasi hasil ke baris yang diawali <code>VERSION</code>; tanpanya keluar tiga baris.</p>
-<h3>5.2 — Alihkan symlink ke <code>v2</code>, restart layanan, lalu uji respons</h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<h3>5.2 Alihkan symlink ke <code>v2</code>, restart layanan, lalu uji respons</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code>sudo ln -sfn /opt/app/releases/v2 /opt/app/current
 sudo systemctl restart app.service
 sleep 1
 curl -fsS http://127.0.0.1:3000</code></pre>
 <p><strong>Tanda berhasil:</strong> Output <code>curl</code> menampilkan <code>{"status": "ok", "version": "v2"}</code>. <code>sleep 1</code> perlu: <code>systemctl restart</code> kembali begitu proses dimulai, sebelum port 3000 terbuka. <code>curl</code> yang dijalankan langsung setelah restart pernah gagal dengan <code>curl: (7) Failed to connect</code>, sedangkan perintah yang sama setelah <code>sleep 1</code> berhasil. Jika permintaan tetap gagal, periksa status dan log layanan; langkah berikutnya mengembalikan kode sebelumnya.</p>
-<h3>5.3 — Rollback sederhana ke <code>v1</code> jika versi baru bermasalah</h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<h3>5.3 Rollback sederhana ke <code>v1</code> jika versi baru bermasalah</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code>sudo ln -sfn /opt/app/releases/v1 /opt/app/current
 sudo systemctl restart app.service
 sleep 1
@@ -839,13 +839,13 @@ curl -fsS http://127.0.0.1:3000</code></pre>
 <figure class="inline-fig"><img src="./2026-12-08-a2-isi-3-symlink-rollback-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Di antara dua balok versi, tuas berbentuk panah amber menunjuk ke balok hijau cerah." /></figure>
 <h2 id="id-s7">6. Cara memeriksa hasil deploy</h2>
 <p>Sebelum lanjut ke A3 (mengamankan secret dan kunci API), pastikan empat hal: layanan aktif dan auto-start saat boot, port hanya terbuka di <code>127.0.0.1:3000</code>, aplikasi menjawab HTTP 200, dan profil hardening terbaca oleh <code>systemd</code>.</p>
-<h3>6.1 — Cek status aktif, auto-start, dan alamat port yang didengarkan</h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<h3>6.1 Cek status aktif, auto-start, dan alamat port yang didengarkan</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code>systemctl is-active app.service &amp;&amp; systemctl is-enabled app.service
 sudo ss -tlnp | grep 3000</code></pre>
 <p><strong>Tanda berhasil:</strong> Dua baris pertama menampilkan <code>active</code> lalu <code>enabled</code>. Output <code>ss</code> menampilkan <code>LISTEN</code> pada <code>127.0.0.1:3000</code> (bukan <code>0.0.0.0:3000</code> atau <code>*:3000</code>) dengan proses <code>python3</code>. Di kolom kanan, <code>0.0.0.0:*</code> adalah alamat lawan (peer), bukan alamat listen; yang penting listener <code>127.0.0.1:3000</code>.</p>
-<h3>6.2 — Uji respons HTTP lokal dan lihat ringkasan hardening</h3>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<h3>6.2 Uji respons HTTP lokal dan lihat ringkasan hardening</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code>curl -i -fsS http://127.0.0.1:3000
 systemd-analyze security app.service --no-pager | tail -n 5</code></pre>
 <p><strong>Tanda berhasil:</strong> <code>curl</code> membalas <code>HTTP/1.0 200 OK</code> dengan JSON <code>{"status": "ok", ...}</code>. Output <code>systemd-analyze security</code> menampilkan baris ringkasan <code>Overall exposure level for app.service:</code>. Di VPS kami hardening dasar ini mendapat <code>Overall exposure level for app.service: 8.3 EXPOSED</code>. Itu wajar untuk unit yang hanya mengaktifkan empat opsi dasar; laporannya menyebut banyak opsi lain yang tidak dipakai panduan ini. Anggap sebagai daftar ide hardening lanjutan: skor tinggi tidak berarti server dibobol, dan skor rendah tidak membuktikan aplikasi aman.</p>
@@ -871,21 +871,21 @@ systemd-analyze security app.service --no-pager | tail -n 5</code></pre>
 <li><strong>Pilih C</strong> bila aplikasimu Node.js. C mengganti <code>ExecStart=</code> agar menjalankan <code>node</code>. Tanpa C, unit tetap menjalankan Python dan tidak bisa menjalankan aplikasi Node.js-mu.</li>
 </ul>
 <p>A bisa digabung dengan B atau C. B dan C saling menggantikan (Python atau Node.js), jadi pakai salah satu saja.</p>
-<h3>A — Izinkan aplikasi menulis ke <code>/opt/app/data</code></h3>
+<h3>A. Izinkan aplikasi menulis ke <code>/opt/app/data</code></h3>
 <p><strong>Kapan dipakai:</strong> saat aplikasimu harus menyimpan berkas selama berjalan. <strong>Yang berubah:</strong> satu folder, <code>/opt/app/data</code>, bisa ditulis oleh layanan; sisa sistem tetap read-only.</p>
 <p>Dengan <code>ProtectSystem=strict</code>, layanan bisa membaca sistem tetapi tidak bisa menulis ke sana; <code>ReadWritePaths=</code> mengizinkan jalur tambahan (<a href="https://www.freedesktop.org/software/systemd/man/255/systemd.exec.html" rel="noopener"><code>systemd.exec(5)</code></a>, S3, dicek 8 Des 2026). Di VPS kami, aplikasi yang menulis ke <code>/opt/app/data</code> saat baris <code>ReadWritePaths=</code> masih dikomentari gagal dengan <code>OSError: [Errno 30] Read-only file system</code>. Buka <code>/etc/systemd/system/app.service</code> sebagai user sudo, hapus tanda <code>#</code> di awal sehingga barisnya seperti di bawah, lalu muat ulang dan restart:</p>
 <pre><code>ReadWritePaths=/opt/app/data</code></pre>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code>sudo systemctl daemon-reload
 sudo systemctl restart app.service
 sleep 1
 curl -fsS http://127.0.0.1:3000
 sudo ls -l /opt/app/data</code></pre>
 <p><strong>Tanda berhasil:</strong> Dengan baris aktif, penulisan yang sama berhasil dan berkas barunya dimiliki <code>app:app</code>. Folder <code>/opt/app/data</code> adalah satu-satunya jalur tulis tambahan; aplikasi tetap tidak bisa menulis ke <code>/opt/app/releases</code>.</p>
-<h3>B — Jalankan Python virtual environment</h3>
+<h3>B. Jalankan Python virtual environment</h3>
 <p><strong>Kapan dipakai:</strong> saat aplikasimu Python dan butuh pustaka yang dipasang dengan pip. <strong>Yang berubah:</strong> layanan menjalankan Python dari <code>/opt/app/venv</code>, bukan Python sistem, sehingga pustakanya terpisah.</p>
 <p>Apa itu virtual environment: lihat <a href="https://docs.python.org/3/library/venv.html" rel="noopener">dokumentasi <code>venv</code></a> (S19, pembaruan terakhir 8 Des 2026, dicek 8 Des 2026).</p>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code>sudo apt update
 sudo apt install -y python3.12-venv
 sudo python3 -m venv /opt/app/venv
@@ -893,18 +893,18 @@ sudo chown -R root:app /opt/app/venv
 sudo chmod -R g+rX /opt/app/venv</code></pre>
 <p>Lalu ubah satu baris di bagian <code>[Service]</code> pada unit (ini isi konfigurasi, bukan perintah shell) dan jalankan perintah muat ulang, restart, tunggu, dan uji yang sama:</p>
 <pre><code>ExecStart=/opt/app/venv/bin/python /opt/app/current/server.py</code></pre>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code>sudo systemctl daemon-reload
 sudo systemctl restart app.service
 sleep 1
 curl -fsS http://127.0.0.1:3000</code></pre>
 <p><strong>Tanda berhasil:</strong> Hasilnya <code>{"status": "ok", "version": "v1"}</code> dan <code>sudo systemctl is-active app.service</code> menjawab <code>active</code>. Proses berjalan sebagai user <code>app</code> dari <code>/opt/app/venv/bin/python</code>. Jalankan <code>sudo apt update</code> lebih dulu: di server yang baru, memasang <code>python3.12-venv</code> tanpa itu pernah gagal dengan 404 karena indeks paket kedaluwarsa. Baris <code>chown</code> dan <code>chmod</code> membuat grup <code>app</code> bisa membaca dan menjalankan environment yang dibuat <code>sudo</code> sebagai root.</p>
-<h3>C — Jalankan aplikasi Node.js kecil</h3>
+<h3>C. Jalankan aplikasi Node.js kecil</h3>
 <p><strong>Kapan dipakai:</strong> saat aplikasimu ditulis dengan Node.js, bukan Python. <strong>Yang berubah:</strong> <code>ExecStart=</code> menjalankan <code>node</code> dengan <code>server.js</code>-mu, bukan Python.</p>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code>sudo apt install -y nodejs</code></pre>
 <p>Arsip paket Ubuntu 24.04 sendiri memasang Node.js <code>v18.19.1</code>. Node.js 18 sudah mencapai akhir masa dukungan upstream pada 30 Apr 2025 (<a href="https://github.com/nodejs/Release/blob/main/schedule.json" rel="noopener">jadwal rilis Node.js</a>, S18, dicek 8 Des 2026), jadi anggap ini setelan belajar dan pilih versi Node.js yang masih didukung untuk pemakaian nyata; versi lain belum kami coba. Lalu tambahkan rilisnya, dan ubah satu baris di unit (isi konfigurasi, bukan perintah shell):</p>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code>sudo mkdir -p /opt/app/releases/n1
 sudo tee /opt/app/releases/n1/server.js &gt; /dev/null &lt;&lt;'EOF'
 const http = require('http');
@@ -918,7 +918,7 @@ sudo chmod 750 /opt/app/releases/n1
 sudo chmod 640 /opt/app/releases/n1/server.js
 sudo ln -sfn /opt/app/releases/n1 /opt/app/current</code></pre>
 <pre><code>ExecStart=/usr/bin/node /opt/app/current/server.js</code></pre>
-<p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code>sudo systemctl daemon-reload
 sudo systemctl restart app.service
 sleep 1
@@ -929,7 +929,7 @@ curl -fsS http://127.0.0.1:3000</code></pre>
 <div class="pm-toggle" role="group" aria-label="Versi prompt" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Siap pakai</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Isi sendiri</button></div>
 <div data-pm-panel="ready">
 <p>Tanpa mengisi apa pun: salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu. Blok ini memakai nilai bawaan (mode Pandu, aplikasi contoh artikel, port 3000, pemula), dan sisanya diperiksa agent lewat perintah baca-saja. Setelah menempel, berikan teks artikelnya ke agent. Baca setiap perintah sebelum menyetujuinya. Ingin mengatur lingkunganmu sendiri? Pilih “Isi sendiri”.</p>
-<p class="where"><strong>Agent AI — tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<p class="where"><strong>Agent AI: tempel sebagai pesan pertama; bukan perintah shell</strong></p>
 <pre><code>Halo! Tolong bantu saya menerapkan artikel ini di server saya sendiri:
 "Deploy Aplikasi Pertamamu di VPS dengan systemd".
 Artikel memakai Ubuntu 24.04 LTS sebagai contoh. Lingkungan saya bisa
@@ -1044,7 +1044,7 @@ cek manual, plus daftar singkat semua tempat kamu menyesuaikan artikel.</code></
 <p>Ganti setiap <code>[ISI: ...]</code> dengan nilaimu sendiri, lalu salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu. Isian yang kamu kosongkan atau jawab “tidak tahu” akan diperiksa agent lewat perintah baca-saja. Setelah menempel, berikan teks artikelnya ke agent. Baca setiap perintah sebelum menyetujuinya.</p>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Isian</th><th>Contoh</th><th>Boleh kosong?</th></tr></thead><tbody><tr><td>OS dan versi</td><td>Ubuntu 24.04 / Debian 12 / tidak tahu</td><td>Boleh, agent memeriksa lewat perintah baca-saja</td></tr><tr><td>Penyedia VPS</td><td>DigitalOcean / Hetzner / Biznet Gio</td><td>Boleh</td></tr><tr><td>User sudo</td><td><code>ubuntu</code></td><td>Boleh, agent memeriksa</td></tr><tr><td>Jenis aplikasi</td><td>Python / Node.js / Go / lainnya</td><td>Boleh, kosong berarti aplikasi contoh artikel</td></tr><tr><td>Port aplikasi</td><td><code>3000</code></td><td>Boleh, kosong berarti 3000</td></tr><tr><td>Snapshot atau backup</td><td>ya / tidak / tidak tahu</td><td>Boleh, agent tetap bertanya sebelum mengubah apa pun</td></tr><tr><td>Konsol web penyedia</td><td>ya / tidak / tidak tahu</td><td>Boleh</td></tr><tr><td>Pengalaman</td><td>pemula / menengah / mahir</td><td>Boleh, kosong berarti pemula</td></tr><tr><td>Mode</td><td>Ketat / Pandu / Cepat</td><td>Boleh, kosong berarti Pandu</td></tr></tbody></table></div>
 <p>Jangan isi password, token, atau key di isian mana pun.</p>
-<p class="where"><strong>Agent AI — tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<p class="where"><strong>Agent AI: tempel sebagai pesan pertama; bukan perintah shell</strong></p>
 <pre><code>Halo! Tolong bantu saya menerapkan artikel ini di server saya sendiri:
 "Deploy Aplikasi Pertamamu di VPS dengan systemd".
 Artikel memakai Ubuntu 24.04 LTS sebagai contoh. Lingkungan saya bisa
@@ -1160,7 +1160,7 @@ cek manual, plus daftar singkat semua tempat kamu menyesuaikan artikel.</code></
 <p><strong>Tanda berhasil:</strong> Agent memulai dengan meringkas lingkungan dan mode kamu, memeriksa server lewat perintah baca-saja, memberi label pada setiap penyesuaian dari artikel, dan meminta konfirmasi khusus sebelum setiap langkah yang mengubah sistem. Jika hasil berbeda atau ada error, agent menjalankan pemeriksaan baca-saja, mengusulkan perbaikan, dan menunggu konfirmasi kamu. Hasil diperiksa tanpa menampilkan secret.</p>
 <h2 id="id-s10">Sumber dan tanggal tinjauan</h2>
 
-<ul><li><a href="https://www.freedesktop.org/software/systemd/man/255/systemd.service.html" rel="noopener">S1</a> freedesktop.org — <code>systemd.service(5)</code> (versi 255, cocok Ubuntu 24.04) — Terbit/pembaruan: Versi rilis systemd 255 (tidak mencantumkan tanggal edit di halaman). Dicek: 8 Des 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html" rel="noopener">S2</a> freedesktop.org — <code>systemd.service(5)</code> (latest: systemd 262) — Terbit/pembaruan: Versi dokumentasi terbaru (systemd 262; tanpa tanggal di halaman). Dicek: 8 Des 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/255/systemd.exec.html" rel="noopener">S3</a> freedesktop.org — <code>systemd.exec(5)</code> (versi 255) — Terbit/pembaruan: Versi rilis systemd 255 (tanpa tanggal di halaman). Dicek: 8 Des 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html" rel="noopener">S4</a> freedesktop.org — <code>systemd.exec(5)</code> (latest: systemd 262) — Terbit/pembaruan: Versi dokumentasi terbaru (systemd 262; tanpa tanggal di halaman). Dicek: 8 Des 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html" rel="noopener">S5</a> freedesktop.org — <code>systemd.unit(5)</code> — Terbit/pembaruan: Versi dokumentasi terbaru (systemd 262; tanpa tanggal di halaman). Dicek: 8 Des 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemctl.html" rel="noopener">S6</a> freedesktop.org — <code>systemctl(1)</code> — Terbit/pembaruan: Versi dokumentasi terbaru (systemd 262; tanpa tanggal di halaman). Dicek: 8 Des 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/journalctl.html" rel="noopener">S7</a> freedesktop.org — <code>journalctl(1)</code> — Terbit/pembaruan: Versi dokumentasi terbaru (systemd 262; tanpa tanggal di halaman). Dicek: 8 Des 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/255/systemd-analyze.html" rel="noopener">S8</a> freedesktop.org — <code>systemd-analyze(1)</code> (versi 255) — Terbit/pembaruan: Versi rilis systemd 255 (tanpa tanggal di halaman). Dicek: 8 Des 2026.</li><li><a href="https://discourse.ubuntu.com/t/ubuntu-24-04-lts-noble-numbat-release-notes/39890" rel="noopener">S9</a> Ubuntu Discourse (resmi Canonical) — Ubuntu 24.04 LTS (Noble Numbat) Release Notes — Terbit/pembaruan: 11 Apr 2024. Dicek: 8 Des 2026.</li><li><a href="https://documentation.ubuntu.com/server/how-to/security/user-management/" rel="noopener">S11</a> Ubuntu Server Documentation — User management — Terbit/pembaruan: Tidak mencantumkan tanggal edit di halaman (copyright 2026). Dicek: 8 Des 2026.</li><li><a href="https://documentation.ubuntu.com/server/explanation/security/security_suggestions/" rel="noopener">S12</a> Ubuntu Server Documentation — Security suggestions — Terbit/pembaruan: Tidak mencantumkan tanggal edit di halaman (copyright 2026). Dicek: 8 Des 2026.</li><li><a href="https://man7.org/linux/man-pages/man8/useradd.8.html" rel="noopener">S13</a> Linux man-pages (<code>man7.org</code>) — <code>useradd(8)</code> — Terbit/pembaruan: shadow-utils 4.19.0 (4 Agu 2026; render HTML 9 Sep 2026). Dicek: 8 Des 2026.</li><li><a href="https://man7.org/linux/man-pages/man8/ss.8.html" rel="noopener">S14</a> Linux man-pages (<code>man7.org</code>) — <code>ss(8)</code> — Terbit/pembaruan: tanggal isi manpage tidak dicantumkan (render HTML 9 Sep 2026). Dicek: 8 Des 2026.</li><li><a href="https://docs.python.org/3/library/http.server.html" rel="noopener">S15</a> Python 3 Official Documentation — <code>http.server</code> — Terbit/pembaruan: dokumentasi Python 3 aktif (pembaruan terakhir 8 Des 2026). Dicek: 8 Des 2026.</li><li><a href="https://nodejs.org/api/http.html" rel="noopener">S16</a> Node.js Official Documentation — <code>http</code> module — Terbit/pembaruan: Dokumentasi aktif (tanpa tanggal edit di halaman). Dicek: 8 Des 2026.</li><li><a href="https://github.com/nodejs/Release/blob/main/schedule.json" rel="noopener">S18</a> Node.js Release Working Group — jadwal rilis (<code>schedule.json</code>, akhir dukungan Node.js 18 pada 2025-04-30) — Terbit/pembaruan: tanggal halaman tidak dicantumkan. Dicek: 8 Des 2026.</li><li><a href="https://docs.python.org/3/library/venv.html" rel="noopener">S19</a> Python 3 Official Documentation — <code>venv</code> — Terbit/pembaruan: dokumentasi Python 3 aktif (pembaruan terakhir 8 Des 2026). Dicek: 8 Des 2026.</li></ul>
+<ul><li><a href="https://www.freedesktop.org/software/systemd/man/255/systemd.service.html" rel="noopener">S1</a> freedesktop.org, <code>systemd.service(5)</code> (versi 255, cocok Ubuntu 24.04). Terbit/pembaruan: Versi rilis systemd 255 (tidak mencantumkan tanggal edit di halaman). Dicek: 8 Des 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html" rel="noopener">S2</a> freedesktop.org, <code>systemd.service(5)</code> (latest: systemd 262). Terbit/pembaruan: Versi dokumentasi terbaru (systemd 262; tanpa tanggal di halaman). Dicek: 8 Des 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/255/systemd.exec.html" rel="noopener">S3</a> freedesktop.org, <code>systemd.exec(5)</code> (versi 255). Terbit/pembaruan: Versi rilis systemd 255 (tanpa tanggal di halaman). Dicek: 8 Des 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html" rel="noopener">S4</a> freedesktop.org, <code>systemd.exec(5)</code> (latest: systemd 262). Terbit/pembaruan: Versi dokumentasi terbaru (systemd 262; tanpa tanggal di halaman). Dicek: 8 Des 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html" rel="noopener">S5</a> freedesktop.org, <code>systemd.unit(5)</code>. Terbit/pembaruan: Versi dokumentasi terbaru (systemd 262; tanpa tanggal di halaman). Dicek: 8 Des 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemctl.html" rel="noopener">S6</a> freedesktop.org, <code>systemctl(1)</code>. Terbit/pembaruan: Versi dokumentasi terbaru (systemd 262; tanpa tanggal di halaman). Dicek: 8 Des 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/journalctl.html" rel="noopener">S7</a> freedesktop.org, <code>journalctl(1)</code>. Terbit/pembaruan: Versi dokumentasi terbaru (systemd 262; tanpa tanggal di halaman). Dicek: 8 Des 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/255/systemd-analyze.html" rel="noopener">S8</a> freedesktop.org, <code>systemd-analyze(1)</code> (versi 255). Terbit/pembaruan: Versi rilis systemd 255 (tanpa tanggal di halaman). Dicek: 8 Des 2026.</li><li><a href="https://discourse.ubuntu.com/t/ubuntu-24-04-lts-noble-numbat-release-notes/39890" rel="noopener">S9</a> Ubuntu Discourse (resmi Canonical), Ubuntu 24.04 LTS (Noble Numbat) Release Notes. Terbit/pembaruan: 11 Apr 2024. Dicek: 8 Des 2026.</li><li><a href="https://documentation.ubuntu.com/server/how-to/security/user-management/" rel="noopener">S11</a> Ubuntu Server Documentation, User management. Terbit/pembaruan: Tidak mencantumkan tanggal edit di halaman (copyright 2026). Dicek: 8 Des 2026.</li><li><a href="https://documentation.ubuntu.com/server/explanation/security/security_suggestions/" rel="noopener">S12</a> Ubuntu Server Documentation, Security suggestions. Terbit/pembaruan: Tidak mencantumkan tanggal edit di halaman (copyright 2026). Dicek: 8 Des 2026.</li><li><a href="https://man7.org/linux/man-pages/man8/useradd.8.html" rel="noopener">S13</a> Linux man-pages (<code>man7.org</code>), <code>useradd(8)</code>. Terbit/pembaruan: shadow-utils 4.19.0 (4 Agu 2026; render HTML 9 Sep 2026). Dicek: 8 Des 2026.</li><li><a href="https://man7.org/linux/man-pages/man8/ss.8.html" rel="noopener">S14</a> Linux man-pages (<code>man7.org</code>), <code>ss(8)</code>. Terbit/pembaruan: tanggal isi manpage tidak dicantumkan (render HTML 9 Sep 2026). Dicek: 8 Des 2026.</li><li><a href="https://docs.python.org/3/library/http.server.html" rel="noopener">S15</a> Python 3 Official Documentation, <code>http.server</code>. Terbit/pembaruan: dokumentasi Python 3 aktif (pembaruan terakhir 8 Des 2026). Dicek: 8 Des 2026.</li><li><a href="https://nodejs.org/api/http.html" rel="noopener">S16</a> Node.js Official Documentation, <code>http</code> module. Terbit/pembaruan: Dokumentasi aktif (tanpa tanggal edit di halaman). Dicek: 8 Des 2026.</li><li><a href="https://github.com/nodejs/Release/blob/main/schedule.json" rel="noopener">S18</a> Node.js Release Working Group, jadwal rilis (<code>schedule.json</code>, akhir dukungan Node.js 18 pada 2025-04-30). Terbit/pembaruan: tanggal halaman tidak dicantumkan. Dicek: 8 Des 2026.</li><li><a href="https://docs.python.org/3/library/venv.html" rel="noopener">S19</a> Python 3 Official Documentation, <code>venv</code>. Terbit/pembaruan: dokumentasi Python 3 aktif (pembaruan terakhir 8 Des 2026). Dicek: 8 Des 2026.</li></ul>
 <h2 id="id-s11">Tanya jawab</h2>
 <div class="faq-list"><details class="faq-item"><summary>Kenapa tidak cukup menjalankan aplikasi di sesi SSH, tmux, atau screen saja?</summary><p>Sesi SSH biasa dapat kehilangan proses ketika koneksi terputus. tmux atau screen membantu mempertahankan sesi, tetapi tidak menggantikan pengelolaan layanan saat reboot. Dengan systemd, kamu bisa mengatur auto-start, restart saat gagal, akun proses, pembatasan akses, dan log terpusat melalui journalctl, sehingga perawatan aplikasi lebih mudah diperiksa.</p></details>
 <details class="faq-item"><summary>Apakah aku tetap perlu membuat akun layanan non-sudo jika VPS ini hanya untuk proyek pribadi?</summary><p>Ya, pemisahan akun tetap disarankan walaupun VPS hanya dipakai sendiri. Jika ada celah keamanan di kode aplikasi atau pustaka pihak ketiga, proses yang berjalan sebagai akun layanan non-sudo tidak bisa langsung mengubah konfigurasi sistem atau membaca folder pribadi user sudo kamu. Dampaknya jauh lebih mudah dibatasi.</p></details>
