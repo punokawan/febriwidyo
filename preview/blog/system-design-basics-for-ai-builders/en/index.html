@@ -18,7 +18,7 @@
 <meta property="og:type" content="article" />
 <meta property="og:title" content="System Design Basics for AI Beginners and Builders" />
 <meta property="og:description" content="Learn system design basics for AI apps and agents: map core components, simulate single-VPS capacity, track p95 latency, and set practical starter SLO targets." />
-<meta property="og:image:alt" content="On a single server with a dial gauge, a route leads from a laptop user through a gateway and an app, then branches toward a database and an AI model chip." />
+<meta property="og:image:alt" content="A robot with a laptop faces a green gateway, a server rack with a dial gauge, data storage, and an AI chip." />
 <meta property="og:locale" content="en_US" />
 <meta property="og:locale:alternate" content="id_ID" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -140,7 +140,7 @@ ul.fwc-list,ol.fwc-list{list-style:none;padding-left:0}
       <p class="lead">Learn system design basics for AI apps and agents: map core components, simulate single-VPS capacity, track p95 latency, and set practical starter SLO targets.</p>
       <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-09">Dec 9, 2026</time><span class="dot">·</span><span>7 min read</span></div>
     </div>
-    <figure class="hero-figure"><img src="../2026-12-09-sd1-hero-a-v1.png" width="1672" height="941" alt="On a single server with a dial gauge, a route leads from a laptop user through a gateway and an app, then branches toward a database and an AI model chip." fetchpriority="high" /></figure>
+    <figure class="hero-figure"><img src="../2026-12-09-sd1-hero-a-v2.png" width="1672" height="941" alt="A robot with a laptop faces a green gateway, a server rack with a dial gauge, data storage, and an AI chip." fetchpriority="high" /></figure>
   </div>
 </div></section>
 <div class="shell post-layout">
@@ -179,7 +179,7 @@ Traffic type: Public web users + internal automation</code></pre>
 <p>Reason: A fixed workflow makes structured tasks easier to reason about before adding dynamic tool selection.</p>
 <p>A workflow follows predefined code paths; an agent lets the model choose steps and tools dynamically. Start with a single model call when that solves the task.</p>
 <p><strong>Success check:</strong> Each AI feature is labelled as a single call, fixed workflow, or dynamic agent.</p>
-<figure class="inline-fig"><img src="../2026-12-09-sd1-isi-1-lima-komponen-arsitektur-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="An ingress gate connects to an app block on a single VPS, with branches to local storage, a monitoring dial, and an AI service orb outside the server platform." /></figure>
+<figure class="inline-fig"><img src="../2026-12-09-sd1-isi-1-lima-komponen-arsitektur-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Illustration of five core single-VPS architecture components: an ingress gate, central app block, local storage cylinder, external AI service orb outside the host, and a monitoring dial." /></figure>
 <h2 id="en-s3">2. Simulate capacity and token use</h2>
 <h3>2.1 Estimate average and peak RPS</h3>
 <p>Reference: <a href="https://sre.google/sre-book/service-level-objectives/" rel="noopener">Google SRE Book</a>, checked 9 December 2026.</p>
@@ -225,7 +225,7 @@ monthly_output_tokens   = 750000 * 30           # 22,500,000 output tokens/month
 # Next action: multiply monthly tokens by your chosen provider's rate per 1M tokens
 # and compare against the hard spending cap set in A7.</code></pre>
 <p><strong>Success check:</strong> You have a monthly token estimate and know which current provider rates to supply.</p>
-<figure class="inline-fig"><img src="../2026-12-09-sd1-isi-2-workflow-vs-agent-ekor-latensi-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A straight track with three stepping stones shows a fixed workflow, while balls queue along a branching, looping agent track." /></figure>
+<figure class="inline-fig"><img src="../2026-12-09-sd1-isi-2-workflow-vs-agent-ekor-latensi-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Visual comparison of two AI execution patterns: a straight stepped track on the left represents a predictable workflow, while a looping branched track with queued spheres on the right shows variable agent latency." /></figure>
 <h2 id="en-s4">3. Set initial SLI and SLO targets</h2>
 <h3>3.1 Write a small reliability sheet</h3>
 <p>Reason: A few user-facing indicators make reliability decisions measurable.</p>
@@ -255,7 +255,7 @@ Service: starter-app (https://example.com)
 <p>Review the table below against actual observations before adding servers. Percentages are example revisit triggers, not universal hardware limits.</p>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Signal</th><th>Next decision</th></tr></thead><tbody><tr><td>Persistent peak CPU/RAM saturation</td><td>Tune first, then evaluate scale-up or SD8</td></tr><tr><td>HTTP requests waiting on AI</td><td>Queue and worker (SD5), cache and rate limit (SD4)</td></tr><tr><td>Local database write contention</td><td>Review SQLite versus PostgreSQL (SD3)</td></tr><tr><td>Availability required during host loss</td><td>Multiple nodes and health checks (SD8)</td></tr></tbody></table></div>
 <p><strong>Success check:</strong> You can name the signal that would justify each next change.</p>
-<figure class="inline-fig"><img src="../2026-12-09-sd1-isi-3-empat-tanda-batas-vps-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Four gauges surround a single server, with one needle nearing the amber limit and a dashed path leading to two separate components." /></figure>
+<figure class="inline-fig"><img src="../2026-12-09-sd1-isi-3-empat-tanda-batas-vps-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Illustration of a single VPS surrounded by four load gauges with one nearing the amber threshold, connected by a stepped path toward separate future components on the right." /></figure>
 <h2 id="en-s5">4. Record the architecture decision</h2>
 <h3>4.1 Write a one-page ADR</h3>
 <p>Reference: <a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html" rel="noopener">AWS Well-Architected</a>, checked 9 December 2026.</p>
@@ -450,7 +450,7 @@ or deferred) and the first 3 real metrics I should measure next.</code></pre>
       <p class="lead">Pelajari peta dasar system design untuk aplikasi dan agent AI: komponen inti, simulasi kapasitas VPS, latensi p95, dan target SLO awal sebelum memecah server.</p>
       <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-09">9 Des 2026</time><span class="dot">·</span><span>8 menit baca</span></div>
     </div>
-    <figure class="hero-figure"><img src="../2026-12-09-sd1-hero-a-v1.png" width="1672" height="941" alt="Di atas satu server dengan pengukur kapasitas berjarum, jalur dari pengguna laptop melewati gerbang dan aplikasi, lalu bercabang ke basis data dan cip model AI." fetchpriority="high" /></figure>
+    <figure class="hero-figure"><img src="../2026-12-09-sd1-hero-a-v2.png" width="1672" height="941" alt="Robot dengan laptop menghadap gerbang hijau, rak server dengan pengukur berjarum, penyimpanan data, dan cip AI." fetchpriority="high" /></figure>
   </div>
 </div></section>
 <div class="shell post-layout">
@@ -489,7 +489,7 @@ Traffic type: Public web users + internal automation</code></pre>
 <p>Merujuk Anthropic Engineering (terbit 19 Des 2024, dicek 9 Des 2026), memilih workflow tetap untuk tugas terstruktur menjaga latensi dan biaya tetap dapat diprediksi, sementara pola agent dinamis hanya dipakai bila langkah penyelesaian tidak bisa ditentukan di awal.</p>
 <p>Workflow mengikuti jalur kode yang sudah ditentukan; agent memberi model kendali untuk memilih langkah dan tool secara dinamis. Mulai dengan satu panggilan model bila itu sudah menyelesaikan tugas.</p>
 <p><strong>Tanda berhasil:</strong> Setiap fitur AI di aplikasimu memiliki label jelas apakah cukup berupa satu panggilan LLM, workflow tetap, atau benar-benar membutuhkan agent dinamis.</p>
-<figure class="inline-fig"><img src="../2026-12-09-sd1-isi-1-lima-komponen-arsitektur-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Gerbang masuk terhubung ke blok aplikasi di atas satu VPS, dengan cabang ke penyimpanan lokal, panel pemantauan, dan bola layanan AI di luar alas server." /></figure>
+<figure class="inline-fig"><img src="../2026-12-09-sd1-isi-1-lima-komponen-arsitektur-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Ilustrasi lima komponen inti arsitektur satu VPS: gerbang ingress, blok aplikasi di tengah, tabung penyimpanan lokal, bola layanan AI eksternal di luar server, dan panel pemantauan." /></figure>
 <h2 id="id-s3">2. Lakukan simulasi kapasitas awal: RPS, p95, dan anggaran token</h2>
 <h3>2.1 Hitung simulasi RPS rata-rata, RPS puncak, dan latensi p95</h3>
 <p>Rujukan: <a href="https://sre.google/sre-book/service-level-objectives/" rel="noopener">Google SRE Book</a>, dicek 9 Desember 2026.</p>
@@ -535,7 +535,7 @@ monthly_output_tokens   = 750000 * 30           # 22,500,000 output tokens/month
 # Next action: multiply monthly tokens by your chosen provider's rate per 1M tokens
 # and compare against the hard spending cap set in A7.</code></pre>
 <p><strong>Tanda berhasil:</strong> Kamu mendapatkan estimasi panggilan API harian dan total token bulanan sebelum meluncurkan fitur, serta melihat seberapa besar pengali <code>llm_calls_per_task</code> menggandakan tagihan apabila loop agent tidak dibatasi.</p>
-<figure class="inline-fig"><img src="../2026-12-09-sd1-isi-2-workflow-vs-agent-ekor-latensi-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Jalur lurus dengan tiga pijakan menunjukkan alur kerja tetap, sementara bola mengantre di jalur agen yang bercabang dan melingkar." /></figure>
+<figure class="inline-fig"><img src="../2026-12-09-sd1-isi-2-workflow-vs-agent-ekor-latensi-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Perbandingan visual dua pola kerja AI: jalur lurus berurutan di kiri menggambarkan workflow stabil, sedangkan jalur bercabang melingkar dengan antrean bola di kanan menggambarkan loop agent dengan latensi bervariasi." /></figure>
 <h2 id="id-s4">3. Tetapkan target SLI/SLO awal dan kenali empat tanda batas satu VPS</h2>
 <h3>3.1 Susun tabel SLI dan SLO awal yang realistis</h3>
 <p>Beberapa indikator yang mewakili pengalaman pengguna memberi patokan terukur untuk menilai keandalan.</p>
@@ -565,7 +565,7 @@ Service: starter-app (https://example.com)
 <p>Bandingkan pengamatan nyata dengan tabel berikut sebelum menambah server. Persentase dalam ADR adalah contoh pemicu evaluasi, bukan batas perangkat keras yang berlaku umum.</p>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Sinyal</th><th>Keputusan berikutnya</th></tr></thead><tbody><tr><td>CPU/RAM terus jenuh saat puncak</td><td>Rapikan dulu, lalu evaluasi scale-up atau SD8</td></tr><tr><td>Permintaan HTTP menunggu AI</td><td>Antrean dan worker (SD5), cache dan rate limit (SD4)</td></tr><tr><td>Penulisan database lokal mengantre</td><td>Tinjau SQLite atau PostgreSQL (SD3)</td></tr><tr><td>Perlu tetap tersedia saat host mati</td><td>Banyak node dan health check (SD8)</td></tr></tbody></table></div>
 <p><strong>Tanda berhasil:</strong> Kamu bisa menilai kondisi VPS saat ini terhadap empat tanda di atas dan menunda migrasi rumit bila keempat tanda belum muncul.</p>
-<figure class="inline-fig"><img src="../2026-12-09-sd1-isi-3-empat-tanda-batas-vps-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Empat pengukur mengelilingi satu server, dengan satu jarum mendekati batas kuning jingga dan jalur putus-putus menuju dua komponen terpisah." /></figure>
+<figure class="inline-fig"><img src="../2026-12-09-sd1-isi-3-empat-tanda-batas-vps-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Ilustrasi satu server VPS dikelilingi empat pengukur beban yang salah satunya mendekati zona amber, dengan jalur bertahap menuju komponen terpisah di sisi kanan." /></figure>
 <h2 id="id-s5">4. Catat keputusan arsitektur dalam ADR satu halaman</h2>
 <h3>4.1 Tulis Architecture Decision Record (ADR) pertama proyekmu</h3>
 <p>Rujukan: <a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html" rel="noopener">AWS Well-Architected</a>, dicek 9 Desember 2026.</p>
