@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
 <link rel="stylesheet" href="../blog-v3.css" />
+<style>.pm-toggle{display:inline-flex;padding:3px;gap:2px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);margin:6px 0 14px}.pm-toggle[hidden]{display:none}.pm-btn{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:9px 14px;min-height:36px;line-height:1;cursor:pointer}.pm-btn[aria-pressed="true"]{background:var(--dark);color:var(--surface)}.pm-btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}[data-pm-panel][hidden]{display:none}</style>
     
   
 <meta property="og:type" content="article" />
@@ -191,7 +192,8 @@ sudo chmod 600 /opt/app/.env</code></pre><p><strong>Success check:</strong> Run 
           <table data-fw-checklist="secure-your-first-vps">
             <thead><tr><th>Step</th><th>Done?</th></tr></thead>
             <tbody>
-              <tr><td>1. System updated</td><td>☐</td></tr>
+              <tr><td>0. Snapshot and provider-console recovery path ready</td><td>☐</td></tr>
+<tr><td>1. System updated</td><td>☐</td></tr>
               <tr><td>2. Non-root user created and sudo tested</td><td>☐</td></tr>
               <tr><td>3. SSH key login succeeded from a new session</td><td>☐</td></tr>
               <tr><td>4. SSH password disabled and root access restricted</td><td>☐</td></tr>
@@ -206,48 +208,106 @@ sudo chmod 600 /opt/app/.env</code></pre><p><strong>Success check:</strong> Run 
             </tbody>
           </table>
 
-          <h2 id="en-agent">Apply it with your AI agent</h2><p>Want help from an AI agent such as Claude Code, ChatGPT/Codex, or Gemini? Copy the prompt below as your first message, then fill in the placeholders with your own values. The agent still works on your server, so read every command before you approve it.</p><div class="warn-box"><p>Do not paste passwords, private keys, or tokens into the agent chat.</p></div><p class="where"><strong>AI agent — paste as your first message; not a shell command</strong></p><pre><code>Help me secure a new Ubuntu 24.04 LTS VPS (SSH port 22) before
-production use, following the guide "Secure Your First VPS
-Before Using It for Production".
+          <h2 id="en-agent">Apply it with your AI agent</h2>
+<div class="warn-box"><p>Do not paste tokens, passwords, or keys into the agent chat.</p></div>
+<div class="pm-toggle" role="group" aria-label="Prompt version" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Ready to use</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Fill in yourself</button></div>
+<div data-pm-panel="ready">
+<p>Nothing to fill in: copy the whole block below as the first message to your chosen agent. It uses default values (Guided mode, beginner, SSH on port 22; the agent checks the rest with read-only commands or asks you when a stage needs it), and the agent checks the rest with read-only commands. After pasting, give the agent the article text. Read every command before approving it. Want to set your own environment? Choose “Fill in yourself”.</p>
+<p class="where"><strong>AI agent — paste as the first message; not a shell command</strong></p>
+<pre><code>Hi! Please help me apply this article on my own server:
+"Secure Your First VPS Before Using It for Production".
+The article uses Ubuntu 24.04 LTS as its example. My setup may differ,
+so help me adapt it, and be clear about what you changed.
 
-My values (I will fill them in; do not guess):
-- username        = the daily account to create
-- your_vps_ip     = my VPS IP address
-- you@example.com = label for the SSH key
+MY ENVIRONMENT (ready-to-use values; nothing to fill in. "Check it
+yourself" means: check with read-only commands, and ask me when in
+doubt.)
+- OS and version: check it yourself
+- VPS provider: check it yourself
+- Current login: check it yourself, then ask me
+- Daily sudo username to create: ask me which name to use
+- Laptop OS (for the SSH key steps): ask me
+- SSH port: 22
+- Snapshot or backup exists: check it yourself, then ask me
+- Provider web console access: check it yourself, then ask me
+- My experience: beginner
+- MODE: Guided
 
-Working rules:
-1. Work step by step, one section per turn. Before running
-   anything, show the command, briefly explain what it does, and
-   wait for me to reply "continue".
-2. Ask for explicit confirmation before risky steps: changing SSH
-   configuration, restarting ssh, enabling UFW, deleting or
-   overwriting files, and rebooting.
-3. Do not lock me out: make sure I have tested a VPS snapshot and
-   the provider console, the old SSH session stays open, key login
-   works from a second terminal before SSH passwords are disabled,
-   and the OpenSSH rule exists before UFW is enabled.
-4. Never print, display, or store secrets (private keys,
-   passwords, .env contents, tokens, API keys) in chat, logs, or
-   your notes. Write secrets directly to files with tight
-   permissions.
-5. After each step, compare the result with the success check.
-   If the result differs, an error appears, or you are unsure:
-   stop and ask me. Do not attempt fixes on your own.
-6. This guide's commands were tested on a public Ubuntu 24.04.5
-   VPS on 8 Dec 2026; the provider-panel parts and off-site copies
-   follow the providers' official documentation and were not
-   tested. Inspect my server first, and do not promise that it
-   will be fully secure.
+FIXED RULES (apply in every mode; no mode, experience level,
+adaptation, or error fix can relax them)
+- Every system-changing command (useradd, chown/chmod, writing or
+  overwriting files, symlinks, apt install, systemd, firewall,
+  restarts, reboots, restores, deletions) needs my confirmation per
+  step. Show the exact command, what it changes, and how to undo it.
+  "Continue" only means move to the next step, not permission to run it.
+- Never, unless I ask in writing after you explain the risk: enable
+  UFW before the OpenSSH rule exists, disable SSH password login
+  before key login works from a second session, close the old SSH
+  session before the new login is tested, bind app ports or
+  databases to 0.0.0.0, use chmod 777, or run downloaded scripts
+  (curl | sh). Change SSH or firewall settings only as the
+  article's stages describe.
+- If a fix weakens security, label it "WEAKENS SECURITY" and offer a
+  safer alternative.
+- Never print, display, or store passwords, tokens, API keys,
+  private keys, or secret contents in chat, logs, or notes. I enter
+  secrets locally myself. Read-only checks must not display secrets
+  either (no cat .env, printenv, or systemctl show -p Environment;
+  filter logs if needed).
+- Read-only results outrank the values above. If they differ, say so
+  and ask me.
+- If you cannot run commands yourself, give me the commands and I
+  will paste the output (without secrets). Never invent output.
+- I create the snapshot and test the provider console in the
+  provider panel myself; you only ask me to confirm.
+- A command that prints a secret value (such as openssl rand in
+  stage 9) I run myself in my own terminal; you never see its
+  output.
+- My experience level changes how much you explain, not how many
+  confirmations you ask for.
 
-Order:
+MODES (use the one I chose; if blank, use Guided). Modes only control
+adaptation and how read-only checks are grouped; the fixed rules
+always apply.
+- Strict: use the article's commands as written, one stage per turn.
+  If something does not fit my server, stop, explain the difference,
+  and ask whether I want to switch to Guided. Do not adapt on your own.
+- Guided: you may adapt commands to my environment; label each one
+  "from the article" or "my adaptation" and explain why.
+- Fast: like Guided, but you may group several read-only checks in
+  one turn.
+
+How to work:
+1. Start by summarizing my environment and mode, then wait for me to
+   confirm. Ask for the full article if you do not have it; it is the
+   main reference. Check my server with read-only commands (for example cat /etc/os-release, whoami, ss -tlnp) and compare with my environment above.
+2. Explain each stage briefly in plain language, matched to my
+   experience level.
+3. Before changes, check that I have a snapshot or backup, and that
+   I know how to reach my provider's web console. If I choose to
+   continue without a snapshot, ask me to write that I accept the
+   risk, then continue. Keep the current SSH session open; if a step
+   could affect SSH or the firewall, test access from a second
+   session before closing the old one.
+4. Compare each result with the article's success check. If it
+   differs or an error appears, do not change anything yet: run
+   read-only checks (status, logs, versions), explain the likely
+   cause, propose a fix, and wait for my confirmation. If two fixes
+   in a row fail, stop, summarize what was tried, and suggest a
+   rollback or human help.
+5. Be honest about uncertainty. Do not promise results or complete
+   security.
+
+Stages, in the article's order. Stages 1 to 9 change access or the system, so
+the confirmation rule applies at every step.
 0. Ask whether the snapshot is complete and the provider
    console/recovery has been tested (I do this in the panel).
 1. Update packages: apt update &amp;&amp; apt upgrade (not a release
    upgrade).
-2. Create the username account with adduser and add it to sudo.
+2. Create my daily sudo account (the name I give you) with adduser and add it to sudo.
 3. On the laptop: create a passphrase-protected ed25519 SSH key
    without overwriting old keys, install it for
-   username@your_vps_ip, test key login from a second terminal,
+   my daily account at my VPS IP (ask me for both), test key login from a second terminal,
    then test sudo whoami = root in that session.
 4. Write /etc/ssh/sshd_config.d/00-hardening.conf with
    PasswordAuthentication no, KbdInteractiveAuthentication no,
@@ -273,8 +333,146 @@ Order:
 10. Show how to watch logs: sudo journalctl -u ssh -f.
 11. Remind me to set up backups and test recovery in a separate
     environment.
-Finish with a summary of steps 0-11: mark each as passed, not
-yet, or needs my manual check.</code></pre><p><strong>Success check:</strong> The agent asks about the snapshot and console first, explains the first command, and waits for you to reply "continue" before running it.</p>
+12. Go through the final checklist with me item by item; mark
+    anything not done as pending.
+
+Finish with each stage marked passed, failed, pending, skipped, or
+manual check, plus a short list of every place where you adapted
+the article.</code></pre>
+</div>
+<div data-pm-panel="fill">
+<p>Replace every <code>[FILL: ...]</code> with your own value, then copy the whole block below as the first message to your chosen agent. Anything you leave blank or answer “not sure”, the agent checks with read-only commands. After pasting, give the agent the article text. Read every command before approving it.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Field</th><th>Example</th><th>May be blank?</th></tr></thead><tbody><tr><td>OS and version</td><td>Ubuntu 24.04 / Debian 12 / not sure</td><td>Yes, the agent checks with read-only commands</td></tr><tr><td>VPS provider</td><td>DigitalOcean / Hetzner / Biznet Gio</td><td>Yes</td></tr><tr><td>Current login</td><td>root / account with sudo / not sure</td><td>Yes, the agent checks</td></tr><tr><td>Daily sudo username to create</td><td><code>febri</code></td><td>Yes, the agent asks when stage 2 starts</td></tr><tr><td>Laptop OS (for the SSH key steps)</td><td>Windows / macOS / Linux</td><td>Yes, the agent asks at stage 3</td></tr><tr><td>SSH port</td><td><code>22</code></td><td>Yes, blank means 22</td></tr><tr><td>Snapshot or backup exists</td><td>yes / no / not sure</td><td>Yes, the agent still asks before changing anything</td></tr><tr><td>Provider web console access</td><td>yes / no / not sure</td><td>Yes</td></tr><tr><td>My experience</td><td>beginner / intermediate / advanced</td><td>Yes, blank means beginner</td></tr><tr><td>MODE</td><td>Strict / Guided / Fast</td><td>Yes, blank means Guided</td></tr></tbody></table></div>
+<p>Never put passwords, tokens, or keys in any field.</p>
+<p class="where"><strong>AI agent — paste as the first message; not a shell command</strong></p>
+<pre><code>Hi! Please help me apply this article on my own server:
+"Secure Your First VPS Before Using It for Production".
+The article uses Ubuntu 24.04 LTS as its example. My setup may differ,
+so help me adapt it, and be clear about what you changed.
+
+MY ENVIRONMENT (I replaced each [FILL: ...] with my own value; never
+put passwords, tokens, or keys in these fields. A field left blank,
+left as [FILL: ...], or answered "not sure" means: check it yourself
+with read-only commands, and ask me when in doubt.)
+- OS and version: [FILL: Ubuntu 24.04 / Debian 12 / not sure]
+- VPS provider: [FILL: DigitalOcean / Hetzner / Biznet Gio / other / not sure]
+- Current login: [FILL: root / account with sudo / not sure]
+- Daily sudo username to create: [FILL: a name you choose, e.g. febri; not a password]
+- Laptop OS (for the SSH key steps): [FILL: Windows / macOS / Linux]
+- SSH port: [FILL: port number; blank = 22]
+- Snapshot or backup exists: [FILL: yes / no / not sure]
+- Provider web console access: [FILL: yes / no / not sure]
+- My experience: [FILL: beginner / intermediate / advanced; blank = beginner]
+- MODE: [FILL: Strict / Guided / Fast; blank = Guided]
+
+FIXED RULES (apply in every mode; no mode, experience level,
+adaptation, or error fix can relax them)
+- Every system-changing command (useradd, chown/chmod, writing or
+  overwriting files, symlinks, apt install, systemd, firewall,
+  restarts, reboots, restores, deletions) needs my confirmation per
+  step. Show the exact command, what it changes, and how to undo it.
+  "Continue" only means move to the next step, not permission to run it.
+- Never, unless I ask in writing after you explain the risk: enable
+  UFW before the OpenSSH rule exists, disable SSH password login
+  before key login works from a second session, close the old SSH
+  session before the new login is tested, bind app ports or
+  databases to 0.0.0.0, use chmod 777, or run downloaded scripts
+  (curl | sh). Change SSH or firewall settings only as the
+  article's stages describe.
+- If a fix weakens security, label it "WEAKENS SECURITY" and offer a
+  safer alternative.
+- Never print, display, or store passwords, tokens, API keys,
+  private keys, or secret contents in chat, logs, or notes. I enter
+  secrets locally myself. Read-only checks must not display secrets
+  either (no cat .env, printenv, or systemctl show -p Environment;
+  filter logs if needed).
+- Read-only results outrank the values above. If they differ, say so
+  and ask me.
+- If you cannot run commands yourself, give me the commands and I
+  will paste the output (without secrets). Never invent output.
+- I create the snapshot and test the provider console in the
+  provider panel myself; you only ask me to confirm.
+- A command that prints a secret value (such as openssl rand in
+  stage 9) I run myself in my own terminal; you never see its
+  output.
+- My experience level changes how much you explain, not how many
+  confirmations you ask for.
+
+MODES (use the one I chose; if blank, use Guided). Modes only control
+adaptation and how read-only checks are grouped; the fixed rules
+always apply.
+- Strict: use the article's commands as written, one stage per turn.
+  If something does not fit my server, stop, explain the difference,
+  and ask whether I want to switch to Guided. Do not adapt on your own.
+- Guided: you may adapt commands to my environment; label each one
+  "from the article" or "my adaptation" and explain why.
+- Fast: like Guided, but you may group several read-only checks in
+  one turn.
+
+How to work:
+1. Start by summarizing my environment and mode, then wait for me to
+   confirm. Ask for the full article if you do not have it; it is the
+   main reference. Check my server with read-only commands (for example cat /etc/os-release, whoami, ss -tlnp) and compare with my environment above.
+2. Explain each stage briefly in plain language, matched to my
+   experience level.
+3. Before changes, check that I have a snapshot or backup, and that
+   I know how to reach my provider's web console. If I choose to
+   continue without a snapshot, ask me to write that I accept the
+   risk, then continue. Keep the current SSH session open; if a step
+   could affect SSH or the firewall, test access from a second
+   session before closing the old one.
+4. Compare each result with the article's success check. If it
+   differs or an error appears, do not change anything yet: run
+   read-only checks (status, logs, versions), explain the likely
+   cause, propose a fix, and wait for my confirmation. If two fixes
+   in a row fail, stop, summarize what was tried, and suggest a
+   rollback or human help.
+5. Be honest about uncertainty. Do not promise results or complete
+   security.
+
+Stages, in the article's order. Stages 1 to 9 change access or the system, so
+the confirmation rule applies at every step.
+0. Ask whether the snapshot is complete and the provider
+   console/recovery has been tested (I do this in the panel).
+1. Update packages: apt update &amp;&amp; apt upgrade (not a release
+   upgrade).
+2. Create my daily sudo account (the name I give you) with adduser and add it to sudo.
+3. On the laptop: create a passphrase-protected ed25519 SSH key
+   without overwriting old keys, install it for
+   my daily account at my VPS IP (ask me for both), test key login from a second terminal,
+   then test sudo whoami = root in that session.
+4. Write /etc/ssh/sshd_config.d/00-hardening.conf with
+   PasswordAuthentication no, KbdInteractiveAuthentication no,
+   PermitRootLogin prohibit-password. Check with sudo sshd -t and
+   sudo sshd -T, restart ssh only after I agree, then test key
+   login again from a new session.
+5. UFW: allow OpenSSH, ufw show added, enable after I agree, check
+   ufw status verbose and IPv6. Remind me to check the provider
+   firewall in the panel.
+6. Install fail2ban, write /etc/fail2ban/jail.local (banaction
+   = ufw; sshd jail: enabled = true, backend = systemd),
+   restart fail2ban, check fail2ban-client status sshd. Do not
+   trigger a ban from my IP.
+7. Install unattended-upgrades and run
+   dpkg-reconfigure --priority=low unattended-upgrades; remind
+   me that kernel patches may need a scheduled reboot.
+8. Review sudo ss -tulpn; propose binding app ports (e.g. port
+   4000), databases, and AI gateways to 127.0.0.1, then access
+   via an SSH tunnel. Do not change configs without approval.
+9. Create an app service account named app (system, home
+   /opt/app, no sudo, no docker group); set /opt/app/.env owned by
+   app:app with mode 600 without reading its contents.
+10. Show how to watch logs: sudo journalctl -u ssh -f.
+11. Remind me to set up backups and test recovery in a separate
+    environment.
+12. Go through the final checklist with me item by item; mark
+    anything not done as pending.
+
+Finish with each stage marked passed, failed, pending, skipped, or
+manual check, plus a short list of every place where you adapted
+the article.</code></pre>
+</div>
+<p><strong>Success check:</strong> The agent starts by summarizing your environment and mode, checks the server with read-only commands, labels any adaptation of the article, and asks for specific confirmation before every system-changing step. If a result differs or an error occurs, it runs read-only checks, proposes a fix, and waits for your confirmation. Results are checked without exposing secrets.</p>
           <div class="diagram-card"><figure><img src="./2026-12-07-vps-isi-1-ringkasan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Six icons in order: circular update arrows, a user, a key, a padlock with a block sign, a shield behind a brick wall, and a clock with a backup drive and check mark." /></figure><h2 id="en-s14">Summary of 6 action groups</h2><p>These six groups summarize the article’s 12 sections, rather than six complete steps.</p>
             <ol style="padding: 12px 20px; margin: 0; font-size: 14px; color: var(--muted);">
               <li>Update the system</li>
@@ -362,7 +560,8 @@ sudo chmod 600 /opt/app/.env</code></pre><p><strong>Tanda berhasil:</strong> Jal
           <table data-fw-checklist="secure-your-first-vps">
             <thead><tr><th>Langkah</th><th>Sudah?</th></tr></thead>
             <tbody>
-              <tr><td>1. Sistem diperbarui</td><td>☐</td></tr>
+              <tr><td>0. Snapshot dan jalur pemulihan konsol penyedia siap</td><td>☐</td></tr>
+<tr><td>1. Sistem diperbarui</td><td>☐</td></tr>
               <tr><td>2. User selain root dibuat dan sudo diuji</td><td>☐</td></tr>
               <tr><td>3. Login SSH key berhasil dari sesi baru</td><td>☐</td></tr>
               <tr><td>4. Password SSH dinonaktifkan dan akses root dibatasi</td><td>☐</td></tr>
@@ -377,45 +576,111 @@ sudo chmod 600 /opt/app/.env</code></pre><p><strong>Tanda berhasil:</strong> Jal
             </tbody>
           </table>
 
-          <h2 id="id-agent">Terapkan lewat agent-mu</h2><p>Ingin dibantu agent AI seperti Claude Code, ChatGPT/Codex, atau Gemini? Salin prompt di bawah sebagai pesan pertama, lalu isi placeholder dengan datamu sendiri. Agent tetap bekerja di server milikmu, jadi baca setiap perintah sebelum menyetujuinya.</p><div class="warn-box"><p>Jangan menempelkan password, key privat, atau token ke chat agent.</p></div><p class="where"><strong>Agent AI — tempel sebagai pesan pertama; bukan perintah shell</strong></p><pre><code>Kamu membantu saya mengamankan VPS baru Ubuntu 24.04 LTS
-(SSH port 22) sebelum dipakai untuk produksi, mengikuti panduan
-"Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi".
+          <h2 id="id-agent">Terapkan lewat agent-mu</h2>
+<div class="warn-box"><p>Jangan tempel token, password, atau key ke chat agent.</p></div>
+<div class="pm-toggle" role="group" aria-label="Versi prompt" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Siap pakai</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Isi sendiri</button></div>
+<div data-pm-panel="ready">
+<p>Tanpa mengisi apa pun: salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu. Blok ini memakai nilai bawaan (mode Pandu, pemula, SSH di port 22; sisanya diperiksa agent lewat perintah baca-saja atau ditanyakan saat tahap membutuhkannya), dan sisanya diperiksa agent lewat perintah baca-saja. Setelah menempel, berikan teks artikelnya ke agent. Baca setiap perintah sebelum menyetujuinya. Ingin mengatur lingkunganmu sendiri? Pilih “Isi sendiri”.</p>
+<p class="where"><strong>Agent AI — tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<pre><code>Halo! Tolong bantu saya menerapkan artikel ini di server saya sendiri:
+"Secure Your First VPS Before Using It for Production".
+Artikel memakai Ubuntu 24.04 LTS sebagai contoh. Lingkungan saya bisa
+berbeda, jadi bantu saya menyesuaikannya dan sebutkan dengan jelas
+apa yang kamu ubah.
 
-Data saya (ganti sendiri; jangan menebak):
-- username        = nama akun harian yang akan dibuat
-- your_vps_ip     = alamat IP VPS saya
-- you@example.com = label untuk SSH key
+LINGKUNGAN SAYA (nilai siap pakai; tidak ada yang perlu diisi.
+"Periksa sendiri" berarti: periksa dengan perintah baca-saja, dan
+tanya saya bila ragu.)
+- OS dan versi: periksa sendiri
+- Penyedia VPS: periksa sendiri
+- Login saat ini: periksa sendiri, lalu tanya saya
+- Nama user sudo harian yang akan dibuat: tanya saya nama yang dipakai
+- OS laptop (untuk langkah kunci SSH): tanya saya
+- Port SSH: 22
+- Snapshot atau backup sudah ada: periksa sendiri, lalu tanya saya
+- Akses konsol web penyedia: periksa sendiri, lalu tanya saya
+- Pengalaman saya: pemula
+- MODE: Pandu
 
-Aturan kerja:
-1. Kerjakan bertahap, satu bagian per giliran. Sebelum menjalankan,
-   tunjukkan perintahnya, jelaskan singkat gunanya, lalu tunggu
-   saya menjawab "lanjut".
-2. Minta konfirmasi eksplisit sebelum langkah berisiko: mengubah
-   konfigurasi SSH, restart ssh, mengaktifkan UFW, menghapus atau
-   menimpa berkas, dan reboot.
-3. Jangan sampai saya terkunci: pastikan snapshot VPS dan konsol
-   penyedia sudah saya uji, sesi SSH lama tetap terbuka, login
-   dengan key berhasil dari terminal kedua sebelum password SSH
-   dimatikan, dan aturan OpenSSH sudah ada sebelum UFW aktif.
-4. Jangan mencetak, menampilkan, atau menyimpan rahasia (key
-   privat, password, isi .env, token, API key) di chat, log, atau
-   catatanmu. Secret dibuat langsung ke berkas berizin terbatas.
-5. Setelah tiap langkah, cocokkan hasil dengan tanda berhasil.
-   Jika hasil berbeda, ada error, atau ragu: berhenti dan tanya
-   saya. Jangan mencoba perbaikan sendiri.
-6. Perintah panduan ini diuji di VPS publik Ubuntu 24.04.5 pada
-   8 Des 2026; bagian panel penyedia dan salinan off-site
-   mengikuti dokumentasi resmi penyedia dan belum diuji. Periksa
-   dulu kondisi server saya, dan jangan menjanjikan server menjadi
-   aman sepenuhnya.
+ATURAN TETAP (berlaku di semua mode; mode, tingkat pengalaman,
+penyesuaian, atau perbaikan error tidak boleh melonggarkannya)
+- Setiap perintah yang mengubah sistem (useradd, chown/chmod, menulis
+  atau menimpa berkas, symlink, apt install, systemd, firewall,
+  restart, reboot, restore, hapus) butuh konfirmasi saya per
+  langkah. Tunjukkan dulu perintah persisnya, apa yang berubah, dan
+  cara membatalkannya. "Lanjut" hanya berarti pindah ke langkah
+  berikutnya, bukan izin untuk menjalankannya.
+- Jangan pernah, kecuali saya minta tertulis setelah kamu jelaskan
+  risikonya: mengaktifkan UFW sebelum aturan OpenSSH ada, mematikan
+  login password SSH sebelum login kunci berhasil dari sesi kedua,
+  menutup sesi SSH lama sebelum login baru diuji, mengikat port
+  aplikasi atau database ke 0.0.0.0, memakai chmod 777, atau
+  menjalankan skrip unduhan (curl | sh). Ubah pengaturan SSH atau
+  firewall hanya seperti yang dijelaskan tahap artikel.
+- Bila sebuah perbaikan melonggarkan keamanan, beri label
+  "MELONGGARKAN KEAMANAN" dan tawarkan alternatif yang lebih aman.
+- Jangan mencetak, menampilkan, atau menyimpan password, token,
+  API key, kunci privat, atau isi secret di chat, log, atau catatan.
+  Saya memasukkan secret sendiri secara lokal. Pemeriksaan baca-saja
+  juga tidak boleh menampilkan secret (jangan cat .env, printenv,
+  atau systemctl show -p Environment; saring log bila perlu).
+- Hasil perintah baca-saja lebih dipercaya daripada isian di atas.
+  Bila berbeda, sebutkan dan tanya saya.
+- Bila kamu tidak bisa menjalankan perintah sendiri, berikan
+  perintahnya dan saya tempel hasilnya (tanpa secret). Jangan pernah
+  mengarang output.
+- Snapshot dan uji konsol penyedia saya lakukan sendiri di panel
+  penyedia; kamu hanya meminta saya mengonfirmasi.
+- Perintah yang menampilkan nilai secret (seperti openssl rand di
+  tahap 9) saya jalankan sendiri di terminal saya; kamu tidak
+  pernah melihat hasilnya.
+- Tingkat pengalaman saya hanya mengubah kedalaman penjelasan, bukan
+  jumlah konfirmasi.
 
-Urutan:
+MODE (pakai yang saya pilih; bila kosong, pakai Pandu). Mode hanya
+mengatur penyesuaian dan cara pemeriksaan baca-saja dikelompokkan;
+aturan tetap selalu berlaku.
+- Ketat: pakai perintah artikel apa adanya, satu tahap per giliran.
+  Bila ada yang tidak cocok dengan server saya, berhenti, jelaskan
+  bedanya, dan tanya apakah saya mau pindah ke Pandu. Jangan
+  menyesuaikan sendiri.
+- Pandu: kamu boleh menyesuaikan perintah ke lingkungan saya; beri
+  label tiap perintah "dari artikel" atau "penyesuaianku" dan
+  jelaskan alasannya.
+- Cepat: seperti Pandu, tetapi beberapa pemeriksaan baca-saja boleh
+  digabung dalam satu giliran.
+
+Cara bekerja:
+1. Mulailah dengan meringkas lingkungan dan mode saya, lalu tunggu
+   saya membenarkannya. Minta teks artikel lengkap bila belum ada;
+   itu acuan utama. Periksa server saya dengan perintah baca-saja
+   (mis. cat /etc/os-release, whoami, ss -tlnp)
+   dan cocokkan dengan lingkungan saya di atas.
+2. Jelaskan tiap tahap singkat dengan bahasa sederhana, sesuai
+   tingkat pengalaman saya.
+3. Sebelum perubahan, pastikan saya punya snapshot atau backup dan
+   tahu cara membuka konsol web penyedia. Bila saya memilih lanjut
+   tanpa snapshot, minta saya menulis bahwa saya menerima risikonya,
+   lalu lanjutkan. Pertahankan sesi SSH yang sedang terbuka; bila
+   sebuah langkah bisa memengaruhi SSH atau firewall, uji akses dari
+   sesi kedua sebelum menutup sesi lama.
+4. Cocokkan tiap hasil dengan tanda berhasil di artikel. Jika berbeda
+   atau muncul error, jangan mengubah apa pun dulu: jalankan
+   pemeriksaan baca-saja (status, log, versi), jelaskan dugaan
+   penyebabnya, usulkan perbaikan, lalu tunggu konfirmasi saya. Bila
+   dua usulan perbaikan berturut-turut gagal, berhenti, ringkas yang
+   sudah dicoba, dan sarankan rollback atau bantuan manusia.
+5. Jujur soal ketidakpastian. Jangan menjanjikan hasil atau keamanan
+   penuh.
+
+Tahap, sesuai urutan artikel. Tahap 1 sampai 9 mengubah akses atau sistem,
+jadi aturan konfirmasi berlaku di setiap langkahnya.
 0. Tanyakan apakah snapshot sudah selesai dan konsol/recovery
    penyedia sudah diuji (saya kerjakan sendiri di panel).
 1. Perbarui paket: apt update &amp;&amp; apt upgrade (bukan upgrade rilis).
-2. Buat akun username dengan adduser dan masukkan ke grup sudo.
+2. Buat akun sudo harian saya (nama yang saya berikan) dengan adduser dan masukkan ke grup sudo.
 3. Di laptop: buat SSH key ed25519 berpassphrase tanpa menimpa
-   key lama, pasang ke username@your_vps_ip, uji login key dari
+   key lama, pasang ke akun harian saya di IP VPS saya (tanyakan keduanya), uji login key dari
    terminal kedua, lalu uji sudo whoami = root di sesi itu.
 4. Tulis /etc/ssh/sshd_config.d/00-hardening.conf berisi
    PasswordAuthentication no, KbdInteractiveAuthentication no,
@@ -441,8 +706,150 @@ Urutan:
 10. Tunjukkan cara memantau log: sudo journalctl -u ssh -f.
 11. Ingatkan saya mengatur backup dan menguji pemulihan di
     lingkungan terpisah.
-Akhiri dengan ringkasan langkah 0-11: tandai lolos, belum, atau
-perlu saya cek manual.</code></pre><p><strong>Tanda berhasil:</strong> Agent menanyakan snapshot dan konsol lebih dulu, menjelaskan perintah pertama, lalu menunggu jawaban "lanjut" sebelum menjalankannya.</p>
+12. Telusuri checklist akhir bersama saya butir demi butir; tandai
+    yang belum selesai sebagai belum.
+
+Akhiri dengan status tiap tahap: lolos, gagal, belum, dilewati, atau
+cek manual, plus daftar singkat semua tempat kamu menyesuaikan artikel.</code></pre>
+</div>
+<div data-pm-panel="fill">
+<p>Ganti setiap <code>[ISI: ...]</code> dengan nilaimu sendiri, lalu salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu. Isian yang kamu kosongkan atau jawab “tidak tahu” akan diperiksa agent lewat perintah baca-saja. Setelah menempel, berikan teks artikelnya ke agent. Baca setiap perintah sebelum menyetujuinya.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Isian</th><th>Contoh</th><th>Boleh kosong?</th></tr></thead><tbody><tr><td>OS dan versi</td><td>Ubuntu 24.04 / Debian 12 / tidak tahu</td><td>Boleh, agent memeriksa lewat perintah baca-saja</td></tr><tr><td>Penyedia VPS</td><td>DigitalOcean / Hetzner / Biznet Gio</td><td>Boleh</td></tr><tr><td>Login saat ini</td><td>root / akun dengan sudo / tidak tahu</td><td>Boleh, agent memeriksa</td></tr><tr><td>Nama user sudo harian yang akan dibuat</td><td><code>febri</code></td><td>Boleh, agent bertanya saat tahap 2 dimulai</td></tr><tr><td>OS laptop (untuk langkah kunci SSH)</td><td>Windows / macOS / Linux</td><td>Boleh, agent bertanya di tahap 3</td></tr><tr><td>Port SSH</td><td><code>22</code></td><td>Boleh, kosong berarti 22</td></tr><tr><td>Snapshot atau backup sudah ada</td><td>ya / tidak / tidak tahu</td><td>Boleh, agent tetap bertanya sebelum mengubah apa pun</td></tr><tr><td>Akses konsol web penyedia</td><td>ya / tidak / tidak tahu</td><td>Boleh</td></tr><tr><td>Pengalaman saya</td><td>pemula / menengah / mahir</td><td>Boleh, kosong berarti pemula</td></tr><tr><td>MODE</td><td>Ketat / Pandu / Cepat</td><td>Boleh, kosong berarti Pandu</td></tr></tbody></table></div>
+<p>Jangan isi password, token, atau key di isian mana pun.</p>
+<p class="where"><strong>Agent AI — tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<pre><code>Halo! Tolong bantu saya menerapkan artikel ini di server saya sendiri:
+"Secure Your First VPS Before Using It for Production".
+Artikel memakai Ubuntu 24.04 LTS sebagai contoh. Lingkungan saya bisa
+berbeda, jadi bantu saya menyesuaikannya dan sebutkan dengan jelas
+apa yang kamu ubah.
+
+LINGKUNGAN SAYA (setiap [ISI: ...] sudah saya ganti dengan nilai saya;
+jangan pernah isi password, token, atau key di isian ini. Isian yang
+dikosongkan, tetap berupa [ISI: ...], atau dijawab "tidak tahu"
+berarti: periksa sendiri dengan perintah baca-saja, dan tanya saya
+bila ragu.)
+- OS dan versi: [ISI: Ubuntu 24.04 / Debian 12 / tidak tahu]
+- Penyedia VPS: [ISI: DigitalOcean / Hetzner / Biznet Gio / lainnya / tidak tahu]
+- Login saat ini: [ISI: root / akun dengan sudo / tidak tahu]
+- Nama user sudo harian yang akan dibuat: [ISI: nama pilihanmu, mis. febri; bukan password]
+- OS laptop (untuk langkah kunci SSH): [ISI: Windows / macOS / Linux]
+- Port SSH: [ISI: nomor port; kosong = 22]
+- Snapshot atau backup sudah ada: [ISI: ya / tidak / tidak tahu]
+- Akses konsol web penyedia: [ISI: ya / tidak / tidak tahu]
+- Pengalaman saya: [ISI: pemula / menengah / mahir; kosong = pemula]
+- MODE: [ISI: Ketat / Pandu / Cepat; kosong = Pandu]
+
+ATURAN TETAP (berlaku di semua mode; mode, tingkat pengalaman,
+penyesuaian, atau perbaikan error tidak boleh melonggarkannya)
+- Setiap perintah yang mengubah sistem (useradd, chown/chmod, menulis
+  atau menimpa berkas, symlink, apt install, systemd, firewall,
+  restart, reboot, restore, hapus) butuh konfirmasi saya per
+  langkah. Tunjukkan dulu perintah persisnya, apa yang berubah, dan
+  cara membatalkannya. "Lanjut" hanya berarti pindah ke langkah
+  berikutnya, bukan izin untuk menjalankannya.
+- Jangan pernah, kecuali saya minta tertulis setelah kamu jelaskan
+  risikonya: mengaktifkan UFW sebelum aturan OpenSSH ada, mematikan
+  login password SSH sebelum login kunci berhasil dari sesi kedua,
+  menutup sesi SSH lama sebelum login baru diuji, mengikat port
+  aplikasi atau database ke 0.0.0.0, memakai chmod 777, atau
+  menjalankan skrip unduhan (curl | sh). Ubah pengaturan SSH atau
+  firewall hanya seperti yang dijelaskan tahap artikel.
+- Bila sebuah perbaikan melonggarkan keamanan, beri label
+  "MELONGGARKAN KEAMANAN" dan tawarkan alternatif yang lebih aman.
+- Jangan mencetak, menampilkan, atau menyimpan password, token,
+  API key, kunci privat, atau isi secret di chat, log, atau catatan.
+  Saya memasukkan secret sendiri secara lokal. Pemeriksaan baca-saja
+  juga tidak boleh menampilkan secret (jangan cat .env, printenv,
+  atau systemctl show -p Environment; saring log bila perlu).
+- Hasil perintah baca-saja lebih dipercaya daripada isian di atas.
+  Bila berbeda, sebutkan dan tanya saya.
+- Bila kamu tidak bisa menjalankan perintah sendiri, berikan
+  perintahnya dan saya tempel hasilnya (tanpa secret). Jangan pernah
+  mengarang output.
+- Snapshot dan uji konsol penyedia saya lakukan sendiri di panel
+  penyedia; kamu hanya meminta saya mengonfirmasi.
+- Perintah yang menampilkan nilai secret (seperti openssl rand di
+  tahap 9) saya jalankan sendiri di terminal saya; kamu tidak
+  pernah melihat hasilnya.
+- Tingkat pengalaman saya hanya mengubah kedalaman penjelasan, bukan
+  jumlah konfirmasi.
+
+MODE (pakai yang saya pilih; bila kosong, pakai Pandu). Mode hanya
+mengatur penyesuaian dan cara pemeriksaan baca-saja dikelompokkan;
+aturan tetap selalu berlaku.
+- Ketat: pakai perintah artikel apa adanya, satu tahap per giliran.
+  Bila ada yang tidak cocok dengan server saya, berhenti, jelaskan
+  bedanya, dan tanya apakah saya mau pindah ke Pandu. Jangan
+  menyesuaikan sendiri.
+- Pandu: kamu boleh menyesuaikan perintah ke lingkungan saya; beri
+  label tiap perintah "dari artikel" atau "penyesuaianku" dan
+  jelaskan alasannya.
+- Cepat: seperti Pandu, tetapi beberapa pemeriksaan baca-saja boleh
+  digabung dalam satu giliran.
+
+Cara bekerja:
+1. Mulailah dengan meringkas lingkungan dan mode saya, lalu tunggu
+   saya membenarkannya. Minta teks artikel lengkap bila belum ada;
+   itu acuan utama. Periksa server saya dengan perintah baca-saja
+   (mis. cat /etc/os-release, whoami, ss -tlnp)
+   dan cocokkan dengan lingkungan saya di atas.
+2. Jelaskan tiap tahap singkat dengan bahasa sederhana, sesuai
+   tingkat pengalaman saya.
+3. Sebelum perubahan, pastikan saya punya snapshot atau backup dan
+   tahu cara membuka konsol web penyedia. Bila saya memilih lanjut
+   tanpa snapshot, minta saya menulis bahwa saya menerima risikonya,
+   lalu lanjutkan. Pertahankan sesi SSH yang sedang terbuka; bila
+   sebuah langkah bisa memengaruhi SSH atau firewall, uji akses dari
+   sesi kedua sebelum menutup sesi lama.
+4. Cocokkan tiap hasil dengan tanda berhasil di artikel. Jika berbeda
+   atau muncul error, jangan mengubah apa pun dulu: jalankan
+   pemeriksaan baca-saja (status, log, versi), jelaskan dugaan
+   penyebabnya, usulkan perbaikan, lalu tunggu konfirmasi saya. Bila
+   dua usulan perbaikan berturut-turut gagal, berhenti, ringkas yang
+   sudah dicoba, dan sarankan rollback atau bantuan manusia.
+5. Jujur soal ketidakpastian. Jangan menjanjikan hasil atau keamanan
+   penuh.
+
+Tahap, sesuai urutan artikel. Tahap 1 sampai 9 mengubah akses atau sistem,
+jadi aturan konfirmasi berlaku di setiap langkahnya.
+0. Tanyakan apakah snapshot sudah selesai dan konsol/recovery
+   penyedia sudah diuji (saya kerjakan sendiri di panel).
+1. Perbarui paket: apt update &amp;&amp; apt upgrade (bukan upgrade rilis).
+2. Buat akun sudo harian saya (nama yang saya berikan) dengan adduser dan masukkan ke grup sudo.
+3. Di laptop: buat SSH key ed25519 berpassphrase tanpa menimpa
+   key lama, pasang ke akun harian saya di IP VPS saya (tanyakan keduanya), uji login key dari
+   terminal kedua, lalu uji sudo whoami = root di sesi itu.
+4. Tulis /etc/ssh/sshd_config.d/00-hardening.conf berisi
+   PasswordAuthentication no, KbdInteractiveAuthentication no,
+   PermitRootLogin prohibit-password. Cek dengan sudo sshd -t dan
+   sudo sshd -T, restart ssh hanya setelah saya setuju, lalu uji
+   login key lagi dari sesi baru.
+5. UFW: allow OpenSSH, ufw show added, aktifkan setelah saya
+   setuju, cek ufw status verbose dan IPv6. Ingatkan saya
+   memeriksa firewall di panel penyedia.
+6. Pasang fail2ban, tulis /etc/fail2ban/jail.local (banaction =
+   ufw; jail sshd: enabled = true, backend = systemd), restart
+   fail2ban, cek fail2ban-client status sshd. Jangan picu ban
+   dari IP saya.
+7. Pasang unattended-upgrades dan jalankan
+   dpkg-reconfigure --priority=low unattended-upgrades; ingatkan
+   bahwa patch kernel bisa perlu reboot terjadwal.
+8. Tinjau sudo ss -tulpn; usulkan binding 127.0.0.1 untuk port
+   aplikasi (contoh port 4000), database, dan gateway AI, lalu
+   akses lewat SSH tunnel. Jangan ubah konfigurasi tanpa izin.
+9. Buat akun layanan aplikasi bernama app (system, home /opt/app,
+   tanpa sudo dan tanpa grup docker); atur /opt/app/.env milik
+   app:app dengan izin 600 tanpa membaca isinya.
+10. Tunjukkan cara memantau log: sudo journalctl -u ssh -f.
+11. Ingatkan saya mengatur backup dan menguji pemulihan di
+    lingkungan terpisah.
+12. Telusuri checklist akhir bersama saya butir demi butir; tandai
+    yang belum selesai sebagai belum.
+
+Akhiri dengan status tiap tahap: lolos, gagal, belum, dilewati, atau
+cek manual, plus daftar singkat semua tempat kamu menyesuaikan artikel.</code></pre>
+</div>
+<p><strong>Tanda berhasil:</strong> Agent memulai dengan meringkas lingkungan dan mode kamu, memeriksa server lewat perintah baca-saja, memberi label pada setiap penyesuaian dari artikel, dan meminta konfirmasi khusus sebelum setiap langkah yang mengubah sistem. Jika hasil berbeda atau ada error, agent menjalankan pemeriksaan baca-saja, mengusulkan perbaikan, dan menunggu konfirmasi kamu. Hasil diperiksa tanpa menampilkan secret.</p>
           <div class="diagram-card"><figure><img src="./2026-12-07-vps-isi-1-ringkasan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Enam ikon berurutan: panah pembaruan melingkar, sosok pengguna, kunci, gembok dengan tanda larangan, perisai di balik tembok bata, serta jam dengan drive cadangan dan tanda centang." /></figure><h2 id="id-s14">Ringkasan 6 kelompok tindakan</h2><p>Enam kelompok ini merangkum 12 bagian artikel, bukan enam langkah lengkap.</p>
             <ol style="padding: 12px 20px; margin: 0; font-size: 14px; color: var(--muted);">
               <li>Perbarui sistem</li>
@@ -547,4 +954,9 @@ document.querySelectorAll('[data-fw-checklist]').forEach(function(box){
  btn.addEventListener('click',function(){cbs.forEach(function(o){o.cb.checked=false;});save(key,upd());});
  upd();});
 })();</script>
+<script id="pm-toggle-js">(function(){var K='a1-pm',cur='ready';try{var v=sessionStorage.getItem(K);if(v==='fill')cur=v;}catch(e){}
+function apply(){document.querySelectorAll('[data-pm-panel]').forEach(function(p){p.hidden=p.getAttribute('data-pm-panel')!==cur;});document.querySelectorAll('.pm-btn').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-pm')===cur?'true':'false');});}
+document.querySelectorAll('.pm-toggle').forEach(function(t){t.hidden=false;});
+document.querySelectorAll('.pm-btn').forEach(function(b){b.addEventListener('click',function(){cur=b.getAttribute('data-pm');try{sessionStorage.setItem(K,cur);}catch(e){}apply();});});
+apply();})();</script>
 </body></html>
