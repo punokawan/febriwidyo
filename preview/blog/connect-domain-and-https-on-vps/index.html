@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
 <link rel="stylesheet" href="./blog-v3.css" />
+<style>.pm-toggle{display:inline-flex;padding:3px;gap:2px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);margin:6px 0 14px}.pm-toggle[hidden]{display:none}.pm-btn{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:9px 14px;min-height:36px;line-height:1;cursor:pointer}.pm-btn[aria-pressed="true"]{background:var(--dark);color:var(--surface)}.pm-btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}[data-pm-panel][hidden]{display:none}</style>
 <style>.prose .tbl-wrap{overflow-x:auto;margin:14px 0 24px}.prose .tbl-wrap table{margin:0;min-width:520px}.prose table.tbl td:last-child,.prose table.tbl th:last-child{text-align:left;width:auto}</style>
 <!-- Saat terbit: canonical, hreflang, og:url, og:image (absolut) diisi dengan alamat final. Pratinjau sengaja tanpa alamat absolut. -->
 <meta property="og:type" content="article" />
@@ -247,48 +248,102 @@ sudo ls -la /var/lib/caddy/.local/share/caddy/certificates/</code></pre>
 <p><strong>Success check:</strong> Expect <code>enabled</code>, successful issuance logs without recurring ACME errors, and certificates in persistent storage. Caddy manages renewal within its daemon without a separate Certbot timer. These checks establish readiness, not proof that a real renewal cycle has completed.</p>
 <figure class="inline-fig"><img src="./2026-12-08-a4-isi-3-cek-tls-renew-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Two circular arrows surround a certificate seal with a green check mark, with a glowing green indicator above it." /></figure>
 <h2 id="en-s7">Final checklist</h2>
-<ul><li>☐ DNS A matches the VPS IPv4; AAAA is configured only with working IPv6.</li><li>☐ UFW and provider rules allow SSH, TCP <code>80</code>, and TCP <code>443</code>; port <code>3000</code> is not exposed.</li><li>☐ The backend remains on <code>127.0.0.1:3000</code>; Caddy is active and enabled.</li><li>☐ HTTP redirects to HTTPS with <code>308</code>.</li><li>☐ The application GET succeeds and certificate trust passes without <code>-k</code>.</li><li>☐ Persistent certificate data exists and logs show no recurring ACME errors.</li></ul>
+<ul><li>☐ DNS A matches the VPS IPv4; AAAA is configured only with working IPv6.</li><li>☐ UFW and provider rules allow SSH, TCP <code>80</code>, and TCP <code>443</code>; port <code>3000</code> is not exposed.</li><li>☐ The backend remains on <code>127.0.0.1:3000</code>; Caddy is active and enabled.</li><li>☐ <code>caddy validate</code> passes on the Caddyfile that proxies to <code>127.0.0.1:3000</code>.</li><li>☐ HTTP redirects to HTTPS with <code>308</code>.</li><li>☐ The application GET succeeds and certificate trust passes without <code>-k</code>.</li><li>☐ Persistent certificate data exists and logs show no recurring ACME errors.</li></ul>
 <h2 id="en-agent">Apply it with your AI agent</h2>
-<p>Copy the prompt below as the first message to your chosen agent. Fill in the article’s non-secret placeholders yourself, then provide the article text. Read every command before approving it.</p>
 <div class="warn-box"><p>Do not paste tokens, passwords, or keys into the agent chat.</p></div>
+<div class="pm-toggle" role="group" aria-label="Prompt version" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Ready to use</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Fill in yourself</button></div>
+<div data-pm-panel="ready">
+<p>Nothing to fill in: copy the whole block below as the first message to your chosen agent. It uses default values (Guided mode, beginner, no www redirect; the agent checks the IP with read-only commands and asks you for the domain), and the agent checks the rest with read-only commands. After pasting, give the agent the article text. Read every command before approving it. Want to set your own environment? Choose “Fill in yourself”.</p>
 <p class="where"><strong>AI agent — paste as the first message; not a shell command</strong></p>
-<pre><code>Help me apply this article on Ubuntu 24.04 LTS:
+<pre><code>Hi! Please help me apply this article on my own server:
 "Connect Your Domain and Enable HTTPS on a VPS".
-I fill in only the non-secret placeholders already in the article.
-Do not add placeholders or guess my personal values.
+The article uses Ubuntu 24.04 LTS as its example. My setup may differ,
+so help me adapt it, and be clear about what you changed.
 
-Working rules:
-1. Ask for the full article if it is unavailable. Use only its
-   exact code, paths, filenames, and options. Do not add commands
-   or guess missing configuration.
-2. Work on one stage per turn. Show commands without secrets,
-   explain them briefly, and wait for my reply "continue".
-3. Request explicit confirmation before systemd or firewall
-   changes, permissions, overwrites, deletions, restarts, reboots,
-   or restores. Earlier approval does not authorize a new risk.
-4. Before changes, confirm a suitable snapshot or backup exists
-   and I have checked recovery-console access. Keep the old SSH
-   session open and test access from a second session.
-   Stop if prerequisites are missing. Do not invent snapshot
-   commands or SSH changes that are absent from the article.
-5. Never print, display, or store passwords, tokens, API keys,
-   private keys, or secret contents in chat, logs, notes, or files
-   you create. I enter and copy secrets locally myself without
-   the agent seeing or recording their values. Never ask me to
-   paste secrets in chat.
-6. Compare each result with the success check. If it differs,
-   an error occurs, or you are unsure, stop and ask me.
-   Do not attempt fixes yourself. Keep secret values out of reports.
-7. Commands have not been tested on a real VPS; they were checked
-   against official sources as of 8 Dec 2026. Inspect the server
-   first. Do not promise results or complete security.
+MY ENVIRONMENT (ready-to-use values; nothing to fill in. "Check it
+yourself" means: check with read-only commands, and ask me when in
+doubt.)
+- OS and version: check it yourself
+- Sudo user: check it yourself
+- Domain name (not secret): ask me before stage 1
+- www redirect: no
+- VPS public IPv4: check it yourself with ip -br addr, then ask me
+- IPv6 in use: no
+- DNS provider: ask me
+- Provider network firewall: check it yourself, then ask me
+- Snapshot or backup exists: check it yourself, then ask me
+- Provider web console access: check it yourself, then ask me
+- My experience: beginner
+- MODE: Guided
 
-Follow the article's H2 order without additional commands:
+FIXED RULES (apply in every mode; no mode, experience level,
+adaptation, or error fix can relax them)
+- Every system-changing command (useradd, chown/chmod, writing or
+  overwriting files, symlinks, apt install, systemd, firewall,
+  restarts, reboots, restores, deletions) needs my confirmation per
+  step. Show the exact command, what it changes, and how to undo it.
+  "Continue" only means move to the next step, not permission to run it.
+- Never, unless I ask in writing after you explain the risk: expose
+  the app port 3000 to the internet, open any port other than
+  80/tcp and 443/tcp, change or disable the firewall beyond those
+  two rules, change SSH config, write http:// before the site name
+  in the Caddyfile, or run downloaded scripts (curl | sh). The
+  article's Caddy repository commands (curl ... | gpg, curl ... |
+  tee) are allowed only exactly as written, after I confirm.
+- If a fix weakens security, label it "WEAKENS SECURITY" and offer a
+  safer alternative.
+- Never print, display, or store passwords, tokens, API keys,
+  private keys, or secret contents in chat, logs, or notes. I enter
+  secrets locally myself. Read-only checks must not display secrets
+  either (no cat .env, printenv, or systemctl show -p Environment;
+  filter logs if needed).
+- Read-only results outrank the values above. If they differ, say so
+  and ask me.
+- If you cannot run commands yourself, give me the commands and I
+  will paste the output (without secrets). Never invent output.
+- I change the DNS records in my DNS provider's panel myself. Keep
+  the A2 app on 127.0.0.1:3000 only.
+- My experience level changes how much you explain, not how many
+  confirmations you ask for.
+
+MODES (use the one I chose; if blank, use Guided). Modes only control
+adaptation and how read-only checks are grouped; the fixed rules
+always apply.
+- Strict: use the article's commands as written, one stage per turn.
+  If something does not fit my server, stop, explain the difference,
+  and ask whether I want to switch to Guided. Do not adapt on your own.
+- Guided: you may adapt commands to my environment; label each one
+  "from the article" or "my adaptation" and explain why.
+- Fast: like Guided, but you may group several read-only checks in
+  one turn.
+
+How to work:
+1. Start by summarizing my environment and mode, then wait for me to
+   confirm. Ask for the full article if you do not have it; it is the
+   main reference. Check my server with read-only commands (for example systemctl is-active app.service, ip -br addr, ss -tlnp) and compare with my environment above.
+2. Explain each stage briefly in plain language, matched to my
+   experience level.
+3. Before changes, check that I have a snapshot or backup, and that
+   I know how to reach my provider's web console. If I choose to
+   continue without a snapshot, ask me to write that I accept the
+   risk, then continue. Keep the current SSH session open; if a step
+   could affect SSH or the firewall, test access from a second
+   session before closing the old one.
+4. Compare each result with the article's success check. If it
+   differs or an error appears, do not change anything yet: run
+   read-only checks (status, logs, versions), explain the likely
+   cause, propose a fix, and wait for my confirmation. If two fixes
+   in a row fail, stop, summarize what was tried, and suggest a
+   rollback or human help.
+5. Be honest about uncertainty. Do not promise results or complete
+   security.
+
+Stages, in the article's order. Stages 2 to 4 change the system, so
+the confirmation rule applies at every step.
 0. Check A2 app.service on 127.0.0.1:3000 and its network setup.
-1. I fill in example.com, optional www.example.com, IPv4
-   203.0.113.10, optional IPv6 2001:db8::10, and you@example.com
-   myself. These are examples, not my actual personal values.
-   I configure DNS in the panel; check A and AAAA as documented.
+1. I set the DNS A record (and AAAA or www CNAME if I use them) at
+   my DNS provider myself. Check resolution with getent ahosts and,
+   if installed, dig, as the article shows. Allow for TTL.
 2. Preserve SSH; after confirmation allow 80/tcp and 443/tcp in
    UFW as documented. Do not expose 3000. I check the provider
    firewall; use AAAA only with working IPv6.
@@ -304,8 +359,125 @@ Follow the article's H2 order without additional commands:
    Distinguish HEAD from GET for the A2 Python example as explained.
    Renewal readiness is not proof of a tested renewal.
 
-Finish with each stage marked passed, pending, or manual check.</code></pre>
-<p><strong>Success check:</strong> The agent follows the article order, waits for “continue”, and requests specific confirmation before risky steps. Results are checked without exposing secrets. If a result differs or an error occurs, the agent stops and asks.</p>
+Finish with each stage marked passed, failed, pending, skipped, or
+manual check, plus a short list of every place where you adapted
+the article.</code></pre>
+</div>
+<div data-pm-panel="fill">
+<p>Replace every <code>[FILL: ...]</code> with your own value, then copy the whole block below as the first message to your chosen agent. Anything you leave blank or answer “not sure”, the agent checks with read-only commands. After pasting, give the agent the article text. Read every command before approving it.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Field</th><th>Example</th><th>May be blank?</th></tr></thead><tbody><tr><td>OS and version</td><td>Ubuntu 24.04 / Debian 12 / not sure</td><td>Yes, the agent checks with read-only commands</td></tr><tr><td>Sudo user</td><td><code>ubuntu</code></td><td>Yes, the agent checks</td></tr><tr><td>Domain name (not secret)</td><td><code>example.com</code></td><td>No, the agent needs it for stages 1, 4, and 5</td></tr><tr><td>www redirect</td><td>yes / no</td><td>Yes, blank means no</td></tr><tr><td>VPS public IPv4</td><td><code>203.0.113.10</code> (example)</td><td>Yes, the agent checks</td></tr><tr><td>IPv6 in use</td><td>yes / no / not sure</td><td>Yes, blank means no</td></tr><tr><td>DNS provider</td><td>Cloudflare / registrar panel / other</td><td>Yes</td></tr><tr><td>Provider network firewall</td><td>yes / no / not sure</td><td>Yes</td></tr><tr><td>Snapshot or backup exists</td><td>yes / no / not sure</td><td>Yes, the agent still asks before changing anything</td></tr><tr><td>Provider web console access</td><td>yes / no / not sure</td><td>Yes</td></tr><tr><td>My experience</td><td>beginner / intermediate / advanced</td><td>Yes, blank means beginner</td></tr><tr><td>MODE</td><td>Strict / Guided / Fast</td><td>Yes, blank means Guided</td></tr></tbody></table></div>
+<p>Never put passwords, tokens, or keys in any field.</p>
+<p class="where"><strong>AI agent — paste as the first message; not a shell command</strong></p>
+<pre><code>Hi! Please help me apply this article on my own server:
+"Connect Your Domain and Enable HTTPS on a VPS".
+The article uses Ubuntu 24.04 LTS as its example. My setup may differ,
+so help me adapt it, and be clear about what you changed.
+
+MY ENVIRONMENT (I replaced each [FILL: ...] with my own value; never
+put passwords, tokens, or keys in these fields. A field left blank,
+left as [FILL: ...], or answered "not sure" means: check it yourself
+with read-only commands, and ask me when in doubt.)
+- OS and version: [FILL: Ubuntu 24.04 / Debian 12 / not sure]
+- Sudo user: [FILL: your sudo username, e.g. ubuntu]
+- Domain name (not secret): [FILL: e.g. example.com]
+- www redirect: [FILL: yes / no; blank = no]
+- VPS public IPv4: [FILL: from the provider panel]
+- IPv6 in use: [FILL: yes / no / not sure; blank = no]
+- DNS provider: [FILL: e.g. Cloudflare / registrar panel / other]
+- Provider network firewall: [FILL: yes / no / not sure]
+- Snapshot or backup exists: [FILL: yes / no / not sure]
+- Provider web console access: [FILL: yes / no / not sure]
+- My experience: [FILL: beginner / intermediate / advanced; blank = beginner]
+- MODE: [FILL: Strict / Guided / Fast; blank = Guided]
+
+FIXED RULES (apply in every mode; no mode, experience level,
+adaptation, or error fix can relax them)
+- Every system-changing command (useradd, chown/chmod, writing or
+  overwriting files, symlinks, apt install, systemd, firewall,
+  restarts, reboots, restores, deletions) needs my confirmation per
+  step. Show the exact command, what it changes, and how to undo it.
+  "Continue" only means move to the next step, not permission to run it.
+- Never, unless I ask in writing after you explain the risk: expose
+  the app port 3000 to the internet, open any port other than
+  80/tcp and 443/tcp, change or disable the firewall beyond those
+  two rules, change SSH config, write http:// before the site name
+  in the Caddyfile, or run downloaded scripts (curl | sh). The
+  article's Caddy repository commands (curl ... | gpg, curl ... |
+  tee) are allowed only exactly as written, after I confirm.
+- If a fix weakens security, label it "WEAKENS SECURITY" and offer a
+  safer alternative.
+- Never print, display, or store passwords, tokens, API keys,
+  private keys, or secret contents in chat, logs, or notes. I enter
+  secrets locally myself. Read-only checks must not display secrets
+  either (no cat .env, printenv, or systemctl show -p Environment;
+  filter logs if needed).
+- Read-only results outrank the values above. If they differ, say so
+  and ask me.
+- If you cannot run commands yourself, give me the commands and I
+  will paste the output (without secrets). Never invent output.
+- I change the DNS records in my DNS provider's panel myself. Keep
+  the A2 app on 127.0.0.1:3000 only.
+- My experience level changes how much you explain, not how many
+  confirmations you ask for.
+
+MODES (use the one I chose; if blank, use Guided). Modes only control
+adaptation and how read-only checks are grouped; the fixed rules
+always apply.
+- Strict: use the article's commands as written, one stage per turn.
+  If something does not fit my server, stop, explain the difference,
+  and ask whether I want to switch to Guided. Do not adapt on your own.
+- Guided: you may adapt commands to my environment; label each one
+  "from the article" or "my adaptation" and explain why.
+- Fast: like Guided, but you may group several read-only checks in
+  one turn.
+
+How to work:
+1. Start by summarizing my environment and mode, then wait for me to
+   confirm. Ask for the full article if you do not have it; it is the
+   main reference. Check my server with read-only commands (for example systemctl is-active app.service, ip -br addr, ss -tlnp) and compare with my environment above.
+2. Explain each stage briefly in plain language, matched to my
+   experience level.
+3. Before changes, check that I have a snapshot or backup, and that
+   I know how to reach my provider's web console. If I choose to
+   continue without a snapshot, ask me to write that I accept the
+   risk, then continue. Keep the current SSH session open; if a step
+   could affect SSH or the firewall, test access from a second
+   session before closing the old one.
+4. Compare each result with the article's success check. If it
+   differs or an error appears, do not change anything yet: run
+   read-only checks (status, logs, versions), explain the likely
+   cause, propose a fix, and wait for my confirmation. If two fixes
+   in a row fail, stop, summarize what was tried, and suggest a
+   rollback or human help.
+5. Be honest about uncertainty. Do not promise results or complete
+   security.
+
+Stages, in the article's order. Stages 2 to 4 change the system, so
+the confirmation rule applies at every step.
+0. Check A2 app.service on 127.0.0.1:3000 and its network setup.
+1. I set the DNS A record (and AAAA or www CNAME if I use them) at
+   my DNS provider myself. Check resolution with getent ahosts and,
+   if installed, dig, as the article shows. Allow for TTL.
+2. Preserve SSH; after confirmation allow 80/tcp and 443/tcp in
+   UFW as documented. Do not expose 3000. I check the provider
+   firewall; use AAAA only with working IPv6.
+3. Install Caddy from the official stable repository using the
+   exact article block. Do not switch to Nginx + Certbot yourself.
+4. Back up /etc/caddy/Caddyfile to /etc/caddy/Caddyfile.bak.
+   Ask before overwriting. Use the exact article configuration;
+   enable optional www only with working DNS. Use caddy fmt
+   --overwrite /etc/caddy/Caddyfile and validate as documented.
+   Ask approval before systemctl reload caddy.
+5. Test the HTTP 308 redirect, application GET, trusted TLS, logs,
+   and /var/lib/caddy/.local/share/caddy/certificates/.
+   Distinguish HEAD from GET for the A2 Python example as explained.
+   Renewal readiness is not proof of a tested renewal.
+
+Finish with each stage marked passed, failed, pending, skipped, or
+manual check, plus a short list of every place where you adapted
+the article.</code></pre>
+</div>
+<p><strong>Success check:</strong> The agent starts by summarizing your environment and mode, checks the server with read-only commands, labels any adaptation of the article, and asks for specific confirmation before every system-changing step. If a result differs or an error occurs, it runs read-only checks, proposes a fix, and waits for your confirmation. Results are checked without exposing secrets.</p>
 <h2 id="en-s9">Sources and review date</h2>
 
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Source</th><th>Publication/update date</th><th>Review date</th></tr></thead><tbody><tr><td>S1 — Caddy Documentation — Install (Debian, Ubuntu, Raspbian) — <a href="https://caddyserver.com/docs/install" rel="noopener">S1</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S2 — Caddy Documentation — Automatic HTTPS — <a href="https://caddyserver.com/docs/automatic-https" rel="noopener">S2</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S3 — Caddy Documentation — Reverse proxy quick-start — <a href="https://caddyserver.com/docs/quick-starts/reverse-proxy" rel="noopener">S3</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S4 — Caddy Documentation — Keep Caddy Running (Linux Service) — <a href="https://caddyserver.com/docs/running" rel="noopener">S4</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S5 — Caddy Documentation — Global options (<code>email</code>, <code>acme_ca</code>, <code>renewal_window_ratio</code>) — <a href="https://caddyserver.com/docs/caddyfile/options" rel="noopener">S5</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S6 — Caddy Documentation — <code>reverse_proxy</code> directive &amp; Command Line (<code>caddy validate</code>, <code>caddy fmt</code>) — <a href="https://caddyserver.com/docs/caddyfile/directives/reverse_proxy" rel="noopener">S6.1</a> · <a href="https://caddyserver.com/docs/command-line" rel="noopener">S6.2</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S7 — Caddy Documentation — <code>redir</code> directive &amp; Caddyfile Concepts — <a href="https://caddyserver.com/docs/caddyfile/directives/redir" rel="noopener">S7.1</a> · <a href="https://caddyserver.com/docs/caddyfile/concepts" rel="noopener">S7.2</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S8 — Ubuntu Server Documentation — Firewall (UFW) &amp; Obtain TLS certificates — <a href="https://documentation.ubuntu.com/server/how-to/security/firewalls/" rel="noopener">S8.1</a> · <a href="https://documentation.ubuntu.com/server/how-to/security/obtain-tls-certificates/" rel="noopener">S8.2</a></td><td>Not stated on the page (copyright 2026)</td><td>8 Dec 2026</td></tr><tr><td>S9 — Let's Encrypt Documentation — How It Works &amp; Challenge Types — <a href="https://letsencrypt.org/how-it-works/" rel="noopener">S9.1</a> · <a href="https://letsencrypt.org/docs/challenge-types/" rel="noopener">S9.2</a></td><td>How It Works: 2 Aug 2025; Challenge Types: 12 Feb 2026</td><td>8 Dec 2026</td></tr><tr><td>S10 — Let's Encrypt Documentation — Profiles &amp; FAQ — <a href="https://letsencrypt.org/docs/profiles/" rel="noopener">S10.1</a> · <a href="https://letsencrypt.org/docs/faq/" rel="noopener">S10.2</a></td><td>Profiles: 4 Oct 2026; FAQ: 28 Apr 2025</td><td>8 Dec 2026</td></tr><tr><td>S11 — Let's Encrypt Documentation — Rate Limits &amp; Staging Environment — <a href="https://letsencrypt.org/docs/rate-limits/" rel="noopener">S11.1</a> · <a href="https://letsencrypt.org/docs/staging-environment/" rel="noopener">S11.2</a></td><td>Rate Limits: 5 Aug 2026; Staging: 10 Apr 2026</td><td>8 Dec 2026</td></tr><tr><td>S12 — RFC Editor — RFC 2606, RFC 5737, RFC 3849 — <a href="https://www.rfc-editor.org/rfc/rfc2606" rel="noopener">S12.1</a> · <a href="https://www.rfc-editor.org/rfc/rfc5737" rel="noopener">S12.2</a> · <a href="https://www.rfc-editor.org/rfc/rfc3849" rel="noopener">S12.3</a></td><td>RFC 2606: Jun 1999; RFC 5737: Jan 2010; RFC 3849: Jul 2004</td><td>8 Dec 2026</td></tr><tr><td>S13 — Ubuntu Changelogs (official) — Package listing <code>caddy</code> (<code>universe</code>) — <a href="https://changelogs.ubuntu.com/changelogs/pool/universe/c/caddy/" rel="noopener">S13</a></td><td>Latest 24.04 branch <code>caddy_2.6.2-6ubuntu0.24.04.3/</code> dated 21 Jul 2025</td><td>8 Dec 2026</td></tr><tr><td>S14 — Ubuntu Changelogs (official) — Package listing <code>nginx</code> (<code>main</code>) — <a href="https://changelogs.ubuntu.com/changelogs/pool/main/n/nginx/" rel="noopener">S14</a></td><td>Latest 24.04 branch <code>nginx_1.24.0-2ubuntu7.21/</code> dated 20 Nov 2026</td><td>8 Dec 2026</td></tr><tr><td>S15 — Ubuntu Changelogs (official) — Package listing <code>python-certbot</code> (<code>universe</code>) — <a href="https://changelogs.ubuntu.com/changelogs/pool/universe/p/python-certbot/" rel="noopener">S15</a></td><td>24.04 branch <code>python-certbot_2.9.0-1/</code> (15 Feb 2024); <code>2.9.0-1.1/</code> (24 Jul 2024)</td><td>8 Dec 2026</td></tr><tr><td>S16 — EFF Certbot Instructions (Nginx on Linux/snap) — <a href="https://certbot.eff.org/instructions?ws=nginx&amp;os=snap" rel="noopener">S16</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S17 — Nginx Official Docs (<code>ngx_http_proxy_module</code>), <code>curl</code> Manpage, <code>getent(1)</code> — <a href="https://nginx.org/en/docs/http/ngx_http_proxy_module.html" rel="noopener">S17.1</a> · <a href="https://curl.se/docs/manpage.html" rel="noopener">S17.2</a> · <a href="https://man7.org/linux/man-pages/man1/getent.1.html" rel="noopener">S17.3</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr></tbody></table></div>
@@ -488,48 +660,111 @@ sudo ls -la /var/lib/caddy/.local/share/caddy/certificates/</code></pre>
 <p><strong>Tanda berhasil:</strong> Harapkan <code>enabled</code>, log penerbitan berhasil tanpa galat ACME berulang, serta sertifikat pada direktori persisten. Caddy mengelola pembaruan di dalam daemon, tanpa timer Certbot terpisah. Ini memeriksa kesiapan; belum membuktikan satu siklus pembaruan nyata sudah terjadi.</p>
 <figure class="inline-fig"><img src="./2026-12-08-a4-isi-3-cek-tls-renew-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Segel sertifikat bertanda centang hijau dikelilingi dua panah melingkar, dengan lampu indikator hijau di atasnya." /></figure>
 <h2 id="id-s7">Daftar periksa akhir</h2>
-<ul><li>☐ DNS A cocok dengan IPv4 VPS; AAAA hanya dipasang jika IPv6 bekerja.</li><li>☐ UFW dan firewall penyedia mengizinkan SSH, TCP <code>80</code>, dan TCP <code>443</code>; port <code>3000</code> tidak dibuka.</li><li>☐ Backend tetap di <code>127.0.0.1:3000</code>, Caddy aktif dan enabled.</li><li>☐ HTTP beralih ke HTTPS dengan <code>308</code>.</li><li>☐ GET aplikasi berhasil dan kepercayaan sertifikat lulus tanpa <code>-k</code>.</li><li>☐ Data sertifikat persisten tersedia dan log bebas galat ACME berulang.</li></ul>
+<ul><li>☐ DNS A cocok dengan IPv4 VPS; AAAA hanya dipasang jika IPv6 bekerja.</li><li>☐ UFW dan firewall penyedia mengizinkan SSH, TCP <code>80</code>, dan TCP <code>443</code>; port <code>3000</code> tidak dibuka.</li><li>☐ Backend tetap di <code>127.0.0.1:3000</code>, Caddy aktif dan enabled.</li><li>☐ <code>caddy validate</code> lolos pada Caddyfile yang meneruskan ke <code>127.0.0.1:3000</code>.</li><li>☐ HTTP beralih ke HTTPS dengan <code>308</code>.</li><li>☐ GET aplikasi berhasil dan kepercayaan sertifikat lulus tanpa <code>-k</code>.</li><li>☐ Data sertifikat persisten tersedia dan log bebas galat ACME berulang.</li></ul>
 <h2 id="id-agent">Terapkan lewat agent-mu</h2>
-<p>Salin prompt berikut sebagai pesan pertama ke agent pilihanmu. Isi sendiri placeholder non-rahasia dari artikel, lalu sediakan teks artikelnya. Baca setiap perintah sebelum menyetujuinya.</p>
 <div class="warn-box"><p>Jangan tempel token, password, atau key ke chat agent.</p></div>
+<div class="pm-toggle" role="group" aria-label="Versi prompt" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Siap pakai</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Isi sendiri</button></div>
+<div data-pm-panel="ready">
+<p>Tanpa mengisi apa pun: salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu. Blok ini memakai nilai bawaan (mode Pandu, pemula, tanpa pengalihan www; agent memeriksa IP lewat perintah baca-saja dan menanyakan domain kepadamu), dan sisanya diperiksa agent lewat perintah baca-saja. Setelah menempel, berikan teks artikelnya ke agent. Baca setiap perintah sebelum menyetujuinya. Ingin mengatur lingkunganmu sendiri? Pilih “Isi sendiri”.</p>
 <p class="where"><strong>Agent AI — tempel sebagai pesan pertama; bukan perintah shell</strong></p>
-<pre><code>Bantu saya menerapkan artikel berikut di Ubuntu 24.04 LTS:
-"Hubungkan Domain dan Aktifkan HTTPS di VPS".
-Saya mengisi sendiri placeholder non-rahasia yang ada di artikel.
-Jangan menambahkan placeholder atau menebak nilai pribadi saya.
+<pre><code>Halo! Tolong bantu saya menerapkan artikel ini di server saya sendiri:
+"Connect Your Domain and Enable HTTPS on a VPS".
+Artikel memakai Ubuntu 24.04 LTS sebagai contoh. Lingkungan saya bisa
+berbeda, jadi bantu saya menyesuaikannya dan sebutkan dengan jelas
+apa yang kamu ubah.
 
-Aturan kerja:
-1. Minta teks artikel lengkap jika belum tersedia. Gunakan hanya
-   kode, jalur, nama berkas, dan opsi persis dari artikel itu.
-   Jangan menambah perintah atau menebak konfigurasi yang hilang.
-2. Kerjakan satu tahap per giliran. Tunjukkan perintah tanpa
-   rahasia, jelaskan singkat, lalu tunggu saya menjawab "lanjut".
-3. Minta konfirmasi eksplisit sebelum mengubah systemd, firewall,
-   izin berkas, menimpa, menghapus, restart, reboot, atau restore.
-   Persetujuan tahap sebelumnya tidak berlaku untuk risiko baru.
-4. Sebelum perubahan, pastikan snapshot atau backup yang sesuai
-   tersedia dan akses konsol pemulihan sudah saya periksa.
-   Pertahankan sesi SSH lama; uji akses melalui sesi kedua.
-   Jika prasyarat belum siap, berhenti. Jangan membuat perintah
-   snapshot atau perubahan SSH yang tidak ada di artikel.
-5. Jangan mencetak, menampilkan, atau menyimpan password, token,
-   API key, kunci privat, atau isi secret di chat, log, catatan,
-   maupun berkas buatanmu. Saya mengisi dan menyalin secret
-   sendiri secara lokal tanpa agent melihat atau merekam nilainya.
-   Jangan meminta saya menempelkan rahasia ke chat.
-6. Cocokkan tiap hasil dengan tanda berhasil. Jika berbeda,
-   ada error, atau ragu, berhenti dan tanya saya. Jangan mencoba
-   perbaikan sendiri. Laporan tidak boleh memuat nilai rahasia.
-7. Perintah belum diuji di VPS nyata; dicocokkan dengan sumber
-   resmi per 8 Des 2026. Periksa kondisi server terlebih dahulu.
-   Jangan menjanjikan hasil atau keamanan penuh.
+LINGKUNGAN SAYA (nilai siap pakai; tidak ada yang perlu diisi.
+"Periksa sendiri" berarti: periksa dengan perintah baca-saja, dan
+tanya saya bila ragu.)
+- OS dan versi: periksa sendiri
+- User sudo: periksa sendiri
+- Nama domain (bukan rahasia): tanya saya sebelum tahap 1
+- Pengalihan www: tidak
+- IPv4 publik VPS: periksa sendiri dengan ip -br addr, lalu tanya saya
+- IPv6 dipakai: tidak
+- Penyedia DNS: tanya saya
+- Firewall jaringan penyedia: periksa sendiri, lalu tanya saya
+- Snapshot atau backup sudah ada: periksa sendiri, lalu tanya saya
+- Akses konsol web penyedia: periksa sendiri, lalu tanya saya
+- Pengalaman saya: pemula
+- MODE: Pandu
 
-Urutan sesuai H2 artikel, tanpa perintah baru:
+ATURAN TETAP (berlaku di semua mode; mode, tingkat pengalaman,
+penyesuaian, atau perbaikan error tidak boleh melonggarkannya)
+- Setiap perintah yang mengubah sistem (useradd, chown/chmod, menulis
+  atau menimpa berkas, symlink, apt install, systemd, firewall,
+  restart, reboot, restore, hapus) butuh konfirmasi saya per
+  langkah. Tunjukkan dulu perintah persisnya, apa yang berubah, dan
+  cara membatalkannya. "Lanjut" hanya berarti pindah ke langkah
+  berikutnya, bukan izin untuk menjalankannya.
+- Jangan pernah, kecuali saya minta tertulis setelah kamu jelaskan
+  risikonya: membuka port aplikasi 3000 ke internet, membuka port
+  selain 80/tcp dan 443/tcp, mengubah atau mematikan firewall di
+  luar dua aturan itu, mengubah konfigurasi SSH, menulis http://
+  sebelum nama situs di Caddyfile, atau menjalankan skrip unduhan
+  (curl | sh). Perintah repositori Caddy di artikel (curl ... | gpg,
+  curl ... | tee) hanya boleh persis seperti tertulis, setelah saya
+  konfirmasi.
+- Bila sebuah perbaikan melonggarkan keamanan, beri label
+  "MELONGGARKAN KEAMANAN" dan tawarkan alternatif yang lebih aman.
+- Jangan mencetak, menampilkan, atau menyimpan password, token,
+  API key, kunci privat, atau isi secret di chat, log, atau catatan.
+  Saya memasukkan secret sendiri secara lokal. Pemeriksaan baca-saja
+  juga tidak boleh menampilkan secret (jangan cat .env, printenv,
+  atau systemctl show -p Environment; saring log bila perlu).
+- Hasil perintah baca-saja lebih dipercaya daripada isian di atas.
+  Bila berbeda, sebutkan dan tanya saya.
+- Bila kamu tidak bisa menjalankan perintah sendiri, berikan
+  perintahnya dan saya tempel hasilnya (tanpa secret). Jangan pernah
+  mengarang output.
+- Catatan DNS saya ubah sendiri di panel penyedia DNS saya. Biarkan
+  aplikasi A2 hanya di 127.0.0.1:3000.
+- Tingkat pengalaman saya hanya mengubah kedalaman penjelasan, bukan
+  jumlah konfirmasi.
+
+MODE (pakai yang saya pilih; bila kosong, pakai Pandu). Mode hanya
+mengatur penyesuaian dan cara pemeriksaan baca-saja dikelompokkan;
+aturan tetap selalu berlaku.
+- Ketat: pakai perintah artikel apa adanya, satu tahap per giliran.
+  Bila ada yang tidak cocok dengan server saya, berhenti, jelaskan
+  bedanya, dan tanya apakah saya mau pindah ke Pandu. Jangan
+  menyesuaikan sendiri.
+- Pandu: kamu boleh menyesuaikan perintah ke lingkungan saya; beri
+  label tiap perintah "dari artikel" atau "penyesuaianku" dan
+  jelaskan alasannya.
+- Cepat: seperti Pandu, tetapi beberapa pemeriksaan baca-saja boleh
+  digabung dalam satu giliran.
+
+Cara bekerja:
+1. Mulailah dengan meringkas lingkungan dan mode saya, lalu tunggu
+   saya membenarkannya. Minta teks artikel lengkap bila belum ada;
+   itu acuan utama. Periksa server saya dengan perintah baca-saja
+   (mis. systemctl is-active app.service, ip -br addr, ss -tlnp)
+   dan cocokkan dengan lingkungan saya di atas.
+2. Jelaskan tiap tahap singkat dengan bahasa sederhana, sesuai
+   tingkat pengalaman saya.
+3. Sebelum perubahan, pastikan saya punya snapshot atau backup dan
+   tahu cara membuka konsol web penyedia. Bila saya memilih lanjut
+   tanpa snapshot, minta saya menulis bahwa saya menerima risikonya,
+   lalu lanjutkan. Pertahankan sesi SSH yang sedang terbuka; bila
+   sebuah langkah bisa memengaruhi SSH atau firewall, uji akses dari
+   sesi kedua sebelum menutup sesi lama.
+4. Cocokkan tiap hasil dengan tanda berhasil di artikel. Jika berbeda
+   atau muncul error, jangan mengubah apa pun dulu: jalankan
+   pemeriksaan baca-saja (status, log, versi), jelaskan dugaan
+   penyebabnya, usulkan perbaikan, lalu tunggu konfirmasi saya. Bila
+   dua usulan perbaikan berturut-turut gagal, berhenti, ringkas yang
+   sudah dicoba, dan sarankan rollback atau bantuan manusia.
+5. Jujur soal ketidakpastian. Jangan menjanjikan hasil atau keamanan
+   penuh.
+
+Tahap, sesuai urutan artikel. Tahap 2 sampai 4 mengubah sistem,
+jadi aturan konfirmasi berlaku di setiap langkahnya.
 0. Periksa app.service di 127.0.0.1:3000 dan jaringan dari A2.
-1. Saya mengisi domain example.com, opsional www.example.com,
-   IPv4 203.0.113.10, IPv6 opsional 2001:db8::10, serta email
-   you@example.com sendiri. Itu contoh, bukan data nyata saya.
-   Saya mengatur DNS di panel; periksa A dan AAAA sesuai artikel.
+1. Saya sendiri mengatur record DNS A (serta AAAA atau CNAME www bila
+   dipakai) di penyedia DNS saya. Periksa resolusi dengan getent
+   ahosts dan, bila terpasang, dig, seperti di artikel. Perhitungkan
+   TTL.
 2. Pertahankan SSH; setelah konfirmasi, izinkan 80/tcp dan 443/tcp
    di UFW sesuai artikel. Jangan buka 3000. Saya memeriksa firewall
    penyedia; AAAA hanya dipakai bila IPv6 bekerja.
@@ -545,8 +780,133 @@ Urutan sesuai H2 artikel, tanpa perintah baru:
    Bedakan HEAD dari GET pada contoh Python A2 sesuai artikel.
    Jangan menganggap kesiapan renewal sebagai renewal yang teruji.
 
-Akhiri dengan status setiap tahap: lolos, belum, atau cek manual.</code></pre>
-<p><strong>Tanda berhasil:</strong> Agent mengikuti urutan artikel, menunggu “lanjut”, dan meminta konfirmasi khusus sebelum langkah berisiko. Hasil diperiksa tanpa menampilkan secret. Jika hasil berbeda atau ada error, agent berhenti dan bertanya.</p>
+Akhiri dengan status tiap tahap: lolos, gagal, belum, dilewati, atau
+cek manual, plus daftar singkat semua tempat kamu menyesuaikan artikel.</code></pre>
+</div>
+<div data-pm-panel="fill">
+<p>Ganti setiap <code>[ISI: ...]</code> dengan nilaimu sendiri, lalu salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu. Isian yang kamu kosongkan atau jawab “tidak tahu” akan diperiksa agent lewat perintah baca-saja. Setelah menempel, berikan teks artikelnya ke agent. Baca setiap perintah sebelum menyetujuinya.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Isian</th><th>Contoh</th><th>Boleh kosong?</th></tr></thead><tbody><tr><td>OS dan versi</td><td>Ubuntu 24.04 / Debian 12 / tidak tahu</td><td>Boleh, agent memeriksa lewat perintah baca-saja</td></tr><tr><td>User sudo</td><td><code>ubuntu</code></td><td>Boleh, agent memeriksa</td></tr><tr><td>Nama domain (bukan rahasia)</td><td><code>example.com</code></td><td>Tidak, agent membutuhkannya di tahap 1, 4, dan 5</td></tr><tr><td>Pengalihan www</td><td>ya / tidak</td><td>Boleh, kosong berarti tidak</td></tr><tr><td>IPv4 publik VPS</td><td><code>203.0.113.10</code> (contoh)</td><td>Boleh, agent memeriksa</td></tr><tr><td>IPv6 dipakai</td><td>ya / tidak / tidak tahu</td><td>Boleh, kosong berarti tidak</td></tr><tr><td>Penyedia DNS</td><td>Cloudflare / panel registrar / lainnya</td><td>Boleh</td></tr><tr><td>Firewall jaringan penyedia</td><td>ada / tidak ada / tidak tahu</td><td>Boleh</td></tr><tr><td>Snapshot atau backup sudah ada</td><td>ya / tidak / tidak tahu</td><td>Boleh, agent tetap bertanya sebelum mengubah apa pun</td></tr><tr><td>Akses konsol web penyedia</td><td>ya / tidak / tidak tahu</td><td>Boleh</td></tr><tr><td>Pengalaman saya</td><td>pemula / menengah / mahir</td><td>Boleh, kosong berarti pemula</td></tr><tr><td>MODE</td><td>Ketat / Pandu / Cepat</td><td>Boleh, kosong berarti Pandu</td></tr></tbody></table></div>
+<p>Jangan isi password, token, atau key di isian mana pun.</p>
+<p class="where"><strong>Agent AI — tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<pre><code>Halo! Tolong bantu saya menerapkan artikel ini di server saya sendiri:
+"Connect Your Domain and Enable HTTPS on a VPS".
+Artikel memakai Ubuntu 24.04 LTS sebagai contoh. Lingkungan saya bisa
+berbeda, jadi bantu saya menyesuaikannya dan sebutkan dengan jelas
+apa yang kamu ubah.
+
+LINGKUNGAN SAYA (setiap [ISI: ...] sudah saya ganti dengan nilai saya;
+jangan pernah isi password, token, atau key di isian ini. Isian yang
+dikosongkan, tetap berupa [ISI: ...], atau dijawab "tidak tahu"
+berarti: periksa sendiri dengan perintah baca-saja, dan tanya saya
+bila ragu.)
+- OS dan versi: [ISI: Ubuntu 24.04 / Debian 12 / tidak tahu]
+- User sudo: [ISI: nama user sudo-mu, mis. ubuntu]
+- Nama domain (bukan rahasia): [ISI: mis. example.com]
+- Pengalihan www: [ISI: ya / tidak; kosong = tidak]
+- IPv4 publik VPS: [ISI: dari panel penyedia]
+- IPv6 dipakai: [ISI: ya / tidak / tidak tahu; kosong = tidak]
+- Penyedia DNS: [ISI: mis. Cloudflare / panel registrar / lainnya]
+- Firewall jaringan penyedia: [ISI: ada / tidak ada / tidak tahu]
+- Snapshot atau backup sudah ada: [ISI: ya / tidak / tidak tahu]
+- Akses konsol web penyedia: [ISI: ya / tidak / tidak tahu]
+- Pengalaman saya: [ISI: pemula / menengah / mahir; kosong = pemula]
+- MODE: [ISI: Ketat / Pandu / Cepat; kosong = Pandu]
+
+ATURAN TETAP (berlaku di semua mode; mode, tingkat pengalaman,
+penyesuaian, atau perbaikan error tidak boleh melonggarkannya)
+- Setiap perintah yang mengubah sistem (useradd, chown/chmod, menulis
+  atau menimpa berkas, symlink, apt install, systemd, firewall,
+  restart, reboot, restore, hapus) butuh konfirmasi saya per
+  langkah. Tunjukkan dulu perintah persisnya, apa yang berubah, dan
+  cara membatalkannya. "Lanjut" hanya berarti pindah ke langkah
+  berikutnya, bukan izin untuk menjalankannya.
+- Jangan pernah, kecuali saya minta tertulis setelah kamu jelaskan
+  risikonya: membuka port aplikasi 3000 ke internet, membuka port
+  selain 80/tcp dan 443/tcp, mengubah atau mematikan firewall di
+  luar dua aturan itu, mengubah konfigurasi SSH, menulis http://
+  sebelum nama situs di Caddyfile, atau menjalankan skrip unduhan
+  (curl | sh). Perintah repositori Caddy di artikel (curl ... | gpg,
+  curl ... | tee) hanya boleh persis seperti tertulis, setelah saya
+  konfirmasi.
+- Bila sebuah perbaikan melonggarkan keamanan, beri label
+  "MELONGGARKAN KEAMANAN" dan tawarkan alternatif yang lebih aman.
+- Jangan mencetak, menampilkan, atau menyimpan password, token,
+  API key, kunci privat, atau isi secret di chat, log, atau catatan.
+  Saya memasukkan secret sendiri secara lokal. Pemeriksaan baca-saja
+  juga tidak boleh menampilkan secret (jangan cat .env, printenv,
+  atau systemctl show -p Environment; saring log bila perlu).
+- Hasil perintah baca-saja lebih dipercaya daripada isian di atas.
+  Bila berbeda, sebutkan dan tanya saya.
+- Bila kamu tidak bisa menjalankan perintah sendiri, berikan
+  perintahnya dan saya tempel hasilnya (tanpa secret). Jangan pernah
+  mengarang output.
+- Catatan DNS saya ubah sendiri di panel penyedia DNS saya. Biarkan
+  aplikasi A2 hanya di 127.0.0.1:3000.
+- Tingkat pengalaman saya hanya mengubah kedalaman penjelasan, bukan
+  jumlah konfirmasi.
+
+MODE (pakai yang saya pilih; bila kosong, pakai Pandu). Mode hanya
+mengatur penyesuaian dan cara pemeriksaan baca-saja dikelompokkan;
+aturan tetap selalu berlaku.
+- Ketat: pakai perintah artikel apa adanya, satu tahap per giliran.
+  Bila ada yang tidak cocok dengan server saya, berhenti, jelaskan
+  bedanya, dan tanya apakah saya mau pindah ke Pandu. Jangan
+  menyesuaikan sendiri.
+- Pandu: kamu boleh menyesuaikan perintah ke lingkungan saya; beri
+  label tiap perintah "dari artikel" atau "penyesuaianku" dan
+  jelaskan alasannya.
+- Cepat: seperti Pandu, tetapi beberapa pemeriksaan baca-saja boleh
+  digabung dalam satu giliran.
+
+Cara bekerja:
+1. Mulailah dengan meringkas lingkungan dan mode saya, lalu tunggu
+   saya membenarkannya. Minta teks artikel lengkap bila belum ada;
+   itu acuan utama. Periksa server saya dengan perintah baca-saja
+   (mis. systemctl is-active app.service, ip -br addr, ss -tlnp)
+   dan cocokkan dengan lingkungan saya di atas.
+2. Jelaskan tiap tahap singkat dengan bahasa sederhana, sesuai
+   tingkat pengalaman saya.
+3. Sebelum perubahan, pastikan saya punya snapshot atau backup dan
+   tahu cara membuka konsol web penyedia. Bila saya memilih lanjut
+   tanpa snapshot, minta saya menulis bahwa saya menerima risikonya,
+   lalu lanjutkan. Pertahankan sesi SSH yang sedang terbuka; bila
+   sebuah langkah bisa memengaruhi SSH atau firewall, uji akses dari
+   sesi kedua sebelum menutup sesi lama.
+4. Cocokkan tiap hasil dengan tanda berhasil di artikel. Jika berbeda
+   atau muncul error, jangan mengubah apa pun dulu: jalankan
+   pemeriksaan baca-saja (status, log, versi), jelaskan dugaan
+   penyebabnya, usulkan perbaikan, lalu tunggu konfirmasi saya. Bila
+   dua usulan perbaikan berturut-turut gagal, berhenti, ringkas yang
+   sudah dicoba, dan sarankan rollback atau bantuan manusia.
+5. Jujur soal ketidakpastian. Jangan menjanjikan hasil atau keamanan
+   penuh.
+
+Tahap, sesuai urutan artikel. Tahap 2 sampai 4 mengubah sistem,
+jadi aturan konfirmasi berlaku di setiap langkahnya.
+0. Periksa app.service di 127.0.0.1:3000 dan jaringan dari A2.
+1. Saya sendiri mengatur record DNS A (serta AAAA atau CNAME www bila
+   dipakai) di penyedia DNS saya. Periksa resolusi dengan getent
+   ahosts dan, bila terpasang, dig, seperti di artikel. Perhitungkan
+   TTL.
+2. Pertahankan SSH; setelah konfirmasi, izinkan 80/tcp dan 443/tcp
+   di UFW sesuai artikel. Jangan buka 3000. Saya memeriksa firewall
+   penyedia; AAAA hanya dipakai bila IPv6 bekerja.
+3. Pasang Caddy dari repositori stabil resmi memakai blok artikel.
+   Jangan beralih ke alternatif Nginx + Certbot secara otomatis.
+4. Cadangkan /etc/caddy/Caddyfile ke /etc/caddy/Caddyfile.bak.
+   Minta izin sebelum menimpa. Gunakan konfigurasi persis artikel,
+   opsional www hanya bila DNS-nya siap. Jalankan caddy fmt
+   --overwrite /etc/caddy/Caddyfile dan validasi sesuai artikel.
+   Minta izin sebelum systemctl reload caddy.
+5. Uji redirect HTTP 308, GET aplikasi, sertifikat tepercaya, log,
+   dan /var/lib/caddy/.local/share/caddy/certificates/.
+   Bedakan HEAD dari GET pada contoh Python A2 sesuai artikel.
+   Jangan menganggap kesiapan renewal sebagai renewal yang teruji.
+
+Akhiri dengan status tiap tahap: lolos, gagal, belum, dilewati, atau
+cek manual, plus daftar singkat semua tempat kamu menyesuaikan artikel.</code></pre>
+</div>
+<p><strong>Tanda berhasil:</strong> Agent memulai dengan meringkas lingkungan dan mode kamu, memeriksa server lewat perintah baca-saja, memberi label pada setiap penyesuaian dari artikel, dan meminta konfirmasi khusus sebelum setiap langkah yang mengubah sistem. Jika hasil berbeda atau ada error, agent menjalankan pemeriksaan baca-saja, mengusulkan perbaikan, dan menunggu konfirmasi kamu. Hasil diperiksa tanpa menampilkan secret.</p>
 <h2 id="id-s9">Sumber dan tanggal tinjauan</h2>
 
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Sumber</th><th>Tanggal terbit/pembaruan</th><th>Tanggal pemeriksaan</th></tr></thead><tbody><tr><td>S1 — Caddy Documentation — Install (Debian, Ubuntu, Raspbian) — <a href="https://caddyserver.com/docs/install" rel="noopener">S1</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S2 — Caddy Documentation — Automatic HTTPS — <a href="https://caddyserver.com/docs/automatic-https" rel="noopener">S2</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S3 — Caddy Documentation — Reverse proxy quick-start — <a href="https://caddyserver.com/docs/quick-starts/reverse-proxy" rel="noopener">S3</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S4 — Caddy Documentation — Keep Caddy Running (Linux Service) — <a href="https://caddyserver.com/docs/running" rel="noopener">S4</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S5 — Caddy Documentation — Global options (<code>email</code>, <code>acme_ca</code>, <code>renewal_window_ratio</code>) — <a href="https://caddyserver.com/docs/caddyfile/options" rel="noopener">S5</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S6 — Caddy Documentation — <code>reverse_proxy</code> directive &amp; Command Line (<code>caddy validate</code>, <code>caddy fmt</code>) — <a href="https://caddyserver.com/docs/caddyfile/directives/reverse_proxy" rel="noopener">S6.1</a> · <a href="https://caddyserver.com/docs/command-line" rel="noopener">S6.2</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S7 — Caddy Documentation — <code>redir</code> directive &amp; Caddyfile Concepts — <a href="https://caddyserver.com/docs/caddyfile/directives/redir" rel="noopener">S7.1</a> · <a href="https://caddyserver.com/docs/caddyfile/concepts" rel="noopener">S7.2</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S8 — Ubuntu Server Documentation — Firewall (UFW) &amp; Obtain TLS certificates — <a href="https://documentation.ubuntu.com/server/how-to/security/firewalls/" rel="noopener">S8.1</a> · <a href="https://documentation.ubuntu.com/server/how-to/security/obtain-tls-certificates/" rel="noopener">S8.2</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S9 — Let's Encrypt Documentation — How It Works &amp; Challenge Types — <a href="https://letsencrypt.org/how-it-works/" rel="noopener">S9.1</a> · <a href="https://letsencrypt.org/docs/challenge-types/" rel="noopener">S9.2</a></td><td>How It Works: 2 Agt 2025; Challenge Types: 12 Feb 2026</td><td>8 Des 2026</td></tr><tr><td>S10 — Let's Encrypt Documentation — Profiles &amp; FAQ — <a href="https://letsencrypt.org/docs/profiles/" rel="noopener">S10.1</a> · <a href="https://letsencrypt.org/docs/faq/" rel="noopener">S10.2</a></td><td>Profiles: 4 Okt 2026; FAQ: 28 Apr 2025</td><td>8 Des 2026</td></tr><tr><td>S11 — Let's Encrypt Documentation — Rate Limits &amp; Staging Environment — <a href="https://letsencrypt.org/docs/rate-limits/" rel="noopener">S11.1</a> · <a href="https://letsencrypt.org/docs/staging-environment/" rel="noopener">S11.2</a></td><td>Rate Limits: 5 Agt 2026; Staging: 10 Apr 2026</td><td>8 Des 2026</td></tr><tr><td>S12 — RFC Editor — RFC 2606, RFC 5737, RFC 3849 — <a href="https://www.rfc-editor.org/rfc/rfc2606" rel="noopener">S12.1</a> · <a href="https://www.rfc-editor.org/rfc/rfc5737" rel="noopener">S12.2</a> · <a href="https://www.rfc-editor.org/rfc/rfc3849" rel="noopener">S12.3</a></td><td>RFC 2606: Jun 1999; RFC 5737: Jan 2010; RFC 3849: Jul 2004</td><td>8 Des 2026</td></tr><tr><td>S13 — Ubuntu Changelogs (resmi) — Daftar paket <code>caddy</code> (<code>universe</code>) — <a href="https://changelogs.ubuntu.com/changelogs/pool/universe/c/caddy/" rel="noopener">S13</a></td><td>Cabang 24.04 terakhir <code>caddy_2.6.2-6ubuntu0.24.04.3/</code> bertanggal 21 Jul 2025</td><td>8 Des 2026</td></tr><tr><td>S14 — Ubuntu Changelogs (resmi) — Daftar paket <code>nginx</code> (<code>main</code>) — <a href="https://changelogs.ubuntu.com/changelogs/pool/main/n/nginx/" rel="noopener">S14</a></td><td>Cabang 24.04 terakhir <code>nginx_1.24.0-2ubuntu7.21/</code> bertanggal 20 Nov 2026</td><td>8 Des 2026</td></tr><tr><td>S15 — Ubuntu Changelogs (resmi) — Daftar paket <code>python-certbot</code> (<code>universe</code>) — <a href="https://changelogs.ubuntu.com/changelogs/pool/universe/p/python-certbot/" rel="noopener">S15</a></td><td>Cabang 24.04 <code>python-certbot_2.9.0-1/</code> (15 Feb 2024) &amp; <code>2.9.0-1.1/</code> (24 Jul 2024)</td><td>8 Des 2026</td></tr><tr><td>S16 — EFF Certbot Instructions (Nginx on Linux/snap) — <a href="https://certbot.eff.org/instructions?ws=nginx&amp;os=snap" rel="noopener">S16</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S17 — Nginx Official Docs (<code>ngx_http_proxy_module</code>), <code>curl</code> Manpage, <code>getent(1)</code> — <a href="https://nginx.org/en/docs/http/ngx_http_proxy_module.html" rel="noopener">S17.1</a> · <a href="https://curl.se/docs/manpage.html" rel="noopener">S17.2</a> · <a href="https://man7.org/linux/man-pages/man1/getent.1.html" rel="noopener">S17.3</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr></tbody></table></div>
@@ -616,4 +976,9 @@ document.querySelectorAll('.prose pre').forEach(function(pre){var code=pre.query
  var tm;b.addEventListener('click',function(){copyText(cleanCode(code.textContent)).then(function(){b.textContent=L.d;b.classList.add('done');live.textContent=L.d;},function(){b.textContent=L.f;live.textContent=L.f;}).then(function(){clearTimeout(tm);tm=setTimeout(function(){b.textContent=L.c;b.classList.remove('done');live.textContent='';},2000);});});
  w.appendChild(b);w.appendChild(live);});
 })();</script>
+<script id="pm-toggle-js">(function(){var K='a4-pm',cur='ready';try{var v=sessionStorage.getItem(K);if(v==='fill')cur=v;}catch(e){}
+function apply(){document.querySelectorAll('[data-pm-panel]').forEach(function(p){p.hidden=p.getAttribute('data-pm-panel')!==cur;});document.querySelectorAll('.pm-btn').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-pm')===cur?'true':'false');});}
+document.querySelectorAll('.pm-toggle').forEach(function(t){t.hidden=false;});
+document.querySelectorAll('.pm-btn').forEach(function(b){b.addEventListener('click',function(){cur=b.getAttribute('data-pm');try{sessionStorage.setItem(K,cur);}catch(e){}apply();});});
+apply();})();</script>
 </body></html>
