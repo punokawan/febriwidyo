@@ -90,6 +90,21 @@
 .s-bar span.dr{background:repeating-linear-gradient(135deg,#e0a526 0 6px,#fde7b0 6px 12px)}
 .pv-banner.is-draft{background:#fde7b0;color:#6b4200}
 </style>
+<style id="fw-checklist-css">
+[data-fw-checklist] label{cursor:pointer}
+.fwc-head{margin:12px 0 8px}
+.fwc-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.fwc-count{font-family:var(--mono,monospace);font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--green-ink,#24540f)}
+.fwc-reset{font:inherit;font-size:14px;line-height:1.2;padding:7px 12px;min-height:36px;border:1px solid var(--line-strong,#c7cec6);border-radius:8px;background:var(--surface,#fffdf8);color:var(--ink,#0c1511);cursor:pointer}
+.fwc-reset:hover{border-color:var(--ink,#0c1511)}
+.fwc-note{margin:4px 0 0;font-size:13px;color:var(--muted,#56625d)}
+.fwc-box{width:20px;height:20px;margin:0;accent-color:var(--green,#2f6b14);cursor:pointer;flex:0 0 auto}
+.fwc-box:focus-visible,.fwc-reset:focus-visible{outline:3px solid var(--green,#2f6b14);outline-offset:2px}
+tr.fwc-done td:first-child label,li.fwc-done label{color:var(--muted,#56625d);text-decoration:line-through;text-decoration-thickness:1px}
+ul.fwc-list,ol.fwc-list{list-style:none;padding-left:0}
+.fwc-list>li{display:flex;align-items:flex-start;gap:10px}
+.fwc-list>li>.fwc-box{margin-top:3px}
+</style>
 </head><body>
 <div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
 <div lang="en" data-language="en" hidden>
@@ -297,7 +312,18 @@ sudo bash -c 'set -a; source /etc/backup/restic.env; set +a; restic snapshots | 
 df -h /var/backups</code></pre>
 <p><strong>Success check:</strong> Expect an active (waiting) timer, snapshots matching the schedule, clean logs, and enough capacity. With SFTP, also check destination capacity; local df does not measure remote space. Repeat restore testing periodically, for example monthly.</p>
 <h2 id="en-s7">Final checklist</h2>
-<ul><li>☐ The repository password has mode 600 and a separate offline password-manager copy.</li><li>☐ Secrets stay out of Git; backups containing secrets are encrypted.</li><li>☐ Coverage includes code, units, A3 drop-ins, secrets, Caddy, and host-key pairs where used.</li><li>☐ An off-site copy exists and has passed a restore test.</li><li>☐ The timer is enabled, logs are clean, retention is reviewed, and capacity is sufficient.</li><li>☐ Full integrity, diff, hash, and restored permission checks have been reviewed.</li><li>☐ The /tmp/restore-test directory has been removed.</li></ul>
+<table data-fw-checklist="backup-vps-app-and-test-restore">
+<thead><tr><th>Step</th><th>Done?</th></tr></thead>
+<tbody>
+<tr><td>0. Coverage includes code, units, A3 drop-ins, secrets, Caddy, and host-key pairs where used; secrets stay out of Git and backups containing secrets are encrypted</td><td>☐</td></tr>
+<tr><td>1. The repository password has mode <code>600</code> and a separate offline password-manager copy</td><td>☐</td></tr>
+<tr><td>2. An off-site copy of the encrypted repository exists</td><td>☐</td></tr>
+<tr><td>3. The backup service and timer are written, and one test run completed</td><td>☐</td></tr>
+<tr><td>4. The off-site copy has passed a restore test; full integrity, diff, hash, and restored permission checks have been reviewed; the <code>/tmp/restore-test</code> directory has been removed</td><td>☐</td></tr>
+<tr><td>5. The timer is enabled, logs are clean, retention is reviewed, and capacity is sufficient; the disaster-recovery sequence is prepared</td><td>☐</td></tr>
+<tr><td>Entire checklist reviewed before continuing to A6</td><td>☐</td></tr>
+</tbody>
+</table>
 <h2 id="en-agent">Apply it with your AI agent</h2>
 <div class="warn-box"><p>Do not paste tokens, passwords, or keys into the agent chat.</p></div>
 <div class="pm-toggle" role="group" aria-label="Prompt version" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Ready to use</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Fill in yourself</button></div>
@@ -605,7 +631,7 @@ the article.</code></pre>
   </div>
 </div></section>
 <div class="shell post-layout">
-  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">0. Petakan berkas penting dan aturan keamanan backup</a></li><li><a href="#id-s2">1. Pasang Restic dan siapkan repositori terenkripsi</a></li><li><a href="#id-s3">2. Jalankan backup pertama dan kirim salinan off-site</a></li><li><a href="#id-s4">3. Otomatiskan backup dan retensi dengan systemd timer</a></li><li><a href="#id-s5">4. Uji pemulihan dan verifikasi integritas</a></li><li><a href="#id-s6">5. Siapkan pemulihan darurat dan pemeriksaan rutin</a></li><li><a href="#id-s7">Daftar periksa akhir</a></li><li><a href="#id-agent">Terapkan lewat agent-mu</a></li><li><a href="#id-s9">Sumber dan tanggal tinjauan</a></li><li><a href="#id-s10">Tanya jawab</a></li></ol></details>
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">0. Petakan berkas penting dan aturan keamanan backup</a></li><li><a href="#id-s2">1. Pasang Restic dan siapkan repositori terenkripsi</a></li><li><a href="#id-s3">2. Jalankan backup pertama dan kirim salinan off-site</a></li><li><a href="#id-s4">3. Otomatiskan backup dan retensi dengan systemd timer</a></li><li><a href="#id-s5">4. Uji pemulihan dan verifikasi integritas</a></li><li><a href="#id-s6">5. Siapkan pemulihan darurat dan pemeriksaan rutin</a></li><li><a href="#id-s7">Checklist akhir</a></li><li><a href="#id-agent">Terapkan lewat agent-mu</a></li><li><a href="#id-s9">Sumber dan tanggal tinjauan</a></li><li><a href="#id-s10">Tanya jawab</a></li></ol></details>
   <article class="prose">
     <div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Petakan kode, unit, drop-in, secret, konfigurasi Caddy, dan data TLS.</span></li><li><span>Enkripsi backup yang berisi secret; jauhkan semua secret dari Git.</span></li><li><span>Simpan password Restic terpisah di pengelola kata sandi offline.</span></li><li><span>Buat snapshot dan salinan di luar VPS.</span></li><li><span>Atur timer, retensi, dan pemeriksaan integritas.</span></li><li><span>Pulihkan ke folder 700, bandingkan dengan diff dan sha256sum, lalu hapus hasil uji.</span></li></ol></div>
     <p>Aplikasi, secret, dan HTTPS dari A2–A4 perlu cadangan yang bisa dipulihkan. Kamu akan memakai Restic untuk enkripsi, systemd.timer untuk jadwal, salinan off-site untuk kehilangan VPS, dan restore sementara untuk memeriksa hasilnya.</p>
@@ -789,8 +815,19 @@ sudo journalctl -u vps-backup.service -n 20 --no-pager
 sudo bash -c 'set -a; source /etc/backup/restic.env; set +a; restic snapshots | tail -n 10'
 df -h /var/backups</code></pre>
 <p><strong>Tanda berhasil:</strong> Harapkan timer active (waiting), snapshot terbaru sesuai jadwal, log bebas error, dan kapasitas memadai. Jika memakai SFTP, periksa kapasitas tujuan juga; df lokal tidak mengukur ruang remote. Ulangi uji restore berkala, misalnya bulanan.</p>
-<h2 id="id-s7">Daftar periksa akhir</h2>
-<ul><li>☐ Password repo berizin 600 dan tersedia terpisah dalam pengelola kata sandi offline.</li><li>☐ Secret tidak masuk Git; backup berisi secret terenkripsi.</li><li>☐ Daftar mencakup kode, unit, drop-in A3, secret, Caddy, dan pasangan kunci host bila digunakan.</li><li>☐ Salinan off-site ada dan berhasil dipakai untuk uji restore.</li><li>☐ Timer enabled, log bersih, retensi ditinjau, dan kapasitas cukup.</li><li>☐ Pemeriksaan penuh, diff, hash, serta izin hasil restore sudah diperiksa.</li><li>☐ Folder /tmp/restore-test sudah dihapus.</li></ul>
+<h2 id="id-s7">Checklist akhir</h2>
+<table data-fw-checklist="backup-vps-app-and-test-restore">
+<thead><tr><th>Langkah</th><th>Sudah?</th></tr></thead>
+<tbody>
+<tr><td>0. Daftar mencakup kode, unit, drop-in A3, secret, Caddy, dan pasangan kunci host bila digunakan; secret tidak masuk Git dan backup berisi secret terenkripsi</td><td>☐</td></tr>
+<tr><td>1. Password repo berizin <code>600</code> dan tersedia terpisah dalam pengelola kata sandi offline</td><td>☐</td></tr>
+<tr><td>2. Salinan off-site dari repositori terenkripsi ada</td><td>☐</td></tr>
+<tr><td>3. Layanan backup dan timer sudah ditulis, dan satu uji jalan selesai</td><td>☐</td></tr>
+<tr><td>4. Salinan off-site berhasil dipakai untuk uji restore; pemeriksaan penuh, diff, hash, serta izin hasil restore sudah diperiksa; folder <code>/tmp/restore-test</code> sudah dihapus</td><td>☐</td></tr>
+<tr><td>5. Timer <code>enabled</code>, log bersih, retensi ditinjau, dan kapasitas cukup; urutan pemulihan darurat sudah disiapkan</td><td>☐</td></tr>
+<tr><td>Seluruh checklist ditinjau sebelum lanjut ke A6</td><td>☐</td></tr>
+</tbody>
+</table>
 <h2 id="id-agent">Terapkan lewat agent-mu</h2>
 <div class="warn-box"><p>Jangan tempel token, password, atau key ke chat agent.</p></div>
 <div class="pm-toggle" role="group" aria-label="Versi prompt" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Siap pakai</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Isi sendiri</button></div>
@@ -1081,7 +1118,7 @@ cek manual, plus daftar singkat semua tempat kamu menyesuaikan artikel.</code></
     <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke A6</h2><p>Setelah backup dan uji pemulihan lolos, lanjutkan ke A6 untuk memantau aplikasi, mendeteksi kegagalan backup, dan mengelola pembaruan keamanan.</p></div><a class="btn btn-lime" href="#id-s7">Cek daftar periksa</a></div>
   </article>
   <aside class="aside">
-    <div class="cta-dark"><p class="kicker">// Checklist</p><h3>Uji pemulihan berhasil?</h3><p>Cocokkan hasilmu dengan daftar periksa akhir sebelum lanjut ke A6.</p><a class="btn btn-lime btn-block" href="#id-s7">Buka checklist</a></div>
+    <div class="cta-dark"><p class="kicker">// Checklist</p><h3>Uji pemulihan berhasil?</h3><p>Cocokkan hasilmu dengan checklist akhir sebelum lanjut ke A6.</p><a class="btn btn-lime btn-block" href="#id-s7">Buka checklist</a></div>
     <div class="side-card"><p class="kicker">// Seri</p><h3>Tips Pemula AI & Builder</h3><p>Bagian 5 dari 9.</p><a class="more" href="../../series-secure-vps-to-ai-agents/id/">Lihat seluruh Serial A (9 bagian)&nbsp;→</a><br><a class="more" href="../../">Lihat semua artikel&nbsp;→</a></div>
     <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
       <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
@@ -1136,6 +1173,30 @@ document.querySelectorAll('.prose pre').forEach(function(pre){var code=pre.query
  var live=document.createElement('span');live.className='sr-only';live.setAttribute('aria-live','polite');
  var tm;b.addEventListener('click',function(){copyText(cleanCode(code.textContent)).then(function(){b.textContent=L.d;b.classList.add('done');live.textContent=L.d;},function(){b.textContent=L.f;live.textContent=L.f;}).then(function(){clearTimeout(tm);tm=setTimeout(function(){b.textContent=L.c;b.classList.remove('done');live.textContent='';},2000);});});
  w.appendChild(b);w.appendChild(live);});
+})();</script>
+<script id="fw-checklist-js">(function(){
+var T={id:{c:function(x,n){return x+' dari '+n+' selesai';},r:'Reset centang',n:'Centangmu hanya tersimpan di browser ini.'},en:{c:function(x,n){return x+' of '+n+' done';},r:'Reset checks',n:'Your checks are saved only in this browser.'}};
+function load(k){try{var v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}}
+function save(k,v){try{if(v.length)localStorage.setItem(k,JSON.stringify(v));else localStorage.removeItem(k);}catch(e){}}
+document.querySelectorAll('[data-fw-checklist]').forEach(function(box){
+ var slug=box.getAttribute('data-fw-checklist'),wrap=box.closest('[data-language]'),lg=(wrap&&wrap.getAttribute('data-language'))==='id'?'id':'en',L=T[lg],key='fw-checklist:'+slug+':'+lg;
+ var isT=box.tagName==='TABLE',rows=isT?box.querySelectorAll('tbody tr'):box.children,saved=load(key),cbs=[];
+ Array.prototype.forEach.call(rows,function(r,i){
+  var id='fwc-'+slug+'-'+lg+'-'+(i+1),cb=document.createElement('input'),lab=document.createElement('label');
+  cb.type='checkbox';cb.id=id;cb.className='fwc-box';cb.checked=saved.indexOf(i)>-1;lab.htmlFor=id;
+  if(isT){var td=r.querySelectorAll('td');if(td.length<2)return;while(td[0].firstChild)lab.appendChild(td[0].firstChild);td[0].appendChild(lab);td[td.length-1].textContent='';td[td.length-1].appendChild(cb);}
+  else{var f=r.firstChild;if(f&&f.nodeType===3)f.nodeValue=f.nodeValue.replace(/^\s*☐\s*/,'');while(r.firstChild)lab.appendChild(r.firstChild);r.appendChild(cb);r.appendChild(lab);}
+  r.classList.toggle('fwc-done',cb.checked);cbs.push({cb:cb,r:r,i:i});});
+ if(!cbs.length)return;
+ if(!isT)box.classList.add('fwc-list');
+ var head=document.createElement('div');head.className='fwc-head';
+ head.innerHTML='<div class="fwc-bar"><span class="fwc-count" aria-live="polite"></span><button type="button" class="fwc-reset"></button></div><p class="fwc-note"></p>';
+ var cnt=head.querySelector('.fwc-count'),btn=head.querySelector('.fwc-reset');btn.textContent=L.r;head.querySelector('.fwc-note').textContent=L.n;
+ box.parentNode.insertBefore(head,box);
+ function upd(){var on=[];cbs.forEach(function(o){o.r.classList.toggle('fwc-done',o.cb.checked);if(o.cb.checked)on.push(o.i);});cnt.textContent=L.c(on.length,cbs.length);return on;}
+ cbs.forEach(function(o){o.cb.addEventListener('change',function(){save(key,upd());});});
+ btn.addEventListener('click',function(){cbs.forEach(function(o){o.cb.checked=false;});save(key,upd());});
+ upd();});
 })();</script>
 <script id="pm-toggle-js">(function(){var K='a5-pm',cur='ready';try{var v=sessionStorage.getItem(K);if(v==='fill')cur=v;}catch(e){}
 function apply(){document.querySelectorAll('[data-pm-panel]').forEach(function(p){p.hidden=p.getAttribute('data-pm-panel')!==cur;});document.querySelectorAll('.pm-btn').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-pm')===cur?'true':'false');});}
