@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex,nofollow" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#f7f4ec" />
-<title>Blog | Febrianto Widyoutomo</title>
+<title>Blog — Febrianto Widyoutomo</title>
 <meta name="description" content="Practical notes on AI, future tech, and the systems behind them, for AI beginners and builders." />
 <link rel="icon" href="../favicon-green.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,6 +30,7 @@
 .s-cover::after{transform:translate(-50%,-50%) translate(11px,-3px) rotate(4deg);opacity:.8}
 .s-letter{z-index:1;transform:translate(-50%,-50%);display:grid;place-items:center;border:1px solid var(--lime);color:var(--lime);font-family:var(--serif);font-style:italic;font-size:clamp(48px,6vw,72px);line-height:1}
 .s-parts{position:absolute;z-index:1;left:14px;bottom:12px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dark);background:var(--lime);padding:3px 8px;border-radius:6px}
+.s-tag{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line-strong);padding:1px 7px;border-radius:6px;text-decoration:none;white-space:nowrap}.s-tag:hover{color:var(--ink);border-color:var(--ink)}
 .s-meta{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
 .s-bar{height:6px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
 .s-bar span{display:block;height:100%;background:var(--green)}
@@ -47,7 +48,7 @@
 .pv-banner.is-draft{background:#fde7b0;color:#6b4200}
 </style>
 <style id="sa-css">
-/* Slider lembar episode Serial A (pratinjau) */
+/* Slider lembar episode Serial A */
 .sa{position:relative;min-width:0;margin:0}
 .sa-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;padding:4px 2px 10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;position:relative}
 .sa-track:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:12px}
@@ -201,7 +202,7 @@ a.sa-card:hover .sa-title{text-decoration:underline;text-underline-offset:3px}
 <footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span></div></footer>
 </div>
 <script>(function(){
-var T={"en":{"title":"Blog | Febrianto Widyoutomo","desc":"Practical notes on AI, future tech, and the systems behind them, for AI beginners and builders."},"id":{"title":"Blog | Febrianto Widyoutomo","desc":"Catatan praktis tentang AI, future tech, dan sistem di baliknya, untuk pemula AI dan builder."}};
+var T={"en":{"title":"Blog — Febrianto Widyoutomo","desc":"Practical notes on AI, future tech, and the systems behind them, for AI beginners and builders."},"id":{"title":"Blog — Febrianto Widyoutomo","desc":"Catatan praktis tentang AI, future tech, dan sistem di baliknya, untuk pemula AI dan builder."}};
 var shown={en:function(n){return '<strong>'+n+'</strong> published article'+(n===1?'':'s')+' shown';},id:function(n){return '<strong>'+n+'</strong> artikel terbit ditampilkan';}};
 function setLang(l){l=l==='id'?'id':'en';document.documentElement.lang=l;document.querySelectorAll('[data-language]').forEach(function(e){e.hidden=e.dataset.language!==l;});document.querySelectorAll('[data-l]').forEach(function(a){a.setAttribute('aria-current',String(a.dataset.l===l));});document.title=T[l].title;document.querySelector('meta[name="description"]').content=T[l].desc;try{localStorage.setItem('fw-lang',l);}catch(e){}}
 function fromLocation(){var s='en';try{s=localStorage.getItem('fw-lang')||'en';}catch(e){}setLang(/^#id(-|$)/.test(location.hash)?'id':/^#en(-|$)/.test(location.hash)?'en':s);}
@@ -245,7 +246,7 @@ document.querySelectorAll('.sa').forEach(function(sa){var t=sa.querySelector('.s
  function paint(i){[].forEach.call(dots.children,function(d,j){if(j===i)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current')})}
  function step(){tm=0;if(D===cur)return;D+=D<cur?1:-1;paint(D);if(D!==cur)tm=setTimeout(step,80)}
  function upd(){raf=0;var i=idx(),end=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;if(forced!==null){if(!end&&Math.abs(t.scrollLeft-tl)<=2)forced=null;else i=forced}else if(end){i=s.length-1}cur=i;if(D<0||rm){D=i;paint(i)}else if(D!==i&&!tm)step();
-  pv.disabled=t.scrollLeft<=2;nx.disabled=i>=s.length-1;var w=s[0].getBoundingClientRect().width,vis=w?Math.max(1,Math.round((t.clientWidth+16)/(w+16))):1,last=Math.min(s.length,i+vis);if(end)last=s.length;if(st)st.textContent=(last>i+1?(i+1)+'-'+last:(i+1))+' / '+s.length}
+  pv.disabled=t.scrollLeft<=2;nx.disabled=i>=s.length-1;var w=s[0].getBoundingClientRect().width,vis=w?Math.max(1,Math.round((t.clientWidth+16)/(w+16))):1,last=Math.min(s.length,i+vis);if(end)last=s.length;if(st)st.textContent=(last>i+1?(i+1)+'–'+last:(i+1))+' / '+s.length}
  t.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(upd)},{passive:true});
  window.addEventListener('resize',function(){if(!raf)raf=requestAnimationFrame(upd)});
  ['wheel','touchstart','pointerdown'].forEach(function(n){t.addEventListener(n,function(){forced=null},{passive:true})});
