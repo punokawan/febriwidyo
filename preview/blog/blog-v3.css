@@ -313,3 +313,15 @@ a { color: inherit; }
 .prose .code-block .copy-btn.done { background: var(--green); border-color: #9fd27a; color: #fff; }
 .prose .code-block .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 600px) { .prose .code-block { margin-left: -16px; margin-right: -16px; } .prose .code-block pre { margin: 0; padding-top: 44px; } .prose .code-block .copy-btn { top: 7px; right: 8px; } }
+
+/* Transisi halaman halus (9 Des 2026): hanya opasitas, tanpa pergeseran tata letak.
+   View Transitions lintas-dokumen = peningkatan progresif; browser tanpa dukungan memakai fade-in. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root) { animation-duration: 180ms; }
+  ::view-transition-old(root) { animation: fw-page-out 140ms ease-out both; }
+  ::view-transition-new(root) { animation: none; }
+  body { animation: fw-page-in 200ms ease-out both; }
+}
+@keyframes fw-page-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fw-page-out { from { opacity: 1; } to { opacity: 0; } }
