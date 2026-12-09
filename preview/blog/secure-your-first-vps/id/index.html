@@ -141,6 +141,23 @@ ul.fwc-list,ol.fwc-list{list-style:none;padding-left:0}
 .fwc-list>li>.fwc-box{margin-top:3px}
 </style>
 <style>.snap-wrap{overflow-x:auto;margin:16px 0}.snap-t{width:100%;border-collapse:collapse;font-size:.9rem}.snap-t th,.snap-t td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.snap-t th{background:var(--green-soft);color:var(--green-ink)}</style>
+<style id="sp-css">/* Navigasi serial Sebelumnya/Berikutnya */
+.series-pager{margin:28px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.series-pager a,.series-pager .sp-card{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius-lg,14px);background:var(--surface);color:inherit;text-decoration:none;min-height:84px;transition:border-color .15s ease,transform .15s ease}
+.series-pager a:hover{border-color:var(--green);transform:translateY(-1px)}
+.series-pager a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.series-pager .sp-next{text-align:right;grid-column:2}
+.series-pager .sp-dir{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+.series-pager .sp-title{font-weight:600;line-height:1.35}
+.series-pager .sp-soon{border-style:dashed;background:transparent;color:var(--muted)}
+.series-pager .sp-soon .sp-dir{color:var(--muted)}
+.series-pager .sp-empty{border-style:dashed;background:transparent;color:var(--muted);justify-content:center;font-size:14px}
+.sp-meta{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.sp-meta a{color:var(--green)}
+.card-glos .card-body{justify-content:flex-start}
+.card-glos .glos-media{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:var(--dark,#0c1511);color:var(--lime,#b5f86b);font:600 40px/1 var(--mono,monospace);letter-spacing:.04em}
+@media (max-width:640px){.series-pager{grid-template-columns:1fr}.series-pager .sp-next{grid-column:1;text-align:left}}
+</style>
 </head><body>
 <div lang="en" data-language="en" hidden>
 <header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
@@ -494,6 +511,7 @@ the article.</code></pre>
 
           <p>This changes quickly; check official sources for your installed version.</p>
     <div class="next-step"><div><p class="kicker">// Next step</p><h2>Do it in one quiet session</h2><p>Take a snapshot, keep your current SSH session open, and work through sections 0 to 12 in order. Move on only after each success check passes.</p></div><a class="btn btn-lime" href="#en-s1">Start at section 0</a></div>
+      <nav class="series-pager" aria-label="Series A navigation"><span class="sp-card sp-empty">This is the first part of the series.</span><a class="sp-next" href="../../deploy-app-on-vps-with-systemd/en/" rel="next"><span class="sp-dir">Next · A2 →</span><span class="sp-title">Deploy Your First App on a VPS with systemd</span></a></nav><p class="sp-meta">Series A · Part 1 of 9 · <a href="../../series-secure-vps-to-ai-agents/en/">See the whole series&nbsp;→</a></p>
   </article>
   <aside class="aside">
     <div class="cta-dark"><p class="kicker">// Checklist</p><h3>Going to production soon?</h3><p>Work through the 12-point checklist and tick every box before real users arrive.</p><a class="btn btn-lime btn-block" href="#en-s13">Open the checklist</a></div>
@@ -506,7 +524,7 @@ the article.</code></pre>
     </div><p class="share-status" aria-live="polite"></p></div>
   </aside>
 </div>
-<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card soon"><div class="soon-media"><span>Coming soon</span></div><div class="card-body"><div class="card-top"><span class="cat">Series A2</span></div><h3>Deploy Your First App on a VPS with systemd</h3><p>In progress. Not published yet.</p></div></article><article class="card soon"><div class="soon-media"><span>Coming soon</span></div><div class="card-body"><div class="card-top"><span class="cat">Series A3</span></div><h3>Store Secrets and API Keys Safely on a VPS</h3><p>In progress. Not published yet.</p></div></article><article class="card soon"><div class="soon-media"><span>Coming soon</span></div><div class="card-body"><div class="card-top"><span class="cat">Series A4</span></div><h3>Connect Your Domain and Enable HTTPS on a VPS</h3><p>In progress. Not published yet.</p></div></article></div></div></section>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../store-secrets-and-api-keys-safely-vps/" tabindex="-1" aria-hidden="true"><img src="../../store-secrets-and-api-keys-safely-vps/2026-12-08-a3-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../store-secrets-and-api-keys-safely-vps/">Store Secrets and API Keys Safely on a VPS</a></h3><p><a class="more" href="../../store-secrets-and-api-keys-safely-vps/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../monitor-vps-apps-and-security-updates/" tabindex="-1" aria-hidden="true"><img src="../../monitor-vps-apps-and-security-updates/2026-12-08-a6-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Agents & Integrations</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../monitor-vps-apps-and-security-updates/">Monitor VPS Apps and Manage Security Updates</a></h3><p><a class="more" href="../../monitor-vps-apps-and-security-updates/">Read article →</a></p></div></article><article class="card card-glos"><a class="card-media glos-media" href="../../series-secure-vps-to-ai-agents/glosarium/en/" tabindex="-1" aria-hidden="true">A-Z</a><div class="card-body"><div class="card-top"><span class="cat">Series A reference</span></div><h3><a href="../../series-secure-vps-to-ai-agents/glosarium/en/">Glossary of Series A</a></h3><p>Plain-language meanings of the VPS, SSH, systemd, and AI agent terms used in this series.</p><p><a class="more" href="../../series-secure-vps-to-ai-agents/glosarium/en/">Open the glossary →</a></p></div></article></div></div></section>
 </main>
 <footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span></div></footer>
 </div>
@@ -871,6 +889,7 @@ cek manual, plus daftar singkat semua tempat kamu menyesuaikan artikel.</code></
 
           <p>Cepat berubah, cek sumber resmi sesuai versi terpasang.</p>
     <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Kerjakan dalam satu sesi tenang</h2><p>Buat snapshot, biarkan sesi SSH yang sedang aktif tetap terbuka, lalu kerjakan bagian 0 sampai 12 berurutan. Lanjut hanya setelah setiap cek berhasil lolos.</p></div><a class="btn btn-lime" href="#id-s1">Mulai dari bagian 0</a></div>
+      <nav class="series-pager" aria-label="Navigasi Serial A"><span class="sp-card sp-empty">Ini bagian pertama serial.</span><a class="sp-next" href="../../deploy-app-on-vps-with-systemd/id/" rel="next"><span class="sp-dir">Berikutnya · A2 →</span><span class="sp-title">Deploy Aplikasi Pertamamu di VPS dengan systemd</span></a></nav><p class="sp-meta">Serial A · Bagian 1 dari 9 · <a href="../../series-secure-vps-to-ai-agents/id/">Lihat seluruh serial&nbsp;→</a></p>
   </article>
   <aside class="aside">
     <div class="cta-dark"><p class="kicker">// Checklist</p><h3>Sebentar lagi masuk produksi?</h3><p>Kerjakan checklist 12 butir dan centang semuanya sebelum pengguna sungguhan datang.</p><a class="btn btn-lime btn-block" href="#id-s13">Buka checklist</a></div>
@@ -883,7 +902,7 @@ cek manual, plus daftar singkat semua tempat kamu menyesuaikan artikel.</code></
     </div><p class="share-status" aria-live="polite"></p></div>
   </aside>
 </div>
-<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card soon"><div class="soon-media"><span>Segera hadir</span></div><div class="card-body"><div class="card-top"><span class="cat">Seri A2</span></div><h3>Deploy Aplikasi Pertamamu di VPS dengan systemd</h3><p>Sedang disiapkan. Belum terbit.</p></div></article><article class="card soon"><div class="soon-media"><span>Segera hadir</span></div><div class="card-body"><div class="card-top"><span class="cat">Seri A3</span></div><h3>Simpan Secret dan Kunci API dengan Aman di VPS</h3><p>Sedang disiapkan. Belum terbit.</p></div></article><article class="card soon"><div class="soon-media"><span>Segera hadir</span></div><div class="card-body"><div class="card-top"><span class="cat">Seri A4</span></div><h3>Hubungkan Domain dan Aktifkan HTTPS di VPS</h3><p>Sedang disiapkan. Belum terbit.</p></div></article></div></div></section>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../store-secrets-and-api-keys-safely-vps/" tabindex="-1" aria-hidden="true"><img src="../../store-secrets-and-api-keys-safely-vps/2026-12-08-a3-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../store-secrets-and-api-keys-safely-vps/">Simpan Secret dan Kunci API dengan Aman di VPS</a></h3><p><a class="more" href="../../store-secrets-and-api-keys-safely-vps/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../monitor-vps-apps-and-security-updates/" tabindex="-1" aria-hidden="true"><img src="../../monitor-vps-apps-and-security-updates/2026-12-08-a6-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Agent & Integrasi</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../monitor-vps-apps-and-security-updates/">Pantau Aplikasi VPS dan Kelola Pembaruan Keamanan</a></h3><p><a class="more" href="../../monitor-vps-apps-and-security-updates/">Baca artikel →</a></p></div></article><article class="card card-glos"><a class="card-media glos-media" href="../../series-secure-vps-to-ai-agents/glosarium/id/" tabindex="-1" aria-hidden="true">A-Z</a><div class="card-body"><div class="card-top"><span class="cat">Referensi Serial A</span></div><h3><a href="../../series-secure-vps-to-ai-agents/glosarium/id/">Glosarium Serial A</a></h3><p>Arti istilah VPS, SSH, systemd, dan agent AI yang dipakai di serial ini, dalam bahasa sederhana.</p><p><a class="more" href="../../series-secure-vps-to-ai-agents/glosarium/id/">Buka glosarium →</a></p></div></article></div></div></section>
 </main>
 <footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span></div></footer>
 </div>
