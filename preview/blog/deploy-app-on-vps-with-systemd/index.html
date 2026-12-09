@@ -149,7 +149,7 @@ ul.fwc-list,ol.fwc-list{list-style:none;padding-left:0}
   </div>
 </div></section>
 <div class="shell post-layout">
-  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">0. Verify your A1 VPS setup and runtime</a></li><li><a href="#en-s2">1. Create a non-sudo service user and <code>/opt/app</code> folder</a></li><li><a href="#en-s3">2. Place a small web app listening on <code>127.0.0.1:3000</code></a></li><li><a href="#en-s4">3. Write the systemd unit file with beginner-safe hardening</a></li><li><a href="#en-s5">4. Enable the service, check status, and read logs with <code>journalctl</code></a></li><li><a href="#en-s6">5. Deploy a new version and perform a simple rollback</a></li><li><a href="#en-s7">6. How to verify your deployment and final checklist</a></li><li><a href="#en-s8">Final checklist</a></li><li><a href="#en-var">Optional variants</a></li><li><a href="#en-agent">Apply it with your AI agent</a></li><li><a href="#en-s10">Sources and review date</a></li><li><a href="#en-s11">Frequently asked questions</a></li></ol></details>
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">0. Verify your A1 VPS setup and runtime</a></li><li><a href="#en-s2">1. Create a non-sudo service user and <code>/opt/app</code> folder</a></li><li><a href="#en-s3">2. Place a small web app listening on <code>127.0.0.1:3000</code></a></li><li><a href="#en-s4">3. Write the systemd unit file with beginner-safe hardening</a></li><li><a href="#en-s5">4. Enable the service, check status, and read logs with <code>journalctl</code></a></li><li><a href="#en-s6">5. Deploy a new version and perform a simple rollback</a></li><li><a href="#en-s7">6. How to verify your deployment</a></li><li><a href="#en-s8">Final checklist</a></li><li><a href="#en-var">Optional variants</a></li><li><a href="#en-agent">Apply it with your AI agent</a></li><li><a href="#en-s10">Sources and review date</a></li><li><a href="#en-s11">Frequently asked questions</a></li></ol></details>
   <article class="prose">
     <div class="quick"><h2>Quick summary</h2><ol><li><span>Separate your sudo user <code>username</code> from the <code>app</code> service account in <code>/opt/app</code>.</span></li><li><span>Bind to <code>127.0.0.1:3000</code> until HTTPS arrives in A4.</span></li><li><span>Use a systemd unit with <code>Type=exec</code>, <code>Restart=on-failure</code>, and basic hardening.</span></li><li><span>Start now and enable at boot with <code>systemctl enable --now app.service</code>.</span></li><li><span>Check status and logs with <code>systemctl</code> and <code>journalctl</code>.</span></li><li><span>Keep separate releases and select one through <code>/opt/app/current</code>.</span></li></ol></div>
     <p>With your Ubuntu 24.04 VPS secured through A1, you can run an app as a background service. You will use a small web app on <code>127.0.0.1:3000</code>, a non-sudo account, central logs, and a simple update and rollback flow.</p>
@@ -312,7 +312,7 @@ sleep 1
 curl -fsS http://127.0.0.1:3000</code></pre>
 <p><strong>Success check:</strong> Expect <code>{"status": "ok", "version": "v1"}</code> again, and <code>sudo systemctl is-active app.service</code> should answer <code>active</code>. Keep the <code>sleep 1</code> before <code>curl</code> here too. This restores application code only. Database schema changes need backups and a separate migration rollback plan, covered in A5.</p>
 <figure class="inline-fig"><img src="./2026-12-08-a2-isi-3-symlink-rollback-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Between two version blocks, an amber arrow-shaped lever points toward the bright green block." /></figure>
-<h2 id="en-s7">6. How to verify your deployment and final checklist</h2>
+<h2 id="en-s7">6. How to verify your deployment</h2>
 <p>Before A3, check that the service is active and enabled, the listener stays on <code>127.0.0.1:3000</code>, and HTTP responds successfully. Review the sandboxing report as a separate check.</p>
 <h3>6.1 — Check activation and the listening address</h3>
 <p class="where"><strong>VPS — as sudo user (username)</strong></p>
@@ -325,7 +325,19 @@ sudo ss -tlnp | grep 3000</code></pre>
 systemd-analyze security app.service --no-pager | tail -n 5</code></pre>
 <p><strong>Success check:</strong> Expect <code>HTTP/1.0 200 OK</code>, a JSON body with <code>"status": "ok"</code>, and an <code>Overall exposure level for app.service:</code> summary. On our VPS this basic hardening scored <code>Overall exposure level for app.service: 8.3 EXPOSED</code>. That is expected for a unit that enables only four basic options; the report lists many more that this guide does not use. Read it as a list of further hardening ideas: a high score does not mean the server is compromised, and a low score would not make the application secure.</p>
 <h2 id="en-s8">Final checklist</h2>
-<ul data-fw-checklist="deploy-app-on-vps-with-systemd"><li>☐ The <code>app</code> account has no <code>sudo</code> rights and uses <code>/usr/sbin/nologin</code>.</li><li>☐ Code is in <code>/opt/app/releases/v1</code>, owned by <code>root:app</code>, with <code>/opt/app/current</code> selecting the release.</li><li>☐ The unit passes validation and uses <code>Restart=on-failure</code> with basic hardening.</li><li>☐ Status checks return <code>active</code> and <code>enabled</code>.</li><li>☐ The listener is bound only to <code>127.0.0.1:3000</code>.</li><li>☐ You have checked the update to <code>v2</code> and rollback to <code>v1</code>.</li></ul>
+<table data-fw-checklist="deploy-app-on-vps-with-systemd">
+<thead><tr><th>Step</th><th>Done?</th></tr></thead>
+<tbody>
+<tr><td>0. A1 VPS verified: signed in as the sudo user (not root), systemd and Python versions checked</td><td>☐</td></tr>
+<tr><td>1. The <code>app</code> account has no <code>sudo</code> rights and uses <code>/usr/sbin/nologin</code></td><td>☐</td></tr>
+<tr><td>2. Code is in <code>/opt/app/releases/v1</code>, owned by <code>root:app</code>, with <code>/opt/app/current</code> selecting the release</td><td>☐</td></tr>
+<tr><td>3. The unit passes validation and uses <code>Restart=on-failure</code> with basic hardening</td><td>☐</td></tr>
+<tr><td>4. Service enabled and started; status checks return <code>active</code> and <code>enabled</code></td><td>☐</td></tr>
+<tr><td>5. You have checked the update to <code>v2</code> and rollback to <code>v1</code></td><td>☐</td></tr>
+<tr><td>6. The listener is bound only to <code>127.0.0.1:3000</code> and HTTP responds successfully</td><td>☐</td></tr>
+<tr><td>Entire checklist reviewed before continuing to A3</td><td>☐</td></tr>
+</tbody>
+</table>
 <h2 id="en-var">Optional variants</h2>
 <p>If the example app from steps 0 to 6 (a small Python <code>http.server</code>) is all you need, skip every variant. Each variant is a small change to the unit from steps 0 to 4, so pick by what your own app does:</p>
 <ul>
@@ -622,7 +634,7 @@ the article.</code></pre>
     <div class="next-step"><div><p class="kicker">// Next step</p><h2>Continue to A3</h2><p>Once the checks pass, continue to A3 to store secrets and API keys safely. Complete that before opening public access through a domain and HTTPS in A4.</p></div><a class="btn btn-lime" href="#en-s8">Review the checklist</a></div>
   </article>
   <aside class="aside">
-    <div class="cta-dark"><p class="kicker">// Checklist</p><h3>Finished the deploy?</h3><p>Match your result against the 6-item final checklist before moving on to A3.</p><a class="btn btn-lime btn-block" href="#en-s8">Open the checklist</a></div>
+    <div class="cta-dark"><p class="kicker">// Checklist</p><h3>Finished the deploy?</h3><p>Match your result against the 8-item final checklist before moving on to A3.</p><a class="btn btn-lime btn-block" href="#en-s8">Open the checklist</a></div>
     <div class="side-card"><p class="kicker">// Series</p><h3>Beginner AI & Builder Tips</h3><p>Part 2 of 9.</p><a class="more" href="../series-secure-vps-to-ai-agents/">See the whole Series A (9 parts)&nbsp;→</a><br><a class="more" href="../">See all articles&nbsp;→</a></div>
     <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
       <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
@@ -656,7 +668,7 @@ the article.</code></pre>
   </div>
 </div></section>
 <div class="shell post-layout">
-  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">0. Siapkan VPS dari A1 dan cek lingkungan</a></li><li><a href="#id-s2">1. Buat akun layanan non-sudo dan folder <code>/opt/app</code></a></li><li><a href="#id-s3">2. Pasang aplikasi web kecil di <code>127.0.0.1:3000</code></a></li><li><a href="#id-s4">3. Tulis file unit systemd dengan hardening dasar</a></li><li><a href="#id-s5">4. Aktifkan layanan, cek status, dan baca log dengan <code>journalctl</code></a></li><li><a href="#id-s6">5. Update ke versi baru dan lakukan rollback sederhana</a></li><li><a href="#id-s7">6. Cara memeriksa hasil deploy dan daftar periksa akhir</a></li><li><a href="#id-s8">Daftar periksa akhir</a></li><li><a href="#id-var">Varian opsional</a></li><li><a href="#id-agent">Terapkan lewat agent-mu</a></li><li><a href="#id-s10">Sumber dan tanggal tinjauan</a></li><li><a href="#id-s11">Tanya jawab</a></li></ol></details>
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">0. Siapkan VPS dari A1 dan cek lingkungan</a></li><li><a href="#id-s2">1. Buat akun layanan non-sudo dan folder <code>/opt/app</code></a></li><li><a href="#id-s3">2. Pasang aplikasi web kecil di <code>127.0.0.1:3000</code></a></li><li><a href="#id-s4">3. Tulis file unit systemd dengan hardening dasar</a></li><li><a href="#id-s5">4. Aktifkan layanan, cek status, dan baca log dengan <code>journalctl</code></a></li><li><a href="#id-s6">5. Update ke versi baru dan lakukan rollback sederhana</a></li><li><a href="#id-s7">6. Cara memeriksa hasil deploy</a></li><li><a href="#id-s8">Checklist akhir</a></li><li><a href="#id-var">Varian opsional</a></li><li><a href="#id-agent">Terapkan lewat agent-mu</a></li><li><a href="#id-s10">Sumber dan tanggal tinjauan</a></li><li><a href="#id-s11">Tanya jawab</a></li></ol></details>
   <article class="prose">
     <div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Pisahkan user sudo <code>username</code> dari akun layanan <code>app</code> di <code>/opt/app</code>.</span></li><li><span>Ikat aplikasi ke <code>127.0.0.1:3000</code> sampai HTTPS di A4.</span></li><li><span>Gunakan unit systemd dengan <code>Type=exec</code>, <code>Restart=on-failure</code>, dan hardening dasar.</span></li><li><span>Aktifkan layanan sekarang dan saat boot dengan <code>systemctl enable --now app.service</code>.</span></li><li><span>Periksa status dan log lewat <code>systemctl</code> serta <code>journalctl</code>.</span></li><li><span>Simpan rilis terpisah dan pilih versi melalui <code>/opt/app/current</code>.</span></li></ol></div>
     <p>Setelah mengamankan VPS Ubuntu 24.04 lewat A1, kamu bisa menjalankan aplikasi sebagai layanan latar belakang. Kita memakai aplikasi web kecil di <code>127.0.0.1:3000</code>, akun non-sudo, log terpusat, serta alur update dan rollback sederhana.</p>
@@ -825,7 +837,7 @@ curl -fsS http://127.0.0.1:3000</code></pre>
 <p><strong>Tanda berhasil:</strong> Output <code>curl</code> kembali menampilkan <code>{"status": "ok", "version": "v1"}</code> (tetap pakai <code>sleep 1</code> sebelum <code>curl</code>), dan <code>sudo systemctl is-active app.service</code> menjawab <code>active</code>.</p>
 <p>Rollback ini hanya mengembalikan kode aplikasi. Perubahan skema database memerlukan backup dan rencana migrasi mundur tersendiri di A5.</p>
 <figure class="inline-fig"><img src="./2026-12-08-a2-isi-3-symlink-rollback-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Di antara dua balok versi, tuas berbentuk panah amber menunjuk ke balok hijau cerah." /></figure>
-<h2 id="id-s7">6. Cara memeriksa hasil deploy dan daftar periksa akhir</h2>
+<h2 id="id-s7">6. Cara memeriksa hasil deploy</h2>
 <p>Sebelum lanjut ke A3 (mengamankan secret dan kunci API), pastikan empat hal: layanan aktif dan auto-start saat boot, port hanya terbuka di <code>127.0.0.1:3000</code>, aplikasi menjawab HTTP 200, dan profil hardening terbaca oleh <code>systemd</code>.</p>
 <h3>6.1 — Cek status aktif, auto-start, dan alamat port yang didengarkan</h3>
 <p class="where"><strong>VPS — sebagai user sudo (username)</strong></p>
@@ -837,8 +849,20 @@ sudo ss -tlnp | grep 3000</code></pre>
 <pre><code>curl -i -fsS http://127.0.0.1:3000
 systemd-analyze security app.service --no-pager | tail -n 5</code></pre>
 <p><strong>Tanda berhasil:</strong> <code>curl</code> membalas <code>HTTP/1.0 200 OK</code> dengan JSON <code>{"status": "ok", ...}</code>. Output <code>systemd-analyze security</code> menampilkan baris ringkasan <code>Overall exposure level for app.service:</code>. Di VPS kami hardening dasar ini mendapat <code>Overall exposure level for app.service: 8.3 EXPOSED</code>. Itu wajar untuk unit yang hanya mengaktifkan empat opsi dasar; laporannya menyebut banyak opsi lain yang tidak dipakai panduan ini. Anggap sebagai daftar ide hardening lanjutan: skor tinggi tidak berarti server dibobol, dan skor rendah tidak membuktikan aplikasi aman.</p>
-<h2 id="id-s8">Daftar periksa akhir</h2>
-<ul data-fw-checklist="deploy-app-on-vps-with-systemd"><li>☐ Akun <code>app</code> tanpa <code>sudo</code>, dengan <code>/usr/sbin/nologin</code>.</li><li>☐ Kode di <code>/opt/app/releases/v1</code>, milik <code>root:app</code>, dengan symlink <code>/opt/app/current</code>.</li><li>☐ Unit lolos validasi, memakai <code>Restart=on-failure</code> dan hardening dasar.</li><li>☐ Status <code>active</code> dan <code>enabled</code>.</li><li>☐ Port hanya mendengarkan di <code>127.0.0.1:3000</code>.</li><li>☐ Update ke <code>v2</code> dan rollback ke <code>v1</code> sudah kamu periksa.</li></ul>
+<h2 id="id-s8">Checklist akhir</h2>
+<table data-fw-checklist="deploy-app-on-vps-with-systemd">
+<thead><tr><th>Langkah</th><th>Sudah?</th></tr></thead>
+<tbody>
+<tr><td>0. VPS dari A1 diperiksa: masuk sebagai user sudo (bukan root), versi systemd dan Python sudah dicek</td><td>☐</td></tr>
+<tr><td>1. Akun <code>app</code> tanpa <code>sudo</code>, dengan <code>/usr/sbin/nologin</code></td><td>☐</td></tr>
+<tr><td>2. Kode di <code>/opt/app/releases/v1</code>, milik <code>root:app</code>, dengan symlink <code>/opt/app/current</code> yang memilih rilis</td><td>☐</td></tr>
+<tr><td>3. Unit lolos validasi, memakai <code>Restart=on-failure</code> dan hardening dasar</td><td>☐</td></tr>
+<tr><td>4. Layanan diaktifkan dan dijalankan; status <code>active</code> dan <code>enabled</code></td><td>☐</td></tr>
+<tr><td>5. Update ke <code>v2</code> dan rollback ke <code>v1</code> sudah kamu periksa</td><td>☐</td></tr>
+<tr><td>6. Port hanya mendengarkan di <code>127.0.0.1:3000</code> dan HTTP menjawab dengan sukses</td><td>☐</td></tr>
+<tr><td>Seluruh checklist ditinjau sebelum lanjut ke A3</td><td>☐</td></tr>
+</tbody>
+</table>
 <h2 id="id-var">Varian opsional</h2>
 <p>Bila aplikasi contoh dari langkah 0 sampai 6 (<code>http.server</code> Python kecil) sudah cukup, lewati semua varian. Tiap varian adalah perubahan kecil pada unit dari langkah 0 sampai 4, jadi pilih sesuai apa yang dilakukan aplikasimu:</p>
 <ul>
@@ -1146,7 +1170,7 @@ cek manual, plus daftar singkat semua tempat kamu menyesuaikan artikel.</code></
     <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke A3</h2><p>Jika semua pemeriksaan lolos, lanjutkan ke A3 untuk menyimpan secret dan kunci API dengan aman. Selesaikan itu sebelum membuka akses publik melalui domain dan HTTPS di A4.</p></div><a class="btn btn-lime" href="#id-s8">Cek daftar periksa</a></div>
   </article>
   <aside class="aside">
-    <div class="cta-dark"><p class="kicker">// Checklist</p><h3>Sudah selesai deploy?</h3><p>Cocokkan hasilmu dengan daftar periksa akhir 6 butir sebelum lanjut ke A3.</p><a class="btn btn-lime btn-block" href="#id-s8">Buka checklist</a></div>
+    <div class="cta-dark"><p class="kicker">// Checklist</p><h3>Sudah selesai deploy?</h3><p>Cocokkan hasilmu dengan checklist akhir 8 butir sebelum lanjut ke A3.</p><a class="btn btn-lime btn-block" href="#id-s8">Buka checklist</a></div>
     <div class="side-card"><p class="kicker">// Seri</p><h3>Tips Pemula AI & Builder</h3><p>Bagian 2 dari 9.</p><a class="more" href="../series-secure-vps-to-ai-agents/">Lihat seluruh Serial A (9 bagian)&nbsp;→</a><br><a class="more" href="../">Lihat semua artikel&nbsp;→</a></div>
     <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
       <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
