@@ -216,7 +216,7 @@ sudo ls -l /opt/app/releases/v1/server.py</code></pre>
 <h2 id="en-s4">3. Write the systemd unit file with beginner-safe hardening</h2>
 <p>A unit tells systemd how to start and supervise your process. <code>Type=exec</code> helps detect process setup failures. <code>Restart=on-failure</code> restarts it after a failure, with <code>RestartSec=5</code> between attempts; it does not restart a service you deliberately stop. The hardening options reduce what the process can access. See <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.service.html" rel="noopener"><code>systemd.service(5)</code></a> for <code>Type=</code> and <code>Restart=</code> and <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.exec.html" rel="noopener"><code>systemd.exec(5)</code></a> for the hardening options (S1 and S3, systemd 255, checked 8 Dec 2026).</p>
 <h3>3.1 — Read the unit configuration</h3>
-<p class="where"><strong>Unit file configuration (/etc/systemd/system/app.service) — not a shell command</strong></p>
+<p class="where"><strong>VPS configuration /etc/systemd/system/app.service — not a shell command</strong></p>
 <pre><code>[Unit]
 Description=My First Web App
 After=network.target
@@ -738,7 +738,7 @@ sudo ls -l /opt/app/releases/v1/server.py</code></pre>
 <h2 id="id-s4">3. Tulis file unit systemd dengan hardening dasar</h2>
 <p>Unit systemd memberi tahu sistem operasi cara menyalakan, memantau, dan membatasi ruang gerak aplikasimu. Di sini kita memakai <code>Type=exec</code> (direkomendasikan <code>systemd.service(5)</code> agar kegagalan setup proses terdeteksi), <code>Restart=on-failure</code> agar aplikasi bangun lagi bila crash, serta empat lapisan hardening dasar yang aman bagi pemula (<code>NoNewPrivileges=yes</code>, <code>PrivateTmp=yes</code>, <code>ProtectHome=yes</code>, <code>ProtectSystem=strict</code>). Bila aplikasimu perlu menulis database lokal atau unggahan file ke <code>/opt/app/data</code>, hapus tanda <code>#</code> pada baris <code>ReadWritePaths=/opt/app/data</code>. Penjelasan resminya ada di <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.service.html" rel="noopener"><code>systemd.service(5)</code></a> untuk <code>Type=</code> dan <code>Restart=</code>, serta <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.exec.html" rel="noopener"><code>systemd.exec(5)</code></a> untuk opsi hardening (S1 dan S3, systemd 255, dicek 8 Des 2026).</p>
 <h3>3.1 — Isi berkas unit <code>/etc/systemd/system/app.service</code></h3>
-<p class="where"><strong>Konfigurasi file unit (/etc/systemd/system/app.service) — bukan perintah shell</strong></p>
+<p class="where"><strong>Konfigurasi /etc/systemd/system/app.service di VPS — bukan perintah shell</strong></p>
 <pre><code>[Unit]
 Description=My First Web App
 After=network.target
