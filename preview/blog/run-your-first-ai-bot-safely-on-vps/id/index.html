@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
 <link rel="stylesheet" href="../blog-v3.css" />
+<style>.pm-toggle{display:inline-flex;padding:3px;gap:2px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);margin:6px 0 14px}.pm-toggle[hidden]{display:none}.pm-btn{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:9px 14px;min-height:36px;line-height:1;cursor:pointer}.pm-btn[aria-pressed="true"]{background:var(--dark);color:var(--surface)}.pm-btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}[data-pm-panel][hidden]{display:none}</style>
 <style>.prose .tbl-wrap{overflow-x:auto;margin:14px 0 24px}.prose .tbl-wrap table{margin:0;min-width:520px}.prose table.tbl td:last-child,.prose table.tbl th:last-child{text-align:left;width:auto}</style>
 <!-- Saat terbit: canonical, hreflang, og:url, og:image (absolut) diisi dengan alamat final. Pratinjau sengaja tanpa alamat absolut. -->
 <meta property="og:type" content="article" />
@@ -377,7 +378,7 @@ WantedBy=multi-user.target</code></pre>
 [Service]
 LoadCredential=telegram_bot_token:/etc/ai-bot/telegram_bot_token
 LoadCredential=llm_api_key:/etc/ai-bot/llm_api_key</code></pre>
-<p><strong>Success check:</strong> Create root-owned /etc/systemd/system/ai-bot.service.d with mode 755 before saving the drop-in. Source files remain root-only. LoadCredential does not encrypt source files on disk; secret backups must be encrypted.</p>
+<p><strong>Success check:</strong> Create root-owned /etc/systemd/system/ai-bot.service.d with mode 755 before saving the drop-in: <code>sudo install -d -m 755 -o root -g root /etc/systemd/system/ai-bot.service.d</code>. Source files remain root-only. LoadCredential does not encrypt source files on disk; secret backups must be encrypted.</p>
 <h3>3.3 — Write the alert drop-in</h3>
 <p class="where"><strong>VPS configuration or code /etc/systemd/system/ai-bot.service.d/90-onfailure.conf — not a shell command</strong></p>
 <pre><code># Reuse the A6 alert template whenever ai-bot.service enters the failed state
@@ -424,46 +425,95 @@ sudo journalctl -u ai-bot.service -n 20 --no-pager</code></pre>
 <h2 id="en-s7">Final checklist</h2>
 <ul><li>☐ Project/workspace keys, expiration, spend alerts, and hard limits are checked at the provider.</li><li>☐ The /etc/ai-bot directory is mode 700; credentials are 600 root:root and outside Git.</li><li>☐ The model and API version are confirmed against official documentation.</li><li>☐ Chat allowlists, input, output, cooldown, and daily limits are tested.</li><li>☐ The service uses DynamicUser, LoadCredential, hardening, and resource limits.</li><li>☐ Logs contain no conversations, full model replies, authentication headers, or token-bearing Telegram URLs.</li><li>☐ A7 paths are covered by a Restic snapshot and restore test; A2–A6 services stay healthy.</li></ul>
 <h2 id="en-agent">Apply it with your AI agent</h2>
-<p>Copy this prompt as the first message to your chosen agent. Fill in the non-secret placeholders yourself and provide this article text so the agent uses the same commands. Read every command before approving it.</p>
-<div class="warn-box"><p>Do not paste tokens, API keys, or passwords into the agent chat.</p></div>
+<div class="warn-box"><p>Do not paste tokens, passwords, or keys into the agent chat.</p></div>
+<div class="pm-toggle" role="group" aria-label="Prompt version" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Ready to use</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Fill in yourself</button></div>
+<div data-pm-panel="ready">
+<p>Nothing to fill in: copy the whole block below as the first message to your chosen agent. It uses default values (Guided mode, beginner, Telegram bot with long polling (getUpdates), service ai-bot.service; the agent asks you for the non-secret IDs), and the agent checks the rest with read-only commands. After pasting, give the agent the article text. Read every command before approving it. Want to set your own environment? Choose “Fill in yourself”.</p>
 <p class="where"><strong>AI agent — paste as the first message; not a shell command</strong></p>
-<pre><code>Help me run a Telegram AI bot on an Ubuntu 24.04 LTS VPS.
-Follow the article "Run Your First AI Bot Safely on a VPS".
-Use getUpdates long polling as the main route.
-This is a Q&amp;A bot without shell, file-writing, or database tools.
+<pre><code>Hi! Please help me apply this article on my own server:
+"Run Your First AI Bot Safely on a VPS".
+The article uses Ubuntu 24.04 LTS as its example. My setup may differ,
+so help me adapt it, and be clear about what you changed.
 
-Example values I will replace myself, without secrets:
-- username: my sudo account.
-- 123456789: the allowed private Telegram chat ID.
-- REPLACE_WITH_CURRENT_MODEL_ID: a model ID I have confirmed.
-- REPLACE_WITH_YOUR_KEY: a marker only, never a real token.
-Do not ask me to put tokens or API keys in this message.
+MY ENVIRONMENT (ready-to-use values; nothing to fill in. "Check it
+yourself" means: check with read-only commands, and ask me when in
+doubt.)
+- OS and version: check it yourself
+- Sudo user: check it yourself
+- Bot platform: Telegram (the article's route)
+- Service name: ai-bot.service
+- LLM provider (name only): Anthropic (the article's example)
+- Model ID (not secret): ask me before stage 1
+- Allowed Telegram chat ID (numbers only): ask me before stage 1
+- Provider spending limit and key expiry set: ask me
+- Snapshot or backup exists: check it yourself, then ask me
+- Provider web console access: check it yourself, then ask me
+- My experience: beginner
+- MODE: Guided
 
-Working rules:
-1. Ask for the article text if it is unavailable.
-   Do not guess bot code, unit contents, or replacement commands.
-2. Work on one stage per turn. Show only the article commands
-   without secret values, explain their purpose, and wait for
-   my reply "continue" before running them.
-3. Ask for explicit confirmation before systemd changes, file
-   permission changes, overwrites, deletions, or service restarts.
-   A "continue" reply for another stage does not authorize these.
-4. Never print, display, or store tokens, API keys, passwords,
-   or credential contents in chat, logs, or your notes.
-   I enter secrets locally myself without the agent seeing them.
-   Do not read secret contents; inspect permission metadata only.
-5. Preserve app.service, /opt/app, and A3 secrets.
-   Use /opt/ai-bot, /etc/ai-bot, and ai-bot.service for this bot.
-6. Compare each result with the article's success check.
-   If it differs, an error occurs, or you are unsure, stop and
-   ask me. Do not attempt fixes or invent new commands.
-7. Commands are not yet tested on a real VPS; they were checked
-   against official documentation as of 8 Dec 2026.
-   Do not promise results or complete security. Model names,
-   API versions, prices, and quotas change quickly; check
-   official sources before selecting a model.
+FIXED RULES (apply in every mode; no mode, experience level,
+adaptation, or error fix can relax them)
+- Every system-changing command (useradd, chown/chmod, writing or
+  overwriting files, symlinks, apt install, systemd, firewall,
+  restarts, reboots, restores, deletions) needs my confirmation per
+  step. Show the exact command, what it changes, and how to undo it.
+  "Continue" only means move to the next step, not permission to run it.
+- Never, unless I ask in writing after you explain the risk: give the
+  bot shell, file-writing, or database tools; set up a webhook or
+  open a new port; bind to 0.0.0.0; change or disable the
+  firewall; use chmod 777; change SSH config; or run downloaded
+  scripts (curl | sh).
+- If a fix weakens security, label it "WEAKENS SECURITY" and offer a
+  safer alternative.
+- Never print, display, or store passwords, tokens, API keys,
+  private keys, or secret contents in chat, logs, or notes. I enter
+  secrets locally myself. Read-only checks must not display secrets
+  either (no cat .env, printenv, or systemctl show -p Environment;
+  filter logs if needed).
+- Read-only results outrank the values above. If they differ, say so
+  and ask me.
+- If you cannot run commands yourself, give me the commands and I
+  will paste the output (without secrets). Never invent output.
+- I create the bot in @BotFather and the provider key myself and
+  type both tokens into the files myself; you never see them.
+  Keep app.service, /opt/app, and the A3 secrets untouched.
+- My experience level changes how much you explain, not how many
+  confirmations you ask for.
 
-Follow the article's H2 order without additional commands:
+MODES (use the one I chose; if blank, use Guided). Modes only control
+adaptation and how read-only checks are grouped; the fixed rules
+always apply.
+- Strict: use the article's commands as written, one stage per turn.
+  If something does not fit my server, stop, explain the difference,
+  and ask whether I want to switch to Guided. Do not adapt on your own.
+- Guided: you may adapt commands to my environment; label each one
+  "from the article" or "my adaptation" and explain why.
+- Fast: like Guided, but you may group several read-only checks in
+  one turn.
+
+How to work:
+1. Start by summarizing my environment and mode, then wait for me to
+   confirm. Ask for the full article if you do not have it; it is the
+   main reference. Check my server with read-only commands (for example python3 --version, systemctl is-active app.service caddy.service vps-backup.timer) and compare with my environment above.
+2. Explain each stage briefly in plain language, matched to my
+   experience level.
+3. Before changes, check that I have a snapshot or backup, and that
+   I know how to reach my provider's web console. If I choose to
+   continue without a snapshot, ask me to write that I accept the
+   risk, then continue. Keep the current SSH session open; if a step
+   could affect SSH or the firewall, test access from a second
+   session before closing the old one.
+4. Compare each result with the article's success check. If it
+   differs or an error appears, do not change anything yet: run
+   read-only checks (status, logs, versions), explain the likely
+   cause, propose a fix, and wait for my confirmation. If two fixes
+   in a row fail, stop, summarize what was tried, and suggest a
+   rollback or human help.
+5. Be honest about uncertainty. Do not promise results or complete
+   security.
+
+Stages, in the article's order. Stages 1 to 3 and 5 change the system, so
+the confirmation rule applies at every step.
 0. Check Python 3.12 and the existing A1-A6 services.
 1. I prepare project keys, spend limits, and expiration in the
    provider console. Prepare root-only secret files, non-secret
@@ -480,9 +530,121 @@ Follow the article's H2 order without additional commands:
    as documented. Check services and remind me of A5 restore tests.
    A path list is not proof of a successful snapshot.
 
-Finish with stage 0-5 status: passed, pending, or manual check.
-Never include secret values in the report.</code></pre>
-<p><strong>Success check:</strong> The agent confirms the starting conditions, follows stages 0–5, waits for “continue”, and requests specific approval before risky actions. Results are checked against the article without exposing secrets. If a result differs, the agent stops and asks.</p>
+Finish with each stage marked passed, failed, pending, skipped, or
+manual check, plus a short list of every place where you adapted
+the article.</code></pre>
+</div>
+<div data-pm-panel="fill">
+<p>Replace every <code>[FILL: ...]</code> with your own value, then copy the whole block below as the first message to your chosen agent. Anything you leave blank or answer “not sure”, the agent checks with read-only commands. After pasting, give the agent the article text. Read every command before approving it.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Field</th><th>Example</th><th>May be blank?</th></tr></thead><tbody><tr><td>OS and version</td><td>Ubuntu 24.04 / Debian 12 / not sure</td><td>Yes, the agent checks with read-only commands</td></tr><tr><td>Sudo user</td><td><code>ubuntu</code></td><td>Yes, the agent checks</td></tr><tr><td>Bot platform</td><td>Telegram</td><td>Yes, the article covers Telegram only</td></tr><tr><td>Service name</td><td><code>ai-bot.service</code></td><td>Yes, blank means ai-bot.service</td></tr><tr><td>LLM provider (name only)</td><td>Anthropic / other</td><td>Yes. Another provider needs code changes the article does not give; the agent tells me instead of inventing them</td></tr><tr><td>Model ID (not secret)</td><td>a current model ID from the provider docs</td><td>No, the bot needs it in bot.env</td></tr><tr><td>Allowed Telegram chat ID (numbers only)</td><td><code>123456789</code> (example)</td><td>No, the allowlist needs it</td></tr><tr><td>Provider spending limit and key expiry set</td><td>yes / no / not sure</td><td>Yes, the agent reminds me at stage 1</td></tr><tr><td>Snapshot or backup exists</td><td>yes / no / not sure</td><td>Yes, the agent still asks before changing anything</td></tr><tr><td>Provider web console access</td><td>yes / no / not sure</td><td>Yes</td></tr><tr><td>My experience</td><td>beginner / intermediate / advanced</td><td>Yes, blank means beginner</td></tr><tr><td>MODE</td><td>Strict / Guided / Fast</td><td>Yes, blank means Guided</td></tr></tbody></table></div>
+<p>Never put passwords, tokens, or keys in any field.</p>
+<p class="where"><strong>AI agent — paste as the first message; not a shell command</strong></p>
+<pre><code>Hi! Please help me apply this article on my own server:
+"Run Your First AI Bot Safely on a VPS".
+The article uses Ubuntu 24.04 LTS as its example. My setup may differ,
+so help me adapt it, and be clear about what you changed.
+
+MY ENVIRONMENT (I replaced each [FILL: ...] with my own value; never
+put passwords, tokens, or keys in these fields. A field left blank,
+left as [FILL: ...], or answered "not sure" means: check it yourself
+with read-only commands, and ask me when in doubt.)
+- OS and version: [FILL: Ubuntu 24.04 / Debian 12 / not sure]
+- Sudo user: [FILL: your sudo username, e.g. ubuntu]
+- Bot platform: [FILL: Telegram; blank = Telegram]
+- Service name: [FILL: service name; blank = ai-bot.service]
+- LLM provider (name only): [FILL: Anthropic / other; blank = Anthropic]
+- Model ID (not secret): [FILL: a model ID from the provider docs]
+- Allowed Telegram chat ID (numbers only): [FILL: numeric ID of my private chat; never the bot token]
+- Provider spending limit and key expiry set: [FILL: yes / no / not sure]
+- Snapshot or backup exists: [FILL: yes / no / not sure]
+- Provider web console access: [FILL: yes / no / not sure]
+- My experience: [FILL: beginner / intermediate / advanced; blank = beginner]
+- MODE: [FILL: Strict / Guided / Fast; blank = Guided]
+
+FIXED RULES (apply in every mode; no mode, experience level,
+adaptation, or error fix can relax them)
+- Every system-changing command (useradd, chown/chmod, writing or
+  overwriting files, symlinks, apt install, systemd, firewall,
+  restarts, reboots, restores, deletions) needs my confirmation per
+  step. Show the exact command, what it changes, and how to undo it.
+  "Continue" only means move to the next step, not permission to run it.
+- Never, unless I ask in writing after you explain the risk: give the
+  bot shell, file-writing, or database tools; set up a webhook or
+  open a new port; bind to 0.0.0.0; change or disable the
+  firewall; use chmod 777; change SSH config; or run downloaded
+  scripts (curl | sh).
+- If a fix weakens security, label it "WEAKENS SECURITY" and offer a
+  safer alternative.
+- Never print, display, or store passwords, tokens, API keys,
+  private keys, or secret contents in chat, logs, or notes. I enter
+  secrets locally myself. Read-only checks must not display secrets
+  either (no cat .env, printenv, or systemctl show -p Environment;
+  filter logs if needed).
+- Read-only results outrank the values above. If they differ, say so
+  and ask me.
+- If you cannot run commands yourself, give me the commands and I
+  will paste the output (without secrets). Never invent output.
+- I create the bot in @BotFather and the provider key myself and
+  type both tokens into the files myself; you never see them.
+  Keep app.service, /opt/app, and the A3 secrets untouched.
+- My experience level changes how much you explain, not how many
+  confirmations you ask for.
+
+MODES (use the one I chose; if blank, use Guided). Modes only control
+adaptation and how read-only checks are grouped; the fixed rules
+always apply.
+- Strict: use the article's commands as written, one stage per turn.
+  If something does not fit my server, stop, explain the difference,
+  and ask whether I want to switch to Guided. Do not adapt on your own.
+- Guided: you may adapt commands to my environment; label each one
+  "from the article" or "my adaptation" and explain why.
+- Fast: like Guided, but you may group several read-only checks in
+  one turn.
+
+How to work:
+1. Start by summarizing my environment and mode, then wait for me to
+   confirm. Ask for the full article if you do not have it; it is the
+   main reference. Check my server with read-only commands (for example python3 --version, systemctl is-active app.service caddy.service vps-backup.timer) and compare with my environment above.
+2. Explain each stage briefly in plain language, matched to my
+   experience level.
+3. Before changes, check that I have a snapshot or backup, and that
+   I know how to reach my provider's web console. If I choose to
+   continue without a snapshot, ask me to write that I accept the
+   risk, then continue. Keep the current SSH session open; if a step
+   could affect SSH or the firewall, test access from a second
+   session before closing the old one.
+4. Compare each result with the article's success check. If it
+   differs or an error appears, do not change anything yet: run
+   read-only checks (status, logs, versions), explain the likely
+   cause, propose a fix, and wait for my confirmation. If two fixes
+   in a row fail, stop, summarize what was tried, and suggest a
+   rollback or human help.
+5. Be honest about uncertainty. Do not promise results or complete
+   security.
+
+Stages, in the article's order. Stages 1 to 3 and 5 change the system, so
+the confirmation rule applies at every step.
+0. Check Python 3.12 and the existing A1-A6 services.
+1. I prepare project keys, spend limits, and expiration in the
+   provider console. Prepare root-only secret files, non-secret
+   bot.env settings, and the allowed private chat list.
+2. Write the exact Python bot from the article. Check syntax
+   with compile() in memory without creating __pycache__.
+3. Prepare the unit, LoadCredential, and OnFailure as documented.
+   Ask permission before enabling or changing services.
+   Review status, privacy-safe logs, and systemd isolation scores.
+4. Explain the optional webhook note only. Do not build a server,
+   change Caddy, register webhooks, or stop polling.
+   The article has no implementation commands for this section.
+5. After my approval, add A7 paths to the encrypted backup list
+   as documented. Check services and remind me of A5 restore tests.
+   A path list is not proof of a successful snapshot.
+
+Finish with each stage marked passed, failed, pending, skipped, or
+manual check, plus a short list of every place where you adapted
+the article.</code></pre>
+</div>
+<p><strong>Success check:</strong> The agent starts by summarizing your environment and mode, checks the server with read-only commands, labels any adaptation of the article, and asks for specific confirmation before every system-changing step. If a result differs or an error occurs, it runs read-only checks, proposes a fix, and waits for your confirmation. Results are checked without exposing secrets.</p>
 <h2 id="en-s9">Sources and review date</h2>
 
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Source</th><th>Publication/update</th><th>Checked</th></tr></thead><tbody><tr><td>S1 — Anthropic / Claude API Documentation — API overview &amp; API versions — <a href="https://platform.claude.com/docs/en/api/overview" rel="noopener">S1.1</a> · <a href="https://platform.claude.com/docs/en/api/versioning" rel="noopener">S1.2</a></td><td>Latest API version <code>2026-10-21</code> (previously <code>2023-06-01</code>, <code>2023-01-01</code>)</td><td>8 Dec 2026</td></tr><tr><td>S2 — Anthropic / Claude API Documentation — Developer API keys &amp; Rate limits — <a href="https://platform.claude.com/docs/en/manage-claude/api-keys" rel="noopener">S2.1</a> · <a href="https://platform.claude.com/docs/en/api/rate-limits" rel="noopener">S2.2</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S3 — OpenAI Developer Documentation — Production best practices &amp; API keys and service accounts — <a href="https://developers.openai.com/api/docs/guides/production-best-practices/" rel="noopener">S3.1</a> · <a href="https://developers.openai.com/api/docs/guides/api-keys/" rel="noopener">S3.2</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S4 — OpenAI Developer Documentation — Spend limits &amp; Rate limits — <a href="https://developers.openai.com/api/docs/guides/spend-limits" rel="noopener">S4.1</a> · <a href="https://platform.openai.com/docs/guides/rate-limits" rel="noopener">S4.2</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S5 — Telegram Bot API Documentation — Overview, <code>getUpdates</code>, and <code>sendMessage</code> — <a href="https://core.telegram.org/bots/api" rel="noopener">S5.1</a> · <a href="https://core.telegram.org/bots/api/methods/getupdates.md" rel="noopener">S5.2</a> · <a href="https://core.telegram.org/bots/api/methods/sendmessage.md" rel="noopener">S5.3</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S6 — Telegram Bot API Documentation — <code>setWebhook</code> — <a href="https://core.telegram.org/bots/api/methods/setwebhook.md" rel="noopener">S6</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S7 — Telegram Bot Documentation — Marvin's Marvellous Guide to All Things Webhook — <a href="https://core.telegram.org/bots/webhooks" rel="noopener">S7</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S8 — systemd v255 Manpage — <code>systemd.exec(5)</code> — <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.exec.html" rel="noopener">S8</a></td><td>systemd 255 (Ubuntu 24.04 branch)</td><td>8 Dec 2026</td></tr><tr><td>S9 — systemd v255 Manpages — <code>systemd-analyze(1)</code> &amp; <code>systemd.resource-control(5)</code> — <a href="https://www.freedesktop.org/software/systemd/man/255/systemd-analyze.html" rel="noopener">S9.1</a> · <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.resource-control.html" rel="noopener">S9.2</a></td><td>systemd 255 (Ubuntu 24.04 branch)</td><td>8 Dec 2026</td></tr><tr><td>S11 — Python 3.12 Official Documentation — <code>urllib.request</code> — <a href="https://docs.python.org/3.12/library/urllib.request.html" rel="noopener">S11</a> · <a href="https://docs.python.org/3.12/library/functions.html#compile" rel="noopener">compile()</a></td><td>Python 3.12 (Ubuntu 24.04 branch)</td><td>8 Dec 2026</td></tr><tr><td>S13 — Ubuntu Changelogs (official) — Package listing <code>python3.12</code> (<code>main</code>) — <a href="https://changelogs.ubuntu.com/changelogs/pool/main/p/python3.12/" rel="noopener">S13</a></td><td>Latest 24.04 branch <code>python3.12_3.12.3-1ubuntu0.18/</code> dated 1 Dec 2026</td><td>8 Dec 2026</td></tr><tr><td>S14 — OWASP GenAI Security Project — OWASP Top 10 for LLM Applications (2025) — <a href="https://genai.owasp.org/llm-top-10/" rel="noopener">S14</a></td><td>Version 2025</td><td>8 Dec 2026</td></tr><tr><td>S15 — RFC Editor — RFC 2606 &amp; RFC 5737 — <a href="https://www.rfc-editor.org/rfc/rfc2606" rel="noopener">S15.1</a> · <a href="https://www.rfc-editor.org/rfc/rfc5737" rel="noopener">S15.2</a></td><td>RFC 2606: Jun 1999; RFC 5737: Jan 2010</td><td>8 Dec 2026</td></tr><tr><td>S16 — OpenAI Help Center (API Key Safety) &amp; Platform Auth Legacy URL — <a href="https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety" rel="noopener">S16.1</a> · <a href="https://platform.openai.com/docs/api-reference/authentication" rel="noopener">S16.2</a></td><td>—</td><td>8 Dec 2026 — additional reference; unreadable, not evidence</td></tr></tbody></table></div>
@@ -795,7 +957,7 @@ WantedBy=multi-user.target</code></pre>
 [Service]
 LoadCredential=telegram_bot_token:/etc/ai-bot/telegram_bot_token
 LoadCredential=llm_api_key:/etc/ai-bot/llm_api_key</code></pre>
-<p><strong>Tanda berhasil:</strong> Buat direktori /etc/systemd/system/ai-bot.service.d milik root berizin 755 sebelum menyimpan drop-in. Berkas sumber tetap root-only. LoadCredential tidak mengenkripsi berkas sumber di disk; backup secret wajib terenkripsi.</p>
+<p><strong>Tanda berhasil:</strong> Buat direktori /etc/systemd/system/ai-bot.service.d milik root berizin 755 sebelum menyimpan drop-in: <code>sudo install -d -m 755 -o root -g root /etc/systemd/system/ai-bot.service.d</code>. Berkas sumber tetap root-only. LoadCredential tidak mengenkripsi berkas sumber di disk; backup secret wajib terenkripsi.</p>
 <h3>3.3 — Tulis drop-in peringatan</h3>
 <p class="where"><strong>Konfigurasi atau kode /etc/systemd/system/ai-bot.service.d/90-onfailure.conf di VPS — bukan perintah shell</strong></p>
 <pre><code># Reuse the A6 alert template whenever ai-bot.service enters the failed state
@@ -842,45 +1004,102 @@ sudo journalctl -u ai-bot.service -n 20 --no-pager</code></pre>
 <h2 id="id-s7">Daftar periksa akhir</h2>
 <ul><li>☐ Kunci khusus proyek/workspace, kedaluwarsa, peringatan belanja, dan batas keras diperiksa di penyedia.</li><li>☐ Direktori /etc/ai-bot berizin 700; kredensial 600 root:root, tidak masuk Git.</li><li>☐ Model dan versi API dikonfirmasi ke dokumentasi resmi.</li><li>☐ Allowlist chat, panjang input, output, cooldown, dan batas harian diuji.</li><li>☐ Layanan memakai DynamicUser, LoadCredential, hardening, serta batas sumber daya.</li><li>☐ Log tidak memuat percakapan, balasan model lengkap, header autentikasi, atau URL Telegram bertoken.</li><li>☐ Jalur A7 tercakup snapshot dan uji restore Restic; layanan A2–A6 tetap sehat.</li></ul>
 <h2 id="id-agent">Terapkan lewat agent-mu</h2>
-<p>Salin prompt berikut sebagai pesan pertama ke agent pilihanmu. Isi sendiri placeholder non-rahasia dan sediakan teks artikel ini agar agent memakai perintah yang sama. Baca setiap perintah sebelum menyetujuinya.</p>
-<div class="warn-box"><p>Jangan tempel token, API key, atau password ke chat agent.</p></div>
+<div class="warn-box"><p>Jangan tempel token, password, atau key ke chat agent.</p></div>
+<div class="pm-toggle" role="group" aria-label="Versi prompt" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Siap pakai</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Isi sendiri</button></div>
+<div data-pm-panel="ready">
+<p>Tanpa mengisi apa pun: salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu. Blok ini memakai nilai bawaan (mode Pandu, pemula, bot Telegram dengan long polling (getUpdates), layanan ai-bot.service; agent menanyakan ID non-rahasia kepadamu), dan sisanya diperiksa agent lewat perintah baca-saja. Setelah menempel, berikan teks artikelnya ke agent. Baca setiap perintah sebelum menyetujuinya. Ingin mengatur lingkunganmu sendiri? Pilih “Isi sendiri”.</p>
 <p class="where"><strong>Agent AI — tempel sebagai pesan pertama; bukan perintah shell</strong></p>
-<pre><code>Bantu saya menjalankan bot AI Telegram di VPS Ubuntu 24.04 LTS.
-Ikuti artikel "Jalankan Bot AI Pertamamu di VPS dengan Aman"
-dengan long polling getUpdates sebagai jalur utama.
-Ini bot tanya-jawab tanpa tool shell, tulis berkas, atau database.
+<pre><code>Halo! Tolong bantu saya menerapkan artikel ini di server saya sendiri:
+"Run Your First AI Bot Safely on a VPS".
+Artikel memakai Ubuntu 24.04 LTS sebagai contoh. Lingkungan saya bisa
+berbeda, jadi bantu saya menyesuaikannya dan sebutkan dengan jelas
+apa yang kamu ubah.
 
-Nilai contoh yang saya ganti sendiri, tanpa rahasia:
-- username: akun sudo saya.
-- 123456789: ID chat Telegram pribadi yang diizinkan.
-- REPLACE_WITH_CURRENT_MODEL_ID: ID model yang saya konfirmasi.
-- REPLACE_WITH_YOUR_KEY: penanda saja, bukan nilai token.
-Jangan meminta saya mengisi token/API key pada pesan ini.
+LINGKUNGAN SAYA (nilai siap pakai; tidak ada yang perlu diisi.
+"Periksa sendiri" berarti: periksa dengan perintah baca-saja, dan
+tanya saya bila ragu.)
+- OS dan versi: periksa sendiri
+- User sudo: periksa sendiri
+- Platform bot: Telegram (jalur artikel)
+- Nama layanan: ai-bot.service
+- Penyedia LLM (nama saja): Anthropic (contoh artikel)
+- ID model (bukan rahasia): tanya saya sebelum tahap 1
+- ID chat Telegram yang diizinkan (angka saja): tanya saya sebelum tahap 1
+- Batas belanja dan masa berlaku key di penyedia sudah diatur: tanya saya
+- Snapshot atau backup sudah ada: periksa sendiri, lalu tanya saya
+- Akses konsol web penyedia: periksa sendiri, lalu tanya saya
+- Pengalaman saya: pemula
+- MODE: Pandu
 
-Aturan kerja:
-1. Minta teks artikel itu jika belum tersedia. Jangan menebak
-   kode bot, isi unit, atau membuat perintah pengganti.
-2. Kerjakan satu tahap per giliran. Tampilkan hanya perintah
-   artikel tanpa nilai rahasia, jelaskan tujuannya, lalu tunggu
-   jawaban saya "lanjut" sebelum menjalankannya.
-3. Minta konfirmasi eksplisit sebelum mengubah systemd, izin
-   berkas, menimpa atau menghapus berkas, dan restart layanan.
-   Jawaban "lanjut" untuk tahap lain bukan izin tindakan ini.
-4. Jangan mencetak, menampilkan, atau menyimpan token/API key,
-   password, dan isi kredensial pada chat, log, atau catatanmu.
-   Saya mengisi secret sendiri secara lokal tanpa agent melihat.
-   Jangan membaca isi secret; periksa metadata izin saja.
-5. Jangan mengubah app.service, /opt/app, atau secret A3.
-   Bot memakai /opt/ai-bot, /etc/ai-bot, dan ai-bot.service.
-6. Sesudah tiap tahap, cocokkan hasil dengan tanda berhasil.
-   Jika berbeda, ada error, atau ragu: berhenti dan tanya saya.
-   Jangan mencoba perbaikan atau perintah baru sendiri.
-7. Perintah belum diuji di VPS nyata; hanya dicocokkan dengan
-   dokumentasi resmi per 8 Des 2026. Jangan menjanjikan hasil
-   atau keamanan penuh. Nama model, versi API, harga, dan kuota
-   cepat berubah; cek sumber resmi sebelum memilih model.
+ATURAN TETAP (berlaku di semua mode; mode, tingkat pengalaman,
+penyesuaian, atau perbaikan error tidak boleh melonggarkannya)
+- Setiap perintah yang mengubah sistem (useradd, chown/chmod, menulis
+  atau menimpa berkas, symlink, apt install, systemd, firewall,
+  restart, reboot, restore, hapus) butuh konfirmasi saya per
+  langkah. Tunjukkan dulu perintah persisnya, apa yang berubah, dan
+  cara membatalkannya. "Lanjut" hanya berarti pindah ke langkah
+  berikutnya, bukan izin untuk menjalankannya.
+- Jangan pernah, kecuali saya minta tertulis setelah kamu jelaskan
+  risikonya: memberi bot alat shell, tulis berkas, atau database;
+  memasang webhook atau membuka port baru; mengikat ke 0.0.0.0;
+  mengubah atau mematikan firewall; memakai chmod 777; mengubah
+  konfigurasi SSH; atau menjalankan skrip unduhan (curl | sh).
+- Bila sebuah perbaikan melonggarkan keamanan, beri label
+  "MELONGGARKAN KEAMANAN" dan tawarkan alternatif yang lebih aman.
+- Jangan mencetak, menampilkan, atau menyimpan password, token,
+  API key, kunci privat, atau isi secret di chat, log, atau catatan.
+  Saya memasukkan secret sendiri secara lokal. Pemeriksaan baca-saja
+  juga tidak boleh menampilkan secret (jangan cat .env, printenv,
+  atau systemctl show -p Environment; saring log bila perlu).
+- Hasil perintah baca-saja lebih dipercaya daripada isian di atas.
+  Bila berbeda, sebutkan dan tanya saya.
+- Bila kamu tidak bisa menjalankan perintah sendiri, berikan
+  perintahnya dan saya tempel hasilnya (tanpa secret). Jangan pernah
+  mengarang output.
+- Bot di @BotFather dan key penyedia saya buat sendiri, dan kedua
+  token saya ketik sendiri ke berkasnya; kamu tidak pernah melihatnya.
+  Biarkan app.service, /opt/app, dan secret A3 tidak tersentuh.
+- Tingkat pengalaman saya hanya mengubah kedalaman penjelasan, bukan
+  jumlah konfirmasi.
 
-Urutan sesuai H2 artikel, tanpa perintah tambahan:
+MODE (pakai yang saya pilih; bila kosong, pakai Pandu). Mode hanya
+mengatur penyesuaian dan cara pemeriksaan baca-saja dikelompokkan;
+aturan tetap selalu berlaku.
+- Ketat: pakai perintah artikel apa adanya, satu tahap per giliran.
+  Bila ada yang tidak cocok dengan server saya, berhenti, jelaskan
+  bedanya, dan tanya apakah saya mau pindah ke Pandu. Jangan
+  menyesuaikan sendiri.
+- Pandu: kamu boleh menyesuaikan perintah ke lingkungan saya; beri
+  label tiap perintah "dari artikel" atau "penyesuaianku" dan
+  jelaskan alasannya.
+- Cepat: seperti Pandu, tetapi beberapa pemeriksaan baca-saja boleh
+  digabung dalam satu giliran.
+
+Cara bekerja:
+1. Mulailah dengan meringkas lingkungan dan mode saya, lalu tunggu
+   saya membenarkannya. Minta teks artikel lengkap bila belum ada;
+   itu acuan utama. Periksa server saya dengan perintah baca-saja
+   (mis. python3 --version, systemctl is-active app.service caddy.service vps-backup.timer)
+   dan cocokkan dengan lingkungan saya di atas.
+2. Jelaskan tiap tahap singkat dengan bahasa sederhana, sesuai
+   tingkat pengalaman saya.
+3. Sebelum perubahan, pastikan saya punya snapshot atau backup dan
+   tahu cara membuka konsol web penyedia. Bila saya memilih lanjut
+   tanpa snapshot, minta saya menulis bahwa saya menerima risikonya,
+   lalu lanjutkan. Pertahankan sesi SSH yang sedang terbuka; bila
+   sebuah langkah bisa memengaruhi SSH atau firewall, uji akses dari
+   sesi kedua sebelum menutup sesi lama.
+4. Cocokkan tiap hasil dengan tanda berhasil di artikel. Jika berbeda
+   atau muncul error, jangan mengubah apa pun dulu: jalankan
+   pemeriksaan baca-saja (status, log, versi), jelaskan dugaan
+   penyebabnya, usulkan perbaikan, lalu tunggu konfirmasi saya. Bila
+   dua usulan perbaikan berturut-turut gagal, berhenti, ringkas yang
+   sudah dicoba, dan sarankan rollback atau bantuan manusia.
+5. Jujur soal ketidakpastian. Jangan menjanjikan hasil atau keamanan
+   penuh.
+
+Tahap, sesuai urutan artikel. Tahap 1 sampai 3 dan 5 mengubah sistem,
+jadi aturan konfirmasi berlaku di setiap langkahnya.
 0. Periksa Python 3.12 dan layanan A1-A6 yang sudah ada.
 1. Saya menyiapkan kunci khusus proyek, batas belanja, dan masa
    berlaku di konsol penyedia. Siapkan berkas secret root-only,
@@ -897,9 +1116,127 @@ Urutan sesuai H2 artikel, tanpa perintah tambahan:
    setelah saya setuju; cek layanan dan ingatkan uji restore A5.
    Jangan menganggap daftar jalur sebagai snapshot yang berhasil.
 
-Akhiri dengan status tahap 0-5: lolos, belum, atau cek manual.
-Jangan menyertakan nilai rahasia dalam laporan.</code></pre>
-<p><strong>Tanda berhasil:</strong> Agent mengonfirmasi kondisi awal, mengikuti urutan 0–5, menunggu “lanjut”, dan meminta izin khusus sebelum tindakan berisiko. Setiap hasil dibandingkan dengan artikel tanpa menampilkan secret. Jika hasil berbeda, agent berhenti dan bertanya.</p>
+Akhiri dengan status tiap tahap: lolos, gagal, belum, dilewati, atau
+cek manual, plus daftar singkat semua tempat kamu menyesuaikan artikel.</code></pre>
+</div>
+<div data-pm-panel="fill">
+<p>Ganti setiap <code>[ISI: ...]</code> dengan nilaimu sendiri, lalu salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu. Isian yang kamu kosongkan atau jawab “tidak tahu” akan diperiksa agent lewat perintah baca-saja. Setelah menempel, berikan teks artikelnya ke agent. Baca setiap perintah sebelum menyetujuinya.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Isian</th><th>Contoh</th><th>Boleh kosong?</th></tr></thead><tbody><tr><td>OS dan versi</td><td>Ubuntu 24.04 / Debian 12 / tidak tahu</td><td>Boleh, agent memeriksa lewat perintah baca-saja</td></tr><tr><td>User sudo</td><td><code>ubuntu</code></td><td>Boleh, agent memeriksa</td></tr><tr><td>Platform bot</td><td>Telegram</td><td>Boleh, artikel hanya membahas Telegram</td></tr><tr><td>Nama layanan</td><td><code>ai-bot.service</code></td><td>Boleh, kosong berarti ai-bot.service</td></tr><tr><td>Penyedia LLM (nama saja)</td><td>Anthropic / lainnya</td><td>Boleh. Penyedia lain butuh perubahan kode yang tidak ada di artikel; agent memberi tahu saya, bukan mengarang</td></tr><tr><td>ID model (bukan rahasia)</td><td>ID model terkini dari dokumentasi penyedia</td><td>Tidak, bot membutuhkannya di bot.env</td></tr><tr><td>ID chat Telegram yang diizinkan (angka saja)</td><td><code>123456789</code> (contoh)</td><td>Tidak, allowlist membutuhkannya</td></tr><tr><td>Batas belanja dan masa berlaku key di penyedia sudah diatur</td><td>ya / tidak / tidak tahu</td><td>Boleh, agent mengingatkan di tahap 1</td></tr><tr><td>Snapshot atau backup sudah ada</td><td>ya / tidak / tidak tahu</td><td>Boleh, agent tetap bertanya sebelum mengubah apa pun</td></tr><tr><td>Akses konsol web penyedia</td><td>ya / tidak / tidak tahu</td><td>Boleh</td></tr><tr><td>Pengalaman saya</td><td>pemula / menengah / mahir</td><td>Boleh, kosong berarti pemula</td></tr><tr><td>MODE</td><td>Ketat / Pandu / Cepat</td><td>Boleh, kosong berarti Pandu</td></tr></tbody></table></div>
+<p>Jangan isi password, token, atau key di isian mana pun.</p>
+<p class="where"><strong>Agent AI — tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<pre><code>Halo! Tolong bantu saya menerapkan artikel ini di server saya sendiri:
+"Run Your First AI Bot Safely on a VPS".
+Artikel memakai Ubuntu 24.04 LTS sebagai contoh. Lingkungan saya bisa
+berbeda, jadi bantu saya menyesuaikannya dan sebutkan dengan jelas
+apa yang kamu ubah.
+
+LINGKUNGAN SAYA (setiap [ISI: ...] sudah saya ganti dengan nilai saya;
+jangan pernah isi password, token, atau key di isian ini. Isian yang
+dikosongkan, tetap berupa [ISI: ...], atau dijawab "tidak tahu"
+berarti: periksa sendiri dengan perintah baca-saja, dan tanya saya
+bila ragu.)
+- OS dan versi: [ISI: Ubuntu 24.04 / Debian 12 / tidak tahu]
+- User sudo: [ISI: nama user sudo-mu, mis. ubuntu]
+- Platform bot: [ISI: Telegram; kosong = Telegram]
+- Nama layanan: [ISI: nama layanan; kosong = ai-bot.service]
+- Penyedia LLM (nama saja): [ISI: Anthropic / lainnya; kosong = Anthropic]
+- ID model (bukan rahasia): [ISI: ID model dari dokumentasi penyedia]
+- ID chat Telegram yang diizinkan (angka saja): [ISI: ID angka chat pribadiku; jangan token bot]
+- Batas belanja dan masa berlaku key di penyedia sudah diatur: [ISI: ya / tidak / tidak tahu]
+- Snapshot atau backup sudah ada: [ISI: ya / tidak / tidak tahu]
+- Akses konsol web penyedia: [ISI: ya / tidak / tidak tahu]
+- Pengalaman saya: [ISI: pemula / menengah / mahir; kosong = pemula]
+- MODE: [ISI: Ketat / Pandu / Cepat; kosong = Pandu]
+
+ATURAN TETAP (berlaku di semua mode; mode, tingkat pengalaman,
+penyesuaian, atau perbaikan error tidak boleh melonggarkannya)
+- Setiap perintah yang mengubah sistem (useradd, chown/chmod, menulis
+  atau menimpa berkas, symlink, apt install, systemd, firewall,
+  restart, reboot, restore, hapus) butuh konfirmasi saya per
+  langkah. Tunjukkan dulu perintah persisnya, apa yang berubah, dan
+  cara membatalkannya. "Lanjut" hanya berarti pindah ke langkah
+  berikutnya, bukan izin untuk menjalankannya.
+- Jangan pernah, kecuali saya minta tertulis setelah kamu jelaskan
+  risikonya: memberi bot alat shell, tulis berkas, atau database;
+  memasang webhook atau membuka port baru; mengikat ke 0.0.0.0;
+  mengubah atau mematikan firewall; memakai chmod 777; mengubah
+  konfigurasi SSH; atau menjalankan skrip unduhan (curl | sh).
+- Bila sebuah perbaikan melonggarkan keamanan, beri label
+  "MELONGGARKAN KEAMANAN" dan tawarkan alternatif yang lebih aman.
+- Jangan mencetak, menampilkan, atau menyimpan password, token,
+  API key, kunci privat, atau isi secret di chat, log, atau catatan.
+  Saya memasukkan secret sendiri secara lokal. Pemeriksaan baca-saja
+  juga tidak boleh menampilkan secret (jangan cat .env, printenv,
+  atau systemctl show -p Environment; saring log bila perlu).
+- Hasil perintah baca-saja lebih dipercaya daripada isian di atas.
+  Bila berbeda, sebutkan dan tanya saya.
+- Bila kamu tidak bisa menjalankan perintah sendiri, berikan
+  perintahnya dan saya tempel hasilnya (tanpa secret). Jangan pernah
+  mengarang output.
+- Bot di @BotFather dan key penyedia saya buat sendiri, dan kedua
+  token saya ketik sendiri ke berkasnya; kamu tidak pernah melihatnya.
+  Biarkan app.service, /opt/app, dan secret A3 tidak tersentuh.
+- Tingkat pengalaman saya hanya mengubah kedalaman penjelasan, bukan
+  jumlah konfirmasi.
+
+MODE (pakai yang saya pilih; bila kosong, pakai Pandu). Mode hanya
+mengatur penyesuaian dan cara pemeriksaan baca-saja dikelompokkan;
+aturan tetap selalu berlaku.
+- Ketat: pakai perintah artikel apa adanya, satu tahap per giliran.
+  Bila ada yang tidak cocok dengan server saya, berhenti, jelaskan
+  bedanya, dan tanya apakah saya mau pindah ke Pandu. Jangan
+  menyesuaikan sendiri.
+- Pandu: kamu boleh menyesuaikan perintah ke lingkungan saya; beri
+  label tiap perintah "dari artikel" atau "penyesuaianku" dan
+  jelaskan alasannya.
+- Cepat: seperti Pandu, tetapi beberapa pemeriksaan baca-saja boleh
+  digabung dalam satu giliran.
+
+Cara bekerja:
+1. Mulailah dengan meringkas lingkungan dan mode saya, lalu tunggu
+   saya membenarkannya. Minta teks artikel lengkap bila belum ada;
+   itu acuan utama. Periksa server saya dengan perintah baca-saja
+   (mis. python3 --version, systemctl is-active app.service caddy.service vps-backup.timer)
+   dan cocokkan dengan lingkungan saya di atas.
+2. Jelaskan tiap tahap singkat dengan bahasa sederhana, sesuai
+   tingkat pengalaman saya.
+3. Sebelum perubahan, pastikan saya punya snapshot atau backup dan
+   tahu cara membuka konsol web penyedia. Bila saya memilih lanjut
+   tanpa snapshot, minta saya menulis bahwa saya menerima risikonya,
+   lalu lanjutkan. Pertahankan sesi SSH yang sedang terbuka; bila
+   sebuah langkah bisa memengaruhi SSH atau firewall, uji akses dari
+   sesi kedua sebelum menutup sesi lama.
+4. Cocokkan tiap hasil dengan tanda berhasil di artikel. Jika berbeda
+   atau muncul error, jangan mengubah apa pun dulu: jalankan
+   pemeriksaan baca-saja (status, log, versi), jelaskan dugaan
+   penyebabnya, usulkan perbaikan, lalu tunggu konfirmasi saya. Bila
+   dua usulan perbaikan berturut-turut gagal, berhenti, ringkas yang
+   sudah dicoba, dan sarankan rollback atau bantuan manusia.
+5. Jujur soal ketidakpastian. Jangan menjanjikan hasil atau keamanan
+   penuh.
+
+Tahap, sesuai urutan artikel. Tahap 1 sampai 3 dan 5 mengubah sistem,
+jadi aturan konfirmasi berlaku di setiap langkahnya.
+0. Periksa Python 3.12 dan layanan A1-A6 yang sudah ada.
+1. Saya menyiapkan kunci khusus proyek, batas belanja, dan masa
+   berlaku di konsol penyedia. Siapkan berkas secret root-only,
+   bot.env non-rahasia, dan daftar chat pribadi yang diizinkan.
+2. Tulis bot Python persis dari artikel. Periksa sintaks dengan
+   compile() dalam memori tanpa membuat __pycache__.
+3. Siapkan unit, LoadCredential, dan OnFailure sesuai artikel.
+   Minta izin sebelum mengaktifkan atau mengubah layanan.
+   Periksa status, log yang aman, dan skor isolasi systemd.
+4. Jelaskan catatan opsional webhook saja. Jangan membuat server,
+   mengubah Caddy, mendaftarkan webhook, atau menghentikan polling.
+   Bagian ini tidak memiliki perintah implementasi di artikel.
+5. Tambahkan jalur A7 ke daftar backup terenkripsi sesuai artikel
+   setelah saya setuju; cek layanan dan ingatkan uji restore A5.
+   Jangan menganggap daftar jalur sebagai snapshot yang berhasil.
+
+Akhiri dengan status tiap tahap: lolos, gagal, belum, dilewati, atau
+cek manual, plus daftar singkat semua tempat kamu menyesuaikan artikel.</code></pre>
+</div>
+<p><strong>Tanda berhasil:</strong> Agent memulai dengan meringkas lingkungan dan mode kamu, memeriksa server lewat perintah baca-saja, memberi label pada setiap penyesuaian dari artikel, dan meminta konfirmasi khusus sebelum setiap langkah yang mengubah sistem. Jika hasil berbeda atau ada error, agent menjalankan pemeriksaan baca-saja, mengusulkan perbaikan, dan menunggu konfirmasi kamu. Hasil diperiksa tanpa menampilkan secret.</p>
 <h2 id="id-s9">Sumber dan tanggal tinjauan</h2>
 
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Sumber</th><th>Terbit/pembaruan</th><th>Dicek</th></tr></thead><tbody><tr><td>S1 — Anthropic / Claude API Documentation — API overview &amp; API versions — <a href="https://platform.claude.com/docs/en/api/overview" rel="noopener">S1.1</a> · <a href="https://platform.claude.com/docs/en/api/versioning" rel="noopener">S1.2</a></td><td>Versi API terbaru <code>2026-10-21</code> (sebelumnya <code>2023-06-01</code>, <code>2023-01-01</code>)</td><td>8 Des 2026</td></tr><tr><td>S2 — Anthropic / Claude API Documentation — Developer API keys &amp; Rate limits — <a href="https://platform.claude.com/docs/en/manage-claude/api-keys" rel="noopener">S2.1</a> · <a href="https://platform.claude.com/docs/en/api/rate-limits" rel="noopener">S2.2</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S3 — OpenAI Developer Documentation — Production best practices &amp; API keys and service accounts — <a href="https://developers.openai.com/api/docs/guides/production-best-practices/" rel="noopener">S3.1</a> · <a href="https://developers.openai.com/api/docs/guides/api-keys/" rel="noopener">S3.2</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S4 — OpenAI Developer Documentation — Spend limits &amp; Rate limits — <a href="https://developers.openai.com/api/docs/guides/spend-limits" rel="noopener">S4.1</a> · <a href="https://platform.openai.com/docs/guides/rate-limits" rel="noopener">S4.2</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S5 — Telegram Bot API Documentation — Overview, <code>getUpdates</code>, dan <code>sendMessage</code> — <a href="https://core.telegram.org/bots/api" rel="noopener">S5.1</a> · <a href="https://core.telegram.org/bots/api/methods/getupdates.md" rel="noopener">S5.2</a> · <a href="https://core.telegram.org/bots/api/methods/sendmessage.md" rel="noopener">S5.3</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S6 — Telegram Bot API Documentation — <code>setWebhook</code> — <a href="https://core.telegram.org/bots/api/methods/setwebhook.md" rel="noopener">S6</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S7 — Telegram Bot Documentation — Marvin's Marvellous Guide to All Things Webhook — <a href="https://core.telegram.org/bots/webhooks" rel="noopener">S7</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S8 — systemd v255 Manpage — <code>systemd.exec(5)</code> — <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.exec.html" rel="noopener">S8</a></td><td>Versi systemd 255 (cabang Ubuntu 24.04)</td><td>8 Des 2026</td></tr><tr><td>S9 — systemd v255 Manpages — <code>systemd-analyze(1)</code> &amp; <code>systemd.resource-control(5)</code> — <a href="https://www.freedesktop.org/software/systemd/man/255/systemd-analyze.html" rel="noopener">S9.1</a> · <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.resource-control.html" rel="noopener">S9.2</a></td><td>Versi systemd 255 (cabang Ubuntu 24.04)</td><td>8 Des 2026</td></tr><tr><td>S11 — Python 3.12 Official Documentation — <code>urllib.request</code> — <a href="https://docs.python.org/3.12/library/urllib.request.html" rel="noopener">S11</a> · <a href="https://docs.python.org/3.12/library/functions.html#compile" rel="noopener">compile()</a></td><td>Python 3.12 (cabang Ubuntu 24.04)</td><td>8 Des 2026</td></tr><tr><td>S13 — Ubuntu Changelogs (resmi) — Daftar paket <code>python3.12</code> (<code>main</code>) — <a href="https://changelogs.ubuntu.com/changelogs/pool/main/p/python3.12/" rel="noopener">S13</a></td><td>Cabang 24.04 terakhir <code>python3.12_3.12.3-1ubuntu0.18/</code> bertanggal 1 Des 2026</td><td>8 Des 2026</td></tr><tr><td>S14 — OWASP GenAI Security Project — OWASP Top 10 for LLM Applications (2025) — <a href="https://genai.owasp.org/llm-top-10/" rel="noopener">S14</a></td><td>Versi 2025</td><td>8 Des 2026</td></tr><tr><td>S15 — RFC Editor — RFC 2606 &amp; RFC 5737 — <a href="https://www.rfc-editor.org/rfc/rfc2606" rel="noopener">S15.1</a> · <a href="https://www.rfc-editor.org/rfc/rfc5737" rel="noopener">S15.2</a></td><td>RFC 2606: Jun 1999; RFC 5737: Jan 2010</td><td>8 Des 2026</td></tr><tr><td>S16 — OpenAI Help Center (API Key Safety) &amp; Platform Auth Legacy URL — <a href="https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety" rel="noopener">S16.1</a> · <a href="https://platform.openai.com/docs/api-reference/authentication" rel="noopener">S16.2</a></td><td>—</td><td>8 Des 2026 — rujukan tambahan; tidak terbaca, bukan dasar klaim</td></tr></tbody></table></div>
@@ -968,4 +1305,9 @@ document.querySelectorAll('.prose pre').forEach(function(pre){var code=pre.query
  var tm;b.addEventListener('click',function(){copyText(cleanCode(code.textContent)).then(function(){b.textContent=L.d;b.classList.add('done');live.textContent=L.d;},function(){b.textContent=L.f;live.textContent=L.f;}).then(function(){clearTimeout(tm);tm=setTimeout(function(){b.textContent=L.c;b.classList.remove('done');live.textContent='';},2000);});});
  w.appendChild(b);w.appendChild(live);});
 })();</script>
+<script id="pm-toggle-js">(function(){var K='a7-pm',cur='ready';try{var v=sessionStorage.getItem(K);if(v==='fill')cur=v;}catch(e){}
+function apply(){document.querySelectorAll('[data-pm-panel]').forEach(function(p){p.hidden=p.getAttribute('data-pm-panel')!==cur;});document.querySelectorAll('.pm-btn').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-pm')===cur?'true':'false');});}
+document.querySelectorAll('.pm-toggle').forEach(function(t){t.hidden=false;});
+document.querySelectorAll('.pm-btn').forEach(function(b){b.addEventListener('click',function(){cur=b.getAttribute('data-pm');try{sessionStorage.setItem(K,cur);}catch(e){}apply();});});
+apply();})();</script>
 </body></html>
