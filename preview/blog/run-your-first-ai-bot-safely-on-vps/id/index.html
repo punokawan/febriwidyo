@@ -90,6 +90,21 @@
 .s-bar span.dr{background:repeating-linear-gradient(135deg,#e0a526 0 6px,#fde7b0 6px 12px)}
 .pv-banner.is-draft{background:#fde7b0;color:#6b4200}
 </style>
+<style id="fw-checklist-css">
+[data-fw-checklist] label{cursor:pointer}
+.fwc-head{margin:12px 0 8px}
+.fwc-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.fwc-count{font-family:var(--mono,monospace);font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--green-ink,#24540f)}
+.fwc-reset{font:inherit;font-size:14px;line-height:1.2;padding:7px 12px;min-height:36px;border:1px solid var(--line-strong,#c7cec6);border-radius:8px;background:var(--surface,#fffdf8);color:var(--ink,#0c1511);cursor:pointer}
+.fwc-reset:hover{border-color:var(--ink,#0c1511)}
+.fwc-note{margin:4px 0 0;font-size:13px;color:var(--muted,#56625d)}
+.fwc-box{width:20px;height:20px;margin:0;accent-color:var(--green,#2f6b14);cursor:pointer;flex:0 0 auto}
+.fwc-box:focus-visible,.fwc-reset:focus-visible{outline:3px solid var(--green,#2f6b14);outline-offset:2px}
+tr.fwc-done td:first-child label,li.fwc-done label{color:var(--muted,#56625d);text-decoration:line-through;text-decoration-thickness:1px}
+ul.fwc-list,ol.fwc-list{list-style:none;padding-left:0}
+.fwc-list>li{display:flex;align-items:flex-start;gap:10px}
+.fwc-list>li>.fwc-box{margin-top:3px}
+</style>
 </head><body>
 <div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
 <div lang="en" data-language="en" hidden>
@@ -423,7 +438,18 @@ systemctl show -p OnFailure ai-bot.service
 sudo journalctl -u ai-bot.service -n 20 --no-pager</code></pre>
 <p><strong>Success check:</strong> The four A7 paths should be in the backup list and existing services healthy. Review expanded OnFailure settings, privacy-safe logs, a new snapshot, and a restore test. Append paths once to avoid duplicate entries.</p>
 <h2 id="en-s7">Final checklist</h2>
-<ul><li>☐ Project/workspace keys, expiration, spend alerts, and hard limits are checked at the provider.</li><li>☐ The /etc/ai-bot directory is mode 700; credentials are 600 root:root and outside Git.</li><li>☐ The model and API version are confirmed against official documentation.</li><li>☐ Chat allowlists, input, output, cooldown, and daily limits are tested.</li><li>☐ The service uses DynamicUser, LoadCredential, hardening, and resource limits.</li><li>☐ Logs contain no conversations, full model replies, authentication headers, or token-bearing Telegram URLs.</li><li>☐ A7 paths are covered by a Restic snapshot and restore test; A2–A6 services stay healthy.</li></ul>
+<table data-fw-checklist="run-your-first-ai-bot-safely-on-vps">
+<thead><tr><th>Step</th><th>Done?</th></tr></thead>
+<tbody>
+<tr><td>0. VPS foundation checked: Python is available and the existing services are active</td><td>☐</td></tr>
+<tr><td>1. Project/workspace keys, expiration, spend alerts, and hard limits are checked at the provider; the <code>/etc/ai-bot</code> directory is mode <code>700</code>, credentials are <code>600</code> <code>root:root</code> and outside Git; the model and API version are confirmed against official documentation</td><td>☐</td></tr>
+<tr><td>2. The syntax check passes; logs contain no conversations, full model replies, authentication headers, or token-bearing Telegram URLs</td><td>☐</td></tr>
+<tr><td>3. The service uses <code>DynamicUser</code>, <code>LoadCredential</code>, hardening, and resource limits; chat allowlists, input, output, cooldown, and daily limits are tested</td><td>☐</td></tr>
+<tr><td>4. A webhook behind Caddy HTTPS is considered only if you need it (optional)</td><td>☐</td></tr>
+<tr><td>5. A7 paths are covered by a Restic snapshot and restore test; A2–A6 services stay healthy</td><td>☐</td></tr>
+<tr><td>Entire checklist reviewed before continuing to A8</td><td>☐</td></tr>
+</tbody>
+</table>
 <h2 id="en-agent">Apply it with your AI agent</h2>
 <div class="warn-box"><p>Do not paste tokens, passwords, or keys into the agent chat.</p></div>
 <div class="pm-toggle" role="group" aria-label="Prompt version" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Ready to use</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Fill in yourself</button></div>
@@ -691,7 +717,7 @@ the article.</code></pre>
   </div>
 </div></section>
 <div class="shell post-layout">
-  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">0. Periksa fondasi VPS dan batas keamanan bot</a></li><li><a href="#id-s2">1. Atur batas penyedia API dan simpan secret</a></li><li><a href="#id-s3">2. Tulis bot Python dengan allowlist dan log aman</a></li><li><a href="#id-s4">3. Jalankan layanan dengan credentials dan hardening</a></li><li><a href="#id-s5">4. Catatan opsional: kapan mempertimbangkan webhook lewat Caddy HTTPS</a></li><li><a href="#id-s6">5. Sambungkan backup dan periksa hasilnya</a></li><li><a href="#id-s7">Daftar periksa akhir</a></li><li><a href="#id-agent">Terapkan lewat agent-mu</a></li><li><a href="#id-s9">Sumber dan tanggal tinjauan</a></li><li><a href="#id-s10">Tanya jawab</a></li></ol></details>
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">0. Periksa fondasi VPS dan batas keamanan bot</a></li><li><a href="#id-s2">1. Atur batas penyedia API dan simpan secret</a></li><li><a href="#id-s3">2. Tulis bot Python dengan allowlist dan log aman</a></li><li><a href="#id-s4">3. Jalankan layanan dengan credentials dan hardening</a></li><li><a href="#id-s5">4. Catatan opsional: kapan mempertimbangkan webhook lewat Caddy HTTPS</a></li><li><a href="#id-s6">5. Sambungkan backup dan periksa hasilnya</a></li><li><a href="#id-s7">Checklist akhir</a></li><li><a href="#id-agent">Terapkan lewat agent-mu</a></li><li><a href="#id-s9">Sumber dan tanggal tinjauan</a></li><li><a href="#id-s10">Tanya jawab</a></li></ol></details>
   <article class="prose">
     <div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Pisahkan ai-bot.service dari app.service.</span></li><li><span>Siapkan kunci khusus proyek, allowlist chat, batas belanja, dan kedaluwarsa kunci.</span></li><li><span>Simpan secret root-only; gunakan LoadCredential dan jauhkan dari Git.</span></li><li><span>Batasi panjang pesan, output, cooldown, dan permintaan harian.</span></li><li><span>Mulai dengan long polling; webhook hanya opsi lanjutan.</span></li><li><span>Tinjau log tanpa isi sensitif dan uji backup terenkripsi.</span></li></ol></div>
     <p>Kamu bisa menjalankan bot AI pertama di atas fondasi VPS A1–A6 tanpa membuka endpoint masuk baru. Jalur utama memakai Telegram long polling, Python stdlib, credentials systemd, serta batas pemakaian berlapis.</p>
@@ -1001,8 +1027,19 @@ systemctl is-active app.service caddy.service vps-backup.timer ai-bot.service
 systemctl show -p OnFailure ai-bot.service
 sudo journalctl -u ai-bot.service -n 20 --no-pager</code></pre>
 <p><strong>Tanda berhasil:</strong> Keempat jalur A7 masuk daftar backup dan layanan lama tetap sehat. Periksa perluasan OnFailure, log tanpa isi sensitif, snapshot baru, dan restore. Jalankan penambahan daftar sekali agar tidak menumpuk entri duplikat.</p>
-<h2 id="id-s7">Daftar periksa akhir</h2>
-<ul><li>☐ Kunci khusus proyek/workspace, kedaluwarsa, peringatan belanja, dan batas keras diperiksa di penyedia.</li><li>☐ Direktori /etc/ai-bot berizin 700; kredensial 600 root:root, tidak masuk Git.</li><li>☐ Model dan versi API dikonfirmasi ke dokumentasi resmi.</li><li>☐ Allowlist chat, panjang input, output, cooldown, dan batas harian diuji.</li><li>☐ Layanan memakai DynamicUser, LoadCredential, hardening, serta batas sumber daya.</li><li>☐ Log tidak memuat percakapan, balasan model lengkap, header autentikasi, atau URL Telegram bertoken.</li><li>☐ Jalur A7 tercakup snapshot dan uji restore Restic; layanan A2–A6 tetap sehat.</li></ul>
+<h2 id="id-s7">Checklist akhir</h2>
+<table data-fw-checklist="run-your-first-ai-bot-safely-on-vps">
+<thead><tr><th>Langkah</th><th>Sudah?</th></tr></thead>
+<tbody>
+<tr><td>0. Fondasi VPS diperiksa: Python tersedia dan layanan yang ada aktif</td><td>☐</td></tr>
+<tr><td>1. Kunci khusus proyek/workspace, kedaluwarsa, peringatan belanja, dan batas keras diperiksa di penyedia; direktori <code>/etc/ai-bot</code> berizin <code>700</code>, kredensial <code>600</code> <code>root:root</code> dan tidak masuk Git; model dan versi API dikonfirmasi ke dokumentasi resmi</td><td>☐</td></tr>
+<tr><td>2. Pemeriksaan sintaks lolos; log tidak memuat percakapan, balasan model lengkap, header autentikasi, atau URL Telegram bertoken</td><td>☐</td></tr>
+<tr><td>3. Layanan memakai <code>DynamicUser</code>, <code>LoadCredential</code>, hardening, serta batas sumber daya; allowlist chat, panjang input, output, cooldown, dan batas harian diuji</td><td>☐</td></tr>
+<tr><td>4. Webhook di belakang Caddy HTTPS dipertimbangkan hanya bila perlu (opsional)</td><td>☐</td></tr>
+<tr><td>5. Jalur A7 tercakup snapshot dan uji restore Restic; layanan A2–A6 tetap sehat</td><td>☐</td></tr>
+<tr><td>Seluruh checklist ditinjau sebelum lanjut ke A8</td><td>☐</td></tr>
+</tbody>
+</table>
 <h2 id="id-agent">Terapkan lewat agent-mu</h2>
 <div class="warn-box"><p>Jangan tempel token, password, atau key ke chat agent.</p></div>
 <div class="pm-toggle" role="group" aria-label="Versi prompt" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Siap pakai</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Isi sendiri</button></div>
@@ -1249,7 +1286,7 @@ cek manual, plus daftar singkat semua tempat kamu menyesuaikan artikel.</code></
     <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke A8: segera hadir</h2><p>Setelah pengujian nyata lolos, pilih A8 untuk jalur opsional Docker dan Docker Compose atau lanjut ke A9 untuk membatasi wewenang tool serta persetujuan tindakan agent AI.</p></div><a class="btn btn-lime" href="#id-s7">Cek daftar periksa</a></div>
   </article>
   <aside class="aside">
-    <div class="cta-dark"><p class="kicker">// Checklist</p><h3>Bot sudah berjalan aman?</h3><p>Cocokkan hasilmu dengan daftar periksa akhir sebelum lanjut ke A8.</p><a class="btn btn-lime btn-block" href="#id-s7">Buka checklist</a></div>
+    <div class="cta-dark"><p class="kicker">// Checklist</p><h3>Bot sudah berjalan aman?</h3><p>Cocokkan hasilmu dengan checklist akhir sebelum lanjut ke A8.</p><a class="btn btn-lime btn-block" href="#id-s7">Buka checklist</a></div>
     <div class="side-card"><p class="kicker">// Seri</p><h3>Tips Pemula AI & Builder</h3><p>Bagian 7 dari 9.</p><a class="more" href="../../series-secure-vps-to-ai-agents/id/">Lihat seluruh Serial A (9 bagian)&nbsp;→</a><br><a class="more" href="../../">Lihat semua artikel&nbsp;→</a></div>
     <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
       <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
@@ -1304,6 +1341,30 @@ document.querySelectorAll('.prose pre').forEach(function(pre){var code=pre.query
  var live=document.createElement('span');live.className='sr-only';live.setAttribute('aria-live','polite');
  var tm;b.addEventListener('click',function(){copyText(cleanCode(code.textContent)).then(function(){b.textContent=L.d;b.classList.add('done');live.textContent=L.d;},function(){b.textContent=L.f;live.textContent=L.f;}).then(function(){clearTimeout(tm);tm=setTimeout(function(){b.textContent=L.c;b.classList.remove('done');live.textContent='';},2000);});});
  w.appendChild(b);w.appendChild(live);});
+})();</script>
+<script id="fw-checklist-js">(function(){
+var T={id:{c:function(x,n){return x+' dari '+n+' selesai';},r:'Reset centang',n:'Centangmu hanya tersimpan di browser ini.'},en:{c:function(x,n){return x+' of '+n+' done';},r:'Reset checks',n:'Your checks are saved only in this browser.'}};
+function load(k){try{var v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}}
+function save(k,v){try{if(v.length)localStorage.setItem(k,JSON.stringify(v));else localStorage.removeItem(k);}catch(e){}}
+document.querySelectorAll('[data-fw-checklist]').forEach(function(box){
+ var slug=box.getAttribute('data-fw-checklist'),wrap=box.closest('[data-language]'),lg=(wrap&&wrap.getAttribute('data-language'))==='id'?'id':'en',L=T[lg],key='fw-checklist:'+slug+':'+lg;
+ var isT=box.tagName==='TABLE',rows=isT?box.querySelectorAll('tbody tr'):box.children,saved=load(key),cbs=[];
+ Array.prototype.forEach.call(rows,function(r,i){
+  var id='fwc-'+slug+'-'+lg+'-'+(i+1),cb=document.createElement('input'),lab=document.createElement('label');
+  cb.type='checkbox';cb.id=id;cb.className='fwc-box';cb.checked=saved.indexOf(i)>-1;lab.htmlFor=id;
+  if(isT){var td=r.querySelectorAll('td');if(td.length<2)return;while(td[0].firstChild)lab.appendChild(td[0].firstChild);td[0].appendChild(lab);td[td.length-1].textContent='';td[td.length-1].appendChild(cb);}
+  else{var f=r.firstChild;if(f&&f.nodeType===3)f.nodeValue=f.nodeValue.replace(/^\s*☐\s*/,'');while(r.firstChild)lab.appendChild(r.firstChild);r.appendChild(cb);r.appendChild(lab);}
+  r.classList.toggle('fwc-done',cb.checked);cbs.push({cb:cb,r:r,i:i});});
+ if(!cbs.length)return;
+ if(!isT)box.classList.add('fwc-list');
+ var head=document.createElement('div');head.className='fwc-head';
+ head.innerHTML='<div class="fwc-bar"><span class="fwc-count" aria-live="polite"></span><button type="button" class="fwc-reset"></button></div><p class="fwc-note"></p>';
+ var cnt=head.querySelector('.fwc-count'),btn=head.querySelector('.fwc-reset');btn.textContent=L.r;head.querySelector('.fwc-note').textContent=L.n;
+ box.parentNode.insertBefore(head,box);
+ function upd(){var on=[];cbs.forEach(function(o){o.r.classList.toggle('fwc-done',o.cb.checked);if(o.cb.checked)on.push(o.i);});cnt.textContent=L.c(on.length,cbs.length);return on;}
+ cbs.forEach(function(o){o.cb.addEventListener('change',function(){save(key,upd());});});
+ btn.addEventListener('click',function(){cbs.forEach(function(o){o.cb.checked=false;});save(key,upd());});
+ upd();});
 })();</script>
 <script id="pm-toggle-js">(function(){var K='a7-pm',cur='ready';try{var v=sessionStorage.getItem(K);if(v==='fill')cur=v;}catch(e){}
 function apply(){document.querySelectorAll('[data-pm-panel]').forEach(function(p){p.hidden=p.getAttribute('data-pm-panel')!==cur;});document.querySelectorAll('.pm-btn').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-pm')===cur?'true':'false');});}
