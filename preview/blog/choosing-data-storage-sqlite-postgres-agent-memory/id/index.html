@@ -140,7 +140,7 @@ ul.fwc-list,ol.fwc-list{list-style:none;padding-left:0}
       <p class="lead">Choose the right data storage on a VPS: when SQLite WAL fits, when to adopt PostgreSQL 19.0 with pgvector, separating object storage, and clean backup patterns.</p>
       <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-09">Dec 9, 2026</time><span class="dot">·</span><span>7 min read</span></div>
     </div>
-    <figure class="hero-figure"><img src="../2026-12-09-sd3-hero-a-v1.png" width="1672" height="941" alt="A file folder, a database cylinder, a shelf of cubes, and an agent memory scroll stand in a row on a single plinth." fetchpriority="high" /></figure>
+    <figure class="hero-figure"><img src="../2026-12-09-sd3-hero-a-v2.png" width="1672" height="941" alt="A file folder, a database cylinder, a shelf of cubes, and an agent memory scroll stand in a row on a single plinth." fetchpriority="high" /></figure>
   </div>
 </div></section>
 <div class="shell post-layout">
@@ -170,7 +170,7 @@ ul.fwc-list,ol.fwc-list{list-style:none;padding-left:0}
    - Best for: PDFs, images, audio, exports, and large agent artifacts
    - Watch out: Store only object keys and metadata in SQL; keep buckets private by default</code></pre>
 <p><strong>Success check:</strong> Each data category has a storage choice and a reason.</p>
-<figure class="inline-fig"><img src="../2026-12-09-sd3-isi-1-empat-wadah-penyimpanan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A small book, a drawer cabinet, a connected crystal lattice, and an archive crate represent local, relational, vector, and object storage." /></figure>
+<figure class="inline-fig"><img src="../2026-12-09-sd3-isi-1-empat-wadah-penyimpanan-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Illustration of four data storage types side by side: a compact local box, a multi-drawer relational cabinet, a connected vector lattice beside it, and a large archive crate for object files." /></figure>
 <h2 id="en-s2">1. Start with SQLite WAL on one host</h2>
 <h3>1.1 Configure WAL and the key table</h3>
 <p>Reference: <a href="https://www.sqlite.org/wal.html" rel="noopener">SQLite WAL</a>, checked 9 December 2026.</p>
@@ -231,7 +231,7 @@ CREATE INDEX IF NOT EXISTS idx_agent_messages_session_created
 CREATE INDEX IF NOT EXISTS idx_agent_sessions_metadata_gin
   ON agent_sessions USING GIN (metadata);</code></pre>
 <p><strong>Success check:</strong> Both tables and the session/time index exist; deleting a session cascades to its messages.</p>
-<figure class="inline-fig"><img src="../2026-12-09-sd3-isi-2-pemisahan-state-agent-dan-objek-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Business records and agent conversation bubbles sit in separate drawers, with a reference line connecting one card to a large envelope in an object storage crate." /></figure>
+<figure class="inline-fig"><img src="../2026-12-09-sd3-isi-2-pemisahan-state-agent-dan-objek-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Illustration of data separation: business records and agent conversation drawers sit neatly separated on the left, with thin reference cards pointing to large files inside an object storage crate on the right." /></figure>
 <h2 id="en-s4">3. Add semantic search and object references</h2>
 <h3>3.1 Create vector storage when needed</h3>
 <p>Reference: <a href="https://github.com/pgvector/pgvector" rel="noopener">pgvector</a>, checked 9 December 2026.</p>
@@ -280,7 +280,7 @@ CREATE TABLE IF NOT EXISTS uploaded_objects (
 -- bucket_name: 'example-bucket'
 -- object_key:  'uploads/2026/12/doc-0001.pdf'</code></pre>
 <p><strong>Success check:</strong> SQL stores object keys and metadata while the file is held privately in object storage.</p>
-<figure class="inline-fig"><img src="../2026-12-09-sd3-isi-3-snapshot-konsisten-vs-salinan-mentah-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="On the left, a gripper pulls a fragmenting copy from a live database, while on the right a sealed, intact snapshot moves toward a backup vault." /></figure>
+<figure class="inline-fig"><img src="../2026-12-09-sd3-isi-3-snapshot-konsisten-vs-salinan-mentah-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Comparison of two database backup methods: the amber path on the left shows an incomplete raw copy taken during active writes, while the green path on the right shows a sealed consistent snapshot entering the backup vault." /></figure>
 <h2 id="en-s5">4. Connect consistent snapshots to A5</h2>
 <h3>4.1 Create a snapshot before Restic runs</h3>
 <p>Reference: <a href="https://www.postgresql.org/docs/current/app-pgdump.html" rel="noopener">PostgreSQL pg_dump</a>, checked 9 December 2026.</p>
@@ -436,7 +436,7 @@ manual check) and explicit triggers for when to migrate storage.</code></pre>
 <details class="faq-item"><summary>Why is copying live database files directly into a Restic backup risky?</summary><p>While an app writes to SQLite (especially alongside <code>-wal</code> and <code>-shm</code> files) or a live PostgreSQL data directory, raw file copies can capture half-written pages that fail to restore. Generate a consistent snapshot first using <code>VACUUM INTO</code> or <code>pg_dump -Fc</code>, then back up that dump with Restic.</p></details></div>
 
     <div class="next-step"><div><p class="kicker">// Next step</p><h2>Continue to SD4</h2><p>Once the checklist is complete, continue to SD4: Caching and Rate Limiting for AI Apps.</p></div><a class="btn btn-lime" href="#en-s6">Review the checklist</a></div>
-      <nav class="series-pager" aria-label="Series B navigation"><a class="sp-prev" href="../../api-design-data-contracts-idempotency-ai-agents/id/" rel="prev"><span class="sp-dir">← Previous · SD2</span><span class="sp-title">API Design, Data Contracts, and Idempotency for AI Agents</span></a><span class="sp-card sp-next sp-soon"><span class="sp-dir">Next · SD4 · Coming soon</span><span class="sp-title">Caching and Rate Limiting for AI Apps</span></span></nav><p class="sp-meta">Series B · Part 3 of 8 · <a href="../../series-system-design-for-ai-builders/id/">See the whole series&nbsp;→</a></p>
+      <nav class="series-pager" aria-label="Series B navigation"><a class="sp-prev" href="../../api-design-data-contracts-idempotency-ai-agents/id/" rel="prev"><span class="sp-dir">← Previous · SD2</span><span class="sp-title">API Design, Data Contracts, and Idempotency for AI Agents</span></a><a class="sp-next" href="../../caching-and-rate-limiting-for-ai-apps/id/" rel="next"><span class="sp-dir">Next · SD4 →</span><span class="sp-title">Caching and Rate Limiting for AI Apps</span></a></nav><p class="sp-meta">Series B · Part 3 of 8 · <a href="../../series-system-design-for-ai-builders/id/">See the whole series&nbsp;→</a></p>
   </article>
   <aside class="aside">
     <div class="cta-dark"><p class="kicker">// Checklist</p><h3>Is your design in order?</h3><p>Match your result against the final checklist before moving on to SD4.</p><a class="btn btn-lime btn-block" href="#en-s6">Open the checklist</a></div>
@@ -449,7 +449,7 @@ manual check) and explicit triggers for when to migrate storage.</code></pre>
     </div><p class="share-status" aria-live="polite"></p></div>
   </aside>
 </div>
-<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../api-design-data-contracts-idempotency-ai-agents/id/" tabindex="-1" aria-hidden="true"><img src="../../api-design-data-contracts-idempotency-ai-agents/2026-12-09-sd2-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span></div><h3><a href="../../api-design-data-contracts-idempotency-ai-agents/id/">API Design, Data Contracts, and Idempotency for AI Agents</a></h3><p><a class="more" href="../../api-design-data-contracts-idempotency-ai-agents/id/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../backup-vps-app-and-test-restore/id/" tabindex="-1" aria-hidden="true"><img src="../../backup-vps-app-and-test-restore/2026-12-08-a5-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Infrastructure & Security</span></div><h3><a href="../../backup-vps-app-and-test-restore/id/">Back Up Your VPS App and Test the Restore</a></h3><p><a class="more" href="../../backup-vps-app-and-test-restore/id/">Read article →</a></p></div></article></div></div></section>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../api-design-data-contracts-idempotency-ai-agents/id/" tabindex="-1" aria-hidden="true"><img src="../../api-design-data-contracts-idempotency-ai-agents/2026-12-09-sd2-hero-b-v2.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span></div><h3><a href="../../api-design-data-contracts-idempotency-ai-agents/id/">API Design, Data Contracts, and Idempotency for AI Agents</a></h3><p><a class="more" href="../../api-design-data-contracts-idempotency-ai-agents/id/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../backup-vps-app-and-test-restore/id/" tabindex="-1" aria-hidden="true"><img src="../../backup-vps-app-and-test-restore/2026-12-08-a5-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Infrastructure & Security</span></div><h3><a href="../../backup-vps-app-and-test-restore/id/">Back Up Your VPS App and Test the Restore</a></h3><p><a class="more" href="../../backup-vps-app-and-test-restore/id/">Read article →</a></p></div></article></div></div></section>
 </main>
 <footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
 </div>
@@ -469,7 +469,7 @@ manual check) and explicit triggers for when to migrate storage.</code></pre>
       <p class="lead">Panduan memilih penyimpanan data di VPS: kapan SQLite WAL cukup, kapan pindah ke PostgreSQL 19.0 dan pgvector, pemisahan object storage, serta strategi backup.</p>
       <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-09">9 Des 2026</time><span class="dot">·</span><span>8 menit baca</span></div>
     </div>
-    <figure class="hero-figure"><img src="../2026-12-09-sd3-hero-a-v1.png" width="1672" height="941" alt="Map berkas, silinder basis data, rak berisi kubus, dan gulungan memori agen berjajar di atas satu alas." fetchpriority="high" /></figure>
+    <figure class="hero-figure"><img src="../2026-12-09-sd3-hero-a-v2.png" width="1672" height="941" alt="Map berkas, silinder basis data, rak berisi kubus, dan gulungan memori agen berjajar di atas satu alas." fetchpriority="high" /></figure>
   </div>
 </div></section>
 <div class="shell post-layout">
@@ -499,7 +499,7 @@ manual check) and explicit triggers for when to migrate storage.</code></pre>
    - Best for: PDFs, images, audio, exports, and large agent artifacts
    - Watch out: Store only object keys and metadata in SQL; keep buckets private by default</code></pre>
 <p><strong>Tanda berhasil:</strong> Setiap jenis data di proyekmu (data bisnis, kunci idempotency SD2, riwayat percakapan agent, dokumen pengetahuan, dan file unggahan) sudah memiliki tepat satu rumah penyimpanan yang jelas alasannya.</p>
-<figure class="inline-fig"><img src="../2026-12-09-sd3-isi-1-empat-wadah-penyimpanan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Buku kecil, lemari berlaci, kisi kristal terhubung, dan peti arsip menggambarkan penyimpanan lokal, relasional, vektor, dan objek." /></figure>
+<figure class="inline-fig"><img src="../2026-12-09-sd3-isi-1-empat-wadah-penyimpanan-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Ilustrasi empat jenis penyimpanan data berdampingan: kotak lokal ringkas, lemari relasional bertingkat, kisi titik vektor di sampingnya, dan peti arsip besar untuk berkas objek." /></figure>
 <h2 id="id-s2">1. Mulai ringan dengan SQLite mode WAL di satu VPS</h2>
 <h3>1.1 Aktifkan WAL, atur <code>busy_timeout</code>, dan simpan kunci idempotency SD2</h3>
 <p>Rujukan: <a href="https://www.sqlite.org/wal.html" rel="noopener">SQLite WAL</a>, dicek 9 Desember 2026.</p>
@@ -560,7 +560,7 @@ CREATE INDEX IF NOT EXISTS idx_agent_messages_session_created
 CREATE INDEX IF NOT EXISTS idx_agent_sessions_metadata_gin
   ON agent_sessions USING GIN (metadata);</code></pre>
 <p><strong>Tanda berhasil:</strong> Kedua tabel dan indeks sesi/waktu tersedia; penghapusan sesi membersihkan pesan terkait melalui ON DELETE CASCADE.</p>
-<figure class="inline-fig"><img src="../2026-12-09-sd3-isi-2-pemisahan-state-agent-dan-objek-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Kartu data bisnis dan gelembung percakapan agen berada di laci terpisah, dengan tali referensi yang menghubungkan satu kartu ke amplop besar di peti penyimpanan objek." /></figure>
+<figure class="inline-fig"><img src="../2026-12-09-sd3-isi-2-pemisahan-state-agent-dan-objek-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Ilustrasi pemisahan data: laci data bisnis dan laci riwayat percakapan agent terpisah rapi di kiri, dengan kartu referensi tipis yang menunjuk ke berkas besar di peti object storage di kanan." /></figure>
 <h2 id="id-s4">3. Tambahkan <code>pgvector</code> untuk pencarian makna dan Object Storage untuk file besar</h2>
 <h3>3.1 Pasang ekstensi <code>pgvector</code> dan indeks HNSW bila butuh pencarian semantik</h3>
 <p>Rujukan: <a href="https://github.com/pgvector/pgvector" rel="noopener">pgvector</a>, dicek 9 Desember 2026.</p>
@@ -609,7 +609,7 @@ CREATE TABLE IF NOT EXISTS uploaded_objects (
 -- bucket_name: 'example-bucket'
 -- object_key:  'uploads/2026/12/doc-0001.pdf'</code></pre>
 <p><strong>Tanda berhasil:</strong> SQL menyimpan kunci objek dan metadata, sedangkan berkas disimpan secara privat di object storage.</p>
-<figure class="inline-fig"><img src="../2026-12-09-sd3-isi-3-snapshot-konsisten-vs-salinan-mentah-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Di kiri, penjepit menarik salinan yang pecah dari basis data aktif, sementara di kanan salinan utuh tersegel bergerak menuju brankas cadangan." /></figure>
+<figure class="inline-fig"><img src="../2026-12-09-sd3-isi-3-snapshot-konsisten-vs-salinan-mentah-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Perbandingan dua cara backup database: jalur amber di kiri menunjukkan salinan mentah yang terpotong saat database aktif, sedangkan jalur hijau di kanan menunjukkan snapshot utuh tersegel masuk ke brankas backup." /></figure>
 <h2 id="id-s5">4. Sambungkan ke strategi backup A5 dengan snapshot konsisten</h2>
 <h3>4.1 Buat dump konsisten sebelum Restic (A5) menyalin ke luar server</h3>
 <p>Rujukan: <a href="https://www.postgresql.org/docs/current/app-pgdump.html" rel="noopener">PostgreSQL pg_dump</a>, dicek 9 Desember 2026.</p>
@@ -771,7 +771,7 @@ DB, atau cek manual) dan daftar pemicu kapan saya perlu migrasi DB.</code></pre>
 <details class="faq-item"><summary>Mengapa menyalin berkas database aktif secara langsung ke backup Restic berbahaya?</summary><p>Saat aplikasi masih menulis ke SQLite (terutama dengan berkas <code>-wal</code> dan <code>-shm</code>) atau direktori data PostgreSQL, salinan file mentah bisa menangkap halaman data yang tidak utuh sehingga korup saat dipulihkan. Buat snapshot konsisten lebih dulu memakai <code>VACUUM INTO</code> atau <code>pg_dump -Fc</code>, lalu cadangkan hasil dump tersebut dengan Restic.</p></details></div>
 
     <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke SD4</h2><p>Setelah checklist lengkap, lanjut ke SD4: Caching dan Rate Limiting untuk Aplikasi AI.</p></div><a class="btn btn-lime" href="#id-s6">Cek daftar periksa</a></div>
-      <nav class="series-pager" aria-label="Navigasi Serial B"><a class="sp-prev" href="../../api-design-data-contracts-idempotency-ai-agents/id/" rel="prev"><span class="sp-dir">← Sebelumnya · SD2</span><span class="sp-title">Desain API, Kontrak Data, dan Idempotency untuk Agent AI</span></a><span class="sp-card sp-next sp-soon"><span class="sp-dir">Berikutnya · SD4 · Segera hadir</span><span class="sp-title">Caching dan Rate Limiting untuk Aplikasi AI</span></span></nav><p class="sp-meta">Serial B · Bagian 3 dari 8 · <a href="../../series-system-design-for-ai-builders/id/">Lihat seluruh serial&nbsp;→</a></p>
+      <nav class="series-pager" aria-label="Navigasi Serial B"><a class="sp-prev" href="../../api-design-data-contracts-idempotency-ai-agents/id/" rel="prev"><span class="sp-dir">← Sebelumnya · SD2</span><span class="sp-title">Desain API, Kontrak Data, dan Idempotency untuk Agent AI</span></a><a class="sp-next" href="../../caching-and-rate-limiting-for-ai-apps/id/" rel="next"><span class="sp-dir">Berikutnya · SD4 →</span><span class="sp-title">Caching dan Rate Limiting untuk Aplikasi AI</span></a></nav><p class="sp-meta">Serial B · Bagian 3 dari 8 · <a href="../../series-system-design-for-ai-builders/id/">Lihat seluruh serial&nbsp;→</a></p>
   </article>
   <aside class="aside">
     <div class="cta-dark"><p class="kicker">// Checklist</p><h3>Rancangannya sudah rapi?</h3><p>Cocokkan hasilmu dengan checklist akhir sebelum lanjut ke SD4.</p><a class="btn btn-lime btn-block" href="#id-s6">Buka checklist</a></div>
@@ -784,7 +784,7 @@ DB, atau cek manual) dan daftar pemicu kapan saya perlu migrasi DB.</code></pre>
     </div><p class="share-status" aria-live="polite"></p></div>
   </aside>
 </div>
-<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../api-design-data-contracts-idempotency-ai-agents/id/" tabindex="-1" aria-hidden="true"><img src="../../api-design-data-contracts-idempotency-ai-agents/2026-12-09-sd2-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span></div><h3><a href="../../api-design-data-contracts-idempotency-ai-agents/id/">Desain API, Kontrak Data, dan Idempotency untuk Agent AI</a></h3><p><a class="more" href="../../api-design-data-contracts-idempotency-ai-agents/id/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../backup-vps-app-and-test-restore/id/" tabindex="-1" aria-hidden="true"><img src="../../backup-vps-app-and-test-restore/2026-12-08-a5-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Infrastruktur & Keamanan</span></div><h3><a href="../../backup-vps-app-and-test-restore/id/">Backup Aplikasi VPS dan Uji Pemulihannya</a></h3><p><a class="more" href="../../backup-vps-app-and-test-restore/id/">Baca artikel →</a></p></div></article></div></div></section>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../api-design-data-contracts-idempotency-ai-agents/id/" tabindex="-1" aria-hidden="true"><img src="../../api-design-data-contracts-idempotency-ai-agents/2026-12-09-sd2-hero-b-v2.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span></div><h3><a href="../../api-design-data-contracts-idempotency-ai-agents/id/">Desain API, Kontrak Data, dan Idempotency untuk Agent AI</a></h3><p><a class="more" href="../../api-design-data-contracts-idempotency-ai-agents/id/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../backup-vps-app-and-test-restore/id/" tabindex="-1" aria-hidden="true"><img src="../../backup-vps-app-and-test-restore/2026-12-08-a5-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Infrastruktur & Keamanan</span></div><h3><a href="../../backup-vps-app-and-test-restore/id/">Backup Aplikasi VPS dan Uji Pemulihannya</a></h3><p><a class="more" href="../../backup-vps-app-and-test-restore/id/">Baca artikel →</a></p></div></article></div></div></section>
 </main>
 <footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
 </div>
