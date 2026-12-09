@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
 <link rel="stylesheet" href="./blog-v3.css" />
 <style>.prose .tbl-wrap{overflow-x:auto;margin:14px 0 24px}.prose .tbl-wrap table{margin:0;min-width:520px}.prose table.tbl td:last-child,.prose table.tbl th:last-child{text-align:left;width:auto}</style>
+<style>.pm-toggle{display:inline-flex;padding:3px;gap:2px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);margin:6px 0 14px}.pm-toggle[hidden]{display:none}.pm-btn{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:9px 14px;min-height:36px;line-height:1;cursor:pointer}.pm-btn[aria-pressed="true"]{background:var(--dark);color:var(--surface)}.pm-btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}[data-pm-panel][hidden]{display:none}</style>
 <!-- Saat terbit: canonical, hreflang, og:url, og:image (absolut) diisi dengan alamat final. Pratinjau sengaja tanpa alamat absolut. -->
 <meta property="og:type" content="article" />
 <meta property="og:title" content="Deploy Your First App on a VPS with systemd" />
@@ -387,10 +388,120 @@ sleep 1
 curl -fsS http://127.0.0.1:3000</code></pre>
 <p><strong>Success check:</strong> Expect <code>{"status":"ok","version":"node-v1"}</code>. The process runs as the <code>app</code> user from <code>/usr/bin/node</code>. To return to the Python example, set <code>ExecStart=</code> back to <code>/usr/bin/python3 /opt/app/current/server.py</code> and point <code>/opt/app/current</code> at <code>/opt/app/releases/v1</code>.</p>
 <h2 id="en-agent">Apply it with your AI agent</h2>
+<div class="warn-box"><p>Do not paste tokens, passwords, or keys into the agent chat. This prompt does not guarantee results; check each stage’s output.</p></div>
+<div class="pm-toggle" role="group" aria-label="Prompt version" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Ready to use</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Fill in yourself</button></div>
+<div data-pm-panel="ready">
+<p>Nothing to fill in: copy the whole block below as the first message to your chosen agent. It uses default values (Guided mode, the article’s sample app, port 3000, beginner), and the agent checks the rest with read-only commands. After pasting, give the agent the article text. Read every command before approving it. Want to set your own environment? Choose “Fill in yourself”.</p>
+<p class="where"><strong>AI agent — paste as the first message; not a shell command</strong></p>
+<pre><code>Hi! Please help me apply this article on my own server:
+"Deploy Your First App on a VPS with systemd".
+The article uses Ubuntu 24.04 LTS as its example. My setup may differ,
+so help me adapt it, and be clear about what you changed.
+
+MY ENVIRONMENT (ready-to-use values; nothing to fill in. "Check it
+yourself" means: check with read-only commands, and ask me when in
+doubt.)
+- OS and version: check it yourself
+- VPS provider: check it yourself
+- Sudo user: check it yourself
+- App type: the article's sample app
+- App port: 3000, local only (127.0.0.1)
+- Snapshot or backup exists: check it yourself, then ask me
+- Provider web console access: check it yourself, then ask me
+- My experience: beginner
+- MODE: Guided
+
+FIXED RULES (apply in every mode; no mode, experience level,
+adaptation, or error fix can relax them)
+- Every system-changing command (useradd, chown/chmod, writing or
+  overwriting files, symlinks, apt install, systemd, firewall,
+  restarts, reboots, restores, deletions) needs my confirmation per
+  step. Show the exact command, what it changes, and how to undo it.
+  "Continue" only means move to the next step, not permission to run it.
+- Never, unless I ask in writing after you explain the risk: expose
+  the app port to the internet, bind to 0.0.0.0, change or disable
+  the firewall, run the service as root or the sudo user, use
+  chmod 777, remove hardening lines, change SSH config, or run
+  downloaded scripts (curl | sh).
+- If a fix weakens security, label it "WEAKENS SECURITY" and offer a
+  safer alternative.
+- Never print, display, or store passwords, tokens, API keys,
+  private keys, or secret contents in chat, logs, or notes. I enter
+  secrets locally myself. Read-only checks must not display secrets
+  either (no cat .env, printenv, or systemctl show -p Environment;
+  filter logs if needed).
+- Read-only results outrank the values above. If they differ, say so
+  and ask me.
+- If you cannot run commands yourself, give me the commands and I
+  will paste the output (without secrets). Never invent output.
+- My experience level changes how much you explain, not how many
+  confirmations you ask for.
+
+MODES (use the one I chose; if blank, use Guided). Modes only control
+adaptation and how read-only checks are grouped; the fixed rules
+always apply.
+- Strict: use the article's commands as written, one stage per turn.
+  If something does not fit my server, stop, explain the difference,
+  and ask whether I want to switch to Guided. Do not adapt on your own.
+- Guided: you may adapt commands to my environment; label each one
+  "from the article" or "my adaptation" and explain why.
+- Fast: like Guided, but you may group several read-only checks in
+  one turn.
+
+How to work:
+1. Start by summarizing my environment and mode, then wait for me to
+   confirm. Ask for the full article if you do not have it; it is the
+   main reference. Check my server with read-only commands (for
+   example cat /etc/os-release, systemctl --version, python3
+   --version) and compare with my environment above.
+2. Explain each stage briefly in plain language, matched to my
+   experience level.
+3. Before changes, check that I have a snapshot or backup, and that
+   I know how to reach my provider's web console. If I choose to
+   continue without a snapshot, ask me to write that I accept the
+   risk, then continue. Keep the current SSH session open; if a step
+   could affect SSH or the firewall, test access from a second
+   session before closing the old one.
+4. Compare each result with the article's success check. If it
+   differs or an error appears, do not change anything yet: run
+   read-only checks (status, logs, versions), explain the likely
+   cause, propose a fix, and wait for my confirmation. If two fixes
+   in a row fail, stop, summarize what was tried, and suggest a
+   rollback or human help.
+5. Be honest about uncertainty. Do not promise results or complete
+   security; the hardening score is information, not proof.
+
+Stages, in the article's order. Stages 1 to 5 change the system, so
+the confirmation rule applies at every step.
+0. Check username, systemd, and Python.
+1. Create the non-sudo app service account and the /opt/app layout;
+   check permissions on the code and on /opt/app/data.
+2. Save /opt/app/releases/v1/server.py and point /opt/app/current
+   to /opt/app/releases/v1. Keep the listener local-only on
+   127.0.0.1:3000.
+3. Write /etc/systemd/system/app.service (Type=exec,
+   Restart=on-failure, and the article's hardening). Validate it.
+4. Run daemon-reload and enable --now app.service. Check status and
+   journalctl -u app.service -n 30 --no-pager.
+5. Prepare /opt/app/releases/v2, switch the link, restart, wait
+   1 second (sleep 1), and test the response. Roll back to v1 the
+   same way. This rolls back code only.
+6. Check is-active, is-enabled, the listener, local HTTP, and
+   systemd-analyze security app.service --no-pager. Report the
+   exposure score as it is.
+
+Optional variants: suggest the ones relevant to my environment (the
+app writes files, uses Python packages, or runs on Node.js), explain
+when and why, and run one only after I agree.
+
+Finish with each stage marked passed, failed, pending, skipped, or
+manual check, plus a short list of every place where you adapted
+the article.</code></pre>
+</div>
+<div data-pm-panel="fill">
 <p>Replace every <code>[FILL: ...]</code> with your own value, then copy the whole block below as the first message to your chosen agent. Anything you leave blank or answer “not sure”, the agent checks with read-only commands. After pasting, give the agent the article text. Read every command before approving it.</p>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Field</th><th>Example</th><th>May be blank?</th></tr></thead><tbody><tr><td>OS and version</td><td>Ubuntu 24.04 / Debian 12 / not sure</td><td>Yes, the agent checks with read-only commands</td></tr><tr><td>VPS provider</td><td>DigitalOcean / Hetzner / Biznet Gio</td><td>Yes</td></tr><tr><td>Sudo user</td><td><code>ubuntu</code></td><td>Yes, the agent checks</td></tr><tr><td>App type</td><td>Python / Node.js / Go / other</td><td>Yes, blank means the article’s sample app</td></tr><tr><td>App port</td><td><code>3000</code></td><td>Yes, blank means 3000</td></tr><tr><td>Snapshot or backup</td><td>yes / no / not sure</td><td>Yes, the agent still asks before changing anything</td></tr><tr><td>Provider web console</td><td>yes / no / not sure</td><td>Yes</td></tr><tr><td>Experience</td><td>beginner / intermediate / advanced</td><td>Yes, blank means beginner</td></tr><tr><td>Mode</td><td>Strict / Guided / Fast</td><td>Yes, blank means Guided</td></tr></tbody></table></div>
 <p>Never put passwords, tokens, or keys in any field.</p>
-<div class="warn-box"><p>Do not paste tokens, passwords, or keys into the agent chat. This prompt does not guarantee results; check each stage’s output.</p></div>
 <p class="where"><strong>AI agent — paste as the first message; not a shell command</strong></p>
 <pre><code>Hi! Please help me apply this article on my own server:
 "Deploy Your First App on a VPS with systemd".
@@ -497,6 +608,7 @@ when and why, and run one only after I agree.
 Finish with each stage marked passed, failed, pending, skipped, or
 manual check, plus a short list of every place where you adapted
 the article.</code></pre>
+</div>
 <p><strong>Success check:</strong> The agent starts by summarizing your environment and mode, checks the server with read-only commands, labels any adaptation of the article, and asks for specific confirmation before every system-changing step. If a result differs or an error occurs, it runs read-only checks, proposes a fix, and waits for your confirmation. Results are checked without exposing secrets.</p>
 <h2 id="en-s10">Sources and review date</h2>
 <p>All sources were checked on 8 Dec 2026. Missing publication dates are marked rather than inferred.</p>
@@ -789,10 +901,125 @@ sleep 1
 curl -fsS http://127.0.0.1:3000</code></pre>
 <p><strong>Tanda berhasil:</strong> Hasilnya <code>{"status":"ok","version":"node-v1"}</code>. Proses berjalan sebagai user <code>app</code> dari <code>/usr/bin/node</code>. Untuk kembali ke contoh Python, kembalikan <code>ExecStart=</code> ke <code>/usr/bin/python3 /opt/app/current/server.py</code> dan arahkan <code>/opt/app/current</code> ke <code>/opt/app/releases/v1</code>.</p>
 <h2 id="id-agent">Terapkan lewat agent-mu</h2>
+<div class="warn-box"><p>Jangan tempel token, password, atau key ke chat agent. Prompt ini tidak menjamin hasil; periksa keluaran setiap tahap.</p></div>
+<div class="pm-toggle" role="group" aria-label="Versi prompt" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Siap pakai</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Isi sendiri</button></div>
+<div data-pm-panel="ready">
+<p>Tanpa mengisi apa pun: salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu. Blok ini memakai nilai bawaan (mode Pandu, aplikasi contoh artikel, port 3000, pemula), dan sisanya diperiksa agent lewat perintah baca-saja. Setelah menempel, berikan teks artikelnya ke agent. Baca setiap perintah sebelum menyetujuinya. Ingin mengatur lingkunganmu sendiri? Pilih “Isi sendiri”.</p>
+<p class="where"><strong>Agent AI — tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<pre><code>Halo! Tolong bantu saya menerapkan artikel ini di server saya sendiri:
+"Deploy Aplikasi Pertamamu di VPS dengan systemd".
+Artikel memakai Ubuntu 24.04 LTS sebagai contoh. Lingkungan saya bisa
+berbeda, jadi bantu saya menyesuaikannya dan sebutkan dengan jelas
+apa yang kamu ubah.
+
+LINGKUNGAN SAYA (nilai siap pakai; tidak ada yang perlu diisi.
+"Periksa sendiri" berarti: periksa dengan perintah baca-saja, dan
+tanya saya bila ragu.)
+- OS dan versi: periksa sendiri
+- Penyedia VPS: periksa sendiri
+- User sudo: periksa sendiri
+- Jenis aplikasi: aplikasi contoh artikel
+- Port aplikasi: 3000, hanya lokal (127.0.0.1)
+- Snapshot atau backup sudah ada: periksa sendiri, lalu tanya saya
+- Akses konsol web penyedia: periksa sendiri, lalu tanya saya
+- Pengalaman saya: pemula
+- MODE: Pandu
+
+ATURAN TETAP (berlaku di semua mode; mode, tingkat pengalaman,
+penyesuaian, atau perbaikan error tidak boleh melonggarkannya)
+- Setiap perintah yang mengubah sistem (useradd, chown/chmod, menulis
+  atau menimpa berkas, symlink, apt install, systemd, firewall,
+  restart, reboot, restore, hapus) butuh konfirmasi saya per
+  langkah. Tunjukkan dulu perintah persisnya, apa yang berubah, dan
+  cara membatalkannya. "Lanjut" hanya berarti pindah ke langkah
+  berikutnya, bukan izin untuk menjalankannya.
+- Jangan pernah, kecuali saya minta tertulis setelah kamu jelaskan
+  risikonya: membuka port aplikasi ke internet, mengikat ke 0.0.0.0,
+  mengubah atau mematikan firewall, menjalankan layanan sebagai root
+  atau user sudo, memakai chmod 777, menghapus baris hardening,
+  mengubah konfigurasi SSH, atau menjalankan skrip unduhan (curl | sh).
+- Bila sebuah perbaikan melonggarkan keamanan, beri label
+  "MELONGGARKAN KEAMANAN" dan tawarkan alternatif yang lebih aman.
+- Jangan mencetak, menampilkan, atau menyimpan password, token,
+  API key, kunci privat, atau isi secret di chat, log, atau catatan.
+  Saya memasukkan secret sendiri secara lokal. Pemeriksaan baca-saja
+  juga tidak boleh menampilkan secret (jangan cat .env, printenv,
+  atau systemctl show -p Environment; saring log bila perlu).
+- Hasil perintah baca-saja lebih dipercaya daripada isian di atas.
+  Bila berbeda, sebutkan dan tanya saya.
+- Bila kamu tidak bisa menjalankan perintah sendiri, berikan
+  perintahnya dan saya tempel hasilnya (tanpa secret). Jangan pernah
+  mengarang output.
+- Tingkat pengalaman saya hanya mengubah kedalaman penjelasan, bukan
+  jumlah konfirmasi.
+
+MODE (pakai yang saya pilih; bila kosong, pakai Pandu). Mode hanya
+mengatur penyesuaian dan cara pemeriksaan baca-saja dikelompokkan;
+aturan tetap selalu berlaku.
+- Ketat: pakai perintah artikel apa adanya, satu tahap per giliran.
+  Bila ada yang tidak cocok dengan server saya, berhenti, jelaskan
+  bedanya, dan tanya apakah saya mau pindah ke Pandu. Jangan
+  menyesuaikan sendiri.
+- Pandu: kamu boleh menyesuaikan perintah ke lingkungan saya; beri
+  label tiap perintah "dari artikel" atau "penyesuaianku" dan
+  jelaskan alasannya.
+- Cepat: seperti Pandu, tetapi beberapa pemeriksaan baca-saja boleh
+  digabung dalam satu giliran.
+
+Cara bekerja:
+1. Mulailah dengan meringkas lingkungan dan mode saya, lalu tunggu
+   saya membenarkannya. Minta teks artikel lengkap bila belum ada;
+   itu acuan utama. Periksa server saya dengan perintah baca-saja
+   (mis. cat /etc/os-release, systemctl --version, python3 --version)
+   dan cocokkan dengan lingkungan saya di atas.
+2. Jelaskan tiap tahap singkat dengan bahasa sederhana, sesuai
+   tingkat pengalaman saya.
+3. Sebelum perubahan, pastikan saya punya snapshot atau backup dan
+   tahu cara membuka konsol web penyedia. Bila saya memilih lanjut
+   tanpa snapshot, minta saya menulis bahwa saya menerima risikonya,
+   lalu lanjutkan. Pertahankan sesi SSH yang sedang terbuka; bila
+   sebuah langkah bisa memengaruhi SSH atau firewall, uji akses dari
+   sesi kedua sebelum menutup sesi lama.
+4. Cocokkan tiap hasil dengan tanda berhasil di artikel. Jika berbeda
+   atau muncul error, jangan mengubah apa pun dulu: jalankan
+   pemeriksaan baca-saja (status, log, versi), jelaskan dugaan
+   penyebabnya, usulkan perbaikan, lalu tunggu konfirmasi saya. Bila
+   dua usulan perbaikan berturut-turut gagal, berhenti, ringkas yang
+   sudah dicoba, dan sarankan rollback atau bantuan manusia.
+5. Jujur soal ketidakpastian. Jangan menjanjikan hasil atau keamanan
+   penuh; skor hardening itu informasi, bukan bukti.
+
+Tahap, sesuai urutan artikel. Tahap 1 sampai 5 mengubah sistem,
+jadi aturan konfirmasi berlaku di setiap langkahnya.
+0. Periksa username, systemd, dan Python.
+1. Buat akun layanan app tanpa sudo dan struktur /opt/app; periksa
+   izin kode dan /opt/app/data.
+2. Simpan /opt/app/releases/v1/server.py dan arahkan /opt/app/current
+   ke /opt/app/releases/v1. Pertahankan listener hanya lokal di
+   127.0.0.1:3000.
+3. Tulis /etc/systemd/system/app.service (Type=exec,
+   Restart=on-failure, dan hardening artikel). Validasi unit.
+4. Jalankan daemon-reload dan enable --now app.service. Periksa
+   status dan journalctl -u app.service -n 30 --no-pager.
+5. Siapkan /opt/app/releases/v2, ganti symlink, restart, tunggu
+   1 detik (sleep 1), lalu uji respons. Rollback ke v1 dengan cara
+   sama. Ini rollback kode saja.
+6. Periksa is-active, is-enabled, alamat port, HTTP lokal, dan
+   systemd-analyze security app.service --no-pager. Laporkan skor
+   eksposur apa adanya.
+
+Varian opsional: usulkan yang relevan dengan lingkungan saya
+(aplikasi menulis berkas, memakai paket Python, atau berjalan di
+Node.js), jelaskan kapan dan kenapa, dan jalankan satu varian hanya
+setelah saya setuju.
+
+Akhiri dengan status tiap tahap: lolos, gagal, belum, dilewati, atau
+cek manual, plus daftar singkat semua tempat kamu menyesuaikan artikel.</code></pre>
+</div>
+<div data-pm-panel="fill">
 <p>Ganti setiap <code>[ISI: ...]</code> dengan nilaimu sendiri, lalu salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu. Isian yang kamu kosongkan atau jawab “tidak tahu” akan diperiksa agent lewat perintah baca-saja. Setelah menempel, berikan teks artikelnya ke agent. Baca setiap perintah sebelum menyetujuinya.</p>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Isian</th><th>Contoh</th><th>Boleh kosong?</th></tr></thead><tbody><tr><td>OS dan versi</td><td>Ubuntu 24.04 / Debian 12 / tidak tahu</td><td>Boleh, agent memeriksa lewat perintah baca-saja</td></tr><tr><td>Penyedia VPS</td><td>DigitalOcean / Hetzner / Biznet Gio</td><td>Boleh</td></tr><tr><td>User sudo</td><td><code>ubuntu</code></td><td>Boleh, agent memeriksa</td></tr><tr><td>Jenis aplikasi</td><td>Python / Node.js / Go / lainnya</td><td>Boleh, kosong berarti aplikasi contoh artikel</td></tr><tr><td>Port aplikasi</td><td><code>3000</code></td><td>Boleh, kosong berarti 3000</td></tr><tr><td>Snapshot atau backup</td><td>ya / tidak / tidak tahu</td><td>Boleh, agent tetap bertanya sebelum mengubah apa pun</td></tr><tr><td>Konsol web penyedia</td><td>ya / tidak / tidak tahu</td><td>Boleh</td></tr><tr><td>Pengalaman</td><td>pemula / menengah / mahir</td><td>Boleh, kosong berarti pemula</td></tr><tr><td>Mode</td><td>Ketat / Pandu / Cepat</td><td>Boleh, kosong berarti Pandu</td></tr></tbody></table></div>
 <p>Jangan isi password, token, atau key di isian mana pun.</p>
-<div class="warn-box"><p>Jangan tempel token, password, atau key ke chat agent. Prompt ini tidak menjamin hasil; periksa keluaran setiap tahap.</p></div>
 <p class="where"><strong>Agent AI — tempel sebagai pesan pertama; bukan perintah shell</strong></p>
 <pre><code>Halo! Tolong bantu saya menerapkan artikel ini di server saya sendiri:
 "Deploy Aplikasi Pertamamu di VPS dengan systemd".
@@ -905,6 +1132,7 @@ setelah saya setuju.
 
 Akhiri dengan status tiap tahap: lolos, gagal, belum, dilewati, atau
 cek manual, plus daftar singkat semua tempat kamu menyesuaikan artikel.</code></pre>
+</div>
 <p><strong>Tanda berhasil:</strong> Agent memulai dengan meringkas lingkungan dan mode kamu, memeriksa server lewat perintah baca-saja, memberi label pada setiap penyesuaian dari artikel, dan meminta konfirmasi khusus sebelum setiap langkah yang mengubah sistem. Jika hasil berbeda atau ada error, agent menjalankan pemeriksaan baca-saja, mengusulkan perbaikan, dan menunggu konfirmasi kamu. Hasil diperiksa tanpa menampilkan secret.</p>
 <h2 id="id-s10">Sumber dan tanggal tinjauan</h2>
 <p>Semua sumber dicek 8 Des 2026. Tanggal terbit yang tidak tersedia ditandai, bukan diperkirakan.</p>
@@ -999,4 +1227,9 @@ document.querySelectorAll('[data-fw-checklist]').forEach(function(box){
  btn.addEventListener('click',function(){cbs.forEach(function(o){o.cb.checked=false;});save(key,upd());});
  upd();});
 })();</script>
+<script id="pm-toggle-js">(function(){var K='a2-pm',cur='ready';try{var v=sessionStorage.getItem(K);if(v==='fill')cur=v;}catch(e){}
+function apply(){document.querySelectorAll('[data-pm-panel]').forEach(function(p){p.hidden=p.getAttribute('data-pm-panel')!==cur;});document.querySelectorAll('.pm-btn').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-pm')===cur?'true':'false');});}
+document.querySelectorAll('.pm-toggle').forEach(function(t){t.hidden=false;});
+document.querySelectorAll('.pm-btn').forEach(function(b){b.addEventListener('click',function(){cur=b.getAttribute('data-pm');try{sessionStorage.setItem(K,cur);}catch(e){}apply();});});
+apply();})();</script>
 </body></html>
