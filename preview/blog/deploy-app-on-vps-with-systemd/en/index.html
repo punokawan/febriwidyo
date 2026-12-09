@@ -387,68 +387,114 @@ sleep 1
 curl -fsS http://127.0.0.1:3000</code></pre>
 <p><strong>Success check:</strong> Expect <code>{"status":"ok","version":"node-v1"}</code>. The process runs as the <code>app</code> user from <code>/usr/bin/node</code>. To return to the Python example, set <code>ExecStart=</code> back to <code>/usr/bin/python3 /opt/app/current/server.py</code> and point <code>/opt/app/current</code> at <code>/opt/app/releases/v1</code>.</p>
 <h2 id="en-agent">Apply it with your AI agent</h2>
-<p>Copy the prompt below as the first message to your chosen agent. Fill in the article’s non-secret placeholders yourself, then provide the article text. Read every command before approving it.</p>
+<p>Copy the prompt below as the first message to your chosen agent. Replace the sample values in “My environment” with your own, pick a mode, then provide the article text. Anything you leave blank, the agent checks with read-only commands. Read every command before approving it.</p>
 <div class="warn-box"><p>Do not paste tokens, passwords, or keys into the agent chat. This prompt does not guarantee results; check each stage’s output.</p></div>
 <p class="where"><strong>AI agent — paste as the first message; not a shell command</strong></p>
-<pre><code>Help me apply this article on Ubuntu 24.04 LTS:
+<pre><code>Hi! Please help me apply this article on my own server:
 "Deploy Your First App on a VPS with systemd".
-I fill in only the non-secret placeholders already in the article.
-Do not add placeholders or guess my personal values.
+The article uses Ubuntu 24.04 LTS as its example. My setup may differ,
+so help me adapt it, and be clear about what you changed.
 
-Working rules:
-1. Ask for the full article if it is unavailable. Use only its
-   exact code, paths, filenames, and options. Do not add commands
-   or guess missing configuration.
-2. Work on one stage per turn. Show commands without secrets,
-   explain them briefly, and wait for my reply "continue".
-3. Request explicit confirmation before systemd or firewall
-   changes, permissions, overwrites, deletions, restarts, reboots,
-   or restores. Earlier approval does not authorize a new risk.
-4. Before changes, confirm a suitable snapshot or backup exists
-   and I have checked recovery-console access. Keep the old SSH
-   session open and test access from a second session.
-   Stop if prerequisites are missing. Do not invent snapshot
-   commands or SSH changes that are absent from the article.
-5. Never print, display, or store passwords, tokens, API keys,
-   private keys, or secret contents in chat, logs, notes, or files
-   you create. I enter and copy secrets locally myself without
-   the agent seeing or recording their values. Never ask me to
-   paste secrets in chat.
-6. Compare each result with the success check. If it differs,
-   an error occurs, or you are unsure, stop and ask me.
-   Do not attempt fixes yourself. Keep secret values out of reports.
-7. The article's commands were tested on one real Ubuntu 24.04.4
-   VPS on 8 Dec 2026, including the optional variants (ReadWritePaths=,
-   Python virtualenv, Node.js 18.19.1). Other distros or versions
-   were not tested. Inspect the server first. Do not promise results
-   or complete security.
+MY ENVIRONMENT (sample values: replace them with mine; leave blank
+if unsure and check with read-only commands, asking me when in doubt)
+- OS and version: Ubuntu 24.04 LTS
+- VPS provider: (for example DigitalOcean, Hetzner, Biznet Gio)
+- Sudo user: ubuntu
+- App type: Python http.server example (or Python with venv,
+  Node.js, other)
+- App port: 3000, local only (127.0.0.1)
+- Snapshot or backup exists: yes / no / not sure
+- Provider web console access: yes / no / not sure
+- My experience: beginner / intermediate / advanced
+- MODE: Guided
 
-Follow the article's H2 order without additional commands:
-0. Check username, systemd, and Python using the A1 setup.
-1. Create the non-sudo app service account and /opt/app layout
-   exactly as documented; check code and /opt/app/data permissions.
-2. Save /opt/app/releases/v1/server.py exactly as in the article.
-   Point /opt/app/current to /opt/app/releases/v1.
-   Keep the listener on local-only 127.0.0.1:3000.
-3. Write /etc/systemd/system/app.service with Type=exec,
-   Restart=on-failure and the documented hardening. Validate it.
-4. After approval, use daemon-reload and enable --now for
-   app.service as documented. Check status and
+FIXED RULES (apply in every mode; no mode, experience level,
+adaptation, or error fix can relax them)
+- Every system-changing command (useradd, chown/chmod, writing or
+  overwriting files, symlinks, apt install, systemd, firewall,
+  restarts, reboots, restores, deletions) needs my confirmation per
+  step. Show the exact command, what it changes, and how to undo it.
+  "Continue" only means move to the next step, not permission to run it.
+- Never, unless I ask in writing after you explain the risk: expose
+  the app port to the internet, bind to 0.0.0.0, change or disable
+  the firewall, run the service as root or the sudo user, use
+  chmod 777, remove hardening lines, change SSH config, or run
+  downloaded scripts (curl | sh).
+- If a fix weakens security, label it "WEAKENS SECURITY" and offer a
+  safer alternative.
+- Never print, display, or store passwords, tokens, API keys,
+  private keys, or secret contents in chat, logs, or notes. I enter
+  secrets locally myself. Read-only checks must not display secrets
+  either (no cat .env, printenv, or systemctl show -p Environment;
+  filter logs if needed).
+- Read-only results outrank the values above. If they differ, say so
+  and ask me.
+- If you cannot run commands yourself, give me the commands and I
+  will paste the output (without secrets). Never invent output.
+- My experience level changes how much you explain, not how many
+  confirmations you ask for.
+
+MODES (use the one I chose; if blank, use Guided). Modes only control
+adaptation and how read-only checks are grouped; the fixed rules
+always apply.
+- Strict: use the article's commands as written, one stage per turn.
+  If something does not fit my server, stop, explain the difference,
+  and ask whether I want to switch to Guided. Do not adapt on your own.
+- Guided: you may adapt commands to my environment; label each one
+  "from the article" or "my adaptation" and explain why.
+- Fast: like Guided, but you may group several read-only checks in
+  one turn.
+
+How to work:
+1. Start by summarizing my environment and mode, then wait for me to
+   confirm. Ask for the full article if you do not have it; it is the
+   main reference. Check my server with read-only commands (for
+   example cat /etc/os-release, systemctl --version, python3
+   --version) and compare with my environment above.
+2. Explain each stage briefly in plain language, matched to my
+   experience level.
+3. Before changes, check that I have a snapshot or backup, and that
+   I know how to reach my provider's web console. If I choose to
+   continue without a snapshot, ask me to write that I accept the
+   risk, then continue. Keep the current SSH session open; if a step
+   could affect SSH or the firewall, test access from a second
+   session before closing the old one.
+4. Compare each result with the article's success check. If it
+   differs or an error appears, do not change anything yet: run
+   read-only checks (status, logs, versions), explain the likely
+   cause, propose a fix, and wait for my confirmation. If two fixes
+   in a row fail, stop, summarize what was tried, and suggest a
+   rollback or human help.
+5. Be honest about uncertainty. Do not promise results or complete
+   security; the hardening score is information, not proof.
+
+Stages, in the article's order. Stages 1 to 5 change the system, so
+the confirmation rule applies at every step.
+0. Check username, systemd, and Python.
+1. Create the non-sudo app service account and the /opt/app layout;
+   check permissions on the code and on /opt/app/data.
+2. Save /opt/app/releases/v1/server.py and point /opt/app/current
+   to /opt/app/releases/v1. Keep the listener local-only on
+   127.0.0.1:3000.
+3. Write /etc/systemd/system/app.service (Type=exec,
+   Restart=on-failure, and the article's hardening). Validate it.
+4. Run daemon-reload and enable --now app.service. Check status and
    journalctl -u app.service -n 30 --no-pager.
-5. Prepare /opt/app/releases/v2, switch the link as documented,
-   restart app.service after confirmation, wait 1 second as in the
-   article (sleep 1), and test its response. Confirm again before
-   rollback to /opt/app/releases/v1, restart, wait 1 second again,
-   and check the response. This rolls back code only.
+5. Prepare /opt/app/releases/v2, switch the link, restart, wait
+   1 second (sleep 1), and test the response. Roll back to v1 the
+   same way. This rolls back code only.
 6. Check is-active, is-enabled, the listener, local HTTP, and
-   systemd-analyze security app.service --no-pager as documented.
-   Report the exposure score as it is; it is not proof of security.
-   Do not expose port 3000 or add new configuration.
+   systemd-analyze security app.service --no-pager. Report the
+   exposure score as it is.
 
-Do not run the optional variants unless I ask for one by name.
+Optional variants: suggest the ones relevant to my environment (the
+app writes files, uses Python packages, or runs on Node.js), explain
+when and why, and run one only after I agree.
 
-Finish with each stage marked passed, pending, or manual check.</code></pre>
-<p><strong>Success check:</strong> The agent follows the article order, waits for “continue”, and requests specific confirmation before risky steps. Results are checked without exposing secrets. If a result differs or an error occurs, the agent stops and asks.</p>
+Finish with each stage marked passed, failed, pending, skipped, or
+manual check, plus a short list of every place where you adapted
+the article.</code></pre>
+<p><strong>Success check:</strong> The agent starts by summarizing your environment and mode, checks the server with read-only commands, labels any adaptation of the article, and asks for specific confirmation before every system-changing step. If a result differs or an error occurs, it runs read-only checks, proposes a fix, and waits for your confirmation. Results are checked without exposing secrets.</p>
 <h2 id="en-s10">Sources and review date</h2>
 <p>All sources were checked on 8 Dec 2026. Missing publication dates are marked rather than inferred.</p>
 <ul><li><a href="https://www.freedesktop.org/software/systemd/man/255/systemd.service.html" rel="noopener">S1</a> freedesktop.org — <code>systemd.service(5)</code> (version 255, matching Ubuntu 24.04) — Published/updated: systemd 255 release documentation (no page edit date stated). Checked: 8 Dec 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html" rel="noopener">S2</a> freedesktop.org — <code>systemd.service(5)</code> (latest: systemd 262) — Published/updated: Latest documentation (systemd 262; no date stated). Checked: 8 Dec 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/255/systemd.exec.html" rel="noopener">S3</a> freedesktop.org — <code>systemd.exec(5)</code> (version 255) — Published/updated: systemd 255 release documentation (no date stated). Checked: 8 Dec 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html" rel="noopener">S4</a> freedesktop.org — <code>systemd.exec(5)</code> (latest: systemd 262) — Published/updated: Latest documentation (systemd 262; no date stated). Checked: 8 Dec 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html" rel="noopener">S5</a> freedesktop.org — <code>systemd.unit(5)</code> — Published/updated: Latest documentation (systemd 262; no date stated). Checked: 8 Dec 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemctl.html" rel="noopener">S6</a> freedesktop.org — <code>systemctl(1)</code> — Published/updated: Latest documentation (systemd 262; no date stated). Checked: 8 Dec 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/journalctl.html" rel="noopener">S7</a> freedesktop.org — <code>journalctl(1)</code> — Published/updated: Latest documentation (systemd 262; no date stated). Checked: 8 Dec 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/255/systemd-analyze.html" rel="noopener">S8</a> freedesktop.org — <code>systemd-analyze(1)</code> (version 255) — Published/updated: systemd 255 release documentation (no date stated). Checked: 8 Dec 2026.</li><li><a href="https://discourse.ubuntu.com/t/ubuntu-24-04-lts-noble-numbat-release-notes/39890" rel="noopener">S9</a> Ubuntu Discourse (official Canonical) — Ubuntu 24.04 LTS (Noble Numbat) Release Notes — Published/updated: 11 Apr 2024. Checked: 8 Dec 2026.</li><li><a href="https://documentation.ubuntu.com/server/how-to/security/user-management/" rel="noopener">S11</a> Ubuntu Server Documentation — User management — Published/updated: No edit date stated (copyright 2026). Checked: 8 Dec 2026.</li><li><a href="https://documentation.ubuntu.com/server/explanation/security/security_suggestions/" rel="noopener">S12</a> Ubuntu Server Documentation — Security suggestions — Published/updated: No edit date stated (copyright 2026). Checked: 8 Dec 2026.</li><li><a href="https://man7.org/linux/man-pages/man8/useradd.8.html" rel="noopener">S13</a> Linux man-pages (<code>man7.org</code>) — <code>useradd(8)</code> — Published/updated: shadow-utils 4.19.0 (4 Aug 2026; HTML rendering 9 Sep 2026). Checked: 8 Dec 2026.</li><li><a href="https://man7.org/linux/man-pages/man8/ss.8.html" rel="noopener">S14</a> Linux man-pages (<code>man7.org</code>) — <code>ss(8)</code> — Published/updated: no man-page date stated (HTML rendering 9 Sep 2026). Checked: 8 Dec 2026.</li><li><a href="https://docs.python.org/3/library/http.server.html" rel="noopener">S15</a> Python 3 Official Documentation — <code>http.server</code> — Published/updated: active Python 3 documentation (last updated 8 Dec 2026). Checked: 8 Dec 2026.</li><li><a href="https://nodejs.org/api/http.html" rel="noopener">S16</a> Node.js Official Documentation — <code>http</code> module — Published/updated: Active documentation (no edit date stated). Checked: 8 Dec 2026.</li><li><a href="https://github.com/nodejs/Release/blob/main/schedule.json" rel="noopener">S18</a> Node.js Release Working Group — release schedule (<code>schedule.json</code>, Node.js 18 end-of-life 2025-04-30) — Published/updated: no page date stated. Checked: 8 Dec 2026.</li><li><a href="https://docs.python.org/3/library/venv.html" rel="noopener">S19</a> Python 3 Official Documentation — <code>venv</code> — Published/updated: active Python 3 documentation (last updated 8 Dec 2026). Checked: 8 Dec 2026.</li></ul>
@@ -740,68 +786,120 @@ sleep 1
 curl -fsS http://127.0.0.1:3000</code></pre>
 <p><strong>Tanda berhasil:</strong> Hasilnya <code>{"status":"ok","version":"node-v1"}</code>. Proses berjalan sebagai user <code>app</code> dari <code>/usr/bin/node</code>. Untuk kembali ke contoh Python, kembalikan <code>ExecStart=</code> ke <code>/usr/bin/python3 /opt/app/current/server.py</code> dan arahkan <code>/opt/app/current</code> ke <code>/opt/app/releases/v1</code>.</p>
 <h2 id="id-agent">Terapkan lewat agent-mu</h2>
-<p>Salin prompt berikut sebagai pesan pertama ke agent pilihanmu. Isi sendiri placeholder non-rahasia dari artikel, lalu sediakan teks artikelnya. Baca setiap perintah sebelum menyetujuinya.</p>
+<p>Salin prompt berikut sebagai pesan pertama ke agent pilihanmu. Ganti nilai contoh di “Lingkungan saya” dengan milikmu, pilih mode, lalu sediakan teks artikelnya. Isian yang kamu kosongkan akan diperiksa agent lewat perintah baca-saja. Baca setiap perintah sebelum menyetujuinya.</p>
 <div class="warn-box"><p>Jangan tempel token, password, atau key ke chat agent. Prompt ini tidak menjamin hasil; periksa keluaran setiap tahap.</p></div>
 <p class="where"><strong>Agent AI — tempel sebagai pesan pertama; bukan perintah shell</strong></p>
-<pre><code>Bantu saya menerapkan artikel berikut di Ubuntu 24.04 LTS:
+<pre><code>Halo! Tolong bantu saya menerapkan artikel ini di server saya sendiri:
 "Deploy Aplikasi Pertamamu di VPS dengan systemd".
-Saya mengisi sendiri placeholder non-rahasia yang ada di artikel.
-Jangan menambahkan placeholder atau menebak nilai pribadi saya.
+Artikel memakai Ubuntu 24.04 LTS sebagai contoh. Lingkungan saya bisa
+berbeda, jadi bantu saya menyesuaikannya dan sebutkan dengan jelas
+apa yang kamu ubah.
 
-Aturan kerja:
-1. Minta teks artikel lengkap jika belum tersedia. Gunakan hanya
-   kode, jalur, nama berkas, dan opsi persis dari artikel itu.
-   Jangan menambah perintah atau menebak konfigurasi yang hilang.
-2. Kerjakan satu tahap per giliran. Tunjukkan perintah tanpa
-   rahasia, jelaskan singkat, lalu tunggu saya menjawab "lanjut".
-3. Minta konfirmasi eksplisit sebelum mengubah systemd, firewall,
-   izin berkas, menimpa, menghapus, restart, reboot, atau restore.
-   Persetujuan tahap sebelumnya tidak berlaku untuk risiko baru.
-4. Sebelum perubahan, pastikan snapshot atau backup yang sesuai
-   tersedia dan akses konsol pemulihan sudah saya periksa.
-   Pertahankan sesi SSH lama; uji akses melalui sesi kedua.
-   Jika prasyarat belum siap, berhenti. Jangan membuat perintah
-   snapshot atau perubahan SSH yang tidak ada di artikel.
-5. Jangan mencetak, menampilkan, atau menyimpan password, token,
-   API key, kunci privat, atau isi secret di chat, log, catatan,
-   maupun berkas buatanmu. Saya mengisi dan menyalin secret
-   sendiri secara lokal tanpa agent melihat atau merekam nilainya.
-   Jangan meminta saya menempelkan rahasia ke chat.
-6. Cocokkan tiap hasil dengan tanda berhasil. Jika berbeda,
-   ada error, atau ragu, berhenti dan tanya saya. Jangan mencoba
-   perbaikan sendiri. Laporan tidak boleh memuat nilai rahasia.
-7. Perintah artikel ini diuji di satu VPS Ubuntu 24.04.4 sungguhan
-   pada 8 Des 2026, termasuk varian opsional (ReadWritePaths=,
-   Python virtualenv, Node.js 18.19.1). Distro atau versi lain belum
-   diuji. Periksa kondisi server terlebih dahulu. Jangan menjanjikan
-   hasil atau keamanan penuh.
+LINGKUNGAN SAYA (nilai contoh: ganti dengan milik saya; kosongkan
+bila tidak tahu, periksa dengan perintah baca-saja, dan tanya saya
+bila ragu)
+- OS dan versi: Ubuntu 24.04 LTS
+- Penyedia VPS: (mis. DigitalOcean, Hetzner, Biznet Gio)
+- User sudo: ubuntu
+- Jenis aplikasi: contoh Python http.server (atau Python dengan venv,
+  Node.js, lainnya)
+- Port aplikasi: 3000, hanya lokal (127.0.0.1)
+- Snapshot atau backup sudah ada: ya / tidak / tidak tahu
+- Akses konsol web penyedia: ya / tidak / tidak tahu
+- Pengalaman saya: pemula / menengah / mahir
+- MODE: Pandu
 
-Urutan sesuai H2 artikel, tanpa perintah baru:
-0. Periksa akun username, versi systemd, dan Python dari A1.
-1. Buat akun layanan app tanpa sudo dan struktur /opt/app sesuai
-   artikel; periksa izin kode serta /opt/app/data.
-2. Simpan /opt/app/releases/v1/server.py persis dari artikel.
-   Arahkan /opt/app/current ke /opt/app/releases/v1.
-   Pertahankan listener 127.0.0.1:3000 hanya lokal.
-3. Tulis /etc/systemd/system/app.service dengan Type=exec,
-   Restart=on-failure dan hardening artikel. Validasi unit.
-4. Setelah izin saya, jalankan daemon-reload dan enable --now
-   untuk app.service sesuai blok artikel. Periksa status dan
-   journalctl -u app.service -n 30 --no-pager.
-5. Siapkan /opt/app/releases/v2; ganti symlink sesuai artikel,
-   restart app.service setelah konfirmasi, tunggu 1 detik seperti di
-   artikel (sleep 1), lalu uji respons. Uji rollback ke
-   /opt/app/releases/v1 dengan konfirmasi baru, restart, tunggu 1
-   detik lagi, dan periksa respons. Ini rollback kode saja.
+ATURAN TETAP (berlaku di semua mode; mode, tingkat pengalaman,
+penyesuaian, atau perbaikan error tidak boleh melonggarkannya)
+- Setiap perintah yang mengubah sistem (useradd, chown/chmod, menulis
+  atau menimpa berkas, symlink, apt install, systemd, firewall,
+  restart, reboot, restore, hapus) butuh konfirmasi saya per
+  langkah. Tunjukkan dulu perintah persisnya, apa yang berubah, dan
+  cara membatalkannya. "Lanjut" hanya berarti pindah ke langkah
+  berikutnya, bukan izin untuk menjalankannya.
+- Jangan pernah, kecuali saya minta tertulis setelah kamu jelaskan
+  risikonya: membuka port aplikasi ke internet, mengikat ke 0.0.0.0,
+  mengubah atau mematikan firewall, menjalankan layanan sebagai root
+  atau user sudo, memakai chmod 777, menghapus baris hardening,
+  mengubah konfigurasi SSH, atau menjalankan skrip unduhan (curl | sh).
+- Bila sebuah perbaikan melonggarkan keamanan, beri label
+  "MELONGGARKAN KEAMANAN" dan tawarkan alternatif yang lebih aman.
+- Jangan mencetak, menampilkan, atau menyimpan password, token,
+  API key, kunci privat, atau isi secret di chat, log, atau catatan.
+  Saya memasukkan secret sendiri secara lokal. Pemeriksaan baca-saja
+  juga tidak boleh menampilkan secret (jangan cat .env, printenv,
+  atau systemctl show -p Environment; saring log bila perlu).
+- Hasil perintah baca-saja lebih dipercaya daripada isian di atas.
+  Bila berbeda, sebutkan dan tanya saya.
+- Bila kamu tidak bisa menjalankan perintah sendiri, berikan
+  perintahnya dan saya tempel hasilnya (tanpa secret). Jangan pernah
+  mengarang output.
+- Tingkat pengalaman saya hanya mengubah kedalaman penjelasan, bukan
+  jumlah konfirmasi.
+
+MODE (pakai yang saya pilih; bila kosong, pakai Pandu). Mode hanya
+mengatur penyesuaian dan cara pemeriksaan baca-saja dikelompokkan;
+aturan tetap selalu berlaku.
+- Ketat: pakai perintah artikel apa adanya, satu tahap per giliran.
+  Bila ada yang tidak cocok dengan server saya, berhenti, jelaskan
+  bedanya, dan tanya apakah saya mau pindah ke Pandu. Jangan
+  menyesuaikan sendiri.
+- Pandu: kamu boleh menyesuaikan perintah ke lingkungan saya; beri
+  label tiap perintah "dari artikel" atau "penyesuaianku" dan
+  jelaskan alasannya.
+- Cepat: seperti Pandu, tetapi beberapa pemeriksaan baca-saja boleh
+  digabung dalam satu giliran.
+
+Cara bekerja:
+1. Mulailah dengan meringkas lingkungan dan mode saya, lalu tunggu
+   saya membenarkannya. Minta teks artikel lengkap bila belum ada;
+   itu acuan utama. Periksa server saya dengan perintah baca-saja
+   (mis. cat /etc/os-release, systemctl --version, python3 --version)
+   dan cocokkan dengan lingkungan saya di atas.
+2. Jelaskan tiap tahap singkat dengan bahasa sederhana, sesuai
+   tingkat pengalaman saya.
+3. Sebelum perubahan, pastikan saya punya snapshot atau backup dan
+   tahu cara membuka konsol web penyedia. Bila saya memilih lanjut
+   tanpa snapshot, minta saya menulis bahwa saya menerima risikonya,
+   lalu lanjutkan. Pertahankan sesi SSH yang sedang terbuka; bila
+   sebuah langkah bisa memengaruhi SSH atau firewall, uji akses dari
+   sesi kedua sebelum menutup sesi lama.
+4. Cocokkan tiap hasil dengan tanda berhasil di artikel. Jika berbeda
+   atau muncul error, jangan mengubah apa pun dulu: jalankan
+   pemeriksaan baca-saja (status, log, versi), jelaskan dugaan
+   penyebabnya, usulkan perbaikan, lalu tunggu konfirmasi saya. Bila
+   dua usulan perbaikan berturut-turut gagal, berhenti, ringkas yang
+   sudah dicoba, dan sarankan rollback atau bantuan manusia.
+5. Jujur soal ketidakpastian. Jangan menjanjikan hasil atau keamanan
+   penuh; skor hardening itu informasi, bukan bukti.
+
+Tahap, sesuai urutan artikel. Tahap 1 sampai 5 mengubah sistem,
+jadi aturan konfirmasi berlaku di setiap langkahnya.
+0. Periksa username, systemd, dan Python.
+1. Buat akun layanan app tanpa sudo dan struktur /opt/app; periksa
+   izin kode dan /opt/app/data.
+2. Simpan /opt/app/releases/v1/server.py dan arahkan /opt/app/current
+   ke /opt/app/releases/v1. Pertahankan listener hanya lokal di
+   127.0.0.1:3000.
+3. Tulis /etc/systemd/system/app.service (Type=exec,
+   Restart=on-failure, dan hardening artikel). Validasi unit.
+4. Jalankan daemon-reload dan enable --now app.service. Periksa
+   status dan journalctl -u app.service -n 30 --no-pager.
+5. Siapkan /opt/app/releases/v2, ganti symlink, restart, tunggu
+   1 detik (sleep 1), lalu uji respons. Rollback ke v1 dengan cara
+   sama. Ini rollback kode saja.
 6. Periksa is-active, is-enabled, alamat port, HTTP lokal, dan
-   systemd-analyze security app.service --no-pager sesuai artikel.
-   Laporkan skor eksposur apa adanya; skor itu bukan bukti keamanan.
-   Jangan membuka port 3000 atau menambahkan konfigurasi baru.
+   systemd-analyze security app.service --no-pager. Laporkan skor
+   eksposur apa adanya.
 
-Jangan jalankan varian opsional kecuali saya memintanya dengan menyebut namanya.
+Varian opsional: usulkan yang relevan dengan lingkungan saya
+(aplikasi menulis berkas, memakai paket Python, atau berjalan di
+Node.js), jelaskan kapan dan kenapa, dan jalankan satu varian hanya
+setelah saya setuju.
 
-Akhiri dengan status setiap tahap: lolos, belum, atau cek manual.</code></pre>
-<p><strong>Tanda berhasil:</strong> Agent mengikuti urutan artikel, menunggu “lanjut”, dan meminta konfirmasi khusus sebelum langkah berisiko. Hasil diperiksa tanpa menampilkan secret. Jika hasil berbeda atau ada error, agent berhenti dan bertanya.</p>
+Akhiri dengan status tiap tahap: lolos, gagal, belum, dilewati, atau
+cek manual, plus daftar singkat semua tempat kamu menyesuaikan artikel.</code></pre>
+<p><strong>Tanda berhasil:</strong> Agent memulai dengan meringkas lingkungan dan mode kamu, memeriksa server lewat perintah baca-saja, memberi label pada setiap penyesuaian dari artikel, dan meminta konfirmasi khusus sebelum setiap langkah yang mengubah sistem. Jika hasil berbeda atau ada error, agent menjalankan pemeriksaan baca-saja, mengusulkan perbaikan, dan menunggu konfirmasi kamu. Hasil diperiksa tanpa menampilkan secret.</p>
 <h2 id="id-s10">Sumber dan tanggal tinjauan</h2>
 <p>Semua sumber dicek 8 Des 2026. Tanggal terbit yang tidak tersedia ditandai, bukan diperkirakan.</p>
 <ul><li><a href="https://www.freedesktop.org/software/systemd/man/255/systemd.service.html" rel="noopener">S1</a> freedesktop.org — <code>systemd.service(5)</code> (versi 255, cocok Ubuntu 24.04) — Terbit/pembaruan: Versi rilis systemd 255 (tidak mencantumkan tanggal edit di halaman). Dicek: 8 Des 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html" rel="noopener">S2</a> freedesktop.org — <code>systemd.service(5)</code> (latest: systemd 262) — Terbit/pembaruan: Versi dokumentasi terbaru (systemd 262; tanpa tanggal di halaman). Dicek: 8 Des 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/255/systemd.exec.html" rel="noopener">S3</a> freedesktop.org — <code>systemd.exec(5)</code> (versi 255) — Terbit/pembaruan: Versi rilis systemd 255 (tanpa tanggal di halaman). Dicek: 8 Des 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html" rel="noopener">S4</a> freedesktop.org — <code>systemd.exec(5)</code> (latest: systemd 262) — Terbit/pembaruan: Versi dokumentasi terbaru (systemd 262; tanpa tanggal di halaman). Dicek: 8 Des 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html" rel="noopener">S5</a> freedesktop.org — <code>systemd.unit(5)</code> — Terbit/pembaruan: Versi dokumentasi terbaru (systemd 262; tanpa tanggal di halaman). Dicek: 8 Des 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemctl.html" rel="noopener">S6</a> freedesktop.org — <code>systemctl(1)</code> — Terbit/pembaruan: Versi dokumentasi terbaru (systemd 262; tanpa tanggal di halaman). Dicek: 8 Des 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/journalctl.html" rel="noopener">S7</a> freedesktop.org — <code>journalctl(1)</code> — Terbit/pembaruan: Versi dokumentasi terbaru (systemd 262; tanpa tanggal di halaman). Dicek: 8 Des 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/255/systemd-analyze.html" rel="noopener">S8</a> freedesktop.org — <code>systemd-analyze(1)</code> (versi 255) — Terbit/pembaruan: Versi rilis systemd 255 (tanpa tanggal di halaman). Dicek: 8 Des 2026.</li><li><a href="https://discourse.ubuntu.com/t/ubuntu-24-04-lts-noble-numbat-release-notes/39890" rel="noopener">S9</a> Ubuntu Discourse (resmi Canonical) — Ubuntu 24.04 LTS (Noble Numbat) Release Notes — Terbit/pembaruan: 11 Apr 2024. Dicek: 8 Des 2026.</li><li><a href="https://documentation.ubuntu.com/server/how-to/security/user-management/" rel="noopener">S11</a> Ubuntu Server Documentation — User management — Terbit/pembaruan: Tidak mencantumkan tanggal edit di halaman (copyright 2026). Dicek: 8 Des 2026.</li><li><a href="https://documentation.ubuntu.com/server/explanation/security/security_suggestions/" rel="noopener">S12</a> Ubuntu Server Documentation — Security suggestions — Terbit/pembaruan: Tidak mencantumkan tanggal edit di halaman (copyright 2026). Dicek: 8 Des 2026.</li><li><a href="https://man7.org/linux/man-pages/man8/useradd.8.html" rel="noopener">S13</a> Linux man-pages (<code>man7.org</code>) — <code>useradd(8)</code> — Terbit/pembaruan: shadow-utils 4.19.0 (4 Agu 2026; render HTML 9 Sep 2026). Dicek: 8 Des 2026.</li><li><a href="https://man7.org/linux/man-pages/man8/ss.8.html" rel="noopener">S14</a> Linux man-pages (<code>man7.org</code>) — <code>ss(8)</code> — Terbit/pembaruan: tanggal isi manpage tidak dicantumkan (render HTML 9 Sep 2026). Dicek: 8 Des 2026.</li><li><a href="https://docs.python.org/3/library/http.server.html" rel="noopener">S15</a> Python 3 Official Documentation — <code>http.server</code> — Terbit/pembaruan: dokumentasi Python 3 aktif (pembaruan terakhir 8 Des 2026). Dicek: 8 Des 2026.</li><li><a href="https://nodejs.org/api/http.html" rel="noopener">S16</a> Node.js Official Documentation — <code>http</code> module — Terbit/pembaruan: Dokumentasi aktif (tanpa tanggal edit di halaman). Dicek: 8 Des 2026.</li><li><a href="https://github.com/nodejs/Release/blob/main/schedule.json" rel="noopener">S18</a> Node.js Release Working Group — jadwal rilis (<code>schedule.json</code>, akhir dukungan Node.js 18 pada 2025-04-30) — Terbit/pembaruan: tanggal halaman tidak dicantumkan. Dicek: 8 Des 2026.</li><li><a href="https://docs.python.org/3/library/venv.html" rel="noopener">S19</a> Python 3 Official Documentation — <code>venv</code> — Terbit/pembaruan: dokumentasi Python 3 aktif (pembaruan terakhir 8 Des 2026). Dicek: 8 Des 2026.</li></ul>
