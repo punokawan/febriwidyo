@@ -25,3 +25,10 @@ RSS: https://punokawan.github.io/febriwidyo/blog/feed.xml
 - [Backup Aplikasi VPS dan Uji Pemulihannya](https://punokawan.github.io/febriwidyo/blog/backup-vps-app-and-test-restore/id/): Siapkan backup terenkripsi aplikasi VPS Ubuntu 24.04 dengan Restic dan systemd timer, kirim salinan off-site, lalu uji pemulihan ke folder sementara aman.
 - [Pantau Aplikasi VPS dan Kelola Pembaruan Keamanan](https://punokawan.github.io/febriwidyo/blog/monitor-vps-apps-and-security-updates/id/): Pantau kesehatan layanan VPS Ubuntu 24.04 lewat systemd dan Caddy, batasi ukuran log, lalu kelola pembaruan keamanan serta jadwal reboot dengan tenang.
 - [Jalankan Bot AI Pertamamu di VPS dengan Aman](https://punokawan.github.io/febriwidyo/blog/run-your-first-ai-bot-safely-on-vps/id/): Jalankan bot AI Telegram pertamamu di VPS Ubuntu 24.04 lewat long polling Python stdlib, systemd LoadCredential, hardening layanan, dan batas biaya API.
+
+## Navigation
+
+- [Blog list in English](https://punokawan.github.io/febriwidyo/blog/en/): All published articles in English, with search and filters.
+- [Daftar blog Bahasa Indonesia](https://punokawan.github.io/febriwidyo/blog/id/): Semua artikel terbit dalam Bahasa Indonesia, dengan pencarian dan filter.
+- [Start here: AI and practical building](https://punokawan.github.io/febriwidyo/blog/start-here/en/): Reading path by experience level; items marked Coming soon are not published yet.
+- [Mulai dari sini: AI dan praktik builder](https://punokawan.github.io/febriwidyo/blog/start-here/id/): Jalur baca menurut tingkat pengalaman; item bertanda Segera hadir belum terbit.
