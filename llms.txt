@@ -15,6 +15,8 @@ RSS: https://punokawan.github.io/febriwidyo/blog/feed.xml
 - [Back Up Your VPS App and Test the Restore](https://punokawan.github.io/febriwidyo/blog/backup-vps-app-and-test-restore/en/): Set up encrypted backups for your Ubuntu 24.04 VPS app using Restic and a systemd timer, keep off-site copies, and run an isolated restore test cleanly.
 - [Monitor VPS Apps and Manage Security Updates](https://punokawan.github.io/febriwidyo/blog/monitor-vps-apps-and-security-updates/en/): Monitor your Ubuntu 24.04 VPS services with systemd and Caddy logs, cap log growth, and manage automatic security updates and reboots without guesswork.
 - [Run Your First AI Bot Safely on a VPS](https://punokawan.github.io/febriwidyo/blog/run-your-first-ai-bot-safely-on-vps/en/): Run your first Telegram AI bot on Ubuntu 24.04 VPS using Python stdlib long polling, systemd LoadCredential, service hardening, and layered API spend caps.
+- [Docker for Beginners: Run Apps in Containers](https://punokawan.github.io/febriwidyo/blog/docker-for-beginners-run-apps-on-vps/en/): Beginner Docker guide for Ubuntu 24.04 VPS: install Compose v2, bind ports to 127.0.0.1 behind Caddy to avoid UFW bypass, and use non-root secrets.
+- [Limit AI Agent Permissions and Check Its Security](https://punokawan.github.io/febriwidyo/blog/limit-ai-agent-permissions-and-check-security/en/): Limit AI agent permissions on a VPS: split read, approval, and forbidden tools in host code, add a systemd sandbox, review MCP, then audit regularly.
 
 ## Serial A: Dari VPS aman ke agent AI (Bahasa Indonesia)
 
@@ -25,6 +27,8 @@ RSS: https://punokawan.github.io/febriwidyo/blog/feed.xml
 - [Backup Aplikasi VPS dan Uji Pemulihannya](https://punokawan.github.io/febriwidyo/blog/backup-vps-app-and-test-restore/id/): Siapkan backup terenkripsi aplikasi VPS Ubuntu 24.04 dengan Restic dan systemd timer, kirim salinan off-site, lalu uji pemulihan ke folder sementara aman.
 - [Pantau Aplikasi VPS dan Kelola Pembaruan Keamanan](https://punokawan.github.io/febriwidyo/blog/monitor-vps-apps-and-security-updates/id/): Pantau kesehatan layanan VPS Ubuntu 24.04 lewat systemd dan Caddy, batasi ukuran log, lalu kelola pembaruan keamanan serta jadwal reboot dengan tenang.
 - [Jalankan Bot AI Pertamamu di VPS dengan Aman](https://punokawan.github.io/febriwidyo/blog/run-your-first-ai-bot-safely-on-vps/id/): Jalankan bot AI Telegram pertamamu di VPS Ubuntu 24.04 lewat long polling Python stdlib, systemd LoadCredential, hardening layanan, dan batas biaya API.
+- [Docker untuk Pemula: Jalankan Aplikasi di Container](https://punokawan.github.io/febriwidyo/blog/docker-for-beginners-run-apps-on-vps/id/): Panduan Docker untuk pemula di VPS Ubuntu 24.04: pasang Docker Compose v2, kunci port 127.0.0.1 di balik Caddy agar aman dari bypass UFW, dan pakai secret.
+- [Batasi Wewenang dan Periksa Keamanan Agent AI](https://punokawan.github.io/febriwidyo/blog/limit-ai-agent-permissions-and-check-security/id/): Batasi wewenang agent AI di VPS: pisahkan tool baca, persetujuan, dan larangan di kode host, tambah sandbox systemd, tinjau MCP, lalu audit secara berkala.
 
 ## Navigation
 
