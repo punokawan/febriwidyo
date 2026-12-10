@@ -6,7 +6,35 @@
 <atom:link href="https://punokawan.github.io/febriwidyo/blog/feed.xml" rel="self" type="application/rss+xml" />
 <description>Practical notes on AI, future tech and the systems behind them, in English and Indonesian. / Catatan praktis tentang AI, future tech, dan sistem di baliknya.</description>
 <language>en</language>
-<lastBuildDate>Tue, 08 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Thu, 10 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+<title>Limit AI Agent Permissions and Check Its Security (EN)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/limit-ai-agent-permissions-and-check-security/en/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/limit-ai-agent-permissions-and-check-security/en/</guid>
+<pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+<description>Limit AI agent permissions on a VPS: split read, approval, and forbidden tools in host code, add a systemd sandbox, review MCP, then audit regularly.</description>
+</item>
+<item>
+<title>Batasi Wewenang dan Periksa Keamanan Agent AI (ID)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/limit-ai-agent-permissions-and-check-security/id/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/limit-ai-agent-permissions-and-check-security/id/</guid>
+<pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+<description>Batasi wewenang agent AI di VPS: pisahkan tool baca, persetujuan, dan larangan di kode host, tambah sandbox systemd, tinjau MCP, lalu audit secara berkala.</description>
+</item>
+<item>
+<title>Docker for Beginners: Run Apps in Containers (EN)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/docker-for-beginners-run-apps-on-vps/en/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/docker-for-beginners-run-apps-on-vps/en/</guid>
+<pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+<description>Beginner Docker guide for Ubuntu 24.04 VPS: install Compose v2, bind ports to 127.0.0.1 behind Caddy to avoid UFW bypass, and use non-root secrets.</description>
+</item>
+<item>
+<title>Docker untuk Pemula: Jalankan Aplikasi di Container (ID)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/docker-for-beginners-run-apps-on-vps/id/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/docker-for-beginners-run-apps-on-vps/id/</guid>
+<pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+<description>Panduan Docker untuk pemula di VPS Ubuntu 24.04: pasang Docker Compose v2, kunci port 127.0.0.1 di balik Caddy agar aman dari bypass UFW, dan pakai secret.</description>
+</item>
 <item>
 <title>Run Your First AI Bot Safely on a VPS (EN)</title>
 <link>https://punokawan.github.io/febriwidyo/blog/run-your-first-ai-bot-safely-on-vps/en/</link>
