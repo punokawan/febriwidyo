@@ -1,0 +1,27 @@
+# Blog Febrianto Widyoutomo
+
+> Practical, bilingual (English and Indonesian) notes on AI, future tech and the systems behind them, for AI beginners and builders. Every article page exists in English (/en/) and Indonesian (/id/). Facts are sourced and dated; model names, prices and quotas change quickly, so check the date on each article.
+
+Author: Febrianto Widyoutomo (https://punokawan.github.io/febriwidyo/)
+Blog: https://punokawan.github.io/febriwidyo/blog/
+RSS: https://punokawan.github.io/febriwidyo/blog/feed.xml
+
+## Series A: From a secure VPS to AI agents (English)
+
+- [Secure Your First VPS Before Using It for Production](https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/en/): Secure your first VPS before production: SSH keys, firewall, automatic updates, protected secrets, and tested backups for apps, APIs, bots, and AI agents.
+- [Deploy Your First App on a VPS with systemd](https://punokawan.github.io/febriwidyo/blog/deploy-app-on-vps-with-systemd/en/): Deploy your first web app on an Ubuntu 24.04 VPS with systemd: non-sudo service user, safe hardening, journalctl logs, version updates, and simple rollback.
+- [Store Secrets and API Keys Safely on a VPS](https://punokawan.github.io/febriwidyo/blog/store-secrets-and-api-keys-safely-vps/en/): Store API keys safely on an Ubuntu 24.04 VPS: compare EnvironmentFile 600 vs encrypted systemd credentials, keep secrets out of Git, rotate keys, set caps.
+- [Connect Your Domain and Enable HTTPS on a VPS](https://punokawan.github.io/febriwidyo/blog/connect-domain-and-https-on-vps/en/): Connect a domain to your Ubuntu 24.04 VPS with Caddy automatic HTTPS: point DNS A/AAAA records, open UFW ports 80/443, proxy 127.0.0.1:3000, verify TLS.
+- [Back Up Your VPS App and Test the Restore](https://punokawan.github.io/febriwidyo/blog/backup-vps-app-and-test-restore/en/): Set up encrypted backups for your Ubuntu 24.04 VPS app using Restic and a systemd timer, keep off-site copies, and run an isolated restore test cleanly.
+- [Monitor VPS Apps and Manage Security Updates](https://punokawan.github.io/febriwidyo/blog/monitor-vps-apps-and-security-updates/en/): Monitor your Ubuntu 24.04 VPS services with systemd and Caddy logs, cap log growth, and manage automatic security updates and reboots without guesswork.
+- [Run Your First AI Bot Safely on a VPS](https://punokawan.github.io/febriwidyo/blog/run-your-first-ai-bot-safely-on-vps/en/): Run your first Telegram AI bot on Ubuntu 24.04 VPS using Python stdlib long polling, systemd LoadCredential, service hardening, and layered API spend caps.
+
+## Serial A: Dari VPS aman ke agent AI (Bahasa Indonesia)
+
+- [Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi](https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/id/): Amankan VPS pertama sebelum dipakai untuk produksi: SSH key, firewall, pembaruan otomatis, perlindungan secret, dan backup teruji untuk aplikasi, API, atau web.
+- [Deploy Aplikasi Pertamamu di VPS dengan systemd](https://punokawan.github.io/febriwidyo/blog/deploy-app-on-vps-with-systemd/id/): Panduan deploy aplikasi web pertamamu di VPS Ubuntu 24.04 memakai systemd: akun non-sudo, hardening dasar, log journalctl, update versi, dan rollback sederhana.
+- [Simpan Secret dan Kunci API dengan Aman di VPS](https://punokawan.github.io/febriwidyo/blog/store-secrets-and-api-keys-safely-vps/id/): Cara aman simpan kunci API di VPS Ubuntu 24.04: bandingkan EnvironmentFile 600 vs systemd credentials terenkripsi, hindari bocor di Git, rotasi, dan limit.
+- [Hubungkan Domain dan Aktifkan HTTPS di VPS](https://punokawan.github.io/febriwidyo/blog/connect-domain-and-https-on-vps/id/): Hubungkan domain ke VPS Ubuntu 24.04 dan aktifkan HTTPS otomatis lewat Caddy reverse proxy: atur DNS A/AAAA, buka UFW 80/443, redirect 308, dan cek TLS.
+- [Backup Aplikasi VPS dan Uji Pemulihannya](https://punokawan.github.io/febriwidyo/blog/backup-vps-app-and-test-restore/id/): Siapkan backup terenkripsi aplikasi VPS Ubuntu 24.04 dengan Restic dan systemd timer, kirim salinan off-site, lalu uji pemulihan ke folder sementara aman.
+- [Pantau Aplikasi VPS dan Kelola Pembaruan Keamanan](https://punokawan.github.io/febriwidyo/blog/monitor-vps-apps-and-security-updates/id/): Pantau kesehatan layanan VPS Ubuntu 24.04 lewat systemd dan Caddy, batasi ukuran log, lalu kelola pembaruan keamanan serta jadwal reboot dengan tenang.
+- [Jalankan Bot AI Pertamamu di VPS dengan Aman](https://punokawan.github.io/febriwidyo/blog/run-your-first-ai-bot-safely-on-vps/id/): Jalankan bot AI Telegram pertamamu di VPS Ubuntu 24.04 lewat long polling Python stdlib, systemd LoadCredential, hardening layanan, dan batas biaya API.
