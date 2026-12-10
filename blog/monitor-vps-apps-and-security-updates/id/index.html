@@ -155,6 +155,7 @@ ul.fwc-list,ol.fwc-list{list-style:none;padding-left:0}
 @media (max-width:640px){.series-pager{grid-template-columns:1fr}.series-pager .sp-next{grid-column:1;text-align:left}}
 </style>
 <style id="fx-ideas">@media (max-width:360px){.nav{gap:12px}.brand{gap:8px}.brand strong{font-size:13px}.lang-toggle a{padding:7px 8px}}.byline .checked{white-space:nowrap}</style>
+<style id="pre-css">.prereq{border:1px solid var(--line);border-left:3px solid var(--green);background:var(--surface);border-radius:var(--radius-lg);padding:14px 18px 12px;margin:16px 0}.prereq h2{margin:0 0 6px;font-size:1.05rem}.prereq ul{margin:0;padding-left:1.2em}.prereq li{margin:3px 0;overflow-wrap:anywhere}.prereq-meta{margin:8px 0 0;font-size:.95rem;color:var(--ink-2)}</style>
 </head><body>
 <div lang="en" data-language="en" hidden>
 <header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
@@ -178,7 +179,7 @@ ul.fwc-list,ol.fwc-list{list-style:none;padding-left:0}
 <div class="shell post-layout">
   <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">0. Map service health and VPS resources</a></li><li><a href="#en-s2">1. Inspect logs and cap systemd-journald usage</a></li><li><a href="#en-s3">2. Enable Caddy access logs and check externally</a></li><li><a href="#en-s4">3. Record service failures with OnFailure=</a></li><li><a href="#en-s5">4. Manage security updates and planned reboots</a></li><li><a href="#en-s6">5. Establish maintenance routines and complete A1-A6</a></li><li><a href="#en-s7">Final checklist</a></li><li><a href="#en-agent">Apply it with your AI agent</a></li><li><a href="#en-s9">Sources and review date</a></li><li><a href="#en-s10">Frequently asked questions</a></li></ol></details>
   <article class="prose">
-    <div class="quick"><h2>Quick summary</h2><ol><li><span>Review failed units, services, disk, memory, and load.</span></li><li><span>Filter errors and cap journal retention.</span></li><li><span>Enable rotating Caddy access logs and test from outside the VPS.</span></li><li><span>Add OnFailure using drop-ins separate from A3 secrets.</span></li><li><span>Test unattended-upgrades and understand needrestart service restarts.</span></li><li><span>Plan reboots, recheck the app, and repeat A5 restore tests.</span></li></ol></div>
+    <div class="quick"><h2>Quick summary</h2><ol><li><span>Review failed units, services, disk, memory, and load.</span></li><li><span>Filter errors and cap journal retention.</span></li><li><span>Enable rotating Caddy access logs and test from outside the VPS.</span></li><li><span>Add OnFailure using drop-ins separate from A3 secrets.</span></li><li><span>Test unattended-upgrades and understand needrestart service restarts.</span></li><li><span>Plan reboots, recheck the app, and repeat A5 restore tests.</span></li></ol></div><div class="prereq"><h2>Before you start</h2><ul><li>Completed: A1, A2, A3, A4, and A5.</li><li>Access as the sudo user username to inspect services and logs.</li><li>A computer outside the VPS to check HTTPS.</li><li>A maintenance window for service restarts and reboots.</li></ul></div>
     <p>With services, secrets, HTTPS, and backups configured, you need a routine to maintain the VPS. This guide uses systemd, Caddy logs, and Ubuntu 24.04 updates to complete the general application track A1-A6.</p>
 <h2 id="en-s1">0. Map service health and VPS resources</h2>
 <p>Start with the services you installed in A2-A5. Process state, public responses, recent backups, and server capacity answer different questions; a single green indicator cannot replace them all.</p>
@@ -199,7 +200,7 @@ free -h
 uptime</code></pre>
 <p><strong>Success check:</strong> Review free disk space, available memory, swap, and the 1/5/15-minute load trend. Interpret these against VPS capacity and normal workload. Address a nearly full disk before the next update or backup.</p>
 <h2 id="en-s2">1. Inspect logs and cap systemd-journald usage</h2>
-<p>The journal collects service output, including the app, Caddy runtime, and backups. Filter errors first, then set storage limits that fit the disk.</p>
+<p>The journal collects app, Caddy, and backup output. Filter errors, then limit storage to fit the disk.</p>
 <h3>1.1 Filter recent errors</h3>
 <p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code># Show error-level and more severe entries (err..emerg) from the last 24 hours
@@ -228,7 +229,7 @@ sudo journalctl --disk-usage</code></pre>
 <p><strong>Success check:</strong> Save the drop-in before restarting. Vacuum removes archives; rotate archives active files first. Review usage afterward and confirm journald remains active; active files can keep totals from being exactly 200M. Removing archives reduces available investigation history.</p>
 <figure class="inline-fig"><img src="../2026-12-08-a6-isi-1-kesehatan-log-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A gauge needle points into the green zone beside a stack of log scrolls contained by a low fence." /></figure>
 <h2 id="en-s3">2. Enable Caddy access logs and check externally</h2>
-<p>Caddy runtime logs differ from HTTP access logs. Enable access logging to inspect requests, bound its rotation, and test HTTPS from another machine to include DNS and the public network path.</p>
+<p>Caddy runtime logs differ from HTTP access logs. Enable rotating access logs and test HTTPS from another machine to check DNS and the public network path.</p>
 <h3>2.1 Add rotating access logs</h3>
 <p class="where"><strong>VPS configuration /etc/caddy/Caddyfile, not a shell command</strong></p>
 <pre><code>example.com {
@@ -304,7 +305,7 @@ sudo journalctl -t vps-alert -n 10 --no-pager</code></pre>
 <figure class="inline-fig"><img src="../2026-12-08-a6-isi-2-deteksi-kegagalan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Two service units connect to an amber alert bell along glowing green lines, with a magnifying glass in front of the lines." /></figure>
 <p>OnFailure alerts here are local records only: when the VPS or network is completely down, the journal cannot send a message externally.</p>
 <h2 id="en-s5">4. Manage security updates and planned reboots</h2>
-<p>Inspect the update configuration actually installed, then run a simulation. Ubuntu 24.04 can restart affected services through needrestart even with automatic reboot disabled. Distinguish service restarts from a full VPS reboot.</p>
+<p>Inspect the installed update configuration, then run a simulation. Ubuntu 24.04 can restart affected services through needrestart even with automatic reboot disabled.</p>
 <h3>4.1 Inspect updates and run a dry-run</h3>
 <p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code># Inspect auto-upgrade switches and active APT timers
@@ -667,7 +668,7 @@ the article.</code></pre>
 <div class="shell post-layout">
   <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">0. Petakan kesehatan layanan dan sumber daya VPS</a></li><li><a href="#id-s2">1. Baca log dan batasi ukuran systemd-journald</a></li><li><a href="#id-s3">2. Aktifkan log akses Caddy dan cek dari luar VPS</a></li><li><a href="#id-s4">3. Catat kegagalan layanan lewat OnFailure=</a></li><li><a href="#id-s5">4. Kelola pembaruan keamanan dan reboot terencana</a></li><li><a href="#id-s6">5. Susun rutinitas perawatan dan tutup jalur A1-A6</a></li><li><a href="#id-s7">Checklist akhir</a></li><li><a href="#id-agent">Terapkan lewat agent-mu</a></li><li><a href="#id-s9">Sumber dan tanggal tinjauan</a></li><li><a href="#id-s10">Tanya jawab</a></li></ol></details>
   <article class="prose">
-    <div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Periksa unit gagal, layanan, disk, RAM, dan beban.</span></li><li><span>Saring error dan batasi retensi journal.</span></li><li><span>Aktifkan log akses Caddy berotasi; uji dari luar VPS.</span></li><li><span>Pasang OnFailure lewat drop-in yang terpisah dari secret A3.</span></li><li><span>Uji unattended-upgrades dan pahami restart layanan oleh needrestart.</span></li><li><span>Rencanakan reboot, cek ulang aplikasi, dan ulangi uji pemulihan A5.</span></li></ol></div>
+    <div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Periksa unit gagal, layanan, disk, RAM, dan beban.</span></li><li><span>Saring error dan batasi retensi journal.</span></li><li><span>Aktifkan log akses Caddy berotasi; uji dari luar VPS.</span></li><li><span>Pasang OnFailure lewat drop-in yang terpisah dari secret A3.</span></li><li><span>Uji unattended-upgrades dan pahami restart layanan oleh needrestart.</span></li><li><span>Rencanakan reboot, cek ulang aplikasi, dan ulangi uji pemulihan A5.</span></li></ol></div><div class="prereq"><h2>Sebelum mulai</h2><ul><li>Sudah selesai: A1, A2, A3, A4, dan A5.</li><li>Akses user sudo username untuk memeriksa layanan dan log.</li><li>Komputer di luar VPS untuk memeriksa HTTPS.</li><li>Jadwal perawatan untuk restart layanan dan reboot.</li></ul></div>
     <p>Setelah layanan, secret, HTTPS, dan backup disiapkan, kamu perlu rutinitas untuk menjaga VPS tetap terawat. Panduan ini memakai systemd, log Caddy, dan pembaruan Ubuntu 24.04 untuk menutup jalur aplikasi umum A1-A6.</p>
 <h2 id="id-s1">0. Petakan kesehatan layanan dan sumber daya VPS</h2>
 <p>Mulai dari layanan yang sudah kamu pasang di A2-A5. Status proses, respons publik, backup terbaru, dan kapasitas server menjawab pertanyaan berbeda; jangan mengganti semuanya dengan satu indikator hijau.</p>
@@ -688,7 +689,7 @@ free -h
 uptime</code></pre>
 <p><strong>Tanda berhasil:</strong> Periksa ruang kosong, kolom available, swap, serta tren load 1/5/15 menit. Sesuaikan penilaian dengan kapasitas VPS dan beban normalnya. Disk yang hampir penuh perlu ditangani sebelum update atau backup berikutnya.</p>
 <h2 id="id-s2">1. Baca log dan batasi ukuran systemd-journald</h2>
-<p>Journal mengumpulkan keluaran layanan, termasuk aplikasi, runtime Caddy, dan backup. Saring error terlebih dahulu, kemudian tetapkan batas penyimpanan yang sesuai ukuran disk.</p>
+<p>Journal mengumpulkan keluaran aplikasi, Caddy, dan backup. Saring error, lalu batasi penyimpanan sesuai kapasitas disk.</p>
 <h3>1.1 Saring error terbaru</h3>
 <p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code># Show error-level and more severe entries (err..emerg) from the last 24 hours
@@ -717,7 +718,7 @@ sudo journalctl --disk-usage</code></pre>
 <p><strong>Tanda berhasil:</strong> Pastikan drop-in sudah tersimpan sebelum restart. Vacuum menghapus arsip; rotate mengarsipkan berkas aktif terlebih dahulu. Tinjau ukuran sesudahnya dan pastikan journald tetap aktif; ruang aktif dapat membuat total tidak tepat 200M. Penghapusan arsip mengurangi riwayat yang bisa diselidiki.</p>
 <figure class="inline-fig"><img src="../2026-12-08-a6-isi-1-kesehatan-log-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Jarum pengukur menunjuk ke zona hijau di samping tumpukan gulungan log yang dibatasi pagar rendah." /></figure>
 <h2 id="id-s3">2. Aktifkan log akses Caddy dan cek dari luar VPS</h2>
-<p>Log runtime Caddy berbeda dari log akses HTTP. Tambahkan log akses untuk melihat permintaan, batasi rotasinya, dan periksa HTTPS dari mesin lain agar DNS serta jalur publik ikut diuji.</p>
+<p>Log runtime Caddy berbeda dari log akses HTTP. Aktifkan log akses berotasi dan uji HTTPS dari mesin lain agar DNS serta jalur publik ikut diperiksa.</p>
 <h3>2.1 Tambahkan log akses berotasi</h3>
 <p class="where"><strong>Konfigurasi /etc/caddy/Caddyfile di VPS, bukan perintah shell</strong></p>
 <pre><code>example.com {
@@ -793,7 +794,7 @@ sudo journalctl -t vps-alert -n 10 --no-pager</code></pre>
 <figure class="inline-fig"><img src="../2026-12-08-a6-isi-2-deteksi-kegagalan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Dua unit layanan terhubung ke lonceng peringatan amber melalui jalur hijau bercahaya, dengan kaca pembesar di depan jalur." /></figure>
 <p>Peringatan OnFailure di sini hanya catatan lokal: bila VPS atau jaringan benar-benar mati, journal tidak bisa mengirim pesan keluar.</p>
 <h2 id="id-s5">4. Kelola pembaruan keamanan dan reboot terencana</h2>
-<p>Periksa konfigurasi update yang benar-benar terpasang, lalu uji simulasi. Ubuntu 24.04 dapat me-restart layanan terdampak lewat needrestart meskipun reboot otomatis dinonaktifkan. Bedakan restart layanan dari reboot seluruh VPS.</p>
+<p>Periksa konfigurasi update yang terpasang, lalu uji simulasi. Ubuntu 24.04 dapat me-restart layanan lewat needrestart meskipun reboot otomatis dinonaktifkan.</p>
 <h3>4.1 Periksa update dan jalankan dry-run</h3>
 <p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code># Inspect auto-upgrade switches and active APT timers
