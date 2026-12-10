@@ -108,6 +108,10 @@ a.sa-card:hover .sa-title{text-decoration:underline;text-underline-offset:3px}
 .s-bar-prop{background:repeating-linear-gradient(135deg,var(--surface-2) 0 6px,transparent 6px 12px)}
 .s-note{font-size:13.5px;color:var(--muted)}
 .s-prop .sa-ph small{max-width:90%;text-align:center}
+.sa-line .sa-dots{gap:3px;padding:0 4px}
+.sa-line .sa-dot{flex:1 1 0;width:auto;min-width:0}
+.sa-line .sa-dot::before{width:100%;height:4px;border-radius:2px}
+.sa-line .sa-dot[aria-current="true"]::before{width:100%;height:4px;border-radius:2px;background:var(--green)}
 </style>
 </head><body>
 <div class="pv-banner" role="note"><span lang="id">Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">Preview, not live</span></div>
@@ -247,7 +251,7 @@ if(cur()==='series'){var v=document.querySelector('[data-language]:not([hidden])
 /* Slider Serial A: panah, titik, keyboard; tanpa autoplay, tanpa pustaka */
 (function(){var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll('.sa').forEach(function(sa){var t=sa.querySelector('.sa-track'),s=[].slice.call(t.children),dots=sa.querySelector('.sa-dots'),pv=sa.querySelector('.sa-prev'),nx=sa.querySelector('.sa-next'),st=sa.querySelector('.sa-status'),cur=0,raf=0,forced=null,D=-1,tm=0,tl=0;
- sa.classList.add('sa-js');
+ sa.classList.add('sa-js');if(s.length>11)sa.classList.add('sa-line');
  s.forEach(function(el,i){var b=document.createElement('button');b.type='button';b.className='sa-dot';b.setAttribute('aria-label',sa.getAttribute('data-dot')+' '+(i+1));b.setAttribute('aria-controls',t.id);b.addEventListener('click',function(){go(i)});dots.appendChild(b)});
  function idx(){var L=t.getBoundingClientRect().left,best=0,d=1e9;s.forEach(function(el,i){var x=Math.abs(el.getBoundingClientRect().left-L);if(x<d){d=x;best=i}});return best}
  function go(i){i=Math.max(0,Math.min(s.length-1,i));forced=i;tl=s[i].offsetLeft-s[0].offsetLeft;t.scrollTo({left:tl,behavior:rm?'auto':'smooth'});if(!raf)raf=requestAnimationFrame(upd)}
