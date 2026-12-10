@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<title>Skala dan Isolasi Multi-Tenant</title>
+<meta name="description" content="Rencanakan skala dari satu VPS ke banyak layanan, periksa routing Caddy lokal, dan susun kebijakan tenant PostgreSQL dengan otorisasi jelas." />
+<link rel="icon" href="../favicon-green.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../blog-v3.css" />
+<style>.pm-toggle{display:inline-flex;padding:3px;gap:2px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);margin:6px 0 14px}.pm-toggle[hidden]{display:none}.pm-btn{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:9px 14px;min-height:36px;line-height:1;cursor:pointer}.pm-btn[aria-pressed="true"]{background:var(--dark);color:var(--surface)}.pm-btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}[data-pm-panel][hidden]{display:none}</style>
+<style>.prose .tbl-wrap{overflow-x:auto;margin:14px 0 24px}.prose .tbl-wrap table{margin:0;min-width:520px}.prose table.tbl td:last-child,.prose table.tbl th:last-child{text-align:left;width:auto}</style>
+<!-- Saat terbit: canonical, hreflang, og:url, og:image (absolut) diisi dengan alamat final. Pratinjau sengaja tanpa alamat absolut. -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Skala dan Isolasi Multi-Tenant" />
+<meta property="og:description" content="Rencanakan skala dari satu VPS ke banyak layanan, periksa routing Caddy lokal, dan susun kebijakan tenant PostgreSQL dengan otorisasi jelas." />
+<meta property="og:image:alt" content="Arsitektur berkembang dari satu VPS menjadi database dan worker terpisah, lalu dua API di belakang proxy." />
+<meta property="og:locale" content="id_ID" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Skala dan Isolasi Multi-Tenant" />
+<meta name="twitter:description" content="Rencanakan skala dari satu VPS ke banyak layanan, periksa routing Caddy lokal, dan susun kebijakan tenant PostgreSQL dengan otorisasi jelas." />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Skala dan Isolasi Multi-Tenant",
+      "alternativeHeadline": "Scaling and Multi-Tenant Isolation",
+      "description": "Rencanakan skala dari satu VPS ke banyak layanan, periksa routing Caddy lokal, dan susun kebijakan tenant PostgreSQL dengan otorisasi jelas.",
+      "inLanguage": "id",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo"
+      },
+      "datePublished": "2027-02-19",
+      "dateModified": "2027-02-19"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "id",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Kapan memilih VPS lebih besar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Saya akan mempertimbangkannya ketika pengukuran menunjukkan batas sumber daya yang dapat ditangani mesin lebih besar, dan biaya keseluruhannya masih sesuai. Bandingkan dahulu perbaikan kueri serta pemisahan beban. Artikel ini tidak memberikan ambang trafik universal: pilih berdasarkan target layanan, bukti beban, penawaran penyedia, dan kemampuan mengoperasikan rancangan berikutnya secara berkelanjutan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah tenant_id sudah memberi isolasi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Label tenant menjelaskan konteks, bukan membuktikan izin. Dalam rancangan ini, kode aplikasi tepercaya memeriksa keanggotaan dahulu, kemudian memilih konteks yang sah. Tinjau setiap jalur penyimpanan dan tool terhadap keputusan tersebut. Contoh database mempersempit akses baris, tetapi aplikasi tetap harus mencegah pemanggil memilih pengaturan tenant sembarang tanpa pemeriksaan otorisasi yang sesuai."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah dua proses API menghilangkan semua titik gagal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Latihan lokal hanya menunjukkan routing antarproses. Sebelum merencanakan beberapa mesin, saya akan meninjau proxy, database, antrean, penyimpanan bersama, dan penyedia eksternal secara terpisah. Tentukan kegagalan yang harus ditoleransi rancangan, lalu periksa setiap dependensi. Batasi klaim ketersediaan pada skenario yang benar-benar dapat diperagakan dan dioperasikan oleh tim sesuai kemampuan yang tersedia."
+          }
+        }
+      ]
+    }
+  ]
+}</script>
+<style>.pv-banner{position:relative;z-index:60;background:var(--dark,#0b1410);color:var(--lime,#b5f86b);font:600 12px/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 12px}</style>
+<style id="dr-css">/* Label draf (pratinjau) */
+.badge-draft{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#fde7b0;color:#6b4200;border:1px solid #e0a526;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.rm-node.is-draft .rm-code{background:#fde7b0;color:#6b4200;border:2px dashed #c98a0a;box-shadow:0 0 0 5px rgba(224,165,38,.18)}
+.rm-node.is-draft .rm-state{background:#fde7b0;color:#6b4200;padding:2px 7px;border-radius:6px}
+.rm-node.is-draft:not(:last-child)::after{border-top:2px dashed #c98a0a}
+@media (max-width:760px){.rm-node.is-draft:not(:last-child)::after{border-top:0;border-left:2px dashed #c98a0a}}
+.s-bar span.dr{background:repeating-linear-gradient(135deg,#e0a526 0 6px,#fde7b0 6px 12px)}
+.pv-banner.is-draft{background:#fde7b0;color:#6b4200}
+</style>
+<style id="fw-checklist-css">
+[data-fw-checklist] label{cursor:pointer}
+.fwc-head{margin:12px 0 8px}
+.fwc-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.fwc-count{font-family:var(--mono,monospace);font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--green-ink,#24540f)}
+.fwc-reset{font:inherit;font-size:14px;line-height:1.2;padding:7px 12px;min-height:36px;border:1px solid var(--line-strong,#c7cec6);border-radius:8px;background:var(--surface,#fffdf8);color:var(--ink,#0c1511);cursor:pointer}
+.fwc-reset:hover{border-color:var(--ink,#0c1511)}
+.fwc-note{margin:4px 0 0;font-size:13px;color:var(--muted,#56625d)}
+.fwc-box{width:20px;height:20px;margin:0;accent-color:var(--green,#2f6b14);cursor:pointer;flex:0 0 auto}
+.fwc-box:focus-visible,.fwc-reset:focus-visible{outline:3px solid var(--green,#2f6b14);outline-offset:2px}
+tr.fwc-done td:first-child label,li.fwc-done label{color:var(--muted,#56625d);text-decoration:line-through;text-decoration-thickness:1px}
+ul.fwc-list,ol.fwc-list{list-style:none;padding-left:0}
+.fwc-list>li{display:flex;align-items:flex-start;gap:10px}
+.fwc-list>li>.fwc-box{margin-top:3px}
+</style>
+<style id="sp-css">/* Navigasi serial Sebelumnya/Berikutnya */
+.series-pager{margin:28px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.series-pager a,.series-pager .sp-card{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius-lg,14px);background:var(--surface);color:inherit;text-decoration:none;min-height:84px;transition:border-color .15s ease,transform .15s ease}
+.series-pager a:hover{border-color:var(--green);transform:translateY(-1px)}
+.series-pager a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.series-pager .sp-next{text-align:right;grid-column:2}
+.series-pager .sp-dir{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+.series-pager .sp-title{font-weight:600;line-height:1.35}
+.series-pager .sp-soon{border-style:dashed;background:transparent;color:var(--muted)}
+.series-pager .sp-soon .sp-dir{color:var(--muted)}
+.series-pager .sp-empty{border-style:dashed;background:transparent;color:var(--muted);justify-content:center;font-size:14px}
+.sp-meta{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.sp-meta a{color:var(--green)}
+.card-glos .card-body{justify-content:flex-start}
+.card-glos .glos-media{text-decoration:none;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:var(--dark,#0c1511);color:var(--lime,#b5f86b);font:600 40px/1 var(--mono,monospace);letter-spacing:.04em}
+@media (max-width:640px){.series-pager{grid-template-columns:1fr}.series-pager .sp-next{grid-column:1;text-align:left}}
+</style>
+<style>.pv-banner{position:relative;z-index:60;background:var(--dark,#0b1410);color:var(--lime,#b5f86b);font:600 12px/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 12px}.badge-draft{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#fde7b0;color:#6b4200;border:1px solid #e0a526;padding:2px 8px;border-radius:6px;white-space:nowrap;vertical-align:middle}.prose blockquote{border-left:3px solid var(--lime,#b5f86b);margin:1em 0;padding:.25em 1em}.prose pre.pre-wrap code{white-space:pre-wrap}</style>
+</head><body>
+<div class="pv-banner" role="note">
+<span lang="id">Pratinjau, belum tayang</span>
+<span aria-hidden="true"> · </span>
+<span lang="en">Preview, not live</span>
+</div>
+<div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
+<div lang="en" data-language="en" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="../../" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="./" data-l="id" hreflang="id" aria-current="false">ID</a><a href="../en/" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="../../">Blog</a><span aria-hidden="true">/</span><span>System Design</span></nav>
+      <p class="kicker">System Design for AI Builders · SD8 <span class="badge-draft">Draft · Preview</span></p>
+      <h1>Scaling and Multi-Tenant Isolation</h1>
+      <p class="lead">Plan growth from one VPS to multiple services, check Caddy routing locally, and introduce PostgreSQL tenant policies with explicit authorization boundaries.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2027-02-19">Planned Feb 19, 2027</time><span class="dot">·</span><span>7 min read</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../sd8-1.webp" width="1664" height="936" alt="The architecture grows from one VPS to a separate database and worker, then two APIs behind a proxy." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">0. Choose a growth trigger</a></li><li><a href="#en-s2">1. Prepare processes for replication</a></li><li><a href="#en-s3">2. Inspect routing locally</a></li><li><a href="#en-s4">3. Put tenant authorization before data access</a></li><li><a href="#en-s5">4. Plan the migration and rollback</a></li><li><a href="#en-s6">Final checklist</a></li><li><a href="#en-agent">Apply it with your agent</a></li><li><a href="#en-s8">Key points</a></li><li><a href="#en-s9">Sources</a></li><li><a href="#en-faq">FAQ</a></li></ol></details>
+  <article class="prose">
+    <div class="quick"><h2>Quick summary</h2><ol><li><span>Measure the bottleneck before choosing a larger VPS or more nodes.</span></li><li><span>Move durable state out of API processes before adding replicas.</span></li><li><span>Add readiness checks and a reversible migration plan.</span></li><li><span>Carry authorized tenant context through database, queue, cache, and tools.</span></li></ol></div>
+<p>Your support assistant now serves several customer organizations. One customer submits a large batch while another needs an immediate answer. I would separate the capacity question from the isolation question: how do requests get served, and whose data can each request reach? The names, ports, and intervals below are fictional examples.</p>
+<h2 id="en-s1">0. Choose a growth trigger</h2>
+<p>I suggest recording endpoint latency, queue age, CPU, memory, and database contention over a representative workload. Agree on a service target before changing infrastructure. The following is a decision aid, not a capacity guarantee or price comparison.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Observation</th><th>Next investigation</th></tr></thead><tbody><tr><td>One inefficient query dominates</td><td>Query plan and indexing</td></tr><tr><td>Memory pressure with spare CPU</td><td>Larger memory allocation</td></tr><tr><td>Batch work delays interactive tasks</td><td>Separate worker capacity</td></tr><tr><td>API capacity is exhausted</td><td>Replica readiness and shared state</td></tr></tbody></table></div>
+<p>Do not promise a tenant count from RAM alone. Compare measured capacity and actual provider quotes, including storage, backup, and operational work.</p>
+<h2 id="en-s2">1. Prepare processes for replication</h2>
+<p>The Twelve-Factor approach keeps durable state in backing services rather than relying on process memory or local files across requests. <a href="https://12factor.net/processes" rel="noopener">The Twelve-Factor App: Processes</a>, checked December 10, 2026.</p>
+<p>For this walkthrough, inventory conversation state, uploaded files, idempotency records, and queued jobs. Give each an explicit storage owner. My proposed order is optimization, a larger VPS when justified, separate database or workers, then multiple API nodes. Reassess after each change rather than treating this as a mandatory migration ladder.</p>
+<h2 id="en-s3">2. Inspect routing locally</h2>
+<p>Caddy supports multiple upstreams, balancing policies, and active health checks. <a href="https://caddyserver.com/docs/caddyfile/directives/reverse_proxy" rel="noopener">Caddy reverse_proxy</a>, checked December 10, 2026.</p>
+<p>Here <code>/healthz</code> means the process responds; <code>/readyz</code> means the instance may receive traffic. These are our application contracts. The demo returns success for both and does not check a database. Replace readiness with bounded checks for dependencies actually needed to serve requests.</p>
+<p>Place: local project file <code>health_demo.py</code>, project owner account, Python available. Create a small backend for inspecting routing.</p>
+<pre><code>from http.server import BaseHTTPRequestHandler, HTTPServer
+import os
+
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        # Demo readiness only. Replace with bounded dependency checks.
+        status = 200 if self.path in ("/healthz", "/readyz") else 404
+        self.send_response(status)
+        self.end_headers()
+        self.wfile.write(b"ok" if status == 200 else b"not found")
+
+HTTPServer(("127.0.0.1", int(os.environ["PORT"])), Handler).serve_forever()</code></pre>
+<p>The <code>PORT=...</code> commands use a Linux/macOS shell. If <code>python</code> is unavailable outside a virtual environment, use <code>python3</code> for both backends.</p>
+<p>Place: local terminal A, project owner account. Start the first example backend.</p>
+<pre><code>PORT=9001 python health_demo.py</code></pre>
+<p>Place: local terminal B, project owner account. Start the second example backend.</p>
+<pre><code>PORT=9002 python health_demo.py</code></pre>
+<p>Place: local project file <code>Caddyfile</code>, project owner account, Caddy installed. Configure a local-only proxy and illustrative health intervals.</p>
+<pre><code>http://localhost:8080 {
+    reverse_proxy 127.0.0.1:9001 127.0.0.1:9002 {
+        lb_policy round_robin
+        health_uri /readyz
+        health_status 200
+        health_interval 10s
+        health_timeout 2s
+    }
+}</code></pre>
+<p>Place: local terminal C, project owner account. Run the example proxy in the foreground.</p>
+<pre><code>caddy run --config ./Caddyfile --adapter caddyfile</code></pre>
+<p>Place: local terminal D, project owner account. Request the readiness route through the proxy.</p>
+<pre><code>curl --fail --show-error http://localhost:8080/readyz</code></pre>
+<p>Then stop one backend, allow health detection, and repeat the request. Check backend console records to see which process receives traffic. This only explores local routing; it does not demonstrate availability across machines. Stop all example processes when finished.</p>
+<figure class="inline-fig"><img src="../sd8-3.webp" width="1664" height="936" loading="lazy" decoding="async" alt="The proxy routes traffic to the ready backend and avoids the unready backend." /></figure>
+<h2 id="en-s4">3. Put tenant authorization before data access</h2>
+<p>Tenant isolation must prevent one tenant from accessing another tenant’s resources. The implementation depends on the architecture. <a href="https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/tenant-isolation.html" rel="noopener">AWS SaaS Lens: Tenant Isolation</a>, checked December 10, 2026.</p>
+<p>My proposed request path is authentication, membership verification, authorized tenant context, then resource access. Never treat a tenant ID supplied in a prompt as authorization. Apply the same boundary to retrieval filters, object keys, cache keys, queued jobs, and tool credentials. Define per-tenant concurrency and spending controls separately from that boundary.</p>
+<p>PostgreSQL RLS filters row access through policies. Superusers and BYPASSRLS roles bypass it; table owners normally do too, unless forced. <a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html" rel="noopener">PostgreSQL Row Security Policies</a>, checked December 10, 2026.</p>
+<p>Place: disposable local PostgreSQL database, local superuser account (<code>postgres</code>). Create an isolated teaching table and a restricted runtime role.</p>
+<pre><code>CREATE ROLE app_runtime NOLOGIN NOSUPERUSER NOBYPASSRLS;
+CREATE TABLE notes (
+    tenant_id text NOT NULL,
+    note_id text NOT NULL,
+    body text NOT NULL,
+    PRIMARY KEY (tenant_id, note_id)
+);
+INSERT INTO notes VALUES
+    ('tenant-a', 'note-1', 'A private note'),
+    ('tenant-b', 'note-1', 'B private note');
+ALTER TABLE notes ENABLE ROW LEVEL SECURITY;
+ALTER TABLE notes FORCE ROW LEVEL SECURITY;
+CREATE POLICY tenant_scope ON notes TO app_runtime
+    USING (tenant_id = current_setting('app.tenant_id', true))
+    WITH CHECK (tenant_id = current_setting('app.tenant_id', true));
+GRANT SELECT, INSERT, UPDATE, DELETE ON notes TO app_runtime;</code></pre>
+<p>PostgreSQL roles are cluster-wide; remove <code>app_runtime</code> when cleaning up the exercise after removing its table and grants. The administrator seeds the table; the application must connect through a dedicated login with only the necessary runtime membership. Do not give that login table ownership or BYPASSRLS. The custom setting below is an application-supplied context, not independent proof of identity. Only trusted application code may select it after checking membership; never expose arbitrary SQL to tenants.</p>
+<p>Place: the same disposable database, local superuser account (<code>postgres</code>), required here for <code>SET LOCAL ROLE app_runtime</code>. Temporarily assume the runtime role to compare tenant visibility, then roll back the context.</p>
+<pre><code>BEGIN;
+SET LOCAL ROLE app_runtime;
+SELECT set_config('app.tenant_id', 'tenant-a', true);
+SELECT tenant_id, note_id FROM notes;
+ROLLBACK;
+BEGIN;
+SET LOCAL ROLE app_runtime;
+SELECT set_config('app.tenant_id', 'tenant-b', true);
+SELECT tenant_id, note_id FROM notes;
+ROLLBACK;</code></pre>
+<p>Expect each transaction to expose only its selected tenant. Also inspect missing context and rejected cross-tenant writes in separate rolled-back transactions. This example is a policy lesson, not a complete authentication or connection-pool integration.</p>
+<figure class="inline-fig"><img src="../sd8-2.webp" width="1664" height="936" loading="lazy" decoding="async" alt="Two tenant paths pass authentication and membership checks before reaching their own databases." /></figure>
+<h2 id="en-s5">4. Plan the migration and rollback</h2>
+<p>Before moving traffic, I would require a restore rehearsal, compatible schema changes, a capacity comparison, and a rollback owner. Shift traffic gradually while comparing observability signals and evaluation results before and after the move. Keep queue deduplication and tenant authorization identical across old and new workers. Define when to stop the migration before it begins.</p>
+<h2 id="en-s6">Final checklist</h2>
+<div class="tbl-wrap"><table class="tbl" data-fw-checklist="scaling-from-one-vps-to-multi-service-multi-tenant"><thead><tr><th>Step</th><th>How to check</th><th>Done?</th></tr></thead><tbody><tr><td>0</td><td>Bottleneck and service target are recorded.</td><td>☐</td></tr><tr><td>1</td><td>Durable state has an explicit shared storage owner.</td><td>☐</td></tr><tr><td>2</td><td>Local requests continue after one backend is removed.</td><td>☐</td></tr><tr><td>3</td><td>Tenant visibility, missing context, and forbidden writes are checked.</td><td>☐</td></tr><tr><td>4</td><td>Restore, traffic shift, and rollback have named owners.</td><td>☐</td></tr></tbody></table></div>
+<h2 id="en-agent">Apply it with your agent</h2>
+<div class="pm-toggle" role="group" aria-label="Prompt version" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Ready to use</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Fill in your context</button></div>
+<div data-pm-panel="ready">
+<p>Copy the whole block below as the first message to your chosen agent, then give it the article text. Read every proposal before approving it. Want to use your own data? Choose “Fill in yourself”.</p>
+<p class="where"><strong>AI agent: paste as the first message; not a shell command</strong></p>
+<pre class="pre-wrap"><code>Help me implement steps 0 through 4 of “Scaling and Multi-Tenant Isolation” locally for a support assistant. Begin with a bottleneck inventory, demonstrate two local backends through Caddy, and review PostgreSQL tenant policies in a disposable database. Use fictional tenants and keep authorization separate from tenant labels. Stop after each step for my review. Do not request secrets or modify production. Finish with a migration checklist and rollback decisions.</code></pre>
+</div>
+<div data-pm-panel="fill">
+<p>Replace every bracketed field with your own value, then copy the whole block below as the first message to your chosen agent. Never put passwords, tokens, or keys in any field.</p>
+<p class="where"><strong>AI agent: paste as the first message; not a shell command</strong></p>
+<pre class="pre-wrap"><code>Help me implement steps 0 through 4 of “Scaling and Multi-Tenant Isolation” locally. My application is [application], database is [database], tenant model is [model], service target is [target], and budget is [budget]. Require these fields before implementation. Review bottlenecks, durable state, readiness, and tenant authorization. Use a disposable database and fictional tenants. Stop after each step for my review. Do not request secrets or modify production. Finish with a migration and rollback checklist.</code></pre>
+</div>
+<h2 id="en-s8">Key points</h2>
+<ul><li>Scale in response to evidence.</li><li>Prepare state and readiness before replicas.</li><li>Review tenant authorization end to end.</li></ul>
+<h2 id="en-s9">Sources</h2>
+<ul><li><a href="https://caddyserver.com/docs/caddyfile/directives/reverse_proxy" rel="noopener">Caddy reverse_proxy</a>, checked December 10, 2026.</li><li><a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html" rel="noopener">PostgreSQL Row Security Policies</a>, checked December 10, 2026.</li><li><a href="https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/tenant-isolation.html" rel="noopener">AWS SaaS Lens: Tenant Isolation</a>, checked December 10, 2026.</li><li><a href="https://12factor.net/processes" rel="noopener">The Twelve-Factor App: Processes</a>, checked December 10, 2026.</li></ul>
+<h2 id="en-faq">FAQ</h2>
+<div class="faq-list"><details class="faq-item"><summary>When should I choose a larger VPS?</summary><p>I would consider it when measurements point to a resource limit that a larger machine can address, and the full cost remains acceptable. First compare query improvements and workload separation. This article gives no universal traffic threshold: choose using your service target, workload evidence, provider quotes, and ability to operate the next design.</p></details>
+<details class="faq-item"><summary>Does tenant_id provide isolation?</summary><p>A tenant label describes context; it does not prove permission. In this design, trusted application code first verifies membership and then selects the authorized context. Review every storage and tool path against that decision. The database example narrows row access, but the surrounding application must still prevent callers from choosing arbitrary tenant settings.</p></details>
+<details class="faq-item"><summary>Do two API processes remove every failure point?</summary><p>The local exercise only demonstrates routing between processes. Before planning multiple machines, I would separately review the proxy, database, queue, shared storage, and external provider. Define which failures the design must tolerate, then inspect each dependency. Keep the availability claim limited to the scenario you can actually demonstrate and operate.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>See the whole series</h2><p></p></div><a class="btn btn-lime" href="#en-s1">Back to the first step</a></div>
+      <nav class="series-pager" aria-label="Series B: System Design for AI Builders navigation"><a class="sp-prev" href="../../system-observability-and-ai-agent-evaluation/id/" rel="prev"><span class="sp-dir">← Previous · SD7</span><span class="sp-title">Observability and Evaluation for AI Agents</span></a></nav><p class="sp-meta">Series B: System Design for AI Builders · Part 8 of 8 · <a href="../../series-system-design-for-ai-builders/">See the whole series&nbsp;→</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and FAQ on this page.</p><a class="btn btn-lime btn-block" href="#en-faq">Open the FAQ</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>Series B: System Design for AI Builders</h3><p>Part 8 of 8.</p><a class="more" href="../../series-system-design-for-ai-builders/">See the whole series&nbsp;→</a><br><a class="more" href="../../">See all articles&nbsp;→</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../system-observability-and-ai-agent-evaluation/id/" tabindex="-1" aria-hidden="true"><img src="../../system-observability-and-ai-agent-evaluation/sd7-1.webp" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../system-observability-and-ai-agent-evaluation/id/">Observability and Evaluation for AI Agents</a></h3><p><a class="more" href="../../system-observability-and-ai-agent-evaluation/id/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../choosing-data-storage-sqlite-postgres-agent-memory/id/" tabindex="-1" aria-hidden="true"><img src="../../choosing-data-storage-sqlite-postgres-agent-memory/2026-12-09-sd3-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../choosing-data-storage-sqlite-postgres-agent-memory/id/">Choosing Data Storage: SQLite, Postgres, and Agent Memory</a></h3><p><a class="more" href="../../choosing-data-storage-sqlite-postgres-agent-memory/id/">Read article →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
+</div>
+<div lang="id" data-language="id">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="../../" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="./" data-l="id" hreflang="id" aria-current="true">ID</a><a href="../en/" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="../../">Blog</a><span aria-hidden="true">/</span><span>System Design</span></nav>
+      <p class="kicker">System Design untuk Builder AI · SD8 <span class="badge-draft">Draf · Pratinjau</span></p>
+      <h1>Skala dan Isolasi Multi-Tenant</h1>
+      <p class="lead">Rencanakan skala dari satu VPS ke banyak layanan, periksa routing Caddy lokal, dan susun kebijakan tenant PostgreSQL dengan otorisasi jelas.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2027-02-19">Perkiraan terbit 19 Feb 2027</time><span class="dot">·</span><span>6 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../sd8-1.webp" width="1664" height="936" alt="Arsitektur berkembang dari satu VPS menjadi database dan worker terpisah, lalu dua API di belakang proxy." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">0. Pilih pemicu pertumbuhan</a></li><li><a href="#id-s2">1. Siapkan proses untuk direplikasi</a></li><li><a href="#id-s3">2. Periksa routing secara lokal</a></li><li><a href="#id-s4">3. Letakkan otorisasi tenant sebelum akses data</a></li><li><a href="#id-s5">4. Rencanakan migrasi dan pemulihan</a></li><li><a href="#id-s6">Checklist akhir</a></li><li><a href="#id-agent">Terapkan lewat agent-mu</a></li><li><a href="#id-s8">Ringkasan poin</a></li><li><a href="#id-s9">Sumber</a></li><li><a href="#id-faq">FAQ</a></li></ol></details>
+  <article class="prose">
+    <div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Ukur hambatan sebelum memilih VPS lebih besar atau node tambahan.</span></li><li><span>Pindahkan state permanen dari proses API sebelum menambah replika.</span></li><li><span>Siapkan pemeriksaan kesiapan dan rencana migrasi yang dapat dibatalkan.</span></li><li><span>Bawa konteks tenant yang sah ke database, antrean, cache, dan tool.</span></li></ol></div>
+<p>Asisten bantuanmu kini melayani beberapa organisasi pelanggan. Satu pelanggan mengirim batch besar ketika pelanggan lain membutuhkan jawaban segera. Saya akan memisahkan pertanyaan kapasitas dari isolasi: bagaimana permintaan dilayani, dan data siapa yang boleh dijangkau setiap permintaan? Nama, port, dan interval berikut adalah contoh fiktif.</p>
+<h2 id="id-s1">0. Pilih pemicu pertumbuhan</h2>
+<p>Saya menyarankan pencatatan latensi endpoint, umur antrean, CPU, memori, dan perebutan akses database pada beban yang mewakili pemakaian. Sepakati target layanan sebelum mengganti infrastruktur. Tabel berikut membantu keputusan, bukan jaminan kapasitas atau perbandingan harga.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Pengamatan</th><th>Pemeriksaan berikutnya</th></tr></thead><tbody><tr><td>Satu kueri tidak efisien mendominasi</td><td>Rencana kueri dan indeks</td></tr><tr><td>Memori tertekan, CPU masih longgar</td><td>Alokasi memori lebih besar</td></tr><tr><td>Batch menunda tugas interaktif</td><td>Kapasitas worker terpisah</td></tr><tr><td>Kapasitas API habis</td><td>Kesiapan replika dan state bersama</td></tr></tbody></table></div>
+<p>Jangan menjanjikan jumlah tenant hanya dari RAM. Bandingkan kapasitas terukur dengan penawaran aktual penyedia, termasuk penyimpanan, backup, dan pekerjaan operasional.</p>
+<h2 id="id-s2">1. Siapkan proses untuk direplikasi</h2>
+<p>Pendekatan Twelve-Factor menyimpan state permanen pada layanan pendukung, bukan mengandalkan memori proses atau berkas lokal lintas permintaan. <a href="https://12factor.net/processes" rel="noopener">The Twelve-Factor App: Processes</a>, dicek 10 Desember 2026.</p>
+<p>Untuk contoh ini, inventarisasi state percakapan, unggahan, rekaman idempotency, dan tugas antrean. Tetapkan pemilik penyimpanan masing-masing. Urutan yang saya usulkan: optimasi, VPS lebih besar bila beralasan, pemisahan database atau worker, lalu beberapa node API. Nilai ulang setiap perubahan, jangan menganggapnya tangga migrasi wajib.</p>
+<h2 id="id-s3">2. Periksa routing secara lokal</h2>
+<p>Caddy mendukung beberapa upstream, kebijakan pembagian beban, dan pemeriksaan kesehatan aktif. <a href="https://caddyserver.com/docs/caddyfile/directives/reverse_proxy" rel="noopener">Caddy reverse_proxy</a>, dicek 10 Desember 2026.</p>
+<p>Di sini <code>/healthz</code> berarti proses merespons; <code>/readyz</code> berarti instance boleh menerima trafik. Ini kontrak aplikasi kita. Demo mengembalikan sukses untuk keduanya tanpa memeriksa database. Ganti readiness dengan pemeriksaan berbatas waktu untuk dependensi yang memang diperlukan saat melayani permintaan.</p>
+<p>Tempat: berkas proyek lokal <code>health_demo.py</code>, akun pemilik proyek, Python tersedia. Buat backend kecil untuk memeriksa routing.</p>
+<pre><code>from http.server import BaseHTTPRequestHandler, HTTPServer
+import os
+
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        # Demo readiness only. Replace with bounded dependency checks.
+        status = 200 if self.path in ("/healthz", "/readyz") else 404
+        self.send_response(status)
+        self.end_headers()
+        self.wfile.write(b"ok" if status == 200 else b"not found")
+
+HTTPServer(("127.0.0.1", int(os.environ["PORT"])), Handler).serve_forever()</code></pre>
+<p>Perintah <code>PORT=...</code> memakai shell Linux/macOS. Bila <code>python</code> tidak tersedia di luar virtual environment, gunakan <code>python3</code> pada kedua backend.</p>
+<p>Tempat: terminal lokal A, akun pemilik proyek. Mulai backend contoh pertama.</p>
+<pre><code>PORT=9001 python health_demo.py</code></pre>
+<p>Tempat: terminal lokal B, akun pemilik proyek. Mulai backend contoh kedua.</p>
+<pre><code>PORT=9002 python health_demo.py</code></pre>
+<p>Tempat: berkas proyek lokal <code>Caddyfile</code>, akun pemilik proyek, Caddy terpasang. Atur proxy lokal dengan interval kesehatan sebagai contoh.</p>
+<pre><code>http://localhost:8080 {
+    reverse_proxy 127.0.0.1:9001 127.0.0.1:9002 {
+        lb_policy round_robin
+        health_uri /readyz
+        health_status 200
+        health_interval 10s
+        health_timeout 2s
+    }
+}</code></pre>
+<p>Tempat: terminal lokal C, akun pemilik proyek. Jalankan proxy contoh di latar depan.</p>
+<pre><code>caddy run --config ./Caddyfile --adapter caddyfile</code></pre>
+<p>Tempat: terminal lokal D, akun pemilik proyek. Minta rute kesiapan melalui proxy.</p>
+<pre><code>curl --fail --show-error http://localhost:8080/readyz</code></pre>
+<p>Lalu hentikan satu backend, beri waktu deteksi kesehatan, dan ulangi permintaan. Periksa catatan konsol backend untuk melihat proses penerima trafik. Ini hanya memeriksa routing lokal, bukan membuktikan ketersediaan lintas mesin. Hentikan seluruh proses contoh setelah selesai.</p>
+<figure class="inline-fig"><img src="../sd8-3.webp" width="1664" height="936" loading="lazy" decoding="async" alt="Proxy meneruskan lalu lintas ke backend yang siap dan menghindari backend yang belum siap." /></figure>
+<h2 id="id-s4">3. Letakkan otorisasi tenant sebelum akses data</h2>
+<p>Isolasi tenant harus mencegah satu tenant mengakses sumber daya tenant lain. Implementasinya bergantung pada arsitektur. <a href="https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/tenant-isolation.html" rel="noopener">AWS SaaS Lens: Tenant Isolation</a>, dicek 10 Desember 2026.</p>
+<p>Alur permintaan yang saya usulkan: autentikasi, pemeriksaan keanggotaan, konteks tenant yang sah, lalu akses sumber daya. Jangan menganggap tenant ID dari prompt sebagai otorisasi. Terapkan batas yang sama pada filter retrieval, kunci objek, kunci cache, tugas antrean, dan kredensial tool. Tetapkan batas konkurensi serta biaya per tenant secara terpisah dari batas tersebut.</p>
+<p>RLS PostgreSQL menyaring akses baris melalui kebijakan. Superuser dan role BYPASSRLS melewatinya; pemilik tabel biasanya juga demikian, kecuali dipaksa tunduk. <a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html" rel="noopener">PostgreSQL Row Security Policies</a>, dicek 10 Desember 2026.</p>
+<p>Tempat: database PostgreSQL lokal sekali pakai, akun superuser lokal (<code>postgres</code>). Buat tabel pembelajaran dan role runtime terbatas.</p>
+<pre><code>CREATE ROLE app_runtime NOLOGIN NOSUPERUSER NOBYPASSRLS;
+CREATE TABLE notes (
+    tenant_id text NOT NULL,
+    note_id text NOT NULL,
+    body text NOT NULL,
+    PRIMARY KEY (tenant_id, note_id)
+);
+INSERT INTO notes VALUES
+    ('tenant-a', 'note-1', 'A private note'),
+    ('tenant-b', 'note-1', 'B private note');
+ALTER TABLE notes ENABLE ROW LEVEL SECURITY;
+ALTER TABLE notes FORCE ROW LEVEL SECURITY;
+CREATE POLICY tenant_scope ON notes TO app_runtime
+    USING (tenant_id = current_setting('app.tenant_id', true))
+    WITH CHECK (tenant_id = current_setting('app.tenant_id', true));
+GRANT SELECT, INSERT, UPDATE, DELETE ON notes TO app_runtime;</code></pre>
+<p>Role PostgreSQL berlaku di tingkat cluster; hapus <code>app_runtime</code> saat membersihkan latihan setelah menghapus tabel dan pemberian izinnya. Administrator mengisi data awal; aplikasi harus terhubung lewat login khusus dengan keanggotaan runtime yang diperlukan saja. Jangan berikan kepemilikan tabel atau BYPASSRLS pada login tersebut. Pengaturan khusus berikut adalah konteks dari aplikasi, bukan bukti identitas mandiri. Hanya kode aplikasi tepercaya yang boleh memilihnya setelah memeriksa keanggotaan; jangan membuka SQL bebas untuk tenant.</p>
+<p>Tempat: database sekali pakai yang sama, akun superuser lokal (<code>postgres</code>), diperlukan di sini untuk <code>SET LOCAL ROLE app_runtime</code>. Gunakan role runtime sementara untuk membandingkan visibilitas tenant, lalu batalkan konteks.</p>
+<pre><code>BEGIN;
+SET LOCAL ROLE app_runtime;
+SELECT set_config('app.tenant_id', 'tenant-a', true);
+SELECT tenant_id, note_id FROM notes;
+ROLLBACK;
+BEGIN;
+SET LOCAL ROLE app_runtime;
+SELECT set_config('app.tenant_id', 'tenant-b', true);
+SELECT tenant_id, note_id FROM notes;
+ROLLBACK;</code></pre>
+<p>Harapannya, setiap transaksi hanya menampilkan tenant yang dipilih. Periksa juga konteks kosong dan penolakan penulisan lintas tenant dalam transaksi terpisah yang dibatalkan. Contoh ini mengajarkan kebijakan, bukan integrasi autentikasi atau connection pool lengkap.</p>
+<figure class="inline-fig"><img src="../sd8-2.webp" width="1664" height="936" loading="lazy" decoding="async" alt="Dua jalur tenant melewati pemeriksaan autentikasi dan keanggotaan sebelum mencapai database masing-masing." /></figure>
+<h2 id="id-s5">4. Rencanakan migrasi dan pemulihan</h2>
+<p>Sebelum memindahkan trafik, saya akan mensyaratkan latihan restore, perubahan skema kompatibel, perbandingan kapasitas, dan penanggung jawab rollback. Pindahkan trafik bertahap sambil membandingkan sinyal observability dan hasil evaluasi sebelum serta sesudah perpindahan. Pertahankan deduplikasi antrean dan otorisasi tenant yang sama pada worker lama serta baru. Tentukan kapan migrasi harus dihentikan sebelum dimulai.</p>
+<h2 id="id-s6">Checklist akhir</h2>
+<div class="tbl-wrap"><table class="tbl" data-fw-checklist="scaling-from-one-vps-to-multi-service-multi-tenant"><thead><tr><th>Langkah</th><th>Cara memeriksa</th><th>Sudah?</th></tr></thead><tbody><tr><td>0</td><td>Hambatan dan target layanan tercatat.</td><td>☐</td></tr><tr><td>1</td><td>State permanen punya pemilik penyimpanan bersama yang jelas.</td><td>☐</td></tr><tr><td>2</td><td>Permintaan lokal tetap dilayani setelah satu backend dihentikan.</td><td>☐</td></tr><tr><td>3</td><td>Visibilitas tenant, konteks kosong, dan penulisan terlarang diperiksa.</td><td>☐</td></tr><tr><td>4</td><td>Restore, perpindahan trafik, dan rollback punya penanggung jawab.</td><td>☐</td></tr></tbody></table></div>
+<h2 id="id-agent">Terapkan lewat agent-mu</h2>
+<div class="pm-toggle" role="group" aria-label="Versi prompt" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Siap pakai</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Isi sendiri</button></div>
+<div data-pm-panel="ready">
+<p>Salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu, lalu berikan teks artikelnya. Baca setiap usulan sebelum menyetujuinya. Ingin memakai datamu sendiri? Pilih “Isi sendiri”.</p>
+<p class="where"><strong>Agent AI: tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<pre class="pre-wrap"><code>Bantu saya menerapkan langkah 0 sampai 4 dari “Skala dan Isolasi Multi-Tenant” secara lokal untuk asisten bantuan. Mulai dari inventaris hambatan, demonstrasikan dua backend lokal melalui Caddy, dan tinjau kebijakan tenant PostgreSQL dalam database sekali pakai. Gunakan tenant fiktif dan pisahkan otorisasi dari label tenant. Berhenti setelah setiap langkah untuk tinjauan saya. Jangan meminta rahasia atau mengubah produksi. Akhiri dengan checklist migrasi dan keputusan rollback.</code></pre>
+</div>
+<div data-pm-panel="fill">
+<p>Ganti setiap isian dalam kurung siku dengan nilaimu sendiri, lalu salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu. Jangan isi password, token, atau key.</p>
+<p class="where"><strong>Agent AI: tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<pre class="pre-wrap"><code>Bantu saya menerapkan langkah 0 sampai 4 dari “Skala dan Isolasi Multi-Tenant” secara lokal. Aplikasi saya [aplikasi], database [database], model tenant [model], target layanan [target], dan anggaran [anggaran]. Wajibkan isian tersebut sebelum implementasi. Tinjau hambatan, state permanen, readiness, dan otorisasi tenant. Gunakan database sekali pakai serta tenant fiktif. Berhenti setelah setiap langkah untuk tinjauan saya. Jangan meminta rahasia atau mengubah produksi. Akhiri dengan checklist migrasi dan rollback.</code></pre>
+</div>
+<h2 id="id-s8">Ringkasan poin</h2>
+<ul><li>Tambah kapasitas berdasarkan bukti.</li><li>Siapkan state dan readiness sebelum replika.</li><li>Tinjau otorisasi tenant dari awal sampai akhir.</li></ul>
+<h2 id="id-s9">Sumber</h2>
+<ul><li><a href="https://caddyserver.com/docs/caddyfile/directives/reverse_proxy" rel="noopener">Caddy reverse_proxy</a>, dicek 10 Desember 2026.</li><li><a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html" rel="noopener">PostgreSQL Row Security Policies</a>, dicek 10 Desember 2026.</li><li><a href="https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/tenant-isolation.html" rel="noopener">AWS SaaS Lens: Tenant Isolation</a>, dicek 10 Desember 2026.</li><li><a href="https://12factor.net/processes" rel="noopener">The Twelve-Factor App: Processes</a>, dicek 10 Desember 2026.</li></ul>
+<h2 id="id-faq">FAQ</h2>
+<div class="faq-list"><details class="faq-item"><summary>Kapan memilih VPS lebih besar?</summary><p>Saya akan mempertimbangkannya ketika pengukuran menunjukkan batas sumber daya yang dapat ditangani mesin lebih besar, dan biaya keseluruhannya masih sesuai. Bandingkan dahulu perbaikan kueri serta pemisahan beban. Artikel ini tidak memberikan ambang trafik universal: pilih berdasarkan target layanan, bukti beban, penawaran penyedia, dan kemampuan mengoperasikan rancangan berikutnya secara berkelanjutan.</p></details>
+<details class="faq-item"><summary>Apakah tenant_id sudah memberi isolasi?</summary><p>Label tenant menjelaskan konteks, bukan membuktikan izin. Dalam rancangan ini, kode aplikasi tepercaya memeriksa keanggotaan dahulu, kemudian memilih konteks yang sah. Tinjau setiap jalur penyimpanan dan tool terhadap keputusan tersebut. Contoh database mempersempit akses baris, tetapi aplikasi tetap harus mencegah pemanggil memilih pengaturan tenant sembarang tanpa pemeriksaan otorisasi yang sesuai.</p></details>
+<details class="faq-item"><summary>Apakah dua proses API menghilangkan semua titik gagal?</summary><p>Latihan lokal hanya menunjukkan routing antarproses. Sebelum merencanakan beberapa mesin, saya akan meninjau proxy, database, antrean, penyimpanan bersama, dan penyedia eksternal secara terpisah. Tentukan kegagalan yang harus ditoleransi rancangan, lalu periksa setiap dependensi. Batasi klaim ketersediaan pada skenario yang benar-benar dapat diperagakan dan dioperasikan oleh tim sesuai kemampuan yang tersedia.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lihat seluruh serial</h2><p></p></div><a class="btn btn-lime" href="#id-s1">Kembali ke langkah pertama</a></div>
+      <nav class="series-pager" aria-label="Navigasi Serial B: System Design untuk Builder AI"><a class="sp-prev" href="../../system-observability-and-ai-agent-evaluation/id/" rel="prev"><span class="sp-dir">← Sebelumnya · SD7</span><span class="sp-title">Observability dan Evaluasi untuk Agent AI</span></a></nav><p class="sp-meta">Serial B: System Design untuk Builder AI · Bagian 8 dari 8 · <a href="../../series-system-design-for-ai-builders/">Lihat seluruh serial&nbsp;→</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Ringkasan</p><h3>Ingin versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class="btn btn-lime btn-block" href="#id-faq">Buka tanya jawab</a></div>
+    <div class="side-card"><p class="kicker">// Seri</p><h3>Serial B: System Design untuk Builder AI</h3><p>Bagian 8 dari 8.</p><a class="more" href="../../series-system-design-for-ai-builders/">Lihat seluruh serial&nbsp;→</a><br><a class="more" href="../../">Lihat semua artikel&nbsp;→</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../system-observability-and-ai-agent-evaluation/id/" tabindex="-1" aria-hidden="true"><img src="../../system-observability-and-ai-agent-evaluation/sd7-1.webp" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../system-observability-and-ai-agent-evaluation/id/">Observability dan Evaluasi untuk Agent AI</a></h3><p><a class="more" href="../../system-observability-and-ai-agent-evaluation/id/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../choosing-data-storage-sqlite-postgres-agent-memory/id/" tabindex="-1" aria-hidden="true"><img src="../../choosing-data-storage-sqlite-postgres-agent-memory/2026-12-09-sd3-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../choosing-data-storage-sqlite-postgres-agent-memory/id/">Pilih Penyimpanan Data: SQLite, Postgres, dan Memori Agent</a></h3><p><a class="more" href="../../choosing-data-storage-sqlite-postgres-agent-memory/id/">Baca artikel →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script>(function(){
+const config={"titles":{"en":"Scaling and Multi-Tenant Isolation","id":"Skala dan Isolasi Multi-Tenant"},"descriptions":{"en":"Plan growth from one VPS to multiple services, check Caddy routing locally, and introduce PostgreSQL tenant policies with explicit authorization boundaries.","id":"Rencanakan skala dari satu VPS ke banyak layanan, periksa routing Caddy lokal, dan susun kebijakan tenant PostgreSQL dengan otorisasi jelas."},"faq":{"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"When should I choose a larger VPS?","acceptedAnswer":{"@type":"Answer","text":"I would consider it when measurements point to a resource limit that a larger machine can address, and the full cost remains acceptable. First compare query improvements and workload separation. This article gives no universal traffic threshold: choose using your service target, workload evidence, provider quotes, and ability to operate the next design."}},{"@type":"Question","name":"Does tenant_id provide isolation?","acceptedAnswer":{"@type":"Answer","text":"A tenant label describes context; it does not prove permission. In this design, trusted application code first verifies membership and then selects the authorized context. Review every storage and tool path against that decision. The database example narrows row access, but the surrounding application must still prevent callers from choosing arbitrary tenant settings."}},{"@type":"Question","name":"Do two API processes remove every failure point?","acceptedAnswer":{"@type":"Answer","text":"The local exercise only demonstrates routing between processes. Before planning multiple machines, I would separately review the proxy, database, queue, shared storage, and external provider. Define which failures the design must tolerate, then inspect each dependency. Keep the availability claim limited to the scenario you can actually demonstrate and operate."}}]},"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Kapan memilih VPS lebih besar?","acceptedAnswer":{"@type":"Answer","text":"Saya akan mempertimbangkannya ketika pengukuran menunjukkan batas sumber daya yang dapat ditangani mesin lebih besar, dan biaya keseluruhannya masih sesuai. Bandingkan dahulu perbaikan kueri serta pemisahan beban. Artikel ini tidak memberikan ambang trafik universal: pilih berdasarkan target layanan, bukti beban, penawaran penyedia, dan kemampuan mengoperasikan rancangan berikutnya secara berkelanjutan."}},{"@type":"Question","name":"Apakah tenant_id sudah memberi isolasi?","acceptedAnswer":{"@type":"Answer","text":"Label tenant menjelaskan konteks, bukan membuktikan izin. Dalam rancangan ini, kode aplikasi tepercaya memeriksa keanggotaan dahulu, kemudian memilih konteks yang sah. Tinjau setiap jalur penyimpanan dan tool terhadap keputusan tersebut. Contoh database mempersempit akses baris, tetapi aplikasi tetap harus mencegah pemanggil memilih pengaturan tenant sembarang tanpa pemeriksaan otorisasi yang sesuai."}},{"@type":"Question","name":"Apakah dua proses API menghilangkan semua titik gagal?","acceptedAnswer":{"@type":"Answer","text":"Latihan lokal hanya menunjukkan routing antarproses. Sebelum merencanakan beberapa mesin, saya akan meninjau proxy, database, antrean, penyimpanan bersama, dan penyedia eksternal secara terpisah. Tentukan kegagalan yang harus ditoleransi rancangan, lalu periksa setiap dependensi. Batasi klaim ketersediaan pada skenario yang benar-benar dapat diperagakan dan dioperasikan oleh tim sesuai kemampuan yang tersedia."}}]}}};
+function setLang(l){
+ l=l==='id'?'id':'en';
+ document.documentElement.lang=l;
+ document.querySelectorAll('[data-language]').forEach(function(e){e.hidden=e.dataset.language!==l;});
+ document.querySelectorAll('[data-l]').forEach(function(a){a.setAttribute('aria-current',String(a.dataset.l===l));});
+ document.title=config.titles[l];
+ document.querySelector('meta[name="description"]').content=config.descriptions[l];
+ ['og:title','twitter:title','og:description','twitter:description'].forEach(function(key){document.querySelector('meta['+(key.startsWith('og:')?'property':'name')+'="'+key+'"]').content=key.endsWith('title')?config.titles[l]:config.descriptions[l];});
+ document.querySelector('meta[property="og:locale"]').content=l==='en'?'en_US':'id_ID';
+ document.querySelector('meta[property="og:locale:alternate"]').content=l==='en'?'id_ID':'en_US';
+ const node=document.getElementById('structured-data'),data=JSON.parse(node.textContent);
+ data['@graph']=data['@graph'].map(function(x){return x['@type']==='FAQPage'?config.faq[l]:x;});node.textContent=JSON.stringify(data);
+ try{localStorage.setItem('fw-lang',l);}catch(e){}
+}
+window.setLang=setLang;
+function fromLocation(){setLang('id');}
+fromLocation();
+})();</script>
+<script>(function(){
+function u(){return location.href.split('#')[0];}
+document.querySelectorAll('[data-share]').forEach(function(a){
+ a.addEventListener('click',function(e){var k=a.dataset.share,url=encodeURIComponent(u()),t=encodeURIComponent(document.title);
+  if(k==='copy'){e.preventDefault();var s=a.closest('.side-card').querySelector('.share-status');(navigator.clipboard?navigator.clipboard.writeText(u()):Promise.reject()).then(function(){s.textContent=a.dataset.done;},function(){s.textContent=u();});return;}
+  a.href=k==='wa'?'https://wa.me/?text='+t+'%20'+url:k==='li'?'https://www.linkedin.com/sharing/share-offsite/?url='+url:'https://x.com/intent/post?url='+url+'&text='+t;});});
+var mq=window.matchMedia('(max-width: 900px)');function tocMode(){document.querySelectorAll('details.toc').forEach(function(d){d.open=!mq.matches;});}
+tocMode();mq.addEventListener&&mq.addEventListener('change',tocMode);
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){if(mq.matches)a.closest('details').open=false;});});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.id;document.querySelectorAll('.toc a').forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});}});},{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('.prose h2[id]').forEach(function(h){io.observe(h);});}
+var LL={id:{c:'Salin',d:'Tersalin',f:'Gagal menyalin',a:'Salin perintah'},en:{c:'Copy',d:'Copied!',f:'Copy failed',a:'Copy command'}},cnt={};
+function cleanCode(t){return t.replace(/\r/g,'').split('\n').map(function(x){return x.replace(/[ \t ]+$/,'');}).join('\n').replace(/^\n+|\n+$/g,'');}
+function fallback(t){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);return ok;}
+function copyText(t){if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).catch(function(){if(!fallback(t))throw new Error('x');});}return new Promise(function(ok,no){fallback(t)?ok():no(new Error('x'));});}
+document.querySelectorAll('.prose pre').forEach(function(pre){var code=pre.querySelector('code')||pre;var box=pre.closest('[data-language]');var lg=((box&&box.dataset.language)||document.documentElement.lang||'en').slice(0,2)==='id'?'id':'en';var L=LL[lg];cnt[lg]=(cnt[lg]||0)+1;var i=cnt[lg]-1;
+ var w=document.createElement('div');w.className='code-block';pre.parentNode.insertBefore(w,pre);w.appendChild(pre);
+ var b=document.createElement('button');b.type='button';b.className='copy-btn';b.textContent=L.c;b.setAttribute('aria-label',L.a+' '+(i+1));
+ var live=document.createElement('span');live.className='sr-only';live.setAttribute('aria-live','polite');
+ var tm;b.addEventListener('click',function(){copyText(cleanCode(code.textContent)).then(function(){b.textContent=L.d;b.classList.add('done');live.textContent=L.d;},function(){b.textContent=L.f;live.textContent=L.f;}).then(function(){clearTimeout(tm);tm=setTimeout(function(){b.textContent=L.c;b.classList.remove('done');live.textContent='';},2000);});});
+ w.appendChild(b);w.appendChild(live);});
+})();</script>
+<script id="fw-checklist-js">(function(){
+var T={id:{c:function(x,n){return x+' dari '+n+' selesai';},r:'Reset centang',n:'Centangmu hanya tersimpan di browser ini.'},en:{c:function(x,n){return x+' of '+n+' done';},r:'Reset checks',n:'Your checks are saved only in this browser.'}};
+function load(k){try{var v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}}
+function save(k,v){try{if(v.length)localStorage.setItem(k,JSON.stringify(v));else localStorage.removeItem(k);}catch(e){}}
+document.querySelectorAll('[data-fw-checklist]').forEach(function(box){
+ var slug=box.getAttribute('data-fw-checklist'),wrap=box.closest('[data-language]'),lg=(wrap&&wrap.getAttribute('data-language'))==='id'?'id':'en',L=T[lg],key='fw-checklist:'+slug+':'+lg;
+ var isT=box.tagName==='TABLE',rows=isT?box.querySelectorAll('tbody tr'):box.children,saved=load(key),cbs=[];
+ Array.prototype.forEach.call(rows,function(r,i){
+  var id='fwc-'+slug+'-'+lg+'-'+(i+1),cb=document.createElement('input'),lab=document.createElement('label');
+  cb.type='checkbox';cb.id=id;cb.className='fwc-box';cb.checked=saved.indexOf(i)>-1;lab.htmlFor=id;
+  if(isT){var td=r.querySelectorAll('td');if(td.length<2)return;while(td[0].firstChild)lab.appendChild(td[0].firstChild);td[0].appendChild(lab);td[td.length-1].textContent='';td[td.length-1].appendChild(cb);}
+  else{var f=r.firstChild;if(f&&f.nodeType===3)f.nodeValue=f.nodeValue.replace(/^\s*☐\s*/,'');while(r.firstChild)lab.appendChild(r.firstChild);r.appendChild(cb);r.appendChild(lab);}
+  r.classList.toggle('fwc-done',cb.checked);cbs.push({cb:cb,r:r,i:i});});
+ if(!cbs.length)return;
+ if(!isT)box.classList.add('fwc-list');
+ var head=document.createElement('div');head.className='fwc-head';
+ head.innerHTML='<div class="fwc-bar"><span class="fwc-count" aria-live="polite"></span><button type="button" class="fwc-reset"></button></div><p class="fwc-note"></p>';
+ var cnt=head.querySelector('.fwc-count'),btn=head.querySelector('.fwc-reset');btn.textContent=L.r;head.querySelector('.fwc-note').textContent=L.n;
+ box.parentNode.insertBefore(head,box);
+ function upd(){var on=[];cbs.forEach(function(o){o.r.classList.toggle('fwc-done',o.cb.checked);if(o.cb.checked)on.push(o.i);});cnt.textContent=L.c(on.length,cbs.length);return on;}
+ cbs.forEach(function(o){o.cb.addEventListener('change',function(){save(key,upd());});});
+ btn.addEventListener('click',function(){cbs.forEach(function(o){o.cb.checked=false;});save(key,upd());});
+ upd();});
+})();</script>
+<script id="pm-toggle-js">(function(){var K='sd8-pm',cur='ready';try{var v=sessionStorage.getItem(K);if(v==='fill')cur=v;}catch(e){}
+function apply(){document.querySelectorAll('[data-pm-panel]').forEach(function(p){p.hidden=p.getAttribute('data-pm-panel')!==cur;});document.querySelectorAll('.pm-btn').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-pm')===cur?'true':'false');});}
+document.querySelectorAll('.pm-toggle').forEach(function(t){t.hidden=false;});
+document.querySelectorAll('.pm-btn').forEach(function(b){b.addEventListener('click',function(){cur=b.getAttribute('data-pm');try{sessionStorage.setItem(K,cur);}catch(e){}apply();});});
+apply();})();</script>
+</body></html>
