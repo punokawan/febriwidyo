@@ -155,6 +155,7 @@ ul.fwc-list,ol.fwc-list{list-style:none;padding-left:0}
 @media (max-width:640px){.series-pager{grid-template-columns:1fr}.series-pager .sp-next{grid-column:1;text-align:left}}
 </style>
 <style id="fx-ideas">@media (max-width:360px){.nav{gap:12px}.brand{gap:8px}.brand strong{font-size:13px}.lang-toggle a{padding:7px 8px}}.byline .checked{white-space:nowrap}</style>
+<style id="pre-css">.prereq{border:1px solid var(--line);border-left:3px solid var(--green);background:var(--surface);border-radius:var(--radius-lg);padding:14px 18px 12px;margin:16px 0}.prereq h2{margin:0 0 6px;font-size:1.05rem}.prereq ul{margin:0;padding-left:1.2em}.prereq li{margin:3px 0;overflow-wrap:anywhere}.prereq-meta{margin:8px 0 0;font-size:.95rem;color:var(--ink-2)}</style>
 </head><body>
 <div lang="en" data-language="en">
 <header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
@@ -178,10 +179,10 @@ ul.fwc-list,ol.fwc-list{list-style:none;padding-left:0}
 <div class="shell post-layout">
   <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">0. Confirm your A2 app is ready for a proxy</a></li><li><a href="#en-s2">1. Point your domain DNS records to the VPS IP</a></li><li><a href="#en-s3">2. Open ports 80 and 443 in the UFW firewall</a></li><li><a href="#en-s4">3. Install Caddy from the official stable repository</a></li><li><a href="#en-s5">4. Configure the reverse proxy and automatic HTTPS</a></li><li><a href="#en-s6">5. Verify HTTPS and automatic renewal readiness</a></li><li><a href="#en-s7">Final checklist</a></li><li><a href="#en-agent">Apply it with your AI agent</a></li><li><a href="#en-s9">Sources and review date</a></li><li><a href="#en-s10">Frequently asked questions</a></li></ol></details>
   <article class="prose">
-    <div class="quick"><h2>Quick summary</h2><ol><li><span>Keep the backend on <code>127.0.0.1:3000</code>; do not expose port <code>3000</code>.</span></li><li><span>Point the DNS A record to the VPS IPv4; add AAAA only with working IPv6.</span></li><li><span>Allow TCP <code>80</code> and <code>443</code> in UFW and the provider firewall.</span></li><li><span>Install Caddy from its official stable repository.</span></li><li><span>Configure the domain and proxy, then validate before reloading.</span></li><li><span>Check redirects, an application GET, certificate trust, and renewal readiness.</span></li></ol></div>
+    <div class="quick"><h2>Quick summary</h2><ol><li><span>Keep the backend on <code>127.0.0.1:3000</code>; do not expose port <code>3000</code>.</span></li><li><span>Point the DNS A record to the VPS IPv4; add AAAA only with working IPv6.</span></li><li><span>Allow TCP <code>80</code> and <code>443</code> in UFW and the provider firewall.</span></li><li><span>Install Caddy from its official stable repository.</span></li><li><span>Configure the domain and proxy, then validate before reloading.</span></li><li><span>Check redirects, an application GET, certificate trust, and renewal readiness.</span></li></ol></div><div class="prereq"><h2>Before you start</h2><ul><li>Completed: A1, A2, and A3.</li><li>A domain you manage and access to its DNS settings.</li><li>The VPS public IP address and an ACME contact email.</li><li>Access as the sudo user username, an active app.service on 127.0.0.1:3000, and UFW plus provider firewall settings.</li></ul></div>
     <p>Your A2 app runs on <code>127.0.0.1:3000</code>, with secrets handled through A3. Now you will add a domain and Caddy as the public HTTPS entry point while keeping the application port local.</p>
 <h2 id="en-s1">0. Confirm your A2 app is ready for a proxy</h2>
-<p>Check the A2 service before adding a proxy. Caddy receives public connections and forwards them to <code>127.0.0.1:3000</code>; the app does not need a public listening port.</p>
+<p>Check the A2 service before adding a proxy to <code>127.0.0.1:3000</code>; keep the app port local.</p>
 
 <h3>0.1 Check the backend and network</h3>
 <p class="where"><strong>VPS: as sudo user (username)</strong></p>
@@ -262,7 +263,7 @@ sudo nano /etc/caddy/Caddyfile</code></pre>
 example.com {
 	reverse_proxy 127.0.0.1:3000
 }</code></pre>
-<p><strong>Success check:</strong> Replace <code>example.com</code> and <code>you@example.com</code> with your domain and email. Do not prefix the site name with <code>http://</code>, which disables automatic HTTPS. This is configuration, not a shell command; validate it and test HTTPS below.</p>
+<p><strong>Success check:</strong> Replace <code>example.com</code> and <code>you@example.com</code> with your domain and email. Do not prefix the site name with <code>http://</code>, which disables automatic HTTPS. Validate the configuration and test HTTPS below.</p>
 <h3>4.3 Add a www redirect if needed</h3>
 <p class="where"><strong>VPS configuration /etc/caddy/Caddyfile, not a shell command</strong></p>
 <pre><code># Optional: redirect www to the apex domain (enable only if www DNS record exists)
@@ -283,7 +284,7 @@ sudo systemctl status caddy --no-pager</code></pre>
 <p>For repeated experiments, the documentation recommends the ACME staging endpoint to avoid exhausting production limits (S11). Browsers do not trust staging certificates. Configure the global <code>acme_ca</code> option as documented, then remove the staging setting and reload before production checks.</p>
 <figure class="inline-fig"><img src="../2026-12-08-a4-isi-2-caddy-proxy-https-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A glowing line connects a capsule containing a padlock to a cream app cube through a green-and-cream gateway." /></figure>
 <h2 id="en-s6">5. Verify HTTPS and automatic renewal readiness</h2>
-<p>Test from your local computer so requests pass through public DNS and the public entry point. Check redirects, application responses, certificate trust, and renewal readiness separately.</p>
+<p>Test from your local computer through public DNS and the public network path. Check redirects, the app, certificate trust, and renewal readiness separately.</p>
 <h3>5.1 Test redirects and the application response</h3>
 <p class="where"><strong>Local computer: your own terminal, regular user account (not on the VPS)</strong></p>
 <pre><code># Confirm HTTP (port 80) redirects automatically to HTTPS (308 Permanent Redirect)
@@ -602,10 +603,10 @@ the article.</code></pre>
 <div class="shell post-layout">
   <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">0. Pastikan aplikasi A2 siap menerima proxy</a></li><li><a href="#id-s2">1. Arahkan catatan DNS domain ke IP VPS</a></li><li><a href="#id-s3">2. Buka port 80 dan 443 di firewall UFW</a></li><li><a href="#id-s4">3. Pasang Caddy dari repositori stabil resmi</a></li><li><a href="#id-s5">4. Konfigurasi reverse proxy dan HTTPS otomatis</a></li><li><a href="#id-s6">5. Verifikasi HTTPS dan kesiapan pembaruan otomatis</a></li><li><a href="#id-s7">Checklist akhir</a></li><li><a href="#id-agent">Terapkan lewat agent-mu</a></li><li><a href="#id-s9">Sumber dan tanggal tinjauan</a></li><li><a href="#id-s10">Tanya jawab</a></li></ol></details>
   <article class="prose">
-    <div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Pertahankan backend di <code>127.0.0.1:3000</code>; jangan buka port <code>3000</code>.</span></li><li><span>Arahkan DNS A ke IPv4 VPS; pasang AAAA hanya jika IPv6 berfungsi.</span></li><li><span>Buka TCP <code>80</code> dan <code>443</code> di UFW serta firewall penyedia.</span></li><li><span>Pasang Caddy dari repositori stabil resminya.</span></li><li><span>Tulis domain dan reverse proxy, lalu validasi sebelum reload.</span></li><li><span>Periksa redirect, GET aplikasi, sertifikat tepercaya, dan kesiapan pembaruan.</span></li></ol></div>
+    <div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Pertahankan backend di <code>127.0.0.1:3000</code>; jangan buka port <code>3000</code>.</span></li><li><span>Arahkan DNS A ke IPv4 VPS; pasang AAAA hanya jika IPv6 berfungsi.</span></li><li><span>Buka TCP <code>80</code> dan <code>443</code> di UFW serta firewall penyedia.</span></li><li><span>Pasang Caddy dari repositori stabil resminya.</span></li><li><span>Tulis domain dan reverse proxy, lalu validasi sebelum reload.</span></li><li><span>Periksa redirect, GET aplikasi, sertifikat tepercaya, dan kesiapan pembaruan.</span></li></ol></div><div class="prereq"><h2>Sebelum mulai</h2><ul><li>Sudah selesai: A1, A2, dan A3.</li><li>Domain yang kamu kelola beserta akses pengaturan DNS.</li><li>Alamat IP publik VPS dan email untuk kontak ACME.</li><li>Akses user sudo username, app.service aktif di 127.0.0.1:3000, serta pengaturan UFW dan firewall penyedia.</li></ul></div>
     <p>Aplikasi A2 sudah berjalan di <code>127.0.0.1:3000</code>, dan secret sudah dipisahkan lewat A3. Sekarang kamu menambahkan domain dan Caddy sebagai pintu masuk HTTPS publik, sambil mempertahankan port aplikasi hanya untuk akses lokal.</p>
 <h2 id="id-s1">0. Pastikan aplikasi A2 siap menerima proxy</h2>
-<p>Pastikan layanan dari A2 berjalan sebelum menambah proxy. Caddy menerima koneksi publik dan meneruskannya ke <code>127.0.0.1:3000</code>; aplikasi tidak perlu membuka port langsung ke internet.</p>
+<p>Periksa layanan A2 sebelum menambahkan proxy ke <code>127.0.0.1:3000</code>; port aplikasi tetap lokal.</p>
 
 <h3>0.1 Cek backend dan jaringan</h3>
 <p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
@@ -686,7 +687,7 @@ sudo nano /etc/caddy/Caddyfile</code></pre>
 example.com {
 	reverse_proxy 127.0.0.1:3000
 }</code></pre>
-<p><strong>Tanda berhasil:</strong> Ganti <code>example.com</code> dan <code>you@example.com</code> dengan domain serta email milikmu. Jangan memberi awalan <code>http://</code> pada nama situs karena itu mematikan HTTPS otomatis. Blok ini adalah konfigurasi, bukan perintah shell; keberhasilannya diperiksa saat validasi dan pengujian HTTPS.</p>
+<p><strong>Tanda berhasil:</strong> Ganti <code>example.com</code> dan <code>you@example.com</code> dengan domain serta email milikmu. Jangan memberi awalan <code>http://</code> pada nama situs karena itu mematikan HTTPS otomatis. Validasi konfigurasi dan uji HTTPS di bawah.</p>
 <h3>4.3 Tambahkan redirect www jika diperlukan</h3>
 <p class="where"><strong>Konfigurasi /etc/caddy/Caddyfile di VPS, bukan perintah shell</strong></p>
 <pre><code># Optional: redirect www to the apex domain (enable only if www DNS record exists)
@@ -707,7 +708,7 @@ sudo systemctl status caddy --no-pager</code></pre>
 <p>Untuk percobaan berulang, dokumentasi menyarankan endpoint staging ACME agar tidak menghabiskan batas produksi (S11). Sertifikat staging tidak dipercaya browser. Gunakan opsi global <code>acme_ca</code> sesuai dokumentasi, kemudian hapus pengaturan staging dan reload sebelum pemeriksaan produksi.</p>
 <figure class="inline-fig"><img src="../2026-12-08-a4-isi-2-caddy-proxy-https-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Jalur bercahaya menghubungkan kapsul bergembok ke kubus aplikasi krem melalui gerbang hijau-krem." /></figure>
 <h2 id="id-s6">5. Verifikasi HTTPS dan kesiapan pembaruan otomatis</h2>
-<p>Uji dari komputer lokal agar koneksi melewati DNS dan pintu masuk publik. Pisahkan pemeriksaan redirect, respons aplikasi, kepercayaan sertifikat, dan kesiapan pembaruan.</p>
+<p>Uji dari komputer lokal melalui DNS dan jalur publik. Periksa redirect, aplikasi, kepercayaan sertifikat, dan kesiapan pembaruan secara terpisah.</p>
 <h3>5.1 Uji redirect dan respons aplikasi</h3>
 <p class="where"><strong>Komputer lokal: terminal di komputermu, akun user biasa (bukan di VPS)</strong></p>
 <pre><code># Confirm HTTP (port 80) redirects automatically to HTTPS (308 Permanent Redirect)
