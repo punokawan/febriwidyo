@@ -40,12 +40,13 @@
       "inLanguage": "en",
       "author": {
         "@type": "Person",
-        "name": "Febrianto Widyoutomo"
+        "name": "Febrianto Widyoutomo",
+        "url": "https://punokawan.github.io/febriwidyo/"
       },
       "datePublished": "2026-12-08",
       "dateModified": "2026-12-08",
-      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/connect-domain-and-https-on-vps/",
-      "url": "https://punokawan.github.io/febriwidyo/blog/connect-domain-and-https-on-vps/",
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/connect-domain-and-https-on-vps/en/",
+      "url": "https://punokawan.github.io/febriwidyo/blog/connect-domain-and-https-on-vps/en/",
       "image": "https://punokawan.github.io/febriwidyo/blog/connect-domain-and-https-on-vps/2026-12-08-a4-hero-a-v1.png"
     },
     {
@@ -83,6 +84,29 @@
             "@type": "Answer",
             "text": "Let's Encrypt enforces production limits, including 5 certificates per exact set of identifiers every 7 days and 5 authorization failures per identifier per hour as of August 5, 2026. During repeated tests, point Caddy's global acme_ca option to the Let's Encrypt staging endpoint first, then remove it before going live."
           }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://punokawan.github.io/febriwidyo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://punokawan.github.io/febriwidyo/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Connect Your Domain and Enable HTTPS on a VPS",
+          "item": "https://punokawan.github.io/febriwidyo/blog/connect-domain-and-https-on-vps/en/"
         }
       ]
     }
@@ -130,6 +154,7 @@ ul.fwc-list,ol.fwc-list{list-style:none;padding-left:0}
 .card-glos .glos-media{text-decoration:none;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:var(--dark,#0c1511);color:var(--lime,#b5f86b);font:600 40px/1 var(--mono,monospace);letter-spacing:.04em}
 @media (max-width:640px){.series-pager{grid-template-columns:1fr}.series-pager .sp-next{grid-column:1;text-align:left}}
 </style>
+<style id="fx-ideas">@media (max-width:360px){.nav{gap:12px}.brand{gap:8px}.brand strong{font-size:13px}.lang-toggle a{padding:7px 8px}}.byline .checked{white-space:nowrap}</style>
 </head><body>
 <div lang="en" data-language="en">
 <header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
@@ -145,7 +170,7 @@ ul.fwc-list,ol.fwc-list{list-style:none;padding-left:0}
       <p class="kicker">Beginner AI & Builder Tips · #4</p>
       <h1>Connect Your Domain and Enable HTTPS on a VPS</h1>
       <p class="lead">Connect a domain to your Ubuntu 24.04 VPS with Caddy automatic HTTPS: point DNS A/AAAA records, open UFW ports 80/443, proxy 127.0.0.1:3000, verify TLS.</p>
-      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">Dec 8, 2026</time><span class="dot">·</span><span>13 min read</span></div>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">Dec 8, 2026</time><span class="dot">·</span><span>13 min read</span><span class="dot">·</span><span class="checked">Last checked <time datetime="2026-12-08">Dec 8, 2026</time></span></div>
     </div>
     <figure class="hero-figure"><img src="../2026-12-08-a4-hero-a-v1.png" width="1672" height="941" alt="A glowing green bridge with a glass padlock at its center connects a miniature globe to a cream server tower." fetchpriority="high" /></figure>
   </div>
@@ -569,7 +594,7 @@ the article.</code></pre>
       <p class="kicker">Seri Tips Pemula AI & Builder · #4</p>
       <h1>Hubungkan Domain dan Aktifkan HTTPS di VPS</h1>
       <p class="lead">Hubungkan domain ke VPS Ubuntu 24.04 dan aktifkan HTTPS otomatis lewat Caddy reverse proxy: atur DNS A/AAAA, buka UFW 80/443, redirect 308, dan cek TLS.</p>
-      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">8 Des 2026</time><span class="dot">·</span><span>12 menit baca</span></div>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-08">8 Des 2026</time><span class="dot">·</span><span>12 menit baca</span><span class="dot">·</span><span class="checked">Terakhir dicek <time datetime="2026-12-08">8 Des 2026</time></span></div>
     </div>
     <figure class="hero-figure"><img src="../2026-12-08-a4-hero-a-v1.png" width="1672" height="941" alt="Jembatan hijau bercahaya dengan gembok kaca di tengah menghubungkan bola dunia mini ke menara server krem." fetchpriority="high" /></figure>
   </div>
@@ -1067,4 +1092,16 @@ function apply(){document.querySelectorAll('[data-pm-panel]').forEach(function(p
 document.querySelectorAll('.pm-toggle').forEach(function(t){t.hidden=false;});
 document.querySelectorAll('.pm-btn').forEach(function(b){b.addEventListener('click',function(){cur=b.getAttribute('data-pm');try{sessionStorage.setItem(K,cur);}catch(e){}apply();});});
 apply();})();</script>
+<script id="fw-sec-js">(function(){
+function box(l){return document.querySelector('[data-language="'+l+'"]');}
+function hs(b){if(!b)return[];var p=b.querySelectorAll('.prose h2,.prose h3');if(!p.length)p=b.querySelectorAll('main h2,main h3');if(!p.length)p=b.querySelectorAll('h2,h3');return[].slice.call(p);}
+function cur(){var b=document.querySelector('[data-language]:not([hidden])');return b?b.dataset.language:document.documentElement.lang;}
+function same(){var a=hs(box('id')),b=hs(box('en'));return a.length&&a.length===b.length;}
+function idx(){var h=hs(box(cur())),n=0,y=110;for(var i=0;i<h.length;i++){if(h[i].getBoundingClientRect().top<=y)n=i+1;else break;}return n;}
+function go(n,l){var h=hs(box(l||cur()))[n-1];if(h)h.scrollIntoView({block:'start',behavior:'auto'});}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-toggle a[data-l]');if(!a||a.dataset.l===cur())return;var n=same()?idx():0;var href=a.getAttribute('href')||'';
+ if(href.charAt(0)==='#'){if(n)setTimeout(function(){go(n,a.dataset.l);},0);return;}
+ a.setAttribute('href',href.split('#')[0]+(n?'#sec-'+n:''));},true);
+var m=/^#sec-(\d+)$/.exec(location.hash);if(m&&same()){var n=+m[1];go(n);window.addEventListener('load',function(){go(n);});}
+})();</script>
 </body></html>
