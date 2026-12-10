@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://punokawan.github.io/febriwidyo/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://punokawan.github.io/febriwidyo/blog/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/en/</loc><lastmod>2026-12-08</lastmod>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/en/</loc><lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/en/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/id/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/" />
   </url>
-  <url><loc>https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/id/</loc><lastmod>2026-12-08</lastmod>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/id/</loc><lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/en/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/id/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/" />
@@ -22,62 +22,62 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/series-secure-vps-to-ai-agents/id/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/series-secure-vps-to-ai-agents/" />
   </url>
-<url><loc>https://punokawan.github.io/febriwidyo/blog/deploy-app-on-vps-with-systemd/en/</loc><lastmod>2026-12-09</lastmod>
+<url><loc>https://punokawan.github.io/febriwidyo/blog/deploy-app-on-vps-with-systemd/en/</loc><lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/deploy-app-on-vps-with-systemd/en/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/deploy-app-on-vps-with-systemd/id/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/deploy-app-on-vps-with-systemd/" />
   </url>
-  <url><loc>https://punokawan.github.io/febriwidyo/blog/deploy-app-on-vps-with-systemd/id/</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/deploy-app-on-vps-with-systemd/id/</loc><lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/deploy-app-on-vps-with-systemd/en/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/deploy-app-on-vps-with-systemd/id/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/deploy-app-on-vps-with-systemd/" />
   </url>
-  <url><loc>https://punokawan.github.io/febriwidyo/blog/store-secrets-and-api-keys-safely-vps/en/</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/store-secrets-and-api-keys-safely-vps/en/</loc><lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/store-secrets-and-api-keys-safely-vps/en/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/store-secrets-and-api-keys-safely-vps/id/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/store-secrets-and-api-keys-safely-vps/" />
   </url>
-  <url><loc>https://punokawan.github.io/febriwidyo/blog/store-secrets-and-api-keys-safely-vps/id/</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/store-secrets-and-api-keys-safely-vps/id/</loc><lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/store-secrets-and-api-keys-safely-vps/en/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/store-secrets-and-api-keys-safely-vps/id/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/store-secrets-and-api-keys-safely-vps/" />
   </url>
-  <url><loc>https://punokawan.github.io/febriwidyo/blog/connect-domain-and-https-on-vps/en/</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/connect-domain-and-https-on-vps/en/</loc><lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/connect-domain-and-https-on-vps/en/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/connect-domain-and-https-on-vps/id/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/connect-domain-and-https-on-vps/" />
   </url>
-  <url><loc>https://punokawan.github.io/febriwidyo/blog/connect-domain-and-https-on-vps/id/</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/connect-domain-and-https-on-vps/id/</loc><lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/connect-domain-and-https-on-vps/en/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/connect-domain-and-https-on-vps/id/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/connect-domain-and-https-on-vps/" />
   </url>
-  <url><loc>https://punokawan.github.io/febriwidyo/blog/backup-vps-app-and-test-restore/en/</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/backup-vps-app-and-test-restore/en/</loc><lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/backup-vps-app-and-test-restore/en/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/backup-vps-app-and-test-restore/id/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/backup-vps-app-and-test-restore/" />
   </url>
-  <url><loc>https://punokawan.github.io/febriwidyo/blog/backup-vps-app-and-test-restore/id/</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/backup-vps-app-and-test-restore/id/</loc><lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/backup-vps-app-and-test-restore/en/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/backup-vps-app-and-test-restore/id/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/backup-vps-app-and-test-restore/" />
   </url>
-  <url><loc>https://punokawan.github.io/febriwidyo/blog/monitor-vps-apps-and-security-updates/en/</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/monitor-vps-apps-and-security-updates/en/</loc><lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/monitor-vps-apps-and-security-updates/en/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/monitor-vps-apps-and-security-updates/id/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/monitor-vps-apps-and-security-updates/" />
   </url>
-  <url><loc>https://punokawan.github.io/febriwidyo/blog/monitor-vps-apps-and-security-updates/id/</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/monitor-vps-apps-and-security-updates/id/</loc><lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/monitor-vps-apps-and-security-updates/en/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/monitor-vps-apps-and-security-updates/id/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/monitor-vps-apps-and-security-updates/" />
   </url>
-  <url><loc>https://punokawan.github.io/febriwidyo/blog/run-your-first-ai-bot-safely-on-vps/en/</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/run-your-first-ai-bot-safely-on-vps/en/</loc><lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/run-your-first-ai-bot-safely-on-vps/en/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/run-your-first-ai-bot-safely-on-vps/id/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/run-your-first-ai-bot-safely-on-vps/" />
   </url>
-  <url><loc>https://punokawan.github.io/febriwidyo/blog/run-your-first-ai-bot-safely-on-vps/id/</loc><lastmod>2026-12-09</lastmod>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/run-your-first-ai-bot-safely-on-vps/id/</loc><lastmod>2026-12-10</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/run-your-first-ai-bot-safely-on-vps/en/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/run-your-first-ai-bot-safely-on-vps/id/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/run-your-first-ai-bot-safely-on-vps/" />
