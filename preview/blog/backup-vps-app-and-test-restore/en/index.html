@@ -152,6 +152,7 @@ ul.fwc-list,ol.fwc-list{list-style:none;padding-left:0}
 @media (max-width:640px){.series-pager{grid-template-columns:1fr}.series-pager .sp-next{grid-column:1;text-align:left}}
 </style>
 <style id="fx-ideas">@media (max-width:360px){.nav{gap:12px}.brand{gap:8px}.brand strong{font-size:13px}.lang-toggle a{padding:7px 8px}}.byline .checked{white-space:nowrap}</style>
+<style id="pre-css">.prereq{border:1px solid var(--line);border-left:3px solid var(--green);background:var(--surface);border-radius:var(--radius-lg);padding:14px 18px 12px;margin:16px 0}.prereq h2{margin:0 0 6px;font-size:1.05rem}.prereq ul{margin:0;padding-left:1.2em}.prereq li{margin:3px 0;overflow-wrap:anywhere}.prereq-meta{margin:8px 0 0;font-size:.95rem;color:var(--ink-2)}</style>
 </head><body>
 <div class="pv-banner" role="note">
 <span lang="id">Pratinjau, belum tayang</span>
@@ -180,7 +181,7 @@ ul.fwc-list,ol.fwc-list{list-style:none;padding-left:0}
 <div class="shell post-layout">
   <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">0. Map critical files and backup security rules</a></li><li><a href="#en-s2">1. Install Restic and initialize an encrypted repository</a></li><li><a href="#en-s3">2. Run your first backup and send a copy off-site</a></li><li><a href="#en-s4">3. Automate backups and retention with a systemd timer</a></li><li><a href="#en-s5">4. Test the restore and verify integrity</a></li><li><a href="#en-s6">5. Prepare disaster recovery and routine checks</a></li><li><a href="#en-s7">Final checklist</a></li><li><a href="#en-agent">Apply it with your AI agent</a></li><li><a href="#en-s9">Sources and review date</a></li><li><a href="#en-s10">Frequently asked questions</a></li></ol></details>
   <article class="prose">
-    <div class="quick"><h2>Quick summary</h2><ol><li><span>Inventory code, units, drop-ins, secrets, Caddy configuration, and TLS data.</span></li><li><span>Encrypt backups containing secrets; keep all secrets out of Git.</span></li><li><span>Store the Restic password separately in an offline password manager.</span></li><li><span>Create snapshots and keep an off-site copy.</span></li><li><span>Configure a timer, retention, and integrity checks.</span></li><li><span>Restore into a mode-700 folder, compare with diff and sha256sum, and remove the test copy.</span></li></ol></div>
+    <div class="quick"><h2>Quick summary</h2><ol><li><span>Inventory code, units, drop-ins, secrets, Caddy configuration, and TLS data.</span></li><li><span>Encrypt backups containing secrets; keep all secrets out of Git.</span></li><li><span>Store the Restic password separately in an offline password manager.</span></li><li><span>Create snapshots and keep an off-site copy.</span></li><li><span>Configure a timer, retention, and integrity checks.</span></li><li><span>Restore into a mode-700 folder, compare with diff and sha256sum, and remove the test copy.</span></li></ol></div><div class="prereq"><h2>Before you start</h2><ul><li>Completed: A1, A2, A3, and A4.</li><li>Access as the sudo user username to application files and configuration.</li><li>An offline password manager for the Restic password.</li><li>A backup location outside the VPS; for SFTP, prepare SSH key access and verify the destination host.</li></ul></div>
     <p>Your A2-A4 app, secrets, and HTTPS setup need recoverable backups. You will use Restic for encryption, systemd.timer for scheduling, off-site copies for VPS loss, and a temporary restore to verify the result.</p>
 <h2 id="en-s1">0. Map critical files and backup security rules</h2>
 <p>Decide what to back up, when, where, and how to recover it. Backups containing secrets must be encrypted. Secrets and repository passwords must stay out of Git. Keep the Restic unlock password separately in an offline password manager.</p>
@@ -232,11 +233,11 @@ sudo install -d -m 700 -o root -g root /var/backups/restic-repo
 sudo bash -c 'set -a; source /etc/backup/restic.env; set +a; restic init'</code></pre>
 <p><strong>Success check:</strong> Expect a repository-created message. Confirm the offline password copy before continuing. This local repository does not protect against losing the VPS; switch to SFTP or maintain an off-site copy.</p>
 <h3>1.5 Brief alternative: BorgBackup</h3>
-<p><strong>When to use this:</strong> only if you already use Borg or control the software on the remote server; otherwise stay with Restic as in this guide. <strong>What changes:</strong> nothing in the steps here; skipping it changes nothing.</p>
+<p><strong>When to use this:</strong> only if you already use Borg or control the software on the remote server; otherwise stay with Restic. This alternative does not change the guide’s steps.</p>
 <p>BorgBackup also offers deduplication and client-side encryption. Select encryption at initialization; an SSH destination needs Borg support. Restic uses standard SFTP without an additional backup binary on the destination. See S12 and S14 for the alternative.</p>
 <figure class="inline-fig"><img src="../2026-12-08-a5-isi-1-peta-enkripsi-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="File icons and an amber key follow glowing paths into a padlocked backup case, while the master key card sits in a separate safe." /></figure>
 <h2 id="en-s3">2. Run your first backup and send a copy off-site</h2>
-<p>Your path list determines what you can recover. Review its coverage before relying on automation. An off-site copy is part of the backup plan, not a replacement for a restore test.</p>
+<p>Review the path list coverage before relying on automation. An off-site copy does not replace a restore test.</p>
 <h3>2.1 Write the backup path list</h3>
 <p class="where"><strong>VPS configuration /etc/backup/paths.txt, not a shell command</strong></p>
 <pre><code># Application files and systemd unit from A2
@@ -276,7 +277,7 @@ sudo rsync -aH --delete /var/backups/restic-repo/ username@backup.example.com:/s
 <p><strong>Success check:</strong> Use this only with a local repository and a prepared SSH destination. <code>--delete</code> removes destination files missing from the source: confirm the target is dedicated to this repository. Avoid copying during backup or pruning. After transfer, test reading and restoring the off-site copy; transfer success alone does not prove recovery. The service in step 3 does not automate rsync.</p>
 <p>A local backup alone does not protect against losing the VPS; SFTP needs working SSH access for the backup process, the rsync route stays manual here, and an off-site copy you have not tested should not be relied on.</p>
 <h2 id="en-s4">3. Automate backups and retention with a systemd timer</h2>
-<p>Pair a Type=oneshot service with a timer. ExecStart commands run in order and stop on failure, so a failed backup does not proceed to pruning.</p>
+<p>Pair a Type=oneshot service with a timer. ExecStart stops on failure, so a failed backup does not proceed to pruning.</p>
 <h3>3.1 Write the backup service</h3>
 <p class="where"><strong>VPS configuration /etc/systemd/system/vps-backup.service, not a shell command</strong></p>
 <pre><code>[Unit]
@@ -685,7 +686,7 @@ the article.</code></pre>
 <div class="shell post-layout">
   <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">0. Petakan berkas penting dan aturan keamanan backup</a></li><li><a href="#id-s2">1. Pasang Restic dan siapkan repositori terenkripsi</a></li><li><a href="#id-s3">2. Jalankan backup pertama dan kirim salinan off-site</a></li><li><a href="#id-s4">3. Otomatiskan backup dan retensi dengan systemd timer</a></li><li><a href="#id-s5">4. Uji pemulihan dan verifikasi integritas</a></li><li><a href="#id-s6">5. Siapkan pemulihan darurat dan pemeriksaan rutin</a></li><li><a href="#id-s7">Checklist akhir</a></li><li><a href="#id-agent">Terapkan lewat agent-mu</a></li><li><a href="#id-s9">Sumber dan tanggal tinjauan</a></li><li><a href="#id-s10">Tanya jawab</a></li></ol></details>
   <article class="prose">
-    <div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Petakan kode, unit, drop-in, secret, konfigurasi Caddy, dan data TLS.</span></li><li><span>Enkripsi backup yang berisi secret; jauhkan semua secret dari Git.</span></li><li><span>Simpan password Restic terpisah di pengelola kata sandi offline.</span></li><li><span>Buat snapshot dan salinan di luar VPS.</span></li><li><span>Atur timer, retensi, dan pemeriksaan integritas.</span></li><li><span>Pulihkan ke folder 700, bandingkan dengan diff dan sha256sum, lalu hapus hasil uji.</span></li></ol></div>
+    <div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Petakan kode, unit, drop-in, secret, konfigurasi Caddy, dan data TLS.</span></li><li><span>Enkripsi backup yang berisi secret; jauhkan semua secret dari Git.</span></li><li><span>Simpan password Restic terpisah di pengelola kata sandi offline.</span></li><li><span>Buat snapshot dan salinan di luar VPS.</span></li><li><span>Atur timer, retensi, dan pemeriksaan integritas.</span></li><li><span>Pulihkan ke folder 700, bandingkan dengan diff dan sha256sum, lalu hapus hasil uji.</span></li></ol></div><div class="prereq"><h2>Sebelum mulai</h2><ul><li>Sudah selesai: A1, A2, A3, dan A4.</li><li>Akses user sudo username ke berkas aplikasi dan konfigurasinya.</li><li>Pengelola kata sandi offline untuk password Restic.</li><li>Lokasi backup di luar VPS; untuk SFTP, siapkan akses SSH key dan verifikasi host tujuan.</li></ul></div>
     <p>Aplikasi, secret, dan HTTPS dari A2-A4 perlu cadangan yang bisa dipulihkan. Kamu akan memakai Restic untuk enkripsi, systemd.timer untuk jadwal, salinan off-site untuk kehilangan VPS, dan restore sementara untuk memeriksa hasilnya.</p>
 <h2 id="id-s1">0. Petakan berkas penting dan aturan keamanan backup</h2>
 <p>Tentukan apa yang dicadangkan, kapan, di mana, dan bagaimana memulihkannya. Backup yang berisi secret wajib terenkripsi. Secret dan password repositori tidak boleh masuk Git. Simpan password pembuka Restic secara terpisah di pengelola kata sandi offline.</p>
@@ -737,11 +738,11 @@ sudo install -d -m 700 -o root -g root /var/backups/restic-repo
 sudo bash -c 'set -a; source /etc/backup/restic.env; set +a; restic init'</code></pre>
 <p><strong>Tanda berhasil:</strong> Harapkan pesan repositori berhasil dibuat. Pastikan password offline sudah tersimpan sebelum lanjut. Repositori lokal ini belum melindungi dari kehilangan VPS; alihkan ke SFTP atau buat salinan off-site.</p>
 <h3>1.5 Alternatif singkat: BorgBackup</h3>
-<p><strong>Kapan dipakai:</strong> hanya bila kamu sudah memakai Borg atau mengendalikan perangkat lunak di server tujuan; selain itu tetap pakai Restic seperti di panduan ini. <strong>Yang berubah:</strong> tidak ada pada langkah di sini; bila dilewati, tidak ada yang berubah.</p>
+<p><strong>Kapan dipakai:</strong> hanya bila kamu sudah memakai Borg atau mengendalikan perangkat lunak di server tujuan; selain itu tetap pakai Restic. Alternatif ini tidak mengubah langkah panduan.</p>
 <p>BorgBackup juga menawarkan deduplikasi dan enkripsi sisi klien. Pilih enkripsi saat inisialisasi; untuk tujuan SSH, server tujuan perlu mendukung Borg. Restic memakai SFTP standar sehingga tidak membutuhkan biner backup tambahan di tujuan. Rujukan alternatif tersedia di S12 dan S14.</p>
 <figure class="inline-fig"><img src="../2026-12-08-a5-isi-1-peta-enkripsi-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Ikon berkas dan kunci amber mengikuti jalur cahaya menuju koper cadangan bergembok, sementara kartu kunci utama berada di brankas terpisah." /></figure>
 <h2 id="id-s3">2. Jalankan backup pertama dan kirim salinan off-site</h2>
-<p>Daftar jalur menentukan apa yang bisa kamu pulihkan. Periksa cakupannya sebelum mengandalkan jadwal otomatis. Salinan di luar VPS adalah bagian rencana backup, bukan pengganti uji pemulihan.</p>
+<p>Periksa cakupan daftar jalur sebelum mengandalkan jadwal otomatis. Salinan di luar VPS bukan pengganti uji pemulihan.</p>
 <h3>2.1 Tulis daftar jalur backup</h3>
 <p class="where"><strong>Konfigurasi /etc/backup/paths.txt di VPS, bukan perintah shell</strong></p>
 <pre><code># Application files and systemd unit from A2
@@ -781,7 +782,7 @@ sudo rsync -aH --delete /var/backups/restic-repo/ username@backup.example.com:/s
 <p><strong>Tanda berhasil:</strong> Jalankan hanya bila memakai repositori lokal dan tujuan SSH sudah disiapkan. <code>--delete</code> menghapus berkas tujuan yang tidak ada di sumber: pastikan direktori tujuan khusus repositori ini. Hindari sinkronisasi saat backup atau prune berjalan. Setelah transfer sukses, uji pembacaan dan restore dari salinan off-site; kode keluar transfer saja belum membuktikan pemulihan. Unit di langkah 3 tidak menjalankan rsync otomatis.</p>
 <p>Backup lokal saja tidak melindungi bila VPS hilang; SFTP butuh akses SSH yang berfungsi untuk proses backup, jalur rsync di sini tetap manual, dan salinan luar VPS yang belum diuji jangan diandalkan.</p>
 <h2 id="id-s4">3. Otomatiskan backup dan retensi dengan systemd timer</h2>
-<p>Pasangkan layanan Type=oneshot dengan timer. ExecStart berjalan berurutan dan berhenti jika satu perintah gagal, sehingga backup yang gagal tidak diteruskan ke tahap pemangkasan.</p>
+<p>Pasangkan layanan Type=oneshot dengan timer. ExecStart berhenti saat satu perintah gagal, sehingga backup gagal tidak dilanjutkan ke pemangkasan.</p>
 <h3>3.1 Tulis layanan backup</h3>
 <p class="where"><strong>Konfigurasi /etc/systemd/system/vps-backup.service di VPS, bukan perintah shell</strong></p>
 <pre><code>[Unit]
