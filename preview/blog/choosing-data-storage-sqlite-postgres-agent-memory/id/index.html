@@ -35,10 +35,13 @@
       "inLanguage": "id",
       "author": {
         "@type": "Person",
-        "name": "Febrianto Widyoutomo"
+        "name": "Febrianto Widyoutomo",
+        "url": "https://punokawan.github.io/febriwidyo/"
       },
       "datePublished": "2026-12-09",
-      "dateModified": "2026-12-09"
+      "dateModified": "2026-12-09",
+      "url": "https://punokawan.github.io/febriwidyo/blog/choosing-data-storage-sqlite-postgres-agent-memory/id/",
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/choosing-data-storage-sqlite-postgres-agent-memory/id/"
     },
     {
       "@type": "FAQPage",
@@ -75,6 +78,29 @@
             "@type": "Answer",
             "text": "Saat aplikasi masih menulis ke SQLite (terutama dengan berkas -wal dan -shm) atau direktori data PostgreSQL, salinan file mentah bisa menangkap halaman data yang tidak utuh sehingga korup saat dipulihkan. Buat snapshot konsisten lebih dulu memakai VACUUM INTO atau pg_dump -Fc, lalu cadangkan hasil dump tersebut dengan Restic."
           }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Beranda",
+          "item": "https://punokawan.github.io/febriwidyo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://punokawan.github.io/febriwidyo/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Pilih Penyimpanan Data: SQLite, Postgres, dan Memori Agent",
+          "item": "https://punokawan.github.io/febriwidyo/blog/choosing-data-storage-sqlite-postgres-agent-memory/id/"
         }
       ]
     }
@@ -122,6 +148,7 @@ ul.fwc-list,ol.fwc-list{list-style:none;padding-left:0}
 .card-glos .glos-media{text-decoration:none;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:var(--dark,#0c1511);color:var(--lime,#b5f86b);font:600 40px/1 var(--mono,monospace);letter-spacing:.04em}
 @media (max-width:640px){.series-pager{grid-template-columns:1fr}.series-pager .sp-next{grid-column:1;text-align:left}}
 </style>
+<style id="fx-ideas">@media (max-width:360px){.nav{gap:12px}.brand{gap:8px}.brand strong{font-size:13px}.lang-toggle a{padding:7px 8px}}.byline .checked{white-space:nowrap}</style>
 </head><body>
 <div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
 <div lang="en" data-language="en" hidden>
