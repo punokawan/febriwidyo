@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Blog Febrianto Widyoutomo</title>
+<link>https://punokawan.github.io/febriwidyo/blog/</link>
+<atom:link href="https://punokawan.github.io/febriwidyo/blog/feed.xml" rel="self" type="application/rss+xml" />
+<description>Practical notes on AI, future tech and the systems behind them, in English and Indonesian. / Catatan praktis tentang AI, future tech, dan sistem di baliknya.</description>
+<language>en</language>
+<lastBuildDate>Tue, 08 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+<title>Run Your First AI Bot Safely on a VPS (EN)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/run-your-first-ai-bot-safely-on-vps/en/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/run-your-first-ai-bot-safely-on-vps/en/</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<description>Run your first Telegram AI bot on Ubuntu 24.04 VPS using Python stdlib long polling, systemd LoadCredential, service hardening, and layered API spend caps.</description>
+</item>
+<item>
+<title>Jalankan Bot AI Pertamamu di VPS dengan Aman (ID)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/run-your-first-ai-bot-safely-on-vps/id/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/run-your-first-ai-bot-safely-on-vps/id/</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<description>Jalankan bot AI Telegram pertamamu di VPS Ubuntu 24.04 lewat long polling Python stdlib, systemd LoadCredential, hardening layanan, dan batas biaya API.</description>
+</item>
+<item>
+<title>Monitor VPS Apps and Manage Security Updates (EN)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/monitor-vps-apps-and-security-updates/en/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/monitor-vps-apps-and-security-updates/en/</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<description>Monitor your Ubuntu 24.04 VPS services with systemd and Caddy logs, cap log growth, and manage automatic security updates and reboots without guesswork.</description>
+</item>
+<item>
+<title>Pantau Aplikasi VPS dan Kelola Pembaruan Keamanan (ID)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/monitor-vps-apps-and-security-updates/id/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/monitor-vps-apps-and-security-updates/id/</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<description>Pantau kesehatan layanan VPS Ubuntu 24.04 lewat systemd dan Caddy, batasi ukuran log, lalu kelola pembaruan keamanan serta jadwal reboot dengan tenang.</description>
+</item>
+<item>
+<title>Back Up Your VPS App and Test the Restore (EN)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/backup-vps-app-and-test-restore/en/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/backup-vps-app-and-test-restore/en/</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<description>Set up encrypted backups for your Ubuntu 24.04 VPS app using Restic and a systemd timer, keep off-site copies, and run an isolated restore test cleanly.</description>
+</item>
+<item>
+<title>Backup Aplikasi VPS dan Uji Pemulihannya (ID)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/backup-vps-app-and-test-restore/id/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/backup-vps-app-and-test-restore/id/</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<description>Siapkan backup terenkripsi aplikasi VPS Ubuntu 24.04 dengan Restic dan systemd timer, kirim salinan off-site, lalu uji pemulihan ke folder sementara aman.</description>
+</item>
+<item>
+<title>Connect Your Domain and Enable HTTPS on a VPS (EN)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/connect-domain-and-https-on-vps/en/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/connect-domain-and-https-on-vps/en/</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<description>Connect a domain to your Ubuntu 24.04 VPS with Caddy automatic HTTPS: point DNS A/AAAA records, open UFW ports 80/443, proxy 127.0.0.1:3000, verify TLS.</description>
+</item>
+<item>
+<title>Hubungkan Domain dan Aktifkan HTTPS di VPS (ID)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/connect-domain-and-https-on-vps/id/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/connect-domain-and-https-on-vps/id/</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<description>Hubungkan domain ke VPS Ubuntu 24.04 dan aktifkan HTTPS otomatis lewat Caddy reverse proxy: atur DNS A/AAAA, buka UFW 80/443, redirect 308, dan cek TLS.</description>
+</item>
+<item>
+<title>Store Secrets and API Keys Safely on a VPS (EN)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/store-secrets-and-api-keys-safely-vps/en/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/store-secrets-and-api-keys-safely-vps/en/</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<description>Store API keys safely on an Ubuntu 24.04 VPS: compare EnvironmentFile 600 vs encrypted systemd credentials, keep secrets out of Git, rotate keys, set caps.</description>
+</item>
+<item>
+<title>Simpan Secret dan Kunci API dengan Aman di VPS (ID)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/store-secrets-and-api-keys-safely-vps/id/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/store-secrets-and-api-keys-safely-vps/id/</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<description>Cara aman simpan kunci API di VPS Ubuntu 24.04: bandingkan EnvironmentFile 600 vs systemd credentials terenkripsi, hindari bocor di Git, rotasi, dan limit.</description>
+</item>
+<item>
+<title>Deploy Your First App on a VPS with systemd (EN)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/deploy-app-on-vps-with-systemd/en/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/deploy-app-on-vps-with-systemd/en/</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<description>Deploy your first web app on an Ubuntu 24.04 VPS with systemd: non-sudo service user, safe hardening, journalctl logs, version updates, and simple rollback.</description>
+</item>
+<item>
+<title>Deploy Aplikasi Pertamamu di VPS dengan systemd (ID)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/deploy-app-on-vps-with-systemd/id/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/deploy-app-on-vps-with-systemd/id/</guid>
+<pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+<description>Panduan deploy aplikasi web pertamamu di VPS Ubuntu 24.04 memakai systemd: akun non-sudo, hardening dasar, log journalctl, update versi, dan rollback sederhana.</description>
+</item>
+<item>
+<title>Secure Your First VPS Before Using It for Production (EN)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/en/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/en/</guid>
+<pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+<description>Secure your first VPS before production: SSH keys, firewall, automatic updates, protected secrets, and tested backups for apps, APIs, bots, and AI agents.</description>
+</item>
+<item>
+<title>Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi (ID)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/id/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/id/</guid>
+<pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+<description>Amankan VPS pertama sebelum dipakai untuk produksi: SSH key, firewall, pembaruan otomatis, perlindungan secret, dan backup teruji untuk aplikasi, API, atau web.</description>
+</item>
+</channel>
+</rss>
