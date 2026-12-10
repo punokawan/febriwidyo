@@ -205,7 +205,7 @@ document.querySelectorAll('[data-l]').forEach(function(a){a.addEventListener('cl
 window.addEventListener('hashchange',fromLocation);fromLocation();
 document.querySelectorAll('[data-language]').forEach(function(root){var lang=root.dataset.language,q=root.querySelector('[data-q]'),c=root.querySelector('[data-c]'),t=root.querySelector('[data-t]'),lvs=root.querySelector('[data-lv]');
  function apply(){var qv=q.value.trim().toLowerCase(),cv=c.value,tv=t.value,lv=lvs?lvs.value:'',n=0,vis=0;
-  root.querySelectorAll('[data-post]').forEach(function(el){var ok=(!lv||el.dataset.level===lv)&&(!cv||el.dataset.cat===cv)&&(!tv||el.dataset.tags.indexOf(tv)>-1)&&(!qv||el.dataset.text.indexOf(qv)>-1);el.hidden=!ok;});
+  
   root.querySelectorAll('[data-card]').forEach(function(el){var ok=(!lv||el.dataset.level===lv)&&(!cv||el.dataset.cat===cv)&&(!tv||el.dataset.tags.indexOf(tv)>-1)&&(!qv||el.dataset.text.indexOf(qv)>-1);el.hidden=!ok;if(ok)n++;});
   root.querySelectorAll('[data-soon]').forEach(function(el){var ok=(!cv||el.dataset.cat===cv)&&!tv&&!lv&&(!qv||el.textContent.toLowerCase().indexOf(qv)>-1);el.hidden=!ok;if(ok)vis++;});
   root.querySelector('[data-empty]').hidden=(n+vis)>0;root.querySelector('[data-result]').innerHTML=shown[lang](n);
