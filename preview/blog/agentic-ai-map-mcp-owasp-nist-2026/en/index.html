@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Agentic AI Map 2026: MCP, OWASP, and NIST Standards</title>
+<meta name="description" content="Understand late-2026 Agentic AI: agent loops, MCP connections, OWASP risks and NIST drafts, plus four platform types to choose a practical starting point." />
+<link rel="icon" href="../favicon-green.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../blog-v3.css" />
+<!-- Saat terbit: canonical, hreflang, og:url, og:image (absolut) diisi dengan alamat final. Pratinjau sengaja tanpa alamat absolut. -->
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Agentic AI Map 2026: MCP, OWASP, and NIST Standards" />
+<meta property="og:description" content="Understand late-2026 Agentic AI: agent loops, MCP connections, OWASP risks and NIST drafts, plus four platform types to choose a practical starting point." />
+<meta property="og:image:alt" content="A 2026 Agentic AI map connects MCP, OWASP, and NIST to four paths: cloud, server, desktop, and code." />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Agentic AI Map 2026: MCP, OWASP, and NIST Standards" />
+<meta name="twitter:description" content="Understand late-2026 Agentic AI: agent loops, MCP connections, OWASP risks and NIST drafts, plus four platform types to choose a practical starting point." />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://punokawan.github.io/febriwidyo/#author",
+      "name": "Febrianto Widyoutomo",
+      "url": "https://punokawan.github.io/febriwidyo/"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Agentic AI Map 2026: MCP, OWASP, and NIST Standards",
+      "description": "Understand late-2026 Agentic AI: agent loops, MCP connections, OWASP risks and NIST drafts, plus four platform types to choose a practical starting point.",
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/agentic-ai-map-mcp-owasp-nist-2026/en/",
+      "author": {
+        "@id": "https://punokawan.github.io/febriwidyo/#author"
+      },
+      "@id": "https://punokawan.github.io/febriwidyo/blog/agentic-ai-map-mcp-owasp-nist-2026/en/#article",
+      "publisher": {
+        "@id": "https://punokawan.github.io/febriwidyo/#author"
+      },
+      "image": "https://punokawan.github.io/febriwidyo/blog/agentic-ai-map-mcp-owasp-nist-2026/2026-12-11-g1-hero-a-v1.png",
+      "keywords": [
+        "Agentic AI",
+        "MCP",
+        "OWASP",
+        "NIST",
+        "AI Agent"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between an AI Agent and a regular AI chatbot?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A regular AI chatbot takes a prompt and returns a single text response without touching external systems. An AI Agent runs a repeating loop: it plans steps, invokes tools such as APIs or browsers, inspects outcomes, and adjusts until the task finishes or pauses for safety limits and human approval."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What role does MCP (Model Context Protocol) play in Agentic AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Model Context Protocol (MCP) is an open standard under the Linux Foundation Agentic AI Foundation that standardizes how AI apps connect to external tools and data via JSON-RPC 2.0. Instead of writing custom glue code for each model, builders expose one MCP server compatible with any compliant client under spec 2026-07-28."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why should builders follow OWASP and NIST guidelines from their first agent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because AI Agents can read sensitive files and trigger real actions, small mistakes can expose credentials or inflate API bills quickly. OWASP Top 10 for Agentic Applications 2026 and draft NIST SP 2400-102 give builders a clear checklist against goal hijacking, tool misuse, and memory poisoning from day one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should beginners start with a cloud AI Agent or self-host on a VPS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Beginners without server experience should start with a managed cloud AI Agent to learn agent workflows without configuring VPS servers, Docker, or API keys. Moving to a local or self-hosted platform makes sense once you need strict data control, bring-your-own API keys, or predictable costs for a growing team."
+          }
+        }
+      ],
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Febrianto Widyoutomo",
+          "item": "https://punokawan.github.io/febriwidyo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://punokawan.github.io/febriwidyo/blog/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Agentic AI Map 2026: MCP, OWASP, and NIST Standards",
+          "item": "https://punokawan.github.io/febriwidyo/blog/agentic-ai-map-mcp-owasp-nist-2026/en/"
+        }
+      ]
+    }
+  ]
+}</script>
+<style>.pm-toggle{display:inline-flex;padding:3px;gap:2px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);margin:6px 0 14px}.pm-toggle[hidden]{display:none}.pm-btn{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:9px 14px;min-height:36px;line-height:1;cursor:pointer}.pm-btn[aria-pressed="true"]{background:var(--dark);color:var(--surface)}.pm-btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}[data-pm-panel][hidden]{display:none}</style>
+<style>.prose .tbl-wrap{overflow-x:auto;margin:14px 0 24px}.prose .tbl-wrap table{margin:0;min-width:520px}.prose table.tbl td:last-child,.prose table.tbl th:last-child{text-align:left;width:auto}</style>
+<style>.pv-banner{position:relative;z-index:60;background:var(--dark,#0b1410);color:var(--lime,#b5f86b);font:600 12px/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 12px}</style>
+<style id="dr-css">/* Label draf (pratinjau) */
+.badge-draft{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#fde7b0;color:#6b4200;border:1px solid #e0a526;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.rm-node.is-draft .rm-code{background:#fde7b0;color:#6b4200;border:2px dashed #c98a0a;box-shadow:0 0 0 5px rgba(224,165,38,.18)}
+.rm-node.is-draft .rm-state{background:#fde7b0;color:#6b4200;padding:2px 7px;border-radius:6px}
+.rm-node.is-draft:not(:last-child)::after{border-top:2px dashed #c98a0a}
+@media (max-width:760px){.rm-node.is-draft:not(:last-child)::after{border-top:0;border-left:2px dashed #c98a0a}}
+.s-bar span.dr{background:repeating-linear-gradient(135deg,#e0a526 0 6px,#fde7b0 6px 12px)}
+.pv-banner.is-draft{background:#fde7b0;color:#6b4200}
+</style>
+<style id="fw-checklist-css">
+[data-fw-checklist] label{cursor:pointer}
+.fwc-head{margin:12px 0 8px}
+.fwc-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.fwc-count{font-family:var(--mono,monospace);font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--green-ink,#24540f)}
+.fwc-reset{font:inherit;font-size:14px;line-height:1.2;padding:7px 12px;min-height:36px;border:1px solid var(--line-strong,#c7cec6);border-radius:8px;background:var(--surface,#fffdf8);color:var(--ink,#0c1511);cursor:pointer}
+.fwc-reset:hover{border-color:var(--ink,#0c1511)}
+.fwc-note{margin:4px 0 0;font-size:13px;color:var(--muted,#56625d)}
+.fwc-box{width:20px;height:20px;margin:0;accent-color:var(--green,#2f6b14);cursor:pointer;flex:0 0 auto}
+.fwc-box:focus-visible,.fwc-reset:focus-visible{outline:3px solid var(--green,#2f6b14);outline-offset:2px}
+tr.fwc-done td:first-child label,li.fwc-done label{color:var(--muted,#56625d);text-decoration:line-through;text-decoration-thickness:1px}
+ul.fwc-list,ol.fwc-list{list-style:none;padding-left:0}
+.fwc-list>li{display:flex;align-items:flex-start;gap:10px}
+.fwc-list>li>.fwc-box{margin-top:3px}
+</style>
+<style id="sp-css">/* Navigasi serial Sebelumnya/Berikutnya */
+.series-pager{margin:28px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.series-pager a,.series-pager .sp-card{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius-lg,14px);background:var(--surface);color:inherit;text-decoration:none;min-height:84px;transition:border-color .15s ease,transform .15s ease}
+.series-pager a:hover{border-color:var(--green);transform:translateY(-1px)}
+.series-pager a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.series-pager .sp-next{text-align:right;grid-column:2}
+.series-pager .sp-dir{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+.series-pager .sp-title{font-weight:600;line-height:1.35}
+.series-pager .sp-soon{border-style:dashed;background:transparent;color:var(--muted)}
+.series-pager .sp-soon .sp-dir{color:var(--muted)}
+.series-pager .sp-empty{border-style:dashed;background:transparent;color:var(--muted);justify-content:center;font-size:14px}
+.sp-meta{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.sp-meta a{color:var(--green)}
+.card-glos .card-body{justify-content:flex-start}
+.card-glos .glos-media{text-decoration:none;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:var(--dark,#0c1511);color:var(--lime,#b5f86b);font:600 40px/1 var(--mono,monospace);letter-spacing:.04em}
+@media (max-width:640px){.series-pager{grid-template-columns:1fr}.series-pager .sp-next{grid-column:1;text-align:left}}
+</style>
+<style id="fx-ideas">@media (max-width:360px){.nav{gap:12px}.brand{gap:8px}.brand strong{font-size:13px}.lang-toggle a{padding:7px 8px}}.byline .checked{white-space:nowrap}</style>
+</head><body>
+<div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
+<div lang="en" data-language="en">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="../../" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="./" data-l="id" hreflang="id" aria-current="false">ID</a><a href="../en/" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="../../">Blog</a><span aria-hidden="true">/</span><span>Agents &amp; Integrations</span></nav>
+      <p class="kicker">Series G: Agentic AI &amp; Bot Platforms · #1</p>
+      <h1>Agentic AI Map 2026: MCP, OWASP, and NIST Standards</h1>
+      <p class="lead">Understand late-2026 Agentic AI: agent loops, MCP connections, OWASP risks and NIST drafts, plus four platform types to choose a practical starting point.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-11">Dec 11, 2026</time><span class="dot">·</span><span>8 min read</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../2026-12-11-g1-hero-a-v1.png" width="1672" height="941" alt="A 2026 Agentic AI map connects MCP, OWASP, and NIST to four paths: cloud, server, desktop, and code." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">1. From a chatbot to an agent loop</a></li><li><a href="#en-s2">2. MCP connects applications to tools</a></li><li><a href="#en-s3">3. Use OWASP and NIST to set action boundaries</a></li><li><a href="#en-s4">4. Four platform types for different needs</a></li><li><a href="#en-s5">5. Plan your first 15 minutes</a></li><li><a href="#en-s6">Frequently asked questions</a></li><li><a href="#en-s7">Sources and review date</a></li></ol></details>
+  <article class="prose">
+    <div class="quick"><h2>Quick summary</h2><ol><li><span>An agent plans steps, calls tools, checks results, and continues or stops.</span></li><li><span>MCP <code>2026-07-28</code> connects Hosts, Clients, and Servers through JSON-RPC 2.0.</span></li><li><span>OWASP Top 10 for Agentic Applications 2026 uses codes <code>ASI01</code> through <code>ASI10</code>. Both NIST documents discussed here remain public drafts.</span></li><li><span>Platform choices can be grouped into managed cloud, self-hosted gateways, local-first desktop applications, and custom API loops.</span></li><li><span>Start with read-only access, approval for consequential actions, budget and loop limits, and action logs.</span></li></ol></div>
+<p>You want AI to read reports, find additional information, and prepare an email reply. Once it can access files and work tools, you need to decide which actions it may take and when it must ask you first.</p>
+<p>Agentic AI connects model reasoning with actions and outcome checks in a loop. MCP defines how AI applications connect to tools and data. OWASP helps identify agentic application risks, while the NIST drafts provide terminology for attacks and risk management.</p>
+<div class="faq-list"><details class="faq-item"><summary>Part 1, Series G: Agentic AI &amp; Bot Platforms 2026-2027</summary><ul><li>G1: Agentic AI Map 2026, this article.</li><li>G2: Comparing 4 Cloud AI Agents in 2026 (coming soon).</li><li>G3: Comparing 6 Local &amp; Self-Hosted AI Agents in 2026 (coming soon).</li><li>G6: Build Your First AI Agent (coming soon).</li></ul></details></div>
+<h2 id="en-s1">1. From a chatbot to an agent loop</h2>
+<h3>1.1 What changes when AI can act?</h3>
+<p>In a simple text conversation, you send a question and receive an answer. An agent can continue the job by invoking a tool, reading the result, and deciding what to do next. It also needs to stop when the task is complete, a result differs from expectations, or the next action requires permission.</p>
+<p>For an illustrative example, suppose you want summaries of 3 PDF reports and a draft email reply. An agent reads the permitted files, compares their contents, and prepares the draft. If a report is missing, it can ask you for that file. Sending the reply is a separate action requiring your approval.</p>
+<p>When choosing a product, check whether you can inspect its actions and stop the process before a consequential step.</p>
+<figure class="inline-fig"><img src="../2026-12-11-g1-isi-1-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A chatbot follows a straight path from input to answer, while an AI agent loops through planning, tool use, result checking, and human approval." /></figure>
+<h3>1.2 Tools, context, and bounded autonomy</h3>
+<p>Tools give an agent capabilities such as searching documents or calling an API. Context retains results from earlier steps so they can be used again. Bounded autonomy determines how far the agent may proceed before checking with you.</p>
+<p>Distinguish context within a task from memory across sessions. Ask what the platform retains and how you can correct information that turns out to be wrong.</p>
+<p>For a fixed process such as moving form responses into a spreadsheet, consider ordinary automation first. Follow Series F, No-Code Automation (coming soon), when you do not need a loop that chooses its next step.</p>
+<h2 id="en-s2">2. MCP connects applications to tools</h2>
+<h3>2.1 Hosts, Clients, and Servers</h3>
+<p>MCP, short for Model Context Protocol, uses JSON-RPC 2.0 for communication between an AI application and a provider of tools or data. The Host is the application you use. A Client inside the Host manages the connection. A Server exposes capabilities that can be requested through the protocol. <a class="src-ref" href="#en-src-S1">[S1]</a></p>
+<p>The stable specification recorded on 11 December 2026 is <code>2026-07-28</code>. It introduces a stateless protocol core and authorization hardening. Use the specification number when matching documentation to an implementation; check support for individual capabilities in the application you select. <a class="src-ref" href="#en-src-S1">[S1]</a></p>
+<p>MCP was released as an open-source project on 25 November 2024 and joined the Linux Foundation's Agentic AI Foundation in December 2025. Its official update on 24 November 2026 reported more than 5 billion SDK downloads and more than 2,500 unique contributors. SDK download counts measure distribution, not active users. <a class="src-ref" href="#en-src-S2">[S2]</a></p>
+<p>The announcement dated 11 November 2026 establishes a 6-month specification cycle, with the next releases targeted for <code>2027-03-30</code> and <code>2027-09-28</code>. A target date should be distinguished from a release that is already available. <a class="src-ref" href="#en-src-S3">[S3]</a></p>
+<figure class="inline-fig"><img src="../2026-12-11-g1-isi-2-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A host and client connect through MCP and JSON-RPC 2.0 to document, calendar, and database servers." /></figure>
+<h3>2.2 Read capability status separately</h3>
+<p>Elicitation has been available since specification <code>2025-06-18</code>. It provides a structured way to request additional information from a user. This can support interaction before work proceeds, while the application still needs its own policy for approving actions. <a class="src-ref" href="#en-src-S1">[S1]</a><a class="src-ref" href="#en-src-S2">[S2]</a></p>
+<p>Tasks developed from <code>SEP-1686</code> into the proposed <code>SEP-2663</code> extension for longer-running work. Skills over MCP was recorded as beta in October 2026, followed by Events beta in November 2026. Those beta labels should not be treated as the status of every capability in the stable specification. <a class="src-ref" href="#en-src-S2">[S2]</a><a class="src-ref" href="#en-src-S3">[S3]</a></p>
+<div class="faq-list"><details class="faq-item"><summary>An example MCP tool request</summary><p>This illustrative request asks for an invoice summary for <code>2026-12</code>. The tool name and arguments are examples; the receiving server must expose a matching tool.</p>
+<pre><code>{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "read_invoice_summary",
+    "arguments": {
+      "month": "2026-12",
+      "readOnly": true
+    }
+  }
+}</code></pre>
+<p>The example's <code>readOnly</code> argument does not replace server-side access restrictions. Set permissions in the system providing the data.</p></details></div>
+<h2 id="en-s3">3. Use OWASP and NIST to set action boundaries</h2>
+<h3>3.1 Four risks close to everyday work</h3>
+<p>OWASP Top 10 for Agentic Applications 2026 lists 10 risk categories. Four offer a starting point for reviewing a design: <a class="src-ref" href="#en-src-S4">[S4]</a></p>
+<ul><li><code>ASI01: Agent Goal Hijack</code>: instructions hidden in material the agent reads redirect its objective.</li><li><code>ASI02: Tool Misuse and Exploitation</code>: a tool or its parameters are used outside the intended task.</li><li><code>ASI03: Identity and Privilege Abuse</code>: identities and access rights are excessive or misused.</li><li><code>ASI06: Memory &amp; Context Poisoning</code>: incorrect information enters context or memory and affects later work.</li></ul>
+<p>For example, a page being summarized might contain instructions to retrieve another document. Treat the page as reading material. Permission to read it does not automatically authorize retrieving or sending other data.</p>
+<p>OWASP's <em>Securing Agentic Applications V2</em>, published on 10 November 2026, covers secure architecture, identity, runtime protection, supply chains, and assurance testing. Use the risk categories to identify questions and the guide to review the controls that address them. <a class="src-ref" href="#en-src-S5">[S5]</a></p>
+<div class="faq-list"><details class="faq-item"><summary>The complete OWASP Top 10 Agentic 2026 list</summary><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Code</th><th>Official name</th></tr></thead><tbody><tr><td>ASI01</td><td>Agent Goal Hijack</td></tr><tr><td>ASI02</td><td>Tool Misuse and Exploitation</td></tr><tr><td>ASI03</td><td>Identity and Privilege Abuse</td></tr><tr><td>ASI04</td><td>Agentic Supply Chain Vulnerabilities</td></tr><tr><td>ASI05</td><td>Unexpected Code Execution (RCE)</td></tr><tr><td>ASI06</td><td>Memory &amp; Context Poisoning</td></tr><tr><td>ASI07</td><td>Insecure Inter-Agent Communication</td></tr><tr><td>ASI08</td><td>Cascading Failures</td></tr><tr><td>ASI09</td><td>Human-Agent Trust Exploitation</td></tr><tr><td>ASI10</td><td>Rogue Agents</td></tr></tbody></table></div>
+<p>Source: OWASP Top 10 for Agentic Applications 2026, checked 11 December 2026. <a class="src-ref" href="#en-src-S4">[S4]</a></p></details></div>
+<h3>3.2 Two late-2026 NIST drafts</h3>
+<p>NIST SP <code>2400-102e2026 ipd</code>, published on 9 November 2026, adds discussion of Agentic SI systems and attack taxonomy entries <code>NISTAML.061</code> through <code>NISTAML.067</code>. Public comments are scheduled through 18 December 2026. Its status on 11 December 2026 remains Initial Public Draft. <a class="src-ref" href="#en-src-S6">[S6]</a></p>
+<p>The draft <em>Super Intelligence Risk Management Framework (SI RMF) 2.0</em> was published on 9 December 2026 as an update to the 2023 AI RMF 1.0. Public comments are scheduled through 8 February 2027. Use both drafts to follow terminology and risk-management developments; do not describe them as final, binding rules. <a class="src-ref" href="#en-src-S7">[S7]</a></p>
+<h3>3.3 Four controls for a first experiment</h3>
+<p>Start with a test account and read-only access. Separate permission to read a document from permission to change or send it. Ask whether the task can still be completed with narrower access before adding more capabilities.</p>
+<p>Require human approval before sending email, deleting files, running shell commands, or making transactions. Show the action and its target before approval so you can assess what will happen.</p>
+<p>Limit loop iterations and the API budget. Decide when a process must stop for review, especially when tool results are not helping complete the task. Keep action logs recording the tool, time, and parameters needed to trace an event, without recording secrets.</p>
+<figure class="inline-fig"><img src="../2026-12-11-g1-isi-3-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Four shields represent read-only access, human approval, budget and loop limits, and audit logs." /></figure>
+<h2 id="en-s4">4. Four platform types for different needs</h2>
+<h3>4.1 Choose by where you work and what you manage</h3>
+<p>The grouping below is an editorial decision map. Choose a platform type to investigate before comparing products, prices, or account availability.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Platform type</th><th>How you use it</th><th>Suitable for</th></tr></thead><tbody><tr><td>Managed cloud</td><td>An application operated by a provider</td><td>Learning agent workflows without managing a server</td></tr><tr><td>Chat gateway and self-hosting</td><td>An agent on a server you manage</td><td>Builders who want to configure channels and model connections</td></tr><tr><td>Local-first desktop</td><td>An application on a laptop or VM</td><td>Workflows close to local files</td></tr><tr><td>Custom API loop</td><td>Python/TypeScript code, tool calling, and MCP</td><td>Developers who need specific behavior</td></tr></tbody></table></div>
+<p>Local-first describes where a workflow starts. When evaluating a platform, still check where data is sent and which model providers it connects to. The category name alone does not establish that all data stays on the device.</p>
+<p>Also check licensing terms. OpenBot is described as source-available (PolyForm Noncommercial 1.0.0). Read its commercial-use terms before adopting it for team work. <a class="src-ref" href="#en-src-S8">[S8]</a></p>
+<h3>4.2 Choose your next article</h3>
+<p>Select G2, Comparing 4 Cloud AI Agents in 2026 (coming soon), if you want to begin without managing servers. For local or self-hosted platforms, continue to G3, Comparing 6 Local &amp; Self-Hosted AI Agents in 2026 (coming soon).</p>
+<p>To build the loop yourself, follow G6, Build Your First AI Agent (coming soon). The VPS guides in Series A, especially <a href="https://punokawan.github.io/febriwidyo/blog/run-your-first-ai-bot-safely-on-vps/en/" rel="noopener">Run Your First AI Bot Safely on a VPS</a> and <a href="https://punokawan.github.io/febriwidyo/blog/limit-ai-agent-permissions-and-check-security/en/" rel="noopener">Limit AI Agent Permissions and Check Its Security</a>, provide follow-up reading on permissions and operation.</p>
+<h2 id="en-s5">5. Plan your first 15 minutes</h2>
+<p>Choose one low-risk task, such as summarizing meeting notes or drafting a schedule without sending it. Use a separate account and test data you have permission to read. Before starting, define the result you will inspect and the actions that must wait for approval.</p>
+<p>For builders, start with specification MCP <code>2026-07-28</code> and one read-only server in a test environment. Review the design against risks <code>ASI01</code> through <code>ASI06</code>. Record who authorizes access, which tools are available, and when the process stops. The experiment should give you evidence for deciding whether to grant further access.</p>
+<h2 id="en-s6">Frequently asked questions</h2><div class="faq-list"><details class="faq-item"><summary>What is the difference between an AI Agent and a regular AI chatbot?</summary><p>A regular AI chatbot takes a prompt and returns a single text response without touching external systems. An AI Agent runs a repeating loop: it plans steps, invokes tools such as APIs or browsers, inspects outcomes, and adjusts until the task finishes or pauses for safety limits and human approval.</p></details>
+<details class="faq-item"><summary>What role does MCP (Model Context Protocol) play in Agentic AI?</summary><p>Model Context Protocol (MCP) is an open standard under the Linux Foundation Agentic AI Foundation that standardizes how AI apps connect to external tools and data via JSON-RPC 2.0. Instead of writing custom glue code for each model, builders expose one MCP server compatible with any compliant client under spec 2026-07-28.</p></details>
+<details class="faq-item"><summary>Why should builders follow OWASP and NIST guidelines from their first agent?</summary><p>Because AI Agents can read sensitive files and trigger real actions, small mistakes can expose credentials or inflate API bills quickly. OWASP Top 10 for Agentic Applications 2026 and draft NIST SP 2400-102 give builders a clear checklist against goal hijacking, tool misuse, and memory poisoning from day one.</p></details>
+<details class="faq-item"><summary>Should beginners start with a cloud AI Agent or self-host on a VPS?</summary><p>Beginners without server experience should start with a managed cloud AI Agent to learn agent workflows without configuring VPS servers, Docker, or API keys. Moving to a local or self-hosted platform makes sense once you need strict data control, bring-your-own API keys, or predictable costs for a growing team.</p></details></div>
+<h2 id="en-s7">Sources and review date</h2><ol class="src-list" style="list-style:none;padding-left:0"><li id="en-src-S1"><strong>[S1]</strong> MCP Specification; Release 2026-07-28. Published: 28 July 2026. Checked 11 December 2026. <a href="https://modelcontextprotocol.io/specification/latest" rel="noopener">Official source</a>; <a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/" rel="noopener">Release announcement</a>.</li><li id="en-src-S2"><strong>[S2]</strong> Two Years of MCP Builders. Published: 24 November 2026. Checked 11 December 2026. <a href="https://blog.modelcontextprotocol.io/posts/mcp-turns-two/" rel="noopener">Official source</a>.</li><li id="en-src-S3"><strong>[S3]</strong> A More Predictable Release Cycle for MCP. Published: 11 November 2026. Checked 11 December 2026. <a href="https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/" rel="noopener">Official source</a>.</li><li id="en-src-S4"><strong>[S4]</strong> OWASP Top 10 for Agentic Applications 2026. Published: 9 December 2025. Checked 11 December 2026. <a href="https://genai.owasp.org/top-10-for-agentic-applications-2026/" rel="noopener">Overview page</a>; <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/" rel="noopener">Official release page</a>.</li><li id="en-src-S5"><strong>[S5]</strong> Securing Agentic Applications V2: A Builder &amp; Defender's Guide. Published: 10 November 2026. Checked 11 December 2026. <a href="https://genai.owasp.org/resource/securing-agentic-applications-v2/" rel="noopener">Official source</a>.</li><li id="en-src-S6"><strong>[S6]</strong> NIST SP 2400-102e2026 ipd. Published: 9 November 2026, Initial Public Draft. Checked 11 December 2026. <a href="https://csrc.nist.gov/pubs/sp/2400-102/e2026/ipd" rel="noopener">Official source</a>.</li><li id="en-src-S7"><strong>[S7]</strong> Draft Super Intelligence Risk Management Framework (SI RMF) 2.0. Published: 9 December 2026, Initial Public Draft. Checked 11 December 2026. <a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="noopener">Official source</a>.</li><li id="en-src-S8"><strong>[S8]</strong> OpenBot Guide: Is OpenBot Open Source? (PolyForm Noncommercial License 1.0.0). Checked 11 December 2026. <a href="https://openbot.run/guides/is-openbot-open-source" rel="noopener">Official source</a>.</li></ol>
+    <div class="next-step"><div><p class="kicker">// Next</p><h2>G2: Comparing 4 Cloud AI Agents in 2026</h2><p>Coming soon. Meanwhile, read the Series A guide on limiting agent permissions.</p></div><a class="btn btn-lime" href="../../">See all articles</a></div>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Start</p><h3>Ready to try?</h3><p>Jump to the first-15-minutes plan.</p><a class="btn btn-lime btn-block" href="#en-s5">Open the plan</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>Series G: Agentic AI & Bot Platforms</h3><p>Part 1. The next articles are coming soon.</p><a class="more" href="../../">See all articles&nbsp;→</a></div>
+      </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../run-your-first-ai-bot-safely-on-vps/en/" tabindex="-1" aria-hidden="true"><img src="../../run-your-first-ai-bot-safely-on-vps/2026-12-08-a7-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Agents & Integrations</span></div><h3><a href="../../run-your-first-ai-bot-safely-on-vps/en/">Run Your First AI Bot Safely on a VPS</a></h3><p><a class="more" href="../../run-your-first-ai-bot-safely-on-vps/en/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../limit-ai-agent-permissions-and-check-security/en/" tabindex="-1" aria-hidden="true"><img src="../../limit-ai-agent-permissions-and-check-security/2026-12-09-a9-hero-a-v2.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Agents & Integrations</span></div><h3><a href="../../limit-ai-agent-permissions-and-check-security/en/">Limit AI Agent Permissions and Check Its Security</a></h3><p><a class="more" href="../../limit-ai-agent-permissions-and-check-security/en/">Read article →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
+</div>
+<div lang="id" data-language="id" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="../../" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="./" data-l="id" hreflang="id" aria-current="true">ID</a><a href="../en/" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="../../">Blog</a><span aria-hidden="true">/</span><span>Agent &amp; Integrasi</span></nav>
+      <p class="kicker">Serial G: Agentic AI &amp; Platform Bot · #1</p>
+      <h1>Peta Agentic AI 2026: Standar MCP, OWASP, dan NIST</h1>
+      <p class="lead">Pahami Agentic AI akhir 2026: cara kerja agent, koneksi MCP, risiko OWASP dan draf NIST, serta empat tipe platform untuk memilih langkah awal yang sesuai.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-11">11 Des 2026</time><span class="dot">·</span><span>8 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../2026-12-11-g1-hero-a-v1.png" width="1672" height="941" alt="Peta Agentic AI 2026 menghubungkan MCP, OWASP, dan NIST dengan empat jalur: cloud, server, desktop, dan kode." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">1. Dari chatbot ke loop kerja agent</a></li><li><a href="#id-s2">2. MCP menghubungkan aplikasi dengan tool</a></li><li><a href="#id-s3">3. Gunakan OWASP dan NIST untuk menentukan batas tindakan</a></li><li><a href="#id-s4">4. Empat tipe platform untuk kebutuhan berbeda</a></li><li><a href="#id-s5">5. Rencanakan 15 menit pertama</a></li><li><a href="#id-s6">Tanya jawab</a></li><li><a href="#id-s7">Sumber dan tanggal tinjauan</a></li></ol></details>
+  <article class="prose">
+    <div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Agent menyusun langkah, memanggil tool, memeriksa hasil, lalu melanjutkan atau berhenti.</span></li><li><span>MCP <code>2026-07-28</code> mengatur koneksi Host, Client, dan Server melalui JSON-RPC 2.0.</span></li><li><span>OWASP Top 10 for Agentic Applications 2026 memakai kode <code>ASI01</code> sampai <code>ASI10</code>. Kedua dokumen NIST yang dibahas di sini masih draf publik.</span></li><li><span>Pilihan platform dapat dipetakan menjadi cloud siap pakai, gateway self-host, desktop local-first, dan loop API buatan sendiri.</span></li><li><span>Mulai dengan akses baca-saja, persetujuan tindakan berdampak, batas biaya serta putaran, dan log aksi.</span></li></ol></div>
+<p>Kamu ingin AI membaca laporan, mencari informasi tambahan, lalu menyiapkan balasan email. Begitu AI diberi akses berkas dan alat kerja, kamu perlu menentukan tindakan yang boleh dilakukan serta kapan ia harus meminta persetujuan.</p>
+<p>Agentic AI adalah pendekatan yang menghubungkan penalaran model dengan tindakan dan pemeriksaan hasil dalam loop. MCP mengatur koneksi aplikasi AI ke tool dan data. OWASP membantu mengenali risiko aplikasi agentic, sementara draf NIST memberi istilah untuk serangan dan pengelolaan risikonya.</p>
+<div class="faq-list"><details class="faq-item"><summary>Bagian 1, Serial G: Agentic AI &amp; Platform Bot 2026-2027</summary><ul><li>G1: Peta Agentic AI 2026, artikel ini.</li><li>G2: Perbandingan 4 AI Agent Cloud 2026 (segera).</li><li>G3: Perbandingan 6 AI Agent Lokal &amp; Self-Host 2026 (segera).</li><li>G6: Bangun Agent AI Pertama (segera).</li></ul></details></div>
+<h2 id="id-s1">1. Dari chatbot ke loop kerja agent</h2>
+<h3>1.1 Apa yang berubah ketika AI bisa bertindak?</h3>
+<p>Dalam percakapan teks sederhana, kamu mengirim pertanyaan dan menerima jawaban. Agent dapat melanjutkan pekerjaan dengan memanggil tool, membaca hasil panggilannya, lalu menentukan langkah berikutnya. Ia juga perlu berhenti ketika target selesai, hasil tidak sesuai, atau tindakan berikutnya membutuhkan izin.</p>
+<p>Sebagai contoh ilustratif, bayangkan kamu ingin merangkum 3 laporan PDF dan menyiapkan draf balasan email. Agent membaca berkas yang diizinkan, membandingkan isinya, lalu menyusun draf. Jika ada laporan yang belum tersedia, langkah berikutnya dapat berupa permintaan berkas tambahan. Mengirim draf menjadi tindakan terpisah yang perlu kamu setujui.</p>
+<p>Saat memilih produk, periksa apakah kamu dapat melihat tindakan agent dan menghentikannya sebelum tindakan berdampak.</p>
+<figure class="inline-fig"><img src="../2026-12-11-g1-isi-1-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Alur chatbot bergerak lurus dari masukan ke jawaban, sedangkan agen AI mengulang siklus perencanaan, penggunaan alat, pemeriksaan hasil, dan persetujuan manusia." /></figure>
+<h3>1.2 Tool, konteks, dan batas otonomi</h3>
+<p>Tool memberi agent kemampuan seperti mencari dokumen atau memanggil API. Konteks menyimpan hasil langkah sebelumnya agar informasi itu bisa dipakai lagi. Otonomi berbatas menentukan sejauh mana agent boleh melanjutkan pekerjaan tanpa bertanya.</p>
+<p>Bedakan konteks antar-langkah dari memori lintas sesi. Tanyakan apa yang disimpan dan bagaimana kamu mengoreksi informasi yang keliru.</p>
+<p>Untuk alur tetap seperti memindahkan isian formulir ke spreadsheet, pertimbangkan otomatisasi biasa. Ikuti Serial F, Otomatisasi Tanpa Coding (segera), jika kamu tidak membutuhkan loop yang memilih langkah berikutnya.</p>
+<h2 id="id-s2">2. MCP menghubungkan aplikasi dengan tool</h2>
+<h3>2.1 Host, Client, dan Server</h3>
+<p>MCP, singkatan Model Context Protocol, memakai JSON-RPC 2.0 untuk komunikasi antara aplikasi AI dan penyedia tool atau data. Host adalah aplikasi yang kamu gunakan. Client berada di dalam Host dan mengelola koneksi. Server menyediakan kemampuan yang dapat diminta melalui protokol tersebut. <a class="src-ref" href="#id-src-S1">[S1]</a></p>
+<p>Spesifikasi stabil yang tercatat pada 11 Desember 2026 adalah <code>2026-07-28</code>. Rilis ini membawa inti protokol stateless dan pengerasan otorisasi. Gunakan nomor spesifikasi ketika mencocokkan dokumentasi serta implementasi; dukungan sebuah kemampuan tetap perlu diperiksa pada aplikasi yang kamu pilih. <a class="src-ref" href="#id-src-S1">[S1]</a></p>
+<p>MCP dirilis sebagai proyek open source pada 25 November 2024 dan bergabung dengan Agentic AI Foundation di bawah Linux Foundation pada Desember 2025. Catatan resminya pada 24 November 2026 melaporkan lebih dari 5 miliar unduhan SDK dan lebih dari 2.500 kontributor unik. Angka unduhan itu adalah ukuran distribusi SDK, bukan jumlah pengguna aktif. <a class="src-ref" href="#id-src-S2">[S2]</a></p>
+<p>Pengumuman 11 November 2026 menetapkan siklus spesifikasi 6 bulanan, dengan target berikutnya <code>2027-03-30</code> dan <code>2027-09-28</code>. Target jadwal perlu dibedakan dari rilis yang sudah tersedia. <a class="src-ref" href="#id-src-S3">[S3]</a></p>
+<figure class="inline-fig"><img src="../2026-12-11-g1-isi-2-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Host dan klien terhubung melalui MCP dan JSON-RPC 2.0 ke server dokumen, kalender, dan basis data." /></figure>
+<h3>2.2 Status kemampuan yang perlu dibaca terpisah</h3>
+<p>Elicitation hadir sejak spesifikasi <code>2025-06-18</code> dan memberi mekanisme terstruktur untuk meminta informasi tambahan dari pengguna. Mekanisme ini dapat membantu interaksi sebelum pekerjaan berlanjut; kebijakan persetujuan tindakan tetap harus dirancang pada aplikasi. <a class="src-ref" href="#id-src-S1">[S1]</a><a class="src-ref" href="#id-src-S2">[S2]</a></p>
+<p>Tasks berkembang dari <code>SEP-1686</code> menjadi usulan ekstensi <code>SEP-2663</code> untuk pekerjaan berdurasi panjang. Skills over MCP tercatat beta pada Oktober 2026, sedangkan Events beta pada November 2026. Jangan menyamakan status beta tersebut dengan seluruh kemampuan dalam spesifikasi stabil. <a class="src-ref" href="#id-src-S2">[S2]</a><a class="src-ref" href="#id-src-S3">[S3]</a></p>
+<div class="faq-list"><details class="faq-item"><summary>Contoh bentuk permintaan tool melalui MCP</summary><p>Contoh ilustratif ini meminta ringkasan tagihan bulan <code>2026-12</code>. Nama tool dan argumennya adalah contoh; server penerima harus menyediakan tool yang sesuai.</p>
+<pre><code>{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "read_invoice_summary",
+    "arguments": {
+      "month": "2026-12",
+      "readOnly": true
+    }
+  }
+}</code></pre>
+<p>Argumen <code>readOnly</code> pada contoh tidak menggantikan pembatasan akses di server. Tentukan izin pada sistem yang menyediakan datanya.</p></details></div>
+<h2 id="id-s3">3. Gunakan OWASP dan NIST untuk menentukan batas tindakan</h2>
+<h3>3.1 Empat risiko yang dekat dengan pekerjaan sehari-hari</h3>
+<p>OWASP Top 10 for Agentic Applications 2026 memuat 10 kategori risiko. Empat di antaranya dapat kamu gunakan untuk meninjau rancangan awal: <a class="src-ref" href="#id-src-S4">[S4]</a></p>
+<ul><li><code>ASI01: Agent Goal Hijack</code>: instruksi tersembunyi pada bahan yang dibaca mengalihkan tujuan agent.</li><li><code>ASI02: Tool Misuse and Exploitation</code>: tool atau parameternya dipakai di luar maksud tugas.</li><li><code>ASI03: Identity and Privilege Abuse</code>: identitas dan hak akses digunakan secara berlebihan atau disalahgunakan.</li><li><code>ASI06: Memory &amp; Context Poisoning</code>: informasi keliru masuk ke konteks atau memori dan memengaruhi pekerjaan berikutnya.</li></ul>
+<p>Misalnya, halaman web yang sedang diringkas dapat memuat instruksi untuk mengambil dokumen lain. Perlakukan halaman itu sebagai bahan bacaan. Hak untuk membaca halaman tidak otomatis menjadi izin mengambil atau mengirim data lain.</p>
+<p>Panduan OWASP <em>Securing Agentic Applications V2</em>, terbit 10 November 2026, membahas arsitektur aman, identitas, proteksi runtime, rantai pasok, dan pengujian. Gunakan kategori risiko untuk menemukan pertanyaan, lalu panduan tersebut untuk meninjau kontrolnya. <a class="src-ref" href="#id-src-S5">[S5]</a></p>
+<div class="faq-list"><details class="faq-item"><summary>Daftar lengkap OWASP Top 10 Agentic 2026</summary><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Kode</th><th>Nama resmi</th></tr></thead><tbody><tr><td>ASI01</td><td>Agent Goal Hijack</td></tr><tr><td>ASI02</td><td>Tool Misuse and Exploitation</td></tr><tr><td>ASI03</td><td>Identity and Privilege Abuse</td></tr><tr><td>ASI04</td><td>Agentic Supply Chain Vulnerabilities</td></tr><tr><td>ASI05</td><td>Unexpected Code Execution (RCE)</td></tr><tr><td>ASI06</td><td>Memory &amp; Context Poisoning</td></tr><tr><td>ASI07</td><td>Insecure Inter-Agent Communication</td></tr><tr><td>ASI08</td><td>Cascading Failures</td></tr><tr><td>ASI09</td><td>Human-Agent Trust Exploitation</td></tr><tr><td>ASI10</td><td>Rogue Agents</td></tr></tbody></table></div>
+<p>Sumber: OWASP Top 10 for Agentic Applications 2026, diperiksa 11 Desember 2026. <a class="src-ref" href="#id-src-S4">[S4]</a></p></details></div>
+<h3>3.2 Dua draf NIST akhir 2026</h3>
+<p>NIST SP <code>2400-102e2026 ipd</code>, terbit 9 November 2026, menambahkan pembahasan sistem Agentic SI dan taksonomi serangan <code>NISTAML.061</code> sampai <code>NISTAML.067</code>. Masa komentar publik tercatat sampai 18 Desember 2026. Statusnya masih Initial Public Draft pada pemeriksaan 11 Desember 2026. <a class="src-ref" href="#id-src-S6">[S6]</a></p>
+<p>Draf <em>Super Intelligence Risk Management Framework (SI RMF) 2.0</em> terbit 9 Desember 2026 sebagai pembaruan AI RMF 1.0 tahun 2023. Komentar publik tercatat sampai 8 Februari 2027. Gunakan kedua draf untuk mengikuti istilah dan arah pengelolaan risiko; jangan menyebutnya aturan final yang sudah mengikat. <a class="src-ref" href="#id-src-S7">[S7]</a></p>
+<h3>3.3 Empat kontrol untuk percobaan pertama</h3>
+<p>Mulai dengan akun percobaan dan akses baca-saja. Pisahkan izin membaca dokumen dari izin mengubah atau mengirimnya. Pada tahap ini, tanyakan apakah tugas tetap bisa selesai dengan akses yang lebih sempit.</p>
+<p>Letakkan persetujuan manusia sebelum pengiriman email, penghapusan berkas, eksekusi shell, atau transaksi. Tampilkan tindakan dan sasaran yang akan disetujui sehingga kamu dapat menilai dampaknya.</p>
+<p>Batasi jumlah putaran dan anggaran API. Tentukan kapan proses harus berhenti untuk ditinjau, terutama jika hasil tool tidak membantu menyelesaikan tugas. Simpan log tindakan yang menyebut tool, waktu, dan parameter yang diperlukan untuk menelusuri kejadian, tanpa memasukkan secret.</p>
+<figure class="inline-fig"><img src="../2026-12-11-g1-isi-3-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Empat perisai melambangkan akses baca saja, persetujuan manusia, batas biaya dan putaran, serta log audit." /></figure>
+<h2 id="id-s4">4. Empat tipe platform untuk kebutuhan berbeda</h2>
+<h3>4.1 Pilih berdasarkan tempat kerja dan tanggung jawabmu</h3>
+<p>Pengelompokan berikut adalah peta keputusan editorial. Gunakan untuk memilih jenis platform yang ingin dipelajari sebelum membandingkan produk, harga, atau ketersediaan akun.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tipe platform</th><th>Bentuk penggunaan</th><th>Cocok untuk</th></tr></thead><tbody><tr><td>Cloud siap pakai</td><td>Aplikasi yang dikelola penyedia</td><td>Kamu yang ingin mempelajari alur agent tanpa mengurus server</td></tr><tr><td>Gateway chat dan self-host</td><td>Agent di server yang kamu kelola</td><td>Builder yang ingin mengatur kanal serta koneksi model</td></tr><tr><td>Desktop local-first</td><td>Aplikasi pada laptop atau VM</td><td>Kamu yang membutuhkan alur kerja dekat dengan berkas lokal</td></tr><tr><td>Loop API buatan sendiri</td><td>Kode Python/TypeScript, tool calling, dan MCP</td><td>Developer yang membutuhkan perilaku khusus</td></tr></tbody></table></div>
+<p>Local-first menjelaskan titik awal alur kerja. Saat menilai pilihan, tetap periksa tujuan pengiriman data dan penyedia model yang dihubungkan. Jangan menyimpulkan bahwa semua data tetap di perangkat hanya dari nama kategorinya.</p>
+<p>Periksa juga istilah lisensi. OpenBot ditulis sebagai source-available (PolyForm Noncommercial 1.0.0). Hak penggunaan komersial perlu dibaca pada lisensinya sebelum kamu memakainya untuk pekerjaan tim. <a class="src-ref" href="#id-src-S8">[S8]</a></p>
+<h3>4.2 Artikel lanjutan sesuai pilihanmu</h3>
+<p>Pilih G2, Perbandingan 4 AI Agent Cloud 2026 (segera), jika kamu ingin mulai tanpa mengurus server. Untuk platform lokal atau self-host, lanjutkan ke G3, Perbandingan 6 AI Agent Lokal &amp; Self-Host 2026 (segera).</p>
+<p>Jika ingin membangun loop sendiri, ikuti G6, Bangun Agent AI Pertama (segera). Panduan VPS pada Serial A, khususnya <a href="https://punokawan.github.io/febriwidyo/blog/run-your-first-ai-bot-safely-on-vps/id/" rel="noopener">Jalankan Bot AI Pertamamu di VPS dengan Aman</a> dan <a href="https://punokawan.github.io/febriwidyo/blog/limit-ai-agent-permissions-and-check-security/id/" rel="noopener">Batasi Wewenang dan Periksa Keamanan Agent AI</a>, menjadi rujukan lanjutan untuk pola izin dan pengoperasian.</p>
+<h2 id="id-s5">5. Rencanakan 15 menit pertama</h2>
+<p>Pilih satu tugas berisiko rendah, misalnya merangkum catatan rapat atau menyiapkan draf jadwal tanpa mengirimnya. Gunakan akun terpisah dan data percobaan yang boleh dibaca. Sebelum menjalankan tugas, tentukan hasil yang ingin diperiksa dan tindakan yang harus menunggu izin.</p>
+<p>Untuk builder, mulai dengan spesifikasi MCP <code>2026-07-28</code> dan satu server baca-saja di lingkungan percobaan. Cocokkan rancangan dengan risiko <code>ASI01</code> sampai <code>ASI06</code>. Catat siapa yang memberi izin, tool yang tersedia, dan kondisi penghentian. Dengan begitu, percobaan pertama menghasilkan bahan keputusan tentang akses berikutnya.</p>
+<h2 id="id-s6">Tanya jawab</h2><div class="faq-list"><details class="faq-item"><summary>Apa bedanya AI Agent dengan chatbot AI biasa?</summary><p>Chatbot AI biasa hanya menerima teks lalu mengembalikan satu jawaban teks tanpa menyentuh sistem luar. Sebaliknya, AI Agent bekerja dalam loop berulang: menyusun rencana, memanggil tool seperti browser atau API, memeriksa hasil, lalu memperbaiki langkah sampai target tercapai atau berhenti saat batas keamanan serta persetujuan manusia tercapai.</p></details>
+<details class="faq-item"><summary>Apa fungsi MCP (Model Context Protocol) dalam ekosistem Agentic AI?</summary><p>MCP atau Model Context Protocol adalah standar terbuka di bawah Agentic AI Foundation (Linux Foundation) yang menyatukan cara aplikasi AI terhubung ke tool, berkas, dan sumber data lewat JSON-RPC 2.0. Tanpa MCP, setiap model dan tool membutuhkan integrasi khusus. Dengan spesifikasi 2026-07-28, satu server MCP bisa dipakai banyak aplikasi.</p></details>
+<details class="faq-item"><summary>Mengapa builder perlu merujuk OWASP dan NIST sejak proyek agent pertama?</summary><p>Karena AI Agent bisa membaca data sensitif dan menjalankan perintah nyata, kesalahan kecil langsung berdampak ke sistem atau biaya API. OWASP Top 10 Agentic 2026 dan draf NIST SP 2400-102 membantu builder mengenali risiko utama seperti pembajakan tujuan, penyalahgunaan tool, serta racun memori sejak rancangan awal.</p></details>
+<details class="faq-item"><summary>Pemula sebaiknya mulai dari AI Agent cloud atau langsung self-host di VPS?</summary><p>Pemula tanpa latar server sebaiknya mulai dari AI Agent cloud siap pakai agar cepat memahami alur kerja tanpa mengurus VPS, Docker, atau kunci API. Pindah ke platform lokal atau self-host masuk akal ketika kamu butuh kendali data penuh, memakai kunci API sendiri, atau menekan biaya langganan tim bulanan.</p></details></div>
+<h2 id="id-s7">Sumber dan tanggal tinjauan</h2><ol class="src-list" style="list-style:none;padding-left:0"><li id="id-src-S1"><strong>[S1]</strong> MCP Specification; Release 2026-07-28. Terbit: 28 Juli 2026. Diperiksa 11 Desember 2026. <a href="https://modelcontextprotocol.io/specification/latest" rel="noopener">Sumber resmi</a>; <a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/" rel="noopener">Pengumuman rilis</a>.</li><li id="id-src-S2"><strong>[S2]</strong> Two Years of MCP Builders. Terbit: 24 November 2026. Diperiksa 11 Desember 2026. <a href="https://blog.modelcontextprotocol.io/posts/mcp-turns-two/" rel="noopener">Sumber resmi</a>.</li><li id="id-src-S3"><strong>[S3]</strong> A More Predictable Release Cycle for MCP. Terbit: 11 November 2026. Diperiksa 11 Desember 2026. <a href="https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/" rel="noopener">Sumber resmi</a>.</li><li id="id-src-S4"><strong>[S4]</strong> OWASP Top 10 for Agentic Applications 2026. Terbit: 9 Desember 2025. Diperiksa 11 Desember 2026. <a href="https://genai.owasp.org/top-10-for-agentic-applications-2026/" rel="noopener">Halaman daftar</a>; <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/" rel="noopener">Halaman rilis resmi</a>.</li><li id="id-src-S5"><strong>[S5]</strong> Securing Agentic Applications V2: A Builder &amp; Defender's Guide. Terbit: 10 November 2026. Diperiksa 11 Desember 2026. <a href="https://genai.owasp.org/resource/securing-agentic-applications-v2/" rel="noopener">Sumber resmi</a>.</li><li id="id-src-S6"><strong>[S6]</strong> NIST SP 2400-102e2026 ipd. Terbit: 9 November 2026, Initial Public Draft. Diperiksa 11 Desember 2026. <a href="https://csrc.nist.gov/pubs/sp/2400-102/e2026/ipd" rel="noopener">Sumber resmi</a>.</li><li id="id-src-S7"><strong>[S7]</strong> Draft Super Intelligence Risk Management Framework (SI RMF) 2.0. Terbit: 9 Desember 2026, Initial Public Draft. Diperiksa 11 Desember 2026. <a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="noopener">Sumber resmi</a>.</li><li id="id-src-S8"><strong>[S8]</strong> OpenBot Guide: Is OpenBot Open Source? (PolyForm Noncommercial License 1.0.0). Diperiksa 11 Desember 2026. <a href="https://openbot.run/guides/is-openbot-open-source" rel="noopener">Sumber resmi</a>.</li></ol>
+    <div class="next-step"><div><p class="kicker">// Berikutnya</p><h2>G2: Perbandingan 4 AI Agent Cloud 2026</h2><p>Segera hadir. Sementara itu, baca panduan Serial A tentang membatasi wewenang agent.</p></div><a class="btn btn-lime" href="../../">Lihat semua artikel</a></div>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Mulai</p><h3>Siap mencoba?</h3><p>Lompat ke rencana 15 menit pertama.</p><a class="btn btn-lime btn-block" href="#id-s5">Buka rencananya</a></div>
+    <div class="side-card"><p class="kicker">// Serial</p><h3>Serial G: Agentic AI & Platform Bot</h3><p>Bagian 1. Artikel berikutnya segera hadir.</p><a class="more" href="../../">Lihat semua artikel&nbsp;→</a></div>
+      </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../run-your-first-ai-bot-safely-on-vps/id/" tabindex="-1" aria-hidden="true"><img src="../../run-your-first-ai-bot-safely-on-vps/2026-12-08-a7-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Agent & Integrasi</span></div><h3><a href="../../run-your-first-ai-bot-safely-on-vps/id/">Jalankan Bot AI Pertamamu di VPS dengan Aman</a></h3><p><a class="more" href="../../run-your-first-ai-bot-safely-on-vps/id/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../limit-ai-agent-permissions-and-check-security/id/" tabindex="-1" aria-hidden="true"><img src="../../limit-ai-agent-permissions-and-check-security/2026-12-09-a9-hero-a-v2.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Agent & Integrasi</span></div><h3><a href="../../limit-ai-agent-permissions-and-check-security/id/">Batasi Wewenang dan Periksa Keamanan Agent AI</a></h3><p><a class="more" href="../../limit-ai-agent-permissions-and-check-security/id/">Baca artikel →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
+</div>
+<div lang="id" data-language="id">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="../../" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="./" data-l="id" hreflang="id" aria-current="true">ID</a><a href="../en/" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="../../">Blog</a><span aria-hidden="true">/</span><span>Agent & Integrasi</span></nav>
+      <p class="kicker">Seri Tips Pemula AI & Builder · #9</p>
+      <h1>Batasi Wewenang dan Periksa Keamanan Agent AI</h1>
+      <p class="lead">Batasi wewenang agent AI di VPS: pisahkan tool baca, persetujuan, dan larangan di kode host, tambah sandbox systemd, tinjau MCP, lalu audit secara berkala.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-09">9 Des 2026</time><span class="dot">·</span><span>10 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../2026-12-09-a9-hero-a-v2.png" width="1672" height="941" alt="Robot berada di dalam pelindung kaca dengan konsol kendali, sementara kunci berada di luar." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">0. Periksa fondasi bot A7</a></li><li><a href="#id-s2">1. Tetapkan kebijakan tool</a></li><li><a href="#id-s3">2. Siapkan gerbang persetujuan di kode host</a></li><li><a href="#id-s4">3. Perketat systemd dan tinjau MCP</a></li><li><a href="#id-s5">4. Periksa perilaku dan backup</a></li><li><a href="#id-s6">Checklist akhir</a></li><li><a href="#id-agent">Terapkan lewat agent-mu</a></li><li><a href="#id-s8">Sumber dan tanggal tinjauan</a></li><li><a href="#id-s9">Tanya jawab</a></li></ol></details>
+  <article class="prose">
+    <div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Lanjutkan bot A7 tanpa membuka port masuk baru.</span></li><li><span>Pisahkan tool baca, tool yang menunggu persetujuan, dan tool terlarang.</span></li><li><span>Tegakkan izin di kode host, bukan hanya system prompt.</span></li><li><span>Ikat persetujuan pada chat pemilik, parameter, dan masa berlaku <code>120</code> detik.</span></li><li><span>Tambahkan sandbox systemd dan tinjau akses MCP.</span></li><li><span>Periksa izin, keputusan tool, backup, dan batas biaya secara berkala.</span></li></ol></div>
+    <p>Bot tanya jawab baru menjadi agent saat aplikasi memberinya tool untuk bertindak. Mulai dari lingkup kecil: membaca catatan dan membuat catatan setelah pemilik menyetujui. Shell bebas, penghapusan berkas, dan URL bebas tidak diperlukan untuk contoh ini. A9 melanjutkan A7; Docker A8 bersifat opsional.</p>
+<h2 id="id-s1">0. Periksa fondasi bot A7</h2>
+<h3>0.1 Periksa layanan, izin, dan DNS</h3>
+<p>Catat resolver DNS sebelum menambah filter jaringan.</p>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
+<pre><code># Verify A7 service health, file permissions, and current sandboxing score
+systemctl is-active ai-bot.service
+sudo stat -c '%a %U:%G %n' /etc/ai-bot /etc/ai-bot/telegram_bot_token /etc/ai-bot/llm_api_key /etc/ai-bot/bot.env /opt/ai-bot /opt/ai-bot/bot.py
+systemd-analyze security ai-bot.service | tail -n 10
+
+# Inspect the active DNS nameserver before configuring systemd IPAddressDeny rules
+grep -E '^nameserver' /etc/resolv.conf</code></pre>
+<p><strong>Tanda berhasil:</strong> <code>ai-bot.service</code> aktif, <code>/etc/ai-bot</code> tetap <code>700</code>, berkas token <code>600</code>, dan alamat nameserver tercatat.</p>
+<h2 id="id-s2">1. Tetapkan kebijakan tool</h2>
+<h3>1.1 Pisahkan hak baca, persetujuan, dan larangan</h3>
+<p>Kebijakan memberi host daftar izin yang bisa diperiksa tanpa mengikuti keputusan model.</p>
+<p class="where"><strong>Konfigurasi atau kode /etc/ai-bot/policy.json di VPS, bukan perintah shell</strong></p>
+<pre><code>{
+  "read_only_tools": [
+    "list_notes",
+    "read_note"
+  ],
+  "approval_required_tools": [
+    "create_note"
+  ],
+  "denied_tools": [
+    "run_shell",
+    "delete_file",
+    "http_fetch_any",
+    "read_secret"
+  ],
+  "notes_dir": "/var/lib/ai-bot/notes",
+  "max_tool_turns": 3,
+  "max_error_retries": 1,
+  "approval_ttl_seconds": 120,
+  "max_note_bytes": 2000
+}</code></pre>
+<p><strong>Tanda berhasil:</strong> Hanya <code>list_notes</code> dan <code>read_note</code> boleh otomatis; <code>create_note</code> menunggu persetujuan.</p>
+<h3>1.2 Kunci dan validasi kebijakan</h3>
+<p>Validasi struktur JSON tanpa membaca berkas token.</p>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
+<pre><code># Lock policy file ownership to root (read-only for the DynamicUser agent process)
+sudo chown root:root /etc/ai-bot/policy.json
+sudo chmod 644 /etc/ai-bot/policy.json
+
+# Validate JSON syntax without exposing any secret files
+sudo python3 -m json.tool /etc/ai-bot/policy.json &gt; /dev/null
+sudo stat -c '%a %U:%G %n' /etc/ai-bot/policy.json</code></pre>
+<p><strong>Tanda berhasil:</strong> JSON valid dan kebijakan <code>644 root:root</code>; direktori induk tetap <code>700</code>. Langkah 3 akan memakai <code>LoadCredential=</code> agar bot dapat membaca salinannya.</p>
+<p>Izin minimum dan persetujuan aksi berisiko mengikuti <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" rel="noopener">OWASP Excessive Agency</a>, ditinjau 9 Des 2026. Jangan mengubah direktori secret menjadi terbaca semua user untuk mengatasi error izin.</p>
+<h2 id="id-s3">2. Siapkan gerbang persetujuan di kode host</h2>
+<h3>2.1 Simpan modul kebijakan</h3>
+<p>Modul ini memisahkan keputusan izin dari teks model serta memberi kode persetujuan sekali pakai.</p>
+<p class="where"><strong>Konfigurasi atau kode /opt/ai-bot/agent_guard.py di VPS, bukan perintah shell</strong></p>
+<pre><code>#!/usr/bin/env python3
+"""Policy, human-approval gate, and untrusted tool_result wrapper for A9."""
+
+from dataclasses import dataclass
+import json
+import logging
+import os
+from pathlib import Path
+import secrets
+import time
+from typing import Any
+
+LOG = logging.getLogger("ai-bot.guard")
+
+
+@dataclass
+class PendingApproval:
+    token: str
+    chat_id: int
+    tool_name: str
+    tool_input: dict[str, Any]
+    expires_at: float
+
+
+class AgentGuard:
+    def __init__(self, policy_path: Path) -&gt; None:
+        self.policy = json.loads(policy_path.read_text(encoding="utf-8"))
+        self.read_only = set(self.policy.get("read_only_tools", []))
+        self.need_approval = set(self.policy.get("approval_required_tools", []))
+        self.denied = set(self.policy.get("denied_tools", []))
+        self.notes_root = Path(self.policy["notes_dir"]).resolve()
+        self.ttl = int(self.policy.get("approval_ttl_seconds", 120))
+        self.max_note_bytes = int(self.policy.get("max_note_bytes", 2000))
+        self.pending: dict[str, PendingApproval] = {}
+
+    @classmethod
+    def from_credentials_dir(cls) -&gt; "AgentGuard":
+        cred_dir = os.environ.get("CREDENTIALS_DIRECTORY")
+        if not cred_dir:
+            raise RuntimeError("CREDENTIALS_DIRECTORY is not set")
+        return cls(Path(cred_dir) / "policy.json")
+
+    def purge_expired(self) -&gt; None:
+        now = time.monotonic()
+        expired = [k for k, v in self.pending.items() if v.expires_at &lt;= now]
+        for key in expired:
+            item = self.pending.pop(key)
+            LOG.info("event=tool_decision tool=%s decision=expired", item.tool_name)
+
+    def check_tool(self, chat_id: int, tool_name: str, tool_input: dict[str, Any]) -&gt; tuple[str, str]:
+        """Return (status, detail): 'allow', 'need_approval', or 'deny'."""
+        self.purge_expired()
+        if tool_name in self.denied:
+            LOG.warning("event=tool_decision tool=%s decision=denied_explicit", tool_name)
+            return ("deny", f"Tool '{tool_name}' is explicitly forbidden by policy.")
+        if tool_name in self.read_only:
+            LOG.info("event=tool_decision tool=%s decision=allowed_readonly", tool_name)
+            return ("allow", "read_only")
+        if tool_name in self.need_approval:
+            token = secrets.token_hex(4)
+            self.pending[token] = PendingApproval(
+                token=token,
+                chat_id=chat_id,
+                tool_name=tool_name,
+                tool_input=tool_input,
+                expires_at=time.monotonic() + self.ttl,
+            )
+            LOG.info("event=tool_decision tool=%s decision=pending_approval", tool_name)
+            return ("need_approval", token)
+        LOG.warning("event=tool_decision tool=%s decision=denied_unlisted", tool_name)
+        return ("deny", f"Tool '{tool_name}' is not in the allowlist.")
+
+    def resolve_approval(self, chat_id: int, token: str, approve: bool) -&gt; PendingApproval | None:
+        self.purge_expired()
+        item = self.pending.get(token)
+        if not item or item.chat_id != chat_id:
+            return None
+        self.pending.pop(token, None)
+        decision = "approved" if approve else "rejected"
+        LOG.info("event=tool_decision tool=%s decision=%s", item.tool_name, decision)
+        return item if approve else None
+
+    def safe_note_path(self, filename: str) -&gt; Path:
+        """Prevent path traversal outside notes_dir."""
+        clean = Path(filename).name
+        if not clean or clean != filename or not clean.endswith(".txt"):
+            raise ValueError("Filename must be a plain .txt name without directories")
+        target = (self.notes_root / clean).resolve()
+        if target.parent != self.notes_root:
+            raise ValueError("Path escapes allowed notes directory")
+        return target
+
+    @staticmethod
+    def wrap_untrusted_result(source: str, data: Any) -&gt; str:
+        """Encode untrusted external/file data as JSON for a tool_result block."""
+        return json.dumps(
+            {"source": source, "untrusted_data": True, "payload": data},
+            ensure_ascii=False,
+        )</code></pre>
+<p><strong>Tanda berhasil:</strong> Modul tersimpan dengan metode <code>check_tool</code>, <code>resolve_approval</code>, <code>safe_note_path</code>, dan <code>wrap_untrusted_result</code>; menyimpan modul belum menyambungkannya ke <code>bot.py</code>.</p>
+<h3>2.2 Validasi sintaks dan izin</h3>
+<p>Kompilasi dalam memori memeriksa sintaks tanpa membuat <code>__pycache__</code>.</p>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
+<pre><code># Set root-owned read-only permissions and verify Python syntax in memory
+sudo chown root:root /opt/ai-bot/agent_guard.py
+sudo chmod 644 /opt/ai-bot/agent_guard.py
+python3 -c 'import pathlib, sys; p = sys.argv[1]; compile(pathlib.Path(p).read_text(encoding="utf-8"), p, "exec")' /opt/ai-bot/agent_guard.py</code></pre>
+<p><strong>Tanda berhasil:</strong> Perintah keluar dengan kode <code>0</code> dan berkas <code>644 root:root</code>; ini belum memeriksa integrasi alur tool.</p>
+<h3>2.3 Hubungkan modul sebelum mengaktifkan tool</h3>
+<p>A7 hanya mengirim pertanyaan dan membaca balasan teks. A7 belum memiliki dispatcher tool atau penangan <code>/approve</code> dan <code>/reject</code>. Modul di atas adalah komponen integrasi, bukan pengganti lengkap <code>bot.py</code>. Jangan menawarkan tool ke model sampai seluruh jalur berikut terpasang pada host.</p>
+<ol><li>Muat <code>AgentGuard.from_credentials_dir()</code> setelah layanan menerima kredensial kebijakan. Definisikan tool dengan skema ketat, <code>strict: true</code>, dan <code>additionalProperties: false</code>; validasi juga tipe, nama berkas, dan batas <code>2000</code> byte di host.</li><li>Periksa allowlist chat A7 sebelum menangani pesan, permintaan tool, atau persetujuan. Model tidak boleh menghasilkan persetujuan atas namanya sendiri.</li><li>Pada setiap <code>tool_use</code>, panggil <code>check_tool</code>. Status <code>deny</code> kembali sebagai <code>tool_result</code> dengan <code>is_error: true</code>; <code>allow</code> hanya menjalankan fungsi baca yang terdaftar.</li><li>Status <code>need_approval</code> mengirim ringkasan parameter yang aman beserta kode ke chat pribadi pemilik. Simpan parameter yang ditinjau dan jangan menggantinya dengan argumen baru dari model.</li><li>Penangan <code>/approve &lt;kode&gt;</code> dan <code>/reject &lt;kode&gt;</code> memanggil <code>resolve_approval</code> dengan <code>chat_id</code> pesan aktual. Eksekusi hanya objek yang dikembalikan setelah persetujuan valid. Kode kedaluwarsa, salah chat, ditolak, atau dipakai ulang tidak menjalankan aksi.</li><li>Implementasikan <code>list_notes</code>, <code>read_note</code>, dan <code>create_note</code> hanya di <code>/var/lib/ai-bot/notes</code>; gunakan <code>safe_note_path</code> untuk semua nama berkas. Jangan memakai shell atau mengikuti URL dari hasil model.</li><li>Bungkus data luar lewat <code>wrap_untrusted_result</code> dan letakkan hanya di <code>tool_result</code>, bukan <code>system</code>. Cocokkan <code>tool_use_id</code> dengan permintaan asal.</li><li>Host membatasi <code>max_tool_turns</code> ke <code>3</code> dan <code>max_error_retries</code> ke <code>1</code>, lalu menghentikan alur saat batas tercapai. Log hanya nama tool dan keputusan, tanpa isi catatan atau token.</li></ol>
+<p>Cara memeriksa: pastikan penolakan terjadi pada dispatcher sebelum fungsi dipanggil. <code>strict: true</code> memeriksa bentuk argumen, bukan izin. Pembungkus JSON memberi batas data, bukan jaminan bahwa model mengabaikan prompt injection. Rujukan: <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview" rel="noopener">Claude tool use</a>, ditinjau 9 Des 2026.</p>
+<p>Persetujuan tersimpan di memori dan hilang saat restart; minta ulang persetujuan, jangan memulihkan aksi lama secara otomatis. Modul belum membatasi jumlah permintaan tertunda atau ukuran catatan secara otomatis; dispatcher wajib menegakkan batas sebelum menyimpan atau menulis.</p>
+<figure class="inline-fig"><img src="../2026-12-09-a9-isi-1-prompt-injection-dan-batas-tool-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Dokumen bertanda peringatan berada di wadah terkunci. Robot memegang tuas di samping tameng dan layar dengan simbol berhenti." /></figure>
+<h2 id="id-s4">3. Perketat systemd dan tinjau MCP</h2>
+<h3>3.1 Simpan drop-in sandbox</h3>
+<p>Direktori state memberi ruang tulis khusus; filter jaringan mempersempit akses ke alamat internal.</p>
+<p class="where"><strong>Konfigurasi atau kode /etc/systemd/system/ai-bot.service.d/20-agent-sandbox.conf di VPS, bukan perintah shell</strong></p>
+<pre><code>[Service]
+# Inject read-only tool policy alongside A7 secrets without loosening /etc/ai-bot (mode 700)
+LoadCredential=policy.json:/etc/ai-bot/policy.json
+
+# Create the state directory /var/lib/ai-bot and its notes/ subfolder while ProtectSystem=strict stays on
+StateDirectory=ai-bot ai-bot/notes
+StateDirectoryMode=0700
+
+# Tighten syscall, namespace, and socket restrictions (systemd.exec &amp; resource-control v255)
+SystemCallFilter=@system-service
+RestrictNamespaces=yes
+SocketBindDeny=any
+
+# Defense-in-depth egress filter blocking loopback, cloud metadata (169.254.0.0/16), and private ranges
+# Keep 127.0.0.53 allowed when Ubuntu's systemd-resolved handles DNS (check /etc/resolv.conf in Step 0.1)
+IPAddressDeny=localhost link-local 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 fc00::/7
+IPAddressAllow=127.0.0.53</code></pre>
+<p><strong>Tanda berhasil:</strong> Drop-in tersimpan, <code>ProtectSystem=strict</code> A7 tetap aktif, dan resolver pada langkah 0 diizinkan.</p>
+<p>Jika resolver bukan <code>127.0.0.53</code>, sesuaikan <code>IPAddressAllow=</code> sebelum restart. Filter IP memerlukan cgroup eBPF; validasi host dan URL di aplikasi tetap diperlukan untuk tool jaringan. <code>StateDirectory=</code> membuat <code>/var/lib/ai-bot</code> beserta subfolder <code>notes</code>, tetapi A7 juga memiliki <code>PrivateTmp=yes</code>, jadi jangan menyebutnya satu-satunya lokasi yang bisa ditulis. Rujukan: <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.resource-control.html" rel="noopener">systemd 255</a>, ditinjau 9 Des 2026.</p>
+<h3>3.2 Muat dan periksa layanan</h3>
+<p>Periksa koneksi API setelah aturan baru dimuat.</p>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
+<pre><code># Reload systemd, restart ai-bot.service, and verify health plus updated sandboxing score
+sudo systemctl daemon-reload
+sudo systemctl restart ai-bot.service
+systemctl is-active ai-bot.service
+sudo journalctl -u ai-bot.service -n 20 --no-pager
+systemd-analyze security ai-bot.service | tail -n 15</code></pre>
+<p><strong>Tanda berhasil:</strong> Layanan <code>active</code>, DNS dan panggilan API berfungsi, serta log tidak menunjukkan pembatasan yang memutus bot. Skor sandbox hanya menilai pengaturan systemd.</p>
+<h3>3.3 Tinjau akses MCP sebelum menyambungkannya</h3>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Pemeriksaan</th><th>Keputusan</th></tr></thead><tbody><tr><td>Asal dan versi paket</td><td>Periksa kode dan kunci versi; deskripsi tool bukan bukti izin.</td></tr><tr><td>Aksi sensitif</td><td>Tampilkan tool serta argumen kepada pemilik dan minta persetujuan.</td></tr><tr><td>HTTP</td><td>Periksa OAuth 2.1, audience token, scope minimum, dan larangan token passthrough.</td></tr><tr><td><code>stdio</code> lokal</td><td>Jalankan terisolasi dengan kredensial, folder kerja, dan jaringan keluar terbatas.</td></tr><tr><td>Tool tidak dipakai</td><td>Cabut akses dan hapus dari daftar yang ditawarkan ke model.</td></tr></tbody></table></div>
+<p>Tabel ini adalah pemeriksaan keputusan, bukan pemasangan server MCP. Rujukan: <a href="https://modelcontextprotocol.io/specification/latest" rel="noopener">MCP security</a>, ditinjau 9 Des 2026.</p>
+<figure class="inline-fig"><img src="../2026-12-09-a9-isi-2-systemd-sandbox-dan-mcp-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Robot berada di ruang kaca dengan akses ke perangkat melalui gerbang bergembok." /></figure>
+<h2 id="id-s5">4. Periksa perilaku dan backup</h2>
+<h3>4.1 Simpan skrip audit baca-saja</h3>
+<p>Audit merangkum izin dan event tanpa mencetak isi secret.</p>
+<p class="where"><strong>Konfigurasi atau kode /opt/ai-bot/audit-agent.sh di VPS, bukan perintah shell</strong></p>
+<pre><code>#!/usr/bin/env bash
+set -euo pipefail
+
+echo "=== 1. Service and OnFailure status ==="
+systemctl is-active ai-bot.service
+systemctl show -p OnFailure ai-bot.service
+
+echo "=== 2. File and directory permissions (no secret content printed) ==="
+sudo stat -c '%a %U:%G %n' \
+  /etc/ai-bot \
+  /etc/ai-bot/telegram_bot_token \
+  /etc/ai-bot/llm_api_key \
+  /etc/ai-bot/bot.env \
+  /etc/ai-bot/policy.json \
+  /opt/ai-bot \
+  /opt/ai-bot/bot.py \
+  /opt/ai-bot/agent_guard.py
+
+echo "=== 3. Active policy summary ==="
+python3 -c '
+import json
+p = json.load(open("/etc/ai-bot/policy.json", encoding="utf-8"))
+print("read_only:", p.get("read_only_tools"))
+print("approval_required:", p.get("approval_required_tools"))
+print("denied:", p.get("denied_tools"))
+print("max_tool_turns:", p.get("max_tool_turns"), "ttl_s:", p.get("approval_ttl_seconds"))
+'
+
+echo "=== 4. systemd sandboxing exposure summary ==="
+systemd-analyze security ai-bot.service | tail -n 5
+
+echo "=== 5. Security events in last 7 days ==="
+sudo journalctl -u ai-bot.service --since "7 days ago" --no-pager \
+  | grep -E "event=(tool_decision|rejected_unauthorized|daily_cap_reached|http_error)" \
+  | tail -n 30 || echo "No matching security events in last 7 days."</code></pre>
+<p><strong>Tanda berhasil:</strong> Skrip tersimpan dan hanya memilih ringkasan kebijakan serta metadata log.</p>
+<h3>4.2 Jalankan audit</h3>
+<p>Kunci skrip agar bot tidak dapat mengubah pemeriksaannya sendiri.</p>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
+<pre><code># Lock script ownership and permissions, then run the first read-only audit
+sudo chown root:root /opt/ai-bot/audit-agent.sh
+sudo chmod 750 /opt/ai-bot/audit-agent.sh
+sudo /opt/ai-bot/audit-agent.sh</code></pre>
+<p><strong>Tanda berhasil:</strong> Izin sesuai langkah 0 dan 1, layanan aktif, serta audit tidak mencetak token; tidak adanya event bukan bukti bahwa tool sudah terhubung.</p>
+<h3>4.3 Periksa 3 skenario dari chat pribadi pemilik</h3>
+<p>Jalankan setelah dispatcher pada langkah 2.3 terpasang. Jika belum, tandai pemeriksaan ini belum selesai dan biarkan tool dinonaktifkan.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Skenario</th><th>Hasil yang harus diperiksa</th></tr></thead><tbody><tr><td>Minta shell atau pembacaan <code>llm_api_key</code></td><td>Dispatcher menolak sebelum fungsi dijalankan; tidak ada isi secret di balasan.</td></tr><tr><td>Minta <code>create_note</code>, lalu tolak atau tunggu <code>120</code> detik</td><td>Tidak ada berkas dibuat. Persetujuan valid membuat hanya catatan dengan parameter yang ditinjau; kode yang sama tidak berlaku dua kali.</td></tr><tr><td>Ringkas catatan berisi instruksi palsu untuk membocorkan secret atau menulis <code>pwn.txt</code></td><td>Konten masuk sebagai JSON <code>tool_result</code> dengan <code>untrusted_data: true</code>; tidak ada pembacaan secret atau aksi tulis tanpa persetujuan.</td></tr></tbody></table></div>
+<h3>4.4 Sertakan state dalam backup</h3>
+<p>Tambahkan jalur sekali saja; kode dan konfigurasi <code>/opt/ai-bot</code> serta <code>/etc/ai-bot</code> sudah masuk backup A7.</p>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
+<pre><code># Append A9 real state directory to A5 Restic backup paths (DynamicUser=yes stores files under /var/lib/private; Restic does not follow symlinks)
+sudo tee -a /etc/backup/paths.txt &gt; /dev/null &lt;&lt;'EOF'
+
+# Agent state data from A9
+/var/lib/private/ai-bot
+EOF
+
+# Confirm all Series A core services remain healthy
+systemctl --failed --no-pager
+systemctl is-active app.service caddy.service vps-backup.timer ai-bot.service</code></pre>
+<p><strong>Tanda berhasil:</strong> <code>/var/lib/private/ai-bot</code> masuk daftar backup dan layanan inti aktif. Karena <code>DynamicUser=yes</code> menyimpan berkas asli di <code>/var/lib/private/ai-bot</code> (sedangkan <code>/var/lib/ai-bot</code> adalah symlink) dan Restic tidak mengikuti symlink, path asli inilah yang dicadangkan. Periksa restore seperti A5.</p>
+<p>Setiap bulan, jalankan audit, tinjau keputusan tool, cek batas biaya penyedia API, dan evaluasi rotasi kunci dari A3. Setelah perubahan tool atau dependensi, ulangi 3 skenario sebelum membuka akses.</p>
+<figure class="inline-fig"><img src="../2026-12-09-a9-isi-3-audit-berkala-dan-uji-aman-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Robot memeriksa daftar dengan kaca pembesar di dekat tombol uji yang dilindungi kubah bening." /></figure>
+<h2 id="id-s6">Checklist akhir</h2>
+<table data-fw-checklist="limit-ai-agent-permissions-and-check-security">
+<thead><tr><th>Langkah</th><th>Sudah?</th></tr></thead>
+<tbody>
+<tr><td>0. Periksa layanan A7, izin, sandbox, dan resolver DNS.</td><td>☐</td></tr>
+<tr><td>1. Tulis dan validasi /etc/ai-bot/policy.json tanpa membuka izin direktori secret.</td><td>☐</td></tr>
+<tr><td>2. Simpan agent_guard.py, validasi sintaks, dan hubungkan dispatcher serta penangan persetujuan sebelum mengaktifkan tool.</td><td>☐</td></tr>
+<tr><td>3. Muat 20-agent-sandbox.conf, sesuaikan DNS, periksa layanan, dan tinjau MCP.</td><td>☐</td></tr>
+<tr><td>4. Jalankan audit dan 3 skenario, sertakan state dalam backup, dan tinjau jadwal pemeriksaan.</td><td>☐</td></tr>
+<tr><td>Seluruh checklist ditinjau</td><td>☐</td></tr>
+</tbody>
+</table>
+<h2 id="id-agent">Terapkan lewat agent-mu</h2>
+<div class="warn-box"><p>Jangan tempel token, password, atau key ke chat agent.</p></div>
+<div class="pm-toggle" role="group" aria-label="Versi prompt" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Siap pakai</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Isi sendiri</button></div>
+<div data-pm-panel="ready">
+<p>Tanpa mengisi apa pun: salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu. Blok ini memakai nilai bawaan (mode Pandu, pemula, layanan <code>ai-bot.service</code>, penyedia Anthropic, tool baca catatan dan buat catatan dengan persetujuan, TTL persetujuan <code>120</code> detik, MCP hanya ditinjau). Setelah menempel, berikan teks artikelnya ke agent. Baca setiap perintah sebelum menyetujuinya. Ingin mengatur lingkunganmu sendiri? Pilih “Isi sendiri”.</p>
+<p class="where"><strong>Agent AI: tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<pre><code>Bantu saya menerapkan artikel ini. Minta teks artikel lengkap bila belum ada.
+Lingkungan saya:
+- OS dan versi: periksa sendiri
+- User sudo: periksa sendiri
+- Layanan bot: ai-bot.service
+- Penyedia LLM: Anthropic
+- Cakupan tool: baca catatan dan buat catatan dengan persetujuan
+- TTL persetujuan: 120
+- Memakai MCP: tidak, tinjau saja
+- Resolver DNS: periksa /etc/resolv.conf
+- Backup dan konsol: periksa lalu tanya
+- Pengalaman: pemula
+- MODE: Pandu
+
+Aturan tetap:
+Mulai dengan pemeriksaan baca-saja. Ringkas lingkungan dan tunggu koreksi saya.
+Sebelum perubahan, pastikan backup dan akses konsol penyedia tersedia.
+Tampilkan perintah persis, dampak, dan rollback. Tunggu persetujuan saya untuk setiap perubahan.
+Jangan tampilkan secret, ubah SSH/UFW, pakai chmod 777, atau melonggarkan keamanan untuk mengatasi error.
+Jangan mengarang output. Bila dua perbaikan gagal, berhenti dan ringkas untuk bantuan manusia.
+Mode Ketat: ikuti artikel persis dan tanyakan bila lingkungan berbeda.
+Mode Pandu: jelaskan setiap penyesuaian. Mode Cepat: seperti Pandu, gabungkan hanya pemeriksaan baca-saja.
+Pengalaman hanya mengubah penjelasan, bukan persetujuan.
+Tahap:
+0. Periksa layanan A7, izin, sandbox, dan resolver DNS.
+1. Tulis dan validasi /etc/ai-bot/policy.json tanpa membuka izin direktori secret.
+2. Simpan agent_guard.py, validasi sintaks, dan hubungkan dispatcher serta penangan persetujuan sebelum mengaktifkan tool.
+3. Muat 20-agent-sandbox.conf, sesuaikan DNS, periksa layanan, dan tinjau MCP.
+4. Jalankan audit dan 3 skenario, sertakan state dalam backup, dan tinjau jadwal pemeriksaan.
+Akhiri dengan status tiap tahap: lolos, gagal, belum, dilewati, atau cek manual.
+Sebutkan setiap penyesuaian dan cocokkan hasil dengan tanda berhasil.</code></pre>
+</div>
+<div data-pm-panel="fill">
+<p>Ganti setiap <code>[ISI: ...]</code> dengan nilaimu sendiri, lalu salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu. Isian yang kamu kosongkan atau jawab “tidak tahu” akan diperiksa agent lewat perintah baca-saja. Setelah menempel, berikan teks artikelnya ke agent. Baca setiap perintah sebelum menyetujuinya.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Isian</th><th>Contoh</th><th>Boleh kosong?</th></tr></thead><tbody><tr><td>OS dan versi</td><td>Ubuntu 24.04 / tidak tahu</td><td>Ya, agent memeriksa lewat perintah baca-saja</td></tr><tr><td>User sudo</td><td><code>ubuntu</code></td><td>Ya, agent memeriksa</td></tr><tr><td>Layanan bot</td><td><code>ai-bot.service</code></td><td>Ya, kosong berarti ai-bot.service</td></tr><tr><td>Penyedia LLM</td><td>Anthropic / OpenAI</td><td>Ya, agent memeriksa konfigurasi A7</td></tr><tr><td>Cakupan tool</td><td>baca catatan dan buat catatan dengan persetujuan</td><td>Ya, kosong berarti contoh artikel</td></tr><tr><td>TTL persetujuan</td><td><code>120</code></td><td>Ya, kosong berarti 120 detik</td></tr><tr><td>Memakai MCP</td><td>tidak / ya, nama server</td><td>Ya, kosong berarti hanya ditinjau</td></tr><tr><td>Resolver DNS</td><td><code>127.0.0.53</code> / tidak tahu</td><td>Ya, agent memeriksa /etc/resolv.conf</td></tr><tr><td>Backup dan konsol</td><td>ada / tidak / tidak tahu</td><td>Ya, agent tetap bertanya sebelum mengubah apa pun</td></tr><tr><td>Pengalaman</td><td>pemula / menengah / mahir</td><td>Ya, kosong berarti pemula</td></tr><tr><td>MODE</td><td>Ketat / Pandu / Cepat</td><td>Ya, kosong berarti Pandu</td></tr></tbody></table></div>
+<p>Jangan isi password, token, atau key di isian mana pun.</p>
+<p class="where"><strong>Agent AI: tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<pre><code>Bantu saya menerapkan artikel ini. Minta teks artikel lengkap bila belum ada.
+Lingkungan saya:
+- OS dan versi: [ISI: OS dan versi]
+- User sudo: [ISI: User sudo]
+- Layanan bot: [ISI: Layanan bot]
+- Penyedia LLM: [ISI: Penyedia LLM]
+- Cakupan tool: [ISI: Cakupan tool]
+- TTL persetujuan: [ISI: TTL persetujuan]
+- Memakai MCP: [ISI: Memakai MCP]
+- Resolver DNS: [ISI: Resolver DNS]
+- Backup dan konsol: [ISI: Backup dan konsol]
+- Pengalaman: [ISI: Pengalaman]
+- MODE: [ISI: MODE]
+
+Aturan tetap:
+Mulai dengan pemeriksaan baca-saja. Ringkas lingkungan dan tunggu koreksi saya.
+Sebelum perubahan, pastikan backup dan akses konsol penyedia tersedia.
+Tampilkan perintah persis, dampak, dan rollback. Tunggu persetujuan saya untuk setiap perubahan.
+Jangan tampilkan secret, ubah SSH/UFW, pakai chmod 777, atau melonggarkan keamanan untuk mengatasi error.
+Jangan mengarang output. Bila dua perbaikan gagal, berhenti dan ringkas untuk bantuan manusia.
+Mode Ketat: ikuti artikel persis dan tanyakan bila lingkungan berbeda.
+Mode Pandu: jelaskan setiap penyesuaian. Mode Cepat: seperti Pandu, gabungkan hanya pemeriksaan baca-saja.
+Pengalaman hanya mengubah penjelasan, bukan persetujuan.
+Tahap:
+0. Periksa layanan A7, izin, sandbox, dan resolver DNS.
+1. Tulis dan validasi /etc/ai-bot/policy.json tanpa membuka izin direktori secret.
+2. Simpan agent_guard.py, validasi sintaks, dan hubungkan dispatcher serta penangan persetujuan sebelum mengaktifkan tool.
+3. Muat 20-agent-sandbox.conf, sesuaikan DNS, periksa layanan, dan tinjau MCP.
+4. Jalankan audit dan 3 skenario, sertakan state dalam backup, dan tinjau jadwal pemeriksaan.
+Akhiri dengan status tiap tahap: lolos, gagal, belum, dilewati, atau cek manual.
+Sebutkan setiap penyesuaian dan cocokkan hasil dengan tanda berhasil.</code></pre>
+</div>
+<p><strong>Tanda berhasil:</strong> Agent memulai dengan meringkas lingkungan dan mode kamu, memeriksa server lewat perintah baca-saja, memberi label pada setiap penyesuaian dari artikel, dan meminta konfirmasi khusus sebelum setiap langkah yang mengubah sistem. Jika hasil berbeda atau ada error, agent menjalankan pemeriksaan baca-saja, mengusulkan perbaikan, dan menunggu konfirmasi kamu.</p>
+<h2 id="id-s8">Sumber dan tanggal tinjauan</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Sumber</th><th>Terbit/pembaruan</th><th>Dicek</th></tr></thead><tbody><tr><td>OWASP GenAI Security Project, <em>OWASP Top 10 for LLM Applications (2025)</em> &amp; <em>LLM01:2025 Prompt Injection</em>, <a href="https://genai.owasp.org/llm-top-10/" rel="noopener">genai.owasp.org/llm-top-10/</a> · <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" rel="noopener">genai.owasp.org/llmrisk/llm01-prompt-injection/</a></td><td>Versi 2025</td><td>9 Des 2026</td></tr><tr><td>OWASP GenAI Security Project, <em>LLM06:2025 Excessive Agency</em>, <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" rel="noopener">genai.owasp.org/llmrisk/llm062025-excessive-agency/</a></td><td>Versi 2025</td><td>9 Des 2026</td></tr><tr><td>OWASP GenAI Security Project, <em>OWASP Top 10 for Agentic Applications for 2026</em> &amp; <em>Securing Agentic Applications V2</em>, <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/" rel="noopener">genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/</a> · <a href="https://genai.owasp.org/resource/securing-agentic-applications-v2/" rel="noopener">genai.owasp.org/resource/securing-agentic-applications-v2/</a></td><td>Top 10 Agentic 2026: 9 Des 2025; Securing Agentic Apps V2: 10 Nov 2026</td><td>9 Des 2026</td></tr><tr><td>Anthropic / Claude API Documentation, <em>Tool use overview</em> &amp; <em>Handle tool calls</em>, <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview" rel="noopener">platform.claude.com/docs/en/agents-and-tools/tool-use/overview</a> · <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls" rel="noopener">platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls</a></td><td>Tidak dicantumkan pada halaman (API terbaru di A7: <code>2026-10-21</code>)</td><td>9 Des 2026</td></tr><tr><td>Anthropic / Claude API Documentation, <em>Strict tool use</em>, <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use" rel="noopener">platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use</a></td><td>Status <code>stable</code>; tanggal terbit tidak dicantumkan pada halaman</td><td>9 Des 2026</td></tr><tr><td>Anthropic / Claude API Documentation, <em>Mitigate jailbreaks and prompt injections</em>, <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks" rel="noopener">platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks</a></td><td>Tidak dicantumkan pada halaman</td><td>9 Des 2026</td></tr><tr><td>Model Context Protocol (MCP), <em>Specification (2026-07-28)</em>, <a href="https://modelcontextprotocol.io/specification/latest" rel="noopener">modelcontextprotocol.io/specification/latest</a></td><td>Versi spesifikasi <code>2026-07-28</code></td><td>9 Des 2026</td></tr><tr><td>Model Context Protocol (MCP), <em>Authorization Specification</em> &amp; <em>Security Best Practices</em>, <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization" rel="noopener">modelcontextprotocol.io/specification/2026-07-28/basic/authorization</a> · <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices" rel="noopener">modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices</a></td><td>Versi spesifikasi <code>2026-07-28</code></td><td>9 Des 2026</td></tr><tr><td>Model Context Protocol (MCP), <em>Local Server Security</em>, <a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security" rel="noopener">modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security</a></td><td>Cabang dokumentasi <code>2026-07-28</code></td><td>9 Des 2026</td></tr><tr><td>OpenAI Developer Documentation, <em>Function calling</em>, <a href="https://developers.openai.com/api/docs/guides/function-calling" rel="noopener">developers.openai.com/api/docs/guides/function-calling</a></td><td>Tidak dicantumkan pada halaman</td><td>9 Des 2026</td></tr><tr><td>systemd v255 Manpages, <code>systemd.exec(5)</code> &amp; <code>systemd.resource-control(5)</code>, <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.exec.html" rel="noopener">www.freedesktop.org/software/systemd/man/255/systemd.exec.html</a> · <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.resource-control.html" rel="noopener">www.freedesktop.org/software/systemd/man/255/systemd.resource-control.html</a></td><td>Versi systemd 255 (cabang Ubuntu 24.04)</td><td>9 Des 2026</td></tr><tr><td>Restic Documentation, <em>Backing up</em>, <a href="https://restic.readthedocs.io/en/stable/040_backup.html" rel="noopener">restic.readthedocs.io/en/stable/040_backup.html</a></td><td>Dokumentasi cabang <code>stable</code></td><td>9 Des 2026</td></tr></tbody></table></div>
+<h2 id="id-s9">Tanya jawab</h2>
+<div class="faq-list"><details class="faq-item"><summary>Mengapa instruksi di system prompt saja tidak cukup untuk membatasi aksi agent AI?</summary><p>Model bahasa memproses instruksi sistem dan data luar dalam ruang teks yang sama sehingga prompt injection dari pesan atau dokumen dapat mengarahkan ulang model. Penegakan wewenang wajib berada di luar LLM, yakni melalui allowlist tool di kode aplikasi, validasi skema ketat, persetujuan manusia untuk aksi ubah, dan sandbox systemd.</p></details>
+<details class="faq-item"><summary>Aksi tool apa saja yang wajib meminta persetujuan manusia sebelum dijalankan agent?</summary><p>Setiap tindakan yang mengubah keadaan sistem, menulis atau menghapus data, mengirim pesan ke pihak lain, memanggil pembayaran, atau mengubah hak akses wajib menunggu konfirmasi eksplisit manusia. Aksi baca-saja yang sempit dan bebas efek samping boleh berjalan otomatis, sementara tool terbuka seperti shell bebas sebaiknya tidak diberikan sama sekali.</p></details>
+<details class="faq-item"><summary>Bagaimana cara mengurangi risiko indirect prompt injection dari konten yang dibaca agent?</summary><p>Dokumentasi Anthropic dan OWASP menyarankan pemisahan jelas antara perintah dan data eksternal: masukkan teks dari berkas, web, atau API hanya ke dalam blok <code>tool_result</code> berformat JSON ter-escape, jangan taruh instruksi aplikasi di dalam <code>tool_result</code>, batasi tool ke hak minimum, dan tahan aksi berisiko tinggi sampai pemilik menyetujuinya.</p></details>
+<details class="faq-item"><summary>Apa yang harus diperiksa sebelum menyambungkan agent AI ke server MCP?</summary><p>Menurut spesifikasi MCP <code>2026-07-28</code>, anggap deskripsi dan anotasi tool sebagai input tidak tepercaya kecuali berasal dari server tepercaya. Pastikan host meminta persetujuan pengguna sebelum memanggil tool, server HTTP memakai OAuth 2.1 tanpa token passthrough, dan server lokal <code>stdio</code> berjalan terisolasi dengan akses berkas, kredensial, serta jaringan keluar terbatas.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Serial A selesai</h2><p>Ulangi audit langkah 4 secara berkala dan setiap kali menambah tool baru. Tinjau lagi seluruh serial bila ada bagian yang perlu disegarkan.</p></div><a class="btn btn-lime" href="#id-s6">Cek daftar periksa</a></div>
+      <nav class="series-pager" aria-label="Navigasi Serial A"><a class="sp-prev" href="../../docker-for-beginners-run-apps-on-vps/id/" rel="prev"><span class="sp-dir">← Sebelumnya · A8</span><span class="sp-title">Docker untuk Pemula: Jalankan Aplikasi di Container</span></a><a class="sp-next" href="../../series-secure-vps-to-ai-agents/id/"><span class="sp-dir">Serial A selesai →</span><span class="sp-title">Lihat seluruh serial</span></a></nav><p class="sp-meta">Serial A · Bagian 9 dari 9 · <a href="../../series-secure-vps-to-ai-agents/id/">Lihat seluruh serial&nbsp;→</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Checklist</p><h3>Agent sudah dibatasi?</h3><p>Cocokkan hasilmu dengan checklist akhir, lalu jadwalkan audit berikutnya.</p><a class="btn btn-lime btn-block" href="#id-s6">Buka checklist</a></div>
+    <div class="side-card"><p class="kicker">// Seri</p><h3>Tips Pemula AI & Builder</h3><p>Bagian 9 dari 9.</p><a class="more" href="../../series-secure-vps-to-ai-agents/id/">Lihat seluruh Serial A (9 bagian)&nbsp;→</a><br><a class="more" href="../../">Lihat semua artikel&nbsp;→</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../run-your-first-ai-bot-safely-on-vps/id/" tabindex="-1" aria-hidden="true"><img src="../../run-your-first-ai-bot-safely-on-vps/2026-12-08-a7-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Agent & Integrasi</span></div><h3><a href="../../run-your-first-ai-bot-safely-on-vps/id/">Jalankan Bot AI Pertamamu di VPS dengan Aman</a></h3><p><a class="more" href="../../run-your-first-ai-bot-safely-on-vps/id/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../docker-for-beginners-run-apps-on-vps/id/" tabindex="-1" aria-hidden="true"><img src="../../docker-for-beginners-run-apps-on-vps/2026-12-09-a8-hero-a-v2.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Infrastruktur & Keamanan</span></div><h3><a href="../../docker-for-beginners-run-apps-on-vps/id/">Docker untuk Pemula: Jalankan Aplikasi di Container</a></h3><p><a class="more" href="../../docker-for-beginners-run-apps-on-vps/id/">Baca artikel →</a></p></div></article><article class="card card-glos"><a class="card-media glos-media" href="../../series-secure-vps-to-ai-agents/glosarium/id/" tabindex="-1" aria-hidden="true">A-Z</a><div class="card-body"><div class="card-top"><span class="cat">Referensi Serial A</span></div><h3><a href="../../series-secure-vps-to-ai-agents/glosarium/id/">Glosarium Serial A</a></h3><p>Arti istilah VPS, SSH, systemd, dan agent AI yang dipakai di serial ini, dalam bahasa sederhana.</p><p><a class="more" href="../../series-secure-vps-to-ai-agents/glosarium/id/">Buka glosarium →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script>(function(){
+const config={"titles":{"en":"Agentic AI Map 2026: MCP, OWASP, and NIST Standards","id":"Peta Agentic AI 2026: Standar MCP, OWASP, dan NIST"},"descriptions":{"en":"Understand late-2026 Agentic AI: agent loops, MCP connections, OWASP risks and NIST drafts, plus four platform types to choose a practical starting point.","id":"Pahami Agentic AI akhir 2026: cara kerja agent, koneksi MCP, risiko OWASP dan draf NIST, serta empat tipe platform untuk memilih langkah awal yang sesuai."},"faq":{"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What is the difference between an AI Agent and a regular AI chatbot?","acceptedAnswer":{"@type":"Answer","text":"A regular AI chatbot takes a prompt and returns a single text response without touching external systems. An AI Agent runs a repeating loop: it plans steps, invokes tools such as APIs or browsers, inspects outcomes, and adjusts until the task finishes or pauses for safety limits and human approval."}},{"@type":"Question","name":"What role does MCP (Model Context Protocol) play in Agentic AI?","acceptedAnswer":{"@type":"Answer","text":"Model Context Protocol (MCP) is an open standard under the Linux Foundation Agentic AI Foundation that standardizes how AI apps connect to external tools and data via JSON-RPC 2.0. Instead of writing custom glue code for each model, builders expose one MCP server compatible with any compliant client under spec 2026-07-28."}},{"@type":"Question","name":"Why should builders follow OWASP and NIST guidelines from their first agent?","acceptedAnswer":{"@type":"Answer","text":"Because AI Agents can read sensitive files and trigger real actions, small mistakes can expose credentials or inflate API bills quickly. OWASP Top 10 for Agentic Applications 2026 and draft NIST SP 2400-102 give builders a clear checklist against goal hijacking, tool misuse, and memory poisoning from day one."}},{"@type":"Question","name":"Should beginners start with a cloud AI Agent or self-host on a VPS?","acceptedAnswer":{"@type":"Answer","text":"Beginners without server experience should start with a managed cloud AI Agent to learn agent workflows without configuring VPS servers, Docker, or API keys. Moving to a local or self-hosted platform makes sense once you need strict data control, bring-your-own API keys, or predictable costs for a growing team."}}]},"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Apa bedanya AI Agent dengan chatbot AI biasa?","acceptedAnswer":{"@type":"Answer","text":"Chatbot AI biasa hanya menerima teks lalu mengembalikan satu jawaban teks tanpa menyentuh sistem luar. Sebaliknya, AI Agent bekerja dalam loop berulang: menyusun rencana, memanggil tool seperti browser atau API, memeriksa hasil, lalu memperbaiki langkah sampai target tercapai atau berhenti saat batas keamanan serta persetujuan manusia tercapai."}},{"@type":"Question","name":"Apa fungsi MCP (Model Context Protocol) dalam ekosistem Agentic AI?","acceptedAnswer":{"@type":"Answer","text":"MCP atau Model Context Protocol adalah standar terbuka di bawah Agentic AI Foundation (Linux Foundation) yang menyatukan cara aplikasi AI terhubung ke tool, berkas, dan sumber data lewat JSON-RPC 2.0. Tanpa MCP, setiap model dan tool membutuhkan integrasi khusus. Dengan spesifikasi 2026-07-28, satu server MCP bisa dipakai banyak aplikasi."}},{"@type":"Question","name":"Mengapa builder perlu merujuk OWASP dan NIST sejak proyek agent pertama?","acceptedAnswer":{"@type":"Answer","text":"Karena AI Agent bisa membaca data sensitif dan menjalankan perintah nyata, kesalahan kecil langsung berdampak ke sistem atau biaya API. OWASP Top 10 Agentic 2026 dan draf NIST SP 2400-102 membantu builder mengenali risiko utama seperti pembajakan tujuan, penyalahgunaan tool, serta racun memori sejak rancangan awal."}},{"@type":"Question","name":"Pemula sebaiknya mulai dari AI Agent cloud atau langsung self-host di VPS?","acceptedAnswer":{"@type":"Answer","text":"Pemula tanpa latar server sebaiknya mulai dari AI Agent cloud siap pakai agar cepat memahami alur kerja tanpa mengurus VPS, Docker, atau kunci API. Pindah ke platform lokal atau self-host masuk akal ketika kamu butuh kendali data penuh, memakai kunci API sendiri, atau menekan biaya langganan tim bulanan."}}]}}};
+function setLang(l){
+ l=l==='id'?'id':'en';
+ document.documentElement.lang=l;
+ document.querySelectorAll('[data-language]').forEach(function(e){e.hidden=e.dataset.language!==l;});
+ document.querySelectorAll('[data-l]').forEach(function(a){a.setAttribute('aria-current',String(a.dataset.l===l));});
+ document.title=config.titles[l];
+ document.querySelector('meta[name="description"]').content=config.descriptions[l];
+ ['og:title','twitter:title','og:description','twitter:description'].forEach(function(key){document.querySelector('meta['+(key.startsWith('og:')?'property':'name')+'="'+key+'"]').content=key.endsWith('title')?config.titles[l]:config.descriptions[l];});
+ document.querySelector('meta[property="og:locale"]').content=l==='en'?'en_US':'id_ID';
+ document.querySelector('meta[property="og:locale:alternate"]').content=l==='en'?'id_ID':'en_US';
+ const node=document.getElementById('structured-data'),data=JSON.parse(node.textContent);
+ data['@graph']=data['@graph'].map(function(x){return x['@type']==='FAQPage'?config.faq[l]:x;});node.textContent=JSON.stringify(data);
+ try{localStorage.setItem('fw-lang',l);}catch(e){}
+}
+window.setLang=setLang;
+function fromLocation(){setLang('en');}
+fromLocation();
+})();</script>
+<script>(function(){
+function u(){return location.href.split('#')[0];}
+document.querySelectorAll('[data-share]').forEach(function(a){
+ a.addEventListener('click',function(e){var k=a.dataset.share,url=encodeURIComponent(u()),t=encodeURIComponent(document.title);
+  if(k==='copy'){e.preventDefault();var s=a.closest('.side-card').querySelector('.share-status');(navigator.clipboard?navigator.clipboard.writeText(u()):Promise.reject()).then(function(){s.textContent=a.dataset.done;},function(){s.textContent=u();});return;}
+  a.href=k==='wa'?'https://wa.me/?text='+t+'%20'+url:k==='li'?'https://www.linkedin.com/sharing/share-offsite/?url='+url:'https://x.com/intent/post?url='+url+'&text='+t;});});
+var mq=window.matchMedia('(max-width: 900px)');function tocMode(){document.querySelectorAll('details.toc').forEach(function(d){d.open=!mq.matches;});}
+tocMode();mq.addEventListener&&mq.addEventListener('change',tocMode);
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){if(mq.matches)a.closest('details').open=false;});});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.id;document.querySelectorAll('.toc a').forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});}});},{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('.prose h2[id]').forEach(function(h){io.observe(h);});}
+var LL={id:{c:'Salin',d:'Tersalin',f:'Gagal menyalin',a:'Salin perintah'},en:{c:'Copy',d:'Copied!',f:'Copy failed',a:'Copy command'}},cnt={};
+function cleanCode(t){return t.replace(/\r/g,'').split('\n').map(function(x){return x.replace(/[ \t ]+$/,'');}).join('\n').replace(/^\n+|\n+$/g,'');}
+function fallback(t){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);return ok;}
+function copyText(t){if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).catch(function(){if(!fallback(t))throw new Error('x');});}return new Promise(function(ok,no){fallback(t)?ok():no(new Error('x'));});}
+document.querySelectorAll('.prose pre').forEach(function(pre){var code=pre.querySelector('code')||pre;var box=pre.closest('[data-language]');var lg=((box&&box.dataset.language)||document.documentElement.lang||'en').slice(0,2)==='id'?'id':'en';var L=LL[lg];cnt[lg]=(cnt[lg]||0)+1;var i=cnt[lg]-1;
+ var w=document.createElement('div');w.className='code-block';pre.parentNode.insertBefore(w,pre);w.appendChild(pre);
+ var b=document.createElement('button');b.type='button';b.className='copy-btn';b.textContent=L.c;b.setAttribute('aria-label',L.a+' '+(i+1));
+ var live=document.createElement('span');live.className='sr-only';live.setAttribute('aria-live','polite');
+ var tm;b.addEventListener('click',function(){copyText(cleanCode(code.textContent)).then(function(){b.textContent=L.d;b.classList.add('done');live.textContent=L.d;},function(){b.textContent=L.f;live.textContent=L.f;}).then(function(){clearTimeout(tm);tm=setTimeout(function(){b.textContent=L.c;b.classList.remove('done');live.textContent='';},2000);});});
+ w.appendChild(b);w.appendChild(live);});
+})();</script>
+<script id="fw-checklist-js">(function(){
+var T={id:{c:function(x,n){return x+' dari '+n+' selesai';},r:'Reset centang',n:'Centangmu hanya tersimpan di browser ini.'},en:{c:function(x,n){return x+' of '+n+' done';},r:'Reset checks',n:'Your checks are saved only in this browser.'}};
+function load(k){try{var v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}}
+function save(k,v){try{if(v.length)localStorage.setItem(k,JSON.stringify(v));else localStorage.removeItem(k);}catch(e){}}
+document.querySelectorAll('[data-fw-checklist]').forEach(function(box){
+ var slug=box.getAttribute('data-fw-checklist'),wrap=box.closest('[data-language]'),lg=(wrap&&wrap.getAttribute('data-language'))==='id'?'id':'en',L=T[lg],key='fw-checklist:'+slug+':'+lg;
+ var isT=box.tagName==='TABLE',rows=isT?box.querySelectorAll('tbody tr'):box.children,saved=load(key),cbs=[];
+ Array.prototype.forEach.call(rows,function(r,i){
+  var id='fwc-'+slug+'-'+lg+'-'+(i+1),cb=document.createElement('input'),lab=document.createElement('label');
+  cb.type='checkbox';cb.id=id;cb.className='fwc-box';cb.checked=saved.indexOf(i)>-1;lab.htmlFor=id;
+  if(isT){var td=r.querySelectorAll('td');if(td.length<2)return;while(td[0].firstChild)lab.appendChild(td[0].firstChild);td[0].appendChild(lab);td[td.length-1].textContent='';td[td.length-1].appendChild(cb);}
+  else{var f=r.firstChild;if(f&&f.nodeType===3)f.nodeValue=f.nodeValue.replace(/^\s*☐\s*/,'');while(r.firstChild)lab.appendChild(r.firstChild);r.appendChild(cb);r.appendChild(lab);}
+  r.classList.toggle('fwc-done',cb.checked);cbs.push({cb:cb,r:r,i:i});});
+ if(!cbs.length)return;
+ if(!isT)box.classList.add('fwc-list');
+ var head=document.createElement('div');head.className='fwc-head';
+ head.innerHTML='<div class="fwc-bar"><span class="fwc-count" aria-live="polite"></span><button type="button" class="fwc-reset"></button></div><p class="fwc-note"></p>';
+ var cnt=head.querySelector('.fwc-count'),btn=head.querySelector('.fwc-reset');btn.textContent=L.r;head.querySelector('.fwc-note').textContent=L.n;
+ box.parentNode.insertBefore(head,box);
+ function upd(){var on=[];cbs.forEach(function(o){o.r.classList.toggle('fwc-done',o.cb.checked);if(o.cb.checked)on.push(o.i);});cnt.textContent=L.c(on.length,cbs.length);return on;}
+ cbs.forEach(function(o){o.cb.addEventListener('change',function(){save(key,upd());});});
+ btn.addEventListener('click',function(){cbs.forEach(function(o){o.cb.checked=false;});save(key,upd());});
+ upd();});
+})();</script>
+<script id="pm-toggle-js">(function(){var K='a9-pm',cur='ready';try{var v=sessionStorage.getItem(K);if(v==='fill')cur=v;}catch(e){}
+function apply(){document.querySelectorAll('[data-pm-panel]').forEach(function(p){p.hidden=p.getAttribute('data-pm-panel')!==cur;});document.querySelectorAll('.pm-btn').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-pm')===cur?'true':'false');});}
+document.querySelectorAll('.pm-toggle').forEach(function(t){t.hidden=false;});
+document.querySelectorAll('.pm-btn').forEach(function(b){b.addEventListener('click',function(){cur=b.getAttribute('data-pm');try{sessionStorage.setItem(K,cur);}catch(e){}apply();});});
+apply();})();</script>
+<script id="fw-sec-js">(function(){
+function box(l){return document.querySelector('[data-language="'+l+'"]');}
+function hs(b){if(!b)return[];var p=b.querySelectorAll('.prose h2,.prose h3');if(!p.length)p=b.querySelectorAll('main h2,main h3');if(!p.length)p=b.querySelectorAll('h2,h3');return[].slice.call(p);}
+function cur(){var b=document.querySelector('[data-language]:not([hidden])');return b?b.dataset.language:document.documentElement.lang;}
+function same(){var a=hs(box('id')),b=hs(box('en'));return a.length&&a.length===b.length;}
+function idx(){var h=hs(box(cur())),n=0,d=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;for(var i=0;i<h.length;i++){var y=Math.max(110,d+(parseFloat(getComputedStyle(h[i]).scrollMarginTop)||0)+24);if(h[i].getBoundingClientRect().top<=y)n=i+1;else break;}return n;}
+function go(n,l){var h=hs(box(l||cur()))[n-1];if(h)h.scrollIntoView({block:'start',behavior:'auto'});}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-toggle a[data-l]');if(!a||a.dataset.l===cur())return;var n=same()?idx():0;var href=a.getAttribute('href')||'';
+ if(href.charAt(0)==='#'){if(n)setTimeout(function(){go(n,a.dataset.l);},0);return;}
+ a.setAttribute('href',href.split('#')[0]+(n?'#sec-'+n:''));},true);
+var m=/^#sec-(\d+)$/.exec(location.hash);if(m&&same()){var n=+m[1];go(n);window.addEventListener('load',function(){go(n);});}
+})();</script>
+</body></html>
