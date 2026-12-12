@@ -172,7 +172,7 @@ ul.fwc-list,ol.fwc-list{list-style:none;padding-left:0}
       <p class="lead">Beginner Docker guide for Ubuntu 24.04 VPS: install Compose v2, bind ports to 127.0.0.1 behind Caddy to avoid UFW bypass, and use non-root secrets.</p>
       <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-09">Dec 9, 2026</time><span class="dot">·</span><span>8 min read</span></div>
     </div>
-    <figure class="hero-figure"><img src="../2026-12-09-a8-hero-a-v2.png" width="1672" height="941" alt="A VPS rack holds three green containers with a small robot on top." fetchpriority="high" /></figure>
+    <figure class="hero-figure"><picture><source type="image/webp" srcset="../2026-12-09-a8-hero-a-v2-800.webp 800w, ../2026-12-09-a8-hero-a-v2-1600.webp 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 40px), (max-width: 1239px) calc((100vw - 84px) * 0.475), 549px" /><img src="../2026-12-09-a8-hero-a-v2.png" width="1672" height="941" alt="A VPS rack holds three green containers with a small robot on top." fetchpriority="high" /></picture></figure>
   </div>
 </div></section>
 <div class="shell post-layout">
@@ -346,7 +346,7 @@ USER 10001:10001
 EXPOSE 8080
 CMD ["python3", "/app/app.py"]</code></pre>
 <p><strong>Success check:</strong> The file includes <code>USER 10001:10001</code> and the app user cannot write its code.</p>
-<figure class="inline-fig"><img src="../2026-12-09-a8-isi-2-nonroot-hardening-secrets-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="A figure with an access badge stands beside a shielded server and an open safe holding keys." /></figure>
+<figure class="inline-fig"><picture><source type="image/webp" srcset="../2026-12-09-a8-isi-2-nonroot-hardening-secrets-v2-800.webp 800w, ../2026-12-09-a8-isi-2-nonroot-hardening-secrets-v2-1600.webp 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 40px), (max-width: 1100px) calc(100vw - 284px), (max-width: 1239px) calc(100vw - 628px), 612px" /><img src="../2026-12-09-a8-isi-2-nonroot-hardening-secrets-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="A figure with an access badge stands beside a shielded server and an open safe holding keys." /></picture></figure>
 <h2 id="en-s4">3. Run Compose</h2>
 <h3>3.1 Restrict the container with Compose</h3>
 <p>Loopback prevents direct internet access; resource and filesystem limits reduce the impact of mistakes.</p>
@@ -391,7 +391,7 @@ curl -fsS http://127.0.0.1:8080/health
 # Confirm port 8080 is bound ONLY to 127.0.0.1 (never 0.0.0.0 or *)
 ss -tulpn | grep 8080</code></pre>
 <p><strong>Success check:</strong> Expect <code>Up</code>, UID/GID <code>10001</code>, <code>secret_loaded</code> set to <code>true</code>, and host binding only at <code>127.0.0.1:8080</code>.</p>
-<figure class="inline-fig"><img src="../2026-12-09-a8-isi-1-ufw-bypass-vs-loopback-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="A red route goes around a firewall shield to a server. A green route passes through a padlocked gate to another server." /></figure>
+<figure class="inline-fig"><picture><source type="image/webp" srcset="../2026-12-09-a8-isi-1-ufw-bypass-vs-loopback-v2-800.webp 800w, ../2026-12-09-a8-isi-1-ufw-bypass-vs-loopback-v2-1600.webp 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 40px), (max-width: 1100px) calc(100vw - 284px), (max-width: 1239px) calc(100vw - 628px), 612px" /><img src="../2026-12-09-a8-isi-1-ufw-bypass-vs-loopback-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="A red route goes around a firewall shield to a server. A green route passes through a padlocked gate to another server." /></picture></figure>
 <h2 id="en-s5">4. Connect HTTPS and backups</h2>
 <h3>4.1 Add a Caddy subdomain</h3>
 <p>Append this block without replacing existing blocks; replace <code>container.example.com</code> with your subdomain whose DNS points to the VPS.</p>
@@ -438,7 +438,7 @@ sudo docker compose -f /opt/docker-app/compose.yaml up -d
 sudo docker image prune -f
 sudo docker system df</code></pre>
 <p><strong>Success check:</strong> The container returns to <code>Up</code>; repeat the step 3 <code>/health</code> check before removing rollback images.</p>
-<figure class="inline-fig"><img src="../2026-12-09-a8-isi-3-compose-caddy-backup-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="A stack of green containers connects to a gateway and a stack of backup disks." /></figure>
+<figure class="inline-fig"><picture><source type="image/webp" srcset="../2026-12-09-a8-isi-3-compose-caddy-backup-v2-800.webp 800w, ../2026-12-09-a8-isi-3-compose-caddy-backup-v2-1600.webp 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 40px), (max-width: 1100px) calc(100vw - 284px), (max-width: 1239px) calc(100vw - 628px), 612px" /><img src="../2026-12-09-a8-isi-3-compose-caddy-backup-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="A stack of green containers connects to a gateway and a stack of backup disks." /></picture></figure>
 <h2 id="en-s6">Final checklist</h2>
 <table data-fw-checklist="docker-for-beginners-run-apps-on-vps">
 <thead><tr><th>Step</th><th>Done?</th></tr></thead>
@@ -567,7 +567,7 @@ List every adaptation and compare results against success checks.</code></pre>
       <p class="lead">Panduan Docker untuk pemula di VPS Ubuntu 24.04: pasang Docker Compose v2, kunci port 127.0.0.1 di balik Caddy agar aman dari bypass UFW, dan pakai secret.</p>
       <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-09">9 Des 2026</time><span class="dot">·</span><span>7 menit baca</span></div>
     </div>
-    <figure class="hero-figure"><img src="../2026-12-09-a8-hero-a-v2.png" width="1672" height="941" alt="Rak VPS berisi tiga kontainer hijau dengan robot kecil di atasnya." fetchpriority="high" /></figure>
+    <figure class="hero-figure"><picture><source type="image/webp" srcset="../2026-12-09-a8-hero-a-v2-800.webp 800w, ../2026-12-09-a8-hero-a-v2-1600.webp 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 40px), (max-width: 1239px) calc((100vw - 84px) * 0.475), 549px" /><img src="../2026-12-09-a8-hero-a-v2.png" width="1672" height="941" alt="Rak VPS berisi tiga kontainer hijau dengan robot kecil di atasnya." fetchpriority="high" /></picture></figure>
   </div>
 </div></section>
 <div class="shell post-layout">
@@ -741,7 +741,7 @@ USER 10001:10001
 EXPOSE 8080
 CMD ["python3", "/app/app.py"]</code></pre>
 <p><strong>Tanda berhasil:</strong> Instruksi <code>USER 10001:10001</code> ada dan kode tidak bisa ditulis user aplikasi.</p>
-<figure class="inline-fig"><img src="../2026-12-09-a8-isi-2-nonroot-hardening-secrets-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Figur berlencana berdiri di dekat server bertameng dan brankas terbuka yang berisi kunci." /></figure>
+<figure class="inline-fig"><picture><source type="image/webp" srcset="../2026-12-09-a8-isi-2-nonroot-hardening-secrets-v2-800.webp 800w, ../2026-12-09-a8-isi-2-nonroot-hardening-secrets-v2-1600.webp 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 40px), (max-width: 1100px) calc(100vw - 284px), (max-width: 1239px) calc(100vw - 628px), 612px" /><img src="../2026-12-09-a8-isi-2-nonroot-hardening-secrets-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Figur berlencana berdiri di dekat server bertameng dan brankas terbuka yang berisi kunci." /></picture></figure>
 <h2 id="id-s4">3. Jalankan Compose</h2>
 <h3>3.1 Batasi container lewat Compose</h3>
 <p>Loopback menutup akses langsung dari internet; batas resource dan filesystem mempersempit dampak kesalahan.</p>
@@ -786,7 +786,7 @@ curl -fsS http://127.0.0.1:8080/health
 # Confirm port 8080 is bound ONLY to 127.0.0.1 (never 0.0.0.0 or *)
 ss -tulpn | grep 8080</code></pre>
 <p><strong>Tanda berhasil:</strong> Status <code>Up</code>, UID/GID <code>10001</code>, <code>secret_loaded</code> bernilai <code>true</code>, dan port host hanya <code>127.0.0.1:8080</code>.</p>
-<figure class="inline-fig"><img src="../2026-12-09-a8-isi-1-ufw-bypass-vs-loopback-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Jalur merah mengitari tameng firewall menuju server. Jalur hijau menuju server lain melalui gerbang bergembok." /></figure>
+<figure class="inline-fig"><picture><source type="image/webp" srcset="../2026-12-09-a8-isi-1-ufw-bypass-vs-loopback-v2-800.webp 800w, ../2026-12-09-a8-isi-1-ufw-bypass-vs-loopback-v2-1600.webp 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 40px), (max-width: 1100px) calc(100vw - 284px), (max-width: 1239px) calc(100vw - 628px), 612px" /><img src="../2026-12-09-a8-isi-1-ufw-bypass-vs-loopback-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Jalur merah mengitari tameng firewall menuju server. Jalur hijau menuju server lain melalui gerbang bergembok." /></picture></figure>
 <h2 id="id-s5">4. Hubungkan HTTPS dan backup</h2>
 <h3>4.1 Tambahkan subdomain Caddy</h3>
 <p>Tambahkan blok ini tanpa mengganti blok lama; ganti <code>container.example.com</code> dengan subdomain milikmu yang DNS-nya sudah mengarah ke VPS.</p>
@@ -833,7 +833,7 @@ sudo docker compose -f /opt/docker-app/compose.yaml up -d
 sudo docker image prune -f
 sudo docker system df</code></pre>
 <p><strong>Tanda berhasil:</strong> Container kembali <code>Up</code>; ulangi pemeriksaan <code>/health</code> pada langkah 3 sebelum menghapus image rollback.</p>
-<figure class="inline-fig"><img src="../2026-12-09-a8-isi-3-compose-caddy-backup-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Tumpukan kontainer hijau terhubung ke gerbang dan tumpukan cakram cadangan." /></figure>
+<figure class="inline-fig"><picture><source type="image/webp" srcset="../2026-12-09-a8-isi-3-compose-caddy-backup-v2-800.webp 800w, ../2026-12-09-a8-isi-3-compose-caddy-backup-v2-1600.webp 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 40px), (max-width: 1100px) calc(100vw - 284px), (max-width: 1239px) calc(100vw - 628px), 612px" /><img src="../2026-12-09-a8-isi-3-compose-caddy-backup-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Tumpukan kontainer hijau terhubung ke gerbang dan tumpukan cakram cadangan." /></picture></figure>
 <h2 id="id-s6">Checklist akhir</h2>
 <table data-fw-checklist="docker-for-beginners-run-apps-on-vps">
 <thead><tr><th>Langkah</th><th>Sudah?</th></tr></thead>
