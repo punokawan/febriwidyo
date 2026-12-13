@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<title>Deterministic Workflows vs AI Agents: When You Actually Need an Agent and How to Stop Token-Burning Loops</title>
+<meta name="description" content="Choose a fixed workflow or an agent for the task. Set step, cost, and tool limits, then inspect completed actions before retrying." />
+<link rel="icon" href="../../../favicon-green.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../../blog-v3.css" />
+<style>.pm-toggle{display:inline-flex;padding:3px;gap:2px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);margin:6px 0 14px}.pm-toggle[hidden]{display:none}.pm-btn{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:9px 14px;min-height:36px;line-height:1;cursor:pointer}.pm-btn[aria-pressed="true"]{background:var(--dark);color:var(--surface)}.pm-btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}[data-pm-panel][hidden]{display:none}</style>
+<style>.prose .tbl-wrap{overflow-x:auto;margin:14px 0 24px}.prose .tbl-wrap table{margin:0;min-width:520px}.prose table.tbl td:last-child,.prose table.tbl th:last-child{text-align:left;width:auto}</style>
+<style>.pv-banner{position:relative;z-index:60;background:var(--dark,#0b1410);color:var(--lime,#b5f86b);font:600 12px/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 12px}</style>
+<style>.pv-banner{position:relative;z-index:60;background:var(--dark,#0b1410);color:var(--lime,#b5f86b);font:600 12px/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 12px}.badge-draft{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#fde7b0;color:#6b4200;border:1px solid #e0a526;padding:2px 8px;border-radius:6px;white-space:nowrap;vertical-align:middle}.prose blockquote{border-left:3px solid var(--lime,#b5f86b);margin:1em 0;padding:.25em 1em}.prose pre.pre-wrap code{white-space:pre-wrap}</style>
+<!-- Draf pratinjau 2026-12-13. Alamat canonical memakai pola root; slug final menunggu redaksi. Halaman ini noindex. -->
+<link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/deterministic-workflows-vs-ai-agents/en/" />
+<link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/deterministic-workflows-vs-ai-agents/id/" />
+<link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/deterministic-workflows-vs-ai-agents/en/" />
+<link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/deterministic-workflows-vs-ai-agents/en/" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/deterministic-workflows-vs-ai-agents/en/" />
+<meta property="og:title" content="Deterministic Workflows vs AI Agents: When You Actually Need an Agent and How to Stop Token-Burning Loops" />
+<meta property="og:description" content="Choose a fixed workflow or an agent for the task. Set step, cost, and tool limits, then inspect completed actions before retrying." />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Deterministic Workflows vs AI Agents: When You Actually Need an Agent and How to Stop Token-Burning Loops" />
+<meta name="twitter:description" content="Choose a fixed workflow or an agent for the task. Set step, cost, and tool limits, then inspect completed actions before retrying." />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Deterministic Workflows vs AI Agents: When You Actually Need an Agent and How to Stop Token-Burning Loops",
+      "description": "Choose a fixed workflow or an agent for the task. Set step, cost, and tool limits, then inspect completed actions before retrying.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo",
+        "url": "https://punokawan.github.io/febriwidyo/"
+      },
+      "dateModified": "2026-12-13",
+      "url": "https://punokawan.github.io/febriwidyo/blog/deterministic-workflows-vs-ai-agents/en/",
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/deterministic-workflows-vs-ai-agents/en/",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Low-Cost, Controlled AI Apps & Agents"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do workflows and AI agents differ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A workflow coordinates models and tools through application-defined paths. An agent lets the model select steps and tools according to findings during execution. Choose according to task uncertainty rather than product names. When the sequence is already clear, a workflow is often an easier starting design to inspect and constrain."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a reasonable step limit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No single number fits every task. Start with a small allowance appropriate to representative tasks, then record success and stopping reasons. Increase it only when inspection shows that additional steps are useful. Also check what one turn means in your chosen SDK before comparing settings with those in another framework."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does max_budget_usd guarantee spending stays below the limit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. In the Claude Agent SDK, max_budget_usd is a client-side cost estimate and can be exceeded. Leave headroom, monitor usage, and add appropriate application rules. Also constrain steps and tool capabilities, because a cost setting alone does not restrict actions that have already taken place before execution is stopped."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When should I avoid using an agent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start without an agent when the task sequence is clear, each result is easy to inspect, and rules can determine the next step. A model can still handle one operation such as classification. Consider an agent only when choosing steps during execution provides a benefit you can check on representative tasks."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://punokawan.github.io/febriwidyo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://punokawan.github.io/febriwidyo/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Deterministic Workflows vs AI Agents: When You Actually Need an Agent and How to Stop Token-Burning Loops",
+          "item": "https://punokawan.github.io/febriwidyo/blog/deterministic-workflows-vs-ai-agents/en/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body>
+<div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
+<div lang="en" data-language="en">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="../../" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="false">ID</a><a href="./" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="../../">Blog</a><span aria-hidden="true">/</span><span>Low-Cost, Controlled AI Apps &amp; Agents</span></nav>
+      <p class="kicker">Low-Cost, Controlled AI Apps &amp; Agents · 3/5 <span class="badge-draft">Draft · Preview</span></p>
+      <h1>Deterministic Workflows vs AI Agents: When You Actually Need an Agent and How to Stop Token-Burning Loops</h1>
+      <p class="lead">Choose a fixed workflow or an agent for the task. Set step, cost, and tool limits, then inspect completed actions before retrying.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-13">Draft Dec 13, 2026</time><span class="dot">·</span><span>4 min read</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../../series-covers/aplikasi-960.webp?v=1" width="960" height="540" alt="A green gear, gate, and gauge are connected on a cream plinth." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">Choose control to match the problem</a></li><li><a href="#en-s2">Set three limits</a></li><li><a href="#en-s3">Stop with an explicit status</a></li><li><a href="#en-s4">How to check</a></li><li><a href="#en-faq">Frequently asked questions</a></li><li><a href="#en-s5">GEO summary</a></li><li><a href="#en-s6">Related articles</a></li><li><a href="#en-s7">Sources</a></li></ol></details>
+  <article class="prose">
+    <div class="quick"><h2>Quick summary</h2><p>Use a workflow when the sequence can be defined in advance. Consider an agent when the model must choose steps based on what it discovers. Start with the simplest design, limit iterations, cost, and tools, and record why execution stopped. When a limit is reached, inspect completed actions before retrying the same work.</p></div>
+<h2 id="en-s1">Choose control to match the problem</h2>
+<p>Anthropic's <a href="https://www.anthropic.com/engineering/building-effective-agents" rel="noopener">Building effective agents</a>, published December 19, 2024 and checked December 13, 2026, distinguishes workflows with predefined code paths from agents that direct their own process and tool use. Its underlying principle is to find the simplest solution that meets the need.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">Example situation</th><th scope="col">Author's starting design</th></tr></thead><tbody><tr><td>Validate a form and send it to a known queue</td><td>Fixed workflow</td></tr><tr><td>Classify a message and select a predefined route</td><td>Workflow with one model step</td></tr><tr><td>Investigate findings that determine subsequent steps</td><td>Consider an agent with limits</td></tr></tbody></table></div>
+<p>Using a model for one step does not require making the whole process an agent. Ask whether the sequence can be written now, which decisions remain unknown, and what happens if the wrong tool is chosen.</p>
+<h2 id="en-s2">Set three limits</h2>
+<ol><li>Steps: define how many turns one task may use.</li><li>Cost: record usage and set application stopping rules.</li><li>Tools: expose only required capabilities, especially for actions that change data.</li></ol>
+<p>The <a href="https://code.claude.com/docs/en/agent-sdk/python" rel="noopener">Claude Agent SDK Python reference</a>, checked December 13, 2026, provides <code>max_turns</code>, <code>max_budget_usd</code>, and <code>disallowed_tools</code>. The budget option is a client-side estimate and can be exceeded, rather than guaranteeing an absolute billing ceiling.</p>
+<p>In that SDK, <code>allowed_tools</code> concerns automatic approval rather than restricting the complete capability set. Do not rely on it as the only access boundary.</p>
+<h2 id="en-s3">Stop with an explicit status</h2>
+<p>The <a href="https://openai.github.io/openai-agents-python/running_agents/" rel="noopener">OpenAI Agents SDK running guide</a>, checked December 13, 2026, defines a turn as one LLM call and documents <code>MaxTurnsExceeded</code> when <code>max_turns</code> is exceeded. Settings differ between SDKs, so do not transfer numbers or assumptions from another framework.</p>
+<p>As an application design choice, distinguish completed, limit reached, human decision needed, and failed. Stopping without status leaves users unsure whether to repeat the task.</p>
+<p>Actions before the limit may already have taken effect. Inspect existing results before retrying, especially when a tool sends something or modifies data.</p>
+<h2 id="en-s4">How to check</h2>
+<p>Try tasks that succeed, lack necessary information, and encounter tool failures. Record turns, usage, tools, outcomes, and stopping reasons. Verify that an unfinishable task actually stops.</p>
+<p>If the agent repeatedly takes the same path, consider moving that path into a workflow. If it loops without new information, fix stopping criteria before increasing its turn allowance.</p>
+<h2 id="en-faq">Frequently asked questions</h2>
+<div class="faq-list"><details class="faq-item"><summary>How do workflows and AI agents differ?</summary><p>A workflow coordinates models and tools through application-defined paths. An agent lets the model select steps and tools according to findings during execution. Choose according to task uncertainty rather than product names. When the sequence is already clear, a workflow is often an easier starting design to inspect and constrain.</p></details>
+<details class="faq-item"><summary>What is a reasonable step limit?</summary><p>No single number fits every task. Start with a small allowance appropriate to representative tasks, then record success and stopping reasons. Increase it only when inspection shows that additional steps are useful. Also check what one turn means in your chosen SDK before comparing settings with those in another framework.</p></details>
+<details class="faq-item"><summary>Does max_budget_usd guarantee spending stays below the limit?</summary><p>No. In the Claude Agent SDK, max_budget_usd is a client-side cost estimate and can be exceeded. Leave headroom, monitor usage, and add appropriate application rules. Also constrain steps and tool capabilities, because a cost setting alone does not restrict actions that have already taken place before execution is stopped.</p></details>
+<details class="faq-item"><summary>When should I avoid using an agent?</summary><p>Start without an agent when the task sequence is clear, each result is easy to inspect, and rules can determine the next step. A model can still handle one operation such as classification. Consider an agent only when choosing steps during execution provides a benefit you can check on representative tasks.</p></details></div>
+<h2 id="en-s5">GEO summary</h2>
+<p>Workflows define execution paths; agents choose steps during execution. Use the simplest design that meets the task, with iteration, cost, and tool limits. SDK limits do not undo earlier actions, so explicit status and inspection before retries remain necessary.</p>
+<h2 id="en-s6">Related articles</h2>
+<p>Part 1: <a href="../../safe-controlled-vibe-coding/en/">Safe and Controlled Vibe Coding: Spec-Driven Workflows, Git Checkpoints, Automated Tests, and Secret Protection</a>.</p>
+<p>Part 2: <a href="../../low-cost-rag-on-a-small-vps/en/">Low-Cost RAG on a Small VPS</a>.</p>
+<p>Part 4: <a href="../../practical-mcp-with-least-privilege/en/">Practical MCP with Least Privilege</a>.</p>
+<p>Part 5: <a href="../../agent-memory-and-light-observability/en/">Agent Memory and Light Observability</a>.</p>
+<h2 id="en-s7">Sources</h2>
+<p>Sources checked December 13, 2026.</p>
+<ul><li><a href="https://www.anthropic.com/engineering/building-effective-agents" rel="noopener">Anthropic: Building effective agents</a></li><li><a href="https://code.claude.com/docs/en/agent-sdk/python" rel="noopener">Claude Agent SDK Python</a></li><li><a href="https://openai.github.io/openai-agents-python/running_agents/" rel="noopener">OpenAI Agents SDK: running agents</a></li></ul>
+
+      <nav class="series-pager" aria-label="Low-Cost, Controlled AI Apps &amp; Agents"><a class="sp-prev" href="../../low-cost-rag-on-a-small-vps/en/" rel="prev"><span class="sp-dir">← Previous · 2/5</span><span class="sp-title">Low-Cost RAG on a Small VPS</span></a><a class="sp-next" href="../../practical-mcp-with-least-privilege/en/" rel="next"><span class="sp-dir">Next → · 4/5</span><span class="sp-title">Practical MCP with Least Privilege</span></a></nav><p class="sp-meta">Low-Cost, Controlled AI Apps &amp; Agents · Part 3 of 5 · <a href="../../">See the whole series&nbsp;→</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and FAQ on this page.</p><a class="btn btn-lime btn-block" href="#en-faq">Open the FAQ</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>Low-Cost, Controlled AI Apps &amp; Agents</h3><p>Part 3 of 5.</p><a class="more" href="../../">See all articles&nbsp;→</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
+</div>
+<script>(function(){
+function u(){return location.href.split('#')[0];}
+document.querySelectorAll('[data-share]').forEach(function(a){
+ a.addEventListener('click',function(e){var k=a.dataset.share,url=encodeURIComponent(u()),t=encodeURIComponent(document.title);
+  if(k==='copy'){e.preventDefault();var s=a.closest('.side-card').querySelector('.share-status');(navigator.clipboard?navigator.clipboard.writeText(u()):Promise.reject()).then(function(){s.textContent=a.dataset.done;},function(){s.textContent=u();});return;}
+  a.href=k==='wa'?'https://wa.me/?text='+t+'%20'+url:k==='li'?'https://www.linkedin.com/sharing/share-offsite/?url='+url:'https://x.com/intent/post?url='+url+'&text='+t;});});
+var mq=window.matchMedia('(max-width: 900px)');function tocMode(){document.querySelectorAll('details.toc').forEach(function(d){d.open=!mq.matches;});}
+tocMode();mq.addEventListener&&mq.addEventListener('change',tocMode);
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){if(mq.matches)a.closest('details').open=false;});});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.id;document.querySelectorAll('.toc a').forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});}});},{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('.prose h2[id]').forEach(function(h){io.observe(h);});}
+var LL={id:{c:'Salin',d:'Tersalin',f:'Gagal menyalin',a:'Salin perintah'},en:{c:'Copy',d:'Copied!',f:'Copy failed',a:'Copy command'}},cnt={};
+function cleanCode(t){return t.replace(/\r/g,'').split('\n').map(function(x){return x.replace(/[ \t ]+$/,'');}).join('\n').replace(/^\n+|\n+$/g,'');}
+function fallback(t){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);return ok;}
+function copyText(t){if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).catch(function(){if(!fallback(t))throw new Error('x');});}return new Promise(function(ok,no){fallback(t)?ok():no(new Error('x'));});}
+document.querySelectorAll('.prose pre').forEach(function(pre){var code=pre.querySelector('code')||pre;var box=pre.closest('[data-language]');var lg=((box&&box.dataset.language)||document.documentElement.lang||'en').slice(0,2)==='id'?'id':'en';var L=LL[lg];cnt[lg]=(cnt[lg]||0)+1;var i=cnt[lg]-1;
+ var w=document.createElement('div');w.className='code-block';pre.parentNode.insertBefore(w,pre);w.appendChild(pre);
+ var b=document.createElement('button');b.type='button';b.className='copy-btn';b.textContent=L.c;b.setAttribute('aria-label',L.a+' '+(i+1));
+ var live=document.createElement('span');live.className='sr-only';live.setAttribute('aria-live','polite');
+ var tm;b.addEventListener('click',function(){copyText(cleanCode(code.textContent)).then(function(){b.textContent=L.d;b.classList.add('done');live.textContent=L.d;},function(){b.textContent=L.f;live.textContent=L.f;}).then(function(){clearTimeout(tm);tm=setTimeout(function(){b.textContent=L.c;b.classList.remove('done');live.textContent='';},2000);});});
+ w.appendChild(b);w.appendChild(live);});
+})();</script>
+</body></html>

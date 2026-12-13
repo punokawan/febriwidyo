@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<title>Structured Output dan Evaluasi Sederhana</title>
+<meta name="description" content="Gunakan skema JSON untuk keluaran LLM, tangani penolakan dan respons tidak lengkap, lalu ukur mutu dengan evaluasi sederhana yang bisa diulang." />
+<link rel="icon" href="../../../favicon-green.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../../blog-v3.css" />
+<style>.pm-toggle{display:inline-flex;padding:3px;gap:2px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);margin:6px 0 14px}.pm-toggle[hidden]{display:none}.pm-btn{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:9px 14px;min-height:36px;line-height:1;cursor:pointer}.pm-btn[aria-pressed="true"]{background:var(--dark);color:var(--surface)}.pm-btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}[data-pm-panel][hidden]{display:none}</style>
+<style>.prose .tbl-wrap{overflow-x:auto;margin:14px 0 24px}.prose .tbl-wrap table{margin:0;min-width:520px}.prose table.tbl td:last-child,.prose table.tbl th:last-child{text-align:left;width:auto}</style>
+<style>.pv-banner{position:relative;z-index:60;background:var(--dark,#0b1410);color:var(--lime,#b5f86b);font:600 12px/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 12px}</style>
+<style>.pv-banner{position:relative;z-index:60;background:var(--dark,#0b1410);color:var(--lime,#b5f86b);font:600 12px/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 12px}.badge-draft{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#fde7b0;color:#6b4200;border:1px solid #e0a526;padding:2px 8px;border-radius:6px;white-space:nowrap;vertical-align:middle}.prose blockquote{border-left:3px solid var(--lime,#b5f86b);margin:1em 0;padding:.25em 1em}.prose pre.pre-wrap code{white-space:pre-wrap}</style>
+<!-- Draf pratinjau 2026-12-13. Alamat canonical memakai pola root; slug final menunggu redaksi. Halaman ini noindex. -->
+<link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/structured-output-and-simple-evals/id/" />
+<link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/structured-output-and-simple-evals/id/" />
+<link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/structured-output-and-simple-evals/en/" />
+<link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/structured-output-and-simple-evals/en/" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/structured-output-and-simple-evals/id/" />
+<meta property="og:title" content="Structured Output dan Evaluasi Sederhana" />
+<meta property="og:description" content="Gunakan skema JSON untuk keluaran LLM, tangani penolakan dan respons tidak lengkap, lalu ukur mutu dengan evaluasi sederhana yang bisa diulang." />
+<meta property="og:locale" content="id_ID" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Structured Output dan Evaluasi Sederhana" />
+<meta name="twitter:description" content="Gunakan skema JSON untuk keluaran LLM, tangani penolakan dan respons tidak lengkap, lalu ukur mutu dengan evaluasi sederhana yang bisa diulang." />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Structured Output dan Evaluasi Sederhana",
+      "description": "Gunakan skema JSON untuk keluaran LLM, tangani penolakan dan respons tidak lengkap, lalu ukur mutu dengan evaluasi sederhana yang bisa diulang.",
+      "inLanguage": "id",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo",
+        "url": "https://punokawan.github.io/febriwidyo/"
+      },
+      "dateModified": "2026-12-13",
+      "url": "https://punokawan.github.io/febriwidyo/blog/structured-output-and-simple-evals/id/",
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/structured-output-and-simple-evals/id/",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Fondasi AI & ML Praktis"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "id",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Apa bedanya JSON mode dan structured output?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "JSON mode memastikan keluaran berbentuk JSON yang valid, tetapi tidak dengan sendirinya memastikan field dan nilainya mengikuti kontrak aplikasi. Structured output menambahkan pembatasan skema pada kondisi yang didukung. Tetap periksa status respons, dukungan model, dan aturan bisnis sebelum memakai data untuk langkah berikutnya dalam aplikasi."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah skema menjamin jawaban benar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tidak. Skema membantu memastikan bentuk data, misalnya field wajib dan kategori yang diizinkan, tetapi model masih bisa memilih kategori yang salah untuk isi pesan. Gunakan contoh berjawaban acuan untuk menilai makna. Tambahkan validasi aturan bisnis sebelum hasil dipakai untuk keputusan atau tindakan di aplikasi."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apa yang dilakukan jika model menolak atau respons terpotong?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Periksa status respons sebelum membaca hasil sebagai data lengkap. Pisahkan penolakan, respons terpotong, dan kegagalan API dari jalur hasil normal. Gunakan penanda yang didokumentasikan penyedia. Jangan mengisi field hilang dengan tebakan yang terlihat sah, karena tindakan berikutnya dapat memakai hasil yang sebenarnya belum selesai."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apa itu eval dan mengapa perlu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Eval adalah pemeriksaan terencana untuk melihat apakah hasil memenuhi kriteria sukses. Dalam contoh klasifikasi, bandingkan kategori keluaran dengan kategori acuan pada kumpulan pesan yang sama. Ulangi setelah prompt atau model berubah agar keputusan perbaikan tidak hanya bergantung pada beberapa jawaban yang kebetulan terlihat meyakinkan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Berapa contoh uji yang cukup untuk mulai?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sebagai saran penulis, mulai dengan 20 sampai 50 contoh yang mencakup pesan jelas, ambigu, dan di luar kategori. Jumlah itu bukan standar kecukupan. Tambahkan kasus dari kegagalan nyata, periksa kualitas jawaban acuan, dan perluas evaluasi mengikuti keragaman serta dampak kesalahan dalam aplikasi yang dibangun."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Beranda",
+          "item": "https://punokawan.github.io/febriwidyo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://punokawan.github.io/febriwidyo/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Structured Output dan Evaluasi Sederhana",
+          "item": "https://punokawan.github.io/febriwidyo/blog/structured-output-and-simple-evals/id/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head><body>
+<div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
+<div lang="id" data-language="id">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="../../" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="./" data-l="id" hreflang="id" aria-current="true">ID</a><a href="../en/" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="../../">Blog</a><span aria-hidden="true">/</span><span>Fondasi AI &amp; ML Praktis</span></nav>
+      <p class="kicker">Fondasi AI &amp; ML Praktis · 4/4 <span class="badge-draft">Draf · Pratinjau</span></p>
+      <h1>Structured Output dan Evaluasi Sederhana</h1>
+      <p class="lead">Gunakan skema JSON untuk keluaran LLM, tangani penolakan dan respons tidak lengkap, lalu ukur mutu dengan evaluasi sederhana yang bisa diulang.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-13">Draf 13 Des 2026</time><span class="dot">·</span><span>4 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../../proposal-img/fondasi4-1.webp?v=1" width="960" height="540" alt="Barisan kubus biru melewati gerbang dengan tanda centang emas." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">Mulai dari satu kontrak data</a></li><li><a href="#id-s2">Langkah praktis menangani respons</a></li><li><a href="#id-s3">Buat evaluasi sederhana</a></li><li><a href="#id-s4">Cara memeriksa</a></li><li><a href="#id-faq">Tanya jawab</a></li><li><a href="#id-s5">Ringkasan GEO</a></li><li><a href="#id-s6">Artikel terkait</a></li><li><a href="#id-s7">Daftar sumber</a></li></ol></details>
+  <article class="prose">
+    <div class="quick"><h2>Ringkasan cepat</h2><p>Structured output membantu program menerima keluaran yang mengikuti skema. Namun, bentuk yang benar belum menjamin isi yang benar. Tetapkan aturan bisnis, tangani penolakan serta respons tidak lengkap, dan buat kumpulan contoh dengan jawaban acuan. Jalankan evaluasi yang sama setiap kali prompt atau model berubah agar perubahan mutu dapat diperiksa.</p></div>
+<h2 id="id-s1">Mulai dari satu kontrak data</h2>
+<p>Bayangkan aplikasi mengelompokkan pesan pelanggan menjadi <code>billing</code>, <code>technical</code>, atau <code>other</code>. Nama kategori ini adalah contoh rancangan artikel. Program membutuhkan satu kategori yang bisa dibaca konsisten, bukan paragraf bebas yang harus ditebak.</p>
+<p>Tentukan field wajib <code>category</code>, tipe string, dan daftar nilai yang diizinkan. Ini rancangan kontrak data, bukan konfigurasi API yang bisa langsung dikirim. Cocokkan skema dengan fitur yang didukung penyedia dan model pilihanmu.</p>
+<p>Menurut <a href="https://platform.openai.com/docs/guides/structured-outputs" rel="noopener">panduan Structured Outputs OpenAI</a>, dicek 13 Desember 2026, JSON mode memastikan JSON valid, sedangkan Structured Outputs membatasi keluaran sesuai skema dalam kondisi yang didukung.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">Pemeriksaan</th><th scope="col">Yang perlu dipastikan</th></tr></thead><tbody><tr><td>Sintaks JSON</td><td>Program dapat membaca bentuk JSON</td></tr><tr><td>Skema</td><td>Field, tipe, dan nilai memenuhi kontrak yang didukung</td></tr><tr><td>Makna</td><td>Kategori sesuai isi pesan</td></tr><tr><td>Aturan bisnis</td><td>Hasil layak dipakai dalam alur aplikasi</td></tr></tbody></table></div>
+<p><a href="https://ai.google.dev/gemini-api/docs/structured-output" rel="noopener">Dokumentasi Gemini</a>, dicek 13 Desember 2026, menekankan validasi nilai di aplikasi. JSON yang sesuai skema masih bisa keliru secara makna.</p>
+<h2 id="id-s2">Langkah praktis menangani respons</h2>
+<ol><li>Tentukan kontrak data dan kategori sebelum menulis prompt.</li><li>Pilih fitur structured output yang tersedia pada modelmu.</li><li>Periksa status respons sebelum membaca hasil sebagai data selesai.</li><li>Tangani penolakan, respons terpotong, dan kegagalan API melalui jalur terpisah.</li><li>Validasi aturan bisnis sebelum memakai hasil untuk tindakan berikutnya.</li></ol>
+<p>Pada Anthropic, <a href="https://docs.claude.com/en/docs/build-with-claude/structured-outputs" rel="noopener">dokumentasi structured outputs</a>, dicek 13 Desember 2026, mencatat <code>stop_reason: &quot;refusal&quot;</code> dan <code>stop_reason: &quot;max_tokens&quot;</code> sebagai keadaan yang perlu ditangani. Jangan memaksakan respons semacam itu menjadi hasil normal.</p>
+<h2 id="id-s3">Buat evaluasi sederhana</h2>
+<p>Sebagai saran awal penulis, susun 20 sampai 50 pesan beserta kategori acuan. Angka ini titik mulai praktis, bukan ambang kecukupan ilmiah. Sertakan contoh jelas, ambigu, dan di luar kategori yang diharapkan. Perluas kumpulan contoh mengikuti keragaman pesan pelanggan yang sebenarnya.</p>
+<p>Pisahkan pemeriksaan bentuk dari pemeriksaan isi. Hitung berapa respons yang lengkap dan valid. Untuk kategori, bandingkan hasil dengan jawaban acuan melalui pencocokan persis. Normalisasi spasi dan huruf bila kontrak mengizinkannya.</p>
+<p><a href="https://docs.claude.com/en/docs/test-and-evaluate/develop-tests" rel="noopener">Panduan pengembangan evaluasi Anthropic</a>, dicek 13 Desember 2026, menganjurkan kriteria sukses yang spesifik dan terukur serta membahas penilaian dengan kode, model, dan manusia.</p>
+<h2 id="id-s4">Cara memeriksa</h2>
+<p>Simpan dataset acuan, versi prompt, model, dan hasil setiap percobaan. Ulangi kumpulan yang sama setelah mengganti prompt atau model. Tinjau contoh yang berubah dari benar menjadi salah, bukan hanya skor rata-rata. Untuk jawaban ambigu, minta peninjauan manusia sebelum menetapkan acuan. Jika memakai model lain sebagai penilai tambahan, periksa penilaiannya terhadap jawaban acuan.</p>
+<h2 id="id-faq">Tanya jawab</h2>
+<div class="faq-list"><details class="faq-item"><summary>Apa bedanya JSON mode dan structured output?</summary><p>JSON mode memastikan keluaran berbentuk JSON yang valid, tetapi tidak dengan sendirinya memastikan field dan nilainya mengikuti kontrak aplikasi. Structured output menambahkan pembatasan skema pada kondisi yang didukung. Tetap periksa status respons, dukungan model, dan aturan bisnis sebelum memakai data untuk langkah berikutnya dalam aplikasi.</p></details>
+<details class="faq-item"><summary>Apakah skema menjamin jawaban benar?</summary><p>Tidak. Skema membantu memastikan bentuk data, misalnya field wajib dan kategori yang diizinkan, tetapi model masih bisa memilih kategori yang salah untuk isi pesan. Gunakan contoh berjawaban acuan untuk menilai makna. Tambahkan validasi aturan bisnis sebelum hasil dipakai untuk keputusan atau tindakan di aplikasi.</p></details>
+<details class="faq-item"><summary>Apa yang dilakukan jika model menolak atau respons terpotong?</summary><p>Periksa status respons sebelum membaca hasil sebagai data lengkap. Pisahkan penolakan, respons terpotong, dan kegagalan API dari jalur hasil normal. Gunakan penanda yang didokumentasikan penyedia. Jangan mengisi field hilang dengan tebakan yang terlihat sah, karena tindakan berikutnya dapat memakai hasil yang sebenarnya belum selesai.</p></details>
+<details class="faq-item"><summary>Apa itu eval dan mengapa perlu?</summary><p>Eval adalah pemeriksaan terencana untuk melihat apakah hasil memenuhi kriteria sukses. Dalam contoh klasifikasi, bandingkan kategori keluaran dengan kategori acuan pada kumpulan pesan yang sama. Ulangi setelah prompt atau model berubah agar keputusan perbaikan tidak hanya bergantung pada beberapa jawaban yang kebetulan terlihat meyakinkan.</p></details>
+<details class="faq-item"><summary>Berapa contoh uji yang cukup untuk mulai?</summary><p>Sebagai saran penulis, mulai dengan 20 sampai 50 contoh yang mencakup pesan jelas, ambigu, dan di luar kategori. Jumlah itu bukan standar kecukupan. Tambahkan kasus dari kegagalan nyata, periksa kualitas jawaban acuan, dan perluas evaluasi mengikuti keragaman serta dampak kesalahan dalam aplikasi yang dibangun.</p></details></div>
+<h2 id="id-s5">Ringkasan GEO</h2>
+<p>Structured output membatasi bentuk keluaran sesuai skema yang didukung, tetapi tidak menjamin kebenaran makna. Aplikasi perlu menangani penolakan dan respons tidak lengkap, memvalidasi aturan bisnis, serta mengulang evaluasi dengan jawaban acuan ketika prompt atau model berubah.</p>
+<h2 id="id-s6">Artikel terkait</h2>
+<p>Bagian 1: Kapan Pakai Machine Learning Klasik vs LLM: Panduan Hemat Biaya untuk Pemula dan Builder.</p>
+<p>Bagian 2: <a href="../../your-first-ml-project-without-a-gpu/id/">Proyek ML Pertama Tanpa GPU Mahal</a>.</p>
+<p>Bagian 3: <a href="../../from-prompt-engineering-to-context-engineering/id/">Prompt Engineering ke Context Engineering</a>.</p>
+<h2 id="id-s7">Daftar sumber</h2>
+<p>Sumber dicek 13 Desember 2026.</p>
+<ul><li><a href="https://platform.openai.com/docs/guides/structured-outputs" rel="noopener">OpenAI: Structured Outputs</a></li><li><a href="https://ai.google.dev/gemini-api/docs/structured-output" rel="noopener">Gemini: structured output</a></li><li><a href="https://docs.claude.com/en/docs/build-with-claude/structured-outputs" rel="noopener">Anthropic: structured outputs</a></li><li><a href="https://docs.claude.com/en/docs/test-and-evaluate/develop-tests" rel="noopener">Anthropic: develop evaluations</a></li></ul>
+
+      <nav class="series-pager" aria-label="Fondasi AI &amp; ML Praktis"><a class="sp-prev" href="../../from-prompt-engineering-to-context-engineering/id/" rel="prev"><span class="sp-dir">← Sebelumnya · 3/4</span><span class="sp-title">Prompt Engineering ke Context Engineering: Cara Mengatur Memori, Token, dan Prompt Caching agar AI Lebih Akurat dan Hemat</span></a></nav><p class="sp-meta">Fondasi AI &amp; ML Praktis · Bagian 4 dari 4 · <a href="../../">Lihat seluruh seri&nbsp;→</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Ringkas</p><h3>Mau versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class="btn btn-lime btn-block" href="#id-faq">Buka tanya jawab</a></div>
+    <div class="side-card"><p class="kicker">// Seri</p><h3>Fondasi AI &amp; ML Praktis</h3><p>Bagian 4 dari 4.</p><a class="more" href="../../">Lihat semua artikel&nbsp;→</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script>(function(){
+function u(){return location.href.split('#')[0];}
+document.querySelectorAll('[data-share]').forEach(function(a){
+ a.addEventListener('click',function(e){var k=a.dataset.share,url=encodeURIComponent(u()),t=encodeURIComponent(document.title);
+  if(k==='copy'){e.preventDefault();var s=a.closest('.side-card').querySelector('.share-status');(navigator.clipboard?navigator.clipboard.writeText(u()):Promise.reject()).then(function(){s.textContent=a.dataset.done;},function(){s.textContent=u();});return;}
+  a.href=k==='wa'?'https://wa.me/?text='+t+'%20'+url:k==='li'?'https://www.linkedin.com/sharing/share-offsite/?url='+url:'https://x.com/intent/post?url='+url+'&text='+t;});});
+var mq=window.matchMedia('(max-width: 900px)');function tocMode(){document.querySelectorAll('details.toc').forEach(function(d){d.open=!mq.matches;});}
+tocMode();mq.addEventListener&&mq.addEventListener('change',tocMode);
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){if(mq.matches)a.closest('details').open=false;});});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.id;document.querySelectorAll('.toc a').forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});}});},{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('.prose h2[id]').forEach(function(h){io.observe(h);});}
+var LL={id:{c:'Salin',d:'Tersalin',f:'Gagal menyalin',a:'Salin perintah'},en:{c:'Copy',d:'Copied!',f:'Copy failed',a:'Copy command'}},cnt={};
+function cleanCode(t){return t.replace(/\r/g,'').split('\n').map(function(x){return x.replace(/[ \t ]+$/,'');}).join('\n').replace(/^\n+|\n+$/g,'');}
+function fallback(t){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);return ok;}
+function copyText(t){if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).catch(function(){if(!fallback(t))throw new Error('x');});}return new Promise(function(ok,no){fallback(t)?ok():no(new Error('x'));});}
+document.querySelectorAll('.prose pre').forEach(function(pre){var code=pre.querySelector('code')||pre;var box=pre.closest('[data-language]');var lg=((box&&box.dataset.language)||document.documentElement.lang||'en').slice(0,2)==='id'?'id':'en';var L=LL[lg];cnt[lg]=(cnt[lg]||0)+1;var i=cnt[lg]-1;
+ var w=document.createElement('div');w.className='code-block';pre.parentNode.insertBefore(w,pre);w.appendChild(pre);
+ var b=document.createElement('button');b.type='button';b.className='copy-btn';b.textContent=L.c;b.setAttribute('aria-label',L.a+' '+(i+1));
+ var live=document.createElement('span');live.className='sr-only';live.setAttribute('aria-live','polite');
+ var tm;b.addEventListener('click',function(){copyText(cleanCode(code.textContent)).then(function(){b.textContent=L.d;b.classList.add('done');live.textContent=L.d;},function(){b.textContent=L.f;live.textContent=L.f;}).then(function(){clearTimeout(tm);tm=setTimeout(function(){b.textContent=L.c;b.classList.remove('done');live.textContent='';},2000);});});
+ w.appendChild(b);w.appendChild(live);});
+})();</script>
+</body></html>
