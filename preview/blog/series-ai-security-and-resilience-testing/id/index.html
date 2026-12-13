@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<title>Serial J: Keamanan AI &amp; Uji Ketahanan | Febrianto Widyoutomo</title>
+<meta name="description" content="Usulan serial baru: keamanan AI yang aplikatif untuk builder, dari peta risiko LLM dan agen sampai uji ketahanan sebelum rilis." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/series-ai-security-and-resilience-testing/id/" />
+<meta property="og:title" content="Serial J: Keamanan AI &amp; Uji Ketahanan | Febrianto Widyoutomo" />
+<meta property="og:description" content="Usulan serial baru: keamanan AI yang aplikatif untuk builder, dari peta risiko LLM dan agen sampai uji ketahanan sebelum rilis." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/series-covers/keamanan-960.webp" />
+<meta property="og:locale" content="id_ID" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Serial J: Keamanan AI & Uji Ketahanan","description":"Usulan serial baru: keamanan AI yang aplikatif untuk builder, dari peta risiko LLM dan agen sampai uji ketahanan sebelum rilis.","url":"https://punokawan.github.io/febriwidyo/blog/series-ai-security-and-resilience-testing/id/","inLanguage":"id","author":{"@type":"Person","name":"Febrianto Widyoutomo"},"dateModified":"2026-12-13"}</script>
+<link rel="icon" href="../../../favicon-green.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../../blog-v3.css" />
+<style>
+/* Peta jalur "Urutan baca" (khusus halaman series) */
+.route-map{margin:10px 0 14px;display:grid;gap:8px}
+.rm-lane{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:12px 16px 14px;box-shadow:var(--shadow)}
+.rm-main{border-color:var(--green);background:var(--green-soft)}
+.rm-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center;margin-bottom:10px}
+.rm-tag{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--green-ink);border:1px solid var(--line-strong);background:var(--surface);padding:2px 8px;border-radius:999px;display:inline-block;white-space:nowrap}
+.rm-main .rm-tag{background:var(--green);color:#fff;border-color:var(--green)}
+.rm-head h3{font-size:16px;line-height:1.3;margin:0;letter-spacing:-.01em}
+.rm-head p{grid-column:1/-1;margin:4px 0 0;color:var(--muted);font-size:13.5px;line-height:1.45}
+.rm-track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px 12px}
+.rm-node{display:flex;align-items:center;gap:9px;text-align:left;min-width:0}
+.rm-code{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:11.5px;font-weight:600;background:var(--surface);color:var(--muted);border:1.5px dashed var(--line-strong)}
+.is-live .rm-code{background:var(--green);color:var(--lime);border:1.5px solid var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.rm-text{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.rm-title{font-weight:600;font-size:13.5px;line-height:1.3;color:var(--ink-2)}
+.is-soon .rm-title{color:var(--muted)}
+.rm-title a{color:var(--green-ink);text-decoration:underline;text-underline-offset:3px}
+.rm-state{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.is-live .rm-state{background:var(--green-soft);color:var(--green-ink);border:1px solid var(--green);padding:1px 6px;border-radius:6px}
+.badge-new{background:var(--green-soft);color:var(--green-ink);border:1px solid var(--green);padding:2px 7px}
+.rm-fork{margin:0;display:flex;justify-content:center;padding:0}
+.rm-fork span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--green-ink);padding:0 4px}
+.rm-next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px}
+.rm-opt{border-style:dashed}
+@media (max-width:900px){.rm-main .rm-track{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){
+ .rm-lane{padding:12px 14px}
+ .rm-next{grid-template-columns:1fr}
+ .rm-main .rm-track,.rm-ai .rm-track{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+<style>.pv-banner{position:relative;z-index:60;background:var(--dark,#0b1410);color:var(--lime,#b5f86b);font:600 12px/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 12px}</style>
+<style id="dr-css">/* Label draf (pratinjau) */
+.badge-draft{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#fde7b0;color:#6b4200;border:1px solid #e0a526;padding:2px 8px;border-radius:6px;white-space:nowrap}
+@media (max-width:760px){.rm-node.is-draft:not(:last-child)::after{border-top:0;border-left:2px dashed #c98a0a}}
+.s-bar span.dr{background:repeating-linear-gradient(135deg,#e0a526 0 6px,#fde7b0 6px 12px)}
+.pv-banner.is-draft{background:#fde7b0;color:#6b4200}
+</style>
+<style id="sa-css">
+/* Slider lembar episode Serial A (pratinjau) */
+.sa{position:relative;min-width:0;margin:0}
+.sa-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;padding:4px 2px 10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;position:relative}
+.sa-track:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:12px}
+.sa-slide{flex:0 0 calc((100% - 32px)/3);min-width:0;scroll-snap-align:start}
+.sa-card{display:flex;flex-direction:column;height:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg,16px);overflow:hidden;text-decoration:none;color:inherit;box-shadow:var(--shadow)}
+a.sa-card:hover .sa-title{text-decoration:underline;text-underline-offset:3px}
+.sa-media{display:block;aspect-ratio:16/9;background:var(--dark);overflow:hidden}
+.sa-media img{width:100%;height:100%;object-fit:cover;display:block}
+.sa-ph{display:grid;place-items:center;align-content:center;gap:6px;height:100%;background:repeating-linear-gradient(135deg,rgba(169,255,104,.07) 0 12px,transparent 12px 24px),var(--dark);color:var(--lime)}
+.sa-ph b{font-family:var(--serif);font-style:italic;font-size:44px;line-height:1;font-weight:400}
+.sa-ph small{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.sa-cap{display:flex;flex-direction:column;gap:6px;padding:12px 14px 14px}
+.sa-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sa-code{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--green-ink)}
+.sa-badge{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line-strong);padding:2px 7px;border-radius:6px}
+.sa-badge.is-draft{background:#fde7b0;color:#6b4200;border-color:#e0a526}
+.sa-compact .sa-badge.is-draft{color:#6b4200;border-color:#e0a526}
+.sa-badge.is-live{background:var(--green-soft);color:var(--green-ink);border-color:var(--green)}
+.sa-title{font-weight:600;font-size:15px;line-height:1.3;color:var(--ink-2)}
+.is-soon .sa-title{color:var(--muted)}
+.sa-ctrl{display:none;align-items:center;gap:10px;margin-top:6px}
+.sa.sa-js .sa-ctrl{display:flex}
+.sa.sa-js .sa-track{scrollbar-width:none}
+.sa.sa-js .sa-track::-webkit-scrollbar{display:none}
+.sa-btn{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.sa-btn:hover:not(:disabled){background:var(--green);color:#fff;border-color:var(--green)}
+.sa-btn:disabled{opacity:.35;cursor:default}
+.sa-btn:focus-visible,.sa-dot:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.sa-dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;flex:1;min-width:0}
+.sa-dot{width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.sa-dot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line-strong);transition:width .2s}
+.sa-dot[aria-current="true"]::before{width:20px;border-radius:4px;background:var(--green)}
+.sa-status{font-family:var(--mono);font-size:11.5px;color:var(--muted);min-width:44px;text-align:center}
+.sa-hint{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.sa-wrap{margin:8px 0 34px}
+@media (max-width:900px){.sa-slide{flex-basis:calc((100% - 16px)/2)}}
+@media (max-width:600px){.sa-slide{flex-basis:86%}.sa-track{gap:12px}.sa-status{display:none}.sa-ctrl{gap:4px}.sa-dots{gap:0;flex-wrap:nowrap}.sa-dot{width:24px}.sa-dot[aria-current="true"]::before{width:14px}}
+/* Versi ringkas di kartu Serial A (tab Serial halaman Blog) */
+.sa-compact{border-bottom:1px solid var(--line);background:var(--dark)}
+.sa-compact .sa-track{gap:0;padding:0}
+.sa-compact .sa-slide{flex:0 0 100%}
+.sa-compact .sa-card{position:relative;border:0;border-radius:0;box-shadow:none;background:var(--dark)}
+.sa-compact .sa-cap{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 10px;background:linear-gradient(transparent,rgba(8,16,11,.86))}
+.sa-compact .sa-title{color:#fff;font-size:14px}
+.sa-compact .is-soon .sa-title{color:rgba(255,255,255,.8)}
+.sa-compact .sa-code{color:var(--lime)}
+.sa-compact .sa-badge{color:#fff;border-color:rgba(255,255,255,.5)}
+.sa-compact .sa-badge.is-live{color:var(--green-ink);border-color:var(--green)}
+.sa-compact .sa-ctrl{margin:0;padding:6px 10px;background:var(--surface)}
+.sa-compact .sa-btn{width:32px;height:32px;font-size:15px}
+.sa-compact .sa-status{display:none}
+</style>
+<style id="fx-ideas">@media (max-width:360px){.nav{gap:12px}.brand{gap:8px}.brand strong{font-size:13px}.lang-toggle a{padding:7px 8px}}.byline .checked{white-space:nowrap}</style>
+<style id="st-css">.start-pick{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius-lg);padding:14px 18px;margin:8px 0 22px}.start-pick h2{margin:0 0 4px}.start-pick p{margin:4px 0 8px}.start-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}.start-list li{border-top:1px solid var(--line);padding-top:8px}.start-list a,.start-list strong{font-weight:600}.start-list span{display:block;font-size:.95rem;color:var(--ink-2);overflow-wrap:anywhere}.start-note{font-size:.95rem;color:var(--ink-2)}</style>
+<style data-from="blog-index-1">
+.ig-wrap{margin:0 0 48px}
+.ig-tabs{display:flex;justify-content:center;gap:clamp(28px,8vw,72px);border-top:1px solid var(--line-strong);margin:4px 0 26px}
+.ig-tab{appearance:none;background:none;border:0;border-top:2px solid transparent;margin-top:-1px;padding:14px 2px 12px;font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.ig-tab:hover{color:var(--ink-2)}
+.ig-tab[aria-selected="true"]{color:var(--ink);border-top-color:var(--ink)}
+.ig-tab b{font-weight:500;font-size:11px;letter-spacing:0;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:0 7px;line-height:18px}
+.ig-tab[aria-selected="true"] b{background:var(--lime);color:var(--dark);border-color:var(--lime)}
+.ig-panel{min-width:0}
+.ig-panel + .ig-panel{margin-top:32px}
+.ig-tabs:not([hidden]) ~ .ig-panel + .ig-panel{margin-top:0}
+.ig-panel .card-grid{margin-bottom:0}
+.s-cover{position:relative;aspect-ratio:16/9;display:grid;place-items:center;text-decoration:none;background:repeating-linear-gradient(135deg,rgba(169,255,104,.06) 0 12px,transparent 12px 24px),var(--dark);overflow:hidden}
+.s-cover::before,.s-cover::after,.s-letter{position:absolute;left:50%;top:50%;height:68%;aspect-ratio:3/4;border-radius:10px;background:var(--dark-2)}
+.s-cover::before,.s-cover::after{content:"";border:1px solid rgba(169,255,104,.3)}
+.s-cover::before{transform:translate(-50%,-50%) translate(22px,-6px) rotate(8deg);opacity:.5}
+.s-cover::after{transform:translate(-50%,-50%) translate(11px,-3px) rotate(4deg);opacity:.8}
+.s-letter{z-index:1;transform:translate(-50%,-50%);display:grid;place-items:center;border:1px solid var(--lime);color:var(--lime);font-family:var(--serif);font-style:italic;font-size:clamp(48px,6vw,72px);line-height:1}
+.s-parts{position:absolute;z-index:1;left:14px;bottom:12px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dark);background:var(--lime);padding:3px 8px;border-radius:6px}
+.s-tag{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line-strong);padding:1px 7px;border-radius:6px;text-decoration:none;white-space:nowrap}.s-tag:hover{color:var(--ink);border-color:var(--ink)}
+.s-meta{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.s-bar{height:6px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+.s-bar span{display:block;height:100%;background:var(--green)}
+.s-card .btn{display:inline-block}
+@media (max-width:600px){.ig-tab{font-size:12px}.s-card .btn{display:block;text-align:center}}
+</style>
+<style data-from="blog-index-2">.lm{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:24px}.lm-status{margin:0;font:500 13px/1.4 var(--mono,monospace);color:var(--muted,#56625d);text-align:center}.lm-status:empty{display:none}.lm-btn[hidden]{display:none}.search-row{grid-template-columns:minmax(0,1fr) repeat(4,minmax(0,150px))}.search-row select{min-width:0;width:100%;text-overflow:ellipsis}@media (max-width:900px){.search-row{grid-template-columns:repeat(3,minmax(0,1fr))}.search-row .field:first-child{grid-column:1/-1}}@media (max-width:600px){.search-row{grid-template-columns:1fr 1fr}.search-row .field:nth-child(2){grid-column:1/-1}}@media (max-width:360px){.card .meta-line{font-size:12px;column-gap:6px}.nav{gap:12px}.brand{gap:8px}.brand strong{font-size:13px}.lang-toggle a{padding:7px 8px}}.card .meta-line{row-gap:4px;margin-top:auto;padding-top:4px}.card .meta-line .ml-date{flex-basis:100%}.lvl{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:var(--ink-2,#2b332f);font-weight:600}.lvl b{display:inline-flex;align-items:flex-end;gap:2px;height:11px}.lvl i{display:block;width:3px;border-radius:1px;background:var(--line,#d9ddd5)}.lvl i:nth-child(1){height:5px}.lvl i:nth-child(2){height:8px}.lvl i:nth-child(3){height:11px}.lv-1 i:nth-child(1),.lv-2 i:nth-child(-n+2),.lv-3 i{background:var(--green,#2f6b14)}.lm{padding-bottom:48px}.lm-btn.lm-hint{background:none;border:0;box-shadow:none;font:600 13px/1.4 var(--mono,monospace);color:var(--green,#2f6b14);text-decoration:underline;text-underline-offset:4px;padding:8px 4px;width:auto;animation:lmb 1.6s ease-in-out infinite}@keyframes lmb{50%{transform:translateY(4px)}}@media (prefers-reduced-motion:reduce){.lm-btn.lm-hint{animation:none}}.lm-btn:focus-visible{outline:3px solid var(--green,#2f6b14);outline-offset:2px}@media (max-width:600px){.lm-btn{width:100%}}</style>
+<style data-from="blog-index-5">
+.card-top .s-st{margin-left:8px;vertical-align:middle}
+.sa-badge.is-prop{background:transparent;border-style:dashed;color:var(--muted)}
+.sa-compact .sa-badge.is-prop{color:#fff;border-color:rgba(255,255,255,.6)}
+.s-bar-prop{background:repeating-linear-gradient(135deg,var(--surface-2) 0 6px,transparent 6px 12px)}
+.s-note{font-size:13.5px;color:var(--muted)}
+.s-prop .sa-ph small{max-width:90%;text-align:center}
+.sa-line .sa-dots{gap:3px;padding:0 4px}
+.sa-line .sa-dot{flex:1 1 0;width:auto;min-width:0}
+.sa-line .sa-dot::before{width:100%;height:4px;border-radius:2px}
+.sa-line .sa-dot[aria-current="true"]::before{width:100%;height:4px;border-radius:2px;background:var(--green)}
+/* Titik slider: selalu 1 baris, segmen tipis, di semua kartu serial dan semua lebar layar */
+.sa-compact .sa-dots{display:flex;flex-wrap:nowrap;gap:3px;padding:0 4px;overflow:hidden}
+.sa-compact .sa-dot{flex:1 1 0;width:auto;min-width:0;max-width:28px;height:24px}
+.sa-compact .sa-dot::before{width:100%;height:4px;border-radius:2px}
+.sa-compact .sa-dot[aria-current="true"]::before{width:100%;height:4px;border-radius:2px;background:var(--green)}
+.sa-date{font-size:12px;line-height:1.3;color:rgba(255,255,255,.82)}
+.s-date{font-size:13.5px;margin:4px 0 8px;color:var(--ink-2)}
+.th-a{--th:rgb(169,255,104);--th-rgb:169,255,104;--th-ink:#2f7d1e}
+.th-a .sa-ph{background:radial-gradient(circle at 78% 18%,rgba(169,255,104,.30),transparent 58%),repeating-linear-gradient(135deg,rgba(169,255,104,.09) 0 12px,transparent 12px 24px),#0a120e;color:rgb(169,255,104)}
+.th-a .sa-compact .sa-code{color:rgb(169,255,104)}
+.th-a .sa-compact .sa-cap{background:linear-gradient(transparent,rgba(8,14,12,.88) 70%),linear-gradient(0deg,rgba(169,255,104,.22),transparent 60%)}
+.th-a .sa-dot[aria-current="true"]::before{background:#2f7d1e}
+.th-a .sa-dot:focus-visible{outline-color:#2f7d1e}
+.th-a .card-top .cat{color:#2f7d1e}
+.th-a{box-shadow:inset 0 4px 0 #2f7d1e}
+.th-b{--th:rgb(90,220,230);--th-rgb:90,220,230;--th-ink:#0f7d86}
+.th-b .sa-ph{background:radial-gradient(circle at 78% 18%,rgba(90,220,230,.30),transparent 58%),repeating-linear-gradient(135deg,rgba(90,220,230,.09) 0 12px,transparent 12px 24px),#0a120e;color:rgb(90,220,230)}
+.th-b .sa-compact .sa-code{color:rgb(90,220,230)}
+.th-b .sa-compact .sa-cap{background:linear-gradient(transparent,rgba(8,14,12,.88) 70%),linear-gradient(0deg,rgba(90,220,230,.22),transparent 60%)}
+.th-b .sa-dot[aria-current="true"]::before{background:#0f7d86}
+.th-b .sa-dot:focus-visible{outline-color:#0f7d86}
+.th-b .card-top .cat{color:#0f7d86}
+.th-b{box-shadow:inset 0 4px 0 #0f7d86}
+.th-c{--th:rgb(196,160,255);--th-rgb:196,160,255;--th-ink:#6b3fc4}
+.th-c .sa-ph{background:radial-gradient(circle at 78% 18%,rgba(196,160,255,.30),transparent 58%),repeating-linear-gradient(135deg,rgba(196,160,255,.09) 0 12px,transparent 12px 24px),#0a120e;color:rgb(196,160,255)}
+.th-c .sa-compact .sa-code{color:rgb(196,160,255)}
+.th-c .sa-compact .sa-cap{background:linear-gradient(transparent,rgba(8,14,12,.88) 70%),linear-gradient(0deg,rgba(196,160,255,.22),transparent 60%)}
+.th-c .sa-dot[aria-current="true"]::before{background:#6b3fc4}
+.th-c .sa-dot:focus-visible{outline-color:#6b3fc4}
+.th-c .card-top .cat{color:#6b3fc4}
+.th-c{box-shadow:inset 0 4px 0 #6b3fc4}
+.th-u{--th:rgb(255,196,90);--th-rgb:255,196,90;--th-ink:#9a6300}
+.th-u .sa-ph{background:radial-gradient(circle at 78% 18%,rgba(255,196,90,.30),transparent 58%),repeating-linear-gradient(135deg,rgba(255,196,90,.09) 0 12px,transparent 12px 24px),#0a120e;color:rgb(255,196,90)}
+.th-u .sa-compact .sa-code{color:rgb(255,196,90)}
+.th-u .sa-compact .sa-cap{background:linear-gradient(transparent,rgba(8,14,12,.88) 70%),linear-gradient(0deg,rgba(255,196,90,.22),transparent 60%)}
+.th-u .sa-dot[aria-current="true"]::before{background:#9a6300}
+.th-u .sa-dot:focus-visible{outline-color:#9a6300}
+.th-u .card-top .cat{color:#9a6300}
+.th-u{box-shadow:inset 0 4px 0 #9a6300}
+.th-d{--th:rgb(130,170,255);--th-rgb:130,170,255;--th-ink:#2f55c9}
+.th-d .sa-ph{background:radial-gradient(circle at 78% 18%,rgba(130,170,255,.30),transparent 58%),repeating-linear-gradient(135deg,rgba(130,170,255,.09) 0 12px,transparent 12px 24px),#0a120e;color:rgb(130,170,255)}
+.th-d .sa-compact .sa-code{color:rgb(130,170,255)}
+.th-d .sa-compact .sa-cap{background:linear-gradient(transparent,rgba(8,14,12,.88) 70%),linear-gradient(0deg,rgba(130,170,255,.22),transparent 60%)}
+.th-d .sa-dot[aria-current="true"]::before{background:#2f55c9}
+.th-d .sa-dot:focus-visible{outline-color:#2f55c9}
+.th-d .card-top .cat{color:#2f55c9}
+.th-d{box-shadow:inset 0 4px 0 #2f55c9}
+.th-e{--th:rgb(255,150,130);--th-rgb:255,150,130;--th-ink:#c0442b}
+.th-e .sa-ph{background:radial-gradient(circle at 78% 18%,rgba(255,150,130,.30),transparent 58%),repeating-linear-gradient(135deg,rgba(255,150,130,.09) 0 12px,transparent 12px 24px),#0a120e;color:rgb(255,150,130)}
+.th-e .sa-compact .sa-code{color:rgb(255,150,130)}
+.th-e .sa-compact .sa-cap{background:linear-gradient(transparent,rgba(8,14,12,.88) 70%),linear-gradient(0deg,rgba(255,150,130,.22),transparent 60%)}
+.th-e .sa-dot[aria-current="true"]::before{background:#c0442b}
+.th-e .sa-dot:focus-visible{outline-color:#c0442b}
+.th-e .card-top .cat{color:#c0442b}
+.th-e{box-shadow:inset 0 4px 0 #c0442b}
+.th-t{--th:rgb(255,140,205);--th-rgb:255,140,205;--th-ink:#b02c7a}
+.th-t .sa-ph{background:radial-gradient(circle at 78% 18%,rgba(255,140,205,.30),transparent 58%),repeating-linear-gradient(135deg,rgba(255,140,205,.09) 0 12px,transparent 12px 24px),#0a120e;color:rgb(255,140,205)}
+.th-t .sa-compact .sa-code{color:rgb(255,140,205)}
+.th-t .sa-compact .sa-cap{background:linear-gradient(transparent,rgba(8,14,12,.88) 70%),linear-gradient(0deg,rgba(255,140,205,.22),transparent 60%)}
+.th-t .sa-dot[aria-current="true"]::before{background:#b02c7a}
+.th-t .sa-dot:focus-visible{outline-color:#b02c7a}
+.th-t .card-top .cat{color:#b02c7a}
+.th-t{box-shadow:inset 0 4px 0 #b02c7a}
+
+</style>
+<style data-from="blog-index-6">.card-draft{border-color:#e0a526}.card-prop{box-shadow:none;background:transparent;border-style:dashed}.card-prop:hover{transform:none}.card-prop h3{color:var(--ink-2)}.card-prop .card-media{display:block}.card-prop .sa-ph{height:100%}.card .card-top{flex-wrap:wrap;gap:6px}</style>
+<style data-from="blog-index-7">.card p.card-out{font-size:13.5px;line-height:1.45;color:var(--ink-2);padding:7px 10px;border-left:3px solid var(--green);background:var(--green-soft);border-radius:0 var(--radius-sm) var(--radius-sm) 0;overflow-wrap:anywhere}.card-prop p.card-out{background:transparent;border-left-color:var(--line-strong)}</style>
+<style id="sd-css">/* Halaman detail serial C-M (pratinjau) */
+.sd-page{box-shadow:none!important}
+.sd-page .list-hero .accent{color:var(--th-ink)}
+.sd-cover{margin:0 0 22px;max-width:760px;aspect-ratio:16/9;border-radius:var(--radius-lg,16px);overflow:hidden;background:var(--dark);border:1px solid var(--line);border-top:4px solid var(--th-ink);box-shadow:var(--shadow)}
+.sd-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.sd-facts{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.sd-facts b{color:var(--ink-2);font-weight:600}
+.sd-page .rm-main{border-color:var(--th-ink);background:rgba(var(--th-rgb),.12)}
+.sd-page .rm-main .rm-tag{background:var(--th-ink);border-color:var(--th-ink)}
+.sd-page .rm-title a{color:var(--th-ink)}
+.sd-page .rm-fork span{color:var(--th-ink)}
+.sd-page .rm-track{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.rm-node.is-prop .rm-state{color:var(--muted)}
+.sd-page .card-grid .s-tag{pointer-events:none}
+@media (max-width:900px){.sd-page .rm-track{grid-template-columns:repeat(min(var(--n),3),minmax(0,1fr))}}
+@media (max-width:600px){.sd-page .rm-track{grid-template-columns:repeat(2,minmax(0,1fr))}.sd-cover{border-radius:12px}}
+</style>
+</head><body>
+<div class="pv-banner" role="note"><span lang="id">Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">Preview, not live</span></div>
+<div lang="id" data-language="id">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="../../">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="#id" data-l="id" hreflang="id">ID</a><a href="#en" data-l="en" hreflang="en">EN</a></div>
+</nav></header>
+<main class="sd-page th-c">
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="list-hero">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="../../">Blog</a><span aria-hidden="true">/</span><span>Serial J</span></nav>
+    <p class="kicker">// Serial J · 2 bagian · 2 usulan</p>
+    <h1>Serial J: <span class="accent">Keamanan AI &amp; Uji Ketahanan.</span></h1>
+    <p class="sub">Usulan serial baru: keamanan AI yang aplikatif untuk builder, dari peta risiko LLM dan agen sampai uji ketahanan sebelum rilis.</p>
+    <p class="sd-facts"><span>2 bagian, usulan, menunggu persetujuan</span><span>Menengah ke developer · usulan, belum dijadwalkan</span><span><b>Tanggal terbit:</b> belum dijadwalkan</span></p>
+  </div>
+</div></section>
+<div class="shell">
+  <figure class="sd-cover"><img src="../../series-covers/keamanan-960.webp?v=2" srcset="../../series-covers/keamanan-640.webp?v=2 640w, ../../series-covers/keamanan-960.webp?v=2 960w" sizes="(max-width:600px) 92vw, 760px" width="960" height="540" alt="Server keramik ungu bergembok emas di atas podium krem besar, terhubung pipa kaca ungu bercahaya menaiki tangga menuju perisai dan pengukur uji di bawah kubah kaca." fetchpriority="high" decoding="async" /></figure>
+  <section class="start-pick" aria-labelledby="id-start"><h2 id="id-start">Mulai dari mana?</h2><p>Serial J masih usulan, jadi belum ada artikel yang bisa dibaca. Isinya keamanan AI yang aplikatif untuk builder.</p><ul class="start-list"><li><strong>Baru memikirkan keamanan aplikasi AI? Mulai di J1 (usulan)</strong><span>Peta risiko LLM dan agen AI, titik awal serial ini.</span></li><li><strong>Aplikasi AI hampir rilis? Lanjut ke J2 (usulan)</strong><span>Uji ketahanan mandiri untuk aplikasi kecil sebelum rilis.</span></li></ul><p class="start-note">Baca J1 sebelum J2.</p></section>
+  <h2 id="id-order">Urutan baca</h2>
+  <div class="route-map"><section class="rm-lane rm-main" aria-labelledby="id-rm-1"><div class="rm-head"><span class="rm-tag">Jalur utama</span><h3 id="id-rm-1">Kenali risikonya</h3><p>Mulai dari J1.</p></div><ol class="rm-track" style="--n:1"><li class="rm-node is-soon is-prop"><span class="rm-code">J1</span><span class="rm-text"><span class="rm-title">Peta Risiko Keamanan AI 2026</span><span class="rm-state">Usulan</span></span></li></ol></section><p class="rm-fork" aria-hidden="true"><span>Lanjutan, berurutan</span></p><section class="rm-lane rm-opt" aria-labelledby="id-rm-2"><div class="rm-head"><span class="rm-tag">Lanjutan · setelah J1</span><h3 id="id-rm-2">Uji sebelum rilis</h3><p>Red teaming mandiri untuk aplikasi kecil.</p></div><ol class="rm-track" style="--n:1"><li class="rm-node is-soon is-prop"><span class="rm-code">J2</span><span class="rm-text"><span class="rm-title">AI Red Teaming Mandiri untuk Aplikasi Kecil</span><span class="rm-state">Usulan</span></span></li></ol></section></div>
+  <h2 id="id-list" style="margin-top:32px">Daftar artikel</h2>
+  <div class="card-grid"><article class="card card-prop th-c"><div class="card-media"><img src="../../proposal-img/keamanan1-1.webp?v=1" width="960" height="540" alt="Peta timbul keramik krem berjalur ungu di atas podium bulat, dengan ikon perisai, gembok, tanda peringatan, dan kompas di dalam kubah kaca kecil." loading="lazy" decoding="async" /></div><div class="card-body"><div class="card-top"><span class="cat">Keamanan &amp; Infrastruktur</span><span class="s-tag" title="Bagian 1 dari 2, Serial J · Keamanan AI &amp; Uji Ketahanan">Serial J · 1/2</span><span class="sa-badge is-prop">Usulan</span></div><h3>Peta Risiko Keamanan AI 2026</h3><p class="card-out">Peta risiko LLM dan agen AI untuk builder, titik awal serial ini.</p><p class="meta-line"><span class="lvl lv-2" title="Tingkat: Menengah"><b aria-hidden="true"><i></i><i></i><i></i></b>Menengah</span><span class="ml-date">Belum dijadwalkan</span></p></div></article><article class="card card-prop th-c"><div class="card-media"><img src="../../proposal-img/keamanan2-1.webp?v=1" width="960" height="540" alt="Tiga robot kecil memeriksa server ungu di dalam kubah kaca dengan kaca pembesar dan alat uji, sementara papan klip berisi daftar periksa ada di depannya." loading="lazy" decoding="async" /></div><div class="card-body"><div class="card-top"><span class="cat">Keamanan &amp; Infrastruktur</span><span class="s-tag" title="Bagian 2 dari 2, Serial J · Keamanan AI &amp; Uji Ketahanan">Serial J · 2/2</span><span class="sa-badge is-prop">Usulan</span></div><h3>AI Red Teaming Mandiri untuk Aplikasi Kecil</h3><p class="card-out">Uji ketahanan yang bisa kamu jalankan sendiri pada aplikasi AI kecil sebelum rilis.</p><p class="meta-line"><span class="lvl lv-2" title="Tingkat: Menengah"><b aria-hidden="true"><i></i><i></i><i></i></b>Menengah</span><span class="ml-date">Belum dijadwalkan</span></p></div></article></div>
+  <p class="sub" style="margin:28px 0 48px"><time datetime="2026-12-13">13 Des 2026</time></p>
+</div>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span></div></footer>
+</div>
+<div lang="en" data-language="en">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="../../">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="#id" data-l="id" hreflang="id">ID</a><a href="#en" data-l="en" hreflang="en">EN</a></div>
+</nav></header>
+<main class="sd-page th-c">
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="list-hero">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="../../">Blog</a><span aria-hidden="true">/</span><span>Series J</span></nav>
+    <p class="kicker">// Series J · 2 parts · 2 proposals</p>
+    <h1>Series J: <span class="accent">AI Security &amp; Resilience Testing.</span></h1>
+    <p class="sub">A new series proposal: applied AI security for builders, from an LLM and agent risk map to resilience testing before launch.</p>
+    <p class="sd-facts"><span>2 parts, proposal, awaiting approval</span><span>Intermediate to developer · proposal, not scheduled</span><span><b>Publish date:</b> not scheduled yet</span></p>
+  </div>
+</div></section>
+<div class="shell">
+  <figure class="sd-cover"><img src="../../series-covers/keamanan-960.webp?v=2" srcset="../../series-covers/keamanan-640.webp?v=2 640w, ../../series-covers/keamanan-960.webp?v=2 960w" sizes="(max-width:600px) 92vw, 760px" width="960" height="540" alt="A violet ceramic server with a gold padlock on a large cream podium, linked by a glowing violet glass pipe up a staircase to a shield and test gauge under a glass dome." fetchpriority="high" decoding="async" /></figure>
+  <section class="start-pick" aria-labelledby="en-start"><h2 id="en-start">Where to start?</h2><p>Series J is still a proposal, so there are no articles to read yet. It covers applied AI security for builders.</p><ul class="start-list"><li><strong>Just starting to think about AI app security? Start at J1 (proposal)</strong><span>An LLM and AI agent risk map, the starting point of this series.</span></li><li><strong>AI app close to launch? Continue to J2 (proposal)</strong><span>DIY resilience testing for small apps before launch.</span></li></ul><p class="start-note">Read J1 before J2.</p></section>
+  <h2 id="en-order">Reading order</h2>
+  <div class="route-map"><section class="rm-lane rm-main" aria-labelledby="en-rm-1"><div class="rm-head"><span class="rm-tag">Main track</span><h3 id="en-rm-1">Know the risks</h3><p>Start with J1.</p></div><ol class="rm-track" style="--n:1"><li class="rm-node is-soon is-prop"><span class="rm-code">J1</span><span class="rm-text"><span class="rm-title">2026 AI Security Risk Map</span><span class="rm-state">Proposal</span></span></li></ol></section><p class="rm-fork" aria-hidden="true"><span>Next, in order</span></p><section class="rm-lane rm-opt" aria-labelledby="en-rm-2"><div class="rm-head"><span class="rm-tag">Next · after J1</span><h3 id="en-rm-2">Test before launch</h3><p>DIY red teaming for small apps.</p></div><ol class="rm-track" style="--n:1"><li class="rm-node is-soon is-prop"><span class="rm-code">J2</span><span class="rm-text"><span class="rm-title">DIY AI Red Teaming for Small Apps</span><span class="rm-state">Proposal</span></span></li></ol></section></div>
+  <h2 id="en-list" style="margin-top:32px">Article list</h2>
+  <div class="card-grid"><article class="card card-prop th-c"><div class="card-media"><img src="../../proposal-img/keamanan1-1.webp?v=1" width="960" height="540" alt="A cream ceramic relief map with lavender paths on a round podium, dotted with shield, padlock and warning icons, and a compass inside a small glass dome." loading="lazy" decoding="async" /></div><div class="card-body"><div class="card-top"><span class="cat">Security &amp; Infrastructure</span><span class="s-tag" title="Part 1 of 2, Series J · AI Security &amp; Resilience Testing">Series J · 1/2</span><span class="sa-badge is-prop">Proposal</span></div><h3>2026 AI Security Risk Map</h3><p class="card-out">A risk map of LLMs and AI agents for builders, the starting point of the series.</p><p class="meta-line"><span class="lvl lv-2" title="Level: Intermediate"><b aria-hidden="true"><i></i><i></i><i></i></b>Intermediate</span><span class="ml-date">Not scheduled yet</span></p></div></article><article class="card card-prop th-c"><div class="card-media"><img src="../../proposal-img/keamanan2-1.webp?v=1" width="960" height="540" alt="Three small robots probe a lavender server inside a glass dome with a magnifier and test tools, with a checklist clipboard in front." loading="lazy" decoding="async" /></div><div class="card-body"><div class="card-top"><span class="cat">Security &amp; Infrastructure</span><span class="s-tag" title="Part 2 of 2, Series J · AI Security &amp; Resilience Testing">Series J · 2/2</span><span class="sa-badge is-prop">Proposal</span></div><h3>DIY AI Red Teaming for Small Apps</h3><p class="card-out">Resilience testing you can run yourself on a small AI app before launch.</p><p class="meta-line"><span class="lvl lv-2" title="Level: Intermediate"><b aria-hidden="true"><i></i><i></i><i></i></b>Intermediate</span><span class="ml-date">Not scheduled yet</span></p></div></article></div>
+  <p class="sub" style="margin:28px 0 48px"><time datetime="2026-12-13">Dec 13, 2026</time></p>
+</div>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span></div></footer>
+</div>
+<script>(function(){
+var T={"id":"Serial J: Keamanan AI & Uji Ketahanan | Febrianto Widyoutomo","en":"Series J: AI Security & Resilience Testing | Febrianto Widyoutomo"},D="id";
+function setLang(l){l=l==='en'?'en':'id';document.documentElement.lang=l;document.querySelectorAll('[data-language]').forEach(function(e){e.hidden=e.dataset.language!==l;});document.querySelectorAll('[data-l]').forEach(function(a){a.setAttribute('aria-current',String(a.dataset.l===l));});document.title=T[l];try{localStorage.setItem('fw-lang',l);}catch(e){}}
+function fromLocation(){var s=D;if(!/\/(id|en)\/$/.test(location.pathname)){try{s=localStorage.getItem('fw-lang')||D;}catch(e){}}setLang(location.hash==='#en'?'en':location.hash==='#id'?'id':s);}
+document.querySelectorAll('[data-l]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();history.replaceState(null,'',location.pathname+'#'+a.dataset.l);setLang(a.dataset.l);});});
+window.addEventListener('hashchange',fromLocation);fromLocation();
+})();</script>
+<script id="fw-sec-js">(function(){
+function box(l){return document.querySelector('[data-language="'+l+'"]');}
+function hs(b){if(!b)return[];var p=b.querySelectorAll('.prose h2,.prose h3');if(!p.length)p=b.querySelectorAll('main h2,main h3');if(!p.length)p=b.querySelectorAll('h2,h3');return[].slice.call(p);}
+function cur(){var b=document.querySelector('[data-language]:not([hidden])');return b?b.dataset.language:document.documentElement.lang;}
+function same(){var a=hs(box('id')),b=hs(box('en'));return a.length&&a.length===b.length;}
+function idx(){var h=hs(box(cur())),n=0,y=110;for(var i=0;i<h.length;i++){if(h[i].getBoundingClientRect().top<=y)n=i+1;else break;}return n;}
+function go(n,l){var h=hs(box(l||cur()))[n-1];if(h)h.scrollIntoView({block:'start',behavior:'auto'});}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-toggle a[data-l]');if(!a||a.dataset.l===cur())return;var n=same()?idx():0;var href=a.getAttribute('href')||'';
+ if(href.charAt(0)==='#'){if(n)setTimeout(function(){go(n,a.dataset.l);},0);return;}
+ a.setAttribute('href',href.split('#')[0]+(n?'#sec-'+n:''));},true);
+var m=/^#sec-(\d+)$/.exec(location.hash);if(m&&same()){var n=+m[1];go(n);window.addEventListener('load',function(){go(n);});}
+})();</script>
+</body></html>
