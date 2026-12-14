@@ -6,7 +6,7 @@ Author: Febrianto Widyoutomo (https://punokawan.github.io/febriwidyo/)
 Blog: https://punokawan.github.io/febriwidyo/blog/
 RSS: https://punokawan.github.io/febriwidyo/blog/feed.xml
 
-## Series A: From a secure VPS to AI agents (English)
+## Series A: A Secure VPS, from Apps to AI Agents (English)
 
 - [Secure Your First VPS Before Using It for Production](https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/en/): Secure your first VPS before production: SSH keys, firewall, automatic updates, protected secrets, and tested backups for apps, APIs, bots, and AI agents.
 - [Deploy Your First App on a VPS with systemd](https://punokawan.github.io/febriwidyo/blog/deploy-app-on-vps-with-systemd/en/): Deploy your first web app on an Ubuntu 24.04 VPS with systemd: non-sudo service user, safe hardening, journalctl logs, version updates, and simple rollback.
@@ -18,7 +18,14 @@ RSS: https://punokawan.github.io/febriwidyo/blog/feed.xml
 - [Docker for Beginners: Run Apps in Containers](https://punokawan.github.io/febriwidyo/blog/docker-for-beginners-run-apps-on-vps/en/): Beginner Docker guide for Ubuntu 24.04 VPS: install Compose v2, bind ports to 127.0.0.1 behind Caddy to avoid UFW bypass, and use non-root secrets.
 - [Limit AI Agent Permissions and Check Its Security](https://punokawan.github.io/febriwidyo/blog/limit-ai-agent-permissions-and-check-security/en/): Limit AI agent permissions on a VPS: split read, approval, and forbidden tools in host code, add a systemd sandbox, review MCP, then audit regularly.
 
-## Serial A: Dari VPS aman ke agent AI (Bahasa Indonesia)
+## More articles (English)
+
+- [AI Recap 2026: Models, Agents, Rules, and 2027 Roadmap](https://punokawan.github.io/febriwidyo/blog/ai-recap-2026/en/): Verified 2026 AI recap from January to December: frontier models, AI agents, MCP and OWASP standards, EU AI Act, Indonesia PP 33/2026, and 2027 prep.
+- [Safe API Key Habits: Store, Limit, Rotate If Leaked](https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/en/): Safe daily habits for API keys in AI projects: store keys in environment variables, restrict scope and origins, enable push protection, and rotate fast.
+- [System Design Basics for AI Beginners and Builders](https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/en/): Learn system design basics for AI apps and agents: map core components, simulate single-VPS capacity, track p95 latency, and set practical starter SLO targets.
+- [Secure a New VPS in 10 Minutes (SSH Key, Firewall, Updates)](https://punokawan.github.io/febriwidyo/blog/secure-new-vps-10-minutes-ssh-firewall-updates/en/): A 10-minute checklist to secure a new Ubuntu VPS: add an Ed25519 SSH key, disable password login, enable the UFW firewall, and verify automatic updates.
+
+## Serial A: VPS Aman, dari Aplikasi ke Agent AI (Bahasa Indonesia)
 
 - [Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi](https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/id/): Amankan VPS pertama sebelum dipakai untuk produksi: SSH key, firewall, pembaruan otomatis, perlindungan secret, dan backup teruji untuk aplikasi, API, atau web.
 - [Deploy Aplikasi Pertamamu di VPS dengan systemd](https://punokawan.github.io/febriwidyo/blog/deploy-app-on-vps-with-systemd/id/): Panduan deploy aplikasi web pertamamu di VPS Ubuntu 24.04 memakai systemd: akun non-sudo, hardening dasar, log journalctl, update versi, dan rollback sederhana.
@@ -29,6 +36,13 @@ RSS: https://punokawan.github.io/febriwidyo/blog/feed.xml
 - [Jalankan Bot AI Pertamamu di VPS dengan Aman](https://punokawan.github.io/febriwidyo/blog/run-your-first-ai-bot-safely-on-vps/id/): Jalankan bot AI Telegram pertamamu di VPS Ubuntu 24.04 lewat long polling Python stdlib, systemd LoadCredential, hardening layanan, dan batas biaya API.
 - [Docker untuk Pemula: Jalankan Aplikasi di Container](https://punokawan.github.io/febriwidyo/blog/docker-for-beginners-run-apps-on-vps/id/): Panduan Docker untuk pemula di VPS Ubuntu 24.04: pasang Docker Compose v2, kunci port 127.0.0.1 di balik Caddy agar aman dari bypass UFW, dan pakai secret.
 - [Batasi Wewenang dan Periksa Keamanan Agent AI](https://punokawan.github.io/febriwidyo/blog/limit-ai-agent-permissions-and-check-security/id/): Batasi wewenang agent AI di VPS: pisahkan tool baca, persetujuan, dan larangan di kode host, tambah sandbox systemd, tinjau MCP, lalu audit secara berkala.
+
+## Artikel lainnya (Bahasa Indonesia)
+
+- [Rekap AI 2026: Rilis Model, Agent, Aturan, dan Peta 2027](https://punokawan.github.io/febriwidyo/blog/ai-recap-2026/id/): Rekap AI 2026 dari Januari hingga Desember: model baru, AI Agent, standar MCP dan OWASP, EU AI Act, PP 33/2026 Indonesia, serta panduan siap 2027.
+- [Kebiasaan Aman API Key: Simpan, Batasi, Ganti Saat Bocor](https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/id/): Kebiasaan aman mengelola API key di proyek AI: simpan di environment variable bukan kode, batasi izin kunci, nyalakan push protection, dan rotasi cepat.
+- [Peta Dasar System Design untuk Pemula AI dan Builder](https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/id/): Pelajari peta dasar system design untuk aplikasi dan agent AI: komponen inti, simulasi kapasitas VPS, latensi p95, dan target SLO awal sebelum memecah server.
+- [Amankan VPS Baru dalam 10 Menit (SSH Key, Firewall, Update)](https://punokawan.github.io/febriwidyo/blog/secure-new-vps-10-minutes-ssh-firewall-updates/id/): Checklist 10 menit mengamankan VPS Ubuntu baru: pasang SSH key Ed25519, matikan login password, aktifkan firewall UFW, dan nyalakan update otomatis aman.
 
 ## Navigation
 

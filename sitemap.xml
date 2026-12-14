@@ -82,7 +82,7 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/run-your-first-ai-bot-safely-on-vps/id/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/run-your-first-ai-bot-safely-on-vps/" />
   </url>
-  <url><loc>https://punokawan.github.io/febriwidyo/blog/docker-for-beginners-run-apps-on-vps/en/</loc><lastmod>2026-12-10</lastmod>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/docker-for-beginners-run-apps-on-vps/en/</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/docker-for-beginners-run-apps-on-vps/en/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/docker-for-beginners-run-apps-on-vps/id/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/docker-for-beginners-run-apps-on-vps/" />
@@ -92,7 +92,7 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/docker-for-beginners-run-apps-on-vps/id/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/docker-for-beginners-run-apps-on-vps/" />
   </url>
-  <url><loc>https://punokawan.github.io/febriwidyo/blog/limit-ai-agent-permissions-and-check-security/en/</loc><lastmod>2026-12-10</lastmod>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/limit-ai-agent-permissions-and-check-security/en/</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/limit-ai-agent-permissions-and-check-security/en/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/limit-ai-agent-permissions-and-check-security/id/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/limit-ai-agent-permissions-and-check-security/" />
@@ -101,6 +101,46 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/limit-ai-agent-permissions-and-check-security/en/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/limit-ai-agent-permissions-and-check-security/id/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/limit-ai-agent-permissions-and-check-security/" />
+  </url>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/secure-new-vps-10-minutes-ssh-firewall-updates/id/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/secure-new-vps-10-minutes-ssh-firewall-updates/en/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/secure-new-vps-10-minutes-ssh-firewall-updates/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/secure-new-vps-10-minutes-ssh-firewall-updates/" />
+  </url>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/secure-new-vps-10-minutes-ssh-firewall-updates/en/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/secure-new-vps-10-minutes-ssh-firewall-updates/en/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/secure-new-vps-10-minutes-ssh-firewall-updates/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/secure-new-vps-10-minutes-ssh-firewall-updates/" />
+  </url>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/id/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/en/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/" />
+  </url>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/en/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/en/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/" />
+  </url>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/id/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/en/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/" />
+  </url>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/en/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/en/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/" />
+  </url>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/ai-recap-2026/id/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/ai-recap-2026/en/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/ai-recap-2026/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/ai-recap-2026/" />
+  </url>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/ai-recap-2026/en/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/ai-recap-2026/en/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/ai-recap-2026/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/ai-recap-2026/" />
   </url>
   <url><loc>https://punokawan.github.io/febriwidyo/blog/glosarium/en/</loc><lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/glosarium/en/" />

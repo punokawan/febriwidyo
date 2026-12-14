@@ -6,7 +6,63 @@
 <atom:link href="https://punokawan.github.io/febriwidyo/blog/feed.xml" rel="self" type="application/rss+xml" />
 <description>Practical notes on AI, future tech and the systems behind them, in English and Indonesian. / Catatan praktis tentang AI, future tech, dan sistem di baliknya.</description>
 <language>en</language>
-<lastBuildDate>Thu, 10 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 14 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+<title>AI Recap 2026: Models, Agents, Rules, and 2027 Roadmap (EN)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/ai-recap-2026/en/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/ai-recap-2026/en/</guid>
+<pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+<description>Verified 2026 AI recap from January to December: frontier models, AI agents, MCP and OWASP standards, EU AI Act, Indonesia PP 33/2026, and 2027 prep.</description>
+</item>
+<item>
+<title>Rekap AI 2026: Rilis Model, Agent, Aturan, dan Peta 2027 (ID)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/ai-recap-2026/id/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/ai-recap-2026/id/</guid>
+<pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+<description>Rekap AI 2026 dari Januari hingga Desember: model baru, AI Agent, standar MCP dan OWASP, EU AI Act, PP 33/2026 Indonesia, serta panduan siap 2027.</description>
+</item>
+<item>
+<title>Safe API Key Habits: Store, Limit, Rotate If Leaked (EN)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/en/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/en/</guid>
+<pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+<description>Safe daily habits for API keys in AI projects: store keys in environment variables, restrict scope and origins, enable push protection, and rotate fast.</description>
+</item>
+<item>
+<title>Kebiasaan Aman API Key: Simpan, Batasi, Ganti Saat Bocor (ID)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/id/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/id/</guid>
+<pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+<description>Kebiasaan aman mengelola API key di proyek AI: simpan di environment variable bukan kode, batasi izin kunci, nyalakan push protection, dan rotasi cepat.</description>
+</item>
+<item>
+<title>System Design Basics for AI Beginners and Builders (EN)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/en/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/en/</guid>
+<pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+<description>Learn system design basics for AI apps and agents: map core components, simulate single-VPS capacity, track p95 latency, and set practical starter SLO targets.</description>
+</item>
+<item>
+<title>Peta Dasar System Design untuk Pemula AI dan Builder (ID)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/id/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/id/</guid>
+<pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+<description>Pelajari peta dasar system design untuk aplikasi dan agent AI: komponen inti, simulasi kapasitas VPS, latensi p95, dan target SLO awal sebelum memecah server.</description>
+</item>
+<item>
+<title>Secure a New VPS in 10 Minutes (SSH Key, Firewall, Updates) (EN)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/secure-new-vps-10-minutes-ssh-firewall-updates/en/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/secure-new-vps-10-minutes-ssh-firewall-updates/en/</guid>
+<pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+<description>A 10-minute checklist to secure a new Ubuntu VPS: add an Ed25519 SSH key, disable password login, enable the UFW firewall, and verify automatic updates.</description>
+</item>
+<item>
+<title>Amankan VPS Baru dalam 10 Menit (SSH Key, Firewall, Update) (ID)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/secure-new-vps-10-minutes-ssh-firewall-updates/id/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/secure-new-vps-10-minutes-ssh-firewall-updates/id/</guid>
+<pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+<description>Checklist 10 menit mengamankan VPS Ubuntu baru: pasang SSH key Ed25519, matikan login password, aktifkan firewall UFW, dan nyalakan update otomatis aman.</description>
+</item>
 <item>
 <title>Limit AI Agent Permissions and Check Its Security (EN)</title>
 <link>https://punokawan.github.io/febriwidyo/blog/limit-ai-agent-permissions-and-check-security/en/</link>
