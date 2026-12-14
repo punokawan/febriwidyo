@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<title>Serial F: Hacks, Tips and Tricks | Febrianto Widyoutomo</title>
+<meta name="description" content="Serial F: tulisan pendek berkala tentang kebiasaan aman dan hemat untuk builder AI. 14 bagian, 2 sudah terbit." />
+<link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/series-hacks-tips-and-tricks/id/" />
+<link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/series-hacks-tips-and-tricks/en/" />
+<link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/series-hacks-tips-and-tricks/id/" />
+<link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/series-hacks-tips-and-tricks/" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/series-hacks-tips-and-tricks/id/" />
+<meta property="og:title" content="Serial F: Hacks, Tips and Tricks | Febrianto Widyoutomo" />
+<meta property="og:description" content="Serial F: tulisan pendek berkala tentang kebiasaan aman dan hemat untuk builder AI. 14 bagian, 2 sudah terbit." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/secure-new-vps-10-minutes-ssh-firewall-updates/t12-1.webp" />
+<meta property="og:locale" content="id_ID" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Serial F: Hacks, Tips and Tricks","description":"Serial F: tulisan pendek berkala tentang kebiasaan aman dan hemat untuk builder AI. 14 bagian, 2 sudah terbit.","url":"https://punokawan.github.io/febriwidyo/blog/series-hacks-tips-and-tricks/id/","inLanguage":"id","author":{"@type":"Person","name":"Febrianto Widyoutomo"},"dateModified":"2026-12-14","hasPart":[{"@type":"BlogPosting","headline":"Amankan VPS Baru dalam 10 Menit (SSH Key, Firewall, Update)","url":"https://punokawan.github.io/febriwidyo/blog/secure-new-vps-10-minutes-ssh-firewall-updates/id/"},{"@type":"BlogPosting","headline":"Kebiasaan Aman API Key: Simpan, Batasi, Ganti Saat Bocor","url":"https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/id/"}]}</script>
+<link rel="icon" href="../../../favicon-green.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../blog-v3.css" />
+<style>
+/* Peta jalur "Urutan baca" (khusus halaman series) */
+.route-map{margin:10px 0 14px;display:grid;gap:8px}
+.rm-lane{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:12px 16px 14px;box-shadow:var(--shadow)}
+.rm-main{border-color:var(--green);background:var(--green-soft)}
+.rm-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center;margin-bottom:10px}
+.rm-tag{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--green-ink);border:1px solid var(--line-strong);background:var(--surface);padding:2px 8px;border-radius:999px;display:inline-block;white-space:nowrap}
+.rm-main .rm-tag{background:var(--green);color:#fff;border-color:var(--green)}
+.rm-head h3{font-size:16px;line-height:1.3;margin:0;letter-spacing:-.01em}
+.rm-head p{grid-column:1/-1;margin:4px 0 0;color:var(--muted);font-size:13.5px;line-height:1.45}
+.rm-track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px 12px}
+.rm-node{display:flex;align-items:center;gap:9px;text-align:left;min-width:0}
+.rm-code{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:11.5px;font-weight:600;background:var(--surface);color:var(--muted);border:1.5px dashed var(--line-strong)}
+.is-live .rm-code{background:var(--green);color:var(--lime);border:1.5px solid var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.rm-text{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.rm-title{font-weight:600;font-size:13.5px;line-height:1.3;color:var(--ink-2)}
+.is-soon .rm-title{color:var(--muted)}
+.rm-title a{color:var(--green-ink);text-decoration:underline;text-underline-offset:3px}
+.rm-state{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.is-live .rm-state{background:var(--green-soft);color:var(--green-ink);border:1px solid var(--green);padding:1px 6px;border-radius:6px}
+.badge-new{background:var(--green-soft);color:var(--green-ink);border:1px solid var(--green);padding:2px 7px}
+.rm-fork{margin:0;display:flex;justify-content:center;padding:0}
+.rm-fork span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--green-ink);padding:0 4px}
+.rm-next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px}
+.rm-opt{border-style:dashed}
+@media (max-width:900px){.rm-main .rm-track{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){
+ .rm-lane{padding:12px 14px}
+ .rm-next{grid-template-columns:1fr}
+ .rm-main .rm-track,.rm-ai .rm-track{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+<style>.pv-banner{position:relative;z-index:60;background:var(--dark,#0b1410);color:var(--lime,#b5f86b);font:600 12px/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 12px}</style>
+<style id="dr-css">/* Label draf (pratinjau) */
+.badge-draft{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#fde7b0;color:#6b4200;border:1px solid #e0a526;padding:2px 8px;border-radius:6px;white-space:nowrap}
+@media (max-width:760px){.rm-node.is-draft:not(:last-child)::after{border-top:0;border-left:2px dashed #c98a0a}}
+.s-bar span.dr{background:repeating-linear-gradient(135deg,#e0a526 0 6px,#fde7b0 6px 12px)}
+.pv-banner.is-draft{background:#fde7b0;color:#6b4200}
+</style>
+<style id="sa-css">
+/* Slider lembar episode Serial A (pratinjau) */
+.sa{position:relative;min-width:0;margin:0}
+.sa-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;padding:4px 2px 10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;position:relative}
+.sa-track:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:12px}
+.sa-slide{flex:0 0 calc((100% - 32px)/3);min-width:0;scroll-snap-align:start}
+.sa-card{display:flex;flex-direction:column;height:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg,16px);overflow:hidden;text-decoration:none;color:inherit;box-shadow:var(--shadow)}
+a.sa-card:hover .sa-title{text-decoration:underline;text-underline-offset:3px}
+.sa-media{display:block;aspect-ratio:16/9;background:var(--dark);overflow:hidden}
+.sa-media img{width:100%;height:100%;object-fit:cover;display:block}
+.sa-ph{display:grid;place-items:center;align-content:center;gap:6px;height:100%;background:repeating-linear-gradient(135deg,rgba(169,255,104,.07) 0 12px,transparent 12px 24px),var(--dark);color:var(--lime)}
+.sa-ph b{font-family:var(--serif);font-style:italic;font-size:44px;line-height:1;font-weight:400}
+.sa-ph small{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.sa-cap{display:flex;flex-direction:column;gap:6px;padding:12px 14px 14px}
+.sa-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sa-code{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--green-ink)}
+.sa-badge{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line-strong);padding:2px 7px;border-radius:6px}
+.sa-badge.is-draft{background:#fde7b0;color:#6b4200;border-color:#e0a526}
+.sa-compact .sa-badge.is-draft{color:#6b4200;border-color:#e0a526}
+.sa-badge.is-live{background:var(--green-soft);color:var(--green-ink);border-color:var(--green)}
+.sa-title{font-weight:600;font-size:15px;line-height:1.3;color:var(--ink-2)}
+.is-soon .sa-title{color:var(--muted)}
+.sa-ctrl{display:none;align-items:center;gap:10px;margin-top:6px}
+.sa.sa-js .sa-ctrl{display:flex}
+.sa.sa-js .sa-track{scrollbar-width:none}
+.sa.sa-js .sa-track::-webkit-scrollbar{display:none}
+.sa-btn{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.sa-btn:hover:not(:disabled){background:var(--green);color:#fff;border-color:var(--green)}
+.sa-btn:disabled{opacity:.35;cursor:default}
+.sa-btn:focus-visible,.sa-dot:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.sa-dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;flex:1;min-width:0}
+.sa-dot{width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.sa-dot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line-strong);transition:width .2s}
+.sa-dot[aria-current="true"]::before{width:20px;border-radius:4px;background:var(--green)}
+.sa-status{font-family:var(--mono);font-size:11.5px;color:var(--muted);min-width:44px;text-align:center}
+.sa-hint{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.sa-wrap{margin:8px 0 34px}
+@media (max-width:900px){.sa-slide{flex-basis:calc((100% - 16px)/2)}}
+@media (max-width:600px){.sa-slide{flex-basis:86%}.sa-track{gap:12px}.sa-status{display:none}.sa-ctrl{gap:4px}.sa-dots{gap:0;flex-wrap:nowrap}.sa-dot{width:24px}.sa-dot[aria-current="true"]::before{width:14px}}
+/* Versi ringkas di kartu Serial A (tab Serial halaman Blog) */
+.sa-compact{border-bottom:1px solid var(--line);background:var(--dark)}
+.sa-compact .sa-track{gap:0;padding:0}
+.sa-compact .sa-slide{flex:0 0 100%}
+.sa-compact .sa-card{position:relative;border:0;border-radius:0;box-shadow:none;background:var(--dark)}
+.sa-compact .sa-cap{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 10px;background:linear-gradient(transparent,rgba(8,16,11,.86))}
+.sa-compact .sa-title{color:#fff;font-size:14px}
+.sa-compact .is-soon .sa-title{color:rgba(255,255,255,.8)}
+.sa-compact .sa-code{color:var(--lime)}
+.sa-compact .sa-badge{color:#fff;border-color:rgba(255,255,255,.5)}
+.sa-compact .sa-badge.is-live{color:var(--green-ink);border-color:var(--green)}
+.sa-compact .sa-ctrl{margin:0;padding:6px 10px;background:var(--surface)}
+.sa-compact .sa-btn{width:32px;height:32px;font-size:15px}
+.sa-compact .sa-status{display:none}
+</style>
+<style id="fx-ideas">@media (max-width:360px){.nav{gap:12px}.brand{gap:8px}.brand strong{font-size:13px}.lang-toggle a{padding:7px 8px}}.byline .checked{white-space:nowrap}</style>
+<style id="st-css">.start-pick{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius-lg);padding:14px 18px;margin:8px 0 22px}.start-pick h2{margin:0 0 4px}.start-pick p{margin:4px 0 8px}.start-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}.start-list li{border-top:1px solid var(--line);padding-top:8px}.start-list a,.start-list strong{font-weight:600}.start-list span{display:block;font-size:.95rem;color:var(--ink-2);overflow-wrap:anywhere}.start-note{font-size:.95rem;color:var(--ink-2)}</style>
+<style id="soon-css">.card.is-soon h3{color:var(--muted)}.card.is-soon .card-body{padding-top:18px}.badge-soon{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line-strong);padding:2px 7px;border-radius:6px;white-space:nowrap}</style>
+</head><body>
+<div lang="id" data-language="id">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="../../">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="#id" data-l="id" hreflang="id">ID</a><a href="#en" data-l="en" hreflang="en">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="list-hero">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="../../">Blog</a><span aria-hidden="true">/</span><span>Serial F</span></nav>
+    <p class="kicker">// Serial F · 14 bagian · 2 terbit</p>
+    <h1>Serial F: <span class="accent">Hacks, Tips and Tricks.</span></h1>
+    <p class="sub">Tulisan pendek berkala. Yang cepat basi (harga, kuota, model) ditinjau ulang 7 sampai 60 hari sekali.</p>
+  </div>
+</div></section>
+<div class="shell">
+  <section class="start-pick" aria-labelledby="id-start"><h2 id="id-start">Mulai dari mana?</h2><p>Serial F berisi tulisan pendek yang berdiri sendiri, jadi boleh dibaca dari mana saja. Dua tulisan sudah terbit; yang lain terbit bertahap.</p><ul class="start-list"><li><a href="../../secure-new-vps-10-minutes-ssh-firewall-updates/id/">Baru menyewa VPS? Mulai di F12</a><span>Checklist singkat: SSH key, firewall, dan update otomatis.</span></li><li><a href="../../safe-api-key-habits-store-limit-rotate-leaked/id/">Sudah memakai API AI? Mulai di F10</a><span>Kebiasaan aman menyimpan, membatasi, dan mengganti API key.</span></li></ul><p class="start-note">Tulisan lain belum terbit dan akan ditautkan di sini saat terbit.</p></section>
+  <h2 id="id-order">Urutan baca</h2>
+  <div class="route-map"><section class="rm-lane rm-main" aria-labelledby="id-rm-1"><div class="rm-head"><span class="rm-tag">Sudah terbit</span><h3 id="id-rm-1">Kebiasaan aman</h3><p>VPS dan API key.</p></div><ol class="rm-track" style="--n:2"><li class="rm-node is-live"><span class="rm-code">F12</span><span class="rm-text"><span class="rm-title"><a href="../../secure-new-vps-10-minutes-ssh-firewall-updates/id/">Amankan VPS Baru dalam 10 Menit</a></span><span class="rm-state">Terbit</span></span></li><li class="rm-node is-live"><span class="rm-code">F10</span><span class="rm-text"><span class="rm-title"><a href="../../safe-api-key-habits-store-limit-rotate-leaked/id/">Kebiasaan Aman API Key</a></span><span class="rm-state">Terbit</span></span></li></ol></section><p class="rm-fork" aria-hidden="true"><span>Tiap tulisan berdiri sendiri</span></p><section class="rm-lane rm-opt" aria-labelledby="id-rm-2"><div class="rm-head"><span class="rm-tag">Berikutnya</span><h3 id="id-rm-2">Terbit bertahap</h3><p>Tiap tulisan berdiri sendiri.</p></div><ol class="rm-track" style="--n:1"><li class="rm-node is-soon"><span class="rm-code">+12</span><span class="rm-text"><span class="rm-title">12 tulisan lain, judul ditambahkan saat terbit</span><span class="rm-state">Belum terbit</span></span></li></ol></section></div>
+  <div class="warn-box"><p>Nama model, harga, kuota, dan versi perangkat lunak cepat berubah. Setiap artikel mencantumkan sumber dan tanggal tinjauannya.</p></div>
+  <h2 id="id-list" style="margin-top:32px">Daftar artikel</h2>
+  <div class="card-grid"><article class="card"><a class="card-media" href="../../secure-new-vps-10-minutes-ssh-firewall-updates/id/" tabindex="-1" aria-hidden="true"><img src="../../secure-new-vps-10-minutes-ssh-firewall-updates/t12-1.webp" width="1664" height="936" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Bagian 1 · F12</span><span class="badge-new">Terbit</span></div><h3><a href="../../secure-new-vps-10-minutes-ssh-firewall-updates/id/">Amankan VPS Baru dalam 10 Menit (SSH Key, Firewall, Update)</a></h3><p>Checklist 10 menit mengamankan VPS Ubuntu baru: pasang SSH key Ed25519, matikan login password, aktifkan firewall UFW, dan nyalakan update otomatis aman.</p><p><a href="../../secure-new-vps-10-minutes-ssh-firewall-updates/id/">Baca →</a></p></div></article><article class="card"><a class="card-media" href="../../safe-api-key-habits-store-limit-rotate-leaked/id/" tabindex="-1" aria-hidden="true"><img src="../../safe-api-key-habits-store-limit-rotate-leaked/t10-1.webp" width="1664" height="936" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Bagian 2 · F10</span><span class="badge-new">Terbit</span></div><h3><a href="../../safe-api-key-habits-store-limit-rotate-leaked/id/">Kebiasaan Aman API Key: Simpan, Batasi, Ganti Saat Bocor</a></h3><p>Kebiasaan aman mengelola API key di proyek AI: simpan di environment variable bukan kode, batasi izin kunci, nyalakan push protection, dan rotasi cepat.</p><p><a href="../../safe-api-key-habits-store-limit-rotate-leaked/id/">Baca →</a></p></div></article></div>
+  <p class="sub" style="margin:28px 0 48px"><time datetime="2026-12-14">14 Des 2026</time></p>
+</div>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span></div></footer>
+</div>
+<div lang="en" data-language="en">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="../../">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="#id" data-l="id" hreflang="id">ID</a><a href="#en" data-l="en" hreflang="en">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="list-hero">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="../../">Blog</a><span aria-hidden="true">/</span><span>Series F</span></nav>
+    <p class="kicker">// Series F · 14 parts · 2 published</p>
+    <h1>Series F: <span class="accent">Hacks, Tips and Tricks.</span></h1>
+    <p class="sub">Short recurring posts. Fast-changing ones (prices, quotas, models) are reviewed every 7 to 60 days.</p>
+  </div>
+</div></section>
+<div class="shell">
+  <section class="start-pick" aria-labelledby="en-start"><h2 id="en-start">Where should I start?</h2><p>Series F is a set of short, standalone posts, so you can read them in any order. Two are published; the rest follow gradually.</p><ul class="start-list"><li><a href="../../secure-new-vps-10-minutes-ssh-firewall-updates/en/">Just rented a VPS? Start at F12</a><span>A short checklist: SSH key, firewall, and automatic updates.</span></li><li><a href="../../safe-api-key-habits-store-limit-rotate-leaked/en/">Already using an AI API? Start at F10</a><span>Safe habits to store, restrict, and rotate API keys.</span></li></ul><p class="start-note">Other posts are not yet published and will be linked here when they are.</p></section>
+  <h2 id="en-order">Reading order</h2>
+  <div class="route-map"><section class="rm-lane rm-main" aria-labelledby="en-rm-1"><div class="rm-head"><span class="rm-tag">Published</span><h3 id="en-rm-1">Safe habits</h3><p>VPS and API keys.</p></div><ol class="rm-track" style="--n:2"><li class="rm-node is-live"><span class="rm-code">F12</span><span class="rm-text"><span class="rm-title"><a href="../../secure-new-vps-10-minutes-ssh-firewall-updates/en/">Secure a New VPS in 10 Minutes</a></span><span class="rm-state">Published</span></span></li><li class="rm-node is-live"><span class="rm-code">F10</span><span class="rm-text"><span class="rm-title"><a href="../../safe-api-key-habits-store-limit-rotate-leaked/en/">Safe API Key Habits</a></span><span class="rm-state">Published</span></span></li></ol></section><p class="rm-fork" aria-hidden="true"><span>Each post stands alone</span></p><section class="rm-lane rm-opt" aria-labelledby="en-rm-2"><div class="rm-head"><span class="rm-tag">Next</span><h3 id="en-rm-2">Published gradually</h3><p>Each post stands alone.</p></div><ol class="rm-track" style="--n:1"><li class="rm-node is-soon"><span class="rm-code">+12</span><span class="rm-text"><span class="rm-title">12 more posts, titles added on publication</span><span class="rm-state">Not yet published</span></span></li></ol></section></div>
+  <div class="warn-box"><p>Model names, prices, quotas, and software versions change quickly. Each article lists its sources and review date.</p></div>
+  <h2 id="en-list" style="margin-top:32px">Article list</h2>
+  <div class="card-grid"><article class="card"><a class="card-media" href="../../secure-new-vps-10-minutes-ssh-firewall-updates/en/" tabindex="-1" aria-hidden="true"><img src="../../secure-new-vps-10-minutes-ssh-firewall-updates/t12-1.webp" width="1664" height="936" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Part 1 · F12</span><span class="badge-new">Published</span></div><h3><a href="../../secure-new-vps-10-minutes-ssh-firewall-updates/en/">Secure a New VPS in 10 Minutes (SSH Key, Firewall, Updates)</a></h3><p>A 10-minute checklist to secure a new Ubuntu VPS: add an Ed25519 SSH key, disable password login, enable the UFW firewall, and verify automatic updates.</p><p><a href="../../secure-new-vps-10-minutes-ssh-firewall-updates/en/">Read →</a></p></div></article><article class="card"><a class="card-media" href="../../safe-api-key-habits-store-limit-rotate-leaked/en/" tabindex="-1" aria-hidden="true"><img src="../../safe-api-key-habits-store-limit-rotate-leaked/t10-1.webp" width="1664" height="936" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Part 2 · F10</span><span class="badge-new">Published</span></div><h3><a href="../../safe-api-key-habits-store-limit-rotate-leaked/en/">Safe API Key Habits: Store, Limit, Rotate If Leaked</a></h3><p>Safe daily habits for API keys in AI projects: store keys in environment variables, restrict scope and origins, enable push protection, and rotate fast.</p><p><a href="../../safe-api-key-habits-store-limit-rotate-leaked/en/">Read →</a></p></div></article></div>
+  <p class="sub" style="margin:28px 0 48px"><time datetime="2026-12-14">Dec 14, 2026</time></p>
+</div>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span></div></footer>
+</div>
+<script>(function(){
+var T={id:"Serial F: Hacks, Tips and Tricks | Febrianto Widyoutomo",en:"Series F: Hacks, Tips and Tricks | Febrianto Widyoutomo"},D="id";
+function setLang(l){l=l==='en'?'en':'id';document.documentElement.lang=l;document.querySelectorAll('[data-language]').forEach(function(e){e.hidden=e.dataset.language!==l;});document.querySelectorAll('[data-l]').forEach(function(a){a.setAttribute('aria-current',String(a.dataset.l===l));});document.title=T[l];try{localStorage.setItem('fw-lang',l);}catch(e){}}
+function fromLocation(){var s=D;if(!/\/(id|en)\/$/.test(location.pathname)){try{s=localStorage.getItem('fw-lang')||D;}catch(e){}}setLang(location.hash==='#en'?'en':location.hash==='#id'?'id':s);}
+document.querySelectorAll('[data-l]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();history.replaceState(null,'',location.pathname+'#'+a.dataset.l);setLang(a.dataset.l);});});
+window.addEventListener('hashchange',fromLocation);fromLocation();
+})();</script>
+<script id="sa-js">
+/* Slider Serial A: panah, titik, keyboard; tanpa autoplay, tanpa pustaka */
+(function(){var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.sa').forEach(function(sa){var t=sa.querySelector('.sa-track'),s=[].slice.call(t.children),dots=sa.querySelector('.sa-dots'),pv=sa.querySelector('.sa-prev'),nx=sa.querySelector('.sa-next'),st=sa.querySelector('.sa-status'),cur=0,raf=0,forced=null,D=-1,tm=0,tl=0;
+ sa.classList.add('sa-js');
+ s.forEach(function(el,i){var b=document.createElement('button');b.type='button';b.className='sa-dot';b.setAttribute('aria-label',sa.getAttribute('data-dot')+' '+(i+1));b.setAttribute('aria-controls',t.id);b.addEventListener('click',function(){go(i)});dots.appendChild(b)});
+ function idx(){var L=t.getBoundingClientRect().left,best=0,d=1e9;s.forEach(function(el,i){var x=Math.abs(el.getBoundingClientRect().left-L);if(x<d){d=x;best=i}});return best}
+ function go(i){i=Math.max(0,Math.min(s.length-1,i));forced=i;tl=s[i].offsetLeft-s[0].offsetLeft;t.scrollTo({left:tl,behavior:rm?'auto':'smooth'});if(!raf)raf=requestAnimationFrame(upd)}
+ function paint(i){[].forEach.call(dots.children,function(d,j){if(j===i)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current')})}
+ function step(){tm=0;if(D===cur)return;D+=D<cur?1:-1;paint(D);if(D!==cur)tm=setTimeout(step,80)}
+ function upd(){raf=0;var i=idx(),end=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;if(forced!==null){if(!end&&Math.abs(t.scrollLeft-tl)<=2)forced=null;else i=forced}else if(end){i=s.length-1}cur=i;if(D<0||rm){D=i;paint(i)}else if(D!==i&&!tm)step();
+  pv.disabled=t.scrollLeft<=2;nx.disabled=i>=s.length-1;var w=s[0].getBoundingClientRect().width,vis=w?Math.max(1,Math.round((t.clientWidth+16)/(w+16))):1,last=Math.min(s.length,i+vis);if(end)last=s.length;if(st)st.textContent=(last>i+1?(i+1)+'-'+last:(i+1))+' / '+s.length}
+ t.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(upd)},{passive:true});
+ window.addEventListener('resize',function(){if(!raf)raf=requestAnimationFrame(upd)});
+ ['wheel','touchstart','pointerdown'].forEach(function(n){t.addEventListener(n,function(){forced=null},{passive:true})});
+ pv.addEventListener('click',function(){go(cur-1)});nx.addEventListener('click',function(){go(cur+1)});
+ t.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowRight'){e.preventDefault();go(cur+1)}else if(k==='ArrowLeft'){e.preventDefault();go(cur-1)}else if(k==='Home'){e.preventDefault();go(0)}else if(k==='End'){e.preventDefault();go(s.length-1)}});
+ document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-l],[role=tab]'))setTimeout(upd,60)});
+ upd()})})();
+</script>
+<script id="fw-sec-js">(function(){
+function box(l){return document.querySelector('[data-language="'+l+'"]');}
+function hs(b){if(!b)return[];var p=b.querySelectorAll('.prose h2,.prose h3');if(!p.length)p=b.querySelectorAll('main h2,main h3');if(!p.length)p=b.querySelectorAll('h2,h3');return[].slice.call(p);}
+function cur(){var b=document.querySelector('[data-language]:not([hidden])');return b?b.dataset.language:document.documentElement.lang;}
+function same(){var a=hs(box('id')),b=hs(box('en'));return a.length&&a.length===b.length;}
+function idx(){var h=hs(box(cur())),n=0,y=110;for(var i=0;i<h.length;i++){if(h[i].getBoundingClientRect().top<=y)n=i+1;else break;}return n;}
+function go(n,l){var h=hs(box(l||cur()))[n-1];if(h)h.scrollIntoView({block:'start',behavior:'auto'});}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-toggle a[data-l]');if(!a||a.dataset.l===cur())return;var n=same()?idx():0;var href=a.getAttribute('href')||'';
+ if(href.charAt(0)==='#'){if(n)setTimeout(function(){go(n,a.dataset.l);},0);return;}
+ a.setAttribute('href',href.split('#')[0]+(n?'#sec-'+n:''));},true);
+var m=/^#sec-(\d+)$/.exec(location.hash);if(m&&same()){var n=+m[1];go(n);window.addEventListener('load',function(){go(n);});}
+})();</script>
+</body></html>
