@@ -253,6 +253,14 @@ a.sa-card:hover .sa-title{text-decoration:underline;text-underline-offset:3px}
 <script>(function(){
 var T={"en":{"title":"Blog | Febrianto Widyoutomo","desc":"Practical notes on AI, future tech, and the systems behind them, for AI beginners and builders."},"id":{"title":"Blog | Febrianto Widyoutomo","desc":"Catatan praktis tentang AI, future tech, dan sistem di baliknya, untuk pemula AI dan builder."}};
 var shown={en:function(n){return '<strong>'+n+'</strong> article'+(n===1?'':'s')+' found';},id:function(n){return '<strong>'+n+'</strong> artikel ditemukan';}};
+function fwCols(){return matchMedia('(max-width:600px)').matches?1:matchMedia('(max-width:900px)').matches?2:3;}
+function fwTh(el){var m=/(?:^|\s)th-([a-z])(?:\s|$)/.exec(el.className);return m?m[1]:'';}
+function fwBad(R,k){var b=[];for(var p=0;p<R.length;p++){var c=R[p].t;if(!c)continue;if(p%k&&R[p-1].t===c)b.push(p);if(p>=k&&R[p-k].t===c)b.push(p);}return b;}
+function fwSpread(list,k){var W=12,rem=list.map(function(el){return {el:el,t:fwTh(el)};}),R=[];
+ while(rem.length){var p=R.length,pick=0;for(var j=0;j<Math.min(W,rem.length);j++){var c=rem[j].t,l=p%k?R[p-1].t:null,u=p>=k?R[p-k].t:null;if(!c||(c!==l&&c!==u)){pick=j;break;}}R.push(rem.splice(pick,1)[0]);}
+ var cur=fwBad(R,k).length,imp=true,guard=0;while(imp&&cur&&guard++<200){imp=false;var bad=fwBad(R,k);
+  out:for(var i=0;i<bad.length;i++){var p2=bad[i];for(var d=1;d<=W;d++){for(var s=-1;s<=1;s+=2){var q=p2+s*d;if(q<0||q>=R.length)continue;var x=R[p2];R[p2]=R[q];R[q]=x;var n=fwBad(R,k).length;if(n<cur){cur=n;imp=true;break out;}R[q]=R[p2];R[p2]=x;}}}}
+ return R.map(function(o){return o.el;});}
 var PAGE=12;var showing={en:function(x,n){return x>=n?'All '+n+' articles shown':'Showing '+x+' of '+n+' article'+(n===1?'':'s');},id:function(x,n){return x>=n?'Semua '+n+' artikel sudah tampil':'Menampilkan '+x+' dari '+n+' artikel';}};
 
 
@@ -268,8 +276,10 @@ document.querySelectorAll('[data-language]').forEach(function(root){var lang=roo
  function loadMore(byBtn){var from=Math.min(limit,matched.length);limit+=PAGE;render();if(byBtn&&matched[from]){var a=matched[from].querySelector('h3 a');if(a)a.focus();}}
  if('IntersectionObserver' in window){more.classList.add('lm-hint');io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!root.hidden&&more.hidden===false)loadMore(false);});},{rootMargin:'0px 0px -40px 0px',threshold:1});}
  more.addEventListener('click',function(){loadMore(true);});
+ var base=[];function arrange(){matched=fwSpread(base,fwCols());var g=cards[0]&&cards[0].parentNode;if(g)matched.forEach(function(el){g.appendChild(el);});}
+ ['(max-width:600px)','(max-width:900px)'].forEach(function(q){var m=matchMedia(q),f=function(){arrange();render();};if(m.addEventListener)m.addEventListener('change',f);else if(m.addListener)m.addListener(f);});
  function apply(){var qv=q.value.trim().toLowerCase(),cv=c.value,tv=t.value,lv=lvs?lvs.value:'',sv=sts?sts.value:'',vis=0;
-  matched=cards.filter(function(el){return match(el,qv,cv,tv,lv,sv);});limit=PAGE;render();
+  base=cards.filter(function(el){return match(el,qv,cv,tv,lv,sv);});arrange();limit=PAGE;render();
   root.querySelectorAll('[data-soon]').forEach(function(el){var ok=(!cv||el.dataset.cat===cv)&&!tv&&!lv&&!sv&&(!qv||el.textContent.toLowerCase().indexOf(qv)>-1);el.hidden=!ok;if(ok)vis++;});
   root.querySelector('[data-empty]').hidden=(matched.length+vis)>0;root.querySelector('[data-result]').innerHTML=shown[lang](matched.length);
   root.querySelectorAll('.chip').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.cat===cv));});}
