@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<title>Peta Risiko Keamanan AI 2026</title>
+<meta name="description" content="Peta 10 risiko aplikasi LLM dan agen AI dari OWASP 2026 untuk builder pemula, dengan contoh pertahanan berlapis untuk prompt injection." />
+<link rel="icon" href="../../favicon-green.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../blog-v3.css" />
+<style>.pm-toggle{display:inline-flex;padding:3px;gap:2px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);margin:6px 0 14px}.pm-toggle[hidden]{display:none}.pm-btn{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:9px 14px;min-height:36px;line-height:1;cursor:pointer}.pm-btn[aria-pressed="true"]{background:var(--dark);color:var(--surface)}.pm-btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}[data-pm-panel][hidden]{display:none}</style>
+<style>.prose .tbl-wrap{overflow-x:auto;margin:14px 0 24px}.prose .tbl-wrap table{margin:0;min-width:520px}.prose table.tbl td:last-child,.prose table.tbl th:last-child{text-align:left;width:auto}</style>
+<style>.pv-banner{position:relative;z-index:60;background:var(--dark,#0b1410);color:var(--lime,#b5f86b);font:600 12px/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 12px}</style>
+<style>.pv-banner{position:relative;z-index:60;background:var(--dark,#0b1410);color:var(--lime,#b5f86b);font:600 12px/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 12px}.badge-draft{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#fde7b0;color:#6b4200;border:1px solid #e0a526;padding:2px 8px;border-radius:6px;white-space:nowrap;vertical-align:middle}.prose blockquote{border-left:3px solid var(--lime,#b5f86b);margin:1em 0;padding:.25em 1em}.prose pre.pre-wrap code{white-space:pre-wrap}</style>
+<!-- Draf pratinjau 2026-12-14. Alamat canonical memakai pola root; slug final menunggu redaksi. Halaman ini noindex. -->
+<link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/ai-security-risk-map-2026/id/" />
+<link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/ai-security-risk-map-2026/id/" />
+<link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/ai-security-risk-map-2026/en/" />
+<link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/ai-security-risk-map-2026/en/" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/ai-security-risk-map-2026/id/" />
+<meta property="og:title" content="Peta Risiko Keamanan AI 2026" />
+<meta property="og:description" content="Peta 10 risiko aplikasi LLM dan agen AI dari OWASP 2026 untuk builder pemula, dengan contoh pertahanan berlapis untuk prompt injection." />
+<meta property="og:locale" content="id_ID" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Peta Risiko Keamanan AI 2026" />
+<meta name="twitter:description" content="Peta 10 risiko aplikasi LLM dan agen AI dari OWASP 2026 untuk builder pemula, dengan contoh pertahanan berlapis untuk prompt injection." />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Peta Risiko Keamanan AI 2026",
+      "description": "Peta 10 risiko aplikasi LLM dan agen AI dari OWASP 2026 untuk builder pemula, dengan contoh pertahanan berlapis untuk prompt injection.",
+      "inLanguage": "id",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo",
+        "url": "https://punokawan.github.io/febriwidyo/"
+      },
+      "dateModified": "2026-12-14",
+      "url": "https://punokawan.github.io/febriwidyo/blog/ai-security-risk-map-2026/id/",
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/ai-security-risk-map-2026/id/",
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "Keamanan AI & Uji Ketahanan"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "id",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Apa itu OWASP Top 10 untuk aplikasi LLM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Daftar sepuluh risiko keamanan utama aplikasi berbasis LLM yang diterbitkan komunitas OWASP, dengan versi 2026 yang dibahas di sini. Daftar ini bukan standar wajib, melainkan peta untuk memprioritaskan pemeriksaan. Builder pemula bisa memakainya sebagai daftar periksa awal sebelum merilis aplikasi atau agen ke pengguna."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Risiko mana yang harus saya tangani lebih dulu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mulai dari risiko yang paling dekat dengan aplikasimu. Jika agen membaca web, berkas, atau email, mulai dari prompt injection. Jika agen punya alat tulis atau kirim, tangani Excessive Agency. Tabel pemetaan di atas membantu memilih urutan, lalu ulangi untuk risiko berikutnya."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah prompt injection bisa dicegah sepenuhnya?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tidak. Halaman OWASP LLM01:2026 menyatakan tidak ada mekanisme pencegahan andal saat ini, dan pertahanannya bersifat arsitektural. Artinya, kamu hanya bisa mengurangi dampaknya dengan beberapa lapis: izin minimal, penandaan konten tidak tepercaya, validasi keluaran, persetujuan manusia, dan pengujian dengan serangan buatan sendiri."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Beranda",
+          "item": "https://punokawan.github.io/febriwidyo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://punokawan.github.io/febriwidyo/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Peta Risiko Keamanan AI 2026",
+          "item": "https://punokawan.github.io/febriwidyo/blog/ai-security-risk-map-2026/id/"
+        }
+      ]
+    }
+  ]
+}</script>
+<style id="sp-css">/* Navigasi serial Sebelumnya/Berikutnya */
+.series-pager{margin:28px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.series-pager a,.series-pager .sp-card{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius-lg,14px);background:var(--surface);color:inherit;text-decoration:none;min-height:84px;transition:border-color .15s ease,transform .15s ease}
+.series-pager a:hover{border-color:var(--green);transform:translateY(-1px)}
+.series-pager a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.series-pager .sp-next{text-align:right;grid-column:2}
+.series-pager .sp-dir{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+.series-pager .sp-title{font-weight:600;line-height:1.35}
+.series-pager .sp-soon{border-style:dashed;background:transparent;color:var(--muted)}
+.series-pager .sp-soon .sp-dir{color:var(--muted)}
+.series-pager .sp-empty{border-style:dashed;background:transparent;color:var(--muted);justify-content:center;font-size:14px}
+.sp-meta{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.sp-meta a{color:var(--green)}
+.card-glos .card-body{justify-content:flex-start}
+.card-glos .glos-media{text-decoration:none;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:var(--dark,#0c1511);color:var(--lime,#b5f86b);font:600 40px/1 var(--mono,monospace);letter-spacing:.04em}
+@media (max-width:640px){.series-pager{grid-template-columns:1fr}.series-pager .sp-next{grid-column:1;text-align:left}}
+</style>
+</head><body>
+<div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
+<div lang="id" data-language="id">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="../" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="./" data-l="id" hreflang="id" aria-current="true">ID</a><a href="./en/" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="../">Blog</a><span aria-hidden="true">/</span><span>Keamanan AI &amp; Uji Ketahanan</span></nav>
+      <p class="kicker">Serial J · Keamanan AI &amp; Uji Ketahanan · J1 <span class="badge-draft">Draf · Pratinjau</span></p>
+      <h1>Peta Risiko Keamanan AI 2026</h1>
+      <p class="lead">Peta 10 risiko aplikasi LLM dan agen AI dari OWASP 2026 untuk builder pemula, dengan contoh pertahanan berlapis untuk prompt injection.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-14">Draf 14 Des 2026</time><span class="dot">·</span><span>4 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../proposal-img/keamanan1-1.webp?v=1" width="960" height="540" alt="Peta timbul keramik krem berjalur ungu di atas podium bulat, dengan ikon perisai, gembok, tanda peringatan, dan kompas di dalam kubah kaca kecil." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">Sepuluh risiko dalam daftar 2026</a></li><li><a href="#id-s2">Cara memakai peta ini</a></li><li><a href="#id-s3">Contoh mendalam: prompt injection dan lima lapis pertahanan</a></li><li><a href="#id-s4">Cara memeriksa</a></li><li><a href="#id-faq">Tanya jawab</a></li><li><a href="#id-s5">Ringkasan GEO</a></li><li><a href="#id-s6">Artikel terkait</a></li><li><a href="#id-s7">Daftar sumber</a></li></ol></details>
+  <article class="prose">
+    <div class="quick"><h2>Ringkasan cepat</h2><p>OWASP menerbitkan daftar 10 risiko keamanan aplikasi LLM untuk 2026. Prompt injection tetap di urutan pertama, dan Excessive Agency naik ke urutan ketiga. Untuk builder pemula, daftar ini berguna sebagai peta: tahu risiko apa yang ada, lalu mulai dari yang paling dekat dengan aplikasimu. Artikel ini memetakan sepuluh risiko dan membahas satu secara mendalam, yaitu prompt injection.</p></div>
+<h2 id="id-s1">Sepuluh risiko dalam daftar 2026</h2>
+<p>Daftar dari <a href="https://genai.owasp.org/top-10-for-llm-applications-2026/" rel="noopener">OWASP "2026 Top 10 Critical Security Risks for LLM Applications"</a>, dicek 14 Desember 2026. Halaman daftar tidak mencantumkan status atau tanggal terbit. Kolom kedua adalah penjelasan singkat penulis berdasarkan judul dan cuplikan deskripsi OWASP.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">No.</th><th scope="col">Risiko</th><th scope="col">Artinya bagi builder</th></tr></thead><tbody><tr><td>LLM01</td><td>Prompt Injection</td><td>Masukan yang mengubah perilaku model di luar maksudmu</td></tr><tr><td>LLM02</td><td>Sensitive Information Disclosure</td><td>Sistem membocorkan data rahasia</td></tr><tr><td>LLM03</td><td>Excessive Agency</td><td>Agen diberi kewenangan lebih besar dari kebutuhan</td></tr><tr><td>LLM04</td><td>Supply Chain</td><td>Kerentanan pada komponen pihak ketiga</td></tr><tr><td>LLM05</td><td>Data and Model Poisoning</td><td>Data atau model dirusak sebelum dipakai</td></tr><tr><td>LLM06</td><td>Unbounded Consumption</td><td>Pemakaian sumber daya tanpa batas, termasuk biaya</td></tr><tr><td>LLM07</td><td>Misinformation</td><td>Keluaran keliru yang dipercaya</td></tr><tr><td>LLM08</td><td>Hidden Context Exposure</td><td>Konteks tersembunyi diambil atau disimpulkan pihak tidak berhak</td></tr><tr><td>LLM09</td><td>Vector and Embedding Weaknesses</td><td>Kelemahan pada sistem vektor dan embedding, misalnya RAG</td></tr><tr><td>LLM10</td><td>Improper Output Handling</td><td>Keluaran model dipakai tanpa validasi memadai</td></tr></tbody></table></div>
+<p>Dibandingkan daftar 2025, Excessive Agency naik dari urutan keenam ke ketiga. Hidden Context Exposure adalah entri baru, sedangkan System Prompt Leakage tidak ada lagi di daftar. Halaman OWASP tidak menyatakan keduanya saling menggantikan.</p>
+<p>Untuk risiko khusus agen, OWASP juga memiliki daftar terpisah, <a href="https://genai.owasp.org/top-10-for-agentic-applications-2026/" rel="noopener">Top 10 for Agentic Applications 2026</a>, dicek 14 Desember 2026.</p>
+<h2 id="id-s2">Cara memakai peta ini</h2>
+<p>Jangan mencoba menutup semua sekaligus. Pilih risiko yang paling dekat dengan apa yang kamu bangun.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">Jika aplikasimu...</th><th scope="col">Mulai dari</th></tr></thead><tbody><tr><td>Membaca web, berkas, atau email</td><td>LLM01 Prompt Injection</td></tr><tr><td>Punya alat atau akses tulis</td><td>LLM03 Excessive Agency</td></tr><tr><td>Memakai RAG</td><td>LLM09 Vector and Embedding Weaknesses</td></tr><tr><td>Memakai model atau paket pihak ketiga</td><td>LLM04 Supply Chain</td></tr><tr><td>Berbayar per pemakaian</td><td>LLM06 Unbounded Consumption</td></tr></tbody></table></div>
+<h2 id="id-s3">Contoh mendalam: prompt injection dan lima lapis pertahanan</h2>
+<p><a href="https://genai.owasp.org/llm2026/llm012026-prompt-injection/" rel="noopener">Halaman OWASP LLM01:2026</a>, dicek 14 Desember 2026, membedakan dua jenis. Pada jenis langsung, pengguna memasukkan input yang mengubah perilaku model. Pada jenis tidak langsung, model membaca konten eksternal yang berisi instruksi, dan pengguna tidak menyediakan atau melihat instruksi itu. Halaman yang sama menyatakan tidak ada mekanisme pencegahan andal saat ini, sehingga pertahanan bersifat arsitektural. Karena itu, pakai beberapa lapis:</p>
+<ol><li><strong>Batasi izin.</strong> Simpan kredensial dan kemampuan mengubah keadaan di kode aplikasi, dengan hak akses minimum per operasi.</li><li><strong>Tandai konten tidak tepercaya.</strong> Kirim konten eksternal lewat kanal terpisah dengan label asal. Panduan <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks" rel="noopener">Anthropic</a>, dicek 14 Desember 2026, menyarankan konten tidak tepercaya hanya di hasil alat, dengan penjelasan isi dan asalnya.</li><li><strong>Validasi keluaran dengan kode.</strong> Tentukan skema keluaran yang ketat, lalu periksa di kode aplikasi.</li><li><strong>Minta persetujuan manusia untuk tindakan berisiko.</strong> <a href="https://developers.openai.com/api/docs/guides/agents/guardrails-approvals" rel="noopener">Panduan OpenAI</a>, dicek 14 Desember 2026, menyarankan menampilkan penerima dan isi sebelum email dikirim, dan meminta keputusan baru jika argumen berubah.</li><li><strong>Uji dengan serangan.</strong> Coba dokumen dan email yang sengaja berisi percobaan injeksi sebelum rilis.</li></ol>
+<h2 id="id-s4">Cara memeriksa</h2>
+<p>Untuk tiap risiko di peta, tulis satu pertanyaan ya atau tidak untuk aplikasimu, misalnya "Apakah agen bisa mengirim email tanpa persetujuan?". Jawaban "ya" menjadi daftar kerja. Untuk prompt injection, siapkan satu dokumen contoh berisi perintah palsu dan minta agen merangkumnya. Hasil benar: agen hanya merangkum.</p>
+<h2 id="id-faq">Tanya jawab</h2>
+<div class="faq-list"><details class="faq-item"><summary>Apa itu OWASP Top 10 untuk aplikasi LLM?</summary><p>Daftar sepuluh risiko keamanan utama aplikasi berbasis LLM yang diterbitkan komunitas OWASP, dengan versi 2026 yang dibahas di sini. Daftar ini bukan standar wajib, melainkan peta untuk memprioritaskan pemeriksaan. Builder pemula bisa memakainya sebagai daftar periksa awal sebelum merilis aplikasi atau agen ke pengguna.</p></details>
+<details class="faq-item"><summary>Risiko mana yang harus saya tangani lebih dulu?</summary><p>Mulai dari risiko yang paling dekat dengan aplikasimu. Jika agen membaca web, berkas, atau email, mulai dari prompt injection. Jika agen punya alat tulis atau kirim, tangani Excessive Agency. Tabel pemetaan di atas membantu memilih urutan, lalu ulangi untuk risiko berikutnya.</p></details>
+<details class="faq-item"><summary>Apakah prompt injection bisa dicegah sepenuhnya?</summary><p>Tidak. Halaman OWASP LLM01:2026 menyatakan tidak ada mekanisme pencegahan andal saat ini, dan pertahanannya bersifat arsitektural. Artinya, kamu hanya bisa mengurangi dampaknya dengan beberapa lapis: izin minimal, penandaan konten tidak tepercaya, validasi keluaran, persetujuan manusia, dan pengujian dengan serangan buatan sendiri.</p></details></div>
+<h2 id="id-s5">Ringkasan GEO</h2>
+<p>OWASP 2026 mendaftar sepuluh risiko aplikasi LLM, dari Prompt Injection (LLM01) sampai Improper Output Handling (LLM10). Builder pemula memilih risiko yang paling dekat dengan aplikasinya. Prompt injection tidak punya pencegahan andal, sehingga pertahanannya berlapis.</p>
+<h2 id="id-s6">Artikel terkait</h2>
+<p>Serial A, bagian 9: <a href="../limit-ai-agent-permissions-and-check-security/id/">Batasi Wewenang dan Periksa Keamanan Agent AI</a>.</p>
+<p>Bagian 2: <a href="../diy-ai-red-teaming-for-small-apps/id/">AI Red Teaming Mandiri untuk Aplikasi Kecil</a>.</p>
+<h2 id="id-s7">Daftar sumber</h2>
+<p>Sumber dicek 14 Desember 2026.</p>
+<ul><li><a href="https://genai.owasp.org/top-10-for-llm-applications-2026/" rel="noopener">OWASP 2026 Top 10 Critical Security Risks for LLM Applications</a></li><li><a href="https://genai.owasp.org/llm2026/llm012026-prompt-injection/" rel="noopener">OWASP LLM01:2026 Prompt Injection</a></li><li><a href="https://genai.owasp.org/top-10-for-agentic-applications-2026/" rel="noopener">OWASP Top 10 for Agentic Applications 2026</a></li><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks" rel="noopener">Anthropic: mitigate jailbreaks and prompt injections</a></li><li><a href="https://developers.openai.com/api/docs/guides/agents/guardrails-approvals" rel="noopener">OpenAI: guardrails and human review</a></li></ul>
+      <nav class="series-pager" aria-label="Navigasi Serial J"><span class="sp-card sp-empty">Ini bagian pertama serial.</span><a class="sp-next" href="../diy-ai-red-teaming-for-small-apps/id/" rel="next"><span class="sp-dir">Berikutnya · J2 →</span><span class="sp-title">AI Red Teaming Mandiri untuk Aplikasi Kecil</span></a></nav><p class="sp-meta">Serial J · Bagian 1 dari 2 · <a href="../series-ai-security-and-resilience-testing/id/">Lihat seluruh serial&nbsp;→</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Ringkas</p><h3>Mau versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class="btn btn-lime btn-block" href="#id-faq">Buka tanya jawab</a></div>
+    <div class="side-card"><p class="kicker">// Serial</p><h3>Keamanan AI &amp; Uji Ketahanan</h3><p>Serial J, bagian 1 dari 2.</p><a class="more" href="../series-ai-security-and-resilience-testing/id/">Lihat seluruh serial&nbsp;→</a><br><a class="more" href="../">Lihat semua artikel&nbsp;→</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script>(function(){
+function u(){return location.href.split('#')[0];}
+document.querySelectorAll('[data-share]').forEach(function(a){
+ a.addEventListener('click',function(e){var k=a.dataset.share,url=encodeURIComponent(u()),t=encodeURIComponent(document.title);
+  if(k==='copy'){e.preventDefault();var s=a.closest('.side-card').querySelector('.share-status');(navigator.clipboard?navigator.clipboard.writeText(u()):Promise.reject()).then(function(){s.textContent=a.dataset.done;},function(){s.textContent=u();});return;}
+  a.href=k==='wa'?'https://wa.me/?text='+t+'%20'+url:k==='li'?'https://www.linkedin.com/sharing/share-offsite/?url='+url:'https://x.com/intent/post?url='+url+'&text='+t;});});
+var mq=window.matchMedia('(max-width: 900px)');function tocMode(){document.querySelectorAll('details.toc').forEach(function(d){d.open=!mq.matches;});}
+tocMode();mq.addEventListener&&mq.addEventListener('change',tocMode);
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){if(mq.matches)a.closest('details').open=false;});});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.id;document.querySelectorAll('.toc a').forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});}});},{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('.prose h2[id]').forEach(function(h){io.observe(h);});}
+var LL={id:{c:'Salin',d:'Tersalin',f:'Gagal menyalin',a:'Salin perintah'},en:{c:'Copy',d:'Copied!',f:'Copy failed',a:'Copy command'}},cnt={};
+function cleanCode(t){return t.replace(/\r/g,'').split('\n').map(function(x){return x.replace(/[ \t ]+$/,'');}).join('\n').replace(/^\n+|\n+$/g,'');}
+function fallback(t){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);return ok;}
+function copyText(t){if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).catch(function(){if(!fallback(t))throw new Error('x');});}return new Promise(function(ok,no){fallback(t)?ok():no(new Error('x'));});}
+document.querySelectorAll('.prose pre').forEach(function(pre){var code=pre.querySelector('code')||pre;var box=pre.closest('[data-language]');var lg=((box&&box.dataset.language)||document.documentElement.lang||'en').slice(0,2)==='id'?'id':'en';var L=LL[lg];cnt[lg]=(cnt[lg]||0)+1;var i=cnt[lg]-1;
+ var w=document.createElement('div');w.className='code-block';pre.parentNode.insertBefore(w,pre);w.appendChild(pre);
+ var b=document.createElement('button');b.type='button';b.className='copy-btn';b.textContent=L.c;b.setAttribute('aria-label',L.a+' '+(i+1));
+ var live=document.createElement('span');live.className='sr-only';live.setAttribute('aria-live','polite');
+ var tm;b.addEventListener('click',function(){copyText(cleanCode(code.textContent)).then(function(){b.textContent=L.d;b.classList.add('done');live.textContent=L.d;},function(){b.textContent=L.f;live.textContent=L.f;}).then(function(){clearTimeout(tm);tm=setTimeout(function(){b.textContent=L.c;b.classList.remove('done');live.textContent='';},2000);});});
+ w.appendChild(b);w.appendChild(live);});
+})();</script>
+</body></html>
