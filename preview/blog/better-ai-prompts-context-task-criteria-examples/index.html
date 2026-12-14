@@ -15,7 +15,7 @@
 <style>.pm-toggle{display:inline-flex;padding:3px;gap:2px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);margin:6px 0 14px}.pm-toggle[hidden]{display:none}.pm-btn{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:9px 14px;min-height:36px;line-height:1;cursor:pointer}.pm-btn[aria-pressed="true"]{background:var(--dark);color:var(--surface)}.pm-btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}[data-pm-panel][hidden]{display:none}</style>
 <style>.prose .tbl-wrap{overflow-x:auto;margin:14px 0 24px}.prose .tbl-wrap table{margin:0;min-width:520px}.prose table.tbl td:last-child,.prose table.tbl th:last-child{text-align:left;width:auto}</style>
 <style>.pv-banner{position:relative;z-index:60;background:var(--dark,#0b1410);color:var(--lime,#b5f86b);font:600 12px/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 12px}</style>
-<style>.pv-banner{position:relative;z-index:60;background:var(--dark,#0b1410);color:var(--lime,#b5f86b);font:600 12px/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 12px}.badge-draft{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#fde7b0;color:#6b4200;border:1px solid #e0a526;padding:2px 8px;border-radius:6px;white-space:nowrap;vertical-align:middle}.prose blockquote{border-left:3px solid var(--lime,#b5f86b);margin:1em 0;padding:.25em 1em}.prose pre.pre-wrap code{white-space:pre-wrap}</style>
+<style>.pv-banner{position:relative;z-index:60;background:var(--dark,#0b1410);color:var(--lime,#b5f86b);font:600 12px/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 12px}.badge-draft{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#fde7b0;color:#6b4200;border:1px solid #e0a526;padding:2px 8px;border-radius:6px;white-space:nowrap;vertical-align:middle}.prose blockquote{border-left:3px solid var(--lime,#b5f86b);margin:1em 0;padding:.25em 1em}.prose pre.pre-wrap code{white-space:pre-wrap}.prose pre.pre-scroll{max-height:34em;overflow:auto;overscroll-behavior:contain}</style>
 <!-- Draf pratinjau 2026-12-14. Alamat canonical memakai pola root; slug final menunggu redaksi. Halaman ini noindex. -->
 <link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/better-ai-prompts-context-task-criteria-examples/id/" />
 <link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/better-ai-prompts-context-task-criteria-examples/id/" />
@@ -139,13 +139,13 @@
       <p class="kicker">Serial C · Belajar AI dari Nol · C3 <span class="badge-draft">Draf · Pratinjau</span></p>
       <h1>Prompt AI: Konteks, Tugas, Kriteria, dan Contoh</h1>
       <p class="lead">Tulis prompt AI yang lebih tepat dengan empat bagian: konteks, tugas, kriteria hasil, dan contoh. Ada templat siap pakai dan cara mengujinya.</p>
-      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-14">Draf 14 Des 2026</time><span class="dot">·</span><span>5 menit baca</span></div>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-14">Draf 14 Des 2026</time><span class="dot">·</span><span>8 menit baca</span></div>
     </div>
     <figure class="hero-figure"><img src="./d3-1-v2-960.webp?v=2" srcset="./d3-1-v2-640.webp?v=2 640w, ./d3-1-v2-960.webp?v=2 960w" sizes="(max-width:600px) 92vw, 560px" width="960" height="540" alt="Empat tingkat kaca biru berikon mengarah ke gelembung jawaban." fetchpriority="high" /></figure>
   </div>
 </div></section>
 <div class="shell post-layout">
-  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">Mengapa prompt singkat sering meleset</a></li><li><a href="#id-s2">Bagian 1: konteks</a></li><li><a href="#id-s3">Bagian 2: tugas</a></li><li><a href="#id-s4">Bagian 3: kriteria hasil</a></li><li><a href="#id-s5">Bagian 4: contoh</a></li><li><a href="#id-s6">Pisahkan instruksi dari bahan</a></li><li><a href="#id-s7">Templat siap pakai</a></li><li><a href="#id-s8">Cara memeriksa</a></li><li><a href="#id-faq">Tanya jawab</a></li><li><a href="#id-s9">Ringkasan GEO</a></li><li><a href="#id-s10">Artikel terkait</a></li><li><a href="#id-s11">Sumber</a></li></ol></details>
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">Mengapa prompt singkat sering meleset</a></li><li><a href="#id-s2">Bagian 1: konteks</a></li><li><a href="#id-s3">Bagian 2: tugas</a></li><li><a href="#id-s4">Bagian 3: kriteria hasil</a></li><li><a href="#id-s5">Bagian 4: contoh</a></li><li><a href="#id-s5a">Contoh prompt lengkap, lalu dibedah</a></li><li><a href="#id-s6">Pisahkan instruksi dari bahan</a></li><li><a href="#id-s7">Templat siap pakai</a></li><li><a href="#id-s8">Cara memeriksa</a></li><li><a href="#id-faq">Tanya jawab</a></li><li><a href="#id-s9">Ringkasan GEO</a></li><li><a href="#id-s10">Artikel terkait</a></li><li><a href="#id-s11">Sumber</a></li></ol></details>
   <article class="prose">
     <div class="quick"><h2>Ringkasan cepat</h2><p>Prompt yang baik tidak harus panjang, tetapi harus lengkap. Pakai empat bagian: konteks (situasi dan tujuanmu), tugas (satu pekerjaan yang jelas), kriteria (bagaimana hasil yang benar terlihat dan apa yang boleh diputuskan AI sendiri), dan contoh (satu sampai lima, mirip pekerjaan aslimu). Lalu uji prompt itu pada beberapa input nyata sebelum kamu mempercayainya.</p></div>
 <h2 id="id-s1">Mengapa prompt singkat sering meleset</h2>
@@ -161,6 +161,47 @@
 <ul><li><strong>Bentuk:</strong> poin, tabel, atau paragraf, dan panjangnya.</li><li><strong>Nada:</strong> formal, santai, atau netral.</li><li><strong>Batas:</strong> hal yang tidak boleh dikarang, misalnya harga atau tanggal.</li><li><strong>Cara memeriksa:</strong> bagaimana kamu akan menilai hasilnya.</li><li><strong>Wewenang:</strong> keputusan apa yang boleh diambil AI sendiri, dan kapan ia harus bertanya.</li></ul>
 <h2 id="id-s5">Bagian 4: contoh</h2>
 <p>Contoh adalah cara tercepat menunjukkan bentuk dan nada yang kamu mau. Anthropic menulis: "Examples are one of the most reliable ways to steer Claude's output format, tone, and structure." Syaratnya: contoh harus "Mirror your actual use case closely" dan "Cover edge cases and vary enough that Claude doesn't pick up unintended patterns." Anthropic menyarankan "Include 3-5 examples for best results", sedangkan OpenAI menyebut segelintir pasangan masukan dan keluaran, dengan anjuran "show a diverse range of possible inputs with the desired outputs." Dua pedoman itu mengarah ke hal yang sama: sedikit contoh, tetapi bervariasi.</p>
+<h2 id="id-s5a">Contoh prompt lengkap, lalu dibedah</h2>
+<p>Empat bagian tadi bisa ditambah satu lagi yang opsional: peran, yaitu satu kalimat tentang siapa yang sedang menjawab. Di bawah ini satu prompt utuh untuk skenario yang sering terjadi: pelanggan toko online kecil marah karena pesanannya terlambat. Nama toko, nomor pesanan, dan jam hanyalah ilustrasi buatan penulis.</p>
+<pre class="pre-wrap pre-scroll" tabindex="0"><code>PERAN
+Kamu adalah admin layanan pelanggan Kue Sari, toko kue rumahan di Bandung yang menerima pesanan lewat WhatsApp.
+
+KONTEKS
+Pesanan dibuat sehari sebelum pengambilan. Kurir pihak ketiga mengantar setiap hari pukul 10.00 sampai 16.00. Pelanggan biasanya ibu rumah tangga yang memesan untuk acara keluarga. Pemilik toko akan membaca draf balasanmu sebelum dikirim.
+
+TUGAS
+Tulis satu draf balasan WhatsApp untuk pesan di dalam &lt;pesan_pelanggan&gt;, berdasarkan fakta di dalam &lt;data_pesanan&gt;.
+
+KRITERIA
+- Bentuk: satu pesan, maksimal 4 kalimat, tanpa poin, maksimal satu emoji.
+- Nada: sopan dan hangat. Akui kekesalan pelanggan lebih dulu.
+- Isi: minta maaf, sebut fakta dari data pesanan, lalu tawarkan satu langkah berikutnya.
+- Batas: jangan menjanjikan diskon, ganti rugi, atau jam tiba yang tidak ada di data pesanan. Jangan menebak.
+- Wewenang: bila data kurang atau pelanggan meminta uang kembali, jangan memutuskan sendiri. Katakan bahwa pemilik toko akan menghubungi pelanggan.
+- Pemeriksaan: sebelum menjawab, cek bahwa jumlah kalimat sesuai dan semua fakta ada di data pesanan.
+
+CONTOH
+Pesan: "Kak, kuenya kok belum sampai? Acaranya jam 2!"
+Data: Pesanan #112, kurir berangkat 12.30, estimasi tiba 13.15.
+Balasan: "Mohon maaf atas ketidaknyamanannya, Kak. Kurir sudah berangkat pukul 12.30 dan diperkirakan tiba pukul 13.15. Saya pantau terus, ya. Kalau lewat dari jam itu, kabari saya supaya langsung dicek."
+
+Pesan: "Kuenya telat, saya minta uang kembali!"
+Data: Pesanan #130, belum ada kabar kurir.
+Balasan: "Mohon maaf sekali atas keterlambatannya, Kak. Saya cek posisi kurir sekarang. Permintaan uang kembali saya teruskan ke pemilik toko, dan beliau akan menghubungi Kakak langsung."
+
+&lt;pesan_pelanggan&gt;
+Kak, pesanan #145 belum sampai juga padahal sudah sore. Kecewa banget.
+&lt;/pesan_pelanggan&gt;
+
+&lt;data_pesanan&gt;
+Pesanan #145, kurir berangkat 15.10, estimasi tiba 16.00.
+&lt;/data_pesanan&gt;</code></pre>
+<h3 id="id-s5a-1">Bedah bagian demi bagian</h3>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">Bagian</th><th scope="col">Potongan dari prompt</th><th scope="col">Mengapa penting</th></tr></thead><tbody><tr><td>Peran</td><td>"Kamu adalah admin layanan pelanggan Kue Sari..."</td><td>Anthropic menulis bahwa menetapkan peran "focuses Claude's behavior and tone for your use case", bahkan dengan satu kalimat.</td></tr><tr><td>Konteks</td><td>"Pesanan dibuat sehari sebelum pengambilan... Pemilik toko akan membaca draf balasanmu..."</td><td>Model tidak tahu aturan dan alur kerja tokomu, jadi semua yang tidak kamu tulis harus ia tebak.</td></tr><tr><td>Tugas</td><td>"Tulis satu draf balasan WhatsApp untuk pesan di dalam <code>&lt;pesan_pelanggan&gt;</code>..."</td><td>OpenAI menyatakan model bekerja paling baik dengan instruksi eksplisit untuk keluaran yang spesifik, dan satu pekerjaan jelas lebih mudah diperiksa.</td></tr><tr><td>Kriteria</td><td>"maksimal 4 kalimat... jangan menjanjikan diskon... bila data kurang... jangan memutuskan sendiri"</td><td>Kriteria menjelaskan hasil yang kamu butuhkan, cara memeriksanya, dan keputusan yang boleh diambil model sendiri.</td></tr><tr><td>Contoh</td><td>Dua pasang Pesan, Data, dan Balasan</td><td>Anthropic menyebut contoh sebagai salah satu cara paling andal mengarahkan format, nada, dan struktur. Contoh kedua sengaja memuat kasus sulit (permintaan uang kembali) agar model tidak meniru satu pola saja.</td></tr><tr><td>Pemisah bahan</td><td><code>&lt;pesan_pelanggan&gt;</code> dan <code>&lt;data_pesanan&gt;</code></td><td>Tag XML menandai di mana bahan mulai dan berakhir, jadi pesan pelanggan tidak terbaca sebagai perintah.</td></tr></tbody></table></div>
+<h3 id="id-s5a-2">Pembanding: prompt buruk dan prompt baik</h3>
+<p>Prompt buruk:</p>
+<pre class="pre-wrap pre-scroll" tabindex="0"><code>Balas pelanggan yang marah karena pesanan telat.</code></pre>
+<p>Prompt ini tidak menyebut siapa kamu, apa faktanya, seberapa panjang balasannya, dan apa yang tidak boleh dijanjikan. Model harus menebak semuanya, termasuk jam tiba dan kompensasi. Prompt lengkap di atas menutup tebakan itu satu per satu, dan hasilnya bisa kamu periksa terhadap daftar kriteria.</p>
 <h2 id="id-s6">Pisahkan instruksi dari bahan</h2>
 <p>Bila prompt memuat dokumen, pesan pelanggan, atau data tempelan, beri penanda supaya model tidak mengira isinya perintah. Anthropic menyebut tag XML "help Claude parse complex prompts unambiguously", dan OpenAI menulis bahwa "XML tags can help delineate where one piece of content (like a supporting document used for reference) begins and ends." Header dan daftar Markdown juga disebut OpenAI bisa menandai bagian prompt yang berbeda.</p>
 <h2 id="id-s7">Templat siap pakai</h2>

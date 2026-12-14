@@ -15,7 +15,7 @@
 <style>.pm-toggle{display:inline-flex;padding:3px;gap:2px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);margin:6px 0 14px}.pm-toggle[hidden]{display:none}.pm-btn{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:9px 14px;min-height:36px;line-height:1;cursor:pointer}.pm-btn[aria-pressed="true"]{background:var(--dark);color:var(--surface)}.pm-btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}[data-pm-panel][hidden]{display:none}</style>
 <style>.prose .tbl-wrap{overflow-x:auto;margin:14px 0 24px}.prose .tbl-wrap table{margin:0;min-width:520px}.prose table.tbl td:last-child,.prose table.tbl th:last-child{text-align:left;width:auto}</style>
 <style>.pv-banner{position:relative;z-index:60;background:var(--dark,#0b1410);color:var(--lime,#b5f86b);font:600 12px/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 12px}</style>
-<style>.pv-banner{position:relative;z-index:60;background:var(--dark,#0b1410);color:var(--lime,#b5f86b);font:600 12px/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 12px}.badge-draft{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#fde7b0;color:#6b4200;border:1px solid #e0a526;padding:2px 8px;border-radius:6px;white-space:nowrap;vertical-align:middle}.prose blockquote{border-left:3px solid var(--lime,#b5f86b);margin:1em 0;padding:.25em 1em}.prose pre.pre-wrap code{white-space:pre-wrap}</style>
+<style>.pv-banner{position:relative;z-index:60;background:var(--dark,#0b1410);color:var(--lime,#b5f86b);font:600 12px/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 12px}.badge-draft{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#fde7b0;color:#6b4200;border:1px solid #e0a526;padding:2px 8px;border-radius:6px;white-space:nowrap;vertical-align:middle}.prose blockquote{border-left:3px solid var(--lime,#b5f86b);margin:1em 0;padding:.25em 1em}.prose pre.pre-wrap code{white-space:pre-wrap}.prose pre.pre-scroll{max-height:34em;overflow:auto;overscroll-behavior:contain}</style>
 <!-- Draf pratinjau 2026-12-14. Alamat canonical memakai pola root; slug final menunggu redaksi. Halaman ini noindex. -->
 <link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/better-ai-prompts-context-task-criteria-examples/en/" />
 <link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/better-ai-prompts-context-task-criteria-examples/id/" />
@@ -139,13 +139,13 @@
       <p class="kicker">Series C · Learning AI from Zero · C3 <span class="badge-draft">Draft · Preview</span></p>
       <h1>Better AI Prompts: Context, Task, Criteria, Examples</h1>
       <p class="lead">Write more precise AI prompts with four parts: context, task, success criteria, and examples. Includes a ready-to-use template and how to test it.</p>
-      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-14">Draft Dec 14, 2026</time><span class="dot">·</span><span>6 min read</span></div>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-14">Draft Dec 14, 2026</time><span class="dot">·</span><span>9 min read</span></div>
     </div>
     <figure class="hero-figure"><img src="../d3-1-v2-960.webp?v=2" srcset="../d3-1-v2-640.webp?v=2 640w, ../d3-1-v2-960.webp?v=2 960w" sizes="(max-width:600px) 92vw, 560px" width="960" height="540" alt="Four blue glass tiers with icons lead to a speech bubble." fetchpriority="high" /></figure>
   </div>
 </div></section>
 <div class="shell post-layout">
-  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">Why short prompts often miss</a></li><li><a href="#en-s2">Part 1: context</a></li><li><a href="#en-s3">Part 2: task</a></li><li><a href="#en-s4">Part 3: success criteria</a></li><li><a href="#en-s5">Part 4: examples</a></li><li><a href="#en-s6">Separate instructions from material</a></li><li><a href="#en-s7">A ready-to-use template</a></li><li><a href="#en-s8">How to check</a></li><li><a href="#en-faq">FAQ</a></li><li><a href="#en-s9">GEO summary</a></li><li><a href="#en-s10">Related articles</a></li><li><a href="#en-s11">Sources</a></li></ol></details>
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">Why short prompts often miss</a></li><li><a href="#en-s2">Part 1: context</a></li><li><a href="#en-s3">Part 2: task</a></li><li><a href="#en-s4">Part 3: success criteria</a></li><li><a href="#en-s5">Part 4: examples</a></li><li><a href="#en-s5a">A full example prompt, then a breakdown</a></li><li><a href="#en-s6">Separate instructions from material</a></li><li><a href="#en-s7">A ready-to-use template</a></li><li><a href="#en-s8">How to check</a></li><li><a href="#en-faq">FAQ</a></li><li><a href="#en-s9">GEO summary</a></li><li><a href="#en-s10">Related articles</a></li><li><a href="#en-s11">Sources</a></li></ol></details>
   <article class="prose">
     <div class="quick"><h2>Quick summary</h2><p>A good prompt does not have to be long, but it has to be complete. Use four parts: context (your situation and goal), task (one clear job), criteria (what a correct result looks like and what the AI may decide on its own), and examples (one to five, close to your real work). Then test the prompt on a few real inputs before you trust it.</p></div>
 <h2 id="en-s1">Why short prompts often miss</h2>
@@ -161,6 +161,47 @@
 <ul><li><strong>Form:</strong> bullets, a table, or a paragraph, and the length.</li><li><strong>Tone:</strong> formal, casual, or neutral.</li><li><strong>Limits:</strong> what must not be invented, such as prices or dates.</li><li><strong>How to check:</strong> how you will judge the result.</li><li><strong>Authority:</strong> which decisions the AI may take on its own, and when it should ask.</li></ul>
 <h2 id="en-s5">Part 4: examples</h2>
 <p>Examples are the fastest way to show the form and tone you want. Anthropic writes: "Examples are one of the most reliable ways to steer Claude's output format, tone, and structure." They must "Mirror your actual use case closely" and "Cover edge cases and vary enough that Claude doesn't pick up unintended patterns." Anthropic suggests "Include 3-5 examples for best results", while OpenAI mentions a handful of input and output pairs and advises you to "show a diverse range of possible inputs with the desired outputs." The two guides point the same way: few examples, but varied ones.</p>
+<h2 id="en-s5a">A full example prompt, then a breakdown</h2>
+<p>The four parts can take one optional fifth: a role, meaning one sentence about who is answering. Below is one complete prompt for a common scenario: a customer of a small online shop is upset because an order is late. The shop name, order numbers, and times are illustrations made up by the author.</p>
+<pre class="pre-wrap pre-scroll" tabindex="0"><code>ROLE
+You are the customer service admin of Kue Sari, a home bakery in Bandung that takes orders through WhatsApp.
+
+CONTEXT
+Orders are placed the day before pickup. A third-party courier delivers every day from 10:00 to 16:00. Customers are usually homemakers ordering for a family event. The shop owner will read your draft reply before it is sent.
+
+TASK
+Write one draft WhatsApp reply to the message inside &lt;customer_message&gt;, based on the facts inside &lt;order_data&gt;.
+
+CRITERIA
+- Form: one message, at most 4 sentences, no bullet points, at most one emoji.
+- Tone: polite and warm. Acknowledge the customer's frustration first.
+- Content: apologize, state the facts from the order data, then offer one next step.
+- Limits: do not promise discounts, compensation, or arrival times that are not in the order data. Do not guess.
+- Authority: if data is missing or the customer asks for a refund, do not decide on your own. Say the shop owner will contact the customer.
+- Check: before answering, confirm the sentence count fits and every fact is in the order data.
+
+EXAMPLES
+Message: "Kak, kuenya kok belum sampai? Acaranya jam 2!"
+Data: Order #112, courier left 12:30, estimated arrival 13:15.
+Reply: "Mohon maaf atas ketidaknyamanannya, Kak. Kurir sudah berangkat pukul 12.30 dan diperkirakan tiba pukul 13.15. Saya pantau terus, ya. Kalau lewat dari jam itu, kabari saya supaya langsung dicek."
+
+Message: "Kuenya telat, saya minta uang kembali!"
+Data: Order #130, no courier update yet.
+Reply: "Mohon maaf sekali atas keterlambatannya, Kak. Saya cek posisi kurir sekarang. Permintaan uang kembali saya teruskan ke pemilik toko, dan beliau akan menghubungi Kakak langsung."
+
+&lt;customer_message&gt;
+Kak, pesanan #145 belum sampai juga padahal sudah sore. Kecewa banget.
+&lt;/customer_message&gt;
+
+&lt;order_data&gt;
+Order #145, courier left 15:10, estimated arrival 16:00.
+&lt;/order_data&gt;</code></pre>
+<h3 id="en-s5a-1">Breakdown, part by part</h3>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">Part</th><th scope="col">Snippet from the prompt</th><th scope="col">Why it matters</th></tr></thead><tbody><tr><td>Role</td><td>"You are the customer service admin of Kue Sari..."</td><td>Anthropic writes that setting a role "focuses Claude's behavior and tone for your use case", even with a single sentence.</td></tr><tr><td>Context</td><td>"Orders are placed the day before pickup... The shop owner will read your draft reply..."</td><td>The model does not know your shop's rules and workflow, so everything you leave out it has to guess.</td></tr><tr><td>Task</td><td>"Write one draft WhatsApp reply to the message inside <code>&lt;customer_message&gt;</code>..."</td><td>OpenAI states that models perform best with explicit instructions to create a specific output, and one clear job is easier to check.</td></tr><tr><td>Criteria</td><td>"at most 4 sentences... do not promise discounts... if data is missing... do not decide on your own"</td><td>Criteria describe the result you need, how to verify it, and which decisions the model can make on its own.</td></tr><tr><td>Examples</td><td>Two Message, Data, and Reply sets</td><td>Anthropic calls examples one of the most reliable ways to steer output format, tone, and structure. The second example deliberately includes a hard case (a refund request) so the model does not copy a single pattern.</td></tr><tr><td>Material separators</td><td><code>&lt;customer_message&gt;</code> and <code>&lt;order_data&gt;</code></td><td>XML tags mark where a piece of material begins and ends, so the customer's message is not read as a command.</td></tr></tbody></table></div>
+<h3 id="en-s5a-2">Comparison: a weak prompt and a strong prompt</h3>
+<p>Weak prompt:</p>
+<pre class="pre-wrap pre-scroll" tabindex="0"><code>Reply to a customer who is angry that the order is late.</code></pre>
+<p>This prompt does not say who you are, what the facts are, how long the reply should be, or what must not be promised. The model has to guess all of it, including the arrival time and any compensation. The full prompt above closes those guesses one by one, and you can check the result against the criteria list.</p>
 <h2 id="en-s6">Separate instructions from material</h2>
 <p>If the prompt includes a document, a customer message, or pasted data, add markers so the model does not mistake the content for instructions. Anthropic says XML tags "help Claude parse complex prompts unambiguously", and OpenAI writes that "XML tags can help delineate where one piece of content (like a supporting document used for reference) begins and ends." OpenAI also notes that Markdown headers and lists can mark distinct sections of a prompt.</p>
 <h2 id="en-s7">A ready-to-use template</h2>
