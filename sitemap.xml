@@ -112,6 +112,76 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/secure-new-vps-10-minutes-ssh-firewall-updates/id/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/secure-new-vps-10-minutes-ssh-firewall-updates/" />
   </url>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/scaling-from-one-vps-to-multi-service-multi-tenant/id/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/scaling-from-one-vps-to-multi-service-multi-tenant/en/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/scaling-from-one-vps-to-multi-service-multi-tenant/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/scaling-from-one-vps-to-multi-service-multi-tenant/" />
+  </url>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/scaling-from-one-vps-to-multi-service-multi-tenant/en/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/scaling-from-one-vps-to-multi-service-multi-tenant/en/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/scaling-from-one-vps-to-multi-service-multi-tenant/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/scaling-from-one-vps-to-multi-service-multi-tenant/" />
+  </url>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/system-observability-and-ai-agent-evaluation/id/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/system-observability-and-ai-agent-evaluation/en/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/system-observability-and-ai-agent-evaluation/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/system-observability-and-ai-agent-evaluation/" />
+  </url>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/system-observability-and-ai-agent-evaluation/en/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/system-observability-and-ai-agent-evaluation/en/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/system-observability-and-ai-agent-evaluation/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/system-observability-and-ai-agent-evaluation/" />
+  </url>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/resilient-system-design-timeouts-retries-ai-fallbacks/id/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/resilient-system-design-timeouts-retries-ai-fallbacks/en/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/resilient-system-design-timeouts-retries-ai-fallbacks/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/resilient-system-design-timeouts-retries-ai-fallbacks/" />
+  </url>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/resilient-system-design-timeouts-retries-ai-fallbacks/en/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/resilient-system-design-timeouts-retries-ai-fallbacks/en/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/resilient-system-design-timeouts-retries-ai-fallbacks/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/resilient-system-design-timeouts-retries-ai-fallbacks/" />
+  </url>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/task-queues-async-workers-ai-agent-workflows/id/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/task-queues-async-workers-ai-agent-workflows/en/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/task-queues-async-workers-ai-agent-workflows/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/task-queues-async-workers-ai-agent-workflows/" />
+  </url>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/task-queues-async-workers-ai-agent-workflows/en/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/task-queues-async-workers-ai-agent-workflows/en/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/task-queues-async-workers-ai-agent-workflows/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/task-queues-async-workers-ai-agent-workflows/" />
+  </url>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/caching-and-rate-limiting-for-ai-apps/id/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/caching-and-rate-limiting-for-ai-apps/en/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/caching-and-rate-limiting-for-ai-apps/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/caching-and-rate-limiting-for-ai-apps/" />
+  </url>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/caching-and-rate-limiting-for-ai-apps/en/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/caching-and-rate-limiting-for-ai-apps/en/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/caching-and-rate-limiting-for-ai-apps/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/caching-and-rate-limiting-for-ai-apps/" />
+  </url>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/choosing-data-storage-sqlite-postgres-agent-memory/id/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/choosing-data-storage-sqlite-postgres-agent-memory/en/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/choosing-data-storage-sqlite-postgres-agent-memory/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/choosing-data-storage-sqlite-postgres-agent-memory/" />
+  </url>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/choosing-data-storage-sqlite-postgres-agent-memory/en/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/choosing-data-storage-sqlite-postgres-agent-memory/en/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/choosing-data-storage-sqlite-postgres-agent-memory/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/choosing-data-storage-sqlite-postgres-agent-memory/" />
+  </url>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/api-design-data-contracts-idempotency-ai-agents/id/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/api-design-data-contracts-idempotency-ai-agents/en/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/api-design-data-contracts-idempotency-ai-agents/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/api-design-data-contracts-idempotency-ai-agents/" />
+  </url>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/api-design-data-contracts-idempotency-ai-agents/en/</loc><lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/api-design-data-contracts-idempotency-ai-agents/en/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/api-design-data-contracts-idempotency-ai-agents/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/api-design-data-contracts-idempotency-ai-agents/" />
+  </url>
   <url><loc>https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/id/</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/en/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/id/" />

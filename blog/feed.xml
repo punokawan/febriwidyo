@@ -36,6 +36,104 @@
 <description>Kebiasaan aman mengelola API key di proyek AI: simpan di environment variable bukan kode, batasi izin kunci, nyalakan push protection, dan rotasi cepat.</description>
 </item>
 <item>
+<title>Scaling and Multi-Tenant Isolation (EN)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/scaling-from-one-vps-to-multi-service-multi-tenant/en/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/scaling-from-one-vps-to-multi-service-multi-tenant/en/</guid>
+<pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+<description>Plan growth from one VPS to multiple services, check Caddy routing locally, and introduce PostgreSQL tenant policies with explicit authorization boundaries.</description>
+</item>
+<item>
+<title>Skala dan Isolasi Multi-Tenant (ID)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/scaling-from-one-vps-to-multi-service-multi-tenant/id/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/scaling-from-one-vps-to-multi-service-multi-tenant/id/</guid>
+<pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+<description>Rencanakan skala dari satu VPS ke banyak layanan, periksa routing Caddy lokal, dan susun kebijakan tenant PostgreSQL dengan otorisasi jelas.</description>
+</item>
+<item>
+<title>Observability and Evaluation for AI Agents (EN)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/system-observability-and-ai-agent-evaluation/en/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/system-observability-and-ai-agent-evaluation/en/</guid>
+<pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+<description>Connect logs, metrics, traces, and agent evaluations to understand slow requests and catch quality regressions before release.</description>
+</item>
+<item>
+<title>Observability dan Evaluasi untuk Agent AI (ID)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/system-observability-and-ai-agent-evaluation/id/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/system-observability-and-ai-agent-evaluation/id/</guid>
+<pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+<description>Hubungkan log, metrik, trace, dan evaluasi agent untuk memahami permintaan lambat serta menemukan penurunan kualitas sebelum rilis.</description>
+</item>
+<item>
+<title>Resilient AI Design: Timeouts, Retries, and Fallbacks (EN)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/resilient-system-design-timeouts-retries-ai-fallbacks/en/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/resilient-system-design-timeouts-retries-ai-fallbacks/en/</guid>
+<pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+<description>Learn how to design timeouts, jittered retries, retry budgets, circuit breakers, and AI Gateway model fallbacks as of Dec 9, 2026 to stop cascading failures.</description>
+</item>
+<item>
+<title>Desain Tahan Gagal: Timeout, Retry, dan Fallback AI (ID)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/resilient-system-design-timeouts-retries-ai-fallbacks/id/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/resilient-system-design-timeouts-retries-ai-fallbacks/id/</guid>
+<pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+<description>Pelajari cara memasang timeout, retry dengan backoff ber-jitter, circuit breaker, dan model fallback di AI Gateway per 9 Des 2026 agar aplikasi AI tahan gagal.</description>
+</item>
+<item>
+<title>Task Queues and Async Workers for AI Agent Workflows (EN)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/task-queues-async-workers-ai-agent-workflows/en/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/task-queues-async-workers-ai-agent-workflows/en/</guid>
+<pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+<description>Learn HTTP 202 Accepted, PostgreSQL SKIP LOCKED queues, Redis Streams, SSE progress updates, and session-harness-sandbox isolation for long AI agent workflows.</description>
+</item>
+<item>
+<title>Antrean Tugas dan Worker Asinkron untuk Agent AI (ID)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/task-queues-async-workers-ai-agent-workflows/id/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/task-queues-async-workers-ai-agent-workflows/id/</guid>
+<pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+<description>Pelajari pola 202 Accepted, antrean PostgreSQL SKIP LOCKED, Redis Streams, SSE, dan pemisahan session-harness-sandbox agar alur agent AI panjang tetap stabil.</description>
+</item>
+<item>
+<title>Caching and Rate Limiting for AI Apps and Agents (EN)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/caching-and-rate-limiting-for-ai-apps/en/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/caching-and-rate-limiting-for-ai-apps/en/</guid>
+<pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+<description>Learn HTTP caching, Anthropic, Gemini, and OpenAI prompt caching rules as of Dec 9, 2026, plus fixed and sliding rate limits to control AI app costs safely.</description>
+</item>
+<item>
+<title>Caching dan Rate Limiting untuk Aplikasi dan Agent AI (ID)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/caching-and-rate-limiting-for-ai-apps/id/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/caching-and-rate-limiting-for-ai-apps/id/</guid>
+<pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+<description>Pelajari cara kerja HTTP caching, prompt caching Anthropic/Gemini/OpenAI per 9 Des 2026, serta rate limiting fixed dan sliding window agar biaya AI terkendali.</description>
+</item>
+<item>
+<title>Choosing Data Storage: SQLite, Postgres, and Agent Memory (EN)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/choosing-data-storage-sqlite-postgres-agent-memory/en/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/choosing-data-storage-sqlite-postgres-agent-memory/en/</guid>
+<pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+<description>Choose the right data storage on a VPS: when SQLite WAL fits, when to adopt PostgreSQL 19.0 with pgvector, separating object storage, and clean backup patterns.</description>
+</item>
+<item>
+<title>Pilih Penyimpanan Data: SQLite, Postgres, dan Memori Agent (ID)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/choosing-data-storage-sqlite-postgres-agent-memory/id/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/choosing-data-storage-sqlite-postgres-agent-memory/id/</guid>
+<pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+<description>Panduan memilih penyimpanan data di VPS: kapan SQLite WAL cukup, kapan pindah ke PostgreSQL 19.0 dan pgvector, pemisahan object storage, serta strategi backup.</description>
+</item>
+<item>
+<title>API Design, Data Contracts, and Idempotency Around AI Agents (EN)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/api-design-data-contracts-idempotency-ai-agents/en/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/api-design-data-contracts-idempotency-ai-agents/en/</guid>
+<pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+<description>Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key.</description>
+</item>
+<item>
+<title>Desain API, Kontrak Data, dan Idempotency untuk Agent AI (ID)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/api-design-data-contracts-idempotency-ai-agents/id/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/api-design-data-contracts-idempotency-ai-agents/id/</guid>
+<pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+<description>Panduan desain REST API untuk aplikasi dan agent AI: kontrak data JSON Schema ketat, validasi server, kode status HTTP tepat, dan Idempotency-Key anti-ganda.</description>
+</item>
+<item>
 <title>System Design Basics for AI Beginners and Builders (EN)</title>
 <link>https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/en/</link>
 <guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/en/</guid>
