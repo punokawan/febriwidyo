@@ -1,0 +1,34 @@
+<div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script>(function(){
+function u(){return location.href.split('#')[0];}
+document.querySelectorAll('[data-share]').forEach(function(a){
+ a.addEventListener('click',function(e){var k=a.dataset.share,url=encodeURIComponent(u()),t=encodeURIComponent(document.title);
+  if(k==='copy'){e.preventDefault();var s=a.closest('.side-card').querySelector('.share-status');(navigator.clipboard?navigator.clipboard.writeText(u()):Promise.reject()).then(function(){s.textContent=a.dataset.done;},function(){s.textContent=u();});return;}
+  a.href=k==='wa'?'https://wa.me/?text='+t+'%20'+url:k==='li'?'https://www.linkedin.com/sharing/share-offsite/?url='+url:'https://x.com/intent/post?url='+url+'&text='+t;});});
+var mq=window.matchMedia('(max-width: 900px)');function tocMode(){document.querySelectorAll('details.toc').forEach(function(d){d.open=!mq.matches;});}
+tocMode();mq.addEventListener&&mq.addEventListener('change',tocMode);
+document.querySelectorAll('details.toc a').forEach(function(a){a.addEventListener('click',function(){if(mq.matches)a.closest('details').open=false;});});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.id;document.querySelectorAll('.toc a').forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});}});},{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('.prose h2[id]').forEach(function(h){io.observe(h);});}
+var LL={id:{c:'Salin',d:'Tersalin',f:'Gagal menyalin',a:'Salin perintah'},en:{c:'Copy',d:'Copied!',f:'Copy failed',a:'Copy command'}},cnt={};
+function cleanCode(t){return t.replace(/\r/g,'').split('\n').map(function(x){return x.replace(/[ \t ]+$/,'');}).join('\n').replace(/^\n+|\n+$/g,'');}
+function fallback(t){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);return ok;}
+function copyText(t){if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).catch(function(){if(!fallback(t))throw new Error('x');});}return new Promise(function(ok,no){fallback(t)?ok():no(new Error('x'));});}
+document.querySelectorAll('.prose pre').forEach(function(pre){var code=pre.querySelector('code')||pre;var box=pre.closest('[data-language]');var lg=((box&&box.dataset.language)||document.documentElement.lang||'en').slice(0,2)==='id'?'id':'en';var L=LL[lg];cnt[lg]=(cnt[lg]||0)+1;var i=cnt[lg]-1;
+ var w=document.createElement('div');w.className='code-block';pre.parentNode.insertBefore(w,pre);w.appendChild(pre);
+ var b=document.createElement('button');b.type='button';b.className='copy-btn';b.textContent=L.c;b.setAttribute('aria-label',L.a+' '+(i+1));
+ var live=document.createElement('span');live.className='sr-only';live.setAttribute('aria-live','polite');
+ var tm;b.addEventListener('click',function(){copyText(cleanCode(code.textContent)).then(function(){b.textContent=L.d;b.classList.add('done');live.textContent=L.d;},function(){b.textContent=L.f;live.textContent=L.f;}).then(function(){clearTimeout(tm);tm=setTimeout(function(){b.textContent=L.c;b.classList.remove('done');live.textContent='';},2000);});});
+ w.appendChild(b);w.appendChild(live);});
+})();</script>
+</body></html>

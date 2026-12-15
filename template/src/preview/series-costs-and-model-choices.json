@@ -1,0 +1,897 @@
+{
+ "slug": "series-costs-and-model-choices",
+ "kind": "series",
+ "skipRoot": true,
+ "langOrder": [
+  "id",
+  "en"
+ ],
+ "dateModified": "2026-12-13",
+ "mainCls": "sd-page th-u",
+ "editions": {
+  "id": {
+   "head": {
+    "title": "Serial G: Biaya &amp; Pilihan Model | Febrianto Widyoutomo",
+    "desc": "Usulan lama (8 Des 2026) yang belum diputuskan.",
+    "og": "series-covers/biaya-960.webp",
+    "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Serial G: Biaya & Pilihan Model\",\"description\":\"Usulan lama (8 Des 2026) yang belum diputuskan.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-costs-and-model-choices/id/\",\"inLanguage\":\"id\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-13\"}",
+    "T": {
+     "id": "Serial G: Biaya & Pilihan Model | Febrianto Widyoutomo",
+     "en": "Series G: Costs & Model Choices | Febrianto Widyoutomo"
+    },
+    "noCanon": true,
+    "tQuoted": true
+   },
+   "components": [
+    "meta-collection",
+    "preview",
+    "series-hero",
+    {
+     "shell": [
+      "series-cover",
+      "start",
+      "route",
+      "cards-draft",
+      "updated"
+     ]
+    },
+    "sec"
+   ],
+   "pv": {
+    "banner": "line"
+   },
+   "styles": [
+    "@series-style-route.html",
+    "@series-style-pv.html",
+    "@series-style-dr.html",
+    "@series-style-sa.html",
+    "@series-style-fx.html",
+    "@series-style-st.html",
+    "@sv-7b3eac.html",
+    "@sv-e3f4ac.html",
+    "@sv-36003a.html",
+    "@sv-a60644.html",
+    "@sv-e5379c.html",
+    "@sv-f74f62.html"
+   ],
+   "id": {
+    "nav": [
+     "Dampak",
+     "Pengalaman",
+     "Karya",
+     "Blog",
+     "Kontak"
+    ],
+    "crumb": {
+     "home": "Beranda",
+     "series": "Serial G"
+    },
+    "kicker": "// Serial G · 4 bagian · 4 usulan",
+    "h1": {
+     "pre": "Serial G: ",
+     "accent": "Biaya &amp; Pilihan Model."
+    },
+    "sub": "Usulan lama (8 Des 2026) yang belum diputuskan.",
+    "facts": "<span>4 bagian, usulan, menunggu persetujuan</span><span>Pemula ke builder · usulan, belum dijadwalkan</span><span><b>Tanggal terbit:</b> belum dijadwalkan</span>",
+    "cover": "<figure class=\"sd-cover\"><img src=\"../series-covers/biaya-960.webp?v=1\" srcset=\"../series-covers/biaya-640.webp?v=1 640w, ../series-covers/biaya-960.webp?v=1 960w\" sizes=\"(max-width:600px) 92vw, 760px\" width=\"960\" height=\"540\" alt=\"\" fetchpriority=\"high\" decoding=\"async\" /></figure>",
+    "start": {
+     "h": "Mulai dari mana?",
+     "p": "Serial G masih usulan lama (8 Des 2026) yang belum diputuskan, jadi belum ada artikel yang bisa dibaca.",
+     "items": [
+      {
+       "label": "Baru memakai API AI berbayar? Mulai di G1 (usulan)",
+       "note": "Memahami harga token dan memperkirakan biaya."
+      },
+      {
+       "label": "Sudah memakai AI, ingin belanja terkendali? Mulai di G2 (usulan)",
+       "note": "Memantau pemakaian dan mengatur batas belanja."
+      },
+      {
+       "label": "Menimbang cloud API, model lokal, atau gateway? Mulai di G3 (usulan)",
+       "note": "Memilih jalur model, lalu memilih dan mengamankan gateway di G4."
+      }
+     ],
+     "note": "Baca berurutan dari titik mulaimu."
+    },
+    "order": "Urutan baca",
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Jalur utama",
+      "h": "Pahami dan kendalikan biaya",
+      "p": "Mulai dari G1, lalu G2.",
+      "n": 2,
+      "nodes": [
+       {
+        "st": "is-soon is-prop",
+        "code": "G1",
+        "title": "Pahami Harga Token AI dan Perkirakan…",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "G2",
+        "title": "Pantau Pemakaian AI dan Atur Batas Belanja",
+        "state": "Usulan"
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Lanjutan · setelah G2",
+      "h": "Pilih jalur model",
+      "p": "Cloud API atau model lokal, lalu gateway AI.",
+      "n": 2,
+      "nodes": [
+       {
+        "st": "is-soon is-prop",
+        "code": "G3",
+        "title": "Pilih Cloud API atau Model Lokal",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "G4",
+        "title": "Pilih dan Amankan Gateway AI",
+        "state": "Usulan"
+       }
+      ],
+      "fork": "Lanjutan, berurutan"
+     }
+    ],
+    "list": "Daftar artikel",
+    "cards": [
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/biaya1-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 1 dari 4, Serial G · Biaya &amp; Pilihan Model",
+       "text": "Serial G · 1/4"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Pahami Harga Token AI dan Perkirakan Biayanya",
+      "out": "Setelah membaca, kamu bisa memperkirakan biaya AI berdasarkan harga token.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "date": "Perkiraan terbit: Belum dijadwalkan"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/biaya2-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 2 dari 4, Serial G · Biaya &amp; Pilihan Model",
+       "text": "Serial G · 2/4"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Pantau Pemakaian AI dan Atur Batas Belanja",
+      "out": "Setelah membaca, kamu bisa mengatur batas belanja berdasarkan pemakaian AI.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "date": "Perkiraan terbit: Belum dijadwalkan"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/biaya3-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 3 dari 4, Serial G · Biaya &amp; Pilihan Model",
+       "text": "Serial G · 3/4"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Pilih Cloud API atau Model Lokal",
+      "out": "Setelah membaca, kamu bisa memilih antara cloud API dan model lokal.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Tingkat: Menengah",
+       "label": "Menengah"
+      },
+      "date": "Perkiraan terbit: Belum dijadwalkan"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/biaya4-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 4 dari 4, Serial G · Biaya &amp; Pilihan Model",
+       "text": "Serial G · 4/4"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Pilih dan Amankan Gateway AI",
+      "out": "Setelah membaca, kamu bisa memilih gateway AI dan mengatur keamanannya.",
+      "lvl": {
+       "cls": "lv-3",
+       "title": "Tingkat: Lanjut",
+       "label": "Lanjut"
+      },
+      "date": "Perkiraan terbit: Belum dijadwalkan"
+     }
+    ],
+    "date": "13 Des 2026"
+   },
+   "en": {
+    "nav": [
+     "Impact",
+     "Experience",
+     "Work",
+     "Blog",
+     "Contact"
+    ],
+    "crumb": {
+     "home": "Home",
+     "series": "Series G"
+    },
+    "kicker": "// Series G · 4 parts · 4 proposals",
+    "h1": {
+     "pre": "Series G: ",
+     "accent": "Costs &amp; Model Choices."
+    },
+    "sub": "An older proposal (8 Dec 2026) not yet decided.",
+    "facts": "<span>4 parts, proposal, awaiting approval</span><span>Beginner to builder · proposal, not scheduled</span><span><b>Publish date:</b> not scheduled yet</span>",
+    "cover": "<figure class=\"sd-cover\"><img src=\"../series-covers/biaya-960.webp?v=1\" srcset=\"../series-covers/biaya-640.webp?v=1 640w, ../series-covers/biaya-960.webp?v=1 960w\" sizes=\"(max-width:600px) 92vw, 760px\" width=\"960\" height=\"540\" alt=\"\" fetchpriority=\"high\" decoding=\"async\" /></figure>",
+    "start": {
+     "h": "Where to start?",
+     "p": "Series G is an older proposal (8 Dec 2026) not yet decided, so there are no articles to read yet.",
+     "items": [
+      {
+       "label": "New to paid AI APIs? Start at G1 (proposal)",
+       "note": "Understand token pricing and estimate your costs."
+      },
+      {
+       "label": "Already using AI and want spending under control? Start at G2 (proposal)",
+       "note": "Track usage and set spending caps."
+      },
+      {
+       "label": "Weighing a cloud API, a local model, or a gateway? Start at G3 (proposal)",
+       "note": "Choose a model route, then choose and secure a gateway in G4."
+      }
+     ],
+     "note": "Read in order from your starting point."
+    },
+    "order": "Reading order",
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Main track",
+      "h": "Understand and control costs",
+      "p": "Start with G1, then G2.",
+      "n": 2,
+      "nodes": [
+       {
+        "st": "is-soon is-prop",
+        "code": "G1",
+        "title": "Understand AI Token Pricing and…",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "G2",
+        "title": "Track AI Usage and Set Spending Caps",
+        "state": "Proposal"
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Next · after G2",
+      "h": "Choose a model route",
+      "p": "A cloud API or a local model, then an AI gateway.",
+      "n": 2,
+      "nodes": [
+       {
+        "st": "is-soon is-prop",
+        "code": "G3",
+        "title": "Choose Between a Cloud API and a Local…",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "G4",
+        "title": "Choose and Secure an AI Gateway",
+        "state": "Proposal"
+       }
+      ],
+      "fork": "Next, in order"
+     }
+    ],
+    "list": "Article list",
+    "cards": [
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/biaya1-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 1 of 4, Series G · Costs &amp; Model Choices",
+       "text": "Series G · 1/4"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Understand AI Token Pricing and Estimate Your Costs",
+      "out": "After reading, you can estimate AI costs from token pricing.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "date": "Est. publish: Not scheduled yet"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/biaya2-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 2 of 4, Series G · Costs &amp; Model Choices",
+       "text": "Series G · 2/4"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Track AI Usage and Set Spending Caps",
+      "out": "After reading, you can set spending caps based on AI usage.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "date": "Est. publish: Not scheduled yet"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/biaya3-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 3 of 4, Series G · Costs &amp; Model Choices",
+       "text": "Series G · 3/4"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Choose Between a Cloud API and a Local Model",
+      "out": "After reading, you can choose between a cloud API and a local model.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Level: Intermediate",
+       "label": "Intermediate"
+      },
+      "date": "Est. publish: Not scheduled yet"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/biaya4-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 4 of 4, Series G · Costs &amp; Model Choices",
+       "text": "Series G · 4/4"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Choose and Secure an AI Gateway",
+      "out": "After reading, you can choose an AI gateway and configure its security.",
+      "lvl": {
+       "cls": "lv-3",
+       "title": "Level: Advanced",
+       "label": "Advanced"
+      },
+      "date": "Est. publish: Not scheduled yet"
+     }
+    ],
+    "date": "Dec 13, 2026"
+   }
+  },
+  "en": {
+   "head": {
+    "title": "Series G: Costs &amp; Model Choices | Febrianto Widyoutomo",
+    "desc": "An older proposal (8 Dec 2026) not yet decided.",
+    "og": "series-covers/biaya-960.webp",
+    "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Series G: Costs & Model Choices\",\"description\":\"An older proposal (8 Dec 2026) not yet decided.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-costs-and-model-choices/en/\",\"inLanguage\":\"en\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-13\"}",
+    "T": {
+     "id": "Serial G: Biaya & Pilihan Model | Febrianto Widyoutomo",
+     "en": "Series G: Costs & Model Choices | Febrianto Widyoutomo"
+    },
+    "noCanon": true,
+    "tQuoted": true
+   },
+   "components": [
+    "meta-collection",
+    "preview",
+    "series-hero",
+    {
+     "shell": [
+      "series-cover",
+      "start",
+      "route",
+      "cards-draft",
+      "updated"
+     ]
+    },
+    "sec"
+   ],
+   "pv": {
+    "banner": "line"
+   },
+   "styles": [
+    "@series-style-route.html",
+    "@series-style-pv.html",
+    "@series-style-dr.html",
+    "@series-style-sa.html",
+    "@series-style-fx.html",
+    "@series-style-st.html",
+    "@sv-7b3eac.html",
+    "@sv-e3f4ac.html",
+    "@sv-36003a.html",
+    "@sv-a60644.html",
+    "@sv-e5379c.html",
+    "@sv-f74f62.html"
+   ],
+   "id": {
+    "nav": [
+     "Dampak",
+     "Pengalaman",
+     "Karya",
+     "Blog",
+     "Kontak"
+    ],
+    "crumb": {
+     "home": "Beranda",
+     "series": "Serial G"
+    },
+    "kicker": "// Serial G · 4 bagian · 4 usulan",
+    "h1": {
+     "pre": "Serial G: ",
+     "accent": "Biaya &amp; Pilihan Model."
+    },
+    "sub": "Usulan lama (8 Des 2026) yang belum diputuskan.",
+    "facts": "<span>4 bagian, usulan, menunggu persetujuan</span><span>Pemula ke builder · usulan, belum dijadwalkan</span><span><b>Tanggal terbit:</b> belum dijadwalkan</span>",
+    "cover": "<figure class=\"sd-cover\"><img src=\"../series-covers/biaya-960.webp?v=1\" srcset=\"../series-covers/biaya-640.webp?v=1 640w, ../series-covers/biaya-960.webp?v=1 960w\" sizes=\"(max-width:600px) 92vw, 760px\" width=\"960\" height=\"540\" alt=\"\" fetchpriority=\"high\" decoding=\"async\" /></figure>",
+    "start": {
+     "h": "Mulai dari mana?",
+     "p": "Serial G masih usulan lama (8 Des 2026) yang belum diputuskan, jadi belum ada artikel yang bisa dibaca.",
+     "items": [
+      {
+       "label": "Baru memakai API AI berbayar? Mulai di G1 (usulan)",
+       "note": "Memahami harga token dan memperkirakan biaya."
+      },
+      {
+       "label": "Sudah memakai AI, ingin belanja terkendali? Mulai di G2 (usulan)",
+       "note": "Memantau pemakaian dan mengatur batas belanja."
+      },
+      {
+       "label": "Menimbang cloud API, model lokal, atau gateway? Mulai di G3 (usulan)",
+       "note": "Memilih jalur model, lalu memilih dan mengamankan gateway di G4."
+      }
+     ],
+     "note": "Baca berurutan dari titik mulaimu."
+    },
+    "order": "Urutan baca",
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Jalur utama",
+      "h": "Pahami dan kendalikan biaya",
+      "p": "Mulai dari G1, lalu G2.",
+      "n": 2,
+      "nodes": [
+       {
+        "st": "is-soon is-prop",
+        "code": "G1",
+        "title": "Pahami Harga Token AI dan Perkirakan…",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "G2",
+        "title": "Pantau Pemakaian AI dan Atur Batas Belanja",
+        "state": "Usulan"
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Lanjutan · setelah G2",
+      "h": "Pilih jalur model",
+      "p": "Cloud API atau model lokal, lalu gateway AI.",
+      "n": 2,
+      "nodes": [
+       {
+        "st": "is-soon is-prop",
+        "code": "G3",
+        "title": "Pilih Cloud API atau Model Lokal",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "G4",
+        "title": "Pilih dan Amankan Gateway AI",
+        "state": "Usulan"
+       }
+      ],
+      "fork": "Lanjutan, berurutan"
+     }
+    ],
+    "list": "Daftar artikel",
+    "cards": [
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/biaya1-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 1 dari 4, Serial G · Biaya &amp; Pilihan Model",
+       "text": "Serial G · 1/4"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Pahami Harga Token AI dan Perkirakan Biayanya",
+      "out": "Setelah membaca, kamu bisa memperkirakan biaya AI berdasarkan harga token.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "date": "Perkiraan terbit: Belum dijadwalkan"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/biaya2-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 2 dari 4, Serial G · Biaya &amp; Pilihan Model",
+       "text": "Serial G · 2/4"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Pantau Pemakaian AI dan Atur Batas Belanja",
+      "out": "Setelah membaca, kamu bisa mengatur batas belanja berdasarkan pemakaian AI.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "date": "Perkiraan terbit: Belum dijadwalkan"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/biaya3-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 3 dari 4, Serial G · Biaya &amp; Pilihan Model",
+       "text": "Serial G · 3/4"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Pilih Cloud API atau Model Lokal",
+      "out": "Setelah membaca, kamu bisa memilih antara cloud API dan model lokal.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Tingkat: Menengah",
+       "label": "Menengah"
+      },
+      "date": "Perkiraan terbit: Belum dijadwalkan"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/biaya4-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 4 dari 4, Serial G · Biaya &amp; Pilihan Model",
+       "text": "Serial G · 4/4"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Pilih dan Amankan Gateway AI",
+      "out": "Setelah membaca, kamu bisa memilih gateway AI dan mengatur keamanannya.",
+      "lvl": {
+       "cls": "lv-3",
+       "title": "Tingkat: Lanjut",
+       "label": "Lanjut"
+      },
+      "date": "Perkiraan terbit: Belum dijadwalkan"
+     }
+    ],
+    "date": "13 Des 2026"
+   },
+   "en": {
+    "nav": [
+     "Impact",
+     "Experience",
+     "Work",
+     "Blog",
+     "Contact"
+    ],
+    "crumb": {
+     "home": "Home",
+     "series": "Series G"
+    },
+    "kicker": "// Series G · 4 parts · 4 proposals",
+    "h1": {
+     "pre": "Series G: ",
+     "accent": "Costs &amp; Model Choices."
+    },
+    "sub": "An older proposal (8 Dec 2026) not yet decided.",
+    "facts": "<span>4 parts, proposal, awaiting approval</span><span>Beginner to builder · proposal, not scheduled</span><span><b>Publish date:</b> not scheduled yet</span>",
+    "cover": "<figure class=\"sd-cover\"><img src=\"../series-covers/biaya-960.webp?v=1\" srcset=\"../series-covers/biaya-640.webp?v=1 640w, ../series-covers/biaya-960.webp?v=1 960w\" sizes=\"(max-width:600px) 92vw, 760px\" width=\"960\" height=\"540\" alt=\"\" fetchpriority=\"high\" decoding=\"async\" /></figure>",
+    "start": {
+     "h": "Where to start?",
+     "p": "Series G is an older proposal (8 Dec 2026) not yet decided, so there are no articles to read yet.",
+     "items": [
+      {
+       "label": "New to paid AI APIs? Start at G1 (proposal)",
+       "note": "Understand token pricing and estimate your costs."
+      },
+      {
+       "label": "Already using AI and want spending under control? Start at G2 (proposal)",
+       "note": "Track usage and set spending caps."
+      },
+      {
+       "label": "Weighing a cloud API, a local model, or a gateway? Start at G3 (proposal)",
+       "note": "Choose a model route, then choose and secure a gateway in G4."
+      }
+     ],
+     "note": "Read in order from your starting point."
+    },
+    "order": "Reading order",
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Main track",
+      "h": "Understand and control costs",
+      "p": "Start with G1, then G2.",
+      "n": 2,
+      "nodes": [
+       {
+        "st": "is-soon is-prop",
+        "code": "G1",
+        "title": "Understand AI Token Pricing and…",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "G2",
+        "title": "Track AI Usage and Set Spending Caps",
+        "state": "Proposal"
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Next · after G2",
+      "h": "Choose a model route",
+      "p": "A cloud API or a local model, then an AI gateway.",
+      "n": 2,
+      "nodes": [
+       {
+        "st": "is-soon is-prop",
+        "code": "G3",
+        "title": "Choose Between a Cloud API and a Local…",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "G4",
+        "title": "Choose and Secure an AI Gateway",
+        "state": "Proposal"
+       }
+      ],
+      "fork": "Next, in order"
+     }
+    ],
+    "list": "Article list",
+    "cards": [
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/biaya1-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 1 of 4, Series G · Costs &amp; Model Choices",
+       "text": "Series G · 1/4"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Understand AI Token Pricing and Estimate Your Costs",
+      "out": "After reading, you can estimate AI costs from token pricing.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "date": "Est. publish: Not scheduled yet"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/biaya2-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 2 of 4, Series G · Costs &amp; Model Choices",
+       "text": "Series G · 2/4"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Track AI Usage and Set Spending Caps",
+      "out": "After reading, you can set spending caps based on AI usage.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "date": "Est. publish: Not scheduled yet"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/biaya3-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 3 of 4, Series G · Costs &amp; Model Choices",
+       "text": "Series G · 3/4"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Choose Between a Cloud API and a Local Model",
+      "out": "After reading, you can choose between a cloud API and a local model.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Level: Intermediate",
+       "label": "Intermediate"
+      },
+      "date": "Est. publish: Not scheduled yet"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/biaya4-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 4 of 4, Series G · Costs &amp; Model Choices",
+       "text": "Series G · 4/4"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Choose and Secure an AI Gateway",
+      "out": "After reading, you can choose an AI gateway and configure its security.",
+      "lvl": {
+       "cls": "lv-3",
+       "title": "Level: Advanced",
+       "label": "Advanced"
+      },
+      "date": "Est. publish: Not scheduled yet"
+     }
+    ],
+    "date": "Dec 13, 2026"
+   }
+  }
+ }
+}

@@ -141,4 +141,12 @@ Artikel pratinjau yang lebih tua punya bentuk berbeda dari live. Perbedaannya di
 
 Opsi ini mencatat drift apa adanya. Penyeragaman dilakukan di paket terpisah.
 
-Status: 20 artikel pratinjau yang juga live dan 19 artikel pratinjau lain (keluarga b) sudah lewat template. Halaman serial draf, artikel stub, `review-konten`, dan `series-roadmap` belum.
+### Serial draf (keluarga c)
+
+11 serial draf (`series-*` yang hanya ada di pratinjau) memakai jenis `series` dengan opsi: `skipRoot: true` (hanya id/ dan en/), `mainCls` (kelas `<main>`), `facts` (baris fakta di hero), komponen `series-cover`, `start`, `route` (tiap jalur boleh punya `fork`), `cards-draft` (kartu Draf atau Usulan), `head.noCanon`, `head.tQuoted` (kunci skrip bahasa bertanda kutip), dan `pv.banner: "line"`. Data diisi dengan `tools/extract-series-preview.js <repo> <slug...>` (sekali pakai), ditulis ke `src/preview/<slug>.json`.
+
+### Artikel stub (keluarga c)
+
+8 artikel stub (satu bahasa per berkas, tanpa halaman root) memakai jenis `stub` (`src/templates/stub.js`, data `src/preview/<slug>.json` dengan `kind: "stub"`). Per bahasa data memuat judul, deskripsi, kicker, tanggal, hero, daftar isi, pager, kartu seri, dan FAQ (satu sumber: FAQ yang tampil dan FAQ JSON-LD). Isi artikel ada di `src/preview/<slug>/<bahasa>.body.html` dengan penanda `{{faq}}`. Bagian yang tetap ada di `src/partials/stub-*.html`. Alat sekali pakai: `tools/extract-stub.js <repo> <slug...>`.
+
+Status: 20 artikel pratinjau yang juga live, 19 artikel pratinjau lain (keluarga b), 11 serial draf dan 8 artikel stub sudah lewat template. Belum: pratinjau Serial A dan D (salinan lama dari halaman live dengan banyak beda struktur), `review-konten`, `series-roadmap` (halaman daftar yang ditulis tangan).

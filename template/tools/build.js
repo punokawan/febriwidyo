@@ -3,6 +3,7 @@
 // node tools/build.js --preview  -> out/preview/blog/<slug>/... (artikel di src/preview/; kartu dan pager tetap memakai data live bila artikel tujuan tidak ada di preview)
 const fs = require('fs'); const path = require('path');
 const { renderPage } = require('../src/templates/page');
+const { renderStub } = require('../src/templates/stub');
 const PV = process.argv.includes('--preview');
 const SRC = path.join(__dirname, '..', 'src'), OUT = path.join(__dirname, '..', 'out');
 const rd = (...p) => fs.readFileSync(path.join(SRC, ...p), 'utf8');
@@ -17,7 +18,7 @@ function loadArticles(dir) {
   if (!fs.existsSync(path.join(SRC, dir))) return out;
   for (const f of fs.readdirSync(path.join(SRC, dir)).filter((x) => x.endsWith('.json') && x !== 'series.json')) {
     const a = JSON.parse(rd(dir, f)); a.kind = a.kind || 'article';
-    for (const ed of Object.values(a.editions)) {
+    for (const ed of Object.values(a.editions || {})) {
       for (const l of ['en', 'id']) if (ed[l] && typeof ed[l].body === 'string' && ed[l].body.endsWith('.html')) ed[l].body = rd(dir, ed[l].body);
       if (ed.idBody) for (const l of Object.keys(ed.idBody)) ed.idBody[l] = rd(dir, ed.idBody[l]);
     }
@@ -38,6 +39,7 @@ const write = (p, s) => { fs.mkdirSync(path.dirname(path.join(OUT, p)), { recurs
 const todo = PV ? Object.values(pv) : Object.values(pages);
 let n = 0;
 for (const p of todo) {
-  for (const [ed, sub] of [['root', ''], ['id', 'id/'], ['en', 'en/']]) { write((PV ? 'preview/' : '') + 'blog/' + p.slug + '/' + sub + 'index.html', renderPage(p, ed, global)); n++; }
+  if (p.kind === 'stub') { for (const l of ['id', 'en']) { write('preview/blog/' + p.slug + '/' + l + '/index.html', renderStub(p, l)); n++; } continue; }
+  for (const [ed, sub] of [['root', ''], ['id', 'id/'], ['en', 'en/']]) { if (ed === 'root' && p.skipRoot) continue; write((PV ? 'preview/' : '') + 'blog/' + p.slug + '/' + sub + 'index.html', renderPage(p, ed, global)); n++; }
 }
 console.log('selesai: ' + n + ' halaman' + (PV ? ' (preview)' : ' (' + Object.values(pages).filter((p) => p.kind === 'article').length + ' artikel, ' + Object.values(pages).filter((p) => p.kind === 'series').length + ' serial)'));

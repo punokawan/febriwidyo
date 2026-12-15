@@ -1,0 +1,27 @@
+    <div class="quick"><h2>Quick summary</h2><p>Use a workflow when the sequence can be defined in advance. Consider an agent when the model must choose steps based on what it discovers. Start with the simplest design, limit iterations, cost, and tools, and record why execution stopped. When a limit is reached, inspect completed actions before retrying the same work.</p></div>
+<h2 id="en-s1">Choose control to match the problem</h2>
+<p>Anthropic's <a href="https://www.anthropic.com/engineering/building-effective-agents" rel="noopener">Building effective agents</a>, published December 19, 2024 and checked December 13, 2026, distinguishes workflows with predefined code paths from agents that direct their own process and tool use. Its underlying principle is to find the simplest solution that meets the need.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">Example situation</th><th scope="col">Author's starting design</th></tr></thead><tbody><tr><td>Validate a form and send it to a known queue</td><td>Fixed workflow</td></tr><tr><td>Classify a message and select a predefined route</td><td>Workflow with one model step</td></tr><tr><td>Investigate findings that determine subsequent steps</td><td>Consider an agent with limits</td></tr></tbody></table></div>
+<p>Using a model for one step does not require making the whole process an agent. Ask whether the sequence can be written now, which decisions remain unknown, and what happens if the wrong tool is chosen.</p>
+<h2 id="en-s2">Set three limits</h2>
+<ol><li>Steps: define how many turns one task may use.</li><li>Cost: record usage and set application stopping rules.</li><li>Tools: expose only required capabilities, especially for actions that change data.</li></ol>
+<p>The <a href="https://code.claude.com/docs/en/agent-sdk/python" rel="noopener">Claude Agent SDK Python reference</a>, checked December 13, 2026, provides <code>max_turns</code>, <code>max_budget_usd</code>, and <code>disallowed_tools</code>. The budget option is a client-side estimate and can be exceeded, rather than guaranteeing an absolute billing ceiling.</p>
+<p>In that SDK, <code>allowed_tools</code> concerns automatic approval rather than restricting the complete capability set. Do not rely on it as the only access boundary.</p>
+<h2 id="en-s3">Stop with an explicit status</h2>
+<p>The <a href="https://openai.github.io/openai-agents-python/running_agents/" rel="noopener">OpenAI Agents SDK running guide</a>, checked December 13, 2026, defines a turn as one LLM call and documents <code>MaxTurnsExceeded</code> when <code>max_turns</code> is exceeded. Settings differ between SDKs, so do not transfer numbers or assumptions from another framework.</p>
+<p>As an application design choice, distinguish completed, limit reached, human decision needed, and failed. Stopping without status leaves users unsure whether to repeat the task.</p>
+<p>Actions before the limit may already have taken effect. Inspect existing results before retrying, especially when a tool sends something or modifies data.</p>
+<h2 id="en-s4">How to check</h2>
+<p>Try tasks that succeed, lack necessary information, and encounter tool failures. Record turns, usage, tools, outcomes, and stopping reasons. Verify that an unfinishable task actually stops.</p>
+<p>If the agent repeatedly takes the same path, consider moving that path into a workflow. If it loops without new information, fix stopping criteria before increasing its turn allowance.</p>
+<h2 id="en-faq">Frequently asked questions</h2>
+{{faq}}<h2 id="en-s5">GEO summary</h2>
+<p>Workflows define execution paths; agents choose steps during execution. Use the simplest design that meets the task, with iteration, cost, and tool limits. SDK limits do not undo earlier actions, so explicit status and inspection before retries remain necessary.</p>
+<h2 id="en-s6">Related articles</h2>
+<p>Part 1: <a href="../../safe-controlled-vibe-coding/en/">Safe and Controlled Vibe Coding: Spec-Driven Workflows, Git Checkpoints, Automated Tests, and Secret Protection</a>.</p>
+<p>Part 2: <a href="../../low-cost-rag-on-a-small-vps/en/">Low-Cost RAG on a Small VPS</a>.</p>
+<p>Part 4: <a href="../../practical-mcp-with-least-privilege/en/">Practical MCP with Least Privilege</a>.</p>
+<p>Part 5: <a href="../../agent-memory-and-light-observability/en/">Agent Memory and Light Observability</a>.</p>
+<h2 id="en-s7">Sources</h2>
+<p>Sources checked December 13, 2026.</p>
+<ul><li><a href="https://www.anthropic.com/engineering/building-effective-agents" rel="noopener">Anthropic: Building effective agents</a></li><li><a href="https://code.claude.com/docs/en/agent-sdk/python" rel="noopener">Claude Agent SDK Python</a></li><li><a href="https://openai.github.io/openai-agents-python/running_agents/" rel="noopener">OpenAI Agents SDK: running agents</a></li></ul>

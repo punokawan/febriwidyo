@@ -1,0 +1,130 @@
+{
+ "slug": "practical-mcp-with-least-privilege",
+ "kind": "stub",
+ "langs": {
+  "en": {
+   "title": "Practical MCP with Least Privilege",
+   "desc": "Inspect MCP server capabilities before installation. Start with narrow scopes, protect tokens, and constrain local servers in an appropriate environment.",
+   "mid": "1b8ef8",
+   "comment": "Draf pratinjau 2026-12-13. Alamat canonical memakai pola root; slug final menunggu redaksi. Halaman ini noindex.",
+   "dateModified": "2026-12-13",
+   "series": "Low-Cost, Controlled AI Apps & Agents",
+   "crumb": [
+    "Home",
+    "Blog",
+    "Practical MCP with Least Privilege"
+   ],
+   "faqLd": [
+    {
+     "q": "Is an MCP server from the internet automatically safe?",
+     "a": "No. A server can expose tools that perform real actions, so inspect its origin, command, data access, and permissions before installation. Start with sample data and restricted access. Do not infer safety solely from tool descriptions or publisher names; check the capabilities actually available through the application host."
+    },
+    {
+     "q": "What is token passthrough?",
+     "a": "Token passthrough involves forwarding a token that was not issued for the receiving server as part of an integration. MCP security guidance prohibits this pattern. Match the credential's recipient, purpose, and scope before granting access. Do not substitute another service's token when the server's authorization setup is incomplete."
+    },
+    {
+     "q": "How can I restrict a local MCP server?",
+     "a": "Inspect the complete command, then run the server in an environment with access boundaries appropriate to its task. Use a sandbox and restrict reachable data locations. The stdio transport does not replace process restrictions. Test one permitted operation and one denied operation before connecting important documents or enabling write capabilities."
+    }
+   ],
+   "banner": "<div class=\"pv-banner is-draft\" role=\"note\"><span lang=\"id\">DRAF · Pratinjau, belum tayang</span><span aria-hidden=\"true\"> · </span><span lang=\"en\">DRAFT · Preview, not live</span></div>\n",
+   "crumbSeries": "Low-Cost, Controlled AI Apps &amp; Agents",
+   "kicker": "Series I · Low-Cost, Controlled AI Apps &amp; Agents · I4",
+   "badge": "Draft · Preview",
+   "h1": "Practical MCP with Least Privilege",
+   "lead": "Inspect MCP server capabilities before installation. Start with narrow scopes, protect tokens, and constrain local servers in an appropriate environment.",
+   "dt": "2026-12-13",
+   "dateText": "Draft Dec 13, 2026",
+   "read": "3 min read",
+   "heroSrc": "../../proposal-img/aplikasi4-hero.webp?v=1",
+   "heroAlt": "A small robot beside a green connector hub linked to a database, a folder and a calendar through small padlocks, with only one opened by a gold key.",
+   "tocTitle": "On this page",
+   "toc": "<li><a href=\"#en-s1\">Focus on decisions before installation</a></li><li><a href=\"#en-s2\">A checklist for one server</a></li><li><a href=\"#en-s3\">Preserve credential boundaries</a></li><li><a href=\"#en-s4\">Constrain local servers</a></li><li><a href=\"#en-s5\">How to check</a></li><li><a href=\"#en-faq\">Frequently asked questions</a></li><li><a href=\"#en-s6\">GEO summary</a></li><li><a href=\"#en-s7\">Related articles</a></li><li><a href=\"#en-s8\">Sources</a></li>",
+   "faq": [
+    {
+     "q": "Is an MCP server from the internet automatically safe?",
+     "a": "No. A server can expose tools that perform real actions, so inspect its origin, command, data access, and permissions before installation. Start with sample data and restricted access. Do not infer safety solely from tool descriptions or publisher names; check the capabilities actually available through the application host."
+    },
+    {
+     "q": "What is token passthrough?",
+     "a": "Token passthrough involves forwarding a token that was not issued for the receiving server as part of an integration. MCP security guidance prohibits this pattern. Match the credential's recipient, purpose, and scope before granting access. Do not substitute another service's token when the server's authorization setup is incomplete."
+    },
+    {
+     "q": "How can I restrict a local MCP server?",
+     "a": "Inspect the complete command, then run the server in an environment with access boundaries appropriate to its task. Use a sandbox and restrict reachable data locations. The stdio transport does not replace process restrictions. Test one permitted operation and one denied operation before connecting important documents or enabling write capabilities."
+    }
+   ],
+   "body": "en.body.html",
+   "pager": "<nav class=\"series-pager\" aria-label=\"Series I navigation\"><a class=\"sp-prev\" href=\"../../deterministic-workflows-vs-ai-agents/en/\" rel=\"prev\"><span class=\"sp-dir\">← Previous · I3</span><span class=\"sp-title\">Deterministic Workflows vs AI Agents: When You Actually Need an Agent and How to Stop Token-Burning Loops</span></a><a class=\"sp-next\" href=\"../../agent-memory-and-light-observability/en/\" rel=\"next\"><span class=\"sp-dir\">Next · I5 →</span><span class=\"sp-title\">Agent Memory and Light Observability</span></a></nav><p class=\"sp-meta\">Series I · Part 4 of 5 · <a href=\"../../series-low-cost-controlled-ai-apps-and-agents/en/\">See the whole series&nbsp;→</a></p>",
+   "cta": "<p class=\"kicker\">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and FAQ on this page.</p><a class=\"btn btn-lime btn-block\" href=\"#en-faq\">Open the FAQ</a>",
+   "sideLine": "Series I, part 4 of 5.",
+   "sideKick": "Series",
+   "seriesSlug": "series-low-cost-controlled-ai-apps-and-agents",
+   "moreSeries": "See the whole series",
+   "moreAll": "See all articles"
+  },
+  "id": {
+   "title": "MCP Praktis dengan Izin Minimal",
+   "desc": "Periksa kemampuan server MCP sebelum memasang. Mulai dari scope sempit, lindungi token, dan batasi server lokal dengan lingkungan yang sesuai.",
+   "mid": "1b8ef8",
+   "comment": "Draf pratinjau 2026-12-13. Alamat canonical memakai pola root; slug final menunggu redaksi. Halaman ini noindex.",
+   "dateModified": "2026-12-13",
+   "series": "Aplikasi & Agen AI Hemat dan Terkendali",
+   "crumb": [
+    "Beranda",
+    "Blog",
+    "MCP Praktis dengan Izin Minimal"
+   ],
+   "faqLd": [
+    {
+     "q": "Apakah server MCP dari internet otomatis aman?",
+     "a": "Tidak. Server dapat menyediakan alat yang menjalankan tindakan nyata, sehingga asal, perintah, akses data, dan izin perlu diperiksa sebelum dipasang. Mulailah dengan data contoh serta akses terbatas. Jangan menyimpulkan aman hanya dari deskripsi alat atau nama penerbit; periksa kemampuan yang benar-benar tersedia melalui host aplikasi."
+    },
+    {
+     "q": "Apa itu token passthrough?",
+     "a": "Token passthrough berarti meneruskan token yang tidak diterbitkan untuk server penerima sebagai bagian dari integrasi. Panduan keamanan MCP melarang pola ini. Cocokkan penerima, tujuan, dan cakupan kredensial sebelum memberi akses. Jangan memakai token layanan lain sebagai jalan pintas ketika pengaturan otorisasi server belum sesuai."
+    },
+    {
+     "q": "Bagaimana membatasi server MCP lokal?",
+     "a": "Periksa perintah penuh, lalu jalankan server dalam lingkungan dengan batas akses yang sesuai kebutuhan tugas. Gunakan sandbox dan batasi lokasi data yang dapat dijangkau. Transport stdio saja bukan pengganti pembatasan proses. Uji satu operasi yang diizinkan dan satu yang ditolak sebelum menghubungkan dokumen penting atau kemampuan menulis."
+    }
+   ],
+   "banner": "<div class=\"pv-banner is-draft\" role=\"note\"><span lang=\"id\">DRAF · Pratinjau, belum tayang</span><span aria-hidden=\"true\"> · </span><span lang=\"en\">DRAFT · Preview, not live</span></div>\n",
+   "crumbSeries": "Aplikasi &amp; Agen AI Hemat dan Terkendali",
+   "kicker": "Serial I · Aplikasi &amp; Agen AI Hemat dan Terkendali · I4",
+   "badge": "Draf · Pratinjau",
+   "h1": "MCP Praktis dengan Izin Minimal",
+   "lead": "Periksa kemampuan server MCP sebelum memasang. Mulai dari scope sempit, lindungi token, dan batasi server lokal dengan lingkungan yang sesuai.",
+   "dt": "2026-12-13",
+   "dateText": "Draf 13 Des 2026",
+   "read": "3 menit baca",
+   "heroSrc": "../../proposal-img/aplikasi4-hero.webp?v=1",
+   "heroAlt": "Robot kecil di samping hub penghubung hijau yang tersambung ke basis data, map, dan kalender lewat gembok kecil, hanya satu yang terbuka dengan kunci emas.",
+   "tocTitle": "Di halaman ini",
+   "toc": "<li><a href=\"#id-s1\">Fokus pada keputusan sebelum memasang</a></li><li><a href=\"#id-s2\">Daftar periksa satu server</a></li><li><a href=\"#id-s3\">Jaga batas kredensial</a></li><li><a href=\"#id-s4\">Batasi server lokal</a></li><li><a href=\"#id-s5\">Cara memeriksa</a></li><li><a href=\"#id-faq\">Tanya jawab</a></li><li><a href=\"#id-s6\">Ringkasan GEO</a></li><li><a href=\"#id-s7\">Artikel terkait</a></li><li><a href=\"#id-s8\">Daftar sumber</a></li>",
+   "faq": [
+    {
+     "q": "Apakah server MCP dari internet otomatis aman?",
+     "a": "Tidak. Server dapat menyediakan alat yang menjalankan tindakan nyata, sehingga asal, perintah, akses data, dan izin perlu diperiksa sebelum dipasang. Mulailah dengan data contoh serta akses terbatas. Jangan menyimpulkan aman hanya dari deskripsi alat atau nama penerbit; periksa kemampuan yang benar-benar tersedia melalui host aplikasi."
+    },
+    {
+     "q": "Apa itu token passthrough?",
+     "a": "Token passthrough berarti meneruskan token yang tidak diterbitkan untuk server penerima sebagai bagian dari integrasi. Panduan keamanan MCP melarang pola ini. Cocokkan penerima, tujuan, dan cakupan kredensial sebelum memberi akses. Jangan memakai token layanan lain sebagai jalan pintas ketika pengaturan otorisasi server belum sesuai."
+    },
+    {
+     "q": "Bagaimana membatasi server MCP lokal?",
+     "a": "Periksa perintah penuh, lalu jalankan server dalam lingkungan dengan batas akses yang sesuai kebutuhan tugas. Gunakan sandbox dan batasi lokasi data yang dapat dijangkau. Transport stdio saja bukan pengganti pembatasan proses. Uji satu operasi yang diizinkan dan satu yang ditolak sebelum menghubungkan dokumen penting atau kemampuan menulis."
+    }
+   ],
+   "body": "id.body.html",
+   "pager": "<nav class=\"series-pager\" aria-label=\"Navigasi Serial I\"><a class=\"sp-prev\" href=\"../../deterministic-workflows-vs-ai-agents/id/\" rel=\"prev\"><span class=\"sp-dir\">← Sebelumnya · I3</span><span class=\"sp-title\">Workflow Deterministik vs AI Agent: Kapan Agen Benar-Benar Dibutuhkan dan Cara Mencegah Loop Boros Token</span></a><a class=\"sp-next\" href=\"../../agent-memory-and-light-observability/id/\" rel=\"next\"><span class=\"sp-dir\">Berikutnya · I5 →</span><span class=\"sp-title\">Memori Agen dan Observabilitas Ringan</span></a></nav><p class=\"sp-meta\">Serial I · Bagian 4 dari 5 · <a href=\"../../series-low-cost-controlled-ai-apps-and-agents/id/\">Lihat seluruh serial&nbsp;→</a></p>",
+   "cta": "<p class=\"kicker\">// Ringkas</p><h3>Mau versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class=\"btn btn-lime btn-block\" href=\"#id-faq\">Buka tanya jawab</a>",
+   "sideLine": "Serial I, bagian 4 dari 5.",
+   "sideKick": "Serial",
+   "seriesSlug": "series-low-cost-controlled-ai-apps-and-agents",
+   "moreSeries": "Lihat seluruh serial",
+   "moreAll": "Lihat semua artikel"
+  }
+ }
+}

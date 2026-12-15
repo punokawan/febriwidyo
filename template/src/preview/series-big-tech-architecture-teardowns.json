@@ -1,0 +1,753 @@
+{
+ "slug": "series-big-tech-architecture-teardowns",
+ "kind": "series",
+ "skipRoot": true,
+ "langOrder": [
+  "id",
+  "en"
+ ],
+ "dateModified": "2026-12-13",
+ "mainCls": "sd-page th-a",
+ "editions": {
+  "id": {
+   "head": {
+    "title": "Serial L: Bedah Arsitektur Big Tech Company | Febrianto Widyoutomo",
+    "desc": "Serial pendamping System Design: cara produk terkenal dibangun, digambar sebagai diagram berlapis yang bisa kamu pakai di aplikasimu.",
+    "og": "series-covers/bigtech-960.webp",
+    "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Serial L: Bedah Arsitektur Big Tech Company\",\"description\":\"Serial pendamping System Design: cara produk terkenal dibangun, digambar sebagai diagram berlapis yang bisa kamu pakai di aplikasimu.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-big-tech-architecture-teardowns/id/\",\"inLanguage\":\"id\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-13\",\"hasPart\":[{\"@type\":\"BlogPosting\",\"headline\":\"Bedah Netflix: Open Connect CDN, Zuul, dan Chaos Monkey\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/netflix-open-connect/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Bedah Spotify: Audio, LLM, dan Hampir 3.000 Layanan\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/spotify-streaming-llm-data/id/\"}]}",
+    "T": {
+     "id": "Serial L: Bedah Arsitektur Big Tech Company | Febrianto Widyoutomo",
+     "en": "Series L: Big Tech Architecture Teardowns | Febrianto Widyoutomo"
+    },
+    "noCanon": true,
+    "tQuoted": true
+   },
+   "components": [
+    "meta-collection",
+    "preview",
+    "series-hero",
+    {
+     "shell": [
+      "series-cover",
+      "start",
+      "route",
+      "cards-draft",
+      "updated"
+     ]
+    },
+    "sec"
+   ],
+   "pv": {
+    "banner": "line"
+   },
+   "styles": [
+    "@series-style-route.html",
+    "@series-style-pv.html",
+    "@series-style-dr.html",
+    "@series-style-sa.html",
+    "@series-style-fx.html",
+    "@series-style-st.html",
+    "@sv-7b3eac.html",
+    "@sv-e3f4ac.html",
+    "@sv-36003a.html",
+    "@sv-a60644.html",
+    "@sv-e5379c.html",
+    "@sv-f74f62.html"
+   ],
+   "id": {
+    "nav": [
+     "Dampak",
+     "Pengalaman",
+     "Karya",
+     "Blog",
+     "Kontak"
+    ],
+    "crumb": {
+     "home": "Beranda",
+     "series": "Serial L"
+    },
+    "kicker": "// Serial L · 2 bagian · 2 draf pratinjau",
+    "h1": {
+     "pre": "Serial L: ",
+     "accent": "Bedah Arsitektur Big Tech Company."
+    },
+    "sub": "Serial pendamping System Design: cara produk terkenal dibangun, digambar sebagai diagram berlapis yang bisa kamu pakai di aplikasimu.",
+    "facts": "<span>2 bagian, 2 draf pratinjau</span><span>Menengah · draf pratinjau, belum dijadwalkan</span><span><b>Terbit:</b> belum dijadwalkan</span>",
+    "cover": "<figure class=\"sd-cover\"><img src=\"../series-covers/bigtech-960.webp?v=2\" srcset=\"../series-covers/bigtech-640.webp?v=2 640w, ../series-covers/bigtech-960.webp?v=2 960w\" sizes=\"(max-width:600px) 92vw, 760px\" width=\"960\" height=\"540\" alt=\"Rak server biru tinta terhubung pipa kaca biru langit yang tebal ke pusat data bertingkat dan bola dunia dalam kubah kaca, di atas podium krem besar, menggambarkan arsitektur platform skala global.\" fetchpriority=\"high\" decoding=\"async\" /></figure>",
+    "start": {
+     "h": "Mulai dari mana?",
+     "p": "Serial L adalah pendamping <a href=\"../series-system-design-for-ai-builders/id/\">Serial B: System Design</a>. Kedua bagian sudah ada drafnya dan bisa dibaca terpisah.",
+     "items": [
+      {
+       "a": {
+        "s": "netflix-open-connect",
+        "l": "id"
+       },
+       "label": "Tertarik CDN, gateway, dan chaos engineering? Mulai di L1",
+       "note": "Bedah Netflix: Open Connect CDN, Zuul, dan Chaos Monkey."
+      },
+      {
+       "a": {
+        "s": "spotify-streaming-llm-data",
+        "l": "id"
+       },
+       "label": "Tertarik streaming audio dan LLM? Mulai di L2",
+       "note": "Bedah Spotify: audio, LLM, dan hampir 3.000 layanan."
+      }
+     ],
+     "note": "Tiap bagian digambar sebagai diagram berlapis yang bisa kamu pakai di aplikasimu."
+    },
+    "order": "Urutan baca",
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Bedah 1",
+      "h": "Netflix",
+      "p": "Video, gateway, dan uji ketahanan.",
+      "n": 1,
+      "nodes": [
+       {
+        "st": "is-draft",
+        "code": "L1",
+        "title": "Bedah Netflix: Open Connect CDN, Zuul, dan Chaos Monkey",
+        "state": "Draf · Pratinjau",
+        "a": {
+         "s": "netflix-open-connect",
+         "l": "id"
+        }
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Bedah 2",
+      "h": "Spotify",
+      "p": "Audio, LLM, dan ribuan layanan.",
+      "n": 1,
+      "nodes": [
+       {
+        "st": "is-draft",
+        "code": "L2",
+        "title": "Bedah Spotify: Audio, LLM, dan Hampir 3.000 Layanan",
+        "state": "Draf · Pratinjau",
+        "a": {
+         "s": "spotify-streaming-llm-data",
+         "l": "id"
+        }
+       }
+      ],
+      "fork": "Tiap bedah berdiri sendiri"
+     }
+    ],
+    "list": "Daftar artikel",
+    "cards": [
+     {
+      "cls": "card card-draft th-a",
+      "img": {
+       "src": "../netflix-open-connect/2026-12-11-netflix-cover-pagi-v4-960.webp",
+       "w": 960,
+       "h": 540,
+       "alt": "",
+       "srcset": "../netflix-open-connect/2026-12-11-netflix-cover-pagi-v4-640.webp 640w, ../netflix-open-connect/2026-12-11-netflix-cover-pagi-v4-960.webp 960w",
+       "sizes": "(max-width:760px) 100vw, 380px"
+      },
+      "a": {
+       "s": "netflix-open-connect",
+       "l": "id"
+      },
+      "aStyle": "position:relative",
+      "label": "<span class=\"cover-label\" style=\"position:absolute;top:10px;left:10px;z-index:1;padding:4px 10px;border-radius:999px;background:rgba(20,24,33,.82);color:#fff;font:600 13px/1.2 Sora,system-ui,sans-serif;letter-spacing:.01em;box-shadow:0 1px 4px rgba(0,0,0,.35)\">Netflix</span>",
+      "cat": "Developer",
+      "sTag": {
+       "title": "Bagian 1 dari 2, Serial L · Bedah Arsitektur Big Tech Company",
+       "text": "Serial L · 1/2"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draf"
+      },
+      "title": "Bedah Netflix: Open Connect CDN, Zuul, dan Chaos Monkey",
+      "blurb": "Cara Netflix mengirim video lewat Open Connect CDN, gateway Zuul, adaptive concurrency limits, dan Chaos Monkey, plus 3 diagram SVG berlapis.",
+      "out": "Setelah membaca, kamu tahu bagian mana yang memutuskan dan bagian mana yang mengirim, serta pola yang cocok untuk aplikasi kecil.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Tingkat: Menengah",
+       "label": "Menengah"
+      },
+      "read": "10 menit baca",
+      "date": "Terbit: belum dijadwalkan"
+     },
+     {
+      "cls": "card card-draft th-a",
+      "img": {
+       "src": "../spotify-streaming-llm-data/2026-12-11-spotify-cover-pagi-v1-960.webp",
+       "w": 960,
+       "h": 540,
+       "alt": "",
+       "srcset": "../spotify-streaming-llm-data/2026-12-11-spotify-cover-pagi-v1-640.webp 640w, ../spotify-streaming-llm-data/2026-12-11-spotify-cover-pagi-v1-960.webp 960w",
+       "sizes": "(max-width:760px) 100vw, 380px"
+      },
+      "a": {
+       "s": "spotify-streaming-llm-data",
+       "l": "id"
+      },
+      "aStyle": "position:relative",
+      "label": "<span class=\"cover-label\" style=\"position:absolute;top:10px;left:10px;z-index:1;padding:4px 10px;border-radius:999px;background:rgba(20,24,33,.82);color:#fff;font:600 13px/1.2 Sora,system-ui,sans-serif;letter-spacing:.01em;box-shadow:0 1px 4px rgba(0,0,0,.35)\">Spotify</span>",
+      "cat": "Developer",
+      "sTag": {
+       "title": "Bagian 2 dari 2, Serial L · Bedah Arsitektur Big Tech Company",
+       "text": "Serial L · 2/2"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draf"
+      },
+      "title": "Bedah Spotify: Audio, LLM, dan Hampir 3.000 Layanan",
+      "blurb": "Cara Spotify memutar audio, merilis perubahan di hampir 3.000 layanan, dan memakai LLM di platform datanya, plus 3 diagram SVG berlapis.",
+      "out": "Setelah membaca, kamu tahu bagian mana dari platform audio yang memutuskan dan bagian mana yang mengirim, serta pola yang cocok untuk aplikasi kecil.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Tingkat: Menengah",
+       "label": "Menengah"
+      },
+      "read": "10 menit baca",
+      "date": "Terbit: belum dijadwalkan"
+     }
+    ],
+    "date": "13 Des 2026"
+   },
+   "en": {
+    "nav": [
+     "Impact",
+     "Experience",
+     "Work",
+     "Blog",
+     "Contact"
+    ],
+    "crumb": {
+     "home": "Home",
+     "series": "Series L"
+    },
+    "kicker": "// Series L · 2 parts · 2 preview drafts",
+    "h1": {
+     "pre": "Series L: ",
+     "accent": "Big Tech Architecture Teardowns."
+    },
+    "sub": "Companion series to System Design: how well-known products are built, drawn as layered diagrams you can reuse in your own app.",
+    "facts": "<span>2 parts, 2 preview drafts</span><span>Intermediate · preview drafts, not scheduled</span><span><b>Publish date:</b> not scheduled yet</span>",
+    "cover": "<figure class=\"sd-cover\"><img src=\"../series-covers/bigtech-960.webp?v=2\" srcset=\"../series-covers/bigtech-640.webp?v=2 640w, ../series-covers/bigtech-960.webp?v=2 960w\" sizes=\"(max-width:600px) 92vw, 760px\" width=\"960\" height=\"540\" alt=\"Ink-blue server racks linked by thick sky-blue glass pipes to a tiered data hub and a globe under a glass dome, on a large cream podium, illustrating global-scale platform architecture.\" fetchpriority=\"high\" decoding=\"async\" /></figure>",
+    "start": {
+     "h": "Where to start?",
+     "p": "Series L is a companion to <a href=\"../series-system-design-for-ai-builders/en/\">Series B: System Design</a>. Both parts have drafts and can be read on their own.",
+     "items": [
+      {
+       "a": {
+        "s": "netflix-open-connect",
+        "l": "en"
+       },
+       "label": "Curious about CDNs, gateways, and chaos engineering? Start at L1",
+       "note": "Inside Netflix: Open Connect CDN, Zuul, and Chaos Monkey."
+      },
+      {
+       "a": {
+        "s": "spotify-streaming-llm-data",
+        "l": "en"
+       },
+       "label": "Curious about audio streaming and LLMs? Start at L2",
+       "note": "Inside Spotify: audio, LLMs, and nearly 3,000 services."
+      }
+     ],
+     "note": "Each teardown is drawn as a layered diagram you can reuse in your own app."
+    },
+    "order": "Reading order",
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Teardown 1",
+      "h": "Netflix",
+      "p": "Video, gateways, and resilience testing.",
+      "n": 1,
+      "nodes": [
+       {
+        "st": "is-draft",
+        "code": "L1",
+        "title": "Inside Netflix: Open Connect CDN, Zuul, and Chaos Monkey",
+        "state": "Draft · Preview",
+        "a": {
+         "s": "netflix-open-connect",
+         "l": "en"
+        }
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Teardown 2",
+      "h": "Spotify",
+      "p": "Audio, LLMs, and thousands of services.",
+      "n": 1,
+      "nodes": [
+       {
+        "st": "is-draft",
+        "code": "L2",
+        "title": "Inside Spotify: Audio, LLMs, and Nearly 3,000 Services",
+        "state": "Draft · Preview",
+        "a": {
+         "s": "spotify-streaming-llm-data",
+         "l": "en"
+        }
+       }
+      ],
+      "fork": "Each teardown stands alone"
+     }
+    ],
+    "list": "Article list",
+    "cards": [
+     {
+      "cls": "card card-draft th-a",
+      "img": {
+       "src": "../netflix-open-connect/2026-12-11-netflix-cover-pagi-v4-960.webp",
+       "w": 960,
+       "h": 540,
+       "alt": "",
+       "srcset": "../netflix-open-connect/2026-12-11-netflix-cover-pagi-v4-640.webp 640w, ../netflix-open-connect/2026-12-11-netflix-cover-pagi-v4-960.webp 960w",
+       "sizes": "(max-width:760px) 100vw, 380px"
+      },
+      "a": {
+       "s": "netflix-open-connect",
+       "l": "en"
+      },
+      "aStyle": "position:relative",
+      "label": "<span class=\"cover-label\" style=\"position:absolute;top:10px;left:10px;z-index:1;padding:4px 10px;border-radius:999px;background:rgba(20,24,33,.82);color:#fff;font:600 13px/1.2 Sora,system-ui,sans-serif;letter-spacing:.01em;box-shadow:0 1px 4px rgba(0,0,0,.35)\">Netflix</span>",
+      "cat": "Developer",
+      "sTag": {
+       "title": "Part 1 of 2, Series L · Big Tech Architecture Teardowns",
+       "text": "Series L · 1/2"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draft"
+      },
+      "title": "Inside Netflix: Open Connect CDN, Zuul, and Chaos Monkey",
+      "blurb": "How Netflix delivers video through Open Connect CDN, the Zuul gateway, adaptive concurrency limits, and Chaos Monkey, with 3 layered SVG diagrams.",
+      "out": "After reading, you can tell which part of a streaming stack decides and which part delivers, and which patterns suit a small app.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Level: Intermediate",
+       "label": "Intermediate"
+      },
+      "read": "10 min read",
+      "date": "Publish date: not scheduled"
+     },
+     {
+      "cls": "card card-draft th-a",
+      "img": {
+       "src": "../spotify-streaming-llm-data/2026-12-11-spotify-cover-pagi-v1-960.webp",
+       "w": 960,
+       "h": 540,
+       "alt": "",
+       "srcset": "../spotify-streaming-llm-data/2026-12-11-spotify-cover-pagi-v1-640.webp 640w, ../spotify-streaming-llm-data/2026-12-11-spotify-cover-pagi-v1-960.webp 960w",
+       "sizes": "(max-width:760px) 100vw, 380px"
+      },
+      "a": {
+       "s": "spotify-streaming-llm-data",
+       "l": "en"
+      },
+      "aStyle": "position:relative",
+      "label": "<span class=\"cover-label\" style=\"position:absolute;top:10px;left:10px;z-index:1;padding:4px 10px;border-radius:999px;background:rgba(20,24,33,.82);color:#fff;font:600 13px/1.2 Sora,system-ui,sans-serif;letter-spacing:.01em;box-shadow:0 1px 4px rgba(0,0,0,.35)\">Spotify</span>",
+      "cat": "Developer",
+      "sTag": {
+       "title": "Part 2 of 2, Series L · Big Tech Architecture Teardowns",
+       "text": "Series L · 2/2"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draft"
+      },
+      "title": "Inside Spotify: Audio, LLMs, and Nearly 3,000 Services",
+      "blurb": "How Spotify streams audio, ships changes across nearly 3,000 services, and uses LLMs on its data platform, with 3 layered SVG diagrams.",
+      "out": "After reading, you can tell which part of an audio platform decides and which part delivers, and which patterns suit a small app.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Level: Intermediate",
+       "label": "Intermediate"
+      },
+      "read": "10 min read",
+      "date": "Publish date: not scheduled"
+     }
+    ],
+    "date": "Dec 13, 2026"
+   }
+  },
+  "en": {
+   "head": {
+    "title": "Series L: Big Tech Architecture Teardowns | Febrianto Widyoutomo",
+    "desc": "Companion series to System Design: how well-known products are built, drawn as layered diagrams you can reuse in your own app.",
+    "og": "series-covers/bigtech-960.webp",
+    "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Series L: Big Tech Architecture Teardowns\",\"description\":\"Companion series to System Design: how well-known products are built, drawn as layered diagrams you can reuse in your own app.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-big-tech-architecture-teardowns/en/\",\"inLanguage\":\"en\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-13\",\"hasPart\":[{\"@type\":\"BlogPosting\",\"headline\":\"Inside Netflix: Open Connect CDN, Zuul, and Chaos Monkey\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/netflix-open-connect/en/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Inside Spotify: Audio, LLMs, and Nearly 3,000 Services\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/spotify-streaming-llm-data/en/\"}]}",
+    "T": {
+     "id": "Serial L: Bedah Arsitektur Big Tech Company | Febrianto Widyoutomo",
+     "en": "Series L: Big Tech Architecture Teardowns | Febrianto Widyoutomo"
+    },
+    "noCanon": true,
+    "tQuoted": true
+   },
+   "components": [
+    "meta-collection",
+    "preview",
+    "series-hero",
+    {
+     "shell": [
+      "series-cover",
+      "start",
+      "route",
+      "cards-draft",
+      "updated"
+     ]
+    },
+    "sec"
+   ],
+   "pv": {
+    "banner": "line"
+   },
+   "styles": [
+    "@series-style-route.html",
+    "@series-style-pv.html",
+    "@series-style-dr.html",
+    "@series-style-sa.html",
+    "@series-style-fx.html",
+    "@series-style-st.html",
+    "@sv-7b3eac.html",
+    "@sv-e3f4ac.html",
+    "@sv-36003a.html",
+    "@sv-a60644.html",
+    "@sv-e5379c.html",
+    "@sv-f74f62.html"
+   ],
+   "id": {
+    "nav": [
+     "Dampak",
+     "Pengalaman",
+     "Karya",
+     "Blog",
+     "Kontak"
+    ],
+    "crumb": {
+     "home": "Beranda",
+     "series": "Serial L"
+    },
+    "kicker": "// Serial L · 2 bagian · 2 draf pratinjau",
+    "h1": {
+     "pre": "Serial L: ",
+     "accent": "Bedah Arsitektur Big Tech Company."
+    },
+    "sub": "Serial pendamping System Design: cara produk terkenal dibangun, digambar sebagai diagram berlapis yang bisa kamu pakai di aplikasimu.",
+    "facts": "<span>2 bagian, 2 draf pratinjau</span><span>Menengah · draf pratinjau, belum dijadwalkan</span><span><b>Terbit:</b> belum dijadwalkan</span>",
+    "cover": "<figure class=\"sd-cover\"><img src=\"../series-covers/bigtech-960.webp?v=2\" srcset=\"../series-covers/bigtech-640.webp?v=2 640w, ../series-covers/bigtech-960.webp?v=2 960w\" sizes=\"(max-width:600px) 92vw, 760px\" width=\"960\" height=\"540\" alt=\"Rak server biru tinta terhubung pipa kaca biru langit yang tebal ke pusat data bertingkat dan bola dunia dalam kubah kaca, di atas podium krem besar, menggambarkan arsitektur platform skala global.\" fetchpriority=\"high\" decoding=\"async\" /></figure>",
+    "start": {
+     "h": "Mulai dari mana?",
+     "p": "Serial L adalah pendamping <a href=\"../series-system-design-for-ai-builders/id/\">Serial B: System Design</a>. Kedua bagian sudah ada drafnya dan bisa dibaca terpisah.",
+     "items": [
+      {
+       "a": {
+        "s": "netflix-open-connect",
+        "l": "id"
+       },
+       "label": "Tertarik CDN, gateway, dan chaos engineering? Mulai di L1",
+       "note": "Bedah Netflix: Open Connect CDN, Zuul, dan Chaos Monkey."
+      },
+      {
+       "a": {
+        "s": "spotify-streaming-llm-data",
+        "l": "id"
+       },
+       "label": "Tertarik streaming audio dan LLM? Mulai di L2",
+       "note": "Bedah Spotify: audio, LLM, dan hampir 3.000 layanan."
+      }
+     ],
+     "note": "Tiap bagian digambar sebagai diagram berlapis yang bisa kamu pakai di aplikasimu."
+    },
+    "order": "Urutan baca",
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Bedah 1",
+      "h": "Netflix",
+      "p": "Video, gateway, dan uji ketahanan.",
+      "n": 1,
+      "nodes": [
+       {
+        "st": "is-draft",
+        "code": "L1",
+        "title": "Bedah Netflix: Open Connect CDN, Zuul, dan Chaos Monkey",
+        "state": "Draf · Pratinjau",
+        "a": {
+         "s": "netflix-open-connect",
+         "l": "id"
+        }
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Bedah 2",
+      "h": "Spotify",
+      "p": "Audio, LLM, dan ribuan layanan.",
+      "n": 1,
+      "nodes": [
+       {
+        "st": "is-draft",
+        "code": "L2",
+        "title": "Bedah Spotify: Audio, LLM, dan Hampir 3.000 Layanan",
+        "state": "Draf · Pratinjau",
+        "a": {
+         "s": "spotify-streaming-llm-data",
+         "l": "id"
+        }
+       }
+      ],
+      "fork": "Tiap bedah berdiri sendiri"
+     }
+    ],
+    "list": "Daftar artikel",
+    "cards": [
+     {
+      "cls": "card card-draft th-a",
+      "img": {
+       "src": "../netflix-open-connect/2026-12-11-netflix-cover-pagi-v4-960.webp",
+       "w": 960,
+       "h": 540,
+       "alt": "",
+       "srcset": "../netflix-open-connect/2026-12-11-netflix-cover-pagi-v4-640.webp 640w, ../netflix-open-connect/2026-12-11-netflix-cover-pagi-v4-960.webp 960w",
+       "sizes": "(max-width:760px) 100vw, 380px"
+      },
+      "a": {
+       "s": "netflix-open-connect",
+       "l": "id"
+      },
+      "aStyle": "position:relative",
+      "label": "<span class=\"cover-label\" style=\"position:absolute;top:10px;left:10px;z-index:1;padding:4px 10px;border-radius:999px;background:rgba(20,24,33,.82);color:#fff;font:600 13px/1.2 Sora,system-ui,sans-serif;letter-spacing:.01em;box-shadow:0 1px 4px rgba(0,0,0,.35)\">Netflix</span>",
+      "cat": "Developer",
+      "sTag": {
+       "title": "Bagian 1 dari 2, Serial L · Bedah Arsitektur Big Tech Company",
+       "text": "Serial L · 1/2"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draf"
+      },
+      "title": "Bedah Netflix: Open Connect CDN, Zuul, dan Chaos Monkey",
+      "blurb": "Cara Netflix mengirim video lewat Open Connect CDN, gateway Zuul, adaptive concurrency limits, dan Chaos Monkey, plus 3 diagram SVG berlapis.",
+      "out": "Setelah membaca, kamu tahu bagian mana yang memutuskan dan bagian mana yang mengirim, serta pola yang cocok untuk aplikasi kecil.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Tingkat: Menengah",
+       "label": "Menengah"
+      },
+      "read": "10 menit baca",
+      "date": "Terbit: belum dijadwalkan"
+     },
+     {
+      "cls": "card card-draft th-a",
+      "img": {
+       "src": "../spotify-streaming-llm-data/2026-12-11-spotify-cover-pagi-v1-960.webp",
+       "w": 960,
+       "h": 540,
+       "alt": "",
+       "srcset": "../spotify-streaming-llm-data/2026-12-11-spotify-cover-pagi-v1-640.webp 640w, ../spotify-streaming-llm-data/2026-12-11-spotify-cover-pagi-v1-960.webp 960w",
+       "sizes": "(max-width:760px) 100vw, 380px"
+      },
+      "a": {
+       "s": "spotify-streaming-llm-data",
+       "l": "id"
+      },
+      "aStyle": "position:relative",
+      "label": "<span class=\"cover-label\" style=\"position:absolute;top:10px;left:10px;z-index:1;padding:4px 10px;border-radius:999px;background:rgba(20,24,33,.82);color:#fff;font:600 13px/1.2 Sora,system-ui,sans-serif;letter-spacing:.01em;box-shadow:0 1px 4px rgba(0,0,0,.35)\">Spotify</span>",
+      "cat": "Developer",
+      "sTag": {
+       "title": "Bagian 2 dari 2, Serial L · Bedah Arsitektur Big Tech Company",
+       "text": "Serial L · 2/2"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draf"
+      },
+      "title": "Bedah Spotify: Audio, LLM, dan Hampir 3.000 Layanan",
+      "blurb": "Cara Spotify memutar audio, merilis perubahan di hampir 3.000 layanan, dan memakai LLM di platform datanya, plus 3 diagram SVG berlapis.",
+      "out": "Setelah membaca, kamu tahu bagian mana dari platform audio yang memutuskan dan bagian mana yang mengirim, serta pola yang cocok untuk aplikasi kecil.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Tingkat: Menengah",
+       "label": "Menengah"
+      },
+      "read": "10 menit baca",
+      "date": "Terbit: belum dijadwalkan"
+     }
+    ],
+    "date": "13 Des 2026"
+   },
+   "en": {
+    "nav": [
+     "Impact",
+     "Experience",
+     "Work",
+     "Blog",
+     "Contact"
+    ],
+    "crumb": {
+     "home": "Home",
+     "series": "Series L"
+    },
+    "kicker": "// Series L · 2 parts · 2 preview drafts",
+    "h1": {
+     "pre": "Series L: ",
+     "accent": "Big Tech Architecture Teardowns."
+    },
+    "sub": "Companion series to System Design: how well-known products are built, drawn as layered diagrams you can reuse in your own app.",
+    "facts": "<span>2 parts, 2 preview drafts</span><span>Intermediate · preview drafts, not scheduled</span><span><b>Publish date:</b> not scheduled yet</span>",
+    "cover": "<figure class=\"sd-cover\"><img src=\"../series-covers/bigtech-960.webp?v=2\" srcset=\"../series-covers/bigtech-640.webp?v=2 640w, ../series-covers/bigtech-960.webp?v=2 960w\" sizes=\"(max-width:600px) 92vw, 760px\" width=\"960\" height=\"540\" alt=\"Ink-blue server racks linked by thick sky-blue glass pipes to a tiered data hub and a globe under a glass dome, on a large cream podium, illustrating global-scale platform architecture.\" fetchpriority=\"high\" decoding=\"async\" /></figure>",
+    "start": {
+     "h": "Where to start?",
+     "p": "Series L is a companion to <a href=\"../series-system-design-for-ai-builders/en/\">Series B: System Design</a>. Both parts have drafts and can be read on their own.",
+     "items": [
+      {
+       "a": {
+        "s": "netflix-open-connect",
+        "l": "en"
+       },
+       "label": "Curious about CDNs, gateways, and chaos engineering? Start at L1",
+       "note": "Inside Netflix: Open Connect CDN, Zuul, and Chaos Monkey."
+      },
+      {
+       "a": {
+        "s": "spotify-streaming-llm-data",
+        "l": "en"
+       },
+       "label": "Curious about audio streaming and LLMs? Start at L2",
+       "note": "Inside Spotify: audio, LLMs, and nearly 3,000 services."
+      }
+     ],
+     "note": "Each teardown is drawn as a layered diagram you can reuse in your own app."
+    },
+    "order": "Reading order",
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Teardown 1",
+      "h": "Netflix",
+      "p": "Video, gateways, and resilience testing.",
+      "n": 1,
+      "nodes": [
+       {
+        "st": "is-draft",
+        "code": "L1",
+        "title": "Inside Netflix: Open Connect CDN, Zuul, and Chaos Monkey",
+        "state": "Draft · Preview",
+        "a": {
+         "s": "netflix-open-connect",
+         "l": "en"
+        }
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Teardown 2",
+      "h": "Spotify",
+      "p": "Audio, LLMs, and thousands of services.",
+      "n": 1,
+      "nodes": [
+       {
+        "st": "is-draft",
+        "code": "L2",
+        "title": "Inside Spotify: Audio, LLMs, and Nearly 3,000 Services",
+        "state": "Draft · Preview",
+        "a": {
+         "s": "spotify-streaming-llm-data",
+         "l": "en"
+        }
+       }
+      ],
+      "fork": "Each teardown stands alone"
+     }
+    ],
+    "list": "Article list",
+    "cards": [
+     {
+      "cls": "card card-draft th-a",
+      "img": {
+       "src": "../netflix-open-connect/2026-12-11-netflix-cover-pagi-v4-960.webp",
+       "w": 960,
+       "h": 540,
+       "alt": "",
+       "srcset": "../netflix-open-connect/2026-12-11-netflix-cover-pagi-v4-640.webp 640w, ../netflix-open-connect/2026-12-11-netflix-cover-pagi-v4-960.webp 960w",
+       "sizes": "(max-width:760px) 100vw, 380px"
+      },
+      "a": {
+       "s": "netflix-open-connect",
+       "l": "en"
+      },
+      "aStyle": "position:relative",
+      "label": "<span class=\"cover-label\" style=\"position:absolute;top:10px;left:10px;z-index:1;padding:4px 10px;border-radius:999px;background:rgba(20,24,33,.82);color:#fff;font:600 13px/1.2 Sora,system-ui,sans-serif;letter-spacing:.01em;box-shadow:0 1px 4px rgba(0,0,0,.35)\">Netflix</span>",
+      "cat": "Developer",
+      "sTag": {
+       "title": "Part 1 of 2, Series L · Big Tech Architecture Teardowns",
+       "text": "Series L · 1/2"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draft"
+      },
+      "title": "Inside Netflix: Open Connect CDN, Zuul, and Chaos Monkey",
+      "blurb": "How Netflix delivers video through Open Connect CDN, the Zuul gateway, adaptive concurrency limits, and Chaos Monkey, with 3 layered SVG diagrams.",
+      "out": "After reading, you can tell which part of a streaming stack decides and which part delivers, and which patterns suit a small app.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Level: Intermediate",
+       "label": "Intermediate"
+      },
+      "read": "10 min read",
+      "date": "Publish date: not scheduled"
+     },
+     {
+      "cls": "card card-draft th-a",
+      "img": {
+       "src": "../spotify-streaming-llm-data/2026-12-11-spotify-cover-pagi-v1-960.webp",
+       "w": 960,
+       "h": 540,
+       "alt": "",
+       "srcset": "../spotify-streaming-llm-data/2026-12-11-spotify-cover-pagi-v1-640.webp 640w, ../spotify-streaming-llm-data/2026-12-11-spotify-cover-pagi-v1-960.webp 960w",
+       "sizes": "(max-width:760px) 100vw, 380px"
+      },
+      "a": {
+       "s": "spotify-streaming-llm-data",
+       "l": "en"
+      },
+      "aStyle": "position:relative",
+      "label": "<span class=\"cover-label\" style=\"position:absolute;top:10px;left:10px;z-index:1;padding:4px 10px;border-radius:999px;background:rgba(20,24,33,.82);color:#fff;font:600 13px/1.2 Sora,system-ui,sans-serif;letter-spacing:.01em;box-shadow:0 1px 4px rgba(0,0,0,.35)\">Spotify</span>",
+      "cat": "Developer",
+      "sTag": {
+       "title": "Part 2 of 2, Series L · Big Tech Architecture Teardowns",
+       "text": "Series L · 2/2"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draft"
+      },
+      "title": "Inside Spotify: Audio, LLMs, and Nearly 3,000 Services",
+      "blurb": "How Spotify streams audio, ships changes across nearly 3,000 services, and uses LLMs on its data platform, with 3 layered SVG diagrams.",
+      "out": "After reading, you can tell which part of an audio platform decides and which part delivers, and which patterns suit a small app.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Level: Intermediate",
+       "label": "Intermediate"
+      },
+      "read": "10 min read",
+      "date": "Publish date: not scheduled"
+     }
+    ],
+    "date": "Dec 13, 2026"
+   }
+  }
+ }
+}

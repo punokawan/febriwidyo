@@ -1,0 +1,2397 @@
+{
+ "slug": "series-hacks-tips-and-tricks",
+ "kind": "series",
+ "skipRoot": true,
+ "langOrder": [
+  "id",
+  "en"
+ ],
+ "dateModified": "2026-12-13",
+ "mainCls": "sd-page th-t",
+ "editions": {
+  "id": {
+   "head": {
+    "title": "Serial F: Hacks, Tips and Tricks | Febrianto Widyoutomo",
+    "desc": "Tulisan pendek berkala. Yang cepat basi (harga, kuota, model) ditinjau ulang 7 sampai 60 hari sekali.",
+    "og": "series-covers/tips-960.webp",
+    "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Serial F: Hacks, Tips and Tricks\",\"description\":\"Tulisan pendek berkala. Yang cepat basi (harga, kuota, model) ditinjau ulang 7 sampai 60 hari sekali.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-hacks-tips-and-tricks/id/\",\"inLanguage\":\"id\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-13\",\"hasPart\":[{\"@type\":\"BlogPosting\",\"headline\":\"Amankan VPS Baru dalam 10 Menit (SSH Key, Firewall, Update)\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/secure-new-vps-10-minutes-ssh-firewall-updates/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Kebiasaan Aman API Key: Simpan, Batasi, Ganti Saat Bocor\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Hemat Token: Rapikan Konteks Sebelum Kirim Prompt\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/save-tokens-trim-context-before-sending/id/\"}]}",
+    "T": {
+     "id": "Serial F: Hacks, Tips and Tricks | Febrianto Widyoutomo",
+     "en": "Series F: Hacks, Tips and Tricks | Febrianto Widyoutomo"
+    },
+    "noCanon": true,
+    "tQuoted": true
+   },
+   "components": [
+    "meta-collection",
+    "preview",
+    "series-hero",
+    {
+     "shell": [
+      "series-cover",
+      "start",
+      "route",
+      "cards-draft",
+      "updated"
+     ]
+    },
+    "sec"
+   ],
+   "pv": {
+    "banner": "line"
+   },
+   "styles": [
+    "@series-style-route.html",
+    "@series-style-pv.html",
+    "@series-style-dr.html",
+    "@series-style-sa.html",
+    "@series-style-fx.html",
+    "@series-style-st.html",
+    "@sv-7b3eac.html",
+    "@sv-e3f4ac.html",
+    "@sv-36003a.html",
+    "@sv-a60644.html",
+    "@sv-e5379c.html",
+    "@sv-f74f62.html"
+   ],
+   "id": {
+    "nav": [
+     "Dampak",
+     "Pengalaman",
+     "Karya",
+     "Blog",
+     "Kontak"
+    ],
+    "crumb": {
+     "home": "Beranda",
+     "series": "Serial F"
+    },
+    "kicker": "// Serial F · 14 bagian · 3 draf pratinjau · 11 usulan",
+    "h1": {
+     "pre": "Serial F: ",
+     "accent": "Hacks, Tips and Tricks."
+    },
+    "sub": "Tulisan pendek berkala. Yang cepat basi (harga, kuota, model) ditinjau ulang 7 sampai 60 hari sekali.",
+    "facts": "<span>14 bagian, 3 draf pratinjau, 11 usulan</span><span>Semua level · usulan · satu tulisan tiap Rabu</span><span><b>Perkiraan terbit:</b> 16 Des 2026 sampai 17 Mar 2027</span>",
+    "cover": "<figure class=\"sd-cover\"><img src=\"../series-covers/tips-960.webp?v=1\" srcset=\"../series-covers/tips-640.webp?v=1 640w, ../series-covers/tips-960.webp?v=1 960w\" sizes=\"(max-width:600px) 92vw, 760px\" width=\"960\" height=\"540\" alt=\"\" fetchpriority=\"high\" decoding=\"async\" /></figure>",
+    "start": {
+     "h": "Mulai dari mana?",
+     "p": "Serial F berisi tulisan pendek yang berdiri sendiri, jadi boleh dibaca dari mana saja. Tiga tulisan pertama sudah ada drafnya.",
+     "items": [
+      {
+       "a": {
+        "s": "secure-new-vps-10-minutes-ssh-firewall-updates",
+        "l": "id"
+       },
+       "label": "Baru menyewa VPS? Mulai di F12",
+       "note": "Checklist singkat: SSH key, firewall, dan update otomatis."
+      },
+      {
+       "a": {
+        "s": "safe-api-key-habits-store-limit-rotate-leaked",
+        "l": "id"
+       },
+       "label": "Sudah memakai API AI? Mulai di F10",
+       "note": "Kebiasaan aman API key, lalu hemat token di F8 dan batas biaya di F13."
+      },
+      {
+       "label": "Sedang memilih penyedia, VPS, atau model? Mulai di F1 (usulan)",
+       "note": "Penyedia inference API, gateway model, VPS, kuota gratis, dan model terbaru."
+      }
+     ],
+     "note": "Tulisan yang cepat basi (harga, kuota, model) ditinjau ulang 7 sampai 60 hari sekali."
+    },
+    "order": "Urutan baca",
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Kelompok 1",
+      "h": "Kebiasaan aman dan hemat",
+      "p": "VPS, API key, token, batas biaya, dan terminal.",
+      "n": 5,
+      "nodes": [
+       {
+        "st": "is-draft",
+        "code": "F12",
+        "title": "Amankan VPS Baru dalam 10 Menit",
+        "state": "Draf · Pratinjau",
+        "a": {
+         "s": "secure-new-vps-10-minutes-ssh-firewall-updates",
+         "l": "id"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "F10",
+        "title": "Kebiasaan Aman API Key: Simpan, Batasi,…",
+        "state": "Draf · Pratinjau",
+        "a": {
+         "s": "safe-api-key-habits-store-limit-rotate-leaked",
+         "l": "id"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "F8",
+        "title": "Hemat Token: Rapikan Konteks Sebelum…",
+        "state": "Draf · Pratinjau",
+        "a": {
+         "s": "save-tokens-trim-context-before-sending",
+         "l": "id"
+        }
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F13",
+        "title": "Atur Batas Biaya dan Alarm Penggunaan API",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F11",
+        "title": "Trik Terminal: Cari File, Baca Log,…",
+        "state": "Usulan"
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Kelompok 2",
+      "h": "API dan penyedia",
+      "p": "Cadangan penyedia, prompt caching, penyedia inference, dan gateway.",
+      "n": 4,
+      "nodes": [
+       {
+        "st": "is-soon is-prop",
+        "code": "F14",
+        "title": "Jangan Terkunci Satu API: Siapkan…",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F9",
+        "title": "Prompt Caching: Kapan Menghemat dan…",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F1",
+        "title": "Memilih Penyedia Inference API: Model,…",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F2",
+        "title": "Gateway Model (OpenRouter): Untung dan…",
+        "state": "Usulan"
+       }
+      ],
+      "fork": "Tiap tulisan berdiri sendiri"
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Kelompok 3",
+      "h": "VPS, kuota, dan model",
+      "p": "Pilihan VPS, paket gratis, model terbaru, dan promo.",
+      "n": 5,
+      "nodes": [
+       {
+        "st": "is-soon is-prop",
+        "code": "F3",
+        "title": "Rekomendasi VPS untuk Builder AI",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F5",
+        "title": "Kuota Paket Gratis API: Apa yang Boleh…",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F6",
+        "title": "VPS Kecil untuk Bot Telegram:…",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F7",
+        "title": "Model Terbaru dan Kapan Layak Pindah",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F4",
+        "title": "Kredit Gratis dan Promo AI: Cek Syarat…",
+        "state": "Usulan"
+       }
+      ],
+      "fork": "Tiap tulisan berdiri sendiri"
+     }
+    ],
+    "list": "Daftar artikel",
+    "cards": [
+     {
+      "cls": "card card-draft th-t",
+      "img": {
+       "src": "../secure-new-vps-10-minutes-ssh-firewall-updates/t12-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": ""
+      },
+      "a": {
+       "s": "secure-new-vps-10-minutes-ssh-firewall-updates",
+       "l": "id"
+      },
+      "cat": "Keamanan &amp; Infrastruktur",
+      "sTag": {
+       "title": "Bagian 1 dari 14, Serial F · Hacks, Tips and Tricks",
+       "text": "Serial F · 1/14"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draf"
+      },
+      "title": "Amankan VPS Baru dalam 10 Menit (SSH Key, Firewall, Update)",
+      "blurb": "Checklist 10 menit mengamankan VPS Ubuntu baru: pasang SSH key Ed25519, matikan login password, aktifkan firewall UFW, dan nyalakan update otomatis aman.",
+      "out": "Setelah membaca, kamu bisa mengamankan VPS baru dengan SSH key, firewall, dan update otomatis.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Tingkat: Menengah",
+       "label": "Menengah"
+      },
+      "read": "4 menit baca",
+      "date": "Perkiraan terbit: 16 Des 2026"
+     },
+     {
+      "cls": "card card-draft th-t",
+      "img": {
+       "src": "../safe-api-key-habits-store-limit-rotate-leaked/t10-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": ""
+      },
+      "a": {
+       "s": "safe-api-key-habits-store-limit-rotate-leaked",
+       "l": "id"
+      },
+      "cat": "Keamanan &amp; Infrastruktur",
+      "sTag": {
+       "title": "Bagian 2 dari 14, Serial F · Hacks, Tips and Tricks",
+       "text": "Serial F · 2/14"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draf"
+      },
+      "title": "Kebiasaan Aman API Key: Simpan, Batasi, Ganti Saat Bocor",
+      "blurb": "Kebiasaan aman mengelola API key di proyek AI: simpan di environment variable bukan kode, batasi izin kunci, nyalakan push protection, dan rotasi cepat.",
+      "out": "Setelah membaca, kamu bisa menyimpan, membatasi, dan mengganti API key yang bocor.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Tingkat: Menengah",
+       "label": "Menengah"
+      },
+      "read": "5 menit baca",
+      "date": "Perkiraan terbit: 23 Des 2026"
+     },
+     {
+      "cls": "card card-draft th-t",
+      "img": {
+       "src": "../save-tokens-trim-context-before-sending/t8-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": ""
+      },
+      "a": {
+       "s": "save-tokens-trim-context-before-sending",
+       "l": "id"
+      },
+      "cat": "Produktivitas",
+      "sTag": {
+       "title": "Bagian 3 dari 14, Serial F · Hacks, Tips and Tricks",
+       "text": "Serial F · 3/14"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draf"
+      },
+      "title": "Hemat Token: Rapikan Konteks Sebelum Kirim Prompt",
+      "blurb": "Cara hemat token AI sebelum kirim prompt: mulai thread baru, pangkas riwayat dan log, batasi output, dan hitung token gratis lewat API Claude atau Gemini.",
+      "out": "Setelah membaca, kamu bisa memangkas riwayat percakapan sebelum mengirim prompt.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "read": "4 menit baca",
+      "date": "Perkiraan terbit: 30 Des 2026"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t13-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 4 dari 14, Serial F · Hacks, Tips and Tricks",
+       "text": "Serial F · 4/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Atur Batas Biaya dan Alarm Penggunaan API",
+      "out": "Setelah membaca, kamu bisa mengatur alarm untuk memantau penggunaan API.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "date": "Perkiraan terbit: 6 Jan 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t11-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "Produktivitas",
+      "sTag": {
+       "title": "Bagian 5 dari 14, Serial F · Hacks, Tips and Tricks",
+       "text": "Serial F · 5/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Trik Terminal: Cari File, Baca Log, Ulangi Perintah",
+      "out": "Setelah membaca, kamu bisa mencari file melalui terminal.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "date": "Perkiraan terbit: 13 Jan 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t14-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "Developer",
+      "sTag": {
+       "title": "Bagian 6 dari 14, Serial F · Hacks, Tips and Tricks",
+       "text": "Serial F · 6/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Jangan Terkunci Satu API: Siapkan Cadangan Penyedia",
+      "out": "Setelah membaca, kamu bisa merencanakan penyedia API cadangan.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Tingkat: Menengah",
+       "label": "Menengah"
+      },
+      "date": "Perkiraan terbit: 20 Jan 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t9-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "Developer",
+      "sTag": {
+       "title": "Bagian 7 dari 14, Serial F · Hacks, Tips and Tricks",
+       "text": "Serial F · 7/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Prompt Caching: Kapan Menghemat dan Kapan Tidak",
+      "out": "Setelah membaca, kamu bisa menilai kapan prompt caching menghemat biaya.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Tingkat: Menengah",
+       "label": "Menengah"
+      },
+      "date": "Perkiraan terbit: 27 Jan 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t1-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 8 dari 14, Serial F · Hacks, Tips and Tricks",
+       "text": "Serial F · 8/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Memilih Penyedia Inference API: Model, Biaya, Batas Pakai",
+      "out": "Setelah membaca, kamu bisa membandingkan penyedia inference API berdasarkan biaya dan batas penggunaan.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Tingkat: Menengah",
+       "label": "Menengah"
+      },
+      "date": "Perkiraan terbit: 3 Feb 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t2-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 9 dari 14, Serial F · Hacks, Tips and Tricks",
+       "text": "Serial F · 9/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Gateway Model (OpenRouter): Untung dan Ruginya",
+      "out": "Setelah membaca, kamu bisa menimbang keuntungan dan kerugian gateway OpenRouter.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Tingkat: Menengah",
+       "label": "Menengah"
+      },
+      "date": "Perkiraan terbit: 10 Feb 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t3-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "Keamanan &amp; Infrastruktur",
+      "sTag": {
+       "title": "Bagian 10 dari 14, Serial F · Hacks, Tips and Tricks",
+       "text": "Serial F · 10/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Rekomendasi VPS untuk Builder AI",
+      "out": "Setelah membaca, kamu bisa memilih VPS untuk proyek AI.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "date": "Perkiraan terbit: 17 Feb 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t5-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 11 dari 14, Serial F · Hacks, Tips and Tricks",
+       "text": "Serial F · 11/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Kuota Paket Gratis API: Apa yang Boleh dan Tidak",
+      "out": "Setelah membaca, kamu bisa memeriksa batas penggunaan paket API gratis.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "date": "Perkiraan terbit: 24 Feb 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t6-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "Keamanan &amp; Infrastruktur",
+      "sTag": {
+       "title": "Bagian 12 dari 14, Serial F · Hacks, Tips and Tricks",
+       "text": "Serial F · 12/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "VPS Kecil untuk Bot Telegram: Spesifikasi Minimum",
+      "out": "Setelah membaca, kamu bisa menentukan spesifikasi minimum VPS untuk bot Telegram.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "date": "Perkiraan terbit: 3 Mar 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t7-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 13 dari 14, Serial F · Hacks, Tips and Tricks",
+       "text": "Serial F · 13/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Model Terbaru dan Kapan Layak Pindah",
+      "out": "Setelah membaca, kamu bisa menilai kapan perlu beralih model AI.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "date": "Perkiraan terbit: 10 Mar 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t4-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 14 dari 14, Serial F · Hacks, Tips and Tricks",
+       "text": "Serial F · 14/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Kredit Gratis dan Promo AI: Cek Syarat Sebelum Daftar",
+      "out": "Setelah membaca, kamu bisa memeriksa syarat promo AI sebelum mendaftar.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "date": "Perkiraan terbit: 17 Mar 2027"
+     }
+    ],
+    "date": "13 Des 2026"
+   },
+   "en": {
+    "nav": [
+     "Impact",
+     "Experience",
+     "Work",
+     "Blog",
+     "Contact"
+    ],
+    "crumb": {
+     "home": "Home",
+     "series": "Series F"
+    },
+    "kicker": "// Series F · 14 parts · 3 preview drafts · 11 proposals",
+    "h1": {
+     "pre": "Series F: ",
+     "accent": "Hacks, Tips and Tricks."
+    },
+    "sub": "Short recurring posts. Fast-changing ones (prices, quotas, models) are reviewed every 7 to 60 days.",
+    "facts": "<span>14 parts, 3 preview drafts, 11 proposals</span><span>All levels · proposal · one post every Wednesday</span><span><b>Est. publish:</b> 16 Dec 2026 to 17 Mar 2027</span>",
+    "cover": "<figure class=\"sd-cover\"><img src=\"../series-covers/tips-960.webp?v=1\" srcset=\"../series-covers/tips-640.webp?v=1 640w, ../series-covers/tips-960.webp?v=1 960w\" sizes=\"(max-width:600px) 92vw, 760px\" width=\"960\" height=\"540\" alt=\"\" fetchpriority=\"high\" decoding=\"async\" /></figure>",
+    "start": {
+     "h": "Where to start?",
+     "p": "Series F is a set of short, standalone posts, so you can read them in any order. The first three have drafts.",
+     "items": [
+      {
+       "a": {
+        "s": "secure-new-vps-10-minutes-ssh-firewall-updates",
+        "l": "en"
+       },
+       "label": "Just rented a VPS? Start at F12",
+       "note": "A short checklist: SSH key, firewall, and automatic updates."
+      },
+      {
+       "a": {
+        "s": "safe-api-key-habits-store-limit-rotate-leaked",
+        "l": "en"
+       },
+       "label": "Already using an AI API? Start at F10",
+       "note": "Safe API key habits, then saving tokens in F8 and spending caps in F13."
+      },
+      {
+       "label": "Choosing a provider, VPS, or model? Start at F1 (proposal)",
+       "note": "Inference API providers, model gateways, VPS picks, free tiers, and the latest models."
+      }
+     ],
+     "note": "Fast-changing posts (prices, quotas, models) are reviewed every 7 to 60 days."
+    },
+    "order": "Reading order",
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Group 1",
+      "h": "Safe and frugal habits",
+      "p": "VPS, API keys, tokens, spending caps, and the terminal.",
+      "n": 5,
+      "nodes": [
+       {
+        "st": "is-draft",
+        "code": "F12",
+        "title": "Secure a New VPS in 10 Minutes",
+        "state": "Draft · Preview",
+        "a": {
+         "s": "secure-new-vps-10-minutes-ssh-firewall-updates",
+         "l": "en"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "F10",
+        "title": "Safe API Key Habits: Store, Limit,…",
+        "state": "Draft · Preview",
+        "a": {
+         "s": "safe-api-key-habits-store-limit-rotate-leaked",
+         "l": "en"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "F8",
+        "title": "Save Tokens: Trim Your Context Before…",
+        "state": "Draft · Preview",
+        "a": {
+         "s": "save-tokens-trim-context-before-sending",
+         "l": "en"
+        }
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F13",
+        "title": "Set API Spending Caps and Usage Alerts",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F11",
+        "title": "Terminal Tricks: Find Files, Read Logs,…",
+        "state": "Proposal"
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Group 2",
+      "h": "APIs and providers",
+      "p": "Backup providers, prompt caching, inference providers, and gateways.",
+      "n": 4,
+      "nodes": [
+       {
+        "st": "is-soon is-prop",
+        "code": "F14",
+        "title": "Avoid API Lock-in: Plan a Backup Provider",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F9",
+        "title": "Prompt Caching: When It Saves Money and…",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F1",
+        "title": "Choosing an Inference API Provider:…",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F2",
+        "title": "Model Gateways (OpenRouter): Pros and Cons",
+        "state": "Proposal"
+       }
+      ],
+      "fork": "Each post stands alone"
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Group 3",
+      "h": "VPS, quotas, and models",
+      "p": "VPS picks, free tiers, latest models, and promos.",
+      "n": 5,
+      "nodes": [
+       {
+        "st": "is-soon is-prop",
+        "code": "F3",
+        "title": "VPS Picks for AI Builders",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F5",
+        "title": "Free API Tiers: What You Can and Cannot Do",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F6",
+        "title": "A Small VPS for a Telegram Bot: Minimum…",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F7",
+        "title": "Latest Models and When to Switch",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F4",
+        "title": "Free Credits and AI Promos: Read the…",
+        "state": "Proposal"
+       }
+      ],
+      "fork": "Each post stands alone"
+     }
+    ],
+    "list": "Article list",
+    "cards": [
+     {
+      "cls": "card card-draft th-t",
+      "img": {
+       "src": "../secure-new-vps-10-minutes-ssh-firewall-updates/t12-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": ""
+      },
+      "a": {
+       "s": "secure-new-vps-10-minutes-ssh-firewall-updates",
+       "l": "en"
+      },
+      "cat": "Security &amp; Infrastructure",
+      "sTag": {
+       "title": "Part 1 of 14, Series F · Hacks, Tips and Tricks",
+       "text": "Series F · 1/14"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draft"
+      },
+      "title": "Secure a New VPS in 10 Minutes (SSH Key, Firewall, Updates)",
+      "blurb": "A 10-minute checklist to secure a new Ubuntu VPS: add an Ed25519 SSH key, disable password login, enable the UFW firewall, and verify automatic updates.",
+      "out": "After reading, you can secure a new VPS with SSH keys, firewall, and auto-updates.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Level: Intermediate",
+       "label": "Intermediate"
+      },
+      "read": "5 min read",
+      "date": "Est. publish: 16 Dec 2026"
+     },
+     {
+      "cls": "card card-draft th-t",
+      "img": {
+       "src": "../safe-api-key-habits-store-limit-rotate-leaked/t10-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": ""
+      },
+      "a": {
+       "s": "safe-api-key-habits-store-limit-rotate-leaked",
+       "l": "en"
+      },
+      "cat": "Security &amp; Infrastructure",
+      "sTag": {
+       "title": "Part 2 of 14, Series F · Hacks, Tips and Tricks",
+       "text": "Series F · 2/14"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draft"
+      },
+      "title": "Safe API Key Habits: Store, Limit, Rotate If Leaked",
+      "blurb": "Safe daily habits for API keys in AI projects: store keys in environment variables, restrict scope and origins, enable push protection, and rotate fast.",
+      "out": "After reading, you can store and restrict API keys, and rotate leaked ones.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Level: Intermediate",
+       "label": "Intermediate"
+      },
+      "read": "5 min read",
+      "date": "Est. publish: 23 Dec 2026"
+     },
+     {
+      "cls": "card card-draft th-t",
+      "img": {
+       "src": "../save-tokens-trim-context-before-sending/t8-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": ""
+      },
+      "a": {
+       "s": "save-tokens-trim-context-before-sending",
+       "l": "en"
+      },
+      "cat": "Productivity",
+      "sTag": {
+       "title": "Part 3 of 14, Series F · Hacks, Tips and Tricks",
+       "text": "Series F · 3/14"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draft"
+      },
+      "title": "Save Tokens: Trim Your Context Before Sending",
+      "blurb": "Save AI tokens before sending a prompt: start fresh threads, trim history and logs, cap output tokens, and count tokens for free with Claude and Gemini.",
+      "out": "After reading, you can trim conversation history before sending a prompt.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "read": "5 min read",
+      "date": "Est. publish: 30 Dec 2026"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t13-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 4 of 14, Series F · Hacks, Tips and Tricks",
+       "text": "Series F · 4/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Set API Spending Caps and Usage Alerts",
+      "out": "After reading, you can configure alerts to monitor API usage.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "date": "Est. publish: 6 Jan 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t11-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "Productivity",
+      "sTag": {
+       "title": "Part 5 of 14, Series F · Hacks, Tips and Tricks",
+       "text": "Series F · 5/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Terminal Tricks: Find Files, Read Logs, Repeat Commands",
+      "out": "After reading, you can find files using the terminal.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "date": "Est. publish: 13 Jan 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t14-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "Developer",
+      "sTag": {
+       "title": "Part 6 of 14, Series F · Hacks, Tips and Tricks",
+       "text": "Series F · 6/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Avoid API Lock-in: Plan a Backup Provider",
+      "out": "After reading, you can plan for a backup API provider.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Level: Intermediate",
+       "label": "Intermediate"
+      },
+      "date": "Est. publish: 20 Jan 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t9-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "Developer",
+      "sTag": {
+       "title": "Part 7 of 14, Series F · Hacks, Tips and Tricks",
+       "text": "Series F · 7/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Prompt Caching: When It Saves Money and When It Does Not",
+      "out": "After reading, you can assess when prompt caching saves money.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Level: Intermediate",
+       "label": "Intermediate"
+      },
+      "date": "Est. publish: 27 Jan 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t1-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 8 of 14, Series F · Hacks, Tips and Tricks",
+       "text": "Series F · 8/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Choosing an Inference API Provider: Models, Cost, Limits",
+      "out": "After reading, you can compare inference API providers by cost and usage limits.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Level: Intermediate",
+       "label": "Intermediate"
+      },
+      "date": "Est. publish: 3 Feb 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t2-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 9 of 14, Series F · Hacks, Tips and Tricks",
+       "text": "Series F · 9/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Model Gateways (OpenRouter): Pros and Cons",
+      "out": "After reading, you can weigh the benefits and drawbacks of the OpenRouter gateway.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Level: Intermediate",
+       "label": "Intermediate"
+      },
+      "date": "Est. publish: 10 Feb 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t3-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "Security &amp; Infrastructure",
+      "sTag": {
+       "title": "Part 10 of 14, Series F · Hacks, Tips and Tricks",
+       "text": "Series F · 10/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "VPS Picks for AI Builders",
+      "out": "After reading, you can choose a VPS for an AI project.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "date": "Est. publish: 17 Feb 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t5-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 11 of 14, Series F · Hacks, Tips and Tricks",
+       "text": "Series F · 11/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Free API Tiers: What You Can and Cannot Do",
+      "out": "After reading, you can check usage limits on free API plans.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "date": "Est. publish: 24 Feb 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t6-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "Security &amp; Infrastructure",
+      "sTag": {
+       "title": "Part 12 of 14, Series F · Hacks, Tips and Tricks",
+       "text": "Series F · 12/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "A Small VPS for a Telegram Bot: Minimum Specs",
+      "out": "After reading, you can determine minimum VPS specifications for a Telegram bot.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "date": "Est. publish: 3 Mar 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t7-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 13 of 14, Series F · Hacks, Tips and Tricks",
+       "text": "Series F · 13/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Latest Models and When to Switch",
+      "out": "After reading, you can assess when to switch AI models.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "date": "Est. publish: 10 Mar 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t4-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 14 of 14, Series F · Hacks, Tips and Tricks",
+       "text": "Series F · 14/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Free Credits and AI Promos: Read the Terms First",
+      "out": "After reading, you can check AI promotion terms before signing up.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "date": "Est. publish: 17 Mar 2027"
+     }
+    ],
+    "date": "Dec 13, 2026"
+   }
+  },
+  "en": {
+   "head": {
+    "title": "Series F: Hacks, Tips and Tricks | Febrianto Widyoutomo",
+    "desc": "Short recurring posts. Fast-changing ones (prices, quotas, models) are reviewed every 7 to 60 days.",
+    "og": "series-covers/tips-960.webp",
+    "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Series F: Hacks, Tips and Tricks\",\"description\":\"Short recurring posts. Fast-changing ones (prices, quotas, models) are reviewed every 7 to 60 days.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-hacks-tips-and-tricks/en/\",\"inLanguage\":\"en\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-13\",\"hasPart\":[{\"@type\":\"BlogPosting\",\"headline\":\"Secure a New VPS in 10 Minutes (SSH Key, Firewall, Updates)\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/secure-new-vps-10-minutes-ssh-firewall-updates/en/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Safe API Key Habits: Store, Limit, Rotate If Leaked\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/en/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Save Tokens: Trim Your Context Before Sending\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/save-tokens-trim-context-before-sending/en/\"}]}",
+    "T": {
+     "id": "Serial F: Hacks, Tips and Tricks | Febrianto Widyoutomo",
+     "en": "Series F: Hacks, Tips and Tricks | Febrianto Widyoutomo"
+    },
+    "noCanon": true,
+    "tQuoted": true
+   },
+   "components": [
+    "meta-collection",
+    "preview",
+    "series-hero",
+    {
+     "shell": [
+      "series-cover",
+      "start",
+      "route",
+      "cards-draft",
+      "updated"
+     ]
+    },
+    "sec"
+   ],
+   "pv": {
+    "banner": "line"
+   },
+   "styles": [
+    "@series-style-route.html",
+    "@series-style-pv.html",
+    "@series-style-dr.html",
+    "@series-style-sa.html",
+    "@series-style-fx.html",
+    "@series-style-st.html",
+    "@sv-7b3eac.html",
+    "@sv-e3f4ac.html",
+    "@sv-36003a.html",
+    "@sv-a60644.html",
+    "@sv-e5379c.html",
+    "@sv-f74f62.html"
+   ],
+   "id": {
+    "nav": [
+     "Dampak",
+     "Pengalaman",
+     "Karya",
+     "Blog",
+     "Kontak"
+    ],
+    "crumb": {
+     "home": "Beranda",
+     "series": "Serial F"
+    },
+    "kicker": "// Serial F · 14 bagian · 3 draf pratinjau · 11 usulan",
+    "h1": {
+     "pre": "Serial F: ",
+     "accent": "Hacks, Tips and Tricks."
+    },
+    "sub": "Tulisan pendek berkala. Yang cepat basi (harga, kuota, model) ditinjau ulang 7 sampai 60 hari sekali.",
+    "facts": "<span>14 bagian, 3 draf pratinjau, 11 usulan</span><span>Semua level · usulan · satu tulisan tiap Rabu</span><span><b>Perkiraan terbit:</b> 16 Des 2026 sampai 17 Mar 2027</span>",
+    "cover": "<figure class=\"sd-cover\"><img src=\"../series-covers/tips-960.webp?v=1\" srcset=\"../series-covers/tips-640.webp?v=1 640w, ../series-covers/tips-960.webp?v=1 960w\" sizes=\"(max-width:600px) 92vw, 760px\" width=\"960\" height=\"540\" alt=\"\" fetchpriority=\"high\" decoding=\"async\" /></figure>",
+    "start": {
+     "h": "Mulai dari mana?",
+     "p": "Serial F berisi tulisan pendek yang berdiri sendiri, jadi boleh dibaca dari mana saja. Tiga tulisan pertama sudah ada drafnya.",
+     "items": [
+      {
+       "a": {
+        "s": "secure-new-vps-10-minutes-ssh-firewall-updates",
+        "l": "id"
+       },
+       "label": "Baru menyewa VPS? Mulai di F12",
+       "note": "Checklist singkat: SSH key, firewall, dan update otomatis."
+      },
+      {
+       "a": {
+        "s": "safe-api-key-habits-store-limit-rotate-leaked",
+        "l": "id"
+       },
+       "label": "Sudah memakai API AI? Mulai di F10",
+       "note": "Kebiasaan aman API key, lalu hemat token di F8 dan batas biaya di F13."
+      },
+      {
+       "label": "Sedang memilih penyedia, VPS, atau model? Mulai di F1 (usulan)",
+       "note": "Penyedia inference API, gateway model, VPS, kuota gratis, dan model terbaru."
+      }
+     ],
+     "note": "Tulisan yang cepat basi (harga, kuota, model) ditinjau ulang 7 sampai 60 hari sekali."
+    },
+    "order": "Urutan baca",
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Kelompok 1",
+      "h": "Kebiasaan aman dan hemat",
+      "p": "VPS, API key, token, batas biaya, dan terminal.",
+      "n": 5,
+      "nodes": [
+       {
+        "st": "is-draft",
+        "code": "F12",
+        "title": "Amankan VPS Baru dalam 10 Menit",
+        "state": "Draf · Pratinjau",
+        "a": {
+         "s": "secure-new-vps-10-minutes-ssh-firewall-updates",
+         "l": "id"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "F10",
+        "title": "Kebiasaan Aman API Key: Simpan, Batasi,…",
+        "state": "Draf · Pratinjau",
+        "a": {
+         "s": "safe-api-key-habits-store-limit-rotate-leaked",
+         "l": "id"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "F8",
+        "title": "Hemat Token: Rapikan Konteks Sebelum…",
+        "state": "Draf · Pratinjau",
+        "a": {
+         "s": "save-tokens-trim-context-before-sending",
+         "l": "id"
+        }
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F13",
+        "title": "Atur Batas Biaya dan Alarm Penggunaan API",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F11",
+        "title": "Trik Terminal: Cari File, Baca Log,…",
+        "state": "Usulan"
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Kelompok 2",
+      "h": "API dan penyedia",
+      "p": "Cadangan penyedia, prompt caching, penyedia inference, dan gateway.",
+      "n": 4,
+      "nodes": [
+       {
+        "st": "is-soon is-prop",
+        "code": "F14",
+        "title": "Jangan Terkunci Satu API: Siapkan…",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F9",
+        "title": "Prompt Caching: Kapan Menghemat dan…",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F1",
+        "title": "Memilih Penyedia Inference API: Model,…",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F2",
+        "title": "Gateway Model (OpenRouter): Untung dan…",
+        "state": "Usulan"
+       }
+      ],
+      "fork": "Tiap tulisan berdiri sendiri"
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Kelompok 3",
+      "h": "VPS, kuota, dan model",
+      "p": "Pilihan VPS, paket gratis, model terbaru, dan promo.",
+      "n": 5,
+      "nodes": [
+       {
+        "st": "is-soon is-prop",
+        "code": "F3",
+        "title": "Rekomendasi VPS untuk Builder AI",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F5",
+        "title": "Kuota Paket Gratis API: Apa yang Boleh…",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F6",
+        "title": "VPS Kecil untuk Bot Telegram:…",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F7",
+        "title": "Model Terbaru dan Kapan Layak Pindah",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F4",
+        "title": "Kredit Gratis dan Promo AI: Cek Syarat…",
+        "state": "Usulan"
+       }
+      ],
+      "fork": "Tiap tulisan berdiri sendiri"
+     }
+    ],
+    "list": "Daftar artikel",
+    "cards": [
+     {
+      "cls": "card card-draft th-t",
+      "img": {
+       "src": "../secure-new-vps-10-minutes-ssh-firewall-updates/t12-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": ""
+      },
+      "a": {
+       "s": "secure-new-vps-10-minutes-ssh-firewall-updates",
+       "l": "id"
+      },
+      "cat": "Keamanan &amp; Infrastruktur",
+      "sTag": {
+       "title": "Bagian 1 dari 14, Serial F · Hacks, Tips and Tricks",
+       "text": "Serial F · 1/14"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draf"
+      },
+      "title": "Amankan VPS Baru dalam 10 Menit (SSH Key, Firewall, Update)",
+      "blurb": "Checklist 10 menit mengamankan VPS Ubuntu baru: pasang SSH key Ed25519, matikan login password, aktifkan firewall UFW, dan nyalakan update otomatis aman.",
+      "out": "Setelah membaca, kamu bisa mengamankan VPS baru dengan SSH key, firewall, dan update otomatis.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Tingkat: Menengah",
+       "label": "Menengah"
+      },
+      "read": "4 menit baca",
+      "date": "Perkiraan terbit: 16 Des 2026"
+     },
+     {
+      "cls": "card card-draft th-t",
+      "img": {
+       "src": "../safe-api-key-habits-store-limit-rotate-leaked/t10-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": ""
+      },
+      "a": {
+       "s": "safe-api-key-habits-store-limit-rotate-leaked",
+       "l": "id"
+      },
+      "cat": "Keamanan &amp; Infrastruktur",
+      "sTag": {
+       "title": "Bagian 2 dari 14, Serial F · Hacks, Tips and Tricks",
+       "text": "Serial F · 2/14"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draf"
+      },
+      "title": "Kebiasaan Aman API Key: Simpan, Batasi, Ganti Saat Bocor",
+      "blurb": "Kebiasaan aman mengelola API key di proyek AI: simpan di environment variable bukan kode, batasi izin kunci, nyalakan push protection, dan rotasi cepat.",
+      "out": "Setelah membaca, kamu bisa menyimpan, membatasi, dan mengganti API key yang bocor.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Tingkat: Menengah",
+       "label": "Menengah"
+      },
+      "read": "5 menit baca",
+      "date": "Perkiraan terbit: 23 Des 2026"
+     },
+     {
+      "cls": "card card-draft th-t",
+      "img": {
+       "src": "../save-tokens-trim-context-before-sending/t8-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": ""
+      },
+      "a": {
+       "s": "save-tokens-trim-context-before-sending",
+       "l": "id"
+      },
+      "cat": "Produktivitas",
+      "sTag": {
+       "title": "Bagian 3 dari 14, Serial F · Hacks, Tips and Tricks",
+       "text": "Serial F · 3/14"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draf"
+      },
+      "title": "Hemat Token: Rapikan Konteks Sebelum Kirim Prompt",
+      "blurb": "Cara hemat token AI sebelum kirim prompt: mulai thread baru, pangkas riwayat dan log, batasi output, dan hitung token gratis lewat API Claude atau Gemini.",
+      "out": "Setelah membaca, kamu bisa memangkas riwayat percakapan sebelum mengirim prompt.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "read": "4 menit baca",
+      "date": "Perkiraan terbit: 30 Des 2026"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t13-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 4 dari 14, Serial F · Hacks, Tips and Tricks",
+       "text": "Serial F · 4/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Atur Batas Biaya dan Alarm Penggunaan API",
+      "out": "Setelah membaca, kamu bisa mengatur alarm untuk memantau penggunaan API.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "date": "Perkiraan terbit: 6 Jan 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t11-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "Produktivitas",
+      "sTag": {
+       "title": "Bagian 5 dari 14, Serial F · Hacks, Tips and Tricks",
+       "text": "Serial F · 5/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Trik Terminal: Cari File, Baca Log, Ulangi Perintah",
+      "out": "Setelah membaca, kamu bisa mencari file melalui terminal.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "date": "Perkiraan terbit: 13 Jan 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t14-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "Developer",
+      "sTag": {
+       "title": "Bagian 6 dari 14, Serial F · Hacks, Tips and Tricks",
+       "text": "Serial F · 6/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Jangan Terkunci Satu API: Siapkan Cadangan Penyedia",
+      "out": "Setelah membaca, kamu bisa merencanakan penyedia API cadangan.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Tingkat: Menengah",
+       "label": "Menengah"
+      },
+      "date": "Perkiraan terbit: 20 Jan 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t9-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "Developer",
+      "sTag": {
+       "title": "Bagian 7 dari 14, Serial F · Hacks, Tips and Tricks",
+       "text": "Serial F · 7/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Prompt Caching: Kapan Menghemat dan Kapan Tidak",
+      "out": "Setelah membaca, kamu bisa menilai kapan prompt caching menghemat biaya.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Tingkat: Menengah",
+       "label": "Menengah"
+      },
+      "date": "Perkiraan terbit: 27 Jan 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t1-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 8 dari 14, Serial F · Hacks, Tips and Tricks",
+       "text": "Serial F · 8/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Memilih Penyedia Inference API: Model, Biaya, Batas Pakai",
+      "out": "Setelah membaca, kamu bisa membandingkan penyedia inference API berdasarkan biaya dan batas penggunaan.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Tingkat: Menengah",
+       "label": "Menengah"
+      },
+      "date": "Perkiraan terbit: 3 Feb 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t2-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 9 dari 14, Serial F · Hacks, Tips and Tricks",
+       "text": "Serial F · 9/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Gateway Model (OpenRouter): Untung dan Ruginya",
+      "out": "Setelah membaca, kamu bisa menimbang keuntungan dan kerugian gateway OpenRouter.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Tingkat: Menengah",
+       "label": "Menengah"
+      },
+      "date": "Perkiraan terbit: 10 Feb 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t3-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "Keamanan &amp; Infrastruktur",
+      "sTag": {
+       "title": "Bagian 10 dari 14, Serial F · Hacks, Tips and Tricks",
+       "text": "Serial F · 10/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Rekomendasi VPS untuk Builder AI",
+      "out": "Setelah membaca, kamu bisa memilih VPS untuk proyek AI.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "date": "Perkiraan terbit: 17 Feb 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t5-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 11 dari 14, Serial F · Hacks, Tips and Tricks",
+       "text": "Serial F · 11/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Kuota Paket Gratis API: Apa yang Boleh dan Tidak",
+      "out": "Setelah membaca, kamu bisa memeriksa batas penggunaan paket API gratis.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "date": "Perkiraan terbit: 24 Feb 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t6-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "Keamanan &amp; Infrastruktur",
+      "sTag": {
+       "title": "Bagian 12 dari 14, Serial F · Hacks, Tips and Tricks",
+       "text": "Serial F · 12/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "VPS Kecil untuk Bot Telegram: Spesifikasi Minimum",
+      "out": "Setelah membaca, kamu bisa menentukan spesifikasi minimum VPS untuk bot Telegram.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "date": "Perkiraan terbit: 3 Mar 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t7-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 13 dari 14, Serial F · Hacks, Tips and Tricks",
+       "text": "Serial F · 13/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Model Terbaru dan Kapan Layak Pindah",
+      "out": "Setelah membaca, kamu bisa menilai kapan perlu beralih model AI.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "date": "Perkiraan terbit: 10 Mar 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t4-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 14 dari 14, Serial F · Hacks, Tips and Tricks",
+       "text": "Serial F · 14/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Kredit Gratis dan Promo AI: Cek Syarat Sebelum Daftar",
+      "out": "Setelah membaca, kamu bisa memeriksa syarat promo AI sebelum mendaftar.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "date": "Perkiraan terbit: 17 Mar 2027"
+     }
+    ],
+    "date": "13 Des 2026"
+   },
+   "en": {
+    "nav": [
+     "Impact",
+     "Experience",
+     "Work",
+     "Blog",
+     "Contact"
+    ],
+    "crumb": {
+     "home": "Home",
+     "series": "Series F"
+    },
+    "kicker": "// Series F · 14 parts · 3 preview drafts · 11 proposals",
+    "h1": {
+     "pre": "Series F: ",
+     "accent": "Hacks, Tips and Tricks."
+    },
+    "sub": "Short recurring posts. Fast-changing ones (prices, quotas, models) are reviewed every 7 to 60 days.",
+    "facts": "<span>14 parts, 3 preview drafts, 11 proposals</span><span>All levels · proposal · one post every Wednesday</span><span><b>Est. publish:</b> 16 Dec 2026 to 17 Mar 2027</span>",
+    "cover": "<figure class=\"sd-cover\"><img src=\"../series-covers/tips-960.webp?v=1\" srcset=\"../series-covers/tips-640.webp?v=1 640w, ../series-covers/tips-960.webp?v=1 960w\" sizes=\"(max-width:600px) 92vw, 760px\" width=\"960\" height=\"540\" alt=\"\" fetchpriority=\"high\" decoding=\"async\" /></figure>",
+    "start": {
+     "h": "Where to start?",
+     "p": "Series F is a set of short, standalone posts, so you can read them in any order. The first three have drafts.",
+     "items": [
+      {
+       "a": {
+        "s": "secure-new-vps-10-minutes-ssh-firewall-updates",
+        "l": "en"
+       },
+       "label": "Just rented a VPS? Start at F12",
+       "note": "A short checklist: SSH key, firewall, and automatic updates."
+      },
+      {
+       "a": {
+        "s": "safe-api-key-habits-store-limit-rotate-leaked",
+        "l": "en"
+       },
+       "label": "Already using an AI API? Start at F10",
+       "note": "Safe API key habits, then saving tokens in F8 and spending caps in F13."
+      },
+      {
+       "label": "Choosing a provider, VPS, or model? Start at F1 (proposal)",
+       "note": "Inference API providers, model gateways, VPS picks, free tiers, and the latest models."
+      }
+     ],
+     "note": "Fast-changing posts (prices, quotas, models) are reviewed every 7 to 60 days."
+    },
+    "order": "Reading order",
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Group 1",
+      "h": "Safe and frugal habits",
+      "p": "VPS, API keys, tokens, spending caps, and the terminal.",
+      "n": 5,
+      "nodes": [
+       {
+        "st": "is-draft",
+        "code": "F12",
+        "title": "Secure a New VPS in 10 Minutes",
+        "state": "Draft · Preview",
+        "a": {
+         "s": "secure-new-vps-10-minutes-ssh-firewall-updates",
+         "l": "en"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "F10",
+        "title": "Safe API Key Habits: Store, Limit,…",
+        "state": "Draft · Preview",
+        "a": {
+         "s": "safe-api-key-habits-store-limit-rotate-leaked",
+         "l": "en"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "F8",
+        "title": "Save Tokens: Trim Your Context Before…",
+        "state": "Draft · Preview",
+        "a": {
+         "s": "save-tokens-trim-context-before-sending",
+         "l": "en"
+        }
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F13",
+        "title": "Set API Spending Caps and Usage Alerts",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F11",
+        "title": "Terminal Tricks: Find Files, Read Logs,…",
+        "state": "Proposal"
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Group 2",
+      "h": "APIs and providers",
+      "p": "Backup providers, prompt caching, inference providers, and gateways.",
+      "n": 4,
+      "nodes": [
+       {
+        "st": "is-soon is-prop",
+        "code": "F14",
+        "title": "Avoid API Lock-in: Plan a Backup Provider",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F9",
+        "title": "Prompt Caching: When It Saves Money and…",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F1",
+        "title": "Choosing an Inference API Provider:…",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F2",
+        "title": "Model Gateways (OpenRouter): Pros and Cons",
+        "state": "Proposal"
+       }
+      ],
+      "fork": "Each post stands alone"
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Group 3",
+      "h": "VPS, quotas, and models",
+      "p": "VPS picks, free tiers, latest models, and promos.",
+      "n": 5,
+      "nodes": [
+       {
+        "st": "is-soon is-prop",
+        "code": "F3",
+        "title": "VPS Picks for AI Builders",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F5",
+        "title": "Free API Tiers: What You Can and Cannot Do",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F6",
+        "title": "A Small VPS for a Telegram Bot: Minimum…",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F7",
+        "title": "Latest Models and When to Switch",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "F4",
+        "title": "Free Credits and AI Promos: Read the…",
+        "state": "Proposal"
+       }
+      ],
+      "fork": "Each post stands alone"
+     }
+    ],
+    "list": "Article list",
+    "cards": [
+     {
+      "cls": "card card-draft th-t",
+      "img": {
+       "src": "../secure-new-vps-10-minutes-ssh-firewall-updates/t12-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": ""
+      },
+      "a": {
+       "s": "secure-new-vps-10-minutes-ssh-firewall-updates",
+       "l": "en"
+      },
+      "cat": "Security &amp; Infrastructure",
+      "sTag": {
+       "title": "Part 1 of 14, Series F · Hacks, Tips and Tricks",
+       "text": "Series F · 1/14"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draft"
+      },
+      "title": "Secure a New VPS in 10 Minutes (SSH Key, Firewall, Updates)",
+      "blurb": "A 10-minute checklist to secure a new Ubuntu VPS: add an Ed25519 SSH key, disable password login, enable the UFW firewall, and verify automatic updates.",
+      "out": "After reading, you can secure a new VPS with SSH keys, firewall, and auto-updates.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Level: Intermediate",
+       "label": "Intermediate"
+      },
+      "read": "5 min read",
+      "date": "Est. publish: 16 Dec 2026"
+     },
+     {
+      "cls": "card card-draft th-t",
+      "img": {
+       "src": "../safe-api-key-habits-store-limit-rotate-leaked/t10-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": ""
+      },
+      "a": {
+       "s": "safe-api-key-habits-store-limit-rotate-leaked",
+       "l": "en"
+      },
+      "cat": "Security &amp; Infrastructure",
+      "sTag": {
+       "title": "Part 2 of 14, Series F · Hacks, Tips and Tricks",
+       "text": "Series F · 2/14"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draft"
+      },
+      "title": "Safe API Key Habits: Store, Limit, Rotate If Leaked",
+      "blurb": "Safe daily habits for API keys in AI projects: store keys in environment variables, restrict scope and origins, enable push protection, and rotate fast.",
+      "out": "After reading, you can store and restrict API keys, and rotate leaked ones.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Level: Intermediate",
+       "label": "Intermediate"
+      },
+      "read": "5 min read",
+      "date": "Est. publish: 23 Dec 2026"
+     },
+     {
+      "cls": "card card-draft th-t",
+      "img": {
+       "src": "../save-tokens-trim-context-before-sending/t8-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": ""
+      },
+      "a": {
+       "s": "save-tokens-trim-context-before-sending",
+       "l": "en"
+      },
+      "cat": "Productivity",
+      "sTag": {
+       "title": "Part 3 of 14, Series F · Hacks, Tips and Tricks",
+       "text": "Series F · 3/14"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draft"
+      },
+      "title": "Save Tokens: Trim Your Context Before Sending",
+      "blurb": "Save AI tokens before sending a prompt: start fresh threads, trim history and logs, cap output tokens, and count tokens for free with Claude and Gemini.",
+      "out": "After reading, you can trim conversation history before sending a prompt.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "read": "5 min read",
+      "date": "Est. publish: 30 Dec 2026"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t13-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 4 of 14, Series F · Hacks, Tips and Tricks",
+       "text": "Series F · 4/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Set API Spending Caps and Usage Alerts",
+      "out": "After reading, you can configure alerts to monitor API usage.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "date": "Est. publish: 6 Jan 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t11-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "Productivity",
+      "sTag": {
+       "title": "Part 5 of 14, Series F · Hacks, Tips and Tricks",
+       "text": "Series F · 5/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Terminal Tricks: Find Files, Read Logs, Repeat Commands",
+      "out": "After reading, you can find files using the terminal.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "date": "Est. publish: 13 Jan 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t14-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "Developer",
+      "sTag": {
+       "title": "Part 6 of 14, Series F · Hacks, Tips and Tricks",
+       "text": "Series F · 6/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Avoid API Lock-in: Plan a Backup Provider",
+      "out": "After reading, you can plan for a backup API provider.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Level: Intermediate",
+       "label": "Intermediate"
+      },
+      "date": "Est. publish: 20 Jan 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t9-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "Developer",
+      "sTag": {
+       "title": "Part 7 of 14, Series F · Hacks, Tips and Tricks",
+       "text": "Series F · 7/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Prompt Caching: When It Saves Money and When It Does Not",
+      "out": "After reading, you can assess when prompt caching saves money.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Level: Intermediate",
+       "label": "Intermediate"
+      },
+      "date": "Est. publish: 27 Jan 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t1-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 8 of 14, Series F · Hacks, Tips and Tricks",
+       "text": "Series F · 8/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Choosing an Inference API Provider: Models, Cost, Limits",
+      "out": "After reading, you can compare inference API providers by cost and usage limits.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Level: Intermediate",
+       "label": "Intermediate"
+      },
+      "date": "Est. publish: 3 Feb 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t2-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 9 of 14, Series F · Hacks, Tips and Tricks",
+       "text": "Series F · 9/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Model Gateways (OpenRouter): Pros and Cons",
+      "out": "After reading, you can weigh the benefits and drawbacks of the OpenRouter gateway.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Level: Intermediate",
+       "label": "Intermediate"
+      },
+      "date": "Est. publish: 10 Feb 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t3-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "Security &amp; Infrastructure",
+      "sTag": {
+       "title": "Part 10 of 14, Series F · Hacks, Tips and Tricks",
+       "text": "Series F · 10/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "VPS Picks for AI Builders",
+      "out": "After reading, you can choose a VPS for an AI project.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "date": "Est. publish: 17 Feb 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t5-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 11 of 14, Series F · Hacks, Tips and Tricks",
+       "text": "Series F · 11/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Free API Tiers: What You Can and Cannot Do",
+      "out": "After reading, you can check usage limits on free API plans.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "date": "Est. publish: 24 Feb 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t6-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "Security &amp; Infrastructure",
+      "sTag": {
+       "title": "Part 12 of 14, Series F · Hacks, Tips and Tricks",
+       "text": "Series F · 12/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "A Small VPS for a Telegram Bot: Minimum Specs",
+      "out": "After reading, you can determine minimum VPS specifications for a Telegram bot.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "date": "Est. publish: 3 Mar 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t7-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 13 of 14, Series F · Hacks, Tips and Tricks",
+       "text": "Series F · 13/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Latest Models and When to Switch",
+      "out": "After reading, you can assess when to switch AI models.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "date": "Est. publish: 10 Mar 2027"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/t4-1.webp",
+       "w": 1664,
+       "h": 936,
+       "alt": "",
+       "dec": true
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 14 of 14, Series F · Hacks, Tips and Tricks",
+       "text": "Series F · 14/14"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Free Credits and AI Promos: Read the Terms First",
+      "out": "After reading, you can check AI promotion terms before signing up.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "date": "Est. publish: 17 Mar 2027"
+     }
+    ],
+    "date": "Dec 13, 2026"
+   }
+  }
+ }
+}

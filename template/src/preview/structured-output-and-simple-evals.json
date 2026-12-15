@@ -1,0 +1,164 @@
+{
+ "slug": "structured-output-and-simple-evals",
+ "kind": "stub",
+ "langs": {
+  "en": {
+   "title": "Structured Output and Simple Evals",
+   "desc": "Use a JSON schema for LLM output, handle refusals and incomplete responses, and measure quality with simple evaluations you can repeat.",
+   "mid": "1b8ef8",
+   "comment": "Draf pratinjau 2026-12-13. Alamat canonical memakai pola root; slug final menunggu redaksi. Halaman ini noindex.",
+   "dateModified": "2026-12-13",
+   "series": "Practical AI & ML Foundations",
+   "crumb": [
+    "Home",
+    "Blog",
+    "Structured Output and Simple Evals"
+   ],
+   "faqLd": [
+    {
+     "q": "How does JSON mode differ from structured output?",
+     "a": "JSON mode ensures valid JSON but does not by itself ensure that fields and values follow your application contract. Structured output adds schema constraints under supported conditions. Still check response status, model support, and business rules before allowing the returned data to drive the next step in your application."
+    },
+    {
+     "q": "Does a schema guarantee a correct answer?",
+     "a": "No. A schema helps ensure data structure, such as required fields and allowed categories, but a model can still choose the wrong category for a message. Use examples with reference answers to evaluate meaning. Add business rule validation before using results to make decisions or take actions in the application."
+    },
+    {
+     "q": "What should happen after a refusal or truncated response?",
+     "a": "Check response status before treating content as complete data. Keep refusals, truncated responses, and API failures separate from the normal success path. Use the indicators documented by your provider. Do not fill missing fields with plausible guesses, because subsequent actions could then depend on a result that was never completed."
+    },
+    {
+     "q": "What is an eval, and why use one?",
+     "a": "An eval is a planned check of whether results meet defined success criteria. For classification, compare output categories with reference categories across the same message set. Repeat the evaluation after changing a prompt or model so improvement decisions do not depend solely on a few answers that happen to look convincing."
+    },
+    {
+     "q": "How many test examples are enough to start?",
+     "a": "As an author recommendation, start with 20 to 50 examples covering clear, ambiguous, and unexpected messages. This count is not a sufficiency standard. Add cases from real failures, check reference answer quality, and expand evaluation according to the diversity of inputs and the consequences of mistakes in your application."
+    }
+   ],
+   "banner": "<div class=\"pv-banner is-draft\" role=\"note\"><span lang=\"id\">DRAF · Pratinjau, belum tayang</span><span aria-hidden=\"true\"> · </span><span lang=\"en\">DRAFT · Preview, not live</span></div>\n",
+   "crumbSeries": "Practical AI &amp; ML Foundations",
+   "kicker": "Series H · Practical AI &amp; ML Foundations · H4",
+   "badge": "Draft · Preview",
+   "h1": "Structured Output and Simple Evals",
+   "lead": "Use a JSON schema for LLM output, handle refusals and incomplete responses, and measure quality with simple evaluations you can repeat.",
+   "dt": "2026-12-13",
+   "dateText": "Draft Dec 13, 2026",
+   "read": "4 min read",
+   "heroSrc": "../../proposal-img/fondasi4-1.webp?v=1",
+   "heroAlt": "Rows of blue cubes pass through a gate with a gold checkmark.",
+   "heroSize": "960x540",
+   "tocTitle": "On this page",
+   "toc": "<li><a href=\"#en-s1\">Start with one data contract</a></li><li><a href=\"#en-s2\">Practical response handling</a></li><li><a href=\"#en-s3\">Build a simple evaluation</a></li><li><a href=\"#en-s4\">How to check</a></li><li><a href=\"#en-faq\">Frequently asked questions</a></li><li><a href=\"#en-s5\">GEO summary</a></li><li><a href=\"#en-s6\">Related articles</a></li><li><a href=\"#en-s7\">Sources</a></li>",
+   "faq": [
+    {
+     "q": "How does JSON mode differ from structured output?",
+     "a": "JSON mode ensures valid JSON but does not by itself ensure that fields and values follow your application contract. Structured output adds schema constraints under supported conditions. Still check response status, model support, and business rules before allowing the returned data to drive the next step in your application."
+    },
+    {
+     "q": "Does a schema guarantee a correct answer?",
+     "a": "No. A schema helps ensure data structure, such as required fields and allowed categories, but a model can still choose the wrong category for a message. Use examples with reference answers to evaluate meaning. Add business rule validation before using results to make decisions or take actions in the application."
+    },
+    {
+     "q": "What should happen after a refusal or truncated response?",
+     "a": "Check response status before treating content as complete data. Keep refusals, truncated responses, and API failures separate from the normal success path. Use the indicators documented by your provider. Do not fill missing fields with plausible guesses, because subsequent actions could then depend on a result that was never completed."
+    },
+    {
+     "q": "What is an eval, and why use one?",
+     "a": "An eval is a planned check of whether results meet defined success criteria. For classification, compare output categories with reference categories across the same message set. Repeat the evaluation after changing a prompt or model so improvement decisions do not depend solely on a few answers that happen to look convincing."
+    },
+    {
+     "q": "How many test examples are enough to start?",
+     "a": "As an author recommendation, start with 20 to 50 examples covering clear, ambiguous, and unexpected messages. This count is not a sufficiency standard. Add cases from real failures, check reference answer quality, and expand evaluation according to the diversity of inputs and the consequences of mistakes in your application."
+    }
+   ],
+   "body": "en.body.html",
+   "pager": "<nav class=\"series-pager\" aria-label=\"Series H navigation\"><a class=\"sp-prev\" href=\"../../from-prompt-engineering-to-context-engineering/en/\" rel=\"prev\"><span class=\"sp-dir\">← Previous · H3</span><span class=\"sp-title\">From Prompt Engineering to Context Engineering: Managing Memory, Tokens, and Prompt Caching for Accurate, Low-Cost AI</span></a><a class=\"sp-next\" href=\"../../series-practical-ai-ml-foundations/en/\"><span class=\"sp-dir\">Series H complete →</span><span class=\"sp-title\">See the whole series</span></a></nav><p class=\"sp-meta\">Series H · Part 4 of 4 · <a href=\"../../series-practical-ai-ml-foundations/en/\">See the whole series&nbsp;→</a></p>",
+   "cta": "<p class=\"kicker\">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and FAQ on this page.</p><a class=\"btn btn-lime btn-block\" href=\"#en-faq\">Open the FAQ</a>",
+   "sideLine": "Series H, part 4 of 4.",
+   "sideKick": "Series",
+   "seriesSlug": "series-practical-ai-ml-foundations",
+   "moreSeries": "See the whole series",
+   "moreAll": "See all articles"
+  },
+  "id": {
+   "title": "Structured Output dan Evaluasi Sederhana",
+   "desc": "Gunakan skema JSON untuk keluaran LLM, tangani penolakan dan respons tidak lengkap, lalu ukur mutu dengan evaluasi sederhana yang bisa diulang.",
+   "mid": "1b8ef8",
+   "comment": "Draf pratinjau 2026-12-13. Alamat canonical memakai pola root; slug final menunggu redaksi. Halaman ini noindex.",
+   "dateModified": "2026-12-13",
+   "series": "Fondasi AI & ML Praktis",
+   "crumb": [
+    "Beranda",
+    "Blog",
+    "Structured Output dan Evaluasi Sederhana"
+   ],
+   "faqLd": [
+    {
+     "q": "Apa bedanya JSON mode dan structured output?",
+     "a": "JSON mode memastikan keluaran berbentuk JSON yang valid, tetapi tidak dengan sendirinya memastikan field dan nilainya mengikuti kontrak aplikasi. Structured output menambahkan pembatasan skema pada kondisi yang didukung. Tetap periksa status respons, dukungan model, dan aturan bisnis sebelum memakai data untuk langkah berikutnya dalam aplikasi."
+    },
+    {
+     "q": "Apakah skema menjamin jawaban benar?",
+     "a": "Tidak. Skema membantu memastikan bentuk data, misalnya field wajib dan kategori yang diizinkan, tetapi model masih bisa memilih kategori yang salah untuk isi pesan. Gunakan contoh berjawaban acuan untuk menilai makna. Tambahkan validasi aturan bisnis sebelum hasil dipakai untuk keputusan atau tindakan di aplikasi."
+    },
+    {
+     "q": "Apa yang dilakukan jika model menolak atau respons terpotong?",
+     "a": "Periksa status respons sebelum membaca hasil sebagai data lengkap. Pisahkan penolakan, respons terpotong, dan kegagalan API dari jalur hasil normal. Gunakan penanda yang didokumentasikan penyedia. Jangan mengisi field hilang dengan tebakan yang terlihat sah, karena tindakan berikutnya dapat memakai hasil yang sebenarnya belum selesai."
+    },
+    {
+     "q": "Apa itu eval dan mengapa perlu?",
+     "a": "Eval adalah pemeriksaan terencana untuk melihat apakah hasil memenuhi kriteria sukses. Dalam contoh klasifikasi, bandingkan kategori keluaran dengan kategori acuan pada kumpulan pesan yang sama. Ulangi setelah prompt atau model berubah agar keputusan perbaikan tidak hanya bergantung pada beberapa jawaban yang kebetulan terlihat meyakinkan."
+    },
+    {
+     "q": "Berapa contoh uji yang cukup untuk mulai?",
+     "a": "Sebagai saran penulis, mulai dengan 20 sampai 50 contoh yang mencakup pesan jelas, ambigu, dan di luar kategori. Jumlah itu bukan standar kecukupan. Tambahkan kasus dari kegagalan nyata, periksa kualitas jawaban acuan, dan perluas evaluasi mengikuti keragaman serta dampak kesalahan dalam aplikasi yang dibangun."
+    }
+   ],
+   "banner": "<div class=\"pv-banner is-draft\" role=\"note\"><span lang=\"id\">DRAF · Pratinjau, belum tayang</span><span aria-hidden=\"true\"> · </span><span lang=\"en\">DRAFT · Preview, not live</span></div>\n",
+   "crumbSeries": "Fondasi AI &amp; ML Praktis",
+   "kicker": "Serial H · Fondasi AI &amp; ML Praktis · H4",
+   "badge": "Draf · Pratinjau",
+   "h1": "Structured Output dan Evaluasi Sederhana",
+   "lead": "Gunakan skema JSON untuk keluaran LLM, tangani penolakan dan respons tidak lengkap, lalu ukur mutu dengan evaluasi sederhana yang bisa diulang.",
+   "dt": "2026-12-13",
+   "dateText": "Draf 13 Des 2026",
+   "read": "4 menit baca",
+   "heroSrc": "../../proposal-img/fondasi4-1.webp?v=1",
+   "heroAlt": "Barisan kubus biru melewati gerbang dengan tanda centang emas.",
+   "heroSize": "960x540",
+   "tocTitle": "Di halaman ini",
+   "toc": "<li><a href=\"#id-s1\">Mulai dari satu kontrak data</a></li><li><a href=\"#id-s2\">Langkah praktis menangani respons</a></li><li><a href=\"#id-s3\">Buat evaluasi sederhana</a></li><li><a href=\"#id-s4\">Cara memeriksa</a></li><li><a href=\"#id-faq\">Tanya jawab</a></li><li><a href=\"#id-s5\">Ringkasan GEO</a></li><li><a href=\"#id-s6\">Artikel terkait</a></li><li><a href=\"#id-s7\">Daftar sumber</a></li>",
+   "faq": [
+    {
+     "q": "Apa bedanya JSON mode dan structured output?",
+     "a": "JSON mode memastikan keluaran berbentuk JSON yang valid, tetapi tidak dengan sendirinya memastikan field dan nilainya mengikuti kontrak aplikasi. Structured output menambahkan pembatasan skema pada kondisi yang didukung. Tetap periksa status respons, dukungan model, dan aturan bisnis sebelum memakai data untuk langkah berikutnya dalam aplikasi."
+    },
+    {
+     "q": "Apakah skema menjamin jawaban benar?",
+     "a": "Tidak. Skema membantu memastikan bentuk data, misalnya field wajib dan kategori yang diizinkan, tetapi model masih bisa memilih kategori yang salah untuk isi pesan. Gunakan contoh berjawaban acuan untuk menilai makna. Tambahkan validasi aturan bisnis sebelum hasil dipakai untuk keputusan atau tindakan di aplikasi."
+    },
+    {
+     "q": "Apa yang dilakukan jika model menolak atau respons terpotong?",
+     "a": "Periksa status respons sebelum membaca hasil sebagai data lengkap. Pisahkan penolakan, respons terpotong, dan kegagalan API dari jalur hasil normal. Gunakan penanda yang didokumentasikan penyedia. Jangan mengisi field hilang dengan tebakan yang terlihat sah, karena tindakan berikutnya dapat memakai hasil yang sebenarnya belum selesai."
+    },
+    {
+     "q": "Apa itu eval dan mengapa perlu?",
+     "a": "Eval adalah pemeriksaan terencana untuk melihat apakah hasil memenuhi kriteria sukses. Dalam contoh klasifikasi, bandingkan kategori keluaran dengan kategori acuan pada kumpulan pesan yang sama. Ulangi setelah prompt atau model berubah agar keputusan perbaikan tidak hanya bergantung pada beberapa jawaban yang kebetulan terlihat meyakinkan."
+    },
+    {
+     "q": "Berapa contoh uji yang cukup untuk mulai?",
+     "a": "Sebagai saran penulis, mulai dengan 20 sampai 50 contoh yang mencakup pesan jelas, ambigu, dan di luar kategori. Jumlah itu bukan standar kecukupan. Tambahkan kasus dari kegagalan nyata, periksa kualitas jawaban acuan, dan perluas evaluasi mengikuti keragaman serta dampak kesalahan dalam aplikasi yang dibangun."
+    }
+   ],
+   "body": "id.body.html",
+   "pager": "<nav class=\"series-pager\" aria-label=\"Navigasi Serial H\"><a class=\"sp-prev\" href=\"../../from-prompt-engineering-to-context-engineering/id/\" rel=\"prev\"><span class=\"sp-dir\">← Sebelumnya · H3</span><span class=\"sp-title\">Prompt Engineering ke Context Engineering: Cara Mengatur Memori, Token, dan Prompt Caching agar AI Lebih Akurat dan Hemat</span></a><a class=\"sp-next\" href=\"../../series-practical-ai-ml-foundations/id/\"><span class=\"sp-dir\">Serial H selesai →</span><span class=\"sp-title\">Lihat seluruh serial</span></a></nav><p class=\"sp-meta\">Serial H · Bagian 4 dari 4 · <a href=\"../../series-practical-ai-ml-foundations/id/\">Lihat seluruh serial&nbsp;→</a></p>",
+   "cta": "<p class=\"kicker\">// Ringkas</p><h3>Mau versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class=\"btn btn-lime btn-block\" href=\"#id-faq\">Buka tanya jawab</a>",
+   "sideLine": "Serial H, bagian 4 dari 4.",
+   "sideKick": "Serial",
+   "seriesSlug": "series-practical-ai-ml-foundations",
+   "moreSeries": "Lihat seluruh serial",
+   "moreAll": "Lihat semua artikel"
+  }
+ }
+}

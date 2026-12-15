@@ -57,7 +57,7 @@ function renderPage(page, edition, global) {
   const block = (l) => {
     const d = blockData(l);
     const hidden = kind === 'article' && !(((typeof ed.defLang === 'object' ? ed.defLang[edition] : ed.defLang) ? l === (typeof ed.defLang === 'object' ? ed.defLang[edition] : ed.defLang) : sub ? l === edition : l === 'en')) ? ' hidden' : '';
-    return '<div lang="' + l + '" data-language="' + l + '"' + hidden + '>\n' + (ed.blkGap ? '\n' : '') + COMP.header.render(d, l, ctx) + '<main>\n' + render(ed.components, d, l) + '</main>\n' + COMP.footer.render(d, l, ctx) + '</div>\n';
+    return '<div lang="' + l + '" data-language="' + l + '"' + hidden + '>\n' + (ed.blkGap ? '\n' : '') + COMP.header.render(d, l, ctx) + '<main' + (page.mainCls ? ' class="' + page.mainCls + '"' : '') + '>\n' + render(ed.components, d, l) + '</main>\n' + COMP.footer.render(d, l, ctx) + '</div>\n';
   };
 
   const scripts = COMP['lang-script'].script(ctx) + used.map((n) => (need(n).script ? need(n).script(ctx) : '')).join('');

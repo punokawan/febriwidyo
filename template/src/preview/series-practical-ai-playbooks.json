@@ -1,0 +1,1769 @@
+{
+ "slug": "series-practical-ai-playbooks",
+ "kind": "series",
+ "skipRoot": true,
+ "langOrder": [
+  "id",
+  "en"
+ ],
+ "dateModified": "2026-12-13",
+ "mainCls": "sd-page th-e",
+ "editions": {
+  "id": {
+   "head": {
+    "title": "Serial K: Resep AI Praktis | Febrianto Widyoutomo",
+    "desc": "Usulan serial baru: sepuluh kasus pakai AI yang bisa selesai sekali duduk, dari catatan rapat dan bot FAQ sampai server MCP hanya-baca, hemat biaya dan aman sejak awal.",
+    "og": "series-covers/resep-960.webp",
+    "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Serial K: Resep AI Praktis\",\"description\":\"Usulan serial baru: sepuluh kasus pakai AI yang bisa selesai sekali duduk, dari catatan rapat dan bot FAQ sampai server MCP hanya-baca, hemat biaya dan aman sejak awal.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-practical-ai-playbooks/id/\",\"inLanguage\":\"id\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-13\"}",
+    "T": {
+     "id": "Serial K: Resep AI Praktis | Febrianto Widyoutomo",
+     "en": "Series K: Practical AI Playbooks | Febrianto Widyoutomo"
+    },
+    "noCanon": true,
+    "tQuoted": true
+   },
+   "components": [
+    "meta-collection",
+    "preview",
+    "series-hero",
+    {
+     "shell": [
+      "series-cover",
+      "start",
+      "route",
+      "cards-draft",
+      "updated"
+     ]
+    },
+    "sec"
+   ],
+   "pv": {
+    "banner": "line"
+   },
+   "styles": [
+    "@series-style-route.html",
+    "@series-style-pv.html",
+    "@series-style-dr.html",
+    "@series-style-sa.html",
+    "@series-style-fx.html",
+    "@series-style-st.html",
+    "@sv-7b3eac.html",
+    "@sv-e3f4ac.html",
+    "@sv-36003a.html",
+    "@sv-a60644.html",
+    "@sv-e5379c.html",
+    "@sv-f74f62.html"
+   ],
+   "id": {
+    "nav": [
+     "Dampak",
+     "Pengalaman",
+     "Karya",
+     "Blog",
+     "Kontak"
+    ],
+    "crumb": {
+     "home": "Beranda",
+     "series": "Serial K"
+    },
+    "kicker": "// Serial K · 10 bagian · 10 usulan",
+    "h1": {
+     "pre": "Serial K: ",
+     "accent": "Resep AI Praktis."
+    },
+    "sub": "Usulan serial baru: sepuluh kasus pakai AI yang bisa selesai sekali duduk, dari catatan rapat dan bot FAQ sampai server MCP hanya-baca, hemat biaya dan aman sejak awal.",
+    "facts": "<span>10 bagian, usulan, menunggu persetujuan</span><span>Pemula ke developer · usulan, belum dijadwalkan</span><span><b>Tanggal terbit:</b> belum dijadwalkan</span>",
+    "cover": "<figure class=\"sd-cover\"><img src=\"../series-covers/resep-960.webp?v=2\" srcset=\"../series-covers/resep-640.webp?v=2 640w, ../series-covers/resep-960.webp?v=2 960w\" sizes=\"(max-width:600px) 92vw, 760px\" width=\"960\" height=\"540\" alt=\"Buku resep keramik krem bersampul koral di atas podium besar, dengan pipa kaca koral menaiki tangga menuju roda gigi dan gelembung percakapan di bawah kubah kaca.\" fetchpriority=\"high\" decoding=\"async\" /></figure>",
+    "start": {
+     "h": "Mulai dari mana?",
+     "p": "Serial K berisi sepuluh resep yang bisa selesai sekali duduk dan berdiri sendiri. Semuanya masih usulan, jadi belum ada artikel yang bisa dibaca.",
+     "items": [
+      {
+       "label": "Baru mulai dan ingin hasil cepat? Mulai di K1 (usulan)",
+       "note": "Catatan rapat dan rekaman suara jadi daftar tugas."
+      },
+      {
+       "label": "Punya usaha kecil? Mulai di K3 (usulan)",
+       "note": "Asisten FAQ di Telegram dengan batas biaya ketat."
+      },
+      {
+       "label": "Developer yang ingin otomatisasi di repo atau data? Mulai di K7 (usulan)",
+       "note": "Peninjau pull request di GitHub Actions, pencarian catatan, dan server MCP hanya-baca."
+      }
+     ],
+     "note": "Urutan prioritas tulis: K1, K3, K2, lalu K4."
+    },
+    "order": "Urutan baca",
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Pemula",
+      "h": "Resep untuk mulai",
+      "p": "Tingkat pemula sampai pemula ke menengah.",
+      "n": 5,
+      "nodes": [
+       {
+        "st": "is-soon is-prop",
+        "code": "K1",
+        "title": "Agen Catatan Rapat dan Rekaman Suara Jadi Daftar Tugas Siap Eksekusi",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "K2",
+        "title": "Bot Ringkasan Email dan Berita Harian Pribadi di VPS Sendiri ke Telegram",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "K3",
+        "title": "Asisten FAQ Usaha Kecil di Telegram dengan Batas Biaya Ketat dan Anti Halusinasi",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "K5",
+        "title": "Ekstraktor Struk Belanja, Nota, dan Faktur PDF Langsung ke CSV dan Spreadsheet",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "K6",
+        "title": "Pemeriksa Risiko Kontrak Kerja dan Perjanjian Sewa dengan Kutipan Halaman",
+        "state": "Usulan"
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Menengah",
+      "h": "Otomatisasi harian",
+      "p": "Pemantauan server dan pengolahan ulasan dalam jumlah banyak.",
+      "n": 2,
+      "nodes": [
+       {
+        "st": "is-soon is-prop",
+        "code": "K4",
+        "title": "Pemantau Kesehatan VPS Otomatis yang Merangkum Log Error dan Lapor ke Telegram",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "K8",
+        "title": "Triase Otomatis Ratusan Ulasan Pelanggan dan Draf Balasan dengan Batch API",
+        "state": "Usulan"
+       }
+      ],
+      "fork": "Tiap resep berdiri sendiri"
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Developer",
+      "h": "Untuk tim dan data",
+      "p": "Repo, pencarian catatan, dan data penjualan lokal.",
+      "n": 3,
+      "nodes": [
+       {
+        "st": "is-soon is-prop",
+        "code": "K7",
+        "title": "Peninjau Pull Request dan Pencegah Bocor Rahasia Otomatis di GitHub Actions",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "K9",
+        "title": "Mesin Pencari Catatan Pribadi dan SOP Tim di Satu VPS dengan SQLite FTS5",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "K10",
+        "title": "Server MCP Read-Only untuk Tanya Laporan Penjualan di SQLite Lokal dengan Aman",
+        "state": "Usulan"
+       }
+      ],
+      "fork": "Tiap resep berdiri sendiri"
+     }
+    ],
+    "list": "Daftar artikel",
+    "cards": [
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/resep1-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "Mikrofon koral di podium krem tersambung pipa kaca bercahaya ke buku catatan dan pena emas, dengan robot kecil berdiri di sampingnya.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "Produktivitas",
+      "sTag": {
+       "title": "Bagian 1 dari 10, Serial K · Resep AI Praktis",
+       "text": "Serial K · 1/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Agen Catatan Rapat dan Rekaman Suara Jadi Daftar Tugas Siap Eksekusi",
+      "out": "Unggah rekaman atau transkrip rapat campur Indonesia dan Inggris, lalu dapatkan daftar keputusan, tugas, PIC, dan tenggat yang siap ditempel ke Trello, Notion, atau Sheets.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "date": "Prioritas 1 · belum dijadwalkan"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/resep2-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "Robot kecil memilah amplop ke nampan koral di samping tumpukan koran, dan satu amplop bersegel koral tersusun rapi di dekat kubah kaca.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "Produktivitas",
+      "sTag": {
+       "title": "Bagian 2 dari 10, Serial K · Resep AI Praktis",
+       "text": "Serial K · 2/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Bot Ringkasan Email dan Berita Harian Pribadi di VPS Sendiri ke Telegram",
+      "out": "Bot terjadwal di VPS sendiri yang merangkum newsletter dan berita menjadi satu pesan Telegram tiap pagi, dengan pertahanan terhadap prompt injection tidak langsung.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula ke Menengah",
+       "label": "Pemula ke Menengah"
+      },
+      "date": "Prioritas 3 · belum dijadwalkan"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/resep3-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "Miniatur toko berkanopi koral, ponsel koral dengan gelembung percakapan, pesawat kertas, dan robot kecil memegang tanda tanya di dalam kubah kaca.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 3 dari 10, Serial K · Resep AI Praktis",
+       "text": "Serial K · 3/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Asisten FAQ Usaha Kecil di Telegram dengan Batas Biaya Ketat dan Anti Halusinasi",
+      "out": "Bot Telegram FAQ untuk usaha kecil yang menjawab hanya dari satu berkas FAQ, meneruskan ke admin bila tidak tahu, dan berhenti otomatis saat batas biaya tercapai.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula ke Menengah",
+       "label": "Pemula ke Menengah"
+      },
+      "date": "Prioritas 2 · belum dijadwalkan"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/resep4-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "Server rak koral diperiksa dengan stetoskop krem berujung emas, di samping monitor koral bergaris detak jantung dan lonceng peringatan di dalam kubah kaca.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "Keamanan &amp; Infrastruktur",
+      "sTag": {
+       "title": "Bagian 4 dari 10, Serial K · Resep AI Praktis",
+       "text": "Serial K · 4/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Pemantau Kesehatan VPS Otomatis yang Merangkum Log Error dan Lapor ke Telegram",
+      "out": "Pemantau VPS yang memeriksa log secara deterministik lebih dulu, memanggil AI hanya saat ada error, lalu melaporkan ringkasannya ke Telegram dengan izin hanya-baca.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Tingkat: Menengah",
+       "label": "Menengah"
+      },
+      "date": "Prioritas 4 · belum dijadwalkan"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/resep5-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "Tumpukan struk masuk ke pemindai koral, lalu pipa kaca koral bercahaya membawa kepingan data ke kisi tabel krem berpetak koral.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "Produktivitas",
+      "sTag": {
+       "title": "Bagian 5 dari 10, Serial K · Resep AI Praktis",
+       "text": "Serial K · 5/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Ekstraktor Struk Belanja, Nota, dan Faktur PDF Langsung ke CSV dan Spreadsheet",
+      "out": "Ubah foto struk, nota, dan faktur PDF menjadi baris CSV atau spreadsheet dengan skema ketat dan kolom penanda untuk dicek manusia.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula ke Menengah",
+       "label": "Pemula ke Menengah"
+      },
+      "date": "Belum dijadwalkan"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/resep6-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "Buku kontrak terbuka di papan klip koral, kaca pembesar emas memperlihatkan dua bendera peringatan, dengan miniatur rumah beratap koral dan robot kecil memegang pena emas.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 6 dari 10, Serial K · Resep AI Praktis",
+       "text": "Serial K · 6/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Pemeriksa Risiko Kontrak Kerja dan Perjanjian Sewa dengan Kutipan Halaman",
+      "out": "Periksa risiko kontrak kerja atau perjanjian sewa dengan kutipan halaman, dan sembunyikan data pribadi sebelum dokumen dikirim.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "date": "Belum dijadwalkan"
+     },
+     {
+      "cls": "card card-prop th-b",
+      "img": {
+       "src": "../proposal-img/resep7-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "Laptop koral menampilkan dua kolom blok kode, robot kecil dengan kaca pembesar memeriksa kumbang koral di kartu kode, dan kunci koral aman di dalam kubah kaca.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "Developer",
+      "sTag": {
+       "title": "Bagian 7 dari 10, Serial K · Resep AI Praktis",
+       "text": "Serial K · 7/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Peninjau Pull Request dan Pencegah Bocor Rahasia Otomatis di GitHub Actions",
+      "out": "Pasang peninjau pull request di GitHub Actions yang menjalankan filter statis lebih dulu, memakai izin minimal, dan meminta AI hanya meninjau diff kecil serta kebocoran rahasia.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Tingkat: Menengah ke Developer",
+       "label": "Menengah ke Developer"
+      },
+      "date": "Belum dijadwalkan"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/resep8-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "Robot kecil memilah tumpukan gelembung ulasan bergambar hati dan wajah cemberut ke tiga nampan koral bertingkat, yang tertinggi tertutup kubah kaca.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 8 dari 10, Serial K · Resep AI Praktis",
+       "text": "Serial K · 8/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Triase Otomatis Ratusan Ulasan Pelanggan dan Draf Balasan dengan Batch API",
+      "out": "Pilah ratusan ulasan pelanggan dan buat draf balasan lewat Batch API berdiskon 50%, dengan balasan yang tetap ditinjau manusia.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Tingkat: Menengah",
+       "label": "Menengah"
+      },
+      "date": "Belum dijadwalkan"
+     },
+     {
+      "cls": "card card-prop th-b",
+      "img": {
+       "src": "../proposal-img/resep9-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "Rak krem berisi map dan buku catatan bertulang koral, kaca pembesar emas di atas satu map terbuka yang bercahaya lembut, dan robot kecil memegang pembatas buku koral.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "Developer",
+      "sTag": {
+       "title": "Bagian 9 dari 10, Serial K · Resep AI Praktis",
+       "text": "Serial K · 9/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Mesin Pencari Catatan Pribadi dan SOP Tim di Satu VPS dengan SQLite FTS5",
+      "out": "Bangun pencarian catatan pribadi dan SOP tim di satu VPS dengan SQLite FTS5, ditambah embedding lokal atau API hemat, tanpa biaya SaaS vektor.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Tingkat: Menengah ke Developer",
+       "label": "Menengah ke Developer"
+      },
+      "date": "Belum dijadwalkan"
+     },
+     {
+      "cls": "card card-prop th-b",
+      "img": {
+       "src": "../proposal-img/resep10-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "Server mini koral bergembok emas mengalirkan data lewat pipa kaca koral searah ke grafik batang naik, dengan robot kecil membaca map dan keping berbentuk mata di depannya.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "Developer",
+      "sTag": {
+       "title": "Bagian 10 dari 10, Serial K · Resep AI Praktis",
+       "text": "Serial K · 10/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Server MCP Read-Only untuk Tanya Laporan Penjualan di SQLite Lokal dengan Aman",
+      "out": "Buat server MCP hanya-baca untuk bertanya soal laporan penjualan di SQLite lokal, dengan mode baca saja dan tanpa SQL bebas.",
+      "lvl": {
+       "cls": "lv-3",
+       "title": "Tingkat: Developer",
+       "label": "Developer"
+      },
+      "date": "Belum dijadwalkan"
+     }
+    ],
+    "date": "13 Des 2026"
+   },
+   "en": {
+    "nav": [
+     "Impact",
+     "Experience",
+     "Work",
+     "Blog",
+     "Contact"
+    ],
+    "crumb": {
+     "home": "Home",
+     "series": "Series K"
+    },
+    "kicker": "// Series K · 10 parts · 10 proposals",
+    "h1": {
+     "pre": "Series K: ",
+     "accent": "Practical AI Playbooks."
+    },
+    "sub": "A new series proposal: ten hands-on AI use cases you can finish in one sitting, from meeting notes and FAQ bots to a read-only MCP server, with low cost and safety built in.",
+    "facts": "<span>10 parts, proposal, awaiting approval</span><span>Beginner to developer · proposal, not scheduled</span><span><b>Publish date:</b> not scheduled yet</span>",
+    "cover": "<figure class=\"sd-cover\"><img src=\"../series-covers/resep-960.webp?v=2\" srcset=\"../series-covers/resep-640.webp?v=2 640w, ../series-covers/resep-960.webp?v=2 960w\" sizes=\"(max-width:600px) 92vw, 760px\" width=\"960\" height=\"540\" alt=\"A cream ceramic recipe book with a coral cover on a large podium, with a coral glass pipe climbing the stairs to a gear and speech bubble under a glass dome.\" fetchpriority=\"high\" decoding=\"async\" /></figure>",
+    "start": {
+     "h": "Where to start?",
+     "p": "Series K is ten standalone playbooks you can finish in one sitting. All are still proposals, so there are no articles to read yet.",
+     "items": [
+      {
+       "label": "Just starting and want quick results? Start at K1 (proposal)",
+       "note": "Meeting notes and voice recordings turned into task lists."
+      },
+      {
+       "label": "Run a small business? Start at K3 (proposal)",
+       "note": "A Telegram FAQ assistant with strict cost caps."
+      },
+      {
+       "label": "A developer automating a repo or data? Start at K7 (proposal)",
+       "note": "A pull request reviewer in GitHub Actions, notes search, and a read-only MCP server."
+      }
+     ],
+     "note": "Writing priority: K1, K3, K2, then K4."
+    },
+    "order": "Reading order",
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Beginner",
+      "h": "Playbooks to start with",
+      "p": "Beginner to beginner-to-intermediate level.",
+      "n": 5,
+      "nodes": [
+       {
+        "st": "is-soon is-prop",
+        "code": "K1",
+        "title": "Meeting Notes and Voice Recording Agent That Outputs Actionable Task Lists",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "K2",
+        "title": "Self-Hosted Daily Email and News Digest Bot on Your Own VPS to Telegram",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "K3",
+        "title": "Small Business FAQ Assistant on Telegram with Strict Cost Caps and Grounded Answers",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "K5",
+        "title": "Receipt and PDF Invoice Extractor Directly to CSV and Spreadsheets",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "K6",
+        "title": "Contract and Lease Risk Checker with Page-Level Citations",
+        "state": "Proposal"
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Intermediate",
+      "h": "Everyday automation",
+      "p": "Server monitoring and handling many reviews at once.",
+      "n": 2,
+      "nodes": [
+       {
+        "st": "is-soon is-prop",
+        "code": "K4",
+        "title": "Automated VPS Health Monitor That Summarizes Error Logs to Telegram",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "K8",
+        "title": "Automated Customer Review Triage and Reply Drafts Using Batch API",
+        "state": "Proposal"
+       }
+      ],
+      "fork": "Each playbook stands alone"
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Developer",
+      "h": "For teams and data",
+      "p": "Repos, notes search, and local sales data.",
+      "n": 3,
+      "nodes": [
+       {
+        "st": "is-soon is-prop",
+        "code": "K7",
+        "title": "Automated Pull Request Bug and Secret Leak Reviewer in GitHub Actions",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "K9",
+        "title": "Personal Notes and Team SOP Search Engine on One VPS with SQLite FTS5",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "K10",
+        "title": "Safe Read-Only MCP Server to Query Local Sales Reports in SQLite",
+        "state": "Proposal"
+       }
+      ],
+      "fork": "Each playbook stands alone"
+     }
+    ],
+    "list": "Article list",
+    "cards": [
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/resep1-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "A coral microphone on a cream podium linked by a glowing glass tube to a notebook and gold pen, with a small robot standing beside it.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "Productivity",
+      "sTag": {
+       "title": "Part 1 of 10, Series K · Practical AI Playbooks",
+       "text": "Series K · 1/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Meeting Notes and Voice Recording Agent That Outputs Actionable Task Lists",
+      "out": "Upload a mixed Indonesian and English meeting recording or transcript and get decisions, tasks, owners, and deadlines ready to paste into Trello, Notion, or Sheets.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "date": "Priority 1 · not scheduled yet"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/resep2-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "A small robot sorts envelopes into a coral tray beside stacks of newspapers, with one coral-sealed envelope set neatly near a glass dome.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "Productivity",
+      "sTag": {
+       "title": "Part 2 of 10, Series K · Practical AI Playbooks",
+       "text": "Series K · 2/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Self-Hosted Daily Email and News Digest Bot on Your Own VPS to Telegram",
+      "out": "A scheduled bot on your own VPS that turns newsletters and news into one Telegram message each morning, hardened against indirect prompt injection.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner to Intermediate",
+       "label": "Beginner to Intermediate"
+      },
+      "date": "Priority 3 · not scheduled yet"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/resep3-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "A miniature shop with a coral awning, a coral phone with chat bubbles, a paper plane, and a small robot holding a question mark inside a glass dome.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 3 of 10, Series K · Practical AI Playbooks",
+       "text": "Series K · 3/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Small Business FAQ Assistant on Telegram with Strict Cost Caps and Grounded Answers",
+      "out": "A Telegram FAQ bot for small businesses that answers only from one FAQ file, hands off to an admin when unsure, and stops automatically at a spending cap.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner to Intermediate",
+       "label": "Beginner to Intermediate"
+      },
+      "date": "Priority 2 · not scheduled yet"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/resep4-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "A coral rack server checked with a cream stethoscope with a gold chest piece, beside a coral monitor showing a heartbeat line and an alert bell inside a glass dome.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "Security &amp; Infrastructure",
+      "sTag": {
+       "title": "Part 4 of 10, Series K · Practical AI Playbooks",
+       "text": "Series K · 4/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Automated VPS Health Monitor That Summarizes Error Logs to Telegram",
+      "out": "A VPS monitor that checks logs deterministically first, calls AI only when errors appear, and reports a summary to Telegram with read-only permissions.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Level: Intermediate",
+       "label": "Intermediate"
+      },
+      "date": "Priority 4 · not scheduled yet"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/resep5-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "A stack of receipts feeds a coral scanner, and a glowing coral glass tube carries data tiles into a cream table grid with coral cells.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "Productivity",
+      "sTag": {
+       "title": "Part 5 of 10, Series K · Practical AI Playbooks",
+       "text": "Series K · 5/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Receipt and PDF Invoice Extractor Directly to CSV and Spreadsheets",
+      "out": "Turn receipt photos, notes, and PDF invoices into CSV or spreadsheet rows using a strict schema and a flag column for human review.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner to Intermediate",
+       "label": "Beginner to Intermediate"
+      },
+      "date": "Not scheduled yet"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/resep6-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "An open contract booklet on a coral clipboard, a gold magnifier revealing two warning flags, with a coral-roofed miniature house and a small robot holding a gold pen.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 6 of 10, Series K · Practical AI Playbooks",
+       "text": "Series K · 6/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Contract and Lease Risk Checker with Page-Level Citations",
+      "out": "Check an employment contract or lease for risky clauses with page-level citations, redacting personal data before the document is sent.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "date": "Not scheduled yet"
+     },
+     {
+      "cls": "card card-prop th-b",
+      "img": {
+       "src": "../proposal-img/resep7-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "A coral laptop showing two columns of code blocks, a small robot with a magnifier inspecting a coral beetle on a code card, and a coral key held safely in a glass dome.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "Developer",
+      "sTag": {
+       "title": "Part 7 of 10, Series K · Practical AI Playbooks",
+       "text": "Series K · 7/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Automated Pull Request Bug and Secret Leak Reviewer in GitHub Actions",
+      "out": "Add a pull request reviewer in GitHub Actions that runs static filters first, uses minimal permissions, and asks AI to review only small diffs and secret leaks.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Level: Intermediate to Developer",
+       "label": "Intermediate to Developer"
+      },
+      "date": "Not scheduled yet"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/resep8-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "A small robot sorts a pile of review bubbles marked with hearts and frowns into three tiered coral trays, the tallest one under a glass dome.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 8 of 10, Series K · Practical AI Playbooks",
+       "text": "Series K · 8/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Automated Customer Review Triage and Reply Drafts Using Batch API",
+      "out": "Triage hundreds of customer reviews and draft replies through the Batch API at a 50% discount, with every reply still reviewed by a human.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Level: Intermediate",
+       "label": "Intermediate"
+      },
+      "date": "Not scheduled yet"
+     },
+     {
+      "cls": "card card-prop th-b",
+      "img": {
+       "src": "../proposal-img/resep9-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "A cream shelf of binders and notebooks with coral spines, a gold magnifier over one softly glowing open binder, and a small robot holding a coral bookmark.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "Developer",
+      "sTag": {
+       "title": "Part 9 of 10, Series K · Practical AI Playbooks",
+       "text": "Series K · 9/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Personal Notes and Team SOP Search Engine on One VPS with SQLite FTS5",
+      "out": "Build a search engine for personal notes and team SOPs on one VPS with SQLite FTS5, plus local or low-cost embeddings, with no vector SaaS bill.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Level: Intermediate to Developer",
+       "label": "Intermediate to Developer"
+      },
+      "date": "Not scheduled yet"
+     },
+     {
+      "cls": "card card-prop th-b",
+      "img": {
+       "src": "../proposal-img/resep10-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "A coral mini server with a gold padlock sends data one way through a coral glass tube to a rising bar chart, with a small robot reading a folder and an eye-shaped tile in front.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "Developer",
+      "sTag": {
+       "title": "Part 10 of 10, Series K · Practical AI Playbooks",
+       "text": "Series K · 10/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Safe Read-Only MCP Server to Query Local Sales Reports in SQLite",
+      "out": "Build a read-only MCP server for asking questions about sales reports in a local SQLite database, in read-only mode and with no free-form SQL.",
+      "lvl": {
+       "cls": "lv-3",
+       "title": "Level: Developer",
+       "label": "Developer"
+      },
+      "date": "Not scheduled yet"
+     }
+    ],
+    "date": "Dec 13, 2026"
+   }
+  },
+  "en": {
+   "head": {
+    "title": "Series K: Practical AI Playbooks | Febrianto Widyoutomo",
+    "desc": "A new series proposal: ten hands-on AI use cases you can finish in one sitting, from meeting notes and FAQ bots to a read-only MCP server, with low cost and safety built in.",
+    "og": "series-covers/resep-960.webp",
+    "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Series K: Practical AI Playbooks\",\"description\":\"A new series proposal: ten hands-on AI use cases you can finish in one sitting, from meeting notes and FAQ bots to a read-only MCP server, with low cost and safety built in.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-practical-ai-playbooks/en/\",\"inLanguage\":\"en\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-13\"}",
+    "T": {
+     "id": "Serial K: Resep AI Praktis | Febrianto Widyoutomo",
+     "en": "Series K: Practical AI Playbooks | Febrianto Widyoutomo"
+    },
+    "noCanon": true,
+    "tQuoted": true
+   },
+   "components": [
+    "meta-collection",
+    "preview",
+    "series-hero",
+    {
+     "shell": [
+      "series-cover",
+      "start",
+      "route",
+      "cards-draft",
+      "updated"
+     ]
+    },
+    "sec"
+   ],
+   "pv": {
+    "banner": "line"
+   },
+   "styles": [
+    "@series-style-route.html",
+    "@series-style-pv.html",
+    "@series-style-dr.html",
+    "@series-style-sa.html",
+    "@series-style-fx.html",
+    "@series-style-st.html",
+    "@sv-7b3eac.html",
+    "@sv-e3f4ac.html",
+    "@sv-36003a.html",
+    "@sv-a60644.html",
+    "@sv-e5379c.html",
+    "@sv-f74f62.html"
+   ],
+   "id": {
+    "nav": [
+     "Dampak",
+     "Pengalaman",
+     "Karya",
+     "Blog",
+     "Kontak"
+    ],
+    "crumb": {
+     "home": "Beranda",
+     "series": "Serial K"
+    },
+    "kicker": "// Serial K · 10 bagian · 10 usulan",
+    "h1": {
+     "pre": "Serial K: ",
+     "accent": "Resep AI Praktis."
+    },
+    "sub": "Usulan serial baru: sepuluh kasus pakai AI yang bisa selesai sekali duduk, dari catatan rapat dan bot FAQ sampai server MCP hanya-baca, hemat biaya dan aman sejak awal.",
+    "facts": "<span>10 bagian, usulan, menunggu persetujuan</span><span>Pemula ke developer · usulan, belum dijadwalkan</span><span><b>Tanggal terbit:</b> belum dijadwalkan</span>",
+    "cover": "<figure class=\"sd-cover\"><img src=\"../series-covers/resep-960.webp?v=2\" srcset=\"../series-covers/resep-640.webp?v=2 640w, ../series-covers/resep-960.webp?v=2 960w\" sizes=\"(max-width:600px) 92vw, 760px\" width=\"960\" height=\"540\" alt=\"Buku resep keramik krem bersampul koral di atas podium besar, dengan pipa kaca koral menaiki tangga menuju roda gigi dan gelembung percakapan di bawah kubah kaca.\" fetchpriority=\"high\" decoding=\"async\" /></figure>",
+    "start": {
+     "h": "Mulai dari mana?",
+     "p": "Serial K berisi sepuluh resep yang bisa selesai sekali duduk dan berdiri sendiri. Semuanya masih usulan, jadi belum ada artikel yang bisa dibaca.",
+     "items": [
+      {
+       "label": "Baru mulai dan ingin hasil cepat? Mulai di K1 (usulan)",
+       "note": "Catatan rapat dan rekaman suara jadi daftar tugas."
+      },
+      {
+       "label": "Punya usaha kecil? Mulai di K3 (usulan)",
+       "note": "Asisten FAQ di Telegram dengan batas biaya ketat."
+      },
+      {
+       "label": "Developer yang ingin otomatisasi di repo atau data? Mulai di K7 (usulan)",
+       "note": "Peninjau pull request di GitHub Actions, pencarian catatan, dan server MCP hanya-baca."
+      }
+     ],
+     "note": "Urutan prioritas tulis: K1, K3, K2, lalu K4."
+    },
+    "order": "Urutan baca",
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Pemula",
+      "h": "Resep untuk mulai",
+      "p": "Tingkat pemula sampai pemula ke menengah.",
+      "n": 5,
+      "nodes": [
+       {
+        "st": "is-soon is-prop",
+        "code": "K1",
+        "title": "Agen Catatan Rapat dan Rekaman Suara Jadi Daftar Tugas Siap Eksekusi",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "K2",
+        "title": "Bot Ringkasan Email dan Berita Harian Pribadi di VPS Sendiri ke Telegram",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "K3",
+        "title": "Asisten FAQ Usaha Kecil di Telegram dengan Batas Biaya Ketat dan Anti Halusinasi",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "K5",
+        "title": "Ekstraktor Struk Belanja, Nota, dan Faktur PDF Langsung ke CSV dan Spreadsheet",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "K6",
+        "title": "Pemeriksa Risiko Kontrak Kerja dan Perjanjian Sewa dengan Kutipan Halaman",
+        "state": "Usulan"
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Menengah",
+      "h": "Otomatisasi harian",
+      "p": "Pemantauan server dan pengolahan ulasan dalam jumlah banyak.",
+      "n": 2,
+      "nodes": [
+       {
+        "st": "is-soon is-prop",
+        "code": "K4",
+        "title": "Pemantau Kesehatan VPS Otomatis yang Merangkum Log Error dan Lapor ke Telegram",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "K8",
+        "title": "Triase Otomatis Ratusan Ulasan Pelanggan dan Draf Balasan dengan Batch API",
+        "state": "Usulan"
+       }
+      ],
+      "fork": "Tiap resep berdiri sendiri"
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Developer",
+      "h": "Untuk tim dan data",
+      "p": "Repo, pencarian catatan, dan data penjualan lokal.",
+      "n": 3,
+      "nodes": [
+       {
+        "st": "is-soon is-prop",
+        "code": "K7",
+        "title": "Peninjau Pull Request dan Pencegah Bocor Rahasia Otomatis di GitHub Actions",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "K9",
+        "title": "Mesin Pencari Catatan Pribadi dan SOP Tim di Satu VPS dengan SQLite FTS5",
+        "state": "Usulan"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "K10",
+        "title": "Server MCP Read-Only untuk Tanya Laporan Penjualan di SQLite Lokal dengan Aman",
+        "state": "Usulan"
+       }
+      ],
+      "fork": "Tiap resep berdiri sendiri"
+     }
+    ],
+    "list": "Daftar artikel",
+    "cards": [
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/resep1-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "Mikrofon koral di podium krem tersambung pipa kaca bercahaya ke buku catatan dan pena emas, dengan robot kecil berdiri di sampingnya.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "Produktivitas",
+      "sTag": {
+       "title": "Bagian 1 dari 10, Serial K · Resep AI Praktis",
+       "text": "Serial K · 1/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Agen Catatan Rapat dan Rekaman Suara Jadi Daftar Tugas Siap Eksekusi",
+      "out": "Unggah rekaman atau transkrip rapat campur Indonesia dan Inggris, lalu dapatkan daftar keputusan, tugas, PIC, dan tenggat yang siap ditempel ke Trello, Notion, atau Sheets.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "date": "Prioritas 1 · belum dijadwalkan"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/resep2-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "Robot kecil memilah amplop ke nampan koral di samping tumpukan koran, dan satu amplop bersegel koral tersusun rapi di dekat kubah kaca.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "Produktivitas",
+      "sTag": {
+       "title": "Bagian 2 dari 10, Serial K · Resep AI Praktis",
+       "text": "Serial K · 2/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Bot Ringkasan Email dan Berita Harian Pribadi di VPS Sendiri ke Telegram",
+      "out": "Bot terjadwal di VPS sendiri yang merangkum newsletter dan berita menjadi satu pesan Telegram tiap pagi, dengan pertahanan terhadap prompt injection tidak langsung.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula ke Menengah",
+       "label": "Pemula ke Menengah"
+      },
+      "date": "Prioritas 3 · belum dijadwalkan"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/resep3-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "Miniatur toko berkanopi koral, ponsel koral dengan gelembung percakapan, pesawat kertas, dan robot kecil memegang tanda tanya di dalam kubah kaca.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 3 dari 10, Serial K · Resep AI Praktis",
+       "text": "Serial K · 3/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Asisten FAQ Usaha Kecil di Telegram dengan Batas Biaya Ketat dan Anti Halusinasi",
+      "out": "Bot Telegram FAQ untuk usaha kecil yang menjawab hanya dari satu berkas FAQ, meneruskan ke admin bila tidak tahu, dan berhenti otomatis saat batas biaya tercapai.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula ke Menengah",
+       "label": "Pemula ke Menengah"
+      },
+      "date": "Prioritas 2 · belum dijadwalkan"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/resep4-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "Server rak koral diperiksa dengan stetoskop krem berujung emas, di samping monitor koral bergaris detak jantung dan lonceng peringatan di dalam kubah kaca.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "Keamanan &amp; Infrastruktur",
+      "sTag": {
+       "title": "Bagian 4 dari 10, Serial K · Resep AI Praktis",
+       "text": "Serial K · 4/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Pemantau Kesehatan VPS Otomatis yang Merangkum Log Error dan Lapor ke Telegram",
+      "out": "Pemantau VPS yang memeriksa log secara deterministik lebih dulu, memanggil AI hanya saat ada error, lalu melaporkan ringkasannya ke Telegram dengan izin hanya-baca.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Tingkat: Menengah",
+       "label": "Menengah"
+      },
+      "date": "Prioritas 4 · belum dijadwalkan"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/resep5-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "Tumpukan struk masuk ke pemindai koral, lalu pipa kaca koral bercahaya membawa kepingan data ke kisi tabel krem berpetak koral.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "Produktivitas",
+      "sTag": {
+       "title": "Bagian 5 dari 10, Serial K · Resep AI Praktis",
+       "text": "Serial K · 5/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Ekstraktor Struk Belanja, Nota, dan Faktur PDF Langsung ke CSV dan Spreadsheet",
+      "out": "Ubah foto struk, nota, dan faktur PDF menjadi baris CSV atau spreadsheet dengan skema ketat dan kolom penanda untuk dicek manusia.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula ke Menengah",
+       "label": "Pemula ke Menengah"
+      },
+      "date": "Belum dijadwalkan"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/resep6-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "Buku kontrak terbuka di papan klip koral, kaca pembesar emas memperlihatkan dua bendera peringatan, dengan miniatur rumah beratap koral dan robot kecil memegang pena emas.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 6 dari 10, Serial K · Resep AI Praktis",
+       "text": "Serial K · 6/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Pemeriksa Risiko Kontrak Kerja dan Perjanjian Sewa dengan Kutipan Halaman",
+      "out": "Periksa risiko kontrak kerja atau perjanjian sewa dengan kutipan halaman, dan sembunyikan data pribadi sebelum dokumen dikirim.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "date": "Belum dijadwalkan"
+     },
+     {
+      "cls": "card card-prop th-b",
+      "img": {
+       "src": "../proposal-img/resep7-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "Laptop koral menampilkan dua kolom blok kode, robot kecil dengan kaca pembesar memeriksa kumbang koral di kartu kode, dan kunci koral aman di dalam kubah kaca.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "Developer",
+      "sTag": {
+       "title": "Bagian 7 dari 10, Serial K · Resep AI Praktis",
+       "text": "Serial K · 7/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Peninjau Pull Request dan Pencegah Bocor Rahasia Otomatis di GitHub Actions",
+      "out": "Pasang peninjau pull request di GitHub Actions yang menjalankan filter statis lebih dulu, memakai izin minimal, dan meminta AI hanya meninjau diff kecil serta kebocoran rahasia.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Tingkat: Menengah ke Developer",
+       "label": "Menengah ke Developer"
+      },
+      "date": "Belum dijadwalkan"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/resep8-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "Robot kecil memilah tumpukan gelembung ulasan bergambar hati dan wajah cemberut ke tiga nampan koral bertingkat, yang tertinggi tertutup kubah kaca.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 8 dari 10, Serial K · Resep AI Praktis",
+       "text": "Serial K · 8/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Triase Otomatis Ratusan Ulasan Pelanggan dan Draf Balasan dengan Batch API",
+      "out": "Pilah ratusan ulasan pelanggan dan buat draf balasan lewat Batch API berdiskon 50%, dengan balasan yang tetap ditinjau manusia.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Tingkat: Menengah",
+       "label": "Menengah"
+      },
+      "date": "Belum dijadwalkan"
+     },
+     {
+      "cls": "card card-prop th-b",
+      "img": {
+       "src": "../proposal-img/resep9-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "Rak krem berisi map dan buku catatan bertulang koral, kaca pembesar emas di atas satu map terbuka yang bercahaya lembut, dan robot kecil memegang pembatas buku koral.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "Developer",
+      "sTag": {
+       "title": "Bagian 9 dari 10, Serial K · Resep AI Praktis",
+       "text": "Serial K · 9/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Mesin Pencari Catatan Pribadi dan SOP Tim di Satu VPS dengan SQLite FTS5",
+      "out": "Bangun pencarian catatan pribadi dan SOP tim di satu VPS dengan SQLite FTS5, ditambah embedding lokal atau API hemat, tanpa biaya SaaS vektor.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Tingkat: Menengah ke Developer",
+       "label": "Menengah ke Developer"
+      },
+      "date": "Belum dijadwalkan"
+     },
+     {
+      "cls": "card card-prop th-b",
+      "img": {
+       "src": "../proposal-img/resep10-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "Server mini koral bergembok emas mengalirkan data lewat pipa kaca koral searah ke grafik batang naik, dengan robot kecil membaca map dan keping berbentuk mata di depannya.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "Developer",
+      "sTag": {
+       "title": "Bagian 10 dari 10, Serial K · Resep AI Praktis",
+       "text": "Serial K · 10/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Usulan"
+      },
+      "title": "Server MCP Read-Only untuk Tanya Laporan Penjualan di SQLite Lokal dengan Aman",
+      "out": "Buat server MCP hanya-baca untuk bertanya soal laporan penjualan di SQLite lokal, dengan mode baca saja dan tanpa SQL bebas.",
+      "lvl": {
+       "cls": "lv-3",
+       "title": "Tingkat: Developer",
+       "label": "Developer"
+      },
+      "date": "Belum dijadwalkan"
+     }
+    ],
+    "date": "13 Des 2026"
+   },
+   "en": {
+    "nav": [
+     "Impact",
+     "Experience",
+     "Work",
+     "Blog",
+     "Contact"
+    ],
+    "crumb": {
+     "home": "Home",
+     "series": "Series K"
+    },
+    "kicker": "// Series K · 10 parts · 10 proposals",
+    "h1": {
+     "pre": "Series K: ",
+     "accent": "Practical AI Playbooks."
+    },
+    "sub": "A new series proposal: ten hands-on AI use cases you can finish in one sitting, from meeting notes and FAQ bots to a read-only MCP server, with low cost and safety built in.",
+    "facts": "<span>10 parts, proposal, awaiting approval</span><span>Beginner to developer · proposal, not scheduled</span><span><b>Publish date:</b> not scheduled yet</span>",
+    "cover": "<figure class=\"sd-cover\"><img src=\"../series-covers/resep-960.webp?v=2\" srcset=\"../series-covers/resep-640.webp?v=2 640w, ../series-covers/resep-960.webp?v=2 960w\" sizes=\"(max-width:600px) 92vw, 760px\" width=\"960\" height=\"540\" alt=\"A cream ceramic recipe book with a coral cover on a large podium, with a coral glass pipe climbing the stairs to a gear and speech bubble under a glass dome.\" fetchpriority=\"high\" decoding=\"async\" /></figure>",
+    "start": {
+     "h": "Where to start?",
+     "p": "Series K is ten standalone playbooks you can finish in one sitting. All are still proposals, so there are no articles to read yet.",
+     "items": [
+      {
+       "label": "Just starting and want quick results? Start at K1 (proposal)",
+       "note": "Meeting notes and voice recordings turned into task lists."
+      },
+      {
+       "label": "Run a small business? Start at K3 (proposal)",
+       "note": "A Telegram FAQ assistant with strict cost caps."
+      },
+      {
+       "label": "A developer automating a repo or data? Start at K7 (proposal)",
+       "note": "A pull request reviewer in GitHub Actions, notes search, and a read-only MCP server."
+      }
+     ],
+     "note": "Writing priority: K1, K3, K2, then K4."
+    },
+    "order": "Reading order",
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Beginner",
+      "h": "Playbooks to start with",
+      "p": "Beginner to beginner-to-intermediate level.",
+      "n": 5,
+      "nodes": [
+       {
+        "st": "is-soon is-prop",
+        "code": "K1",
+        "title": "Meeting Notes and Voice Recording Agent That Outputs Actionable Task Lists",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "K2",
+        "title": "Self-Hosted Daily Email and News Digest Bot on Your Own VPS to Telegram",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "K3",
+        "title": "Small Business FAQ Assistant on Telegram with Strict Cost Caps and Grounded Answers",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "K5",
+        "title": "Receipt and PDF Invoice Extractor Directly to CSV and Spreadsheets",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "K6",
+        "title": "Contract and Lease Risk Checker with Page-Level Citations",
+        "state": "Proposal"
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Intermediate",
+      "h": "Everyday automation",
+      "p": "Server monitoring and handling many reviews at once.",
+      "n": 2,
+      "nodes": [
+       {
+        "st": "is-soon is-prop",
+        "code": "K4",
+        "title": "Automated VPS Health Monitor That Summarizes Error Logs to Telegram",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "K8",
+        "title": "Automated Customer Review Triage and Reply Drafts Using Batch API",
+        "state": "Proposal"
+       }
+      ],
+      "fork": "Each playbook stands alone"
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Developer",
+      "h": "For teams and data",
+      "p": "Repos, notes search, and local sales data.",
+      "n": 3,
+      "nodes": [
+       {
+        "st": "is-soon is-prop",
+        "code": "K7",
+        "title": "Automated Pull Request Bug and Secret Leak Reviewer in GitHub Actions",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "K9",
+        "title": "Personal Notes and Team SOP Search Engine on One VPS with SQLite FTS5",
+        "state": "Proposal"
+       },
+       {
+        "st": "is-soon is-prop",
+        "code": "K10",
+        "title": "Safe Read-Only MCP Server to Query Local Sales Reports in SQLite",
+        "state": "Proposal"
+       }
+      ],
+      "fork": "Each playbook stands alone"
+     }
+    ],
+    "list": "Article list",
+    "cards": [
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/resep1-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "A coral microphone on a cream podium linked by a glowing glass tube to a notebook and gold pen, with a small robot standing beside it.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "Productivity",
+      "sTag": {
+       "title": "Part 1 of 10, Series K · Practical AI Playbooks",
+       "text": "Series K · 1/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Meeting Notes and Voice Recording Agent That Outputs Actionable Task Lists",
+      "out": "Upload a mixed Indonesian and English meeting recording or transcript and get decisions, tasks, owners, and deadlines ready to paste into Trello, Notion, or Sheets.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "date": "Priority 1 · not scheduled yet"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/resep2-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "A small robot sorts envelopes into a coral tray beside stacks of newspapers, with one coral-sealed envelope set neatly near a glass dome.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "Productivity",
+      "sTag": {
+       "title": "Part 2 of 10, Series K · Practical AI Playbooks",
+       "text": "Series K · 2/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Self-Hosted Daily Email and News Digest Bot on Your Own VPS to Telegram",
+      "out": "A scheduled bot on your own VPS that turns newsletters and news into one Telegram message each morning, hardened against indirect prompt injection.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner to Intermediate",
+       "label": "Beginner to Intermediate"
+      },
+      "date": "Priority 3 · not scheduled yet"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/resep3-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "A miniature shop with a coral awning, a coral phone with chat bubbles, a paper plane, and a small robot holding a question mark inside a glass dome.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 3 of 10, Series K · Practical AI Playbooks",
+       "text": "Series K · 3/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Small Business FAQ Assistant on Telegram with Strict Cost Caps and Grounded Answers",
+      "out": "A Telegram FAQ bot for small businesses that answers only from one FAQ file, hands off to an admin when unsure, and stops automatically at a spending cap.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner to Intermediate",
+       "label": "Beginner to Intermediate"
+      },
+      "date": "Priority 2 · not scheduled yet"
+     },
+     {
+      "cls": "card card-prop th-t",
+      "img": {
+       "src": "../proposal-img/resep4-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "A coral rack server checked with a cream stethoscope with a gold chest piece, beside a coral monitor showing a heartbeat line and an alert bell inside a glass dome.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "Security &amp; Infrastructure",
+      "sTag": {
+       "title": "Part 4 of 10, Series K · Practical AI Playbooks",
+       "text": "Series K · 4/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Automated VPS Health Monitor That Summarizes Error Logs to Telegram",
+      "out": "A VPS monitor that checks logs deterministically first, calls AI only when errors appear, and reports a summary to Telegram with read-only permissions.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Level: Intermediate",
+       "label": "Intermediate"
+      },
+      "date": "Priority 4 · not scheduled yet"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/resep5-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "A stack of receipts feeds a coral scanner, and a glowing coral glass tube carries data tiles into a cream table grid with coral cells.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "Productivity",
+      "sTag": {
+       "title": "Part 5 of 10, Series K · Practical AI Playbooks",
+       "text": "Series K · 5/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Receipt and PDF Invoice Extractor Directly to CSV and Spreadsheets",
+      "out": "Turn receipt photos, notes, and PDF invoices into CSV or spreadsheet rows using a strict schema and a flag column for human review.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner to Intermediate",
+       "label": "Beginner to Intermediate"
+      },
+      "date": "Not scheduled yet"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/resep6-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "An open contract booklet on a coral clipboard, a gold magnifier revealing two warning flags, with a coral-roofed miniature house and a small robot holding a gold pen.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 6 of 10, Series K · Practical AI Playbooks",
+       "text": "Series K · 6/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Contract and Lease Risk Checker with Page-Level Citations",
+      "out": "Check an employment contract or lease for risky clauses with page-level citations, redacting personal data before the document is sent.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "date": "Not scheduled yet"
+     },
+     {
+      "cls": "card card-prop th-b",
+      "img": {
+       "src": "../proposal-img/resep7-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "A coral laptop showing two columns of code blocks, a small robot with a magnifier inspecting a coral beetle on a code card, and a coral key held safely in a glass dome.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "Developer",
+      "sTag": {
+       "title": "Part 7 of 10, Series K · Practical AI Playbooks",
+       "text": "Series K · 7/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Automated Pull Request Bug and Secret Leak Reviewer in GitHub Actions",
+      "out": "Add a pull request reviewer in GitHub Actions that runs static filters first, uses minimal permissions, and asks AI to review only small diffs and secret leaks.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Level: Intermediate to Developer",
+       "label": "Intermediate to Developer"
+      },
+      "date": "Not scheduled yet"
+     },
+     {
+      "cls": "card card-prop th-u",
+      "img": {
+       "src": "../proposal-img/resep8-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "A small robot sorts a pile of review bubbles marked with hearts and frowns into three tiered coral trays, the tallest one under a glass dome.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 8 of 10, Series K · Practical AI Playbooks",
+       "text": "Series K · 8/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Automated Customer Review Triage and Reply Drafts Using Batch API",
+      "out": "Triage hundreds of customer reviews and draft replies through the Batch API at a 50% discount, with every reply still reviewed by a human.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Level: Intermediate",
+       "label": "Intermediate"
+      },
+      "date": "Not scheduled yet"
+     },
+     {
+      "cls": "card card-prop th-b",
+      "img": {
+       "src": "../proposal-img/resep9-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "A cream shelf of binders and notebooks with coral spines, a gold magnifier over one softly glowing open binder, and a small robot holding a coral bookmark.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "Developer",
+      "sTag": {
+       "title": "Part 9 of 10, Series K · Practical AI Playbooks",
+       "text": "Series K · 9/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Personal Notes and Team SOP Search Engine on One VPS with SQLite FTS5",
+      "out": "Build a search engine for personal notes and team SOPs on one VPS with SQLite FTS5, plus local or low-cost embeddings, with no vector SaaS bill.",
+      "lvl": {
+       "cls": "lv-2",
+       "title": "Level: Intermediate to Developer",
+       "label": "Intermediate to Developer"
+      },
+      "date": "Not scheduled yet"
+     },
+     {
+      "cls": "card card-prop th-b",
+      "img": {
+       "src": "../proposal-img/resep10-1.webp?v=1",
+       "w": 960,
+       "h": 540,
+       "alt": "A coral mini server with a gold padlock sends data one way through a coral glass tube to a rising bar chart, with a small robot reading a folder and an eye-shaped tile in front.",
+       "dec": true
+      },
+      "noAria": true,
+      "cat": "Developer",
+      "sTag": {
+       "title": "Part 10 of 10, Series K · Practical AI Playbooks",
+       "text": "Series K · 10/10"
+      },
+      "badge": {
+       "cls": "sa-badge is-prop",
+       "text": "Proposal"
+      },
+      "title": "Safe Read-Only MCP Server to Query Local Sales Reports in SQLite",
+      "out": "Build a read-only MCP server for asking questions about sales reports in a local SQLite database, in read-only mode and with no free-form SQL.",
+      "lvl": {
+       "cls": "lv-3",
+       "title": "Level: Developer",
+       "label": "Developer"
+      },
+      "date": "Not scheduled yet"
+     }
+    ],
+    "date": "Dec 13, 2026"
+   }
+  }
+ }
+}

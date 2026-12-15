@@ -29,5 +29,5 @@ function article(ctx) {
 function series(ctx) {
   const { ed, edition, sub } = ctx;
   const T = ed.head.T;
-  return '<script>(function(){\nvar T={id:' + JSON.stringify(T.id) + ',en:' + JSON.stringify(T.en) + '},D="' + (sub ? edition : (ed.head.defLang || 'id')) + '";\n' + P('series-script-lang.js') + '})();</script>\n';
+  return '<script>(function(){\nvar T={' + (ed.head.tQuoted ? '"id"' : 'id') + ':' + JSON.stringify(T.id) + ',' + (ed.head.tQuoted ? '"en"' : 'en') + ':' + JSON.stringify(T.en) + '},D="' + (sub ? edition : (ed.head.defLang || 'id')) + '";\n' + P('series-script-lang.js') + '})();</script>\n';
 }

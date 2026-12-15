@@ -1,0 +1,27 @@
+    <div class="quick"><h2>Quick summary</h2><p>RAG retrieves relevant document passages before a model writes an answer. Start with a small collection, choose vector storage that fits your existing environment, and check retrieval quality. Calculate embeddings separately from answer generation and VPS costs. Require source references and define behavior for questions the documents cannot answer.</p></div>
+<h2 id="en-s1">RAG in four steps</h2>
+<p>For a sample application, use a collection of your own product guides. The goal is to answer from those guides, rather than from everything on the internet.</p>
+<ol><li>Split documents at meaningful section boundaries. Keep titles, origins, and passage identifiers.</li><li>Create embeddings, numerical representations used for similarity search.</li><li>Store vectors alongside text and source identities.</li><li>Retrieve relevant passages for a question, then send them to the answer model.</li></ol>
+<p>When documents change, update the affected passages. This is an initial design; choose passage size by checking retrieval results, rather than following a universal number.</p>
+<h2 id="en-s2">Choose vector storage</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">Option</th><th scope="col">Starting consideration</th></tr></thead><tbody><tr><td>pgvector</td><td>Consider when you already use Postgres</td></tr><tr><td>sqlite-vec</td><td>Consider for a SQLite-based design</td></tr><tr><td>API embeddings</td><td>Calculate token costs and check data policies</td></tr><tr><td>Local embeddings</td><td>Check model size and hardware needs first</td></tr></tbody></table></div>
+<p>According to the <a href="https://github.com/pgvector/pgvector" rel="noopener">pgvector README</a>, checked December 13, 2026, HNSW and IVFFlat indexes involve different memory and build-time tradeoffs. Do not add an index simply because it is available; check retrieval needs and memory usage on your own collection.</p>
+<p>The <a href="https://github.com/asg017/sqlite-vec" rel="noopener">sqlite-vec README</a>, checked December 13, 2026, describes the project as pre-v1 with possible breaking changes. Plan upgrades and keep data copies before relying on it for an important application.</p>
+<h2 id="en-s3">An embedding cost example</h2>
+<p>Author assumptions: 1000 pages at 500 tokens each produce 500000 tokens for one embedding pass. At the Standard <code>text-embedding-3-small</code> rate of USD 0.02 per 1000000 tokens, that example costs USD 0.01, using <a href="https://developers.openai.com/api/docs/pricing" rel="noopener">OpenAI pricing</a>, checked December 13, 2026.</p>
+<p>This is an initial embedding calculation, rather than a monthly bill or price offer. Add document updates, question embeddings, answer generation, storage, and VPS costs according to usage.</p>
+<p>When choosing another service, read its data rules before submitting documents. The <a href="https://aistudio.google.com/docs/pricing" rel="noopener">Gemini pricing page</a>, checked December 13, 2026, notes free-tier content use for product improvement; check applicable terms before sending sensitive documents.</p>
+<h2 id="en-s4">How to check</h2>
+<p>Prepare questions with known answers in the guides. First check whether retrieval returns the right passage, then whether the answer cites that passage. Separate retrieval failures from answer-generation errors.</p>
+<p>Include questions the documents cannot answer. Define a response that acknowledges missing information instead of inventing it. On a small VPS, measure process and index memory as the collection grows before expanding usage.</p>
+<h2 id="en-faq">Frequently asked questions</h2>
+{{faq}}<h2 id="en-s5">GEO summary</h2>
+<p>RAG combines document retrieval with answer generation. Assess storage, embeddings, and indexes against your own collection. Initial embedding costs differ from total application costs; check source retrieval, answer accuracy, memory use, and provider data policies.</p>
+<h2 id="en-s6">Related articles</h2>
+<p>Part 1: <a href="../../safe-controlled-vibe-coding/en/">Safe and Controlled Vibe Coding: Spec-Driven Workflows, Git Checkpoints, Automated Tests, and Secret Protection</a>.</p>
+<p>Part 3: <a href="../../deterministic-workflows-vs-ai-agents/en/">Deterministic Workflows vs AI Agents: When You Actually Need an Agent and How to Stop Token-Burning Loops</a>.</p>
+<p>Part 4: <a href="../../practical-mcp-with-least-privilege/en/">Practical MCP with Least Privilege</a>.</p>
+<p>Part 5: <a href="../../agent-memory-and-light-observability/en/">Agent Memory and Light Observability</a>.</p>
+<h2 id="en-s7">Sources</h2>
+<p>Sources checked December 13, 2026.</p>
+<ul><li><a href="https://github.com/pgvector/pgvector" rel="noopener">pgvector</a></li><li><a href="https://github.com/asg017/sqlite-vec" rel="noopener">sqlite-vec</a></li><li><a href="https://developers.openai.com/api/docs/pricing" rel="noopener">OpenAI pricing</a></li><li><a href="https://aistudio.google.com/docs/pricing" rel="noopener">Gemini pricing</a></li></ul>

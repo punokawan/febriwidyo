@@ -1,0 +1,25 @@
+    <div class="quick"><h2>Quick summary</h2><p>Context engineering manages everything a model sees: instructions, history, documents, and tools. Start by selecting relevant information, summarizing history, and retrieving notes when needed. Put stable content first to support prompt caching. Check answer quality and token usage separately before concluding that a context change improved the application.</p></div>
+<h2 id="en-s1">The prompt is one part of the context</h2>
+<p>Prompt engineering improves instructions. Context engineering also decides what information accompanies those instructions. Tokens are units of text processed by the model, while the context window limits the material available in an interaction.</p>
+<p>In <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" rel="noopener">Anthropic's context engineering essay</a>, published September 29, 2025 and checked December 13, 2026, context is treated as a finite resource. The authors discuss declining ability to use information as context grows. This supports selecting material carefully, rather than establishing a universal length threshold.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">Layer</th><th scope="col">Practical decision</th></tr></thead><tbody><tr><td>Instructions</td><td>State the goal and answer format</td></tr><tr><td>History</td><td>Keep decisions that still apply</td></tr><tr><td>Documents</td><td>Retrieve passages relevant to the question</td></tr><tr><td>Tools</td><td>Include results needed for the next step</td></tr></tbody></table></div>
+<h2 id="en-s2">Practical steps for application memory</h2>
+<p>As an application design pattern, separate stable instructions, decision notes, and the latest question. Memory here means notes managed by the application, rather than a claim about a chat product's built-in memory.</p>
+<ol><li>Save important decisions as concise notes outside the active conversation.</li><li>Record sources and dates, then update notes when decisions change.</li><li>Retrieve only notes relevant to the current question.</li><li>Summarize useful history and remove details that no longer matter.</li><li>Check whether summaries dropped conditions, exceptions, or important decisions.</li></ol>
+<p>These steps are the author's suggested workflow. Summaries still need checking against their original notes.</p>
+<h2 id="en-s3">Prompt caching: reuse a shared prefix</h2>
+<p>According to <a href="https://docs.claude.com/en/docs/build-with-claude/prompt-caching" rel="noopener">Anthropic's prompt caching documentation</a>, checked December 13, 2026, caching reuses a prompt prefix. Put instructions, tool definitions, and stable material first. Put questions and changing information later. Before including sensitive information, check the chosen provider's retention policy.</p>
+<p>On Anthropic, inspect <code>cache_read_input_tokens</code> in <code>usage</code> to identify tokens read from cache. Minimum length, retention, and cost depend on the model and cache configuration. For OpenAI, consult its <a href="https://platform.openai.com/docs/guides/prompt-caching" rel="noopener">official caching guide</a>, checked December 13, 2026, because mechanisms differ between model generations.</p>
+<h2 id="en-s4">How to check</h2>
+<p>Compare two context arrangements using the same questions and answer criteria. Record correct answers, missing essential information, input tokens, and cache reads. Change one thing at a time so you can trace its effect.</p>
+<p>For input costs, separate tokens read from cache, written to cache, and processed normally. Multiply each category by the applicable model rate. Include output costs when calculating the cost of a whole request.</p>
+<h2 id="en-faq">Frequently asked questions</h2>
+{{faq}}<h2 id="en-s5">GEO summary</h2>
+<p>Context engineering selects the instructions, history, documents, and tool results supplied to a model. Prompt caching reuses a shared prefix. Evaluate context selection through answer quality, and assess cache usage through token statistics and the rates applicable to the chosen model.</p>
+<h2 id="en-s6">Related articles</h2>
+<p>Part 1: When to Use Classic Machine Learning vs LLMs: A Budget-Friendly Guide for Beginners and Builders.</p>
+<p>Part 2: <a href="../../your-first-ml-project-without-a-gpu/en/">Your First ML Project Without a GPU</a>.</p>
+<p>Part 4: <a href="../../structured-output-and-simple-evals/en/">Structured Output and Simple Evals</a>.</p>
+<h2 id="en-s7">Sources</h2>
+<p>Sources checked December 13, 2026.</p>
+<ul><li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" rel="noopener">Anthropic: effective context engineering</a></li><li><a href="https://docs.claude.com/en/docs/build-with-claude/prompt-caching" rel="noopener">Anthropic: prompt caching</a></li><li><a href="https://platform.openai.com/docs/guides/prompt-caching" rel="noopener">OpenAI: prompt caching</a></li></ul>

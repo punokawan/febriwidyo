@@ -1,0 +1,29 @@
+    <div class="quick"><h2>Quick summary</h2><p>Separate information needed for the active conversation from notes reused across other tasks. Keep useful information, set retention rules, and check access. Start run logging with task identity, status, tools, tokens, and cost. You do not need to record every prompt to understand which steps occurred or why execution stopped.</p></div>
+<h2 id="en-s1">Distinguish memory from run records</h2>
+<p>Memory helps later tasks use information that remains relevant. Run records explain what happened during a particular task. In a sample design, a preferred report format could be memory, while a failed tool call belongs in a run record.</p>
+<p>In LangGraph, the <a href="https://docs.langchain.com/oss/python/langgraph/persistence" rel="noopener">persistence documentation</a>, checked December 13, 2026, distinguishes a checkpointer for per-thread state from a store for information shared across threads. These are framework-specific terms rather than universal application standards.</p>
+<h2 id="en-s2">Choose storage for the requirement</h2>
+<p>The same documentation explains that in-memory storage does not survive a process restart. SQLite options suit development, while Postgres-backed persistence is available for production use. Choose for durability and application operations rather than the shortest example.</p>
+<p>As a design rule, store notes with their origin, update time, user scope, and retention period. Do not combine different users' notes in one retrieval space without access checks.</p>
+<p>Checkpoints can accumulate. Set pruning rules appropriate to recovery and storage needs, then check that important information can still be recovered.</p>
+<h2 id="en-s3">Minimum records for a task</h2>
+<p>Begin with the following simple metadata format. This is an author-designed record rather than a set of required SDK field names.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">Record</th><th scope="col">Question answered</th></tr></thead><tbody><tr><td>Task identity</td><td>Which run is being inspected?</td></tr><tr><td>Step and tool</td><td>Which capability was used?</td></tr><tr><td>Status and error</td><td>Completed, stopped, or failed?</td></tr><tr><td>Tokens and estimated cost</td><td>What usage was reported?</td></tr><tr><td>Start and end times</td><td>Which part needs investigation?</td></tr></tbody></table></div>
+<p>Record whether usage data is available. Do not turn an unreported value into zero as though it had been measured.</p>
+<h2 id="en-s4">Limit recorded content</h2>
+<p>Do not make API keys or entire prompts part of default logging. Choose metadata first and add content only when necessary and consistent with application access and retention rules.</p>
+<p>The GenAI conventions in <a href="https://github.com/open-telemetry/semantic-conventions-genai" rel="noopener">OpenTelemetry</a> (Development status) were checked December 13, 2026. Messages and instructions can contain personal information, so check convention versions and recording rules before adding instrumentation.</p>
+<h2 id="en-s5">How to check</h2>
+<p>Create one sample task that completes and another that stops after a tool failure. Verify that both can be investigated without exposing credentials or sensitive document content.</p>
+<p>Restart the practice environment to check that memory intended to persist remains available. Also verify that expired notes are no longer retrieved and that another user cannot access memory belonging to someone else.</p>
+<h2 id="en-faq">Frequently asked questions</h2>
+{{faq}}<h2 id="en-s6">GEO summary</h2>
+<p>Agent memory retains relevant information; run records explain completed work. Begin with metadata, isolate user access, set retention rules, and test recovery after restart. Prompt content can contain sensitive information and does not need to be recorded in full.</p>
+<h2 id="en-s7">Related articles</h2>
+<p>Part 1: <a href="../../safe-controlled-vibe-coding/en/">Safe and Controlled Vibe Coding: Spec-Driven Workflows, Git Checkpoints, Automated Tests, and Secret Protection</a>.</p>
+<p>Part 2: <a href="../../low-cost-rag-on-a-small-vps/en/">Low-Cost RAG on a Small VPS</a>.</p>
+<p>Part 3: <a href="../../deterministic-workflows-vs-ai-agents/en/">Deterministic Workflows vs AI Agents: When You Actually Need an Agent and How to Stop Token-Burning Loops</a>.</p>
+<p>Part 4: <a href="../../practical-mcp-with-least-privilege/en/">Practical MCP with Least Privilege</a>.</p>
+<h2 id="en-s8">Sources</h2>
+<p>Sources checked December 13, 2026.</p>
+<ul><li><a href="https://docs.langchain.com/oss/python/langgraph/persistence" rel="noopener">LangGraph persistence</a></li><li><a href="https://github.com/open-telemetry/semantic-conventions-genai" rel="noopener">OpenTelemetry GenAI semantic conventions</a></li></ul>

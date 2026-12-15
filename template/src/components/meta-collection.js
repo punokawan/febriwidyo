@@ -11,9 +11,11 @@ module.exports = {
     return [
       '<title>' + H.title + '</title>',
       '<meta name="description" content="' + H.desc + '" />',
-      '<link rel="canonical" href="' + url + '" />',
-      ...['en', 'id'].map((x) => '<link rel="alternate" hreflang="' + x + '" href="' + SITE + 'blog/' + S.slug + '/' + x + '/" />'),
-      '<link rel="alternate" hreflang="x-default" href="' + SITE + 'blog/' + S.slug + '/" />',
+      ...(H.noCanon ? [] : [
+        '<link rel="canonical" href="' + url + '" />',
+        ...['en', 'id'].map((x) => '<link rel="alternate" hreflang="' + x + '" href="' + SITE + 'blog/' + S.slug + '/' + x + '/" />'),
+        '<link rel="alternate" hreflang="x-default" href="' + SITE + 'blog/' + S.slug + '/" />',
+      ]),
       '<meta property="og:type" content="website" />',
       '<meta property="og:url" content="' + url + '" />',
       '<meta property="og:title" content="' + H.title + '" />',

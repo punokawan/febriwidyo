@@ -3,6 +3,7 @@
 // pilihan per edisi ada di ed.pv (banner: 'plain' | 'draft', robots: jumlah baris). Gaya banner ikut di ed.styles.
 const BANNER = {
   plain: '<div class="pv-banner" role="note">\n<span lang="id">Pratinjau, belum tayang</span>\n<span aria-hidden="true"> · </span>\n<span lang="en">Preview, not live</span>\n</div>\n',
+  line: '<div class="pv-banner" role="note"><span lang="id">Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">Preview, not live</span></div>\n',
   draft: '<div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>\n',
 };
 module.exports = {

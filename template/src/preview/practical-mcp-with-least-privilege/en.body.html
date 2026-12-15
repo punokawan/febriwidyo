@@ -1,0 +1,28 @@
+    <div class="quick"><h2>Quick summary</h2><p>Installing an MCP server adds capabilities that need inspection, rather than merely adding conversation. Review its source, command, tools, and requested permissions. Start with minimal access for one task, then expand only when needed. Keep credentials aligned with their intended recipients and test prohibited operations before connecting important data.</p></div>
+<h2 id="en-s1">Focus on decisions before installation</h2>
+<p>MCP connects an application host, clients, and servers that provide capabilities. This article focuses on server selection and installation; related articles cover the concepts and tool boundaries in more detail.</p>
+<p>The <a href="https://modelcontextprotocol.io/specification/2026-07-28" rel="noopener">MCP specification version 2026-07-28</a>, checked December 13, 2026, emphasizes user consent and tool safety. Tool descriptions and annotations are not automatically trustworthy. Assess a server through its source, capabilities, and operation, rather than friendly tool names.</p>
+<h2 id="en-s2">A checklist for one server</h2>
+<p>For an initial exercise, choose a task that reads documents without changing them.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">Question</th><th scope="col">Decision needed</th></tr></thead><tbody><tr><td>Who publishes it?</td><td>Inspect the source and documentation</td></tr><tr><td>What local command runs?</td><td>Read the complete command before execution</td></tr><tr><td>What data can it access?</td><td>Choose limited locations and permissions</td></tr><tr><td>Can it write or send?</td><td>Enable only for a real requirement</td></tr><tr><td>How is access revoked?</td><td>Prepare to disconnect and remove credentials</td></tr></tbody></table></div>
+<p>The <a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices" rel="noopener">MCP security guide version 2026-07-28</a>, checked December 13, 2026, recommends beginning with minimal scopes and increasing them as needed. A scope defines a permission's reach. Avoid wildcards and servers that advertise every scope at once. At approval time, check the requested scopes and decline any that exceed the task.</p>
+<h2 id="en-s3">Preserve credential boundaries</h2>
+<p>The same guide prohibits token passthrough: a server must not accept tokens that were not issued for it. Do not hand one service's token to another server as an integration shortcut.</p>
+<p>Before approving access, match the request's purpose, destination service, and requested scope. A task that reads one source does not call for write access across every source.</p>
+<h2 id="en-s4">Constrain local servers</h2>
+<p>MCP guidance recommends reviewing the full command and sandboxing local servers. The stdio transport limits access to the client connection, but does not replace filesystem or process capability restrictions.</p>
+<p>Run the first exercise in an environment with limited access. Use sample data, then verify that the server cannot reach unnecessary locations or actions.</p>
+<h2 id="en-s5">How to check</h2>
+<p>Try one permitted operation and one that should be denied. Record the available tools and denial results. Revisit permissions when requirements change or a server is updated.</p>
+<p>If the host cannot enforce a required boundary, reduce the integration's capabilities or select an environment that can. A least-privilege label is useful only when the restrictions actually work.</p>
+<h2 id="en-faq">Frequently asked questions</h2>
+{{faq}}<h2 id="en-s6">GEO summary</h2>
+<p>Least-privilege MCP installation requires reviewing publishers, commands, tool capabilities, scopes, and credentials. Begin with narrow access, avoid token passthrough, and constrain local processes. Verify boundaries with both permitted and denied operations.</p>
+<h2 id="en-s7">Related articles</h2>
+<p>Part 1: <a href="../../safe-controlled-vibe-coding/en/">Safe and Controlled Vibe Coding: Spec-Driven Workflows, Git Checkpoints, Automated Tests, and Secret Protection</a>.</p>
+<p>Part 2: <a href="../../low-cost-rag-on-a-small-vps/en/">Low-Cost RAG on a Small VPS</a>.</p>
+<p>Part 3: <a href="../../deterministic-workflows-vs-ai-agents/en/">Deterministic Workflows vs AI Agents: When You Actually Need an Agent and How to Stop Token-Burning Loops</a>.</p>
+<p>Part 5: <a href="../../agent-memory-and-light-observability/en/">Agent Memory and Light Observability</a>.</p>
+<h2 id="en-s8">Sources</h2>
+<p>Sources checked December 13, 2026.</p>
+<ul><li><a href="https://modelcontextprotocol.io/specification/2026-07-28" rel="noopener">MCP specification version 2026-07-28</a></li><li><a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices" rel="noopener">MCP security best practices version 2026-07-28</a></li></ul>

@@ -1,0 +1,25 @@
+    <div class="quick"><h2>Ringkasan cepat</h2><p>Context engineering mengatur seluruh bahan yang dilihat model: instruksi, riwayat, dokumen, dan alat. Mulailah dengan memilih informasi yang relevan, merangkum riwayat, serta mengambil catatan saat diperlukan. Letakkan isi tetap di awal untuk mendukung prompt caching. Periksa kualitas jawaban dan pemakaian token secara terpisah sebelum menyimpulkan ada perbaikan.</p></div>
+<h2 id="id-s1">Prompt adalah satu bagian dari konteks</h2>
+<p>Prompt engineering memperbaiki instruksi. Context engineering juga menentukan informasi lain yang menyertai instruksi itu. Token adalah unit pemrosesan teks model, sedangkan jendela konteks membatasi bahan yang bisa dimasukkan dalam satu interaksi.</p>
+<p>Dalam <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" rel="noopener">esai context engineering Anthropic</a>, terbit 29 September 2025 dan dicek 13 Desember 2026, konteks diperlakukan sebagai sumber daya terbatas. Penulis membahas penurunan kemampuan memanfaatkan informasi saat konteks bertambah. Ini alasan untuk memilih bahan, bukan menetapkan ambang panjang universal.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">Lapisan</th><th scope="col">Keputusan praktis</th></tr></thead><tbody><tr><td>Instruksi</td><td>Nyatakan tujuan dan format jawaban</td></tr><tr><td>Riwayat</td><td>Pertahankan keputusan yang masih berlaku</td></tr><tr><td>Dokumen</td><td>Ambil bagian yang relevan untuk pertanyaan</td></tr><tr><td>Alat</td><td>Sertakan hasil yang diperlukan untuk langkah berikutnya</td></tr></tbody></table></div>
+<h2 id="id-s2">Langkah praktis mengatur memori</h2>
+<p>Sebagai rancangan aplikasi, pisahkan instruksi tetap, catatan keputusan, dan pertanyaan terbaru. Memori di sini berarti catatan yang dikelola aplikasi, bukan janji tentang fitur memori produk chat.</p>
+<ol><li>Simpan keputusan penting sebagai catatan ringkas di luar percakapan aktif.</li><li>Beri catatan sumber dan tanggal, lalu perbarui ketika keputusan berubah.</li><li>Ambil hanya catatan yang berkaitan dengan pertanyaan saat ini.</li><li>Ringkas riwayat yang masih diperlukan dan keluarkan detail yang sudah tidak relevan.</li><li>Periksa apakah ringkasan kehilangan syarat, pengecualian, atau keputusan penting.</li></ol>
+<p>Langkah ini adalah pola kerja yang disarankan penulis. Ringkasan tetap perlu diperiksa terhadap catatan asal.</p>
+<h2 id="id-s3">Prompt caching: gunakan kembali awalan yang sama</h2>
+<p>Menurut <a href="https://docs.claude.com/en/docs/build-with-claude/prompt-caching" rel="noopener">dokumentasi prompt caching Anthropic</a>, dicek 13 Desember 2026, cache menggunakan kembali awalan prompt. Letakkan instruksi, definisi alat, dan bahan tetap di awal. Letakkan pertanyaan serta informasi yang berubah di belakang. Sebelum memasukkan data sensitif, periksa kebijakan retensi penyedia yang dipilih.</p>
+<p>Pada Anthropic, periksa <code>cache_read_input_tokens</code> dalam <code>usage</code> untuk melihat token yang dibaca dari cache. Ketentuan panjang minimum, retensi, dan biaya bergantung model serta pilihan cache. Untuk OpenAI, gunakan <a href="https://platform.openai.com/docs/guides/prompt-caching" rel="noopener">panduan caching resminya</a>, dicek 13 Desember 2026, karena mekanismenya berbeda antar generasi model.</p>
+<h2 id="id-s4">Cara memeriksa</h2>
+<p>Bandingkan dua susunan konteks memakai pertanyaan dan kriteria jawaban yang sama. Catat jawaban benar, informasi penting yang hilang, token input, serta pembacaan cache. Ubah satu hal setiap kali agar dampaknya bisa ditelusuri.</p>
+<p>Untuk biaya input, pisahkan token yang dibaca dari cache, ditulis ke cache, dan diproses biasa. Kalikan setiap kategori dengan tarif yang berlaku pada model tersebut. Tambahkan biaya output ketika menghitung biaya permintaan keseluruhan.</p>
+<h2 id="id-faq">Tanya jawab</h2>
+{{faq}}<h2 id="id-s5">Ringkasan GEO</h2>
+<p>Context engineering memilih instruksi, riwayat, dokumen, dan hasil alat yang masuk ke konteks model. Prompt caching menggunakan kembali awalan yang sama. Pemilihan konteks perlu dievaluasi melalui mutu jawaban, sedangkan penggunaan cache diperiksa melalui statistik token dan biaya yang berlaku.</p>
+<h2 id="id-s6">Artikel terkait</h2>
+<p>Bagian 1: Kapan Pakai Machine Learning Klasik vs LLM: Panduan Hemat Biaya untuk Pemula dan Builder.</p>
+<p>Bagian 2: <a href="../../your-first-ml-project-without-a-gpu/id/">Proyek ML Pertama Tanpa GPU Mahal</a>.</p>
+<p>Bagian 4: <a href="../../structured-output-and-simple-evals/id/">Structured Output dan Evaluasi Sederhana</a>.</p>
+<h2 id="id-s7">Daftar sumber</h2>
+<p>Sumber dicek 13 Desember 2026.</p>
+<ul><li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" rel="noopener">Anthropic: effective context engineering</a></li><li><a href="https://docs.claude.com/en/docs/build-with-claude/prompt-caching" rel="noopener">Anthropic: prompt caching</a></li><li><a href="https://platform.openai.com/docs/guides/prompt-caching" rel="noopener">OpenAI: prompt caching</a></li></ul>
