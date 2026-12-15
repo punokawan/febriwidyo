@@ -2,7 +2,11 @@
   "slug": "check-ai-agent-production-readiness",
   "kind": "article",
   "date": "2026-12-14",
-  "moreRead": [],
+  "moreRead": [
+    "build-your-first-ai-voice-assistant",
+    "agent-memory-and-light-observability",
+    "system-observability-and-ai-agent-evaluation"
+  ],
   "editions": {
     "root": {
       "langScript": "none",
@@ -188,7 +192,7 @@
       "rootSerSfx": true
     },
     "page": {
-      "langScript": "none",
+      "langScript": "v1",
       "components": [
         "preview",
         "meta-article",
@@ -205,7 +209,8 @@
             },
             "aside"
           ]
-        }
+        },
+        "related"
       ],
       "dateModified": "2026-12-14",
       "styles": [
@@ -301,7 +306,12 @@
                 }
               ]
             },
-            "rawFaqLang": "en"
+            "rawFaqLang": "en",
+            "cfgFaq": [
+              "@type",
+              "inLanguage",
+              "mainEntity"
+            ]
           },
           "xDef": "en/",
           "comments": [
@@ -393,7 +403,12 @@
                 }
               ]
             },
-            "rawFaqLang": "id"
+            "rawFaqLang": "id",
+            "cfgFaq": [
+              "@type",
+              "inLanguage",
+              "mainEntity"
+            ]
           },
           "xDef": "en/",
           "comments": [
@@ -427,7 +442,27 @@
         "sideKick": "Series",
         "sideTitle": "Agent Integration &amp; Operations",
         "sideLine": "Series D, part 3 of 3.",
-        "body": "check-ai-agent-production-readiness/page.en.body.html"
+        "body": "check-ai-agent-production-readiness/page.en.body.html",
+        "cardImgSrc": {
+          "build-your-first-ai-voice-assistant": {
+            "src": "proposal-img/c2-1.webp?v=2",
+            "w": 960,
+            "h": 540
+          },
+          "agent-memory-and-light-observability": {
+            "src": "proposal-img/aplikasi5-hero.webp?v=1",
+            "w": 1600,
+            "h": 900
+          }
+        },
+        "cardCats": {
+          "agent-memory-and-light-observability": "Low-Cost, Controlled AI Apps &amp; Agents"
+        },
+        "cardBadges": [
+          "build-your-first-ai-voice-assistant",
+          "agent-memory-and-light-observability",
+          "system-observability-and-ai-agent-evaluation"
+        ]
       },
       "id": {
         "cat": "Integrasi &amp; Operasi Agent",
@@ -454,7 +489,28 @@
         "spMeta": "Serial D · Bagian 3 dari 3 · ",
         "sideKick": "Serial",
         "sideTitle": "Integrasi &amp; Operasi Agent",
-        "sideLine": "Serial D, bagian 3 dari 3."
+        "sideLine": "Serial D, bagian 3 dari 3.",
+        "body": "check-ai-agent-production-readiness/page.id.body.html",
+        "cardImgSrc": {
+          "build-your-first-ai-voice-assistant": {
+            "src": "proposal-img/c2-1.webp?v=2",
+            "w": 960,
+            "h": 540
+          },
+          "agent-memory-and-light-observability": {
+            "src": "proposal-img/aplikasi5-hero.webp?v=1",
+            "w": 1600,
+            "h": 900
+          }
+        },
+        "cardCats": {
+          "agent-memory-and-light-observability": "Aplikasi &amp; Agen AI Hemat dan Terkendali"
+        },
+        "cardBadges": [
+          "build-your-first-ai-voice-assistant",
+          "agent-memory-and-light-observability",
+          "system-observability-and-ai-agent-evaluation"
+        ]
       },
       "faq": {
         "en": [
@@ -470,21 +526,7 @@
             "q": "Can guardrails replace human approval?",
             "a": "No. Guardrails check input and output automatically, while OpenAI still recommends that a human review outputs before use where possible. Use both: guardrails for fast automatic filtering, and human approval for actions that are costly, sensitive, or irreversible once taken by the agent."
           }
-        ]
-      },
-      "pv": {
-        "noOgAlt": true
-      },
-      "langs": {
-        "id": [
-          "id"
         ],
-        "en": [
-          "en"
-        ]
-      },
-      "absHome": true,
-      "faqId": {
         "id": [
           {
             "q": "Berapa banyak uji yang cukup sebelum rilis?",
@@ -500,9 +542,12 @@
           }
         ]
       },
-      "idBody": {
-        "id": "check-ai-agent-production-readiness/page.id.id-ed.body.html"
-      }
+      "pv": {
+        "noOgAlt": true
+      },
+      "absHome": true,
+      "cardSfx": true,
+      "metaBlk": true
     }
   }
 }

@@ -2,7 +2,11 @@
   "slug": "understand-mcp-and-limit-tool-permissions",
   "kind": "article",
   "date": "2026-12-14",
-  "moreRead": [],
+  "moreRead": [
+    "build-your-first-ai-voice-assistant",
+    "practical-mcp-with-least-privilege",
+    "skills-plugins-mcp-projects-what-differs"
+  ],
   "editions": {
     "root": {
       "langScript": "none",
@@ -184,7 +188,7 @@
       "rootSerSfx": true
     },
     "page": {
-      "langScript": "none",
+      "langScript": "v1",
       "components": [
         "preview",
         "meta-article",
@@ -201,7 +205,8 @@
             },
             "aside"
           ]
-        }
+        },
+        "related"
       ],
       "dateModified": "2026-12-14",
       "styles": [
@@ -297,7 +302,12 @@
                 }
               ]
             },
-            "rawFaqLang": "en"
+            "rawFaqLang": "en",
+            "cfgFaq": [
+              "@type",
+              "inLanguage",
+              "mainEntity"
+            ]
           },
           "xDef": "en/",
           "comments": [
@@ -389,7 +399,12 @@
                 }
               ]
             },
-            "rawFaqLang": "id"
+            "rawFaqLang": "id",
+            "cfgFaq": [
+              "@type",
+              "inLanguage",
+              "mainEntity"
+            ]
           },
           "xDef": "en/",
           "comments": [
@@ -419,7 +434,27 @@
         "sideKick": "Series",
         "sideTitle": "Agent Integration &amp; Operations",
         "sideLine": "Series D, part 1 of 3.",
-        "body": "understand-mcp-and-limit-tool-permissions/page.en.body.html"
+        "body": "understand-mcp-and-limit-tool-permissions/page.en.body.html",
+        "cardImgSrc": {
+          "build-your-first-ai-voice-assistant": {
+            "src": "proposal-img/c2-1.webp?v=2",
+            "w": 960,
+            "h": 540
+          },
+          "practical-mcp-with-least-privilege": {
+            "src": "proposal-img/aplikasi4-hero.webp?v=1",
+            "w": 1600,
+            "h": 900
+          }
+        },
+        "cardCats": {
+          "practical-mcp-with-least-privilege": "Low-Cost, Controlled AI Apps &amp; Agents"
+        },
+        "cardBadges": [
+          "build-your-first-ai-voice-assistant",
+          "practical-mcp-with-least-privilege",
+          "skills-plugins-mcp-projects-what-differs"
+        ]
       },
       "id": {
         "cat": "Integrasi &amp; Operasi Agent",
@@ -442,7 +477,28 @@
         "spMeta": "Serial D · Bagian 1 dari 3 · ",
         "sideKick": "Serial",
         "sideTitle": "Integrasi &amp; Operasi Agent",
-        "sideLine": "Serial D, bagian 1 dari 3."
+        "sideLine": "Serial D, bagian 1 dari 3.",
+        "body": "understand-mcp-and-limit-tool-permissions/page.id.body.html",
+        "cardImgSrc": {
+          "build-your-first-ai-voice-assistant": {
+            "src": "proposal-img/c2-1.webp?v=2",
+            "w": 960,
+            "h": 540
+          },
+          "practical-mcp-with-least-privilege": {
+            "src": "proposal-img/aplikasi4-hero.webp?v=1",
+            "w": 1600,
+            "h": 900
+          }
+        },
+        "cardCats": {
+          "practical-mcp-with-least-privilege": "Aplikasi &amp; Agen AI Hemat dan Terkendali"
+        },
+        "cardBadges": [
+          "build-your-first-ai-voice-assistant",
+          "practical-mcp-with-least-privilege",
+          "skills-plugins-mcp-projects-what-differs"
+        ]
       },
       "faq": {
         "en": [
@@ -458,21 +514,7 @@
             "q": "Isn't human approval for every call annoying?",
             "a": "It can be, so sort by risk. Read-only tools that carry no sensitive data can be approved automatically, while tools that write, delete, send messages, or carry personal data should still ask for confirmation. The MCP specification puts a human in position to deny tool calls, especially for sensitive operations."
           }
-        ]
-      },
-      "pv": {
-        "noOgAlt": true
-      },
-      "langs": {
-        "id": [
-          "id"
         ],
-        "en": [
-          "en"
-        ]
-      },
-      "absHome": true,
-      "faqId": {
         "id": [
           {
             "q": "Apakah server MCP yang populer otomatis aman dipasang?",
@@ -488,9 +530,12 @@
           }
         ]
       },
-      "idBody": {
-        "id": "understand-mcp-and-limit-tool-permissions/page.id.id-ed.body.html"
-      }
+      "pv": {
+        "noOgAlt": true
+      },
+      "absHome": true,
+      "cardSfx": true,
+      "metaBlk": true
     }
   }
 }

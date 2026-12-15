@@ -22,11 +22,13 @@ function glosCard(GS, l, ctx) {
 }
 function card(t, l, I, plain, ctx, flat) {
   const { sub, ed, edition } = ctx;
-  const base = (sub ? '../../' : '../') + t.slug + '/', href = base + (sub && ed.cardSfx ? (ed.cardSfx === 'l' ? l : edition) + '/' : !sub && ed.rootCardSfx ? ed.rootCardSfx + '/' : '');
-  const tt = (ed[l].cardTitles || {})[t.slug] || t.editions.page[l].title, cat = (ed[l].cardCats || {})[t.slug] || t.editions.page[l].cat;
+  const base = (sub ? '../../' : '../') + t.slug + '/', href = base + (sub && ed.cardSfx ? (ed.cardSfx === 'l' || !t.editions ? l : edition) + '/' : !sub && ed.rootCardSfx ? ed.rootCardSfx + '/' : '');
+  const pg = t.editions ? t.editions.page[l] : t.langs[l]; // artikel biasa, atau stub (satu berkas per bahasa, kategori dari cardCats)
+  const tt = (ed[l].cardTitles || {})[t.slug] || pg.title, cat = (ed[l].cardCats || {})[t.slug] || pg.cat;
+  const S = (ed[l].cardImgSrc || {})[t.slug]; // sampul penuh {src, w, h}, jalur dari folder blog
   const img = base + (((ed[l].cardImgs || {})[t.slug]) || t.ogImage);
   const bd = (nl) => (nl ? '\n' : '') + (((ed[l].cardBadges || []).includes(t.slug)) ? '<span class="badge-draft">' + I.draftBadge + '</span>' + (nl ? '\n' : '') : '');
-  if (t.ogExt === 'webp' || flat) return '<article class="card"><a class="card-media" href="' + href + '" tabindex="-1" aria-hidden="true"><img src="' + img + '.' + (t.ogExt || 'png') + '" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">' + cat + '</span>' + bd(false) + '</div><h3><a href="' + href + '">' + tt + '</a></h3><p><a class="more" href="' + href + '">' + I.readArticle + '</a></p></div></article>';
+  if (S || t.ogExt === 'webp' || flat) return '<article class="card"><a class="card-media" href="' + href + '" tabindex="-1" aria-hidden="true"><img src="' + (S ? (sub ? '../../' : '../') + S.src : img + '.' + (t.ogExt || 'png')) + '" width="' + (S ? S.w : 1672) + '" height="' + (S ? S.h : 941) + '" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">' + cat + '</span>' + bd(false) + '</div><h3><a href="' + href + '">' + tt + '</a></h3><p><a class="more" href="' + href + '">' + I.readArticle + '</a></p></div></article>';
   if (!plain) {
     return '<article class="card"><a class="card-media" href="' + href + '" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="' + img + '-800.webp 800w' + ((ed[l].card1600 || []).includes(t.slug) ? ', ' + img + '-1600.webp 1600w' : '') + '" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="' + img + '.png" width="1672" height="941" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">' + cat + '</span>' + bd(false) + '</div><h3><a href="' + href + '">' + tt + '</a></h3><p><a class="more" href="' + href + '">' + I.readArticle + '</a></p></div></article>';
   }

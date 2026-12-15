@@ -2,7 +2,11 @@
   "slug": "build-your-first-ai-voice-assistant",
   "kind": "article",
   "date": "2026-12-14",
-  "moreRead": [],
+  "moreRead": [
+    "understand-mcp-and-limit-tool-permissions",
+    "check-ai-agent-production-readiness",
+    "workflows-loops-ai-agents-when-and-how-far"
+  ],
   "editions": {
     "root": {
       "langScript": "none",
@@ -189,7 +193,7 @@
       "rootSerSfx": true
     },
     "page": {
-      "langScript": "none",
+      "langScript": "v1",
       "components": [
         "preview",
         "meta-article",
@@ -206,7 +210,8 @@
             },
             "aside"
           ]
-        }
+        },
+        "related"
       ],
       "dateModified": "2026-12-14",
       "styles": [
@@ -302,7 +307,12 @@
                 }
               ]
             },
-            "rawFaqLang": "en"
+            "rawFaqLang": "en",
+            "cfgFaq": [
+              "@type",
+              "inLanguage",
+              "mainEntity"
+            ]
           },
           "xDef": "en/",
           "comments": [
@@ -394,7 +404,12 @@
                 }
               ]
             },
-            "rawFaqLang": "id"
+            "rawFaqLang": "id",
+            "cfgFaq": [
+              "@type",
+              "inLanguage",
+              "mainEntity"
+            ]
           },
           "xDef": "en/",
           "comments": [
@@ -429,7 +444,29 @@
           "slug": "check-ai-agent-production-readiness",
           "dir": "Next · D3 →",
           "title": "Check If Your AI Agent Is Ready for Production"
-        }
+        },
+        "cardImgSrc": {
+          "understand-mcp-and-limit-tool-permissions": {
+            "src": "proposal-img/c1-1.webp?v=2",
+            "w": 960,
+            "h": 540
+          },
+          "check-ai-agent-production-readiness": {
+            "src": "proposal-img/c3-1.webp?v=2",
+            "w": 960,
+            "h": 540
+          },
+          "workflows-loops-ai-agents-when-and-how-far": {
+            "src": "workflows-loops-ai-agents-when-and-how-far/d8-1-v2-960.webp?v=2",
+            "w": 960,
+            "h": 540
+          }
+        },
+        "cardBadges": [
+          "understand-mcp-and-limit-tool-permissions",
+          "check-ai-agent-production-readiness",
+          "workflows-loops-ai-agents-when-and-how-far"
+        ]
       },
       "id": {
         "cat": "Integrasi &amp; Operasi Agent",
@@ -452,7 +489,30 @@
         "spMeta": "Serial D · Bagian 2 dari 3 · ",
         "sideKick": "Serial",
         "sideTitle": "Integrasi &amp; Operasi Agent",
-        "sideLine": "Serial D, bagian 2 dari 3."
+        "sideLine": "Serial D, bagian 2 dari 3.",
+        "body": "build-your-first-ai-voice-assistant/page.id.body.html",
+        "cardImgSrc": {
+          "understand-mcp-and-limit-tool-permissions": {
+            "src": "proposal-img/c1-1.webp?v=2",
+            "w": 960,
+            "h": 540
+          },
+          "check-ai-agent-production-readiness": {
+            "src": "proposal-img/c3-1.webp?v=2",
+            "w": 960,
+            "h": 540
+          },
+          "workflows-loops-ai-agents-when-and-how-far": {
+            "src": "workflows-loops-ai-agents-when-and-how-far/d8-1-v2-960.webp?v=2",
+            "w": 960,
+            "h": 540
+          }
+        },
+        "cardBadges": [
+          "understand-mcp-and-limit-tool-permissions",
+          "check-ai-agent-production-readiness",
+          "workflows-loops-ai-agents-when-and-how-far"
+        ]
       },
       "faq": {
         "en": [
@@ -468,21 +528,7 @@
             "q": "Do I have to tell users the voice is AI-generated?",
             "a": "For voices from OpenAI's text-to-speech service, yes. Its usage policies require a clear disclosure to end users that the voice they hear is AI-generated and not a human voice. The easiest way is an opening line from the assistant, or text in the interface that is always visible."
           }
-        ]
-      },
-      "pv": {
-        "noOgAlt": true
-      },
-      "langs": {
-        "id": [
-          "id"
         ],
-        "en": [
-          "en"
-        ]
-      },
-      "absHome": true,
-      "faqId": {
         "id": [
           {
             "q": "Apakah saya harus memakai Realtime API untuk asisten suara?",
@@ -498,9 +544,12 @@
           }
         ]
       },
-      "idBody": {
-        "id": "build-your-first-ai-voice-assistant/page.id.id-ed.body.html"
-      }
+      "pv": {
+        "noOgAlt": true
+      },
+      "absHome": true,
+      "cardSfx": true,
+      "metaBlk": true
     }
   }
 }
