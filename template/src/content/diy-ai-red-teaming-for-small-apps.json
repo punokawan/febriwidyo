@@ -3,7 +3,14 @@
  "kind": "article",
  "status": "draft",
  "date": "2026-12-14",
- "moreRead": [],
+ "moreRead": [
+  "ai-security-risk-map-2026",
+  "understand-mcp-and-limit-tool-permissions",
+  {
+   "slug": "limit-ai-agent-permissions-and-check-security",
+   "plain": true
+  }
+ ],
  "editions": {
   "root": {
    "langScript": "none",
@@ -189,7 +196,7 @@
    "rootSerSfx": true
   },
   "page": {
-   "langScript": "none",
+   "langScript": "v1",
    "components": [
     "preview",
     "meta-article",
@@ -206,7 +213,8 @@
       },
       "aside"
      ]
-    }
+    },
+    "related"
    ],
    "dateModified": "2026-12-14",
    "styles": [
@@ -428,7 +436,23 @@
     "sideKick": "Series",
     "sideTitle": "AI Security &amp; Resilience Testing",
     "sideLine": "Series J, part 2 of 2.",
-    "body": "diy-ai-red-teaming-for-small-apps/page.en.body.html"
+    "body": "diy-ai-red-teaming-for-small-apps/page.en.body.html",
+    "cardImgSrc": {
+     "ai-security-risk-map-2026": {
+      "src": "proposal-img/keamanan1-1.webp?v=1",
+      "w": 960,
+      "h": 540
+     },
+     "understand-mcp-and-limit-tool-permissions": {
+      "src": "proposal-img/c1-1.webp?v=2",
+      "w": 960,
+      "h": 540
+     }
+    },
+    "cardBadges": [
+     "ai-security-risk-map-2026",
+     "understand-mcp-and-limit-tool-permissions"
+    ]
    },
    "id": {
     "cat": "Keamanan AI &amp; Uji Ketahanan",
@@ -455,7 +479,24 @@
     "spMeta": "Serial J · Bagian 2 dari 2 · ",
     "sideKick": "Serial",
     "sideTitle": "Keamanan AI &amp; Uji Ketahanan",
-    "sideLine": "Serial J, bagian 2 dari 2."
+    "sideLine": "Serial J, bagian 2 dari 2.",
+    "body": "diy-ai-red-teaming-for-small-apps/page.id.body.html",
+    "cardImgSrc": {
+     "ai-security-risk-map-2026": {
+      "src": "proposal-img/keamanan1-1.webp?v=1",
+      "w": 960,
+      "h": 540
+     },
+     "understand-mcp-and-limit-tool-permissions": {
+      "src": "proposal-img/c1-1.webp?v=2",
+      "w": 960,
+      "h": 540
+     }
+    },
+    "cardBadges": [
+     "ai-security-risk-map-2026",
+     "understand-mcp-and-limit-tool-permissions"
+    ]
    },
    "faq": {
     "en": [
@@ -471,21 +512,7 @@
       "q": "How many test cases do I need?",
       "a": "Start with a few cases you can score yourself. OpenAI's evals migration guide recommends this step before adding more data. Add cases gradually, especially from problems you find. Anthropic's guide says more questions with slightly lower-signal automated grading are better than fewer questions with high-quality human hand-graded evals."
      }
-    ]
-   },
-   "pv": {
-    "noOgAlt": true
-   },
-   "langs": {
-    "id": [
-     "id"
     ],
-    "en": [
-     "en"
-    ]
-   },
-   "absHome": true,
-   "faqId": {
     "id": [
      {
       "q": "Apa itu red teaming untuk aplikasi AI?",
@@ -501,9 +528,12 @@
      }
     ]
    },
-   "idBody": {
-    "id": "diy-ai-red-teaming-for-small-apps/page.id.id-ed.body.html"
-   }
+   "pv": {
+    "noOgAlt": true
+   },
+   "absHome": true,
+   "cardSfx": "l",
+   "metaBlk": true
   }
  }
 }

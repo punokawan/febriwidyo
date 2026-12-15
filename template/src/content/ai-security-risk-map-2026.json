@@ -3,7 +3,14 @@
  "kind": "article",
  "status": "draft",
  "date": "2026-12-14",
- "moreRead": [],
+ "moreRead": [
+  "diy-ai-red-teaming-for-small-apps",
+  "understand-mcp-and-limit-tool-permissions",
+  {
+   "slug": "limit-ai-agent-permissions-and-check-security",
+   "plain": true
+  }
+ ],
  "editions": {
   "root": {
    "langScript": "none",
@@ -190,7 +197,7 @@
    "rootSerSfx": true
   },
   "page": {
-   "langScript": "none",
+   "langScript": "v1",
    "components": [
     "preview",
     "meta-article",
@@ -207,7 +214,8 @@
       },
       "aside"
      ]
-    }
+    },
+    "related"
    ],
    "dateModified": "2026-12-14",
    "styles": [
@@ -426,11 +434,22 @@
     "sideTitle": "AI Security &amp; Resilience Testing",
     "sideLine": "Series J, part 1 of 2.",
     "body": "ai-security-risk-map-2026/page.en.body.html",
-    "nextOverride": {
-     "slug": "diy-ai-red-teaming-for-small-apps",
-     "dir": "Next · J2 →",
-     "title": "DIY AI Red Teaming for Small Apps"
-    }
+    "cardImgSrc": {
+     "diy-ai-red-teaming-for-small-apps": {
+      "src": "proposal-img/keamanan2-1.webp?v=1",
+      "w": 960,
+      "h": 540
+     },
+     "understand-mcp-and-limit-tool-permissions": {
+      "src": "proposal-img/c1-1.webp?v=2",
+      "w": 960,
+      "h": 540
+     }
+    },
+    "cardBadges": [
+     "diy-ai-red-teaming-for-small-apps",
+     "understand-mcp-and-limit-tool-permissions"
+    ]
    },
    "id": {
     "cat": "Keamanan AI &amp; Uji Ketahanan",
@@ -453,7 +472,24 @@
     "spMeta": "Serial J · Bagian 1 dari 2 · ",
     "sideKick": "Serial",
     "sideTitle": "Keamanan AI &amp; Uji Ketahanan",
-    "sideLine": "Serial J, bagian 1 dari 2."
+    "sideLine": "Serial J, bagian 1 dari 2.",
+    "body": "ai-security-risk-map-2026/page.id.body.html",
+    "cardImgSrc": {
+     "diy-ai-red-teaming-for-small-apps": {
+      "src": "proposal-img/keamanan2-1.webp?v=1",
+      "w": 960,
+      "h": 540
+     },
+     "understand-mcp-and-limit-tool-permissions": {
+      "src": "proposal-img/c1-1.webp?v=2",
+      "w": 960,
+      "h": 540
+     }
+    },
+    "cardBadges": [
+     "diy-ai-red-teaming-for-small-apps",
+     "understand-mcp-and-limit-tool-permissions"
+    ]
    },
    "faq": {
     "en": [
@@ -469,21 +505,7 @@
       "q": "Can prompt injection be fully prevented?",
       "a": "No. The OWASP LLM01:2026 page states that no reliable prevention mechanism exists today, and that defense is architectural. In other words, you can only reduce the impact with several layers: minimal permissions, marking untrusted content, output validation, human approval, and testing with attacks you write yourself."
      }
-    ]
-   },
-   "pv": {
-    "noOgAlt": true
-   },
-   "langs": {
-    "id": [
-     "id"
     ],
-    "en": [
-     "en"
-    ]
-   },
-   "absHome": true,
-   "faqId": {
     "id": [
      {
       "q": "Apa itu OWASP Top 10 untuk aplikasi LLM?",
@@ -499,9 +521,12 @@
      }
     ]
    },
-   "idBody": {
-    "id": "ai-security-risk-map-2026/page.id.id-ed.body.html"
-   }
+   "pv": {
+    "noOgAlt": true
+   },
+   "absHome": true,
+   "cardSfx": "l",
+   "metaBlk": true
   }
  }
 }

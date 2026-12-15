@@ -95,8 +95,8 @@ d7b4835842402414ca220d7b138fbbea  ./preview/blog/agentic-ai-map-mcp-owasp-nist-2
 490d064caea20ba17ab8cc81817df469  ./preview/blog/ai-recap-2026/en/index.html
 2c61221d3383db5e1c832cf6b53ab742  ./preview/blog/ai-recap-2026/id/index.html
 79ea251e3db1668bd327edc144e17da0  ./preview/blog/ai-recap-2026/index.html
-1570d1e596413aab261ef9d4b74dc40e  ./preview/blog/ai-security-risk-map-2026/en/index.html
-1114055ca0db55f8639e85a6690c29b2  ./preview/blog/ai-security-risk-map-2026/id/index.html
+c98f43bb571b668653b726a4a753064c  ./preview/blog/ai-security-risk-map-2026/en/index.html
+e2dc353bdbf005f0ea9dd39200f1a58e  ./preview/blog/ai-security-risk-map-2026/id/index.html
 b188fa3ec3848467dc0d4ad05c84ddc3  ./preview/blog/ai-security-risk-map-2026/index.html
 4e91a4d1451bd62d37dff96455d44dcf  ./preview/blog/api-design-data-contracts-idempotency-ai-agents/en/index.html
 be932d65dff900e94e694768dd1b438b  ./preview/blog/api-design-data-contracts-idempotency-ai-agents/id/index.html
@@ -133,8 +133,8 @@ b44c27e65035ce9fa6ec9859077bdea8  ./preview/blog/compare-5-cloud-ai-agents-2026-
 f5ff53d60c8c7b4e3a1bbcc7da9e063e  ./preview/blog/deploy-app-on-vps-with-systemd/index.html
 9c63b8ae2e89c5bac88ed76692da42ee  ./preview/blog/deterministic-workflows-vs-ai-agents/en/index.html
 80ab6b7b9c87d626c613af7f0a0f4f46  ./preview/blog/deterministic-workflows-vs-ai-agents/id/index.html
-6370b16be7b81922507dd91dd7562f36  ./preview/blog/diy-ai-red-teaming-for-small-apps/en/index.html
-4cf616c3e6265add4f90a241d9e9753f  ./preview/blog/diy-ai-red-teaming-for-small-apps/id/index.html
+b4fe8af0c76450397e61f9f77e807719  ./preview/blog/diy-ai-red-teaming-for-small-apps/en/index.html
+6ab4f4be3d1cc6e7911a42ea5e593c52  ./preview/blog/diy-ai-red-teaming-for-small-apps/id/index.html
 47c2b014d57b6288b7555c589bf05657  ./preview/blog/diy-ai-red-teaming-for-small-apps/index.html
 65fe1c50a3403eddaa2ff2b0251366ef  ./preview/blog/docker-for-beginners-run-apps-on-vps/en/index.html
 626085d0d5d749a5bf69499e553ed842  ./preview/blog/docker-for-beginners-run-apps-on-vps/id/index.html

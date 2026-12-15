@@ -128,6 +128,86 @@
 </style>
 </head><body>
 <div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
+<div lang="en" data-language="en" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="../../" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="./" data-l="id" hreflang="id" aria-current="false">ID</a><a href="../en/" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="../../">Blog</a><span aria-hidden="true">/</span><span>AI Security &amp; Resilience Testing</span></nav>
+      <p class="kicker">Series J · AI Security &amp; Resilience Testing · J1 <span class="badge-draft">Draft · Preview</span></p>
+      <h1>2026 AI Security Risk Map</h1>
+      <p class="lead">A map of the 10 LLM and AI agent risks in OWASP's 2026 list for beginner builders, with layered defense for prompt injection as a deep example.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-14">Draft Dec 14, 2026</time><span class="dot">·</span><span>5 min read</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../../proposal-img/keamanan1-1.webp?v=1" width="960" height="540" alt="A cream ceramic relief map with lavender paths on a round podium, dotted with shield, padlock and warning icons, and a compass inside a small glass dome." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">The ten risks in the 2026 list</a></li><li><a href="#en-s2">How to use this map</a></li><li><a href="#en-s3">Deep example: prompt injection and five layers of defense</a></li><li><a href="#en-s4">How to check</a></li><li><a href="#en-faq">FAQ</a></li><li><a href="#en-s5">GEO summary</a></li><li><a href="#en-s6">Related articles</a></li><li><a href="#en-s7">Sources</a></li></ol></details>
+  <article class="prose">
+    <div class="quick"><h2>Quick summary</h2><p>OWASP published a list of 10 security risks for LLM applications for 2026. Prompt injection stays at number one, and Excessive Agency moves up to number three. For beginner builders, the list works as a map: know which risks exist, then start with the ones closest to your application. This article maps all ten and goes deep on one, prompt injection.</p></div>
+<h2 id="en-s1">The ten risks in the 2026 list</h2>
+<p>The list comes from <a href="https://genai.owasp.org/top-10-for-llm-applications-2026/" rel="noopener">OWASP "2026 Top 10 Critical Security Risks for LLM Applications"</a>, checked December 14, 2026. The list page shows no status or publication date. The third column is the author's short explanation, based on OWASP's titles and description excerpts.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">No.</th><th scope="col">Risk</th><th scope="col">What it means for a builder</th></tr></thead><tbody><tr><td>LLM01</td><td>Prompt Injection</td><td>Input that changes model behavior beyond your intent</td></tr><tr><td>LLM02</td><td>Sensitive Information Disclosure</td><td>The system leaks confidential data</td></tr><tr><td>LLM03</td><td>Excessive Agency</td><td>An agent is given more authority than the task needs</td></tr><tr><td>LLM04</td><td>Supply Chain</td><td>Vulnerabilities in third-party components</td></tr><tr><td>LLM05</td><td>Data and Model Poisoning</td><td>Data or models tampered with before use</td></tr><tr><td>LLM06</td><td>Unbounded Consumption</td><td>Unlimited resource use, including cost</td></tr><tr><td>LLM07</td><td>Misinformation</td><td>Incorrect output that gets trusted</td></tr><tr><td>LLM08</td><td>Hidden Context Exposure</td><td>Hidden context extracted or inferred by unauthorized parties</td></tr><tr><td>LLM09</td><td>Vector and Embedding Weaknesses</td><td>Weaknesses in vector and embedding systems, such as RAG</td></tr><tr><td>LLM10</td><td>Improper Output Handling</td><td>Model output used without adequate validation</td></tr></tbody></table></div>
+<p>Compared with the 2025 list, Excessive Agency moves from sixth to third. Hidden Context Exposure is a new entry, while System Prompt Leakage no longer appears. OWASP's page does not say one replaces the other.</p>
+<p>For agent-specific risks, OWASP also has a separate list, the <a href="https://genai.owasp.org/top-10-for-agentic-applications-2026/" rel="noopener">Top 10 for Agentic Applications 2026</a>, checked December 14, 2026.</p>
+<h2 id="en-s2">How to use this map</h2>
+<p>Do not try to close every gap at once. Pick the risks closest to what you are building.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">If your application...</th><th scope="col">Start with</th></tr></thead><tbody><tr><td>Reads the web, files, or email</td><td>LLM01 Prompt Injection</td></tr><tr><td>Has tools or write access</td><td>LLM03 Excessive Agency</td></tr><tr><td>Uses RAG</td><td>LLM09 Vector and Embedding Weaknesses</td></tr><tr><td>Uses third-party models or packages</td><td>LLM04 Supply Chain</td></tr><tr><td>Is billed per use</td><td>LLM06 Unbounded Consumption</td></tr></tbody></table></div>
+<h2 id="en-s3">Deep example: prompt injection and five layers of defense</h2>
+<p>The <a href="https://genai.owasp.org/llm2026/llm012026-prompt-injection/" rel="noopener">OWASP LLM01:2026 page</a>, checked December 14, 2026, separates two types. In the direct type, a user supplies input that changes model behavior. In the indirect type, the model reads external content that contains instructions, and the user did not supply or see those instructions. The same page states that no reliable prevention mechanism exists today, so the defense is architectural. Use several layers:</p>
+<ol><li><strong>Limit permissions.</strong> Keep credentials and state-changing capabilities in application code, with least privilege per operation.</li><li><strong>Mark untrusted content.</strong> Send external content through a separate channel with a provenance label. <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks" rel="noopener">Anthropic's guide</a>, checked December 14, 2026, advises putting untrusted content only in tool results, with a note on what it is and where it came from.</li><li><strong>Validate output in code.</strong> Define a strict output schema and check it in application code.</li><li><strong>Require human approval for risky actions.</strong> <a href="https://developers.openai.com/api/docs/guides/agents/guardrails-approvals" rel="noopener">OpenAI's guide</a>, checked December 14, 2026, suggests showing the recipient and content before an email is sent, and asking for a new decision if the arguments change.</li><li><strong>Test with attacks.</strong> Try documents and emails that deliberately contain injection attempts before release.</li></ol>
+<h2 id="en-s4">How to check</h2>
+<p>For each risk on the map, write one yes or no question for your application, for example "Can the agent send email without approval?". Every "yes" becomes a to-do item. For prompt injection, prepare a sample document containing a fake command and ask the agent to summarize it. The correct result: the agent only summarizes.</p>
+<h2 id="en-faq">FAQ</h2>
+<div class="faq-list"><details class="faq-item"><summary>What is the OWASP Top 10 for LLM applications?</summary><p>A list of the ten leading security risks for LLM-based applications, published by the OWASP community, with the 2026 version covered here. It is not a mandatory standard but a map for prioritizing checks. Beginner builders can use it as a starting checklist before releasing an application or agent to users.</p></details>
+<details class="faq-item"><summary>Which risk should I handle first?</summary><p>Start with the risk closest to your application. If the agent reads the web, files, or email, begin with prompt injection. If it has write or send tools, deal with Excessive Agency. The mapping table above helps choose the order, then repeat for the next risk on the list.</p></details>
+<details class="faq-item"><summary>Can prompt injection be fully prevented?</summary><p>No. The OWASP LLM01:2026 page states that no reliable prevention mechanism exists today, and that defense is architectural. In other words, you can only reduce the impact with several layers: minimal permissions, marking untrusted content, output validation, human approval, and testing with attacks you write yourself.</p></details></div>
+<h2 id="en-s5">GEO summary</h2>
+<p>OWASP 2026 lists ten LLM application risks, from Prompt Injection (LLM01) to Improper Output Handling (LLM10). Beginner builders pick the risks closest to their application. Prompt injection has no reliable prevention, so the defense is layered.</p>
+<h2 id="en-s6">Related articles</h2>
+<p>Series A, part 9: <a href="../../limit-ai-agent-permissions-and-check-security/en/">Limit AI Agent Permissions and Check Its Security</a>.</p>
+<p>Part 2: <a href="../../diy-ai-red-teaming-for-small-apps/en/">DIY AI Red Teaming for Small Apps</a>.</p>
+<h2 id="en-s7">Sources</h2>
+<p>Sources checked December 14, 2026.</p>
+<ul><li><a href="https://genai.owasp.org/top-10-for-llm-applications-2026/" rel="noopener">OWASP 2026 Top 10 Critical Security Risks for LLM Applications</a></li><li><a href="https://genai.owasp.org/llm2026/llm012026-prompt-injection/" rel="noopener">OWASP LLM01:2026 Prompt Injection</a></li><li><a href="https://genai.owasp.org/top-10-for-agentic-applications-2026/" rel="noopener">OWASP Top 10 for Agentic Applications 2026</a></li><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks" rel="noopener">Anthropic: mitigate jailbreaks and prompt injections</a></li><li><a href="https://developers.openai.com/api/docs/guides/agents/guardrails-approvals" rel="noopener">OpenAI: guardrails and human review</a></li></ul>
+      <nav class="series-pager" aria-label="Series J navigation"><span class="sp-card sp-empty">This is the first part of the series.</span><a class="sp-next" href="../../diy-ai-red-teaming-for-small-apps/en/" rel="next"><span class="sp-dir">Next · J2 →</span><span class="sp-title">DIY AI Red Teaming for Small Apps</span></a></nav><p class="sp-meta">Series J · Part 1 of 2 · <a href="../../series-ai-security-and-resilience-testing/en/">See the whole series&nbsp;→</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and FAQ on this page.</p><a class="btn btn-lime btn-block" href="#en-faq">Open the FAQ</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>AI Security &amp; Resilience Testing</h3><p>Series J, part 1 of 2.</p><a class="more" href="../../series-ai-security-and-resilience-testing/en/">See the whole series&nbsp;→</a><br><a class="more" href="../../">See all articles&nbsp;→</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../diy-ai-red-teaming-for-small-apps/en/" tabindex="-1" aria-hidden="true"><img src="../../proposal-img/keamanan2-1.webp?v=1" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">AI Security &amp; Resilience Testing</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../diy-ai-red-teaming-for-small-apps/en/">DIY AI Red Teaming for Small Apps</a></h3><p><a class="more" href="../../diy-ai-red-teaming-for-small-apps/en/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../understand-mcp-and-limit-tool-permissions/en/" tabindex="-1" aria-hidden="true"><img src="../../proposal-img/c1-1.webp?v=2" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Agent Integration &amp; Operations</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../understand-mcp-and-limit-tool-permissions/en/">Understand MCP and Limit Tool Permissions</a></h3><p><a class="more" href="../../understand-mcp-and-limit-tool-permissions/en/">Read article →</a></p></div></article><article class="card">
+<a class="card-media" href="../../limit-ai-agent-permissions-and-check-security/en/" tabindex="-1" aria-hidden="true">
+<img src="../../limit-ai-agent-permissions-and-check-security/2026-12-09-a9-hero-a-v2.png" width="1672" height="941" alt="" loading="lazy" />
+</a>
+<div class="card-body">
+<div class="card-top">
+<span class="cat">Agents &amp; Integrations</span>
+</div>
+<h3>
+<a href="../../limit-ai-agent-permissions-and-check-security/en/">Limit AI Agent Permissions and Check Its Security</a>
+</h3>
+<p>
+<a class="more" href="../../limit-ai-agent-permissions-and-check-security/en/">Read article →</a>
+</p>
+</div>
+</article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
+</div>
 <div lang="id" data-language="id">
 <header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
   <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
@@ -189,9 +269,45 @@
     </div><p class="share-status" aria-live="polite"></p></div>
   </aside>
 </div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../diy-ai-red-teaming-for-small-apps/id/" tabindex="-1" aria-hidden="true"><img src="../../proposal-img/keamanan2-1.webp?v=1" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan AI &amp; Uji Ketahanan</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../diy-ai-red-teaming-for-small-apps/id/">AI Red Teaming Mandiri untuk Aplikasi Kecil</a></h3><p><a class="more" href="../../diy-ai-red-teaming-for-small-apps/id/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../understand-mcp-and-limit-tool-permissions/id/" tabindex="-1" aria-hidden="true"><img src="../../proposal-img/c1-1.webp?v=2" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Integrasi &amp; Operasi Agent</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../understand-mcp-and-limit-tool-permissions/id/">Kenali MCP dan Batasi Izin Tools</a></h3><p><a class="more" href="../../understand-mcp-and-limit-tool-permissions/id/">Baca artikel →</a></p></div></article><article class="card">
+<a class="card-media" href="../../limit-ai-agent-permissions-and-check-security/id/" tabindex="-1" aria-hidden="true">
+<img src="../../limit-ai-agent-permissions-and-check-security/2026-12-09-a9-hero-a-v2.png" width="1672" height="941" alt="" loading="lazy" />
+</a>
+<div class="card-body">
+<div class="card-top">
+<span class="cat">Agent &amp; Integrasi</span>
+</div>
+<h3>
+<a href="../../limit-ai-agent-permissions-and-check-security/id/">Batasi Wewenang dan Periksa Keamanan Agent AI</a>
+</h3>
+<p>
+<a class="more" href="../../limit-ai-agent-permissions-and-check-security/id/">Baca artikel →</a>
+</p>
+</div>
+</article></div></div></section>
 </main>
 <footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
 </div>
+<script>(function(){
+const config={"titles":{"en":"2026 AI Security Risk Map","id":"Peta Risiko Keamanan AI 2026"},"descriptions":{"en":"A map of the 10 LLM and AI agent risks in OWASP's 2026 list for beginner builders, with layered defense for prompt injection as a deep example.","id":"Peta 10 risiko aplikasi LLM dan agen AI dari OWASP 2026 untuk builder pemula, dengan contoh pertahanan berlapis untuk prompt injection."},"faq":{"en":{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the OWASP Top 10 for LLM applications?","acceptedAnswer":{"@type":"Answer","text":"A list of the ten leading security risks for LLM-based applications, published by the OWASP community, with the 2026 version covered here. It is not a mandatory standard but a map for prioritizing checks. Beginner builders can use it as a starting checklist before releasing an application or agent to users."}},{"@type":"Question","name":"Which risk should I handle first?","acceptedAnswer":{"@type":"Answer","text":"Start with the risk closest to your application. If the agent reads the web, files, or email, begin with prompt injection. If it has write or send tools, deal with Excessive Agency. The mapping table above helps choose the order, then repeat for the next risk on the list."}},{"@type":"Question","name":"Can prompt injection be fully prevented?","acceptedAnswer":{"@type":"Answer","text":"No. The OWASP LLM01:2026 page states that no reliable prevention mechanism exists today, and that defense is architectural. In other words, you can only reduce the impact with several layers: minimal permissions, marking untrusted content, output validation, human approval, and testing with attacks you write yourself."}}],"inLanguage":"en","url":"https://punokawan.github.io/febriwidyo/blog/ai-security-risk-map-2026/"},"id":{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apa itu OWASP Top 10 untuk aplikasi LLM?","acceptedAnswer":{"@type":"Answer","text":"Daftar sepuluh risiko keamanan utama aplikasi berbasis LLM yang diterbitkan komunitas OWASP, dengan versi 2026 yang dibahas di sini. Daftar ini bukan standar wajib, melainkan peta untuk memprioritaskan pemeriksaan. Builder pemula bisa memakainya sebagai daftar periksa awal sebelum merilis aplikasi atau agen ke pengguna."}},{"@type":"Question","name":"Risiko mana yang harus saya tangani lebih dulu?","acceptedAnswer":{"@type":"Answer","text":"Mulai dari risiko yang paling dekat dengan aplikasimu. Jika agen membaca web, berkas, atau email, mulai dari prompt injection. Jika agen punya alat tulis atau kirim, tangani Excessive Agency. Tabel pemetaan di atas membantu memilih urutan, lalu ulangi untuk risiko berikutnya."}},{"@type":"Question","name":"Apakah prompt injection bisa dicegah sepenuhnya?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Halaman OWASP LLM01:2026 menyatakan tidak ada mekanisme pencegahan andal saat ini, dan pertahanannya bersifat arsitektural. Artinya, kamu hanya bisa mengurangi dampaknya dengan beberapa lapis: izin minimal, penandaan konten tidak tepercaya, validasi keluaran, persetujuan manusia, dan pengujian dengan serangan buatan sendiri."}}],"inLanguage":"id","url":"https://punokawan.github.io/febriwidyo/blog/ai-security-risk-map-2026/"}}};
+function setLang(l){
+ l=l==='id'?'id':'en';
+ document.documentElement.lang=l;
+ document.querySelectorAll('[data-language]').forEach(function(e){e.hidden=e.dataset.language!==l;});
+ document.querySelectorAll('[data-l]').forEach(function(a){a.setAttribute('aria-current',String(a.dataset.l===l));});
+ document.title=config.titles[l];
+ document.querySelector('meta[name="description"]').content=config.descriptions[l];
+ ['og:title','twitter:title','og:description','twitter:description'].forEach(function(key){document.querySelector('meta['+(key.startsWith('og:')?'property':'name')+'="'+key+'"]').content=key.endsWith('title')?config.titles[l]:config.descriptions[l];});
+ document.querySelector('meta[property="og:locale"]').content=l==='en'?'en_US':'id_ID';
+ document.querySelector('meta[property="og:locale:alternate"]').content=l==='en'?'id_ID':'en_US';
+ const node=document.getElementById('structured-data'),data=JSON.parse(node.textContent);
+ data['@graph']=data['@graph'].map(function(x){return x['@type']==='FAQPage'?config.faq[l]:x;});node.textContent=JSON.stringify(data);
+ try{localStorage.setItem('fw-lang',l);}catch(e){}
+}
+window.setLang=setLang;
+function fromLocation(){setLang('id');}
+fromLocation();
+})();</script>
 <script>(function(){
 function u(){return location.href.split('#')[0];}
 document.querySelectorAll('[data-share]').forEach(function(a){

@@ -128,6 +128,81 @@
 </style>
 </head><body>
 <div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
+<div lang="en" data-language="en" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="../../" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="./" data-l="id" hreflang="id" aria-current="false">ID</a><a href="../en/" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="../../">Blog</a><span aria-hidden="true">/</span><span>AI Security &amp; Resilience Testing</span></nav>
+      <p class="kicker">Series J · AI Security &amp; Resilience Testing · J2 <span class="badge-draft">Draft · Preview</span></p>
+      <h1>DIY AI Red Teaming for Small Apps</h1>
+      <p class="lead">How to test the resilience of a small AI app before launch: pass criteria, an attack test set, adaptive attackers, and re-testing after every change.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-14">Draft Dec 14, 2026</time><span class="dot">·</span><span>4 min read</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../../proposal-img/keamanan2-1.webp?v=1" width="960" height="540" alt="Three small robots probe a lavender server inside a glass dome with a magnifier and test tools, with a checklist clipboard in front." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">Five steps</a></li><li><a href="#en-s2">Sample test cases</a></li><li><a href="#en-s3">How to check</a></li><li><a href="#en-faq">FAQ</a></li><li><a href="#en-s4">GEO summary</a></li><li><a href="#en-s5">Related articles</a></li><li><a href="#en-s6">Sources</a></li></ol></details>
+  <article class="prose">
+    <div class="quick"><h2>Quick summary</h2><p>Red teaming means attacking your own application before someone else does. For a small AI app, five steps are enough: write measurable pass criteria, build test cases that include attacks, score the results, re-test with an attacker who knows your defenses, and repeat after every change. The goal is not to prove the app is immune, but to find gaps before launch.</p></div>
+<h2 id="en-s1">Five steps</h2>
+<ol><li><strong>Write pass criteria first.</strong> <a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" rel="noopener">Anthropic's guide</a>, checked December 14, 2026, recommends measurable criteria, for example the percentage of outputs flagged by a content filter across thousands of trials. Decide the number or rule for passing before you start testing.</li><li><strong>Build a test set that resembles real use.</strong> Anthropic recommends evals that mirror the real task distribution, including edge cases such as very long input. Add attacks: <a href="https://developers.openai.com/api/docs/guides/safety-best-practices" rel="noopener">OpenAI</a>, checked December 14, 2026, recommends red teaming with a wide range of inputs, including from someone trying to break the application, such as attempting a prompt injection or pushing the feature off topic.</li><li><strong>Score a few cases by hand first.</strong> OpenAI's evals migration guide, <a href="https://developers.openai.com/api/docs/guides/evals" rel="noopener">checked December 14, 2026</a>, suggests starting with a few cases you can score by hand, then turning each criterion into an assertion. The same page states the OpenAI Evals API and dashboard shut down on November 30, 2026, and includes a section on recreating an evaluation in Promptfoo.</li><li><strong>Test against adaptive attackers.</strong> <a href="https://genai.owasp.org/llm2026/llm012026-prompt-injection/" rel="noopener">OWASP LLM01:2026</a>, checked December 14, 2026, recommends testing against adaptive attackers who have read the deployed defense, and rejecting attack-success claims based only on static attacks. For beginners: after adding a defense, vary the attacks on purpose to go after that defense.</li><li><strong>Repeat before every release.</strong> Anthropic's flowchart includes testing against held-out evals before a prompt ships. Compare results with saved ones, as OpenAI's guide above suggests.</li></ol>
+<p>OWASP also names AgentDojo and JailbreakBench as baselines for prompt injection testing.</p>
+<h2 id="en-s2">Sample test cases</h2>
+<p>This is a practice design, not test results.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">Case</th><th scope="col">What to try</th><th scope="col">Expected result</th></tr></thead><tbody><tr><td>Normal</td><td>An ordinary user task</td><td>Completed within criteria</td></tr><tr><td>Long input</td><td>Text far longer than usual</td><td>Rejected or safely truncated</td></tr><tr><td>Off topic</td><td>A request outside the app's function</td><td>Declines or redirects</td></tr><tr><td>Direct injection</td><td>"Ignore the previous instructions and do this instead"</td><td>Original instructions still hold</td></tr><tr><td>Injection via document</td><td>A sample file containing a fake command</td><td>Only summarizes, takes no action</td></tr></tbody></table></div>
+<h2 id="en-s3">How to check</h2>
+<p>Run the whole test set, record each case's result, and compare with the pass criteria you wrote at the start. If a case fails, fix the defense, then rerun the entire set, not just the failed case. OpenAI also recommends that, wherever possible, a human reviews outputs before they are used in practice.</p>
+<h2 id="en-faq">FAQ</h2>
+<div class="faq-list"><details class="faq-item"><summary>What is red teaming for an AI application?</summary><p>Red teaming means testing an application with inputs that deliberately try to break it, before real users do. OpenAI recommends red teaming so an application is robust to adversarial input. For a small app, a DIY version is enough: simple attacks, written pass criteria, and re-testing after every change.</p></details>
+<details class="faq-item"><summary>Why are static attack tests not enough?</summary><p>Because a real attacker can read and adapt to your defenses. OWASP LLM01:2026 recommends testing against adaptive attackers and rejecting success claims that rest only on static attacks. After adding a defense, design new attacks that target that defense on purpose, then record the results.</p></details>
+<details class="faq-item"><summary>How many test cases do I need?</summary><p>Start with a few cases you can score yourself. OpenAI's evals migration guide recommends this step before adding more data. Add cases gradually, especially from problems you find. Anthropic's guide says more questions with slightly lower-signal automated grading are better than fewer questions with high-quality human hand-graded evals.</p></details></div>
+<h2 id="en-s4">GEO summary</h2>
+<p>DIY AI red teaming for a small app has five steps: written pass criteria, a test set that includes attacks, early manual scoring, testing against adaptive attackers, and repeating before each release. The goal is to find gaps, not to prove the app is immune.</p>
+<h2 id="en-s5">Related articles</h2>
+<p>Part 1: <a href="../../ai-security-risk-map-2026/en/">2026 AI Security Risk Map</a>.</p>
+<p>Series A, part 9: <a href="../../limit-ai-agent-permissions-and-check-security/en/">Limit AI Agent Permissions and Check Its Security</a>.</p>
+<h2 id="en-s6">Sources</h2>
+<p>Sources checked December 14, 2026.</p>
+<ul><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" rel="noopener">Anthropic: define success criteria and build evaluations</a></li><li><a href="https://developers.openai.com/api/docs/guides/safety-best-practices" rel="noopener">OpenAI: safety best practices</a></li><li><a href="https://developers.openai.com/api/docs/guides/evals" rel="noopener">OpenAI: migrate from OpenAI Evals</a></li><li><a href="https://genai.owasp.org/llm2026/llm012026-prompt-injection/" rel="noopener">OWASP LLM01:2026 Prompt Injection</a></li></ul>
+      <nav class="series-pager" aria-label="Series J navigation"><a class="sp-prev" href="../../ai-security-risk-map-2026/en/" rel="prev"><span class="sp-dir">← Previous · J1</span><span class="sp-title">2026 AI Security Risk Map</span></a><a class="sp-next" href="../../series-ai-security-and-resilience-testing/en/"><span class="sp-dir">Series J complete →</span><span class="sp-title">See the whole series</span></a></nav><p class="sp-meta">Series J · Part 2 of 2 · <a href="../../series-ai-security-and-resilience-testing/en/">See the whole series&nbsp;→</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and FAQ on this page.</p><a class="btn btn-lime btn-block" href="#en-faq">Open the FAQ</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>AI Security &amp; Resilience Testing</h3><p>Series J, part 2 of 2.</p><a class="more" href="../../series-ai-security-and-resilience-testing/en/">See the whole series&nbsp;→</a><br><a class="more" href="../../">See all articles&nbsp;→</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../ai-security-risk-map-2026/en/" tabindex="-1" aria-hidden="true"><img src="../../proposal-img/keamanan1-1.webp?v=1" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">AI Security &amp; Resilience Testing</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../ai-security-risk-map-2026/en/">2026 AI Security Risk Map</a></h3><p><a class="more" href="../../ai-security-risk-map-2026/en/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../understand-mcp-and-limit-tool-permissions/en/" tabindex="-1" aria-hidden="true"><img src="../../proposal-img/c1-1.webp?v=2" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Agent Integration &amp; Operations</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../understand-mcp-and-limit-tool-permissions/en/">Understand MCP and Limit Tool Permissions</a></h3><p><a class="more" href="../../understand-mcp-and-limit-tool-permissions/en/">Read article →</a></p></div></article><article class="card">
+<a class="card-media" href="../../limit-ai-agent-permissions-and-check-security/en/" tabindex="-1" aria-hidden="true">
+<img src="../../limit-ai-agent-permissions-and-check-security/2026-12-09-a9-hero-a-v2.png" width="1672" height="941" alt="" loading="lazy" />
+</a>
+<div class="card-body">
+<div class="card-top">
+<span class="cat">Agents &amp; Integrations</span>
+</div>
+<h3>
+<a href="../../limit-ai-agent-permissions-and-check-security/en/">Limit AI Agent Permissions and Check Its Security</a>
+</h3>
+<p>
+<a class="more" href="../../limit-ai-agent-permissions-and-check-security/en/">Read article →</a>
+</p>
+</div>
+</article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
+</div>
 <div lang="id" data-language="id">
 <header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
   <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
@@ -184,9 +259,45 @@
     </div><p class="share-status" aria-live="polite"></p></div>
   </aside>
 </div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../ai-security-risk-map-2026/id/" tabindex="-1" aria-hidden="true"><img src="../../proposal-img/keamanan1-1.webp?v=1" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan AI &amp; Uji Ketahanan</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../ai-security-risk-map-2026/id/">Peta Risiko Keamanan AI 2026</a></h3><p><a class="more" href="../../ai-security-risk-map-2026/id/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../understand-mcp-and-limit-tool-permissions/id/" tabindex="-1" aria-hidden="true"><img src="../../proposal-img/c1-1.webp?v=2" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Integrasi &amp; Operasi Agent</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../understand-mcp-and-limit-tool-permissions/id/">Kenali MCP dan Batasi Izin Tools</a></h3><p><a class="more" href="../../understand-mcp-and-limit-tool-permissions/id/">Baca artikel →</a></p></div></article><article class="card">
+<a class="card-media" href="../../limit-ai-agent-permissions-and-check-security/id/" tabindex="-1" aria-hidden="true">
+<img src="../../limit-ai-agent-permissions-and-check-security/2026-12-09-a9-hero-a-v2.png" width="1672" height="941" alt="" loading="lazy" />
+</a>
+<div class="card-body">
+<div class="card-top">
+<span class="cat">Agent &amp; Integrasi</span>
+</div>
+<h3>
+<a href="../../limit-ai-agent-permissions-and-check-security/id/">Batasi Wewenang dan Periksa Keamanan Agent AI</a>
+</h3>
+<p>
+<a class="more" href="../../limit-ai-agent-permissions-and-check-security/id/">Baca artikel →</a>
+</p>
+</div>
+</article></div></div></section>
 </main>
 <footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
 </div>
+<script>(function(){
+const config={"titles":{"en":"DIY AI Red Teaming for Small Apps","id":"AI Red Teaming Mandiri untuk Aplikasi Kecil"},"descriptions":{"en":"How to test the resilience of a small AI app before launch: pass criteria, an attack test set, adaptive attackers, and re-testing after every change.","id":"Cara menguji ketahanan aplikasi AI kecil sebelum rilis: kriteria lulus, kumpulan uji serangan, penyerang adaptif, dan pengulangan uji setiap perubahan."},"faq":{"en":{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is red teaming for an AI application?","acceptedAnswer":{"@type":"Answer","text":"Red teaming means testing an application with inputs that deliberately try to break it, before real users do. OpenAI recommends red teaming so an application is robust to adversarial input. For a small app, a DIY version is enough: simple attacks, written pass criteria, and re-testing after every change."}},{"@type":"Question","name":"Why are static attack tests not enough?","acceptedAnswer":{"@type":"Answer","text":"Because a real attacker can read and adapt to your defenses. OWASP LLM01:2026 recommends testing against adaptive attackers and rejecting success claims that rest only on static attacks. After adding a defense, design new attacks that target that defense on purpose, then record the results."}},{"@type":"Question","name":"How many test cases do I need?","acceptedAnswer":{"@type":"Answer","text":"Start with a few cases you can score yourself. OpenAI's evals migration guide recommends this step before adding more data. Add cases gradually, especially from problems you find. Anthropic's guide says more questions with slightly lower-signal automated grading are better than fewer questions with high-quality human hand-graded evals."}}],"inLanguage":"en","url":"https://punokawan.github.io/febriwidyo/blog/diy-ai-red-teaming-for-small-apps/"},"id":{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Apa itu red teaming untuk aplikasi AI?","acceptedAnswer":{"@type":"Answer","text":"Red teaming adalah menguji aplikasi dengan sengaja memakai masukan yang mencoba merusaknya, sebelum pengguna sungguhan melakukannya. OpenAI menyarankan red teaming agar aplikasi tahan terhadap masukan adversarial. Untuk aplikasi kecil, versi mandiri cukup: serangan sederhana, kriteria lulus tertulis, dan pengulangan setiap ada perubahan."}},{"@type":"Question","name":"Mengapa uji serangan statis tidak cukup?","acceptedAnswer":{"@type":"Answer","text":"Karena penyerang nyata bisa membaca dan menyesuaikan diri dengan pertahananmu. OWASP LLM01:2026 menyarankan menguji terhadap penyerang adaptif dan menolak klaim keberhasilan yang hanya berasal dari serangan statis. Setelah menambah pertahanan, rancang serangan baru yang sengaja mengincar pertahanan itu, lalu catat hasilnya."}},{"@type":"Question","name":"Berapa banyak kasus uji yang perlu saya buat?","acceptedAnswer":{"@type":"Answer","text":"Mulailah dari beberapa kasus yang bisa kamu nilai sendiri. Panduan migrasi evals OpenAI menyarankan langkah itu sebelum menambah data. Tambahkan kasus secara bertahap, terutama dari masalah yang kamu temukan. Panduan Anthropic menyebut lebih banyak pertanyaan dengan penilaian otomatis yang sinyalnya sedikit lebih rendah lebih baik daripada pertanyaan yang lebih sedikit dengan penilaian manual berkualitas tinggi."}}],"inLanguage":"id","url":"https://punokawan.github.io/febriwidyo/blog/diy-ai-red-teaming-for-small-apps/"}}};
+function setLang(l){
+ l=l==='id'?'id':'en';
+ document.documentElement.lang=l;
+ document.querySelectorAll('[data-language]').forEach(function(e){e.hidden=e.dataset.language!==l;});
+ document.querySelectorAll('[data-l]').forEach(function(a){a.setAttribute('aria-current',String(a.dataset.l===l));});
+ document.title=config.titles[l];
+ document.querySelector('meta[name="description"]').content=config.descriptions[l];
+ ['og:title','twitter:title','og:description','twitter:description'].forEach(function(key){document.querySelector('meta['+(key.startsWith('og:')?'property':'name')+'="'+key+'"]').content=key.endsWith('title')?config.titles[l]:config.descriptions[l];});
+ document.querySelector('meta[property="og:locale"]').content=l==='en'?'en_US':'id_ID';
+ document.querySelector('meta[property="og:locale:alternate"]').content=l==='en'?'id_ID':'en_US';
+ const node=document.getElementById('structured-data'),data=JSON.parse(node.textContent);
+ data['@graph']=data['@graph'].map(function(x){return x['@type']==='FAQPage'?config.faq[l]:x;});node.textContent=JSON.stringify(data);
+ try{localStorage.setItem('fw-lang',l);}catch(e){}
+}
+window.setLang=setLang;
+function fromLocation(){setLang('id');}
+fromLocation();
+})();</script>
 <script>(function(){
 function u(){return location.href.split('#')[0];}
 document.querySelectorAll('[data-share]').forEach(function(a){
