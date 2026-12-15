@@ -1,0 +1,556 @@
+{
+ "slug": "build-your-first-ai-voice-assistant",
+ "kind": "article",
+ "status": "draft",
+ "date": "2026-12-14",
+ "moreRead": [
+  "understand-mcp-and-limit-tool-permissions",
+  "check-ai-agent-production-readiness",
+  "workflows-loops-ai-agents-when-and-how-far"
+ ],
+ "editions": {
+  "root": {
+   "langScript": "none",
+   "components": [
+    "preview",
+    "meta-article",
+    "hero",
+    {
+     "post-layout": [
+      "toc",
+      {
+       "prose": [
+        "body",
+        "faq",
+        "pager"
+       ]
+      },
+      "aside"
+     ]
+    }
+   ],
+   "dateModified": "2026-12-14",
+   "styles": [
+    "@style-u866b24.html",
+    "@style-u458368.html",
+    "@series-style-pv.html",
+    "@style-u64bad5.html",
+    "@style-sp-css.html"
+   ],
+   "head": {
+    "en": {
+     "title": "Bangun Asisten Suara AI Pertamamu",
+     "desc": "Bangun asisten suara pertamamu: pilih alur berantai atau speech-to-speech, transkripsi rekaman, beri jawaban teks, dan ungkapkan bahwa suaranya buatan AI.",
+     "ogTitle": "Bangun Asisten Suara AI Pertamamu",
+     "ogDesc": "Bangun asisten suara pertamamu: pilih alur berantai atau speech-to-speech, transkripsi rekaman, beri jawaban teks, dan ungkapkan bahwa suaranya buatan AI.",
+     "ogAlt": "",
+     "twTitle": "Bangun Asisten Suara AI Pertamamu",
+     "twDesc": "Bangun asisten suara pertamamu: pilih alur berantai atau speech-to-speech, transkripsi rekaman, beri jawaban teks, dan ungkapkan bahwa suaranya buatan AI.",
+     "ld": {
+      "raw": {
+       "@context": "https://schema.org",
+       "@graph": [
+        {
+         "@type": "BlogPosting",
+         "headline": "Bangun Asisten Suara AI Pertamamu",
+         "description": "Bangun asisten suara pertamamu: pilih alur berantai atau speech-to-speech, transkripsi rekaman, beri jawaban teks, dan ungkapkan bahwa suaranya buatan AI.",
+         "inLanguage": "id",
+         "author": {
+          "@type": "Person",
+          "name": "Febrianto Widyoutomo",
+          "url": "https://punokawan.github.io/febriwidyo/"
+         },
+         "dateModified": "2026-12-14",
+         "url": "https://punokawan.github.io/febriwidyo/blog/build-your-first-ai-voice-assistant/id/",
+         "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/build-your-first-ai-voice-assistant/id/",
+         "isPartOf": {
+          "@type": "CreativeWorkSeries",
+          "name": "Integrasi & Operasi Agent"
+         }
+        },
+        {
+         "@type": "FAQPage",
+         "inLanguage": "id",
+         "mainEntity": [
+          {
+           "@type": "Question",
+           "name": "Apakah saya harus memakai Realtime API untuk asisten suara?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tidak. OpenAI menyediakan dua jalur: berantai, yang memberi kontrol atas teks di antara tahap, dan speech-to-speech lewat Realtime API untuk percakapan yang terasa langsung. Untuk asisten pertama, jalur berantai lebih mudah diperiksa dan dirawat. Pilih Realtime bila kamu butuh interupsi dan jeda awal yang sangat pendek."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "Model transkripsi mana yang sebaiknya dipakai?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Untuk rekaman dalam bahasa aslinya, OpenAI merekomendasikan memulai dengan gpt-transcribe. Model lama seperti whisper-1 dan gpt-4o-transcribe dijadwalkan berhenti pada 26 Februari 2027, jadi proyek baru sebaiknya tidak memakainya. Periksa juga batas 25 MB per berkas sebelum mengunggah rekaman panjang, dan potong rekaman bila perlu."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "Apakah saya wajib memberi tahu pengguna bahwa suaranya buatan AI?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Untuk suara dari layanan text-to-speech OpenAI, ya. Kebijakan penggunaannya mewajibkan pengungkapan yang jelas kepada pengguna akhir bahwa suara yang mereka dengar dihasilkan AI dan bukan suara manusia. Cara termudah adalah kalimat pembuka asisten atau teks di antarmuka yang selalu terlihat."
+           }
+          }
+         ]
+        },
+        {
+         "@type": "BreadcrumbList",
+         "itemListElement": [
+          {
+           "@type": "ListItem",
+           "position": 1,
+           "name": "Beranda",
+           "item": "https://punokawan.github.io/febriwidyo/"
+          },
+          {
+           "@type": "ListItem",
+           "position": 2,
+           "name": "Blog",
+           "item": "https://punokawan.github.io/febriwidyo/blog/"
+          },
+          {
+           "@type": "ListItem",
+           "position": 3,
+           "name": "Bangun Asisten Suara AI Pertamamu",
+           "item": "https://punokawan.github.io/febriwidyo/blog/build-your-first-ai-voice-assistant/id/"
+          }
+         ]
+        }
+       ]
+      },
+      "rawFaqLang": "id"
+     },
+     "canon": "id/",
+     "xDef": "en/",
+     "comments": [
+      "<!-- Draf pratinjau 2026-12-14. Alamat canonical memakai pola root; slug final menunggu redaksi. Halaman ini noindex. -->"
+     ],
+     "toggle": {
+      "id": "./",
+      "en": "./en/"
+     }
+    }
+   },
+   "en": {},
+   "id": {
+    "cat": "Integrasi &amp; Operasi Agent",
+    "title": "Bangun Asisten Suara AI Pertamamu",
+    "desc": "Bangun asisten suara pertamamu: pilih alur berantai atau speech-to-speech, transkripsi rekaman, beri jawaban teks, dan ungkapkan bahwa suaranya buatan AI.",
+    "readMin": 6,
+    "heroAlt": "Mikrofon studio krem dan periwinkle mengalirkan pipa kaca biru bercahaya yang berkelok naik melewati tangga krem ke kubah kaca berisi speaker pintar krem kecil dengan cincin menyala, semuanya di atas podium krem besar.",
+    "toc": "<li><a href=\"#id-s1\">Pilih arsitektur dulu</a></li><li><a href=\"#id-s2\">Tahap 1: ubah suara jadi teks</a></li><li><a href=\"#id-s3\">Tahap 2: beri otak teks yang dibatasi</a></li><li><a href=\"#id-s4\">Tahap 3: ubah jawaban jadi suara</a></li><li><a href=\"#id-s5\">Tahap 4: beri tahu pengguna bahwa suaranya buatan AI</a></li><li><a href=\"#id-s6\">Tahap 5: jaga privasi suara</a></li><li><a href=\"#id-s7\">Cara memeriksa</a></li><li><a href=\"#id-faq\">Tanya jawab</a></li><li><a href=\"#id-s8\">Ringkasan GEO</a></li><li><a href=\"#id-s9\">Artikel terkait</a></li><li><a href=\"#id-s10\">Sumber</a></li>",
+    "kicker": "Serial D · Integrasi &amp; Operasi Agent · D2 <span class=\"badge-draft\">Draf · Pratinjau</span>",
+    "dateText": "Draf 14 Des 2026",
+    "heroFigure": "<img src=\"../proposal-img/c2-1.webp?v=2\" width=\"960\" height=\"540\" alt=\"Mikrofon studio krem dan periwinkle mengalirkan pipa kaca biru bercahaya yang berkelok naik melewati tangga krem ke kubah kaca berisi speaker pintar krem kecil dengan cincin menyala, semuanya di atas podium krem besar.\" fetchpriority=\"high\" />",
+    "cta": {
+     "kick": "Ringkas",
+     "title": "Mau versi singkat?",
+     "text": "Baca ringkasan cepat dan tanya jawab di halaman ini.",
+     "href": "#id-faq",
+     "btn": "Buka tanya jawab"
+    },
+    "pagerAria": "Navigasi Serial D",
+    "spMeta": "Serial D · Bagian 2 dari 3 · ",
+    "sideKick": "Serial",
+    "sideTitle": "Integrasi &amp; Operasi Agent",
+    "sideLine": "Serial D, bagian 2 dari 3.",
+    "body": "build-your-first-ai-voice-assistant/root.id.body.html",
+    "nextOverride": {
+     "slug": "check-ai-agent-production-readiness",
+     "dir": "Berikutnya · D3 →",
+     "title": "Periksa Kesiapan Agent AI untuk Produksi"
+    }
+   },
+   "faq": {
+    "id": [
+     {
+      "q": "Apakah saya harus memakai Realtime API untuk asisten suara?",
+      "a": "Tidak. OpenAI menyediakan dua jalur: berantai, yang memberi kontrol atas teks di antara tahap, dan speech-to-speech lewat Realtime API untuk percakapan yang terasa langsung. Untuk asisten pertama, jalur berantai lebih mudah diperiksa dan dirawat. Pilih Realtime bila kamu butuh interupsi dan jeda awal yang sangat pendek."
+     },
+     {
+      "q": "Model transkripsi mana yang sebaiknya dipakai?",
+      "a": "Untuk rekaman dalam bahasa aslinya, OpenAI merekomendasikan memulai dengan <code>gpt-transcribe</code>. Model lama seperti <code>whisper-1</code> dan <code>gpt-4o-transcribe</code> dijadwalkan berhenti pada 26 Februari 2027, jadi proyek baru sebaiknya tidak memakainya. Periksa juga batas 25 MB per berkas sebelum mengunggah rekaman panjang, dan potong rekaman bila perlu."
+     },
+     {
+      "q": "Apakah saya wajib memberi tahu pengguna bahwa suaranya buatan AI?",
+      "a": "Untuk suara dari layanan text-to-speech OpenAI, ya. Kebijakan penggunaannya mewajibkan pengungkapan yang jelas kepada pengguna akhir bahwa suara yang mereka dengar dihasilkan AI dan bukan suara manusia. Cara termudah adalah kalimat pembuka asisten atau teks di antarmuka yang selalu terlihat."
+     }
+    ]
+   },
+   "pv": {
+    "noOgAlt": true
+   },
+   "defLang": "id",
+   "langs": [
+    "id"
+   ],
+   "pagerRootSfx": true,
+   "absHome": true,
+   "rootSerSfx": true
+  },
+  "page": {
+   "langScript": "v1",
+   "components": [
+    "preview",
+    "meta-article",
+    "hero",
+    {
+     "post-layout": [
+      "toc",
+      {
+       "prose": [
+        "body",
+        "faq",
+        "pager"
+       ]
+      },
+      "aside"
+     ]
+    },
+    "related"
+   ],
+   "dateModified": "2026-12-14",
+   "styles": [
+    "@style-u866b24.html",
+    "@style-u458368.html",
+    "@series-style-pv.html",
+    "@style-u64bad5.html",
+    "@style-sp-css.html"
+   ],
+   "head": {
+    "en": {
+     "title": "Build Your First AI Voice Assistant",
+     "desc": "Build your first voice assistant: pick a chained or speech-to-speech design, transcribe recordings, answer in text, and disclose the voice is AI-generated.",
+     "ogTitle": "Build Your First AI Voice Assistant",
+     "ogDesc": "Build your first voice assistant: pick a chained or speech-to-speech design, transcribe recordings, answer in text, and disclose the voice is AI-generated.",
+     "ogAlt": "",
+     "twTitle": "Build Your First AI Voice Assistant",
+     "twDesc": "Build your first voice assistant: pick a chained or speech-to-speech design, transcribe recordings, answer in text, and disclose the voice is AI-generated.",
+     "ld": {
+      "raw": {
+       "@context": "https://schema.org",
+       "@graph": [
+        {
+         "@type": "BlogPosting",
+         "headline": "Build Your First AI Voice Assistant",
+         "description": "Build your first voice assistant: pick a chained or speech-to-speech design, transcribe recordings, answer in text, and disclose the voice is AI-generated.",
+         "inLanguage": "en",
+         "author": {
+          "@type": "Person",
+          "name": "Febrianto Widyoutomo",
+          "url": "https://punokawan.github.io/febriwidyo/"
+         },
+         "dateModified": "2026-12-14",
+         "url": "https://punokawan.github.io/febriwidyo/blog/build-your-first-ai-voice-assistant/en/",
+         "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/build-your-first-ai-voice-assistant/en/",
+         "isPartOf": {
+          "@type": "CreativeWorkSeries",
+          "name": "Agent Integration & Operations"
+         }
+        },
+        {
+         "@type": "FAQPage",
+         "inLanguage": "en",
+         "mainEntity": [
+          {
+           "@type": "Question",
+           "name": "Do I have to use the Realtime API for a voice assistant?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. OpenAI offers two paths: chained, which gives you control over the text between stages, and speech-to-speech through the Realtime API for conversation that feels immediate. For a first assistant, the chained path is easier to inspect. Choose Realtime when you need interruptions and a very short first-audio delay."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "Which transcription model should I use?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For recordings in their original language, OpenAI recommends starting with gpt-transcribe. Older models such as whisper-1 and gpt-4o-transcribe are scheduled to shut down on February 26, 2027, so new projects should not use them. Also check the 25 MB per-file limit before uploading long recordings."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "Do I have to tell users the voice is AI-generated?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For voices from OpenAI's text-to-speech service, yes. Its usage policies require a clear disclosure to end users that the voice they hear is AI-generated and not a human voice. The easiest way is an opening line from the assistant, or text in the interface that is always visible."
+           }
+          }
+         ]
+        },
+        {
+         "@type": "BreadcrumbList",
+         "itemListElement": [
+          {
+           "@type": "ListItem",
+           "position": 1,
+           "name": "Home",
+           "item": "https://punokawan.github.io/febriwidyo/"
+          },
+          {
+           "@type": "ListItem",
+           "position": 2,
+           "name": "Blog",
+           "item": "https://punokawan.github.io/febriwidyo/blog/"
+          },
+          {
+           "@type": "ListItem",
+           "position": 3,
+           "name": "Build Your First AI Voice Assistant",
+           "item": "https://punokawan.github.io/febriwidyo/blog/build-your-first-ai-voice-assistant/en/"
+          }
+         ]
+        }
+       ]
+      },
+      "rawFaqLang": "en",
+      "cfgFaq": [
+       "@type",
+       "inLanguage",
+       "mainEntity"
+      ]
+     },
+     "xDef": "en/",
+     "comments": [
+      "<!-- Draf pratinjau 2026-12-14. Alamat canonical memakai pola root; slug final menunggu redaksi. Halaman ini noindex. -->"
+     ]
+    },
+    "id": {
+     "title": "Bangun Asisten Suara AI Pertamamu",
+     "desc": "Bangun asisten suara pertamamu: pilih alur berantai atau speech-to-speech, transkripsi rekaman, beri jawaban teks, dan ungkapkan bahwa suaranya buatan AI.",
+     "ogTitle": "Bangun Asisten Suara AI Pertamamu",
+     "ogDesc": "Bangun asisten suara pertamamu: pilih alur berantai atau speech-to-speech, transkripsi rekaman, beri jawaban teks, dan ungkapkan bahwa suaranya buatan AI.",
+     "ogAlt": "",
+     "twTitle": "Bangun Asisten Suara AI Pertamamu",
+     "twDesc": "Bangun asisten suara pertamamu: pilih alur berantai atau speech-to-speech, transkripsi rekaman, beri jawaban teks, dan ungkapkan bahwa suaranya buatan AI.",
+     "ld": {
+      "raw": {
+       "@context": "https://schema.org",
+       "@graph": [
+        {
+         "@type": "BlogPosting",
+         "headline": "Bangun Asisten Suara AI Pertamamu",
+         "description": "Bangun asisten suara pertamamu: pilih alur berantai atau speech-to-speech, transkripsi rekaman, beri jawaban teks, dan ungkapkan bahwa suaranya buatan AI.",
+         "inLanguage": "id",
+         "author": {
+          "@type": "Person",
+          "name": "Febrianto Widyoutomo",
+          "url": "https://punokawan.github.io/febriwidyo/"
+         },
+         "dateModified": "2026-12-14",
+         "url": "https://punokawan.github.io/febriwidyo/blog/build-your-first-ai-voice-assistant/id/",
+         "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/build-your-first-ai-voice-assistant/id/",
+         "isPartOf": {
+          "@type": "CreativeWorkSeries",
+          "name": "Integrasi & Operasi Agent"
+         }
+        },
+        {
+         "@type": "FAQPage",
+         "inLanguage": "id",
+         "mainEntity": [
+          {
+           "@type": "Question",
+           "name": "Apakah saya harus memakai Realtime API untuk asisten suara?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tidak. OpenAI menyediakan dua jalur: berantai, yang memberi kontrol atas teks di antara tahap, dan speech-to-speech lewat Realtime API untuk percakapan yang terasa langsung. Untuk asisten pertama, jalur berantai lebih mudah diperiksa dan dirawat. Pilih Realtime bila kamu butuh interupsi dan jeda awal yang sangat pendek."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "Model transkripsi mana yang sebaiknya dipakai?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Untuk rekaman dalam bahasa aslinya, OpenAI merekomendasikan memulai dengan gpt-transcribe. Model lama seperti whisper-1 dan gpt-4o-transcribe dijadwalkan berhenti pada 26 Februari 2027, jadi proyek baru sebaiknya tidak memakainya. Periksa juga batas 25 MB per berkas sebelum mengunggah rekaman panjang, dan potong rekaman bila perlu."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "Apakah saya wajib memberi tahu pengguna bahwa suaranya buatan AI?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Untuk suara dari layanan text-to-speech OpenAI, ya. Kebijakan penggunaannya mewajibkan pengungkapan yang jelas kepada pengguna akhir bahwa suara yang mereka dengar dihasilkan AI dan bukan suara manusia. Cara termudah adalah kalimat pembuka asisten atau teks di antarmuka yang selalu terlihat."
+           }
+          }
+         ]
+        },
+        {
+         "@type": "BreadcrumbList",
+         "itemListElement": [
+          {
+           "@type": "ListItem",
+           "position": 1,
+           "name": "Beranda",
+           "item": "https://punokawan.github.io/febriwidyo/"
+          },
+          {
+           "@type": "ListItem",
+           "position": 2,
+           "name": "Blog",
+           "item": "https://punokawan.github.io/febriwidyo/blog/"
+          },
+          {
+           "@type": "ListItem",
+           "position": 3,
+           "name": "Bangun Asisten Suara AI Pertamamu",
+           "item": "https://punokawan.github.io/febriwidyo/blog/build-your-first-ai-voice-assistant/id/"
+          }
+         ]
+        }
+       ]
+      },
+      "rawFaqLang": "id",
+      "cfgFaq": [
+       "@type",
+       "inLanguage",
+       "mainEntity"
+      ]
+     },
+     "xDef": "en/",
+     "comments": [
+      "<!-- Draf pratinjau 2026-12-14. Alamat canonical memakai pola root; slug final menunggu redaksi. Halaman ini noindex. -->"
+     ]
+    }
+   },
+   "en": {
+    "cat": "Agent Integration &amp; Operations",
+    "title": "Build Your First AI Voice Assistant",
+    "desc": "Build your first voice assistant: pick a chained or speech-to-speech design, transcribe recordings, answer in text, and disclose the voice is AI-generated.",
+    "readMin": 6,
+    "heroAlt": "A cream and periwinkle studio microphone sends a glowing blue glass tube winding up cream stairs to a glass dome holding a small cream smart speaker with a glowing ring, all on a large cream podium.",
+    "toc": "<li><a href=\"#en-s1\">Choose the architecture first</a></li><li><a href=\"#en-s2\">Step 1: turn speech into text</a></li><li><a href=\"#en-s3\">Step 2: give it a limited text brain</a></li><li><a href=\"#en-s4\">Step 3: turn the answer into speech</a></li><li><a href=\"#en-s5\">Step 4: tell users the voice is AI-generated</a></li><li><a href=\"#en-s6\">Step 5: protect voice privacy</a></li><li><a href=\"#en-s7\">How to check</a></li><li><a href=\"#en-faq\">FAQ</a></li><li><a href=\"#en-s8\">GEO summary</a></li><li><a href=\"#en-s9\">Related articles</a></li><li><a href=\"#en-s10\">Sources</a></li>",
+    "kicker": "Series D · Agent Integration &amp; Operations · D2 <span class=\"badge-draft\">Draft · Preview</span>",
+    "dateText": "Draft Dec 14, 2026",
+    "heroFigure": "<img src=\"../proposal-img/c2-1.webp?v=2\" width=\"960\" height=\"540\" alt=\"A cream and periwinkle studio microphone sends a glowing blue glass tube winding up cream stairs to a glass dome holding a small cream smart speaker with a glowing ring, all on a large cream podium.\" fetchpriority=\"high\" />",
+    "cta": {
+     "kick": "Summary",
+     "title": "Want the short version?",
+     "text": "Read the quick summary and FAQ on this page.",
+     "href": "#en-faq",
+     "btn": "Open the FAQ"
+    },
+    "pagerAria": "Series D navigation",
+    "spMeta": "Series D · Part 2 of 3 · ",
+    "sideKick": "Series",
+    "sideTitle": "Agent Integration &amp; Operations",
+    "sideLine": "Series D, part 2 of 3.",
+    "body": "build-your-first-ai-voice-assistant/page.en.body.html",
+    "nextOverride": {
+     "slug": "check-ai-agent-production-readiness",
+     "dir": "Next · D3 →",
+     "title": "Check If Your AI Agent Is Ready for Production"
+    },
+    "cardImgSrc": {
+     "understand-mcp-and-limit-tool-permissions": {
+      "src": "proposal-img/c1-1.webp?v=2",
+      "w": 960,
+      "h": 540
+     },
+     "check-ai-agent-production-readiness": {
+      "src": "proposal-img/c3-1.webp?v=2",
+      "w": 960,
+      "h": 540
+     },
+     "workflows-loops-ai-agents-when-and-how-far": {
+      "src": "workflows-loops-ai-agents-when-and-how-far/d8-1-v2-960.webp?v=2",
+      "w": 960,
+      "h": 540
+     }
+    },
+    "cardBadges": [
+     "understand-mcp-and-limit-tool-permissions",
+     "check-ai-agent-production-readiness",
+     "workflows-loops-ai-agents-when-and-how-far"
+    ]
+   },
+   "id": {
+    "cat": "Integrasi &amp; Operasi Agent",
+    "title": "Bangun Asisten Suara AI Pertamamu",
+    "desc": "Bangun asisten suara pertamamu: pilih alur berantai atau speech-to-speech, transkripsi rekaman, beri jawaban teks, dan ungkapkan bahwa suaranya buatan AI.",
+    "readMin": 6,
+    "heroAlt": "Mikrofon studio krem dan periwinkle mengalirkan pipa kaca biru bercahaya yang berkelok naik melewati tangga krem ke kubah kaca berisi speaker pintar krem kecil dengan cincin menyala, semuanya di atas podium krem besar.",
+    "toc": "<li><a href=\"#id-s1\">Pilih arsitektur dulu</a></li><li><a href=\"#id-s2\">Tahap 1: ubah suara jadi teks</a></li><li><a href=\"#id-s3\">Tahap 2: beri otak teks yang dibatasi</a></li><li><a href=\"#id-s4\">Tahap 3: ubah jawaban jadi suara</a></li><li><a href=\"#id-s5\">Tahap 4: beri tahu pengguna bahwa suaranya buatan AI</a></li><li><a href=\"#id-s6\">Tahap 5: jaga privasi suara</a></li><li><a href=\"#id-s7\">Cara memeriksa</a></li><li><a href=\"#id-faq\">Tanya jawab</a></li><li><a href=\"#id-s8\">Ringkasan GEO</a></li><li><a href=\"#id-s9\">Artikel terkait</a></li><li><a href=\"#id-s10\">Sumber</a></li>",
+    "kicker": "Serial D · Integrasi &amp; Operasi Agent · D2 <span class=\"badge-draft\">Draf · Pratinjau</span>",
+    "dateText": "Draf 14 Des 2026",
+    "heroFigure": "<img src=\"../proposal-img/c2-1.webp?v=2\" width=\"960\" height=\"540\" alt=\"Mikrofon studio krem dan periwinkle mengalirkan pipa kaca biru bercahaya yang berkelok naik melewati tangga krem ke kubah kaca berisi speaker pintar krem kecil dengan cincin menyala, semuanya di atas podium krem besar.\" fetchpriority=\"high\" />",
+    "cta": {
+     "kick": "Ringkas",
+     "title": "Mau versi singkat?",
+     "text": "Baca ringkasan cepat dan tanya jawab di halaman ini.",
+     "href": "#id-faq",
+     "btn": "Buka tanya jawab"
+    },
+    "pagerAria": "Navigasi Serial D",
+    "spMeta": "Serial D · Bagian 2 dari 3 · ",
+    "sideKick": "Serial",
+    "sideTitle": "Integrasi &amp; Operasi Agent",
+    "sideLine": "Serial D, bagian 2 dari 3.",
+    "body": "build-your-first-ai-voice-assistant/page.id.body.html",
+    "cardImgSrc": {
+     "understand-mcp-and-limit-tool-permissions": {
+      "src": "proposal-img/c1-1.webp?v=2",
+      "w": 960,
+      "h": 540
+     },
+     "check-ai-agent-production-readiness": {
+      "src": "proposal-img/c3-1.webp?v=2",
+      "w": 960,
+      "h": 540
+     },
+     "workflows-loops-ai-agents-when-and-how-far": {
+      "src": "workflows-loops-ai-agents-when-and-how-far/d8-1-v2-960.webp?v=2",
+      "w": 960,
+      "h": 540
+     }
+    },
+    "cardBadges": [
+     "understand-mcp-and-limit-tool-permissions",
+     "check-ai-agent-production-readiness",
+     "workflows-loops-ai-agents-when-and-how-far"
+    ]
+   },
+   "faq": {
+    "en": [
+     {
+      "q": "Do I have to use the Realtime API for a voice assistant?",
+      "a": "No. OpenAI offers two paths: chained, which gives you control over the text between stages, and speech-to-speech through the Realtime API for conversation that feels immediate. For a first assistant, the chained path is easier to inspect. Choose Realtime when you need interruptions and a very short first-audio delay."
+     },
+     {
+      "q": "Which transcription model should I use?",
+      "a": "For recordings in their original language, OpenAI recommends starting with <code>gpt-transcribe</code>. Older models such as <code>whisper-1</code> and <code>gpt-4o-transcribe</code> are scheduled to shut down on February 26, 2027, so new projects should not use them. Also check the 25 MB per-file limit before uploading long recordings."
+     },
+     {
+      "q": "Do I have to tell users the voice is AI-generated?",
+      "a": "For voices from OpenAI's text-to-speech service, yes. Its usage policies require a clear disclosure to end users that the voice they hear is AI-generated and not a human voice. The easiest way is an opening line from the assistant, or text in the interface that is always visible."
+     }
+    ],
+    "id": [
+     {
+      "q": "Apakah saya harus memakai Realtime API untuk asisten suara?",
+      "a": "Tidak. OpenAI menyediakan dua jalur: berantai, yang memberi kontrol atas teks di antara tahap, dan speech-to-speech lewat Realtime API untuk percakapan yang terasa langsung. Untuk asisten pertama, jalur berantai lebih mudah diperiksa dan dirawat. Pilih Realtime bila kamu butuh interupsi dan jeda awal yang sangat pendek."
+     },
+     {
+      "q": "Model transkripsi mana yang sebaiknya dipakai?",
+      "a": "Untuk rekaman dalam bahasa aslinya, OpenAI merekomendasikan memulai dengan <code>gpt-transcribe</code>. Model lama seperti <code>whisper-1</code> dan <code>gpt-4o-transcribe</code> dijadwalkan berhenti pada 26 Februari 2027, jadi proyek baru sebaiknya tidak memakainya. Periksa juga batas 25 MB per berkas sebelum mengunggah rekaman panjang, dan potong rekaman bila perlu."
+     },
+     {
+      "q": "Apakah saya wajib memberi tahu pengguna bahwa suaranya buatan AI?",
+      "a": "Untuk suara dari layanan text-to-speech OpenAI, ya. Kebijakan penggunaannya mewajibkan pengungkapan yang jelas kepada pengguna akhir bahwa suara yang mereka dengar dihasilkan AI dan bukan suara manusia. Cara termudah adalah kalimat pembuka asisten atau teks di antarmuka yang selalu terlihat."
+     }
+    ]
+   },
+   "pv": {
+    "noOgAlt": true
+   },
+   "absHome": true,
+   "cardSfx": true,
+   "metaBlk": true
+  }
+ }
+}

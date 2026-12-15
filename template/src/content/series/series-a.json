@@ -1,5 +1,11 @@
 {
  "slug": "series-secure-vps-to-ai-agents",
+ "kind": "series",
+ "status": "published",
+ "langOrder": [
+  "id",
+  "en"
+ ],
  "dateModified": "2026-12-08",
  "editions": {
   "root": {
@@ -1026,6 +1032,12 @@
     "@series-style-fx.html",
     "@series-style-st.html"
    ]
+  }
+ },
+ "preview": {
+  "derive": {
+   "noCanon": true,
+   "png": true
   }
  }
 }

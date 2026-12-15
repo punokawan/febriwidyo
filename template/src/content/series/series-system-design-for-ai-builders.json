@@ -1,5 +1,11 @@
 {
  "slug": "series-system-design-for-ai-builders",
+ "kind": "series",
+ "status": "published",
+ "langOrder": [
+  "id",
+  "en"
+ ],
  "dateModified": "2026-12-14",
  "editions": {
   "root": {
@@ -1972,6 +1978,12 @@
     "@series-style-st.html",
     "@series-style-soon.html"
    ]
+  }
+ },
+ "preview": {
+  "derive": {
+   "noCanon": true,
+   "png": true
   }
  }
 }

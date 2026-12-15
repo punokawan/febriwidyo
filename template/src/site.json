@@ -1,30 +1,6 @@
 {
  "feed": {
-  "live": {
-   "lastBuildDate": "Mon, 14 Dec 2026 00:00:00 GMT",
-   "items": [
-    "ai-recap-2026",
-    "safe-api-key-habits-store-limit-rotate-leaked",
-    "scaling-from-one-vps-to-multi-service-multi-tenant",
-    "system-observability-and-ai-agent-evaluation",
-    "resilient-system-design-timeouts-retries-ai-fallbacks",
-    "task-queues-async-workers-ai-agent-workflows",
-    "caching-and-rate-limiting-for-ai-apps",
-    "choosing-data-storage-sqlite-postgres-agent-memory",
-    "api-design-data-contracts-idempotency-ai-agents",
-    "system-design-basics-for-ai-builders",
-    "secure-new-vps-10-minutes-ssh-firewall-updates",
-    "limit-ai-agent-permissions-and-check-security",
-    "docker-for-beginners-run-apps-on-vps",
-    "run-your-first-ai-bot-safely-on-vps",
-    "monitor-vps-apps-and-security-updates",
-    "backup-vps-app-and-test-restore",
-    "connect-domain-and-https-on-vps",
-    "store-secrets-and-api-keys-safely-vps",
-    "deploy-app-on-vps-with-systemd",
-    "secure-your-first-vps"
-   ]
-  },
+  "live": {},
   "preview": {
    "lastBuildDate": "Tue, 08 Dec 2026 00:00:00 GMT",
    "items": [
@@ -48,5 +24,53 @@
    "monitor-vps-apps-and-security-updates",
    "run-your-first-ai-bot-safely-on-vps"
   ]
- }
+ },
+ "order": [
+  "ai-recap-2026",
+  "safe-api-key-habits-store-limit-rotate-leaked",
+  "scaling-from-one-vps-to-multi-service-multi-tenant",
+  "system-observability-and-ai-agent-evaluation",
+  "resilient-system-design-timeouts-retries-ai-fallbacks",
+  "task-queues-async-workers-ai-agent-workflows",
+  "caching-and-rate-limiting-for-ai-apps",
+  "choosing-data-storage-sqlite-postgres-agent-memory",
+  "api-design-data-contracts-idempotency-ai-agents",
+  "system-design-basics-for-ai-builders",
+  "secure-new-vps-10-minutes-ssh-firewall-updates",
+  "limit-ai-agent-permissions-and-check-security",
+  "docker-for-beginners-run-apps-on-vps",
+  "run-your-first-ai-bot-safely-on-vps",
+  "monitor-vps-apps-and-security-updates",
+  "backup-vps-app-and-test-restore",
+  "connect-domain-and-https-on-vps",
+  "store-secrets-and-api-keys-safely-vps",
+  "deploy-app-on-vps-with-systemd",
+  "secure-your-first-vps",
+  "ai-for-beginners-6-levels-of-using-ai",
+  "your-first-ai-assistant-free-or-paid",
+  "save-tokens-trim-context-before-sending",
+  "netflix-open-connect",
+  "spotify-streaming-llm-data",
+  "compare-5-cloud-ai-agents-2026-dots-duet-muse-grok-gemini",
+  "your-first-ml-project-without-a-gpu",
+  "from-prompt-engineering-to-context-engineering",
+  "structured-output-and-simple-evals",
+  "safe-controlled-vibe-coding",
+  "low-cost-rag-on-a-small-vps",
+  "deterministic-workflows-vs-ai-agents",
+  "practical-mcp-with-least-privilege",
+  "agent-memory-and-light-observability",
+  "ai-security-risk-map-2026",
+  "diy-ai-red-teaming-for-small-apps",
+  "better-ai-prompts-context-task-criteria-examples",
+  "ai-can-be-wrong-check-facts-protect-your-data",
+  "choosing-an-ai-model-differences-and-benchmarks",
+  "no-code-automation-start-with-one-task",
+  "skills-plugins-mcp-projects-what-differs",
+  "workflows-loops-ai-agents-when-and-how-far",
+  "vibe-coding-first-app-prototype",
+  "understand-mcp-and-limit-tool-permissions",
+  "build-your-first-ai-voice-assistant",
+  "check-ai-agent-production-readiness"
+ ]
 }

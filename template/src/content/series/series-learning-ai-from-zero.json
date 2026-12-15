@@ -1,0 +1,1938 @@
+{
+ "slug": "series-learning-ai-from-zero",
+ "kind": "series",
+ "status": "draft",
+ "skipRoot": true,
+ "langOrder": [
+  "id",
+  "en"
+ ],
+ "dateModified": "2026-12-13",
+ "mainCls": "sd-page th-d",
+ "editions": {
+  "id": {
+   "head": {
+    "title": "Serial C: Belajar AI dari Nol | Febrianto Widyoutomo",
+    "desc": "Untuk pembaca yang baru mulai: dari mengenal AI, menulis prompt, cek fakta, sampai prototipe pertama.",
+    "og": "series-covers/serial-d-960.webp",
+    "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Serial C: Belajar AI dari Nol\",\"description\":\"Untuk pembaca yang baru mulai: dari mengenal AI, menulis prompt, cek fakta, sampai prototipe pertama.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-learning-ai-from-zero/id/\",\"inLanguage\":\"id\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-13\",\"hasPart\":[{\"@type\":\"BlogPosting\",\"headline\":\"Belajar AI dari Nol: Kenali 6 Level Penggunaannya\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/ai-for-beginners-6-levels-of-using-ai/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Asisten AI Pertama: Pilih Gratis atau Berbayar?\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/your-first-ai-assistant-free-or-paid/id/\"}]}",
+    "T": {
+     "id": "Serial C: Belajar AI dari Nol | Febrianto Widyoutomo",
+     "en": "Series C: Learning AI from Zero | Febrianto Widyoutomo"
+    },
+    "noCanon": true,
+    "tQuoted": true
+   },
+   "components": [
+    "meta-collection",
+    "preview",
+    "series-hero",
+    {
+     "shell": [
+      "series-cover",
+      "start",
+      "route",
+      "cards-draft",
+      "updated"
+     ]
+    },
+    "sec"
+   ],
+   "pv": {},
+   "styles": [
+    "@series-style-route.html",
+    "@series-style-pv.html",
+    "@series-style-dr.html",
+    "@series-style-sa.html",
+    "@series-style-fx.html",
+    "@series-style-st.html",
+    "@sv-7b3eac.html",
+    "@sv-e3f4ac.html",
+    "@sv-36003a.html",
+    "@sv-a60644.html",
+    "@sv-e5379c.html",
+    "@sv-f74f62.html"
+   ],
+   "id": {
+    "nav": [
+     "Dampak",
+     "Pengalaman",
+     "Karya",
+     "Blog",
+     "Kontak"
+    ],
+    "crumb": {
+     "home": "Beranda",
+     "series": "Serial C"
+    },
+    "kicker": "// Serial C · 9 bagian · 9 draf pratinjau",
+    "h1": {
+     "pre": "Serial C: ",
+     "accent": "Belajar AI dari Nol."
+    },
+    "sub": "Untuk pembaca yang baru mulai: dari mengenal AI, menulis prompt, cek fakta, sampai prototipe pertama.",
+    "facts": "<span>9 bagian, 9 draf pratinjau</span><span>Pemula total ke builder pemula · draf pratinjau · tiap Selasa</span><span><b>Perkiraan terbit:</b> 22 Des 2026 sampai 16 Feb 2027</span>",
+    "cover": "<figure class=\"sd-cover\"><img src=\"../series-covers/serial-d-960.webp?v=1\" srcset=\"../series-covers/serial-d-640.webp?v=1 640w, ../series-covers/serial-d-960.webp?v=1 960w\" sizes=\"(max-width:600px) 92vw, 760px\" width=\"960\" height=\"540\" alt=\"\" fetchpriority=\"high\" decoding=\"async\" /></figure>",
+    "start": {
+     "h": "Mulai dari mana?",
+     "p": "Serial C untuk pembaca yang baru mulai. Kesembilan bagian kini sudah ada draf pratinjaunya. Belum dijadwalkan terbit.",
+     "items": [
+      {
+       "a": {
+        "s": "ai-for-beginners-6-levels-of-using-ai",
+        "l": "id"
+       },
+       "label": "Benar-benar baru mengenal AI? Mulai di C1",
+       "note": "Pahami cara kerja AI generatif, kenali 6 level penggunaannya, dan tentukan posisimu."
+      },
+      {
+       "label": "Sudah memakai asisten AI, ingin hasil yang lebih bisa dipercaya? Mulai di C3 (draf)",
+       "note": "Menulis prompt dengan konteks, tugas, kriteria, dan contoh, lalu cek fakta di C4."
+      },
+      {
+       "label": "Ingin mulai membuat sesuatu? Mulai di C6 (draf)",
+       "note": "Otomatisasi tanpa coding dari satu tugas, sampai prototipe aplikasi pertama di C9."
+      }
+     ],
+     "note": "Bagian dalam satu tahap saling melanjutkan, jadi baca berurutan dari titik mulaimu."
+    },
+    "order": "Urutan baca",
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Jalur utama",
+      "h": "Mengenal AI",
+      "p": "Mulai dari C1, lalu pilih asisten di C2.",
+      "n": 2,
+      "nodes": [
+       {
+        "st": "is-draft",
+        "code": "C1",
+        "title": "Belajar AI dari Nol: Kenali 6 Level…",
+        "state": "Draf · Pratinjau",
+        "a": {
+         "s": "ai-for-beginners-6-levels-of-using-ai",
+         "l": "id"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "C2",
+        "title": "Asisten AI Pertama: Pilih Gratis atau…",
+        "state": "Draf · Pratinjau",
+        "a": {
+         "s": "your-first-ai-assistant-free-or-paid",
+         "l": "id"
+        }
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Lanjutan · setelah C2",
+      "h": "Memakai AI dengan benar",
+      "p": "Prompt, cek fakta dan data pribadi, lalu memilih model.",
+      "n": 3,
+      "nodes": [
+       {
+        "st": "is-draft",
+        "code": "C3",
+        "title": "Prompt yang lebih baik: konteks, tuga…",
+        "state": "Draf · Pratinjau",
+        "a": {
+         "s": "better-ai-prompts-context-task-criteria-examples",
+         "l": "id"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "C4",
+        "title": "AI bisa salah: cara cek fakta dan mel…",
+        "state": "Draf · Pratinjau",
+        "a": {
+         "s": "ai-can-be-wrong-check-facts-protect-your-data",
+         "l": "id"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "C5",
+        "title": "Memilih Model AI: Pahami Perbedaan da…",
+        "state": "Draf · Pratinjau",
+        "a": {
+         "s": "choosing-an-ai-model-differences-and-benchmarks",
+         "l": "id"
+        }
+       }
+      ],
+      "fork": "Lanjutan, berurutan"
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Lanjutan · setelah C5",
+      "h": "Mulai membangun",
+      "p": "Dari otomatisasi tanpa coding sampai prototipe pertama.",
+      "n": 4,
+      "nodes": [
+       {
+        "st": "is-draft",
+        "code": "C6",
+        "title": "Otomatisasi Tanpa Coding: Mulai dari…",
+        "state": "Draf · Pratinjau",
+        "a": {
+         "s": "no-code-automation-start-with-one-task",
+         "l": "id"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "C7",
+        "title": "Skill, plugin, MCP, dan project: apa…",
+        "state": "Draf · Pratinjau",
+        "a": {
+         "s": "skills-plugins-mcp-projects-what-differs",
+         "l": "id"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "C8",
+        "title": "Workflow, loop, dan agent AI: kapan d…",
+        "state": "Draf · Pratinjau",
+        "a": {
+         "s": "workflows-loops-ai-agents-when-and-how-far",
+         "l": "id"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "C9",
+        "title": "Vibe coding: membuat prototipe aplika…",
+        "state": "Draf · Pratinjau",
+        "a": {
+         "s": "vibe-coding-first-app-prototype",
+         "l": "id"
+        }
+       }
+      ],
+      "fork": "Lanjutan, berurutan"
+     }
+    ],
+    "list": "Daftar artikel",
+    "cards": [
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../ai-for-beginners-6-levels-of-using-ai/d1-hero.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": ""
+      },
+      "a": {
+       "s": "ai-for-beginners-6-levels-of-using-ai",
+       "l": "id"
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 1 dari 9, Serial C",
+       "text": "Serial C · 1/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draf"
+      },
+      "title": "Belajar AI dari Nol: Kenali 6 Level Penggunaannya",
+      "blurb": "Mulai belajar AI dari nol tanpa coding: pahami cara kerja AI generatif, kenali 6 level penggunaannya, tentukan posisimu, dan terapkan 3 prinsip aman ini.",
+      "out": "Setelah membaca, kamu bisa menentukan posisimu dalam level penggunaan AI.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "read": "6 menit baca",
+      "date": "Perkiraan terbit: 22 Des 2026"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../your-first-ai-assistant-free-or-paid/d2-1.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": ""
+      },
+      "a": {
+       "s": "your-first-ai-assistant-free-or-paid",
+       "l": "id"
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 2 dari 9, Serial C",
+       "text": "Serial C · 2/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draf"
+      },
+      "title": "Asisten AI Pertama: Pilih Gratis atau Berbayar?",
+      "blurb": "Bandingkan paket gratis dan berbayar ChatGPT, Claude, Google Gemini, dan Meta AI per 10 Des 2026. Ketahui kapan cukup gratis dan kapan layak berlangganan.",
+      "out": "Setelah membaca, kamu bisa memilih paket asisten AI sesuai kebutuhanmu.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "read": "6 menit baca",
+      "date": "Perkiraan terbit: 29 Des 2026"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../better-ai-prompts-context-task-criteria-examples/d3-1-v2-960.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": "Empat tingkat kaca biru berikon mengarah ke gelembung jawaban.",
+       "dec": true
+      },
+      "a": {
+       "s": "better-ai-prompts-context-task-criteria-examples",
+       "l": "id"
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 3 dari 9, Serial C",
+       "text": "Serial C · 3/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draf"
+      },
+      "title": "Prompt yang lebih baik: konteks, tugas, kriteria, dan contoh",
+      "blurb": "Tulis prompt AI yang lebih tepat dengan empat bagian: konteks, tugas, kriteria hasil, dan contoh. Ada templat siap pakai dan cara mengujinya.",
+      "out": "Setelah membaca, kamu bisa menyusun prompt dengan konteks, tugas, kriteria, dan contoh.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "read": "8 menit baca",
+      "date": "Perkiraan terbit: 5 Jan 2027"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../ai-can-be-wrong-check-facts-protect-your-data/d4-1-v2-960.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": "Kaca pembesar bertanda centang dan perisai bergembok mengapit kartu jawaban biru.",
+       "dec": true
+      },
+      "a": {
+       "s": "ai-can-be-wrong-check-facts-protect-your-data",
+       "l": "id"
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 4 dari 9, Serial C",
+       "text": "Serial C · 4/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draf"
+      },
+      "title": "AI bisa salah: cara cek fakta dan melindungi data Anda",
+      "blurb": "AI bisa menjawab dengan yakin tetapi keliru. Pelajari cara mengecek fakta dalam empat langkah dan menjaga data pribadi lewat pengaturan obrolan.",
+      "out": "Setelah membaca, kamu bisa memeriksa fakta dalam jawaban AI.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "read": "5 menit baca",
+      "date": "Perkiraan terbit: 12 Jan 2027"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../choosing-an-ai-model-differences-and-benchmarks/d5-1-v2-960.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": "Tiga grafik batang kaca biru mengelilingi timbangan.",
+       "dec": true
+      },
+      "a": {
+       "s": "choosing-an-ai-model-differences-and-benchmarks",
+       "l": "id"
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 5 dari 9, Serial C",
+       "text": "Serial C · 5/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draf"
+      },
+      "title": "Memilih Model AI: Pahami Perbedaan dan Benchmark",
+      "blurb": "Pelajari cara kerja benchmark AI, cara membacanya, situs pembanding model (OpenRouter, Arena, Artificial Analysis), dan cara menguji dengan tugasmu sendiri.",
+      "out": "Setelah membaca, kamu bisa membandingkan model AI berdasarkan benchmark.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "read": "10 menit baca",
+      "date": "Perkiraan terbit: 19 Jan 2027"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../no-code-automation-start-with-one-task/d6-1-v2-960.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": "Panah menghubungkan tanda centang dengan roda gigi biru.",
+       "dec": true
+      },
+      "a": {
+       "s": "no-code-automation-start-with-one-task",
+       "l": "id"
+      },
+      "cat": "Produktivitas",
+      "sTag": {
+       "title": "Bagian 6 dari 9, Serial C",
+       "text": "Serial C · 6/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draf"
+      },
+      "title": "Otomatisasi Tanpa Coding: Mulai dari Satu Tugas",
+      "blurb": "Pahami trigger, action, dan run, lalu bangun otomatisasi tanpa coding pertamamu di Zapier, n8n, atau Make: satu tugas kecil, diuji sebelum diaktifkan.",
+      "out": "Setelah membaca, kamu bisa mengotomatiskan satu tugas tanpa coding.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "read": "6 menit baca",
+      "date": "Perkiraan terbit: 26 Jan 2027"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../skills-plugins-mcp-projects-what-differs/d7-1-v2-960.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": "Kotak alat, colokan, konektor, dan folder tersusun pada tingkat kaca biru.",
+       "dec": true
+      },
+      "a": {
+       "s": "skills-plugins-mcp-projects-what-differs",
+       "l": "id"
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 7 dari 9, Serial C",
+       "text": "Serial C · 7/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draf"
+      },
+      "title": "Skill, plugin, MCP, dan project: apa bedanya dan kapan dipakai",
+      "out": "Setelah membaca, kamu bisa membedakan fungsi skill, plugin, MCP, dan project.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "date": "Perkiraan terbit: 2 Feb 2027"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../workflows-loops-ai-agents-when-and-how-far/d8-1-v2-960.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": "Panah melingkar menghubungkan robot biru dengan gerbang bertanda centang emas.",
+       "dec": true
+      },
+      "a": {
+       "s": "workflows-loops-ai-agents-when-and-how-far",
+       "l": "id"
+      },
+      "cat": "Developer",
+      "sTag": {
+       "title": "Bagian 8 dari 9, Serial C",
+       "text": "Serial C · 8/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draf"
+      },
+      "title": "Workflow, loop, dan agent AI: kapan dipakai dan sejauh apa",
+      "out": "Setelah membaca, kamu bisa memilih kapan memakai workflow, loop, atau agent AI.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "date": "Perkiraan terbit: 9 Feb 2027"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../vibe-coding-first-app-prototype/d9-1-v2-960.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": "Sosok biru di atas tangga menghadap sketsa aplikasi di layar ponsel.",
+       "dec": true
+      },
+      "a": {
+       "s": "vibe-coding-first-app-prototype",
+       "l": "id"
+      },
+      "cat": "Developer",
+      "sTag": {
+       "title": "Bagian 9 dari 9, Serial C",
+       "text": "Serial C · 9/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draf"
+      },
+      "title": "Vibe coding: membuat prototipe aplikasi pertama dengan bantuan AI",
+      "out": "Setelah membaca, kamu bisa membuat prototipe aplikasi melalui vibe coding.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "date": "Perkiraan terbit: 16 Feb 2027"
+     }
+    ],
+    "date": "13 Des 2026"
+   },
+   "en": {
+    "nav": [
+     "Impact",
+     "Experience",
+     "Work",
+     "Blog",
+     "Contact"
+    ],
+    "crumb": {
+     "home": "Home",
+     "series": "Series C"
+    },
+    "kicker": "// Series C · 9 parts · 9 preview drafts",
+    "h1": {
+     "pre": "Series C: ",
+     "accent": "Learning AI from Zero."
+    },
+    "sub": "For readers just starting out: from meeting AI and writing prompts to fact-checking and a first prototype.",
+    "facts": "<span>9 parts, 9 preview drafts</span><span>Complete beginner to beginner builder · preview drafts · every Tuesday</span><span><b>Est. publish:</b> 22 Dec 2026 to 16 Feb 2027</span>",
+    "cover": "<figure class=\"sd-cover\"><img src=\"../series-covers/serial-d-960.webp?v=1\" srcset=\"../series-covers/serial-d-640.webp?v=1 640w, ../series-covers/serial-d-960.webp?v=1 960w\" sizes=\"(max-width:600px) 92vw, 760px\" width=\"960\" height=\"540\" alt=\"\" fetchpriority=\"high\" decoding=\"async\" /></figure>",
+    "start": {
+     "h": "Where to start?",
+     "p": "Series C is for readers just starting out. All nine parts now have preview drafts. They are not scheduled for release yet.",
+     "items": [
+      {
+       "a": {
+        "s": "ai-for-beginners-6-levels-of-using-ai",
+        "l": "en"
+       },
+       "label": "Completely new to AI? Start at C1",
+       "note": "Understand how generative AI works, learn its 6 levels of use, and find where you are."
+      },
+      {
+       "label": "Already using an AI assistant and want answers you can trust more? Start at C3 (draft)",
+       "note": "Write prompts with context, task, criteria, and examples, then check facts in C4."
+      },
+      {
+       "label": "Ready to build something? Start at C6 (draft)",
+       "note": "Automation without coding from one task, up to your first app prototype in C9."
+      }
+     ],
+     "note": "Parts within a stage build on each other, so read in order from your starting point."
+    },
+    "order": "Reading order",
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Main track",
+      "h": "Getting to know AI",
+      "p": "Start with C1, then choose an assistant in C2.",
+      "n": 2,
+      "nodes": [
+       {
+        "st": "is-draft",
+        "code": "C1",
+        "title": "AI for Beginners: 6 Levels of Using AI",
+        "state": "Draft · Preview",
+        "a": {
+         "s": "ai-for-beginners-6-levels-of-using-ai",
+         "l": "en"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "C2",
+        "title": "Your First AI Assistant: Free or Paid?",
+        "state": "Draft · Preview",
+        "a": {
+         "s": "your-first-ai-assistant-free-or-paid",
+         "l": "en"
+        }
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Next · after C2",
+      "h": "Using AI well",
+      "p": "Prompts, fact checks and personal data, then choosing a model.",
+      "n": 3,
+      "nodes": [
+       {
+        "st": "is-draft",
+        "code": "C3",
+        "title": "Better prompts: context, task, criter…",
+        "state": "Draft · Preview",
+        "a": {
+         "s": "better-ai-prompts-context-task-criteria-examples",
+         "l": "en"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "C4",
+        "title": "AI can be wrong: how to fact-check an…",
+        "state": "Draft · Preview",
+        "a": {
+         "s": "ai-can-be-wrong-check-facts-protect-your-data",
+         "l": "en"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "C5",
+        "title": "Choosing an AI Model: Differences and…",
+        "state": "Draft · Preview",
+        "a": {
+         "s": "choosing-an-ai-model-differences-and-benchmarks",
+         "l": "en"
+        }
+       }
+      ],
+      "fork": "Next, in order"
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Next · after C5",
+      "h": "Start building",
+      "p": "From automation without coding to a first prototype.",
+      "n": 4,
+      "nodes": [
+       {
+        "st": "is-draft",
+        "code": "C6",
+        "title": "Automation Without Coding: Start with…",
+        "state": "Draft · Preview",
+        "a": {
+         "s": "no-code-automation-start-with-one-task",
+         "l": "en"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "C7",
+        "title": "Skills, plugins, MCP, and projects: w…",
+        "state": "Draft · Preview",
+        "a": {
+         "s": "skills-plugins-mcp-projects-what-differs",
+         "l": "en"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "C8",
+        "title": "Workflows, loops, and AI agents: when…",
+        "state": "Draft · Preview",
+        "a": {
+         "s": "workflows-loops-ai-agents-when-and-how-far",
+         "l": "en"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "C9",
+        "title": "Vibe coding: building your first app…",
+        "state": "Draft · Preview",
+        "a": {
+         "s": "vibe-coding-first-app-prototype",
+         "l": "en"
+        }
+       }
+      ],
+      "fork": "Next, in order"
+     }
+    ],
+    "list": "Article list",
+    "cards": [
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../ai-for-beginners-6-levels-of-using-ai/d1-hero.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": ""
+      },
+      "a": {
+       "s": "ai-for-beginners-6-levels-of-using-ai",
+       "l": "en"
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 1 of 9, Series C",
+       "text": "Series C · 1/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draft"
+      },
+      "title": "AI for Beginners: 6 Levels of Using AI",
+      "blurb": "Start learning AI from zero with no coding: understand generative AI basics, map the 6 levels of AI use, find your current stage, and apply 3 core rules.",
+      "out": "After reading, you can identify your current level of AI use.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "read": "7 min read",
+      "date": "Est. publish: 22 Dec 2026"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../your-first-ai-assistant-free-or-paid/d2-1.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": ""
+      },
+      "a": {
+       "s": "your-first-ai-assistant-free-or-paid",
+       "l": "en"
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 2 of 9, Series C",
+       "text": "Series C · 2/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draft"
+      },
+      "title": "Your First AI Assistant: Free or Paid?",
+      "blurb": "Compare free and paid plans for ChatGPT, Claude, Google Gemini, and Meta AI as of Dec 10, 2026. Learn when free is enough and when paying makes sense now.",
+      "out": "After reading, you can choose an AI assistant plan that fits your needs.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "read": "6 min read",
+      "date": "Est. publish: 29 Dec 2026"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../better-ai-prompts-context-task-criteria-examples/d3-1-v2-960.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": "Empat tingkat kaca biru berikon mengarah ke gelembung jawaban.",
+       "dec": true
+      },
+      "a": {
+       "s": "better-ai-prompts-context-task-criteria-examples",
+       "l": "id"
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 3 of 9, Series C",
+       "text": "Series C · 3/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draft"
+      },
+      "title": "Prompt yang lebih baik: konteks, tugas, kriteria, dan contoh",
+      "blurb": "Write more precise AI prompts with four parts: context, task, success criteria, and examples. Includes a ready-to-use template and how to test it.",
+      "out": "After reading, you can write prompts with context, tasks, criteria, and examples.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "read": "9 min read",
+      "date": "Est. publish: 5 Jan 2027"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../ai-can-be-wrong-check-facts-protect-your-data/d4-1-v2-960.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": "Kaca pembesar bertanda centang dan perisai bergembok mengapit kartu jawaban biru.",
+       "dec": true
+      },
+      "a": {
+       "s": "ai-can-be-wrong-check-facts-protect-your-data",
+       "l": "id"
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 4 of 9, Series C",
+       "text": "Series C · 4/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draft"
+      },
+      "title": "AI bisa salah: cara cek fakta dan melindungi data Anda",
+      "blurb": "AI can sound sure and still be wrong. Learn a four-step way to check facts and how to protect your personal data through your chat settings.",
+      "out": "After reading, you can check facts in AI responses.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "read": "6 min read",
+      "date": "Est. publish: 12 Jan 2027"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../choosing-an-ai-model-differences-and-benchmarks/d5-1-v2-960.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": "Tiga grafik batang kaca biru mengelilingi timbangan.",
+       "dec": true
+      },
+      "a": {
+       "s": "choosing-an-ai-model-differences-and-benchmarks",
+       "l": "en"
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 5 of 9, Series C",
+       "text": "Series C · 5/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draft"
+      },
+      "title": "Choosing an AI Model: Differences and Benchmarks",
+      "blurb": "Learn how AI benchmarks work, how to read them, which sites compare models (OpenRouter, Arena, Artificial Analysis), and how to test with your own tasks.",
+      "out": "After reading, you can compare AI models using benchmarks.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "read": "11 min read",
+      "date": "Est. publish: 19 Jan 2027"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../no-code-automation-start-with-one-task/d6-1-v2-960.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": "An arrow connects a checkmark to a blue gear.",
+       "dec": true
+      },
+      "a": {
+       "s": "no-code-automation-start-with-one-task",
+       "l": "en"
+      },
+      "cat": "Productivity",
+      "sTag": {
+       "title": "Part 6 of 9, Series C",
+       "text": "Series C · 6/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draft"
+      },
+      "title": "Automation Without Coding: Start with One Task",
+      "blurb": "Learn triggers, actions, and runs, then build your first no-code automation in Zapier, n8n, or Make: one small task, tested before you turn it on.",
+      "out": "After reading, you can automate one task without coding.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "read": "6 min read",
+      "date": "Est. publish: 26 Jan 2027"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../skills-plugins-mcp-projects-what-differs/d7-1-v2-960.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": "A toolbox, plug, connector, and folder are arranged on blue glass tiers.",
+       "dec": true
+      },
+      "a": {
+       "s": "skills-plugins-mcp-projects-what-differs",
+       "l": "en"
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 7 of 9, Series C",
+       "text": "Series C · 7/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draft"
+      },
+      "title": "Skills, plugins, MCP, and projects: what differs and when to use each",
+      "out": "After reading, you can distinguish the roles of skills, plugins, MCP, and projects.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "date": "Est. publish: 2 Feb 2027"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../workflows-loops-ai-agents-when-and-how-far/d8-1-v2-960.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": "A circular arrow links a blue robot to a gate with a gold checkmark.",
+       "dec": true
+      },
+      "a": {
+       "s": "workflows-loops-ai-agents-when-and-how-far",
+       "l": "en"
+      },
+      "cat": "Developer",
+      "sTag": {
+       "title": "Part 8 of 9, Series C",
+       "text": "Series C · 8/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draft"
+      },
+      "title": "Workflows, loops, and AI agents: when to use each and how far",
+      "out": "After reading, you can choose when to use workflows, loops, or AI agents.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "date": "Est. publish: 9 Feb 2027"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../vibe-coding-first-app-prototype/d9-1-v2-960.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": "A blue figure atop steps faces an app wireframe on a phone screen.",
+       "dec": true
+      },
+      "a": {
+       "s": "vibe-coding-first-app-prototype",
+       "l": "en"
+      },
+      "cat": "Developer",
+      "sTag": {
+       "title": "Part 9 of 9, Series C",
+       "text": "Series C · 9/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draft"
+      },
+      "title": "Vibe coding: building your first app prototype with AI",
+      "out": "After reading, you can build an application prototype through vibe coding.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "date": "Est. publish: 16 Feb 2027"
+     }
+    ],
+    "date": "Dec 13, 2026"
+   }
+  },
+  "en": {
+   "head": {
+    "title": "Series C: Learning AI from Zero | Febrianto Widyoutomo",
+    "desc": "For readers just starting out: from meeting AI and writing prompts to fact-checking and a first prototype.",
+    "og": "series-covers/serial-d-960.webp",
+    "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Series C: Learning AI from Zero\",\"description\":\"For readers just starting out: from meeting AI and writing prompts to fact-checking and a first prototype.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-learning-ai-from-zero/en/\",\"inLanguage\":\"en\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-13\",\"hasPart\":[{\"@type\":\"BlogPosting\",\"headline\":\"AI for Beginners: 6 Levels of Using AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/ai-for-beginners-6-levels-of-using-ai/en/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Your First AI Assistant: Free or Paid?\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/your-first-ai-assistant-free-or-paid/en/\"}]}",
+    "T": {
+     "id": "Serial C: Belajar AI dari Nol | Febrianto Widyoutomo",
+     "en": "Series C: Learning AI from Zero | Febrianto Widyoutomo"
+    },
+    "noCanon": true,
+    "tQuoted": true
+   },
+   "components": [
+    "meta-collection",
+    "preview",
+    "series-hero",
+    {
+     "shell": [
+      "series-cover",
+      "start",
+      "route",
+      "cards-draft",
+      "updated"
+     ]
+    },
+    "sec"
+   ],
+   "pv": {},
+   "styles": [
+    "@series-style-route.html",
+    "@series-style-pv.html",
+    "@series-style-dr.html",
+    "@series-style-sa.html",
+    "@series-style-fx.html",
+    "@series-style-st.html",
+    "@sv-7b3eac.html",
+    "@sv-e3f4ac.html",
+    "@sv-36003a.html",
+    "@sv-a60644.html",
+    "@sv-e5379c.html",
+    "@sv-f74f62.html"
+   ],
+   "id": {
+    "nav": [
+     "Dampak",
+     "Pengalaman",
+     "Karya",
+     "Blog",
+     "Kontak"
+    ],
+    "crumb": {
+     "home": "Beranda",
+     "series": "Serial C"
+    },
+    "kicker": "// Serial C · 9 bagian · 9 draf pratinjau",
+    "h1": {
+     "pre": "Serial C: ",
+     "accent": "Belajar AI dari Nol."
+    },
+    "sub": "Untuk pembaca yang baru mulai: dari mengenal AI, menulis prompt, cek fakta, sampai prototipe pertama.",
+    "facts": "<span>9 bagian, 9 draf pratinjau</span><span>Pemula total ke builder pemula · draf pratinjau · tiap Selasa</span><span><b>Perkiraan terbit:</b> 22 Des 2026 sampai 16 Feb 2027</span>",
+    "cover": "<figure class=\"sd-cover\"><img src=\"../series-covers/serial-d-960.webp?v=1\" srcset=\"../series-covers/serial-d-640.webp?v=1 640w, ../series-covers/serial-d-960.webp?v=1 960w\" sizes=\"(max-width:600px) 92vw, 760px\" width=\"960\" height=\"540\" alt=\"\" fetchpriority=\"high\" decoding=\"async\" /></figure>",
+    "start": {
+     "h": "Mulai dari mana?",
+     "p": "Serial C untuk pembaca yang baru mulai. Kesembilan bagian kini sudah ada draf pratinjaunya. Belum dijadwalkan terbit.",
+     "items": [
+      {
+       "a": {
+        "s": "ai-for-beginners-6-levels-of-using-ai",
+        "l": "id"
+       },
+       "label": "Benar-benar baru mengenal AI? Mulai di C1",
+       "note": "Pahami cara kerja AI generatif, kenali 6 level penggunaannya, dan tentukan posisimu."
+      },
+      {
+       "label": "Sudah memakai asisten AI, ingin hasil yang lebih bisa dipercaya? Mulai di C3 (draf)",
+       "note": "Menulis prompt dengan konteks, tugas, kriteria, dan contoh, lalu cek fakta di C4."
+      },
+      {
+       "label": "Ingin mulai membuat sesuatu? Mulai di C6 (draf)",
+       "note": "Otomatisasi tanpa coding dari satu tugas, sampai prototipe aplikasi pertama di C9."
+      }
+     ],
+     "note": "Bagian dalam satu tahap saling melanjutkan, jadi baca berurutan dari titik mulaimu."
+    },
+    "order": "Urutan baca",
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Jalur utama",
+      "h": "Mengenal AI",
+      "p": "Mulai dari C1, lalu pilih asisten di C2.",
+      "n": 2,
+      "nodes": [
+       {
+        "st": "is-draft",
+        "code": "C1",
+        "title": "Belajar AI dari Nol: Kenali 6 Level…",
+        "state": "Draf · Pratinjau",
+        "a": {
+         "s": "ai-for-beginners-6-levels-of-using-ai",
+         "l": "id"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "C2",
+        "title": "Asisten AI Pertama: Pilih Gratis atau…",
+        "state": "Draf · Pratinjau",
+        "a": {
+         "s": "your-first-ai-assistant-free-or-paid",
+         "l": "id"
+        }
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Lanjutan · setelah C2",
+      "h": "Memakai AI dengan benar",
+      "p": "Prompt, cek fakta dan data pribadi, lalu memilih model.",
+      "n": 3,
+      "nodes": [
+       {
+        "st": "is-draft",
+        "code": "C3",
+        "title": "Prompt yang lebih baik: konteks, tuga…",
+        "state": "Draf · Pratinjau",
+        "a": {
+         "s": "better-ai-prompts-context-task-criteria-examples",
+         "l": "id"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "C4",
+        "title": "AI bisa salah: cara cek fakta dan mel…",
+        "state": "Draf · Pratinjau",
+        "a": {
+         "s": "ai-can-be-wrong-check-facts-protect-your-data",
+         "l": "id"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "C5",
+        "title": "Memilih Model AI: Pahami Perbedaan da…",
+        "state": "Draf · Pratinjau",
+        "a": {
+         "s": "choosing-an-ai-model-differences-and-benchmarks",
+         "l": "id"
+        }
+       }
+      ],
+      "fork": "Lanjutan, berurutan"
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Lanjutan · setelah C5",
+      "h": "Mulai membangun",
+      "p": "Dari otomatisasi tanpa coding sampai prototipe pertama.",
+      "n": 4,
+      "nodes": [
+       {
+        "st": "is-draft",
+        "code": "C6",
+        "title": "Otomatisasi Tanpa Coding: Mulai dari…",
+        "state": "Draf · Pratinjau",
+        "a": {
+         "s": "no-code-automation-start-with-one-task",
+         "l": "id"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "C7",
+        "title": "Skill, plugin, MCP, dan project: apa…",
+        "state": "Draf · Pratinjau",
+        "a": {
+         "s": "skills-plugins-mcp-projects-what-differs",
+         "l": "id"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "C8",
+        "title": "Workflow, loop, dan agent AI: kapan d…",
+        "state": "Draf · Pratinjau",
+        "a": {
+         "s": "workflows-loops-ai-agents-when-and-how-far",
+         "l": "id"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "C9",
+        "title": "Vibe coding: membuat prototipe aplika…",
+        "state": "Draf · Pratinjau",
+        "a": {
+         "s": "vibe-coding-first-app-prototype",
+         "l": "id"
+        }
+       }
+      ],
+      "fork": "Lanjutan, berurutan"
+     }
+    ],
+    "list": "Daftar artikel",
+    "cards": [
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../ai-for-beginners-6-levels-of-using-ai/d1-hero.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": ""
+      },
+      "a": {
+       "s": "ai-for-beginners-6-levels-of-using-ai",
+       "l": "id"
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 1 dari 9, Serial C",
+       "text": "Serial C · 1/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draf"
+      },
+      "title": "Belajar AI dari Nol: Kenali 6 Level Penggunaannya",
+      "blurb": "Mulai belajar AI dari nol tanpa coding: pahami cara kerja AI generatif, kenali 6 level penggunaannya, tentukan posisimu, dan terapkan 3 prinsip aman ini.",
+      "out": "Setelah membaca, kamu bisa menentukan posisimu dalam level penggunaan AI.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "read": "6 menit baca",
+      "date": "Perkiraan terbit: 22 Des 2026"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../your-first-ai-assistant-free-or-paid/d2-1.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": ""
+      },
+      "a": {
+       "s": "your-first-ai-assistant-free-or-paid",
+       "l": "id"
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 2 dari 9, Serial C",
+       "text": "Serial C · 2/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draf"
+      },
+      "title": "Asisten AI Pertama: Pilih Gratis atau Berbayar?",
+      "blurb": "Bandingkan paket gratis dan berbayar ChatGPT, Claude, Google Gemini, dan Meta AI per 10 Des 2026. Ketahui kapan cukup gratis dan kapan layak berlangganan.",
+      "out": "Setelah membaca, kamu bisa memilih paket asisten AI sesuai kebutuhanmu.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "read": "6 menit baca",
+      "date": "Perkiraan terbit: 29 Des 2026"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../better-ai-prompts-context-task-criteria-examples/d3-1-v2-960.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": "Empat tingkat kaca biru berikon mengarah ke gelembung jawaban.",
+       "dec": true
+      },
+      "a": {
+       "s": "better-ai-prompts-context-task-criteria-examples",
+       "l": "id"
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 3 dari 9, Serial C",
+       "text": "Serial C · 3/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draf"
+      },
+      "title": "Prompt yang lebih baik: konteks, tugas, kriteria, dan contoh",
+      "blurb": "Tulis prompt AI yang lebih tepat dengan empat bagian: konteks, tugas, kriteria hasil, dan contoh. Ada templat siap pakai dan cara mengujinya.",
+      "out": "Setelah membaca, kamu bisa menyusun prompt dengan konteks, tugas, kriteria, dan contoh.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "read": "8 menit baca",
+      "date": "Perkiraan terbit: 5 Jan 2027"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../ai-can-be-wrong-check-facts-protect-your-data/d4-1-v2-960.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": "Kaca pembesar bertanda centang dan perisai bergembok mengapit kartu jawaban biru.",
+       "dec": true
+      },
+      "a": {
+       "s": "ai-can-be-wrong-check-facts-protect-your-data",
+       "l": "id"
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 4 dari 9, Serial C",
+       "text": "Serial C · 4/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draf"
+      },
+      "title": "AI bisa salah: cara cek fakta dan melindungi data Anda",
+      "blurb": "AI bisa menjawab dengan yakin tetapi keliru. Pelajari cara mengecek fakta dalam empat langkah dan menjaga data pribadi lewat pengaturan obrolan.",
+      "out": "Setelah membaca, kamu bisa memeriksa fakta dalam jawaban AI.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "read": "5 menit baca",
+      "date": "Perkiraan terbit: 12 Jan 2027"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../choosing-an-ai-model-differences-and-benchmarks/d5-1-v2-960.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": "Tiga grafik batang kaca biru mengelilingi timbangan.",
+       "dec": true
+      },
+      "a": {
+       "s": "choosing-an-ai-model-differences-and-benchmarks",
+       "l": "id"
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 5 dari 9, Serial C",
+       "text": "Serial C · 5/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draf"
+      },
+      "title": "Memilih Model AI: Pahami Perbedaan dan Benchmark",
+      "blurb": "Pelajari cara kerja benchmark AI, cara membacanya, situs pembanding model (OpenRouter, Arena, Artificial Analysis), dan cara menguji dengan tugasmu sendiri.",
+      "out": "Setelah membaca, kamu bisa membandingkan model AI berdasarkan benchmark.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "read": "10 menit baca",
+      "date": "Perkiraan terbit: 19 Jan 2027"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../no-code-automation-start-with-one-task/d6-1-v2-960.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": "Panah menghubungkan tanda centang dengan roda gigi biru.",
+       "dec": true
+      },
+      "a": {
+       "s": "no-code-automation-start-with-one-task",
+       "l": "id"
+      },
+      "cat": "Produktivitas",
+      "sTag": {
+       "title": "Bagian 6 dari 9, Serial C",
+       "text": "Serial C · 6/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draf"
+      },
+      "title": "Otomatisasi Tanpa Coding: Mulai dari Satu Tugas",
+      "blurb": "Pahami trigger, action, dan run, lalu bangun otomatisasi tanpa coding pertamamu di Zapier, n8n, atau Make: satu tugas kecil, diuji sebelum diaktifkan.",
+      "out": "Setelah membaca, kamu bisa mengotomatiskan satu tugas tanpa coding.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "read": "6 menit baca",
+      "date": "Perkiraan terbit: 26 Jan 2027"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../skills-plugins-mcp-projects-what-differs/d7-1-v2-960.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": "Kotak alat, colokan, konektor, dan folder tersusun pada tingkat kaca biru.",
+       "dec": true
+      },
+      "a": {
+       "s": "skills-plugins-mcp-projects-what-differs",
+       "l": "id"
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Bagian 7 dari 9, Serial C",
+       "text": "Serial C · 7/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draf"
+      },
+      "title": "Skill, plugin, MCP, dan project: apa bedanya dan kapan dipakai",
+      "out": "Setelah membaca, kamu bisa membedakan fungsi skill, plugin, MCP, dan project.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "date": "Perkiraan terbit: 2 Feb 2027"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../workflows-loops-ai-agents-when-and-how-far/d8-1-v2-960.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": "Panah melingkar menghubungkan robot biru dengan gerbang bertanda centang emas.",
+       "dec": true
+      },
+      "a": {
+       "s": "workflows-loops-ai-agents-when-and-how-far",
+       "l": "id"
+      },
+      "cat": "Developer",
+      "sTag": {
+       "title": "Bagian 8 dari 9, Serial C",
+       "text": "Serial C · 8/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draf"
+      },
+      "title": "Workflow, loop, dan agent AI: kapan dipakai dan sejauh apa",
+      "out": "Setelah membaca, kamu bisa memilih kapan memakai workflow, loop, atau agent AI.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "date": "Perkiraan terbit: 9 Feb 2027"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../vibe-coding-first-app-prototype/d9-1-v2-960.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": "Sosok biru di atas tangga menghadap sketsa aplikasi di layar ponsel.",
+       "dec": true
+      },
+      "a": {
+       "s": "vibe-coding-first-app-prototype",
+       "l": "id"
+      },
+      "cat": "Developer",
+      "sTag": {
+       "title": "Bagian 9 dari 9, Serial C",
+       "text": "Serial C · 9/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draf"
+      },
+      "title": "Vibe coding: membuat prototipe aplikasi pertama dengan bantuan AI",
+      "out": "Setelah membaca, kamu bisa membuat prototipe aplikasi melalui vibe coding.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Tingkat: Pemula",
+       "label": "Pemula"
+      },
+      "date": "Perkiraan terbit: 16 Feb 2027"
+     }
+    ],
+    "date": "13 Des 2026"
+   },
+   "en": {
+    "nav": [
+     "Impact",
+     "Experience",
+     "Work",
+     "Blog",
+     "Contact"
+    ],
+    "crumb": {
+     "home": "Home",
+     "series": "Series C"
+    },
+    "kicker": "// Series C · 9 parts · 9 preview drafts",
+    "h1": {
+     "pre": "Series C: ",
+     "accent": "Learning AI from Zero."
+    },
+    "sub": "For readers just starting out: from meeting AI and writing prompts to fact-checking and a first prototype.",
+    "facts": "<span>9 parts, 9 preview drafts</span><span>Complete beginner to beginner builder · preview drafts · every Tuesday</span><span><b>Est. publish:</b> 22 Dec 2026 to 16 Feb 2027</span>",
+    "cover": "<figure class=\"sd-cover\"><img src=\"../series-covers/serial-d-960.webp?v=1\" srcset=\"../series-covers/serial-d-640.webp?v=1 640w, ../series-covers/serial-d-960.webp?v=1 960w\" sizes=\"(max-width:600px) 92vw, 760px\" width=\"960\" height=\"540\" alt=\"\" fetchpriority=\"high\" decoding=\"async\" /></figure>",
+    "start": {
+     "h": "Where to start?",
+     "p": "Series C is for readers just starting out. All nine parts now have preview drafts. They are not scheduled for release yet.",
+     "items": [
+      {
+       "a": {
+        "s": "ai-for-beginners-6-levels-of-using-ai",
+        "l": "en"
+       },
+       "label": "Completely new to AI? Start at C1",
+       "note": "Understand how generative AI works, learn its 6 levels of use, and find where you are."
+      },
+      {
+       "label": "Already using an AI assistant and want answers you can trust more? Start at C3 (draft)",
+       "note": "Write prompts with context, task, criteria, and examples, then check facts in C4."
+      },
+      {
+       "label": "Ready to build something? Start at C6 (draft)",
+       "note": "Automation without coding from one task, up to your first app prototype in C9."
+      }
+     ],
+     "note": "Parts within a stage build on each other, so read in order from your starting point."
+    },
+    "order": "Reading order",
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Main track",
+      "h": "Getting to know AI",
+      "p": "Start with C1, then choose an assistant in C2.",
+      "n": 2,
+      "nodes": [
+       {
+        "st": "is-draft",
+        "code": "C1",
+        "title": "AI for Beginners: 6 Levels of Using AI",
+        "state": "Draft · Preview",
+        "a": {
+         "s": "ai-for-beginners-6-levels-of-using-ai",
+         "l": "en"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "C2",
+        "title": "Your First AI Assistant: Free or Paid?",
+        "state": "Draft · Preview",
+        "a": {
+         "s": "your-first-ai-assistant-free-or-paid",
+         "l": "en"
+        }
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Next · after C2",
+      "h": "Using AI well",
+      "p": "Prompts, fact checks and personal data, then choosing a model.",
+      "n": 3,
+      "nodes": [
+       {
+        "st": "is-draft",
+        "code": "C3",
+        "title": "Better prompts: context, task, criter…",
+        "state": "Draft · Preview",
+        "a": {
+         "s": "better-ai-prompts-context-task-criteria-examples",
+         "l": "en"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "C4",
+        "title": "AI can be wrong: how to fact-check an…",
+        "state": "Draft · Preview",
+        "a": {
+         "s": "ai-can-be-wrong-check-facts-protect-your-data",
+         "l": "en"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "C5",
+        "title": "Choosing an AI Model: Differences and…",
+        "state": "Draft · Preview",
+        "a": {
+         "s": "choosing-an-ai-model-differences-and-benchmarks",
+         "l": "en"
+        }
+       }
+      ],
+      "fork": "Next, in order"
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Next · after C5",
+      "h": "Start building",
+      "p": "From automation without coding to a first prototype.",
+      "n": 4,
+      "nodes": [
+       {
+        "st": "is-draft",
+        "code": "C6",
+        "title": "Automation Without Coding: Start with…",
+        "state": "Draft · Preview",
+        "a": {
+         "s": "no-code-automation-start-with-one-task",
+         "l": "en"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "C7",
+        "title": "Skills, plugins, MCP, and projects: w…",
+        "state": "Draft · Preview",
+        "a": {
+         "s": "skills-plugins-mcp-projects-what-differs",
+         "l": "en"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "C8",
+        "title": "Workflows, loops, and AI agents: when…",
+        "state": "Draft · Preview",
+        "a": {
+         "s": "workflows-loops-ai-agents-when-and-how-far",
+         "l": "en"
+        }
+       },
+       {
+        "st": "is-draft",
+        "code": "C9",
+        "title": "Vibe coding: building your first app…",
+        "state": "Draft · Preview",
+        "a": {
+         "s": "vibe-coding-first-app-prototype",
+         "l": "en"
+        }
+       }
+      ],
+      "fork": "Next, in order"
+     }
+    ],
+    "list": "Article list",
+    "cards": [
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../ai-for-beginners-6-levels-of-using-ai/d1-hero.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": ""
+      },
+      "a": {
+       "s": "ai-for-beginners-6-levels-of-using-ai",
+       "l": "en"
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 1 of 9, Series C",
+       "text": "Series C · 1/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draft"
+      },
+      "title": "AI for Beginners: 6 Levels of Using AI",
+      "blurb": "Start learning AI from zero with no coding: understand generative AI basics, map the 6 levels of AI use, find your current stage, and apply 3 core rules.",
+      "out": "After reading, you can identify your current level of AI use.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "read": "7 min read",
+      "date": "Est. publish: 22 Dec 2026"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../your-first-ai-assistant-free-or-paid/d2-1.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": ""
+      },
+      "a": {
+       "s": "your-first-ai-assistant-free-or-paid",
+       "l": "en"
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 2 of 9, Series C",
+       "text": "Series C · 2/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draft"
+      },
+      "title": "Your First AI Assistant: Free or Paid?",
+      "blurb": "Compare free and paid plans for ChatGPT, Claude, Google Gemini, and Meta AI as of Dec 10, 2026. Learn when free is enough and when paying makes sense now.",
+      "out": "After reading, you can choose an AI assistant plan that fits your needs.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "read": "6 min read",
+      "date": "Est. publish: 29 Dec 2026"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../better-ai-prompts-context-task-criteria-examples/d3-1-v2-960.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": "Empat tingkat kaca biru berikon mengarah ke gelembung jawaban.",
+       "dec": true
+      },
+      "a": {
+       "s": "better-ai-prompts-context-task-criteria-examples",
+       "l": "id"
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 3 of 9, Series C",
+       "text": "Series C · 3/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draft"
+      },
+      "title": "Prompt yang lebih baik: konteks, tugas, kriteria, dan contoh",
+      "blurb": "Write more precise AI prompts with four parts: context, task, success criteria, and examples. Includes a ready-to-use template and how to test it.",
+      "out": "After reading, you can write prompts with context, tasks, criteria, and examples.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "read": "9 min read",
+      "date": "Est. publish: 5 Jan 2027"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../ai-can-be-wrong-check-facts-protect-your-data/d4-1-v2-960.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": "Kaca pembesar bertanda centang dan perisai bergembok mengapit kartu jawaban biru.",
+       "dec": true
+      },
+      "a": {
+       "s": "ai-can-be-wrong-check-facts-protect-your-data",
+       "l": "id"
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 4 of 9, Series C",
+       "text": "Series C · 4/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draft"
+      },
+      "title": "AI bisa salah: cara cek fakta dan melindungi data Anda",
+      "blurb": "AI can sound sure and still be wrong. Learn a four-step way to check facts and how to protect your personal data through your chat settings.",
+      "out": "After reading, you can check facts in AI responses.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "read": "6 min read",
+      "date": "Est. publish: 12 Jan 2027"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../choosing-an-ai-model-differences-and-benchmarks/d5-1-v2-960.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": "Tiga grafik batang kaca biru mengelilingi timbangan.",
+       "dec": true
+      },
+      "a": {
+       "s": "choosing-an-ai-model-differences-and-benchmarks",
+       "l": "en"
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 5 of 9, Series C",
+       "text": "Series C · 5/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draft"
+      },
+      "title": "Choosing an AI Model: Differences and Benchmarks",
+      "blurb": "Learn how AI benchmarks work, how to read them, which sites compare models (OpenRouter, Arena, Artificial Analysis), and how to test with your own tasks.",
+      "out": "After reading, you can compare AI models using benchmarks.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "read": "11 min read",
+      "date": "Est. publish: 19 Jan 2027"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../no-code-automation-start-with-one-task/d6-1-v2-960.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": "An arrow connects a checkmark to a blue gear.",
+       "dec": true
+      },
+      "a": {
+       "s": "no-code-automation-start-with-one-task",
+       "l": "en"
+      },
+      "cat": "Productivity",
+      "sTag": {
+       "title": "Part 6 of 9, Series C",
+       "text": "Series C · 6/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draft"
+      },
+      "title": "Automation Without Coding: Start with One Task",
+      "blurb": "Learn triggers, actions, and runs, then build your first no-code automation in Zapier, n8n, or Make: one small task, tested before you turn it on.",
+      "out": "After reading, you can automate one task without coding.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "read": "6 min read",
+      "date": "Est. publish: 26 Jan 2027"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../skills-plugins-mcp-projects-what-differs/d7-1-v2-960.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": "A toolbox, plug, connector, and folder are arranged on blue glass tiers.",
+       "dec": true
+      },
+      "a": {
+       "s": "skills-plugins-mcp-projects-what-differs",
+       "l": "en"
+      },
+      "cat": "AI tools",
+      "sTag": {
+       "title": "Part 7 of 9, Series C",
+       "text": "Series C · 7/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draft"
+      },
+      "title": "Skills, plugins, MCP, and projects: what differs and when to use each",
+      "out": "After reading, you can distinguish the roles of skills, plugins, MCP, and projects.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "date": "Est. publish: 2 Feb 2027"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../workflows-loops-ai-agents-when-and-how-far/d8-1-v2-960.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": "A circular arrow links a blue robot to a gate with a gold checkmark.",
+       "dec": true
+      },
+      "a": {
+       "s": "workflows-loops-ai-agents-when-and-how-far",
+       "l": "en"
+      },
+      "cat": "Developer",
+      "sTag": {
+       "title": "Part 8 of 9, Series C",
+       "text": "Series C · 8/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draft"
+      },
+      "title": "Workflows, loops, and AI agents: when to use each and how far",
+      "out": "After reading, you can choose when to use workflows, loops, or AI agents.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "date": "Est. publish: 9 Feb 2027"
+     },
+     {
+      "cls": "card card-draft th-d",
+      "img": {
+       "src": "../vibe-coding-first-app-prototype/d9-1-v2-960.webp?v=2",
+       "w": 960,
+       "h": 540,
+       "alt": "A blue figure atop steps faces an app wireframe on a phone screen.",
+       "dec": true
+      },
+      "a": {
+       "s": "vibe-coding-first-app-prototype",
+       "l": "en"
+      },
+      "cat": "Developer",
+      "sTag": {
+       "title": "Part 9 of 9, Series C",
+       "text": "Series C · 9/9"
+      },
+      "badge": {
+       "cls": "badge-draft",
+       "text": "Draft"
+      },
+      "title": "Vibe coding: building your first app prototype with AI",
+      "out": "After reading, you can build an application prototype through vibe coding.",
+      "lvl": {
+       "cls": "lv-1",
+       "title": "Level: Beginner",
+       "label": "Beginner"
+      },
+      "date": "Est. publish: 16 Feb 2027"
+     }
+    ],
+    "date": "Dec 13, 2026"
+   }
+  }
+ }
+}

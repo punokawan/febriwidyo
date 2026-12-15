@@ -1,351 +1,478 @@
 {
-  "slug": "api-design-data-contracts-idempotency-ai-agents",
-  "kind": "article",
-  "date": "2026-12-14",
-  "hero": "2026-12-09-sd2-hero-a-v2",
-  "ogImage": "2026-12-09-sd2-hero-a-v2",
-  "ogAlt": "A robot agent and a server gripper hold a contract with a green seal as arrows from two identical request icons merge into a single result box.",
+ "slug": "api-design-data-contracts-idempotency-ai-agents",
+ "kind": "article",
+ "status": "published",
+ "date": "2026-12-14",
+ "hero": "2026-12-09-sd2-hero-a-v2",
+ "ogImage": "2026-12-09-sd2-hero-a-v2",
+ "ogAlt": "A robot agent and a server gripper hold a contract with a green seal as arrows from two identical request icons merge into a single result box.",
+ "moreRead": [
+  "system-design-basics-for-ai-builders",
+  "limit-ai-agent-permissions-and-check-security"
+ ],
+ "editions": {
+  "root": {
+   "rootSerSfx": true,
+   "langScript": "v1",
+   "components": [
+    "meta-article",
+    "hero",
+    {
+     "post-layout": [
+      "toc",
+      {
+       "prose": [
+        "body",
+        "faq",
+        "pager"
+       ]
+      },
+      "aside"
+     ]
+    },
+    "related",
+    "checklist",
+    "pm"
+   ],
+   "dateModified": "2026-12-14",
+   "absHome": true,
+   "pmKey": "sd2-pm",
+   "styles": [
+    "@style-u866b24.html",
+    "@style-u458368.html",
+    "@style-dr-css-cb3f63.html",
+    "@style-fw-checklist-css.html",
+    "@style-sp-css.html"
+   ],
+   "head": {
+    "en": {
+     "title": "API Design, Data Contracts, and Idempotency Around AI Agents",
+     "desc": "Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key.",
+     "ogTitle": "API Design, Data Contracts, and Idempotency Around AI Agents",
+     "ogDesc": "Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key.",
+     "ogAlt": "A robot agent and a server gripper hold a contract with a green seal as arrows from two identical request icons merge into a single result box.",
+     "twTitle": "API Design, Data Contracts, and Idempotency Around AI Agents",
+     "twDesc": "Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key.",
+     "ld": {
+      "style": "inline",
+      "bp": [
+       "headline",
+       "alternativeHeadline",
+       "description",
+       "inLanguage",
+       "author",
+       "datePublished",
+       "dateModified"
+      ],
+      "crumb": false,
+      "cfgFaq": [
+       "@type",
+       "inLanguage",
+       "mainEntity"
+      ],
+      "desc": "Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key.",
+      "faqLang": "en",
+      "authorUrl": false
+     }
+    }
+   },
+   "en": {
+    "cat": "System Design",
+    "title": "API Design, Data Contracts, and Idempotency Around AI Agents",
+    "desc": "Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key.",
+    "readMin": 7,
+    "bylineExtra": "",
+    "heroAlt": "A robot agent and a server gripper hold a contract with a green seal as arrows from two identical request icons merge into a single result box.",
+    "toc": "<li><a href=\"#en-s1\">0. Map reads and writes</a></li><li><a href=\"#en-s2\">1. Define HTTP methods and status codes</a></li><li><a href=\"#en-s3\">2. Validate the data contract</a></li><li><a href=\"#en-s4\">3. Protect POST retries</a></li><li><a href=\"#en-s5\">4. Check failure scenarios locally</a></li><li><a href=\"#en-s6\">Final checklist</a></li><li><a href=\"#en-agent\">Apply with your agent</a></li><li><a href=\"#en-s8\">Sources and review date</a></li><li><a href=\"#en-s9\">Questions and answers</a></li>",
+    "body": "api-design-data-contracts-idempotency-ai-agents/root.en.body.html",
+    "cta": {
+     "title": "Is your design in order?",
+     "text": "Match your result against the final checklist before moving on to SD3.",
+     "href": "#en-s6",
+     "btn": "Open the checklist"
+    },
+    "cardCats": {
+     "system-design-basics-for-ai-builders": "System Design",
+     "limit-ai-agent-permissions-and-check-security": "Agents & Integrations"
+    },
+    "kicker": "System Design for AI Builders · #2",
+    "seriesAllText": "See the whole Series B (8 parts)&nbsp;→",
+    "sideLine": "Part 2 of 8."
+   },
+   "id": {
+    "cat": "System Design",
+    "title": "Desain API, Kontrak Data, dan Idempotency untuk Agent AI",
+    "desc": "Panduan desain REST API untuk aplikasi dan agent AI: kontrak data JSON Schema ketat, validasi server, kode status HTTP tepat, dan Idempotency-Key anti-ganda.",
+    "readMin": 8,
+    "bylineExtra": "",
+    "heroAlt": "Robot agen dan penjepit server memegang kontrak bersegel hijau, sementara panah dari dua ikon permintaan yang sama bergabung menuju satu kotak hasil.",
+    "toc": "<li><a href=\"#id-s1\">0. Petakan aksi baca dan aksi tulis di aplikasimu</a></li><li><a href=\"#id-s2\">1. Tetapkan semantik metode HTTP dan kode status yang jujur</a></li><li><a href=\"#id-s3\">2. Kunci kontrak data dengan JSON Schema dan validasi server</a></li><li><a href=\"#id-s4\">3. Lindungi aksi <code>POST</code> dengan header <code>Idempotency-Key</code></a></li><li><a href=\"#id-s5\">4. Uji tiga skenario kegagalan kontrak di laptop</a></li><li><a href=\"#id-s6\">Checklist akhir</a></li><li><a href=\"#id-agent\">Terapkan lewat agent-mu</a></li><li><a href=\"#id-s8\">Sumber dan tanggal tinjauan</a></li><li><a href=\"#id-s9\">Tanya jawab</a></li>",
+    "body": "api-design-data-contracts-idempotency-ai-agents/root.id.body.html",
+    "cta": {
+     "title": "Rancangannya sudah rapi?",
+     "text": "Cocokkan hasilmu dengan checklist akhir sebelum lanjut ke SD3.",
+     "href": "#id-s6",
+     "btn": "Buka checklist"
+    },
+    "cardCats": {
+     "system-design-basics-for-ai-builders": "System Design",
+     "limit-ai-agent-permissions-and-check-security": "Agent & Integrasi"
+    },
+    "kicker": "Seri System Design untuk AI Builder · #2",
+    "sideKick": "Seri",
+    "seriesAllText": "Lihat seluruh Serial B (8 bagian)&nbsp;→",
+    "sideLine": "Bagian 2 dari 8."
+   },
+   "faq": {
+    "en": [
+     {
+      "q": "What is an idempotency key and why does it matter when AI agents call APIs?",
+      "a": "An idempotency key is a client-generated unique identifier, such as a random UUID in the <code>Idempotency-Key</code> header, that lets a server recognize retried <code>POST</code> requests. When a network timeout occurs or an AI agent repeats a tool call, the server returns the original outcome instead of duplicating actions."
+     },
+     {
+      "q": "Why must a server still validate AI model outputs even when JSON Schema is enabled?",
+      "a": "Gemini API documentation notes that structured output mode enforces only a JSON Schema subset and ignores rules such as <code>minLength</code>, <code>maxLength</code>, or <code>uniqueItems</code> during token generation. Even syntactically valid JSON can carry wrong business values, so application code must validate every payload before triggering real actions."
+     },
+     {
+      "q": "When should an API return HTTP <code>400</code>, <code>422</code>, or <code>409</code> status codes?",
+      "a": "Under RFC 9110, return <code>400 Bad Request</code> when the request syntax is malformed, such as broken JSON. Return <code>422 Unprocessable Content</code> when JSON parses cleanly but fails semantic or schema validation. Return <code>409 Conflict</code> for state clashes, such as reusing an idempotency key with a different payload."
+     },
+     {
+      "q": "Do <code>GET</code> and <code>DELETE</code> requests also need an <code>Idempotency-Key</code> header?",
+      "a": "No. Both RFC 9110 and Stripe documentation explain that safe methods such as <code>GET</code>, along with <code>PUT</code> and <code>DELETE</code>, are already idempotent by HTTP definition. Reserve <code>Idempotency-Key</code> for <code>POST</code> endpoints or actions that create new records and trigger external side effects."
+     }
+    ],
+    "id": [
+     {
+      "q": "Apa itu idempotency key dan mengapa sangat penting saat agent AI memanggil API?",
+      "a": "Idempotency key adalah pengenal unik buatan klien, misalnya UUID acak pada header <code>Idempotency-Key</code>, yang disimpan server untuk mengenali pengiriman ulang permintaan <code>POST</code> yang sama. Saat jaringan putus atau agent AI mengulang pemanggilan tool, server mengembalikan hasil permintaan pertama sehingga pembayaran, email, atau tiket tidak dibuat dua kali."
+     },
+     {
+      "q": "Mengapa output model AI tetap harus divalidasi di server meski sudah memakai JSON Schema?",
+      "a": "Dokumentasi Gemini API mencatat bahwa mode structured output hanya menegakkan sebagian spesifikasi JSON Schema dan mengabaikan aturan seperti <code>minLength</code>, <code>maxLength</code>, atau <code>uniqueItems</code> saat generasi token. Selain itu, JSON yang valid secara sintaks tetap bisa berisi nilai bisnis yang salah, sehingga server wajib memvalidasi ulang sebelum menjalankan aksi."
+     },
+     {
+      "q": "Kapan sebaiknya mengembalikan kode status HTTP <code>400</code>, <code>422</code>, atau <code>409</code>?",
+      "a": "Menurut RFC 9110, gunakan <code>400 Bad Request</code> saat format permintaan rusak seperti JSON tidak bisa diurai. Gunakan <code>422 Unprocessable Content</code> saat sintaks JSON benar tetapi melanggar aturan isi atau validasi. Gunakan <code>409 Conflict</code> saat permintaan bentrok dengan status sumber daya, misalnya kunci idempotency dipakai ulang untuk payload berbeda."
+     },
+     {
+      "q": "Apakah permintaan <code>GET</code> dan <code>DELETE</code> juga perlu diberi header <code>Idempotency-Key</code>?",
+      "a": "Tidak perlu. RFC 9110 dan dokumentasi Stripe menjelaskan bahwa metode aman seperti <code>GET</code> serta metode <code>PUT</code> dan <code>DELETE</code> sudah bersifat idempoten menurut definisi HTTP. Fokuskan <code>Idempotency-Key</code> pada endpoint <code>POST</code> atau aksi yang membuat sumber daya baru dan memicu efek samping nyata di sistem luar."
+     }
+    ]
+   }
+  },
+  "page": {
+   "sideEd": true,
+   "langScript": "v1",
+   "components": [
+    "meta-article",
+    "hero",
+    {
+     "post-layout": [
+      "toc",
+      {
+       "prose": [
+        "body",
+        "faq",
+        "pager"
+       ]
+      },
+      "aside"
+     ]
+    },
+    "related",
+    "checklist",
+    "pm",
+    "sec"
+   ],
+   "pagerEdLang": true,
+   "cardSfx": true,
+   "dateModified": "2026-12-14",
+   "absHome": true,
+   "pmKey": "sd2-pm",
+   "styles": [
+    "@style-u866b24.html",
+    "@style-u458368.html",
+    "@style-dr-css-cb3f63.html",
+    "@style-fw-checklist-css.html",
+    "@style-sp-css.html",
+    "@style-fx-ideas.html"
+   ],
+   "head": {
+    "en": {
+     "title": "API Design, Data Contracts, and Idempotency Around AI Agents",
+     "desc": "Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key.",
+     "ogTitle": "API Design, Data Contracts, and Idempotency Around AI Agents",
+     "ogDesc": "Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key.",
+     "ogAlt": "A robot agent and a server gripper hold a contract with a green seal as arrows from two identical request icons merge into a single result box.",
+     "twTitle": "API Design, Data Contracts, and Idempotency Around AI Agents",
+     "twDesc": "Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key.",
+     "ld": {
+      "style": "inline",
+      "image": "2026-12-09-sd2-hero-a-v2.png",
+      "bp": [
+       "headline",
+       "alternativeHeadline",
+       "description",
+       "inLanguage",
+       "author",
+       "datePublished",
+       "dateModified",
+       "url",
+       "mainEntityOfPage",
+       "image"
+      ],
+      "crumb": "itemPage",
+      "cfgFaq": [
+       "@type",
+       "inLanguage",
+       "mainEntity"
+      ],
+      "desc": "Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key.",
+      "faqLang": "en",
+      "authorUrl": true
+     }
+    },
+    "id": {
+     "title": "Desain API, Kontrak Data, dan Idempotency untuk Agent AI",
+     "desc": "Panduan desain REST API untuk aplikasi dan agent AI: kontrak data JSON Schema ketat, validasi server, kode status HTTP tepat, dan Idempotency-Key anti-ganda.",
+     "ogTitle": "Desain API, Kontrak Data, dan Idempotency untuk Agent AI",
+     "ogDesc": "Panduan desain REST API untuk aplikasi dan agent AI: kontrak data JSON Schema ketat, validasi server, kode status HTTP tepat, dan Idempotency-Key anti-ganda.",
+     "ogAlt": "Robot agen dan penjepit server memegang kontrak bersegel hijau, sementara panah dari dua ikon permintaan yang sama bergabung menuju satu kotak hasil.",
+     "twTitle": "Desain API, Kontrak Data, dan Idempotency untuk Agent AI",
+     "twDesc": "Panduan desain REST API untuk aplikasi dan agent AI: kontrak data JSON Schema ketat, validasi server, kode status HTTP tepat, dan Idempotency-Key anti-ganda.",
+     "ld": {
+      "style": "inline",
+      "image": "2026-12-09-sd2-hero-a-v2.png",
+      "bp": [
+       "headline",
+       "alternativeHeadline",
+       "description",
+       "inLanguage",
+       "author",
+       "datePublished",
+       "dateModified",
+       "url",
+       "mainEntityOfPage",
+       "image"
+      ],
+      "crumb": "itemPage",
+      "cfgFaq": [
+       "@type",
+       "inLanguage",
+       "mainEntity"
+      ],
+      "desc": "Panduan desain REST API untuk aplikasi dan agent AI: kontrak data JSON Schema ketat, validasi server, kode status HTTP tepat, dan Idempotency-Key anti-ganda.",
+      "faqLang": "id",
+      "authorUrl": true
+     }
+    }
+   },
+   "en": {
+    "cat": "System Design",
+    "title": "API Design, Data Contracts, and Idempotency Around AI Agents",
+    "desc": "Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key.",
+    "readMin": 7,
+    "bylineExtra": "",
+    "heroAlt": "A robot agent and a server gripper hold a contract with a green seal as arrows from two identical request icons merge into a single result box.",
+    "toc": "<li><a href=\"#en-s1\">0. Map reads and writes</a></li><li><a href=\"#en-s2\">1. Define HTTP methods and status codes</a></li><li><a href=\"#en-s3\">2. Validate the data contract</a></li><li><a href=\"#en-s4\">3. Protect POST retries</a></li><li><a href=\"#en-s5\">4. Check failure scenarios locally</a></li><li><a href=\"#en-s6\">Final checklist</a></li><li><a href=\"#en-agent\">Apply with your agent</a></li><li><a href=\"#en-s8\">Sources and review date</a></li><li><a href=\"#en-s9\">Questions and answers</a></li>",
+    "body": "api-design-data-contracts-idempotency-ai-agents/page.en.body.html",
+    "cta": {
+     "title": "Is your design in order?",
+     "text": "Match your result against the final checklist before moving on to SD3.",
+     "href": "#en-s6",
+     "btn": "Open the checklist"
+    },
+    "cardCats": {
+     "system-design-basics-for-ai-builders": "System Design",
+     "limit-ai-agent-permissions-and-check-security": "Agents & Integrations"
+    }
+   },
+   "id": {
+    "cat": "System Design",
+    "title": "Desain API, Kontrak Data, dan Idempotency untuk Agent AI",
+    "desc": "Panduan desain REST API untuk aplikasi dan agent AI: kontrak data JSON Schema ketat, validasi server, kode status HTTP tepat, dan Idempotency-Key anti-ganda.",
+    "readMin": 8,
+    "bylineExtra": "",
+    "heroAlt": "Robot agen dan penjepit server memegang kontrak bersegel hijau, sementara panah dari dua ikon permintaan yang sama bergabung menuju satu kotak hasil.",
+    "toc": "<li><a href=\"#id-s1\">0. Petakan aksi baca dan aksi tulis di aplikasimu</a></li><li><a href=\"#id-s2\">1. Tetapkan semantik metode HTTP dan kode status yang jujur</a></li><li><a href=\"#id-s3\">2. Kunci kontrak data dengan JSON Schema dan validasi server</a></li><li><a href=\"#id-s4\">3. Lindungi aksi <code>POST</code> dengan header <code>Idempotency-Key</code></a></li><li><a href=\"#id-s5\">4. Uji tiga skenario kegagalan kontrak di laptop</a></li><li><a href=\"#id-s6\">Checklist akhir</a></li><li><a href=\"#id-agent\">Terapkan lewat agent-mu</a></li><li><a href=\"#id-s8\">Sumber dan tanggal tinjauan</a></li><li><a href=\"#id-s9\">Tanya jawab</a></li>",
+    "body": "api-design-data-contracts-idempotency-ai-agents/page.id.body.html",
+    "cta": {
+     "title": "Rancangannya sudah rapi?",
+     "text": "Cocokkan hasilmu dengan checklist akhir sebelum lanjut ke SD3.",
+     "href": "#id-s6",
+     "btn": "Buka checklist"
+    },
+    "cardCats": {
+     "system-design-basics-for-ai-builders": "System Design",
+     "limit-ai-agent-permissions-and-check-security": "Agent & Integrasi"
+    }
+   },
+   "faq": {
+    "en": [
+     {
+      "q": "What is an idempotency key and why does it matter when AI agents call APIs?",
+      "a": "An idempotency key is a client-generated unique identifier, such as a random UUID in the <code>Idempotency-Key</code> header, that lets a server recognize retried <code>POST</code> requests. When a network timeout occurs or an AI agent repeats a tool call, the server returns the original outcome instead of duplicating actions."
+     },
+     {
+      "q": "Why must a server still validate AI model outputs even when JSON Schema is enabled?",
+      "a": "Gemini API documentation notes that structured output mode enforces only a JSON Schema subset and ignores rules such as <code>minLength</code>, <code>maxLength</code>, or <code>uniqueItems</code> during token generation. Even syntactically valid JSON can carry wrong business values, so application code must validate every payload before triggering real actions."
+     },
+     {
+      "q": "When should an API return HTTP <code>400</code>, <code>422</code>, or <code>409</code> status codes?",
+      "a": "Under RFC 9110, return <code>400 Bad Request</code> when the request syntax is malformed, such as broken JSON. Return <code>422 Unprocessable Content</code> when JSON parses cleanly but fails semantic or schema validation. Return <code>409 Conflict</code> for state clashes, such as reusing an idempotency key with a different payload."
+     },
+     {
+      "q": "Do <code>GET</code> and <code>DELETE</code> requests also need an <code>Idempotency-Key</code> header?",
+      "a": "No. Both RFC 9110 and Stripe documentation explain that safe methods such as <code>GET</code>, along with <code>PUT</code> and <code>DELETE</code>, are already idempotent by HTTP definition. Reserve <code>Idempotency-Key</code> for <code>POST</code> endpoints or actions that create new records and trigger external side effects."
+     }
+    ],
+    "id": [
+     {
+      "q": "Apa itu idempotency key dan mengapa sangat penting saat agent AI memanggil API?",
+      "a": "Idempotency key adalah pengenal unik buatan klien, misalnya UUID acak pada header <code>Idempotency-Key</code>, yang disimpan server untuk mengenali pengiriman ulang permintaan <code>POST</code> yang sama. Saat jaringan putus atau agent AI mengulang pemanggilan tool, server mengembalikan hasil permintaan pertama sehingga pembayaran, email, atau tiket tidak dibuat dua kali."
+     },
+     {
+      "q": "Mengapa output model AI tetap harus divalidasi di server meski sudah memakai JSON Schema?",
+      "a": "Dokumentasi Gemini API mencatat bahwa mode structured output hanya menegakkan sebagian spesifikasi JSON Schema dan mengabaikan aturan seperti <code>minLength</code>, <code>maxLength</code>, atau <code>uniqueItems</code> saat generasi token. Selain itu, JSON yang valid secara sintaks tetap bisa berisi nilai bisnis yang salah, sehingga server wajib memvalidasi ulang sebelum menjalankan aksi."
+     },
+     {
+      "q": "Kapan sebaiknya mengembalikan kode status HTTP <code>400</code>, <code>422</code>, atau <code>409</code>?",
+      "a": "Menurut RFC 9110, gunakan <code>400 Bad Request</code> saat format permintaan rusak seperti JSON tidak bisa diurai. Gunakan <code>422 Unprocessable Content</code> saat sintaks JSON benar tetapi melanggar aturan isi atau validasi. Gunakan <code>409 Conflict</code> saat permintaan bentrok dengan status sumber daya, misalnya kunci idempotency dipakai ulang untuk payload berbeda."
+     },
+     {
+      "q": "Apakah permintaan <code>GET</code> dan <code>DELETE</code> juga perlu diberi header <code>Idempotency-Key</code>?",
+      "a": "Tidak perlu. RFC 9110 dan dokumentasi Stripe menjelaskan bahwa metode aman seperti <code>GET</code> serta metode <code>PUT</code> dan <code>DELETE</code> sudah bersifat idempoten menurut definisi HTTP. Fokuskan <code>Idempotency-Key</code> pada endpoint <code>POST</code> atau aksi yang membuat sumber daya baru dan memicu efek samping nyata di sistem luar."
+     }
+    ]
+   }
+  }
+ },
+ "preview": {
+  "date": "2026-12-09",
   "moreRead": [
-    "system-design-basics-for-ai-builders",
-    "limit-ai-agent-permissions-and-check-security"
+   {
+    "slug": "system-design-basics-for-ai-builders",
+    "flat": true
+   },
+   {
+    "slug": "limit-ai-agent-permissions-and-check-security",
+    "flat": true
+   }
   ],
   "editions": {
-    "root": {
-      "rootSerSfx": true,
-      "langScript": "v1",
-      "components": [
-        "meta-article",
-        "hero",
-        {
-          "post-layout": [
-            "toc",
-            {
-              "prose": [
-                "body",
-                "faq",
-                "pager"
-              ]
-            },
-            "aside"
-          ]
-        },
-        "related",
-        "checklist",
-        "pm"
-      ],
-      "dateModified": "2026-12-14",
-      "absHome": true,
-      "pmKey": "sd2-pm",
-      "styles": [
-        "@style-u866b24.html",
-        "@style-u458368.html",
-        "@style-dr-css-cb3f63.html",
-        "@style-fw-checklist-css.html",
-        "@style-sp-css.html"
-      ],
-      "head": {
-        "en": {
-          "title": "API Design, Data Contracts, and Idempotency Around AI Agents",
-          "desc": "Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key.",
-          "ogTitle": "API Design, Data Contracts, and Idempotency Around AI Agents",
-          "ogDesc": "Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key.",
-          "ogAlt": "A robot agent and a server gripper hold a contract with a green seal as arrows from two identical request icons merge into a single result box.",
-          "twTitle": "API Design, Data Contracts, and Idempotency Around AI Agents",
-          "twDesc": "Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key.",
-          "ld": {
-            "style": "inline",
-            "bp": [
-              "headline",
-              "alternativeHeadline",
-              "description",
-              "inLanguage",
-              "author",
-              "datePublished",
-              "dateModified"
-            ],
-            "crumb": false,
-            "cfgFaq": [
-              "@type",
-              "inLanguage",
-              "mainEntity"
-            ],
-            "desc": "Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key.",
-            "faqLang": "en",
-            "authorUrl": false
-          }
-        }
-      },
-      "en": {
-        "cat": "System Design",
-        "title": "API Design, Data Contracts, and Idempotency Around AI Agents",
-        "desc": "Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key.",
-        "readMin": 7,
-        "bylineExtra": "",
-        "heroAlt": "A robot agent and a server gripper hold a contract with a green seal as arrows from two identical request icons merge into a single result box.",
-        "toc": "<li><a href=\"#en-s1\">0. Map reads and writes</a></li><li><a href=\"#en-s2\">1. Define HTTP methods and status codes</a></li><li><a href=\"#en-s3\">2. Validate the data contract</a></li><li><a href=\"#en-s4\">3. Protect POST retries</a></li><li><a href=\"#en-s5\">4. Check failure scenarios locally</a></li><li><a href=\"#en-s6\">Final checklist</a></li><li><a href=\"#en-agent\">Apply with your agent</a></li><li><a href=\"#en-s8\">Sources and review date</a></li><li><a href=\"#en-s9\">Questions and answers</a></li>",
-        "body": "api-design-data-contracts-idempotency-ai-agents/root.en.body.html",
-        "cta": {
-          "title": "Is your design in order?",
-          "text": "Match your result against the final checklist before moving on to SD3.",
-          "href": "#en-s6",
-          "btn": "Open the checklist"
-        },
-        "cardCats": {
-          "system-design-basics-for-ai-builders": "System Design",
-          "limit-ai-agent-permissions-and-check-security": "Agents & Integrations"
-        },
-        "kicker": "System Design for AI Builders · #2",
-        "seriesAllText": "See the whole Series B (8 parts)&nbsp;→",
-        "sideLine": "Part 2 of 8."
-      },
-      "id": {
-        "cat": "System Design",
-        "title": "Desain API, Kontrak Data, dan Idempotency untuk Agent AI",
-        "desc": "Panduan desain REST API untuk aplikasi dan agent AI: kontrak data JSON Schema ketat, validasi server, kode status HTTP tepat, dan Idempotency-Key anti-ganda.",
-        "readMin": 8,
-        "bylineExtra": "",
-        "heroAlt": "Robot agen dan penjepit server memegang kontrak bersegel hijau, sementara panah dari dua ikon permintaan yang sama bergabung menuju satu kotak hasil.",
-        "toc": "<li><a href=\"#id-s1\">0. Petakan aksi baca dan aksi tulis di aplikasimu</a></li><li><a href=\"#id-s2\">1. Tetapkan semantik metode HTTP dan kode status yang jujur</a></li><li><a href=\"#id-s3\">2. Kunci kontrak data dengan JSON Schema dan validasi server</a></li><li><a href=\"#id-s4\">3. Lindungi aksi <code>POST</code> dengan header <code>Idempotency-Key</code></a></li><li><a href=\"#id-s5\">4. Uji tiga skenario kegagalan kontrak di laptop</a></li><li><a href=\"#id-s6\">Checklist akhir</a></li><li><a href=\"#id-agent\">Terapkan lewat agent-mu</a></li><li><a href=\"#id-s8\">Sumber dan tanggal tinjauan</a></li><li><a href=\"#id-s9\">Tanya jawab</a></li>",
-        "body": "api-design-data-contracts-idempotency-ai-agents/root.id.body.html",
-        "cta": {
-          "title": "Rancangannya sudah rapi?",
-          "text": "Cocokkan hasilmu dengan checklist akhir sebelum lanjut ke SD3.",
-          "href": "#id-s6",
-          "btn": "Buka checklist"
-        },
-        "cardCats": {
-          "system-design-basics-for-ai-builders": "System Design",
-          "limit-ai-agent-permissions-and-check-security": "Agent & Integrasi"
-        },
-        "kicker": "Seri System Design untuk AI Builder · #2",
-        "sideKick": "Seri",
-        "seriesAllText": "Lihat seluruh Serial B (8 bagian)&nbsp;→",
-        "sideLine": "Bagian 2 dari 8."
-      },
-      "faq": {
-        "en": [
-          {
-            "q": "What is an idempotency key and why does it matter when AI agents call APIs?",
-            "a": "An idempotency key is a client-generated unique identifier, such as a random UUID in the <code>Idempotency-Key</code> header, that lets a server recognize retried <code>POST</code> requests. When a network timeout occurs or an AI agent repeats a tool call, the server returns the original outcome instead of duplicating actions."
-          },
-          {
-            "q": "Why must a server still validate AI model outputs even when JSON Schema is enabled?",
-            "a": "Gemini API documentation notes that structured output mode enforces only a JSON Schema subset and ignores rules such as <code>minLength</code>, <code>maxLength</code>, or <code>uniqueItems</code> during token generation. Even syntactically valid JSON can carry wrong business values, so application code must validate every payload before triggering real actions."
-          },
-          {
-            "q": "When should an API return HTTP <code>400</code>, <code>422</code>, or <code>409</code> status codes?",
-            "a": "Under RFC 9110, return <code>400 Bad Request</code> when the request syntax is malformed, such as broken JSON. Return <code>422 Unprocessable Content</code> when JSON parses cleanly but fails semantic or schema validation. Return <code>409 Conflict</code> for state clashes, such as reusing an idempotency key with a different payload."
-          },
-          {
-            "q": "Do <code>GET</code> and <code>DELETE</code> requests also need an <code>Idempotency-Key</code> header?",
-            "a": "No. Both RFC 9110 and Stripe documentation explain that safe methods such as <code>GET</code>, along with <code>PUT</code> and <code>DELETE</code>, are already idempotent by HTTP definition. Reserve <code>Idempotency-Key</code> for <code>POST</code> endpoints or actions that create new records and trigger external side effects."
-          }
-        ],
-        "id": [
-          {
-            "q": "Apa itu idempotency key dan mengapa sangat penting saat agent AI memanggil API?",
-            "a": "Idempotency key adalah pengenal unik buatan klien, misalnya UUID acak pada header <code>Idempotency-Key</code>, yang disimpan server untuk mengenali pengiriman ulang permintaan <code>POST</code> yang sama. Saat jaringan putus atau agent AI mengulang pemanggilan tool, server mengembalikan hasil permintaan pertama sehingga pembayaran, email, atau tiket tidak dibuat dua kali."
-          },
-          {
-            "q": "Mengapa output model AI tetap harus divalidasi di server meski sudah memakai JSON Schema?",
-            "a": "Dokumentasi Gemini API mencatat bahwa mode structured output hanya menegakkan sebagian spesifikasi JSON Schema dan mengabaikan aturan seperti <code>minLength</code>, <code>maxLength</code>, atau <code>uniqueItems</code> saat generasi token. Selain itu, JSON yang valid secara sintaks tetap bisa berisi nilai bisnis yang salah, sehingga server wajib memvalidasi ulang sebelum menjalankan aksi."
-          },
-          {
-            "q": "Kapan sebaiknya mengembalikan kode status HTTP <code>400</code>, <code>422</code>, atau <code>409</code>?",
-            "a": "Menurut RFC 9110, gunakan <code>400 Bad Request</code> saat format permintaan rusak seperti JSON tidak bisa diurai. Gunakan <code>422 Unprocessable Content</code> saat sintaks JSON benar tetapi melanggar aturan isi atau validasi. Gunakan <code>409 Conflict</code> saat permintaan bentrok dengan status sumber daya, misalnya kunci idempotency dipakai ulang untuk payload berbeda."
-          },
-          {
-            "q": "Apakah permintaan <code>GET</code> dan <code>DELETE</code> juga perlu diberi header <code>Idempotency-Key</code>?",
-            "a": "Tidak perlu. RFC 9110 dan dokumentasi Stripe menjelaskan bahwa metode aman seperti <code>GET</code> serta metode <code>PUT</code> dan <code>DELETE</code> sudah bersifat idempoten menurut definisi HTTP. Fokuskan <code>Idempotency-Key</code> pada endpoint <code>POST</code> atau aksi yang membuat sumber daya baru dan memicu efek samping nyata di sistem luar."
-          }
+   "root": {
+    "rootSerSfx": null,
+    "components": [
+     "preview",
+     "meta-article",
+     "hero",
+     {
+      "post-layout": [
+       "toc",
+       {
+        "prose": [
+         "body",
+         "faq",
+         "pager"
         ]
-      }
+       },
+       "aside"
+      ]
+     },
+     "related",
+     "checklist",
+     "pm"
+    ],
+    "dateModified": "2026-12-09",
+    "styles": [
+     "@style-u866b24.html",
+     "@style-u458368.html",
+     "@series-style-pv.html",
+     "@style-dr-css-cb3f63.html",
+     "@style-fw-checklist-css.html",
+     "@style-sp-css.html"
+    ],
+    "en": {
+     "body": "api-design-data-contracts-idempotency-ai-agents/pv/root.en.body.html",
+     "cardCats": null,
+     "cardImgs": {
+      "system-design-basics-for-ai-builders": "2026-12-09-sd1-hero-b-v2"
+     }
     },
-    "page": {
-      "sideEd": true,
-      "langScript": "v1",
-      "components": [
-        "meta-article",
-        "hero",
-        {
-          "post-layout": [
-            "toc",
-            {
-              "prose": [
-                "body",
-                "faq",
-                "pager"
-              ]
-            },
-            "aside"
-          ]
-        },
-        "related",
-        "checklist",
-        "pm",
-        "sec"
-      ],
-      "pagerEdLang": true,
-      "cardSfx": true,
-      "dateModified": "2026-12-14",
-      "absHome": true,
-      "pmKey": "sd2-pm",
-      "styles": [
-        "@style-u866b24.html",
-        "@style-u458368.html",
-        "@style-dr-css-cb3f63.html",
-        "@style-fw-checklist-css.html",
-        "@style-sp-css.html",
-        "@style-fx-ideas.html"
-      ],
-      "head": {
-        "en": {
-          "title": "API Design, Data Contracts, and Idempotency Around AI Agents",
-          "desc": "Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key.",
-          "ogTitle": "API Design, Data Contracts, and Idempotency Around AI Agents",
-          "ogDesc": "Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key.",
-          "ogAlt": "A robot agent and a server gripper hold a contract with a green seal as arrows from two identical request icons merge into a single result box.",
-          "twTitle": "API Design, Data Contracts, and Idempotency Around AI Agents",
-          "twDesc": "Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key.",
-          "ld": {
-            "style": "inline",
-            "image": "2026-12-09-sd2-hero-a-v2.png",
-            "bp": [
-              "headline",
-              "alternativeHeadline",
-              "description",
-              "inLanguage",
-              "author",
-              "datePublished",
-              "dateModified",
-              "url",
-              "mainEntityOfPage",
-              "image"
-            ],
-            "crumb": "itemPage",
-            "cfgFaq": [
-              "@type",
-              "inLanguage",
-              "mainEntity"
-            ],
-            "desc": "Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key.",
-            "faqLang": "en",
-            "authorUrl": true
-          }
-        },
-        "id": {
-          "title": "Desain API, Kontrak Data, dan Idempotency untuk Agent AI",
-          "desc": "Panduan desain REST API untuk aplikasi dan agent AI: kontrak data JSON Schema ketat, validasi server, kode status HTTP tepat, dan Idempotency-Key anti-ganda.",
-          "ogTitle": "Desain API, Kontrak Data, dan Idempotency untuk Agent AI",
-          "ogDesc": "Panduan desain REST API untuk aplikasi dan agent AI: kontrak data JSON Schema ketat, validasi server, kode status HTTP tepat, dan Idempotency-Key anti-ganda.",
-          "ogAlt": "Robot agen dan penjepit server memegang kontrak bersegel hijau, sementara panah dari dua ikon permintaan yang sama bergabung menuju satu kotak hasil.",
-          "twTitle": "Desain API, Kontrak Data, dan Idempotency untuk Agent AI",
-          "twDesc": "Panduan desain REST API untuk aplikasi dan agent AI: kontrak data JSON Schema ketat, validasi server, kode status HTTP tepat, dan Idempotency-Key anti-ganda.",
-          "ld": {
-            "style": "inline",
-            "image": "2026-12-09-sd2-hero-a-v2.png",
-            "bp": [
-              "headline",
-              "alternativeHeadline",
-              "description",
-              "inLanguage",
-              "author",
-              "datePublished",
-              "dateModified",
-              "url",
-              "mainEntityOfPage",
-              "image"
-            ],
-            "crumb": "itemPage",
-            "cfgFaq": [
-              "@type",
-              "inLanguage",
-              "mainEntity"
-            ],
-            "desc": "Panduan desain REST API untuk aplikasi dan agent AI: kontrak data JSON Schema ketat, validasi server, kode status HTTP tepat, dan Idempotency-Key anti-ganda.",
-            "faqLang": "id",
-            "authorUrl": true
-          }
-        }
-      },
-      "en": {
-        "cat": "System Design",
-        "title": "API Design, Data Contracts, and Idempotency Around AI Agents",
-        "desc": "Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key.",
-        "readMin": 7,
-        "bylineExtra": "",
-        "heroAlt": "A robot agent and a server gripper hold a contract with a green seal as arrows from two identical request icons merge into a single result box.",
-        "toc": "<li><a href=\"#en-s1\">0. Map reads and writes</a></li><li><a href=\"#en-s2\">1. Define HTTP methods and status codes</a></li><li><a href=\"#en-s3\">2. Validate the data contract</a></li><li><a href=\"#en-s4\">3. Protect POST retries</a></li><li><a href=\"#en-s5\">4. Check failure scenarios locally</a></li><li><a href=\"#en-s6\">Final checklist</a></li><li><a href=\"#en-agent\">Apply with your agent</a></li><li><a href=\"#en-s8\">Sources and review date</a></li><li><a href=\"#en-s9\">Questions and answers</a></li>",
-        "body": "api-design-data-contracts-idempotency-ai-agents/page.en.body.html",
-        "cta": {
-          "title": "Is your design in order?",
-          "text": "Match your result against the final checklist before moving on to SD3.",
-          "href": "#en-s6",
-          "btn": "Open the checklist"
-        },
-        "cardCats": {
-          "system-design-basics-for-ai-builders": "System Design",
-          "limit-ai-agent-permissions-and-check-security": "Agents & Integrations"
-        }
-      },
-      "id": {
-        "cat": "System Design",
-        "title": "Desain API, Kontrak Data, dan Idempotency untuk Agent AI",
-        "desc": "Panduan desain REST API untuk aplikasi dan agent AI: kontrak data JSON Schema ketat, validasi server, kode status HTTP tepat, dan Idempotency-Key anti-ganda.",
-        "readMin": 8,
-        "bylineExtra": "",
-        "heroAlt": "Robot agen dan penjepit server memegang kontrak bersegel hijau, sementara panah dari dua ikon permintaan yang sama bergabung menuju satu kotak hasil.",
-        "toc": "<li><a href=\"#id-s1\">0. Petakan aksi baca dan aksi tulis di aplikasimu</a></li><li><a href=\"#id-s2\">1. Tetapkan semantik metode HTTP dan kode status yang jujur</a></li><li><a href=\"#id-s3\">2. Kunci kontrak data dengan JSON Schema dan validasi server</a></li><li><a href=\"#id-s4\">3. Lindungi aksi <code>POST</code> dengan header <code>Idempotency-Key</code></a></li><li><a href=\"#id-s5\">4. Uji tiga skenario kegagalan kontrak di laptop</a></li><li><a href=\"#id-s6\">Checklist akhir</a></li><li><a href=\"#id-agent\">Terapkan lewat agent-mu</a></li><li><a href=\"#id-s8\">Sumber dan tanggal tinjauan</a></li><li><a href=\"#id-s9\">Tanya jawab</a></li>",
-        "body": "api-design-data-contracts-idempotency-ai-agents/page.id.body.html",
-        "cta": {
-          "title": "Rancangannya sudah rapi?",
-          "text": "Cocokkan hasilmu dengan checklist akhir sebelum lanjut ke SD3.",
-          "href": "#id-s6",
-          "btn": "Buka checklist"
-        },
-        "cardCats": {
-          "system-design-basics-for-ai-builders": "System Design",
-          "limit-ai-agent-permissions-and-check-security": "Agent & Integrasi"
-        }
-      },
-      "faq": {
-        "en": [
-          {
-            "q": "What is an idempotency key and why does it matter when AI agents call APIs?",
-            "a": "An idempotency key is a client-generated unique identifier, such as a random UUID in the <code>Idempotency-Key</code> header, that lets a server recognize retried <code>POST</code> requests. When a network timeout occurs or an AI agent repeats a tool call, the server returns the original outcome instead of duplicating actions."
-          },
-          {
-            "q": "Why must a server still validate AI model outputs even when JSON Schema is enabled?",
-            "a": "Gemini API documentation notes that structured output mode enforces only a JSON Schema subset and ignores rules such as <code>minLength</code>, <code>maxLength</code>, or <code>uniqueItems</code> during token generation. Even syntactically valid JSON can carry wrong business values, so application code must validate every payload before triggering real actions."
-          },
-          {
-            "q": "When should an API return HTTP <code>400</code>, <code>422</code>, or <code>409</code> status codes?",
-            "a": "Under RFC 9110, return <code>400 Bad Request</code> when the request syntax is malformed, such as broken JSON. Return <code>422 Unprocessable Content</code> when JSON parses cleanly but fails semantic or schema validation. Return <code>409 Conflict</code> for state clashes, such as reusing an idempotency key with a different payload."
-          },
-          {
-            "q": "Do <code>GET</code> and <code>DELETE</code> requests also need an <code>Idempotency-Key</code> header?",
-            "a": "No. Both RFC 9110 and Stripe documentation explain that safe methods such as <code>GET</code>, along with <code>PUT</code> and <code>DELETE</code>, are already idempotent by HTTP definition. Reserve <code>Idempotency-Key</code> for <code>POST</code> endpoints or actions that create new records and trigger external side effects."
-          }
-        ],
-        "id": [
-          {
-            "q": "Apa itu idempotency key dan mengapa sangat penting saat agent AI memanggil API?",
-            "a": "Idempotency key adalah pengenal unik buatan klien, misalnya UUID acak pada header <code>Idempotency-Key</code>, yang disimpan server untuk mengenali pengiriman ulang permintaan <code>POST</code> yang sama. Saat jaringan putus atau agent AI mengulang pemanggilan tool, server mengembalikan hasil permintaan pertama sehingga pembayaran, email, atau tiket tidak dibuat dua kali."
-          },
-          {
-            "q": "Mengapa output model AI tetap harus divalidasi di server meski sudah memakai JSON Schema?",
-            "a": "Dokumentasi Gemini API mencatat bahwa mode structured output hanya menegakkan sebagian spesifikasi JSON Schema dan mengabaikan aturan seperti <code>minLength</code>, <code>maxLength</code>, atau <code>uniqueItems</code> saat generasi token. Selain itu, JSON yang valid secara sintaks tetap bisa berisi nilai bisnis yang salah, sehingga server wajib memvalidasi ulang sebelum menjalankan aksi."
-          },
-          {
-            "q": "Kapan sebaiknya mengembalikan kode status HTTP <code>400</code>, <code>422</code>, atau <code>409</code>?",
-            "a": "Menurut RFC 9110, gunakan <code>400 Bad Request</code> saat format permintaan rusak seperti JSON tidak bisa diurai. Gunakan <code>422 Unprocessable Content</code> saat sintaks JSON benar tetapi melanggar aturan isi atau validasi. Gunakan <code>409 Conflict</code> saat permintaan bentrok dengan status sumber daya, misalnya kunci idempotency dipakai ulang untuk payload berbeda."
-          },
-          {
-            "q": "Apakah permintaan <code>GET</code> dan <code>DELETE</code> juga perlu diberi header <code>Idempotency-Key</code>?",
-            "a": "Tidak perlu. RFC 9110 dan dokumentasi Stripe menjelaskan bahwa metode aman seperti <code>GET</code> serta metode <code>PUT</code> dan <code>DELETE</code> sudah bersifat idempoten menurut definisi HTTP. Fokuskan <code>Idempotency-Key</code> pada endpoint <code>POST</code> atau aksi yang membuat sumber daya baru dan memicu efek samping nyata di sistem luar."
-          }
-        ]
-      }
+    "id": {
+     "body": "api-design-data-contracts-idempotency-ai-agents/pv/root.id.body.html",
+     "cardCats": null,
+     "cardImgs": {
+      "system-design-basics-for-ai-builders": "2026-12-09-sd1-hero-b-v2"
+     }
+    },
+    "pv": {
+     "noCanon": true
     }
-  }
+   },
+   "page": {
+    "sideEd": null,
+    "components": [
+     "preview",
+     "meta-article",
+     "hero",
+     {
+      "post-layout": [
+       "toc",
+       {
+        "prose": [
+         "body",
+         "faq",
+         "pager"
+        ]
+       },
+       "aside"
+      ]
+     },
+     "related",
+     "checklist",
+     "pm",
+     "sec"
+    ],
+    "pagerEdLang": null,
+    "dateModified": "2026-12-09",
+    "styles": [
+     "@style-u866b24.html",
+     "@style-u458368.html",
+     "@series-style-pv.html",
+     "@style-dr-css-cb3f63.html",
+     "@style-fw-checklist-css.html",
+     "@style-sp-css.html",
+     "@series-style-fx.html"
+    ],
+    "en": {
+     "body": "api-design-data-contracts-idempotency-ai-agents/pv/page.en.body.html",
+     "cardCats": null,
+     "kicker": "Series B · System Design for AI Builders · SD2 <span class=\"badge-draft\">Draft · Preview</span>",
+     "cardImgs": {
+      "system-design-basics-for-ai-builders": "2026-12-09-sd1-hero-b-v2"
+     }
+    },
+    "id": {
+     "body": "api-design-data-contracts-idempotency-ai-agents/pv/page.id.body.html",
+     "cardCats": null,
+     "kicker": "Serial B · System Design untuk AI Builder · SD2 <span class=\"badge-draft\">Draf · Pratinjau</span>",
+     "cardImgs": {
+      "system-design-basics-for-ai-builders": "2026-12-09-sd1-hero-b-v2"
+     }
+    },
+    "pv": {
+     "noCanon": true
+    },
+    "idBody": {
+     "en": "api-design-data-contracts-idempotency-ai-agents/pv/page.en.id-ed.body.html",
+     "id": "api-design-data-contracts-idempotency-ai-agents/pv/page.id.id-ed.body.html"
+    },
+    "metaBlk": true
+   }
+  },
+  "heroFmt": "png"
+ }
 }

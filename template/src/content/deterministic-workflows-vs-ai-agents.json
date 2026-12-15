@@ -1,0 +1,147 @@
+{
+ "slug": "deterministic-workflows-vs-ai-agents",
+ "kind": "stub",
+ "status": "draft",
+ "langs": {
+  "en": {
+   "title": "Deterministic Workflows vs AI Agents: When You Actually Need an Agent and How to Stop Token-Burning Loops",
+   "desc": "Choose a fixed workflow or an agent for the task. Set step, cost, and tool limits, then inspect completed actions before retrying.",
+   "mid": "1b8ef8",
+   "comment": "Draf pratinjau 2026-12-13. Alamat canonical memakai pola root; slug final menunggu redaksi. Halaman ini noindex.",
+   "dateModified": "2026-12-13",
+   "series": "Low-Cost, Controlled AI Apps & Agents",
+   "crumb": [
+    "Home",
+    "Blog",
+    "Deterministic Workflows vs AI Agents: When You Actually Need an Agent and How to Stop Token-Burning Loops"
+   ],
+   "faqLd": [
+    {
+     "q": "How do workflows and AI agents differ?",
+     "a": "A workflow coordinates models and tools through application-defined paths. An agent lets the model select steps and tools according to findings during execution. Choose according to task uncertainty rather than product names. When the sequence is already clear, a workflow is often an easier starting design to inspect and constrain."
+    },
+    {
+     "q": "What is a reasonable step limit?",
+     "a": "No single number fits every task. Start with a small allowance appropriate to representative tasks, then record success and stopping reasons. Increase it only when inspection shows that additional steps are useful. Also check what one turn means in your chosen SDK before comparing settings with those in another framework."
+    },
+    {
+     "q": "Does max_budget_usd guarantee spending stays below the limit?",
+     "a": "No. In the Claude Agent SDK, max_budget_usd is a client-side cost estimate and can be exceeded. Leave headroom, monitor usage, and add appropriate application rules. Also constrain steps and tool capabilities, because a cost setting alone does not restrict actions that have already taken place before execution is stopped."
+    },
+    {
+     "q": "When should I avoid using an agent?",
+     "a": "Start without an agent when the task sequence is clear, each result is easy to inspect, and rules can determine the next step. A model can still handle one operation such as classification. Consider an agent only when choosing steps during execution provides a benefit you can check on representative tasks."
+    }
+   ],
+   "banner": "<div class=\"pv-banner is-draft\" role=\"note\"><span lang=\"id\">DRAF · Pratinjau, belum tayang</span><span aria-hidden=\"true\"> · </span><span lang=\"en\">DRAFT · Preview, not live</span></div>\n",
+   "crumbSeries": "Low-Cost, Controlled AI Apps &amp; Agents",
+   "kicker": "Series I · Low-Cost, Controlled AI Apps &amp; Agents · I3",
+   "badge": "Draft · Preview",
+   "h1": "Deterministic Workflows vs AI Agents: When You Actually Need an Agent and How to Stop Token-Burning Loops",
+   "lead": "Choose a fixed workflow or an agent for the task. Set step, cost, and tool limits, then inspect completed actions before retrying.",
+   "dt": "2026-12-13",
+   "dateText": "Draft Dec 13, 2026",
+   "read": "4 min read",
+   "heroSrc": "../../proposal-img/aplikasi3-hero.webp?v=1",
+   "heroAlt": "A cream podium with a straight line of green blocks on the left, a gold balance scale in the middle, and a small robot at a branching path on the right.",
+   "tocTitle": "On this page",
+   "toc": "<li><a href=\"#en-s1\">Choose control to match the problem</a></li><li><a href=\"#en-s2\">Set three limits</a></li><li><a href=\"#en-s3\">Stop with an explicit status</a></li><li><a href=\"#en-s4\">How to check</a></li><li><a href=\"#en-faq\">Frequently asked questions</a></li><li><a href=\"#en-s5\">GEO summary</a></li><li><a href=\"#en-s6\">Related articles</a></li><li><a href=\"#en-s7\">Sources</a></li>",
+   "faq": [
+    {
+     "q": "How do workflows and AI agents differ?",
+     "a": "A workflow coordinates models and tools through application-defined paths. An agent lets the model select steps and tools according to findings during execution. Choose according to task uncertainty rather than product names. When the sequence is already clear, a workflow is often an easier starting design to inspect and constrain."
+    },
+    {
+     "q": "What is a reasonable step limit?",
+     "a": "No single number fits every task. Start with a small allowance appropriate to representative tasks, then record success and stopping reasons. Increase it only when inspection shows that additional steps are useful. Also check what one turn means in your chosen SDK before comparing settings with those in another framework."
+    },
+    {
+     "q": "Does max_budget_usd guarantee spending stays below the limit?",
+     "a": "No. In the Claude Agent SDK, max_budget_usd is a client-side cost estimate and can be exceeded. Leave headroom, monitor usage, and add appropriate application rules. Also constrain steps and tool capabilities, because a cost setting alone does not restrict actions that have already taken place before execution is stopped."
+    },
+    {
+     "q": "When should I avoid using an agent?",
+     "a": "Start without an agent when the task sequence is clear, each result is easy to inspect, and rules can determine the next step. A model can still handle one operation such as classification. Consider an agent only when choosing steps during execution provides a benefit you can check on representative tasks."
+    }
+   ],
+   "body": "en.body.html",
+   "pager": "<nav class=\"series-pager\" aria-label=\"Series I navigation\"><a class=\"sp-prev\" href=\"../../low-cost-rag-on-a-small-vps/en/\" rel=\"prev\"><span class=\"sp-dir\">← Previous · I2</span><span class=\"sp-title\">Low-Cost RAG on a Small VPS</span></a><a class=\"sp-next\" href=\"../../practical-mcp-with-least-privilege/en/\" rel=\"next\"><span class=\"sp-dir\">Next · I4 →</span><span class=\"sp-title\">Practical MCP with Least Privilege</span></a></nav><p class=\"sp-meta\">Series I · Part 3 of 5 · <a href=\"../../series-low-cost-controlled-ai-apps-and-agents/en/\">See the whole series&nbsp;→</a></p>",
+   "cta": "<p class=\"kicker\">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and FAQ on this page.</p><a class=\"btn btn-lime btn-block\" href=\"#en-faq\">Open the FAQ</a>",
+   "sideLine": "Series I, part 3 of 5.",
+   "sideKick": "Series",
+   "seriesSlug": "series-low-cost-controlled-ai-apps-and-agents",
+   "moreSeries": "See the whole series",
+   "moreAll": "See all articles"
+  },
+  "id": {
+   "title": "Workflow Deterministik vs AI Agent: Kapan Agen Benar-Benar Dibutuhkan dan Cara Mencegah Loop Boros Token",
+   "desc": "Pilih workflow tetap atau agen sesuai tugas. Pasang batas langkah, biaya, dan alat, lalu periksa tindakan yang sudah terjadi sebelum mengulang.",
+   "mid": "1b8ef8",
+   "comment": "Draf pratinjau 2026-12-13. Alamat canonical memakai pola root; slug final menunggu redaksi. Halaman ini noindex.",
+   "dateModified": "2026-12-13",
+   "series": "Aplikasi & Agen AI Hemat dan Terkendali",
+   "crumb": [
+    "Beranda",
+    "Blog",
+    "Workflow Deterministik vs AI Agent: Kapan Agen Benar-Benar Dibutuhkan dan Cara Mencegah Loop Boros Token"
+   ],
+   "faqLd": [
+    {
+     "q": "Apa beda workflow dan agen AI?",
+     "a": "Workflow mengatur model dan alat melalui jalur yang ditentukan oleh aplikasi. Agen memberi model peran memilih langkah serta alat berdasarkan temuan selama bekerja. Pilih sesuai ketidakpastian tugas, bukan nama produk. Jika urutan sudah jelas, workflow sering menjadi rancangan awal yang lebih mudah diperiksa dan diberi batas."
+    },
+    {
+     "q": "Berapa batas langkah yang wajar?",
+     "a": "Tidak ada satu angka yang cocok untuk semua pekerjaan. Mulailah dari batas kecil yang sesuai contoh tugas, lalu catat keberhasilan dan alasan berhenti. Tambah jatah hanya ketika hasil pemeriksaan menunjukkan langkah tambahan memang berguna. Periksa juga makna satu turn pada SDK yang dipakai sebelum membandingkan pengaturan."
+    },
+    {
+     "q": "Apakah max_budget_usd menjamin biaya tidak terlampaui?",
+     "a": "Tidak. Pada Claude Agent SDK, max_budget_usd merupakan estimasi biaya sisi klien dan bisa terlampaui. Gunakan ruang cadangan, pantau penggunaan, dan pasang aturan aplikasi yang sesuai. Periksa juga batas langkah serta kemampuan alat, karena pembatas biaya saja tidak membatasi tindakan yang sudah dilakukan sebelum proses dihentikan."
+    },
+    {
+     "q": "Kapan sebaiknya tidak memakai agen?",
+     "a": "Mulailah tanpa agen ketika urutan tugas sudah jelas, hasil tiap langkah mudah diperiksa, dan pilihan berikutnya dapat ditentukan dengan aturan. Model masih bisa dipakai untuk satu langkah seperti klasifikasi. Pertimbangkan agen hanya jika kebutuhan memilih langkah saat bekerja memberi manfaat yang dapat diperiksa melalui contoh tugas nyata."
+    }
+   ],
+   "banner": "<div class=\"pv-banner is-draft\" role=\"note\"><span lang=\"id\">DRAF · Pratinjau, belum tayang</span><span aria-hidden=\"true\"> · </span><span lang=\"en\">DRAFT · Preview, not live</span></div>\n",
+   "crumbSeries": "Aplikasi &amp; Agen AI Hemat dan Terkendali",
+   "kicker": "Serial I · Aplikasi &amp; Agen AI Hemat dan Terkendali · I3",
+   "badge": "Draf · Pratinjau",
+   "h1": "Workflow Deterministik vs AI Agent: Kapan Agen Benar-Benar Dibutuhkan dan Cara Mencegah Loop Boros Token",
+   "lead": "Pilih workflow tetap atau agen sesuai tugas. Pasang batas langkah, biaya, dan alat, lalu periksa tindakan yang sudah terjadi sebelum mengulang.",
+   "dt": "2026-12-13",
+   "dateText": "Draf 13 Des 2026",
+   "read": "4 menit baca",
+   "heroSrc": "../../proposal-img/aplikasi3-hero.webp?v=1",
+   "heroAlt": "Podium krem dengan jalur blok hijau yang lurus di kiri, timbangan emas di tengah, dan robot kecil di jalur bercabang di kanan.",
+   "tocTitle": "Di halaman ini",
+   "toc": "<li><a href=\"#id-s1\">Pilih kendali sesuai masalah</a></li><li><a href=\"#id-s2\">Pasang tiga batas</a></li><li><a href=\"#id-s3\">Hentikan loop dengan status yang jelas</a></li><li><a href=\"#id-s4\">Cara memeriksa</a></li><li><a href=\"#id-faq\">Tanya jawab</a></li><li><a href=\"#id-s5\">Ringkasan GEO</a></li><li><a href=\"#id-s6\">Artikel terkait</a></li><li><a href=\"#id-s7\">Daftar sumber</a></li>",
+   "faq": [
+    {
+     "q": "Apa beda workflow dan agen AI?",
+     "a": "Workflow mengatur model dan alat melalui jalur yang ditentukan oleh aplikasi. Agen memberi model peran memilih langkah serta alat berdasarkan temuan selama bekerja. Pilih sesuai ketidakpastian tugas, bukan nama produk. Jika urutan sudah jelas, workflow sering menjadi rancangan awal yang lebih mudah diperiksa dan diberi batas."
+    },
+    {
+     "q": "Berapa batas langkah yang wajar?",
+     "a": "Tidak ada satu angka yang cocok untuk semua pekerjaan. Mulailah dari batas kecil yang sesuai contoh tugas, lalu catat keberhasilan dan alasan berhenti. Tambah jatah hanya ketika hasil pemeriksaan menunjukkan langkah tambahan memang berguna. Periksa juga makna satu turn pada SDK yang dipakai sebelum membandingkan pengaturan."
+    },
+    {
+     "q": "Apakah max_budget_usd menjamin biaya tidak terlampaui?",
+     "a": "Tidak. Pada Claude Agent SDK, max_budget_usd merupakan estimasi biaya sisi klien dan bisa terlampaui. Gunakan ruang cadangan, pantau penggunaan, dan pasang aturan aplikasi yang sesuai. Periksa juga batas langkah serta kemampuan alat, karena pembatas biaya saja tidak membatasi tindakan yang sudah dilakukan sebelum proses dihentikan."
+    },
+    {
+     "q": "Kapan sebaiknya tidak memakai agen?",
+     "a": "Mulailah tanpa agen ketika urutan tugas sudah jelas, hasil tiap langkah mudah diperiksa, dan pilihan berikutnya dapat ditentukan dengan aturan. Model masih bisa dipakai untuk satu langkah seperti klasifikasi. Pertimbangkan agen hanya jika kebutuhan memilih langkah saat bekerja memberi manfaat yang dapat diperiksa melalui contoh tugas nyata."
+    }
+   ],
+   "body": "id.body.html",
+   "pager": "<nav class=\"series-pager\" aria-label=\"Navigasi Serial I\"><a class=\"sp-prev\" href=\"../../low-cost-rag-on-a-small-vps/id/\" rel=\"prev\"><span class=\"sp-dir\">← Sebelumnya · I2</span><span class=\"sp-title\">RAG Hemat di VPS Kecil</span></a><a class=\"sp-next\" href=\"../../practical-mcp-with-least-privilege/id/\" rel=\"next\"><span class=\"sp-dir\">Berikutnya · I4 →</span><span class=\"sp-title\">MCP Praktis dengan Izin Minimal</span></a></nav><p class=\"sp-meta\">Serial I · Bagian 3 dari 5 · <a href=\"../../series-low-cost-controlled-ai-apps-and-agents/id/\">Lihat seluruh serial&nbsp;→</a></p>",
+   "cta": "<p class=\"kicker\">// Ringkas</p><h3>Mau versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class=\"btn btn-lime btn-block\" href=\"#id-faq\">Buka tanya jawab</a>",
+   "sideLine": "Serial I, bagian 3 dari 5.",
+   "sideKick": "Serial",
+   "seriesSlug": "series-low-cost-controlled-ai-apps-and-agents",
+   "moreSeries": "Lihat seluruh serial",
+   "moreAll": "Lihat semua artikel"
+  }
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "slug": "from-prompt-engineering-to-context-engineering",
+ "kind": "stub",
+ "status": "draft",
+ "langs": {
+  "en": {
+   "title": "From Prompt Engineering to Context Engineering: Managing Memory, Tokens, and Prompt Caching for Accurate, Low-Cost AI",
+   "desc": "Manage the instructions, history, and documents a model sees. Learn how application memory and prompt caching help organize context and recurring input costs.",
+   "mid": "1b8ef8",
+   "comment": "Draf pratinjau 2026-12-13. Alamat canonical memakai pola root; slug final menunggu redaksi. Halaman ini noindex.",
+   "dateModified": "2026-12-13",
+   "series": "Practical AI & ML Foundations",
+   "crumb": [
+    "Home",
+    "Blog",
+    "From Prompt Engineering to Context Engineering: Managing Memory, Tokens, and Prompt Caching for Accurate, Low-Cost AI"
+   ],
+   "faqLd": [
+    {
+     "q": "How do prompt engineering and context engineering differ?",
+     "a": "Prompt engineering focuses on writing instructions. Context engineering also manages the history, documents, notes, and tool results that accompany those instructions. Start by deciding what information the model needs to answer the current question, then check that your selection still includes important conditions and decisions from the original material."
+    },
+    {
+     "q": "What are tokens and the context window?",
+     "a": "Tokens are units of text processed by a model, rather than units that always correspond to individual words. The context window limits the material available in an interaction. When designing an application, select information for relevance and check the chosen model's rules, since capacities and accounting can differ."
+    },
+    {
+     "q": "What is prompt caching, and is it automatic?",
+     "a": "Prompt caching reuses an identical beginning of a prompt across later requests. Activation, minimum length, retention, and pricing depend on the provider and model. Do not assume every API behaves the same way. Follow the provider's documentation and inspect usage statistics to confirm that cache reads actually occurred."
+    },
+    {
+     "q": "Why can long conversations produce unfocused answers?",
+     "a": "Anthropic's engineering essay discusses growing context as a burden on a model's ability to use information. That does not mean every long conversation necessarily gets worse. Check for stale, contradictory, or irrelevant details, then compare answers after summarizing the history and selecting the material again for the current task."
+    },
+    {
+     "q": "How can I tell whether caching worked?",
+     "a": "Use the API's usage statistics rather than estimating from response speed. On Anthropic, inspect cache_read_input_tokens in usage. For other providers, follow their documentation. Compare requests with a stable prefix that meets caching requirements, then separate cache reads, cache writes, and ordinary input when calculating the resulting usage costs."
+    }
+   ],
+   "banner": "<div class=\"pv-banner is-draft\" role=\"note\"><span lang=\"id\">DRAF · Pratinjau, belum tayang</span><span aria-hidden=\"true\"> · </span><span lang=\"en\">DRAFT · Preview, not live</span></div>\n",
+   "crumbSeries": "Practical AI &amp; ML Foundations",
+   "kicker": "Series H · Practical AI &amp; ML Foundations · H3",
+   "badge": "Draft · Preview",
+   "h1": "From Prompt Engineering to Context Engineering: Managing Memory, Tokens, and Prompt Caching for Accurate, Low-Cost AI",
+   "lead": "Manage the instructions, history, and documents a model sees. Learn how application memory and prompt caching help organize context and recurring input costs.",
+   "dt": "2026-12-13",
+   "dateText": "Draft Dec 13, 2026",
+   "read": "4 min read",
+   "heroSrc": "../../proposal-img/fondasi3-1.webp?v=1",
+   "heroAlt": "Three context cards connect to a blue glass speech bubble.",
+   "heroSize": "960x540",
+   "tocTitle": "On this page",
+   "toc": "<li><a href=\"#en-s1\">The prompt is one part of the context</a></li><li><a href=\"#en-s2\">Practical steps for application memory</a></li><li><a href=\"#en-s3\">Prompt caching: reuse a shared prefix</a></li><li><a href=\"#en-s4\">How to check</a></li><li><a href=\"#en-faq\">Frequently asked questions</a></li><li><a href=\"#en-s5\">GEO summary</a></li><li><a href=\"#en-s6\">Related articles</a></li><li><a href=\"#en-s7\">Sources</a></li>",
+   "faq": [
+    {
+     "q": "How do prompt engineering and context engineering differ?",
+     "a": "Prompt engineering focuses on writing instructions. Context engineering also manages the history, documents, notes, and tool results that accompany those instructions. Start by deciding what information the model needs to answer the current question, then check that your selection still includes important conditions and decisions from the original material."
+    },
+    {
+     "q": "What are tokens and the context window?",
+     "a": "Tokens are units of text processed by a model, rather than units that always correspond to individual words. The context window limits the material available in an interaction. When designing an application, select information for relevance and check the chosen model's rules, since capacities and accounting can differ."
+    },
+    {
+     "q": "What is prompt caching, and is it automatic?",
+     "a": "Prompt caching reuses an identical beginning of a prompt across later requests. Activation, minimum length, retention, and pricing depend on the provider and model. Do not assume every API behaves the same way. Follow the provider's documentation and inspect usage statistics to confirm that cache reads actually occurred."
+    },
+    {
+     "q": "Why can long conversations produce unfocused answers?",
+     "a": "Anthropic's engineering essay discusses growing context as a burden on a model's ability to use information. That does not mean every long conversation necessarily gets worse. Check for stale, contradictory, or irrelevant details, then compare answers after summarizing the history and selecting the material again for the current task."
+    },
+    {
+     "q": "How can I tell whether caching worked?",
+     "a": "Use the API's usage statistics rather than estimating from response speed. On Anthropic, inspect cache_read_input_tokens in usage. For other providers, follow their documentation. Compare requests with a stable prefix that meets caching requirements, then separate cache reads, cache writes, and ordinary input when calculating the resulting usage costs."
+    }
+   ],
+   "body": "en.body.html",
+   "pager": "<nav class=\"series-pager\" aria-label=\"Series H navigation\"><a class=\"sp-prev\" href=\"../../your-first-ml-project-without-a-gpu/en/\" rel=\"prev\"><span class=\"sp-dir\">← Previous · H2</span><span class=\"sp-title\">Your First ML Project Without a GPU</span></a><a class=\"sp-next\" href=\"../../structured-output-and-simple-evals/en/\" rel=\"next\"><span class=\"sp-dir\">Next · H4 →</span><span class=\"sp-title\">Structured Output and Simple Evals</span></a></nav><p class=\"sp-meta\">Series H · Part 3 of 4 · <a href=\"../../series-practical-ai-ml-foundations/en/\">See the whole series&nbsp;→</a></p>",
+   "cta": "<p class=\"kicker\">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and FAQ on this page.</p><a class=\"btn btn-lime btn-block\" href=\"#en-faq\">Open the FAQ</a>",
+   "sideLine": "Series H, part 3 of 4.",
+   "sideKick": "Series",
+   "seriesSlug": "series-practical-ai-ml-foundations",
+   "moreSeries": "See the whole series",
+   "moreAll": "See all articles"
+  },
+  "id": {
+   "title": "Prompt Engineering ke Context Engineering: Cara Mengatur Memori, Token, dan Prompt Caching agar AI Lebih Akurat dan Hemat",
+   "desc": "Atur instruksi, riwayat, dan dokumen yang dilihat model. Pelajari konteks, memori aplikasi, serta prompt caching untuk mengelola biaya input berulang.",
+   "mid": "1b8ef8",
+   "comment": "Draf pratinjau 2026-12-13. Alamat canonical memakai pola root; slug final menunggu redaksi. Halaman ini noindex.",
+   "dateModified": "2026-12-13",
+   "series": "Fondasi AI & ML Praktis",
+   "crumb": [
+    "Beranda",
+    "Blog",
+    "Prompt Engineering ke Context Engineering: Cara Mengatur Memori, Token, dan Prompt Caching agar AI Lebih Akurat dan Hemat"
+   ],
+   "faqLd": [
+    {
+     "q": "Apa bedanya prompt engineering dan context engineering?",
+     "a": "Prompt engineering berfokus pada cara menulis instruksi. Context engineering juga mengatur riwayat, dokumen, catatan, dan hasil alat yang menyertai instruksi tersebut. Mulailah dengan menentukan informasi yang benar-benar dibutuhkan untuk menjawab pertanyaan sekarang, lalu periksa apakah bahan yang dipilih masih memuat syarat dan keputusan penting."
+    },
+    {
+     "q": "Apa itu token dan jendela konteks?",
+     "a": "Token adalah unit teks yang diproses model, bukan ukuran yang selalu sama dengan satu kata. Jendela konteks membatasi bahan yang dapat dimasukkan dalam suatu interaksi. Saat merancang aplikasi, pilih informasi berdasarkan relevansi dan periksa aturan model yang digunakan, karena kapasitas serta cara penghitungan dapat berbeda."
+    },
+    {
+     "q": "Apa itu prompt caching dan apakah otomatis?",
+     "a": "Prompt caching menggunakan kembali bagian awal prompt yang sama pada permintaan berikutnya. Cara mengaktifkan, batas minimum, retensi, dan tarifnya bergantung penyedia serta model. Jangan menganggap semua API memiliki perilaku yang sama. Ikuti dokumentasi penyedia, lalu periksa statistik pemakaian untuk memastikan pembacaan cache benar-benar terjadi."
+    },
+    {
+     "q": "Mengapa percakapan panjang bisa membuat jawaban melantur?",
+     "a": "Dalam esai teknik Anthropic, konteks yang bertambah dibahas sebagai beban bagi kemampuan model memanfaatkan informasi. Itu bukan aturan bahwa setiap percakapan panjang pasti memburuk. Periksa apakah konteks memuat detail usang, saling bertentangan, atau tidak relevan, lalu bandingkan jawaban setelah bahan diringkas dan dipilih ulang."
+    },
+    {
+     "q": "Bagaimana tahu cache terpakai?",
+     "a": "Gunakan statistik pemakaian yang disediakan API, bukan perkiraan berdasarkan kecepatan jawaban. Pada Anthropic, periksa cache_read_input_tokens dalam usage. Untuk penyedia lain, ikuti dokumentasinya. Bandingkan permintaan dengan awalan tetap yang memenuhi syarat cache, lalu pisahkan token baca, tulis, dan input biasa saat menghitung biaya pemakaian."
+    }
+   ],
+   "banner": "<div class=\"pv-banner is-draft\" role=\"note\"><span lang=\"id\">DRAF · Pratinjau, belum tayang</span><span aria-hidden=\"true\"> · </span><span lang=\"en\">DRAFT · Preview, not live</span></div>\n",
+   "crumbSeries": "Fondasi AI &amp; ML Praktis",
+   "kicker": "Serial H · Fondasi AI &amp; ML Praktis · H3",
+   "badge": "Draf · Pratinjau",
+   "h1": "Prompt Engineering ke Context Engineering: Cara Mengatur Memori, Token, dan Prompt Caching agar AI Lebih Akurat dan Hemat",
+   "lead": "Atur instruksi, riwayat, dan dokumen yang dilihat model. Pelajari konteks, memori aplikasi, serta prompt caching untuk mengelola biaya input berulang.",
+   "dt": "2026-12-13",
+   "dateText": "Draf 13 Des 2026",
+   "read": "4 menit baca",
+   "heroSrc": "../../proposal-img/fondasi3-1.webp?v=1",
+   "heroAlt": "Tiga kartu konteks terhubung ke gelembung percakapan kaca biru.",
+   "heroSize": "960x540",
+   "tocTitle": "Di halaman ini",
+   "toc": "<li><a href=\"#id-s1\">Prompt adalah satu bagian dari konteks</a></li><li><a href=\"#id-s2\">Langkah praktis mengatur memori</a></li><li><a href=\"#id-s3\">Prompt caching: gunakan kembali awalan yang sama</a></li><li><a href=\"#id-s4\">Cara memeriksa</a></li><li><a href=\"#id-faq\">Tanya jawab</a></li><li><a href=\"#id-s5\">Ringkasan GEO</a></li><li><a href=\"#id-s6\">Artikel terkait</a></li><li><a href=\"#id-s7\">Daftar sumber</a></li>",
+   "faq": [
+    {
+     "q": "Apa bedanya prompt engineering dan context engineering?",
+     "a": "Prompt engineering berfokus pada cara menulis instruksi. Context engineering juga mengatur riwayat, dokumen, catatan, dan hasil alat yang menyertai instruksi tersebut. Mulailah dengan menentukan informasi yang benar-benar dibutuhkan untuk menjawab pertanyaan sekarang, lalu periksa apakah bahan yang dipilih masih memuat syarat dan keputusan penting."
+    },
+    {
+     "q": "Apa itu token dan jendela konteks?",
+     "a": "Token adalah unit teks yang diproses model, bukan ukuran yang selalu sama dengan satu kata. Jendela konteks membatasi bahan yang dapat dimasukkan dalam suatu interaksi. Saat merancang aplikasi, pilih informasi berdasarkan relevansi dan periksa aturan model yang digunakan, karena kapasitas serta cara penghitungan dapat berbeda."
+    },
+    {
+     "q": "Apa itu prompt caching dan apakah otomatis?",
+     "a": "Prompt caching menggunakan kembali bagian awal prompt yang sama pada permintaan berikutnya. Cara mengaktifkan, batas minimum, retensi, dan tarifnya bergantung penyedia serta model. Jangan menganggap semua API memiliki perilaku yang sama. Ikuti dokumentasi penyedia, lalu periksa statistik pemakaian untuk memastikan pembacaan cache benar-benar terjadi."
+    },
+    {
+     "q": "Mengapa percakapan panjang bisa membuat jawaban melantur?",
+     "a": "Dalam esai teknik Anthropic, konteks yang bertambah dibahas sebagai beban bagi kemampuan model memanfaatkan informasi. Itu bukan aturan bahwa setiap percakapan panjang pasti memburuk. Periksa apakah konteks memuat detail usang, saling bertentangan, atau tidak relevan, lalu bandingkan jawaban setelah bahan diringkas dan dipilih ulang."
+    },
+    {
+     "q": "Bagaimana tahu cache terpakai?",
+     "a": "Gunakan statistik pemakaian yang disediakan API, bukan perkiraan berdasarkan kecepatan jawaban. Pada Anthropic, periksa cache_read_input_tokens dalam usage. Untuk penyedia lain, ikuti dokumentasinya. Bandingkan permintaan dengan awalan tetap yang memenuhi syarat cache, lalu pisahkan token baca, tulis, dan input biasa saat menghitung biaya pemakaian."
+    }
+   ],
+   "body": "id.body.html",
+   "pager": "<nav class=\"series-pager\" aria-label=\"Navigasi Serial H\"><a class=\"sp-prev\" href=\"../../your-first-ml-project-without-a-gpu/id/\" rel=\"prev\"><span class=\"sp-dir\">← Sebelumnya · H2</span><span class=\"sp-title\">Proyek ML Pertama Tanpa GPU Mahal</span></a><a class=\"sp-next\" href=\"../../structured-output-and-simple-evals/id/\" rel=\"next\"><span class=\"sp-dir\">Berikutnya · H4 →</span><span class=\"sp-title\">Structured Output dan Evaluasi Sederhana</span></a></nav><p class=\"sp-meta\">Serial H · Bagian 3 dari 4 · <a href=\"../../series-practical-ai-ml-foundations/id/\">Lihat seluruh serial&nbsp;→</a></p>",
+   "cta": "<p class=\"kicker\">// Ringkas</p><h3>Mau versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class=\"btn btn-lime btn-block\" href=\"#id-faq\">Buka tanya jawab</a>",
+   "sideLine": "Serial H, bagian 3 dari 4.",
+   "sideKick": "Serial",
+   "seriesSlug": "series-practical-ai-ml-foundations",
+   "moreSeries": "Lihat seluruh serial",
+   "moreAll": "Lihat semua artikel"
+  }
+ }
+}

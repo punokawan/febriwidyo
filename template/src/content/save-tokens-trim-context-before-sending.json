@@ -1,0 +1,584 @@
+{
+ "slug": "save-tokens-trim-context-before-sending",
+ "kind": "article",
+ "status": "draft",
+ "date": "2026-12-30",
+ "ogAlt": "Illustration of trimming long chat history and raw logs into a compact prompt context before sending to an AI model.",
+ "moreRead": [],
+ "editions": {
+  "root": {
+   "langScript": "v1",
+   "components": [
+    "preview",
+    "meta-article",
+    "hero",
+    {
+     "post-layout": [
+      "toc",
+      {
+       "prose": [
+        "body",
+        "faq",
+        "pager"
+       ]
+      },
+      "aside"
+     ]
+    },
+    "related",
+    "checklist",
+    "pm"
+   ],
+   "dateModified": "2026-12-30",
+   "styles": [
+    "@style-u866b24.html",
+    "@style-u458368.html",
+    "@series-style-pv.html",
+    "@style-dr-css-cb3f63.html",
+    "@style-fw-checklist-css.html",
+    "@style-sp-css.html",
+    "@style-u64bad5.html"
+   ],
+   "head": {
+    "en": {
+     "title": "Save Tokens: Trim Your Context Before Sending",
+     "desc": "Save AI tokens before sending a prompt: start fresh threads, trim history and logs, cap output tokens, and count tokens for free with Claude and Gemini.",
+     "ogTitle": "Save Tokens: Trim Your Context Before Sending",
+     "ogDesc": "Save AI tokens before sending a prompt: start fresh threads, trim history and logs, cap output tokens, and count tokens for free with Claude and Gemini.",
+     "ogAlt": "Illustration of trimming long chat history and raw logs into a compact prompt context before sending to an AI model.",
+     "twTitle": "Save Tokens: Trim Your Context Before Sending",
+     "twDesc": "Save AI tokens before sending a prompt: start fresh threads, trim history and logs, cap output tokens, and count tokens for free with Claude and Gemini.",
+     "ld": {
+      "raw": {
+       "@context": "https://schema.org",
+       "@graph": [
+        {
+         "@type": "BlogPosting",
+         "headline": "Save Tokens: Trim Your Context Before Sending",
+         "alternativeHeadline": "Hemat Token: Rapikan Konteks Sebelum Kirim Prompt",
+         "description": "Save AI tokens before sending a prompt: start fresh threads, trim history and logs, cap output tokens, and count tokens for free with Claude and Gemini.",
+         "inLanguage": "en",
+         "author": {
+          "@type": "Person",
+          "name": "Febrianto Widyoutomo"
+         },
+         "datePublished": "2026-12-30",
+         "dateModified": "2026-12-30"
+        },
+        {
+         "@type": "FAQPage",
+         "inLanguage": "en",
+         "mainEntity": [
+          {
+           "@type": "Question",
+           "name": "Why does staying in one long chat thread make token usage grow so quickly?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "According to Anthropic's Context Windows documentation, every previous user message and assistant reply accumulates inside the context window and becomes part of the input on the next turn. The longer a thread runs, the more old tokens you resend every single time. Starting a fresh thread per topic stops that snowball."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "Does passing previous_response_id in the OpenAI Responses API avoid paying for older turns?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. OpenAI's official Conversation State documentation checked on Dec 10, 2026 states that all previous input tokens across the response chain are still billed as input tokens in the API. While previous_response_id simplifies state management, you still need fresh threads, summaries, or compaction to cut repeated input volume."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "Can you estimate a prompt's token count before sending an expensive API call?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Anthropic's POST /v1/messages/count_tokens endpoint is free to use and runs on rate limits separate from message generation. Google Gemini also offers a countTokens REST endpoint per model so you can measure input size first and trim oversized logs or files before running generation."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "When is context trimming enough versus adding prompt caching?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Trimming context helps on every single request because it strips stale history, redundant logs, and unrelated files right away. Prompt caching adds extra savings only when your workflow repeatedly sends the same large static prefix within a short window, such as fixed system instructions, tool schemas, or reference manuals."
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "rawFaqLang": "en",
+      "cfgFaq": [
+       "@type",
+       "inLanguage",
+       "mainEntity"
+      ]
+     }
+    }
+   },
+   "en": {
+    "cfgDesc": "Save AI tokens before sending a prompt: start fresh threads, trim history and logs, cap output tokens, and count tokens for free with Claude and Gemini.",
+    "cfgTitle": "Save Tokens: Trim Your Context Before Sending",
+    "cat": "Cost & Efficiency",
+    "title": "Save Tokens: Trim Your Context Before Sending",
+    "desc": "Save AI tokens before sending a prompt: start fresh threads, trim history and logs, cap output tokens, and count tokens for free with Claude and Gemini.",
+    "readMin": 5,
+    "heroAlt": "Illustration of trimming long chat history and raw logs into a compact prompt context before sending to an AI model.",
+    "toc": "<li><a href=\"#en-s1\">4 steps to trim context before sending a prompt</a></li><li><a href=\"#en-s2\">How to verify your token savings</a></li><li><a href=\"#en-s3\">Notes that affect your decision</a></li><li><a href=\"#en-s4\">Sources and attribution</a></li><li><a href=\"#en-faq\">Frequently asked questions</a></li>",
+    "kicker": "Tips · T8 <span class=\"badge-draft\">Draft · Preview</span>",
+    "dateText": "Planned Dec 30, 2026",
+    "heroFigure": "<img src=\"./t8-1.webp\" width=\"1664\" height=\"936\" alt=\"Illustration of trimming long chat history and raw logs into a compact prompt context before sending to an AI model.\" fetchpriority=\"high\" />",
+    "cta": {
+     "kick": "Summary",
+     "title": "Want the short version?",
+     "text": "Read the quick summary and FAQ on this page.",
+     "href": "#en-faq",
+     "btn": "Open the FAQ"
+    },
+    "relatedRaw": "<article class=\"card\"><a class=\"card-media\" href=\"../safe-api-key-habits-store-limit-rotate-leaked/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../safe-api-key-habits-store-limit-rotate-leaked/t10-1.webp\" width=\"1672\" height=\"941\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Security & Infrastructure</span><span class=\"badge-draft\">Draft · Preview</span></div><h3><a href=\"../safe-api-key-habits-store-limit-rotate-leaked/\">Safe API Key Habits: Store, Limit, Rotate If Leaked</a></h3><p><a class=\"more\" href=\"../safe-api-key-habits-store-limit-rotate-leaked/\">Read article →</a></p></div></article><article class=\"card\"><a class=\"card-media\" href=\"../your-first-ai-assistant-free-or-paid/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../your-first-ai-assistant-free-or-paid/d2-1.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Learning AI</span><span class=\"badge-draft\">Draft · Preview</span></div><h3><a href=\"../your-first-ai-assistant-free-or-paid/\">Your First AI Assistant: Free or Paid?</a></h3><p><a class=\"more\" href=\"../your-first-ai-assistant-free-or-paid/\">Read article →</a></p></div></article>",
+    "pagerAria": "Hacks, Tips and Tricks navigation",
+    "spMeta": "Hacks, Tips and Tricks · Part 3 of 14 · ",
+    "sideKick": "Series",
+    "sideTitle": "Hacks, Tips and Tricks",
+    "sideLine": "Part 3 of 14.",
+    "body": "save-tokens-trim-context-before-sending/root.en.body.html",
+    "tail": {
+     "soon": true,
+     "dir": "Next · T13 · Coming soon",
+     "title": "Set API Spending Caps and Usage Alerts"
+    },
+    "nextSoon": true
+   },
+   "id": {
+    "cfgDesc": "Cara hemat token AI sebelum kirim prompt: mulai thread baru, pangkas riwayat dan log, batasi output, dan hitung token gratis lewat API Claude atau Gemini.",
+    "cfgTitle": "Hemat Token: Rapikan Konteks Sebelum Kirim Prompt",
+    "cat": "Biaya & Efisiensi",
+    "title": "Hemat Token: Rapikan Konteks Sebelum Kirim Prompt",
+    "desc": "Cara hemat token AI sebelum kirim prompt: mulai thread baru, pangkas riwayat dan log, batasi output, dan hitung token gratis lewat API Claude atau Gemini.",
+    "readMin": 4,
+    "heroAlt": "Ilustrasi memangkas riwayat chat dan log panjang menjadi konteks ringkas sebelum dikirim ke model AI.",
+    "toc": "<li><a href=\"#id-s1\">4 langkah merapikan konteks sebelum kirim prompt</a></li><li><a href=\"#id-s2\">Cara memeriksa hasil penghematan</a></li><li><a href=\"#id-s3\">Catatan yang mengubah keputusan</a></li><li><a href=\"#id-s4\">Sumber dan atribusi</a></li><li><a href=\"#id-faq\">Tanya jawab</a></li>",
+    "kicker": "Tips · T8 <span class=\"badge-draft\">Draf · Pratinjau</span>",
+    "dateText": "Perkiraan terbit 30 Des 2026",
+    "heroFigure": "<img src=\"./t8-1.webp\" width=\"1664\" height=\"936\" alt=\"Ilustrasi memangkas riwayat chat dan log panjang menjadi konteks ringkas sebelum dikirim ke model AI.\" fetchpriority=\"high\" />",
+    "cta": {
+     "kick": "Ringkasan",
+     "title": "Ingin versi singkat?",
+     "text": "Baca ringkasan cepat dan tanya jawab di halaman ini.",
+     "href": "#id-faq",
+     "btn": "Buka tanya jawab"
+    },
+    "relatedRaw": "<article class=\"card\"><a class=\"card-media\" href=\"../safe-api-key-habits-store-limit-rotate-leaked/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../safe-api-key-habits-store-limit-rotate-leaked/t10-1.webp\" width=\"1672\" height=\"941\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Keamanan & Infrastruktur</span><span class=\"badge-draft\">Draf · Pratinjau</span></div><h3><a href=\"../safe-api-key-habits-store-limit-rotate-leaked/\">Kebiasaan Aman API Key: Simpan, Batasi, Ganti Saat Bocor</a></h3><p><a class=\"more\" href=\"../safe-api-key-habits-store-limit-rotate-leaked/\">Baca artikel →</a></p></div></article><article class=\"card\"><a class=\"card-media\" href=\"../your-first-ai-assistant-free-or-paid/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../your-first-ai-assistant-free-or-paid/d2-1.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Belajar AI</span><span class=\"badge-draft\">Draf · Pratinjau</span></div><h3><a href=\"../your-first-ai-assistant-free-or-paid/\">Asisten AI Pertama: Pilih Gratis atau Berbayar?</a></h3><p><a class=\"more\" href=\"../your-first-ai-assistant-free-or-paid/\">Baca artikel →</a></p></div></article>",
+    "pagerAria": "Navigasi Hacks, Tips and Tricks",
+    "spMeta": "Hacks, Tips and Tricks · Bagian 3 dari 14 · ",
+    "sideKick": "Seri",
+    "sideTitle": "Hacks, Tips and Tricks",
+    "sideLine": "Bagian 3 dari 14.",
+    "body": "save-tokens-trim-context-before-sending/root.id.body.html",
+    "tail": {
+     "soon": true,
+     "dir": "Berikutnya · T13 · Segera hadir",
+     "title": "Atur Batas Biaya dan Alarm Penggunaan API"
+    },
+    "nextSoon": true
+   },
+   "faq": {
+    "en": [
+     {
+      "q": "Why does staying in one long chat thread make token usage grow so quickly?",
+      "a": "According to Anthropic's Context Windows documentation, every previous user message and assistant reply accumulates inside the context window and becomes part of the input on the next turn. The longer a thread runs, the more old tokens you resend every single time. Starting a fresh thread per topic stops that snowball."
+     },
+     {
+      "q": "Does passing <code>previous_response_id</code> in the OpenAI Responses API avoid paying for older turns?",
+      "a": "No. OpenAI's official Conversation State documentation checked on Dec 10, 2026 states that all previous input tokens across the response chain are still billed as input tokens in the API. While <code>previous_response_id</code> simplifies state management, you still need fresh threads, summaries, or compaction to cut repeated input volume."
+     },
+     {
+      "q": "Can you estimate a prompt's token count before sending an expensive API call?",
+      "a": "Yes. Anthropic's <code>POST /v1/messages/count_tokens</code> endpoint is free to use and runs on rate limits separate from message generation. Google Gemini also offers a <code>countTokens</code> REST endpoint per model so you can measure input size first and trim oversized logs or files before running generation."
+     },
+     {
+      "q": "When is context trimming enough versus adding prompt caching?",
+      "a": "Trimming context helps on every single request because it strips stale history, redundant logs, and unrelated files right away. Prompt caching adds extra savings only when your workflow repeatedly sends the same large static prefix within a short window, such as fixed system instructions, tool schemas, or reference manuals."
+     }
+    ],
+    "id": [
+     {
+      "q": "Mengapa memakai satu thread panjang terus-menerus membuat konsumsi token cepat membengkak?",
+      "a": "Menurut dokumentasi Context Windows Anthropic, setiap pesan pengguna dan balasan model pada giliran sebelumnya ikut dikirim ulang sebagai bagian dari input pada giliran berikutnya. Semakin panjang percakapan, semakin besar beban token input yang dibayar berulang kali. Membuka thread baru saat berganti topik langsung memutus akumulasi riwayat lama."
+     },
+     {
+      "q": "Apakah memakai <code>previous_response_id</code> di OpenAI Responses API menghemat biaya token riwayat lama?",
+      "a": "Tidak otomatis menghemat biaya input. Dokumentasi resmi Conversation State OpenAI per 10 Des 2026 menegaskan bahwa seluruh token input dari respons sebelumnya di dalam rantai tetap ditagih sebagai token input pada API. Fitur itu menyederhanakan pengelolaan state, sehingga kamu tetap perlu meringkas atau memakai compaction untuk memangkas beban konteks."
+     },
+     {
+      "q": "Apakah ada cara menghitung jumlah token secara gratis sebelum mengirim prompt ke API?",
+      "a": "Ya. Anthropic menyediakan endpoint <code>POST /v1/messages/count_tokens</code> yang gratis digunakan dan memiliki batas rate limit terpisah dari pembuatan pesan. Google Gemini juga menyediakan endpoint <code>countTokens</code> per model untuk mengecek jumlah token input sebelum permintaan utama dikirim, sehingga kamu bisa menyaring berkas yang terlalu besar terlebih dahulu."
+     },
+     {
+      "q": "Kapan cukup merapikan konteks dan kapan perlu menambah prompt caching?",
+      "a": "Merapikan konteks selalu berguna sejak permintaan pertama karena kamu langsung membuang riwayat basi, log berulang, dan berkas tidak relevan. Prompt caching baru optimal ketika aplikasi kamu mengirim prefiks statis yang panjang dan identik secara berulang kali dalam jeda waktu singkat, seperti instruksi sistem besar atau dokumen referensi tetap."
+     }
+    ]
+   },
+   "pv": {
+    "noCanon": true
+   },
+   "langs": [
+    "en",
+    "id"
+   ],
+   "pmKey": "t8-pm",
+   "absHome": true,
+   "serLinkUp": true
+  },
+  "page": {
+   "langScript": "v1",
+   "components": [
+    "preview",
+    "meta-article",
+    "hero",
+    {
+     "post-layout": [
+      "toc",
+      {
+       "prose": [
+        "body",
+        "faq",
+        "pager"
+       ]
+      },
+      "aside"
+     ]
+    },
+    "related",
+    "checklist",
+    "pm",
+    "sec"
+   ],
+   "dateModified": "2026-12-30",
+   "styles": [
+    "@style-u866b24.html",
+    "@style-u458368.html",
+    "@series-style-pv.html",
+    "@style-dr-css-cb3f63.html",
+    "@style-fw-checklist-css.html",
+    "@style-sp-css.html",
+    "@style-u64bad5.html",
+    "@series-style-fx.html"
+   ],
+   "head": {
+    "en": {
+     "title": "Save Tokens: Trim Your Context Before Sending",
+     "desc": "Save AI tokens before sending a prompt: start fresh threads, trim history and logs, cap output tokens, and count tokens for free with Claude and Gemini.",
+     "ogTitle": "Save Tokens: Trim Your Context Before Sending",
+     "ogDesc": "Save AI tokens before sending a prompt: start fresh threads, trim history and logs, cap output tokens, and count tokens for free with Claude and Gemini.",
+     "ogAlt": "Illustration of trimming long chat history and raw logs into a compact prompt context before sending to an AI model.",
+     "twTitle": "Save Tokens: Trim Your Context Before Sending",
+     "twDesc": "Save AI tokens before sending a prompt: start fresh threads, trim history and logs, cap output tokens, and count tokens for free with Claude and Gemini.",
+     "ld": {
+      "raw": {
+       "@context": "https://schema.org",
+       "@graph": [
+        {
+         "@type": "BlogPosting",
+         "headline": "Save Tokens: Trim Your Context Before Sending",
+         "alternativeHeadline": "Hemat Token: Rapikan Konteks Sebelum Kirim Prompt",
+         "description": "Save AI tokens before sending a prompt: start fresh threads, trim history and logs, cap output tokens, and count tokens for free with Claude and Gemini.",
+         "inLanguage": "en",
+         "author": {
+          "@type": "Person",
+          "name": "Febrianto Widyoutomo",
+          "url": "https://punokawan.github.io/febriwidyo/"
+         },
+         "datePublished": "2026-12-30",
+         "dateModified": "2026-12-30",
+         "url": "https://punokawan.github.io/febriwidyo/blog/save-tokens-trim-context-before-sending/en/",
+         "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/save-tokens-trim-context-before-sending/en/"
+        },
+        {
+         "@type": "FAQPage",
+         "inLanguage": "en",
+         "mainEntity": [
+          {
+           "@type": "Question",
+           "name": "Why does staying in one long chat thread make token usage grow so quickly?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "According to Anthropic's Context Windows documentation, every previous user message and assistant reply accumulates inside the context window and becomes part of the input on the next turn. The longer a thread runs, the more old tokens you resend every single time. Starting a fresh thread per topic stops that snowball."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "Does passing previous_response_id in the OpenAI Responses API avoid paying for older turns?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. OpenAI's official Conversation State documentation checked on Dec 10, 2026 states that all previous input tokens across the response chain are still billed as input tokens in the API. While previous_response_id simplifies state management, you still need fresh threads, summaries, or compaction to cut repeated input volume."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "Can you estimate a prompt's token count before sending an expensive API call?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Anthropic's POST /v1/messages/count_tokens endpoint is free to use and runs on rate limits separate from message generation. Google Gemini also offers a countTokens REST endpoint per model so you can measure input size first and trim oversized logs or files before running generation."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "When is context trimming enough versus adding prompt caching?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Trimming context helps on every single request because it strips stale history, redundant logs, and unrelated files right away. Prompt caching adds extra savings only when your workflow repeatedly sends the same large static prefix within a short window, such as fixed system instructions, tool schemas, or reference manuals."
+           }
+          }
+         ]
+        },
+        {
+         "@type": "BreadcrumbList",
+         "itemListElement": [
+          {
+           "@type": "ListItem",
+           "position": 1,
+           "name": "Home",
+           "item": "https://punokawan.github.io/febriwidyo/"
+          },
+          {
+           "@type": "ListItem",
+           "position": 2,
+           "name": "Blog",
+           "item": "https://punokawan.github.io/febriwidyo/blog/"
+          },
+          {
+           "@type": "ListItem",
+           "position": 3,
+           "name": "Save Tokens: Trim Your Context Before Sending",
+           "item": "https://punokawan.github.io/febriwidyo/blog/save-tokens-trim-context-before-sending/en/"
+          }
+         ]
+        }
+       ]
+      },
+      "rawFaqLang": "en",
+      "cfgFaq": [
+       "@type",
+       "inLanguage",
+       "mainEntity"
+      ]
+     }
+    },
+    "id": {
+     "title": "Hemat Token: Rapikan Konteks Sebelum Kirim Prompt",
+     "desc": "Cara hemat token AI sebelum kirim prompt: mulai thread baru, pangkas riwayat dan log, batasi output, dan hitung token gratis lewat API Claude atau Gemini.",
+     "ogTitle": "Hemat Token: Rapikan Konteks Sebelum Kirim Prompt",
+     "ogDesc": "Cara hemat token AI sebelum kirim prompt: mulai thread baru, pangkas riwayat dan log, batasi output, dan hitung token gratis lewat API Claude atau Gemini.",
+     "ogAlt": "Ilustrasi memangkas riwayat chat dan log panjang menjadi konteks ringkas sebelum dikirim ke model AI.",
+     "twTitle": "Hemat Token: Rapikan Konteks Sebelum Kirim Prompt",
+     "twDesc": "Cara hemat token AI sebelum kirim prompt: mulai thread baru, pangkas riwayat dan log, batasi output, dan hitung token gratis lewat API Claude atau Gemini.",
+     "ld": {
+      "raw": {
+       "@context": "https://schema.org",
+       "@graph": [
+        {
+         "@type": "BlogPosting",
+         "headline": "Hemat Token: Rapikan Konteks Sebelum Kirim Prompt",
+         "alternativeHeadline": "Save Tokens: Trim Your Context Before Sending",
+         "description": "Cara hemat token AI sebelum kirim prompt: mulai thread baru, pangkas riwayat dan log, batasi output, dan hitung token gratis lewat API Claude atau Gemini.",
+         "inLanguage": "id",
+         "author": {
+          "@type": "Person",
+          "name": "Febrianto Widyoutomo",
+          "url": "https://punokawan.github.io/febriwidyo/"
+         },
+         "datePublished": "2026-12-30",
+         "dateModified": "2026-12-30",
+         "url": "https://punokawan.github.io/febriwidyo/blog/save-tokens-trim-context-before-sending/id/",
+         "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/save-tokens-trim-context-before-sending/id/"
+        },
+        {
+         "@type": "FAQPage",
+         "inLanguage": "id",
+         "mainEntity": [
+          {
+           "@type": "Question",
+           "name": "Mengapa memakai satu thread panjang terus-menerus membuat konsumsi token cepat membengkak?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Menurut dokumentasi Context Windows Anthropic, setiap pesan pengguna dan balasan model pada giliran sebelumnya ikut dikirim ulang sebagai bagian dari input pada giliran berikutnya. Semakin panjang percakapan, semakin besar beban token input yang dibayar berulang kali. Membuka thread baru saat berganti topik langsung memutus akumulasi riwayat lama."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "Apakah memakai previous_response_id di OpenAI Responses API menghemat biaya token riwayat lama?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tidak otomatis menghemat biaya input. Dokumentasi resmi Conversation State OpenAI per 10 Des 2026 menegaskan bahwa seluruh token input dari respons sebelumnya di dalam rantai tetap ditagih sebagai token input pada API. Fitur itu menyederhanakan pengelolaan state, sehingga kamu tetap perlu meringkas atau memakai compaction untuk memangkas beban konteks."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "Apakah ada cara menghitung jumlah token secara gratis sebelum mengirim prompt ke API?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ya. Anthropic menyediakan endpoint POST /v1/messages/count_tokens yang gratis digunakan dan memiliki batas rate limit terpisah dari pembuatan pesan. Google Gemini juga menyediakan endpoint countTokens per model untuk mengecek jumlah token input sebelum permintaan utama dikirim, sehingga kamu bisa menyaring berkas yang terlalu besar terlebih dahulu."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "Kapan cukup merapikan konteks dan kapan perlu menambah prompt caching?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Merapikan konteks selalu berguna sejak permintaan pertama karena kamu langsung membuang riwayat basi, log berulang, dan berkas tidak relevan. Prompt caching baru optimal ketika aplikasi kamu mengirim prefiks statis yang panjang dan identik secara berulang kali dalam jeda waktu singkat, seperti instruksi sistem besar atau dokumen referensi tetap."
+           }
+          }
+         ]
+        },
+        {
+         "@type": "BreadcrumbList",
+         "itemListElement": [
+          {
+           "@type": "ListItem",
+           "position": 1,
+           "name": "Beranda",
+           "item": "https://punokawan.github.io/febriwidyo/"
+          },
+          {
+           "@type": "ListItem",
+           "position": 2,
+           "name": "Blog",
+           "item": "https://punokawan.github.io/febriwidyo/blog/"
+          },
+          {
+           "@type": "ListItem",
+           "position": 3,
+           "name": "Hemat Token: Rapikan Konteks Sebelum Kirim Prompt",
+           "item": "https://punokawan.github.io/febriwidyo/blog/save-tokens-trim-context-before-sending/id/"
+          }
+         ]
+        }
+       ]
+      },
+      "rawFaqLang": "id",
+      "cfgFaq": [
+       "@type",
+       "inLanguage",
+       "mainEntity"
+      ]
+     }
+    }
+   },
+   "en": {
+    "cfgDesc": "Save AI tokens before sending a prompt: start fresh threads, trim history and logs, cap output tokens, and count tokens for free with Claude and Gemini.",
+    "cfgTitle": "Save Tokens: Trim Your Context Before Sending",
+    "cat": "Cost & Efficiency",
+    "title": "Save Tokens: Trim Your Context Before Sending",
+    "desc": "Save AI tokens before sending a prompt: start fresh threads, trim history and logs, cap output tokens, and count tokens for free with Claude and Gemini.",
+    "readMin": 5,
+    "heroAlt": "Illustration of trimming long chat history and raw logs into a compact prompt context before sending to an AI model.",
+    "toc": "<li><a href=\"#en-s1\">4 steps to trim context before sending a prompt</a></li><li><a href=\"#en-s2\">How to verify your token savings</a></li><li><a href=\"#en-s3\">Notes that affect your decision</a></li><li><a href=\"#en-s4\">Sources and attribution</a></li><li><a href=\"#en-faq\">Frequently asked questions</a></li>",
+    "kicker": "Series F · Hacks, Tips and Tricks · F8 <span class=\"badge-draft\">Draft · Preview</span>",
+    "dateText": "Planned Dec 30, 2026",
+    "heroFigure": "<img src=\"./t8-1.webp\" width=\"1664\" height=\"936\" alt=\"Illustration of trimming long chat history and raw logs into a compact prompt context before sending to an AI model.\" fetchpriority=\"high\" />",
+    "cta": {
+     "kick": "Summary",
+     "title": "Want the short version?",
+     "text": "Read the quick summary and FAQ on this page.",
+     "href": "#en-faq",
+     "btn": "Open the FAQ"
+    },
+    "relatedRaw": "<article class=\"card\"><a class=\"card-media\" href=\"../safe-api-key-habits-store-limit-rotate-leaked/en/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../safe-api-key-habits-store-limit-rotate-leaked/t10-1.webp\" width=\"1672\" height=\"941\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Security & Infrastructure</span><span class=\"badge-draft\">Draft · Preview</span></div><h3><a href=\"../safe-api-key-habits-store-limit-rotate-leaked/en/\">Safe API Key Habits: Store, Limit, Rotate If Leaked</a></h3><p><a class=\"more\" href=\"../safe-api-key-habits-store-limit-rotate-leaked/en/\">Read article →</a></p></div></article><article class=\"card\"><a class=\"card-media\" href=\"../your-first-ai-assistant-free-or-paid/en/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../your-first-ai-assistant-free-or-paid/d2-1.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Learning AI</span><span class=\"badge-draft\">Draft · Preview</span></div><h3><a href=\"../your-first-ai-assistant-free-or-paid/en/\">Your First AI Assistant: Free or Paid?</a></h3><p><a class=\"more\" href=\"../your-first-ai-assistant-free-or-paid/en/\">Read article →</a></p></div></article>",
+    "pagerAria": "Series F navigation",
+    "spMeta": "Series F · Part 3 of 14 · ",
+    "sideKick": "Series",
+    "sideTitle": "Hacks, Tips and Tricks",
+    "sideLine": "Series F, part 3 of 14.",
+    "body": "save-tokens-trim-context-before-sending/page.en.body.html",
+    "tail": {
+     "soon": true,
+     "dir": "Next · F13 · Proposal",
+     "title": "Set API Spending Caps and Usage Alerts"
+    },
+    "nextSoon": true
+   },
+   "id": {
+    "cfgDesc": "Cara hemat token AI sebelum kirim prompt: mulai thread baru, pangkas riwayat dan log, batasi output, dan hitung token gratis lewat API Claude atau Gemini.",
+    "cfgTitle": "Hemat Token: Rapikan Konteks Sebelum Kirim Prompt",
+    "cat": "Biaya & Efisiensi",
+    "title": "Hemat Token: Rapikan Konteks Sebelum Kirim Prompt",
+    "desc": "Cara hemat token AI sebelum kirim prompt: mulai thread baru, pangkas riwayat dan log, batasi output, dan hitung token gratis lewat API Claude atau Gemini.",
+    "readMin": 4,
+    "heroAlt": "Ilustrasi memangkas riwayat chat dan log panjang menjadi konteks ringkas sebelum dikirim ke model AI.",
+    "toc": "<li><a href=\"#id-s1\">4 langkah merapikan konteks sebelum kirim prompt</a></li><li><a href=\"#id-s2\">Cara memeriksa hasil penghematan</a></li><li><a href=\"#id-s3\">Catatan yang mengubah keputusan</a></li><li><a href=\"#id-s4\">Sumber dan atribusi</a></li><li><a href=\"#id-faq\">Tanya jawab</a></li>",
+    "kicker": "Serial F · Hacks, Tips and Tricks · F8 <span class=\"badge-draft\">Draf · Pratinjau</span>",
+    "dateText": "Perkiraan terbit 30 Des 2026",
+    "heroFigure": "<img src=\"./t8-1.webp\" width=\"1664\" height=\"936\" alt=\"Ilustrasi memangkas riwayat chat dan log panjang menjadi konteks ringkas sebelum dikirim ke model AI.\" fetchpriority=\"high\" />",
+    "cta": {
+     "kick": "Ringkasan",
+     "title": "Ingin versi singkat?",
+     "text": "Baca ringkasan cepat dan tanya jawab di halaman ini.",
+     "href": "#id-faq",
+     "btn": "Buka tanya jawab"
+    },
+    "relatedRaw": "<article class=\"card\"><a class=\"card-media\" href=\"../safe-api-key-habits-store-limit-rotate-leaked/id/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../safe-api-key-habits-store-limit-rotate-leaked/t10-1.webp\" width=\"1672\" height=\"941\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Keamanan & Infrastruktur</span><span class=\"badge-draft\">Draf · Pratinjau</span></div><h3><a href=\"../safe-api-key-habits-store-limit-rotate-leaked/id/\">Kebiasaan Aman API Key: Simpan, Batasi, Ganti Saat Bocor</a></h3><p><a class=\"more\" href=\"../safe-api-key-habits-store-limit-rotate-leaked/id/\">Baca artikel →</a></p></div></article><article class=\"card\"><a class=\"card-media\" href=\"../your-first-ai-assistant-free-or-paid/id/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../your-first-ai-assistant-free-or-paid/d2-1.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Belajar AI</span><span class=\"badge-draft\">Draf · Pratinjau</span></div><h3><a href=\"../your-first-ai-assistant-free-or-paid/id/\">Asisten AI Pertama: Pilih Gratis atau Berbayar?</a></h3><p><a class=\"more\" href=\"../your-first-ai-assistant-free-or-paid/id/\">Baca artikel →</a></p></div></article>",
+    "pagerAria": "Navigasi Serial F",
+    "spMeta": "Serial F · Bagian 3 dari 14 · ",
+    "sideKick": "Serial",
+    "sideTitle": "Hacks, Tips and Tricks",
+    "sideLine": "Serial F, bagian 3 dari 14.",
+    "body": "save-tokens-trim-context-before-sending/page.id.body.html",
+    "tail": {
+     "soon": true,
+     "dir": "Berikutnya · F13 · Usulan",
+     "title": "Atur Batas Biaya dan Alarm Penggunaan API"
+    },
+    "nextSoon": true
+   },
+   "faq": {
+    "en": [
+     {
+      "q": "Why does staying in one long chat thread make token usage grow so quickly?",
+      "a": "According to Anthropic's Context Windows documentation, every previous user message and assistant reply accumulates inside the context window and becomes part of the input on the next turn. The longer a thread runs, the more old tokens you resend every single time. Starting a fresh thread per topic stops that snowball."
+     },
+     {
+      "q": "Does passing <code>previous_response_id</code> in the OpenAI Responses API avoid paying for older turns?",
+      "a": "No. OpenAI's official Conversation State documentation checked on Dec 10, 2026 states that all previous input tokens across the response chain are still billed as input tokens in the API. While <code>previous_response_id</code> simplifies state management, you still need fresh threads, summaries, or compaction to cut repeated input volume."
+     },
+     {
+      "q": "Can you estimate a prompt's token count before sending an expensive API call?",
+      "a": "Yes. Anthropic's <code>POST /v1/messages/count_tokens</code> endpoint is free to use and runs on rate limits separate from message generation. Google Gemini also offers a <code>countTokens</code> REST endpoint per model so you can measure input size first and trim oversized logs or files before running generation."
+     },
+     {
+      "q": "When is context trimming enough versus adding prompt caching?",
+      "a": "Trimming context helps on every single request because it strips stale history, redundant logs, and unrelated files right away. Prompt caching adds extra savings only when your workflow repeatedly sends the same large static prefix within a short window, such as fixed system instructions, tool schemas, or reference manuals."
+     }
+    ],
+    "id": [
+     {
+      "q": "Mengapa memakai satu thread panjang terus-menerus membuat konsumsi token cepat membengkak?",
+      "a": "Menurut dokumentasi Context Windows Anthropic, setiap pesan pengguna dan balasan model pada giliran sebelumnya ikut dikirim ulang sebagai bagian dari input pada giliran berikutnya. Semakin panjang percakapan, semakin besar beban token input yang dibayar berulang kali. Membuka thread baru saat berganti topik langsung memutus akumulasi riwayat lama."
+     },
+     {
+      "q": "Apakah memakai <code>previous_response_id</code> di OpenAI Responses API menghemat biaya token riwayat lama?",
+      "a": "Tidak otomatis menghemat biaya input. Dokumentasi resmi Conversation State OpenAI per 10 Des 2026 menegaskan bahwa seluruh token input dari respons sebelumnya di dalam rantai tetap ditagih sebagai token input pada API. Fitur itu menyederhanakan pengelolaan state, sehingga kamu tetap perlu meringkas atau memakai compaction untuk memangkas beban konteks."
+     },
+     {
+      "q": "Apakah ada cara menghitung jumlah token secara gratis sebelum mengirim prompt ke API?",
+      "a": "Ya. Anthropic menyediakan endpoint <code>POST /v1/messages/count_tokens</code> yang gratis digunakan dan memiliki batas rate limit terpisah dari pembuatan pesan. Google Gemini juga menyediakan endpoint <code>countTokens</code> per model untuk mengecek jumlah token input sebelum permintaan utama dikirim, sehingga kamu bisa menyaring berkas yang terlalu besar terlebih dahulu."
+     },
+     {
+      "q": "Kapan cukup merapikan konteks dan kapan perlu menambah prompt caching?",
+      "a": "Merapikan konteks selalu berguna sejak permintaan pertama karena kamu langsung membuang riwayat basi, log berulang, dan berkas tidak relevan. Prompt caching baru optimal ketika aplikasi kamu mengirim prefiks statis yang panjang dan identik secara berulang kali dalam jeda waktu singkat, seperti instruksi sistem besar atau dokumen referensi tetap."
+     }
+    ]
+   },
+   "pv": {
+    "noCanon": true
+   },
+   "pmKey": "t8-pm",
+   "absHome": true,
+   "cardSfx": true,
+   "idBody": {
+    "en": "save-tokens-trim-context-before-sending/page.en.id-ed.body.html",
+    "id": "save-tokens-trim-context-before-sending/page.id.id-ed.body.html"
+   },
+   "metaBlk": true
+  }
+ }
+}

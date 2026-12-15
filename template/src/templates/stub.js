@@ -10,7 +10,7 @@ const META = { en: { loc: 'en_US', alt: 'id_ID' }, id: { loc: 'id_ID', alt: 'en_
 function renderStub(page, l) {
   const L = page.langs[l], O = page.langs[l === 'en' ? 'id' : 'en'], slug = page.slug, base = SITE + 'blog/' + slug + '/';
   const url = base + l + '/', faq = L.faq || [];
-  const body = fs.readFileSync(path.join(SRC, 'preview', slug, L.body), 'utf8');
+  const body = fs.readFileSync(path.join(SRC, 'content', slug, L.body), 'utf8');
   const faqHtml = '<div class="faq-list">' + faq.map((x) => '<details class="faq-item"><summary>' + x.q + '</summary><p>' + x.a + '</p></details>').join('\n') + '</div>\n';
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'BlogPosting', headline: L.title, description: L.desc, inLanguage: l, author: { '@type': 'Person', name: 'Febrianto Widyoutomo', url: SITE }, dateModified: L.dateModified, url, mainEntityOfPage: url, isPartOf: { '@type': 'CreativeWorkSeries', name: L.series } },

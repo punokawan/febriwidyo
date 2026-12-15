@@ -1,111 +1,290 @@
 [
-  {
-    "letter": "A",
-    "slug": "series-secure-vps-to-ai-agents",
-    "title": {
-      "en": "A Secure VPS, from Apps to AI Agents",
-      "id": "VPS Aman, dari Aplikasi ke Agent AI"
-    },
-    "total": 9,
-    "articles": [
-      "secure-your-first-vps",
-      "deploy-app-on-vps-with-systemd",
-      "store-secrets-and-api-keys-safely-vps",
-      "connect-domain-and-https-on-vps",
-      "backup-vps-app-and-test-restore",
-      "monitor-vps-apps-and-security-updates",
-      "run-your-first-ai-bot-safely-on-vps",
-      "docker-for-beginners-run-apps-on-vps",
-      "limit-ai-agent-permissions-and-check-security"
-    ],
-    "codes": [
-      "A1",
-      "A2",
-      "A3",
-      "A4",
-      "A5",
-      "A6",
-      "A7",
-      "A8",
-      "A9"
-    ],
-    "glossary": {
-      "en": {
-        "cat": "Series A reference",
-        "title": "Glossary of Series A",
-        "desc": "Plain-language meanings of the VPS, SSH, systemd, and AI agent terms used in this series.",
-        "cta": "Open the glossary →"
-      },
-      "id": {
-        "cat": "Referensi Serial A",
-        "title": "Glosarium Serial A",
-        "desc": "Arti istilah VPS, SSH, systemd, dan agent AI yang dipakai di serial ini, dalam bahasa sederhana.",
-        "cta": "Buka glosarium →"
-      }
-    }
+ {
+  "letter": "A",
+  "slug": "series-secure-vps-to-ai-agents",
+  "title": {
+   "en": "A Secure VPS, from Apps to AI Agents",
+   "id": "VPS Aman, dari Aplikasi ke Agent AI"
   },
-  {
-    "letter": "B",
-    "slug": "series-system-design-for-ai-builders",
-    "title": {
-      "en": "System Design for AI Builders",
-      "id": "System Design untuk AI Builder"
-    },
-    "total": 8,
-    "articles": [
-      "system-design-basics-for-ai-builders",
-      "api-design-data-contracts-idempotency-ai-agents",
-      "choosing-data-storage-sqlite-postgres-agent-memory",
-      "caching-and-rate-limiting-for-ai-apps",
-      "task-queues-async-workers-ai-agent-workflows",
-      "resilient-system-design-timeouts-retries-ai-fallbacks",
-      "system-observability-and-ai-agent-evaluation",
-      "scaling-from-one-vps-to-multi-service-multi-tenant"
-    ],
-    "codes": [
-      "SD1",
-      "SD2",
-      "SD3",
-      "SD4",
-      "SD5",
-      "SD6",
-      "SD7",
-      "SD8"
-    ]
-  },
-  {
-    "letter": "F",
-    "slug": "series-hacks-tips-and-tricks",
-    "title": {
-      "en": "Hacks, Tips and Tricks",
-      "id": "Hacks, Tips and Tricks"
-    },
-    "total": 14,
-    "articles": [
-      "secure-new-vps-10-minutes-ssh-firewall-updates",
-      "safe-api-key-habits-store-limit-rotate-leaked"
-    ],
-    "codes": [
-      "F12",
-      "F10"
-    ],
-    "rootCodes": [
-      "T12",
-      "T10"
-    ]
-  },
-  {
-    "letter": "M",
-    "slug": "series-monthly-tech-ai-recap",
-    "title": {
-      "en": "Monthly Tech &amp; AI Recap",
-      "id": "Rekap Bulanan Tech &amp; AI"
-    },
-    "articles": [
-      "ai-recap-2026"
-    ],
-    "codes": [
-      "M0"
-    ]
+  "total": 9,
+  "articles": [
+   "secure-your-first-vps",
+   "deploy-app-on-vps-with-systemd",
+   "store-secrets-and-api-keys-safely-vps",
+   "connect-domain-and-https-on-vps",
+   "backup-vps-app-and-test-restore",
+   "monitor-vps-apps-and-security-updates",
+   "run-your-first-ai-bot-safely-on-vps",
+   "docker-for-beginners-run-apps-on-vps",
+   "limit-ai-agent-permissions-and-check-security"
+  ],
+  "codes": [
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "A5",
+   "A6",
+   "A7",
+   "A8",
+   "A9"
+  ],
+  "glossary": {
+   "en": {
+    "cat": "Series A reference",
+    "title": "Glossary of Series A",
+    "desc": "Plain-language meanings of the VPS, SSH, systemd, and AI agent terms used in this series.",
+    "cta": "Open the glossary →"
+   },
+   "id": {
+    "cat": "Referensi Serial A",
+    "title": "Glosarium Serial A",
+    "desc": "Arti istilah VPS, SSH, systemd, dan agent AI yang dipakai di serial ini, dalam bahasa sederhana.",
+    "cta": "Buka glosarium →"
+   }
   }
+ },
+ {
+  "letter": "B",
+  "slug": "series-system-design-for-ai-builders",
+  "title": {
+   "en": "System Design for AI Builders",
+   "id": "System Design untuk AI Builder"
+  },
+  "total": 8,
+  "articles": [
+   "system-design-basics-for-ai-builders",
+   "api-design-data-contracts-idempotency-ai-agents",
+   "choosing-data-storage-sqlite-postgres-agent-memory",
+   "caching-and-rate-limiting-for-ai-apps",
+   "task-queues-async-workers-ai-agent-workflows",
+   "resilient-system-design-timeouts-retries-ai-fallbacks",
+   "system-observability-and-ai-agent-evaluation",
+   "scaling-from-one-vps-to-multi-service-multi-tenant"
+  ],
+  "codes": [
+   "SD1",
+   "SD2",
+   "SD3",
+   "SD4",
+   "SD5",
+   "SD6",
+   "SD7",
+   "SD8"
+  ]
+ },
+ {
+  "letter": "F",
+  "slug": "series-hacks-tips-and-tricks",
+  "title": {
+   "en": "Hacks, Tips and Tricks",
+   "id": "Hacks, Tips and Tricks"
+  },
+  "total": 14,
+  "articles": [
+   "secure-new-vps-10-minutes-ssh-firewall-updates",
+   "safe-api-key-habits-store-limit-rotate-leaked",
+   "save-tokens-trim-context-before-sending"
+  ],
+  "codes": [
+   "F12",
+   "F10",
+   "F8"
+  ],
+  "rootCodes": [
+   "T12",
+   "T10",
+   "T8"
+  ]
+ },
+ {
+  "letter": "M",
+  "slug": "series-monthly-tech-ai-recap",
+  "title": {
+   "en": "Monthly Tech &amp; AI Recap",
+   "id": "Rekap Bulanan Tech &amp; AI"
+  },
+  "articles": [
+   "ai-recap-2026"
+  ],
+  "codes": [
+   "M0"
+  ]
+ },
+ {
+  "letter": "C",
+  "slug": "series-learning-ai-from-zero",
+  "title": {
+   "id": "Belajar AI dari Nol",
+   "en": "Learning AI from Zero"
+  },
+  "total": 9,
+  "articles": [
+   "ai-for-beginners-6-levels-of-using-ai",
+   "your-first-ai-assistant-free-or-paid",
+   "better-ai-prompts-context-task-criteria-examples",
+   "ai-can-be-wrong-check-facts-protect-your-data",
+   "choosing-an-ai-model-differences-and-benchmarks",
+   "no-code-automation-start-with-one-task",
+   "skills-plugins-mcp-projects-what-differs",
+   "workflows-loops-ai-agents-when-and-how-far",
+   "vibe-coding-first-app-prototype"
+  ],
+  "codes": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5",
+   "C6",
+   "C7",
+   "C8",
+   "C9"
+  ]
+ },
+ {
+  "letter": "J",
+  "slug": "series-ai-security-and-resilience-testing",
+  "title": {
+   "id": "Keamanan AI &amp; Uji Ketahanan",
+   "en": "AI Security &amp; Resilience Testing"
+  },
+  "total": 2,
+  "articles": [
+   "ai-security-risk-map-2026",
+   "diy-ai-red-teaming-for-small-apps"
+  ],
+  "codes": [
+   "J1",
+   "J2"
+  ]
+ },
+ {
+  "letter": "D",
+  "slug": "series-agent-integration-and-operations",
+  "title": {
+   "id": "Integrasi &amp; Operasi Agent",
+   "en": "Agent Integration &amp; Operations"
+  },
+  "total": 3,
+  "articles": [
+   "understand-mcp-and-limit-tool-permissions",
+   "build-your-first-ai-voice-assistant",
+   "check-ai-agent-production-readiness"
+  ],
+  "codes": [
+   "D1",
+   "D2",
+   "D3"
+  ]
+ },
+ {
+  "letter": "L",
+  "slug": "series-big-tech-architecture-teardowns",
+  "title": {
+   "en": "Big Tech Architecture Teardowns",
+   "id": "Bedah Arsitektur Big Tech Company"
+  },
+  "total": 2,
+  "articles": [
+   "netflix-open-connect",
+   "spotify-streaming-llm-data"
+  ],
+  "codes": [
+   "L1",
+   "L2"
+  ]
+ },
+ {
+  "letter": "E",
+  "slug": "series-cs-fundamentals-time-and-memory",
+  "title": {
+   "id": "Dasar Ilmu Komputer (Bedah Kode: Waktu dan Memori)",
+   "en": "CS Fundamentals (Code Walkthroughs: Time and Memory)"
+  },
+  "total": 9,
+  "articles": [],
+  "codes": [
+   "E1",
+   "E2",
+   "E3",
+   "E4",
+   "E5",
+   "E6",
+   "E7",
+   "E8",
+   "E9"
+  ]
+ },
+ {
+  "letter": "G",
+  "slug": "series-costs-and-model-choices",
+  "title": {
+   "id": "Biaya &amp; Pilihan Model",
+   "en": "Costs &amp; Model Choices"
+  },
+  "total": 4,
+  "articles": [],
+  "codes": [
+   "G1",
+   "G2",
+   "G3",
+   "G4"
+  ]
+ },
+ {
+  "letter": "H",
+  "slug": "series-practical-ai-ml-foundations",
+  "title": {
+   "id": "Fondasi AI &amp; ML Praktis",
+   "en": "Practical AI &amp; ML Foundations"
+  },
+  "total": 4,
+  "articles": [],
+  "codes": [
+   "H1",
+   "H2",
+   "H3",
+   "H4"
+  ]
+ },
+ {
+  "letter": "I",
+  "slug": "series-low-cost-controlled-ai-apps-and-agents",
+  "title": {
+   "id": "Aplikasi &amp; Agen AI Hemat dan Terkendali",
+   "en": "Low-Cost, Controlled AI Apps &amp; Agents"
+  },
+  "total": 5,
+  "articles": [],
+  "codes": [
+   "I1",
+   "I2",
+   "I3",
+   "I4",
+   "I5"
+  ]
+ },
+ {
+  "letter": "K",
+  "slug": "series-practical-ai-playbooks",
+  "title": {
+   "id": "Resep AI Praktis",
+   "en": "Practical AI Playbooks"
+  },
+  "total": 10,
+  "articles": [],
+  "codes": [
+   "K1",
+   "K2",
+   "K3",
+   "K4",
+   "K5",
+   "K6",
+   "K7",
+   "K8",
+   "K9",
+   "K10"
+  ]
+ }
 ]

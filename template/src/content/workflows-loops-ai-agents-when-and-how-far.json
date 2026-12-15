@@ -1,0 +1,496 @@
+{
+ "slug": "workflows-loops-ai-agents-when-and-how-far",
+ "kind": "article",
+ "status": "draft",
+ "date": "2027-02-09",
+ "ogAlt": "A circular arrow links a blue robot to a gate with a gold checkmark.",
+ "moreRead": [],
+ "editions": {
+  "root": {
+   "langScript": "v1",
+   "components": [
+    "preview",
+    "meta-article",
+    "hero",
+    {
+     "post-layout": [
+      "toc",
+      {
+       "prose": [
+        "body",
+        "faq",
+        "pager"
+       ]
+      },
+      "aside"
+     ]
+    },
+    "related",
+    "checklist"
+   ],
+   "dateModified": "2027-02-09",
+   "styles": [
+    "@style-u458368.html",
+    "@series-style-pv.html",
+    "@style-dr-css-cb3f63.html",
+    "@style-fw-checklist-css.html",
+    "@style-sp-css.html",
+    "@style-u64bad5.html"
+   ],
+   "head": {
+    "en": {
+     "title": "Workflows, loops, and AI agents: when to use each and how far",
+     "desc": "A workflow is a fixed sequence of steps you design. The path is set.",
+     "ogTitle": "Workflows, loops, and AI agents: when to use each and how far",
+     "ogDesc": "A workflow is a fixed sequence of steps you design. The path is set.",
+     "ogAlt": "A circular arrow links a blue robot to a gate with a gold checkmark.",
+     "twTitle": "Workflows, loops, and AI agents: when to use each and how far",
+     "twDesc": "A workflow is a fixed sequence of steps you design. The path is set.",
+     "ld": {
+      "raw": {
+       "@context": "https://schema.org",
+       "@graph": [
+        {
+         "@type": "BlogPosting",
+         "headline": "Workflows, loops, and AI agents: when to use each and how far",
+         "alternativeHeadline": "Workflow, loop, dan agent AI: kapan dipakai dan sejauh apa",
+         "description": "A workflow is a fixed sequence of steps you design. The path is set.",
+         "inLanguage": "en",
+         "author": {
+          "@type": "Person",
+          "name": "Febrianto Widyoutomo"
+         },
+         "datePublished": "2027-02-09",
+         "dateModified": "2027-02-09"
+        },
+        {
+         "@type": "FAQPage",
+         "inLanguage": "en",
+         "mainEntity": [
+          {
+           "@type": "Question",
+           "name": "Is an agent always more advanced and better than a workflow?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. An agent is more flexible, but also costlier, slower, and harder to predict. For routine tasks with set steps, a workflow is usually cheaper and more reliable. Choose an agent only when the steps truly cannot be defined in advance. Start simple, then raise autonomy only when there is a clear, measurable reason."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "How do I stop a loop from running forever?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Set a maximum number of rounds and a time limit, for example 3 rounds or 10 minutes, plus a clear stop condition. Watch quota use in the first few days. When the limit is hit, make the flow stop and report to a human instead of trying on. This keeps cost and risk under control."
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "rawFaqLang": "en",
+      "cfgFaq": [
+       "@type",
+       "inLanguage",
+       "mainEntity"
+      ]
+     }
+    }
+   },
+   "en": {
+    "cfgDesc": "A workflow is a fixed sequence of steps you design. The path is set.",
+    "cfgTitle": "Workflows, loops, and AI agents: when to use each and how far",
+    "cat": "Learning AI",
+    "title": "Workflows, loops, and AI agents: when to use each and how far",
+    "desc": "A workflow is a fixed sequence of steps you design. The path is set.",
+    "readMin": 5,
+    "heroAlt": "A circular arrow links a blue robot to a gate with a gold checkmark.",
+    "toc": "<li><a href=\"#en-s1\">Three levels of autonomy</a></li><li><a href=\"#en-s2\">Quick table</a></li><li><a href=\"#en-s3\">Three real examples</a></li><li><a href=\"#en-s4\">How much freedom to give</a></li><li><a href=\"#en-s5\">Step-by-step exercise (40 minutes)</a></li><li><a href=\"#en-s6\">Common mistakes</a></li><li><a href=\"#en-s7\">Raising autonomy step by step</a></li><li><a href=\"#en-s8\">How to check</a></li><li><a href=\"#en-s9\">Key takeaways</a></li><li><a href=\"#en-faq\">FAQ</a></li>",
+    "kicker": "Series C · Learning AI from Zero · C8 <span class=\"badge-draft\">Draft · Preview</span>",
+    "dateText": "Planned Feb 9, 2027",
+    "heroFigure": "<img src=\"./d8-1-v2-960.webp?v=2\" srcset=\"./d8-1-v2-640.webp?v=2 640w, ./d8-1-v2-960.webp?v=2 960w\" sizes=\"(max-width:600px) 92vw, 560px\" width=\"960\" height=\"540\" alt=\"A circular arrow links a blue robot to a gate with a gold checkmark.\" fetchpriority=\"high\" />",
+    "cta": {
+     "kick": "Summary",
+     "title": "Want the short version?",
+     "text": "Read the quick summary and FAQ on this page.",
+     "href": "#en-faq",
+     "btn": "Open the FAQ"
+    },
+    "relatedRaw": "<article class=\"card\"><a class=\"card-media\" href=\"../no-code-automation-start-with-one-task/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../no-code-automation-start-with-one-task/d6-1-v2-960.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Learning AI</span><span class=\"badge-draft\">Draft · Preview</span></div><h3><a href=\"../no-code-automation-start-with-one-task/\">No-code automation: start with one small task</a></h3><p><a class=\"more\" href=\"../no-code-automation-start-with-one-task/\">Read article →</a></p></div></article><article class=\"card\"><a class=\"card-media\" href=\"../skills-plugins-mcp-projects-what-differs/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../skills-plugins-mcp-projects-what-differs/d7-1-v2-960.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Learning AI</span><span class=\"badge-draft\">Draft · Preview</span></div><h3><a href=\"../skills-plugins-mcp-projects-what-differs/\">Skills, plugins, MCP, and projects: what differs and when to use each</a></h3><p><a class=\"more\" href=\"../skills-plugins-mcp-projects-what-differs/\">Read article →</a></p></div></article><article class=\"card\"><a class=\"card-media\" href=\"../vibe-coding-first-app-prototype/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../vibe-coding-first-app-prototype/d9-1-v2-960.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Learning AI</span><span class=\"badge-draft\">Draft · Preview</span></div><h3><a href=\"../vibe-coding-first-app-prototype/\">Vibe coding: building your first app prototype with AI</a></h3><p><a class=\"more\" href=\"../vibe-coding-first-app-prototype/\">Read article →</a></p></div></article>",
+    "pagerAria": "Series C navigation",
+    "spMeta": "Series C · Part 8 of 9 · ",
+    "sideKick": "Series",
+    "sideTitle": "Learning AI from Zero",
+    "sideLine": "Series C, part 8 of 9.",
+    "body": "workflows-loops-ai-agents-when-and-how-far/root.en.body.html",
+    "pagerTitles": {
+     "prev": "Skills, plugins, MCP, and projects: what differs and when to use each"
+    },
+    "nextOverride": {
+     "slug": "vibe-coding-first-app-prototype",
+     "dir": "Next · C9 →",
+     "title": "Vibe coding: building your first app prototype with AI"
+    }
+   },
+   "id": {
+    "cfgDesc": "Workflow adalah urutan langkah tetap yang Anda rancang. Jalurnya sudah pasti.",
+    "cfgTitle": "Workflow, loop, dan agent AI: kapan dipakai dan sejauh apa",
+    "cat": "Belajar AI",
+    "title": "Workflow, loop, dan agent AI: kapan dipakai dan sejauh apa",
+    "desc": "Workflow adalah urutan langkah tetap yang Anda rancang. Jalurnya sudah pasti.",
+    "readMin": 4,
+    "heroAlt": "Panah melingkar menghubungkan robot biru dengan gerbang bertanda centang emas.",
+    "toc": "<li><a href=\"#id-s1\">Tiga tingkat otonomi</a></li><li><a href=\"#id-s2\">Tabel ringkas</a></li><li><a href=\"#id-s3\">Tiga contoh nyata</a></li><li><a href=\"#id-s4\">Seberapa jauh memberi kebebasan</a></li><li><a href=\"#id-s5\">Latihan langkah demi langkah (40 menit)</a></li><li><a href=\"#id-s6\">Kesalahan umum</a></li><li><a href=\"#id-s7\">Cara menaikkan tingkat otonomi secara bertahap</a></li><li><a href=\"#id-s8\">Cara memeriksa</a></li><li><a href=\"#id-s9\">Ringkasan poin utama</a></li><li><a href=\"#id-faq\">Tanya jawab</a></li>",
+    "kicker": "Serial C · Belajar AI dari Nol · C8 <span class=\"badge-draft\">Draf · Pratinjau</span>",
+    "dateText": "Perkiraan terbit 9 Feb 2027",
+    "heroFigure": "<img src=\"./d8-1-v2-960.webp?v=2\" srcset=\"./d8-1-v2-640.webp?v=2 640w, ./d8-1-v2-960.webp?v=2 960w\" sizes=\"(max-width:600px) 92vw, 560px\" width=\"960\" height=\"540\" alt=\"Panah melingkar menghubungkan robot biru dengan gerbang bertanda centang emas.\" fetchpriority=\"high\" />",
+    "cta": {
+     "kick": "Ringkasan",
+     "title": "Ingin versi singkat?",
+     "text": "Baca ringkasan cepat dan tanya jawab di halaman ini.",
+     "href": "#id-faq",
+     "btn": "Buka tanya jawab"
+    },
+    "relatedRaw": "<article class=\"card\"><a class=\"card-media\" href=\"../no-code-automation-start-with-one-task/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../no-code-automation-start-with-one-task/d6-1-v2-960.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Belajar AI</span><span class=\"badge-draft\">Draf · Pratinjau</span></div><h3><a href=\"../no-code-automation-start-with-one-task/\">Otomasi tanpa coding: mulai dari satu tugas kecil</a></h3><p><a class=\"more\" href=\"../no-code-automation-start-with-one-task/\">Baca artikel →</a></p></div></article><article class=\"card\"><a class=\"card-media\" href=\"../skills-plugins-mcp-projects-what-differs/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../skills-plugins-mcp-projects-what-differs/d7-1-v2-960.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Belajar AI</span><span class=\"badge-draft\">Draf · Pratinjau</span></div><h3><a href=\"../skills-plugins-mcp-projects-what-differs/\">Skill, plugin, MCP, dan project: apa bedanya dan kapan dipakai</a></h3><p><a class=\"more\" href=\"../skills-plugins-mcp-projects-what-differs/\">Baca artikel →</a></p></div></article><article class=\"card\"><a class=\"card-media\" href=\"../vibe-coding-first-app-prototype/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../vibe-coding-first-app-prototype/d9-1-v2-960.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Belajar AI</span><span class=\"badge-draft\">Draf · Pratinjau</span></div><h3><a href=\"../vibe-coding-first-app-prototype/\">Vibe coding: membuat prototipe aplikasi pertama dengan bantuan AI</a></h3><p><a class=\"more\" href=\"../vibe-coding-first-app-prototype/\">Baca artikel →</a></p></div></article>",
+    "pagerAria": "Navigasi Serial C",
+    "spMeta": "Serial C · Bagian 8 dari 9 · ",
+    "sideKick": "Serial",
+    "sideTitle": "Belajar AI dari Nol",
+    "sideLine": "Serial C, bagian 8 dari 9.",
+    "body": "workflows-loops-ai-agents-when-and-how-far/root.id.body.html",
+    "pagerTitles": {
+     "prev": "Skill, plugin, MCP, dan project: apa bedanya dan kapan dipakai"
+    },
+    "nextOverride": {
+     "slug": "vibe-coding-first-app-prototype",
+     "dir": "Berikutnya · C9 →",
+     "title": "Vibe coding: membuat prototipe aplikasi pertama dengan bantuan AI"
+    }
+   },
+   "faq": {
+    "en": [
+     {
+      "q": "Is an agent always more advanced and better than a workflow?",
+      "a": "No. An agent is more flexible, but also costlier, slower, and harder to predict. For routine tasks with set steps, a workflow is usually cheaper and more reliable. Choose an agent only when the steps truly cannot be defined in advance. Start simple, then raise autonomy only when there is a clear, measurable reason."
+     },
+     {
+      "q": "How do I stop a loop from running forever?",
+      "a": "Set a maximum number of rounds and a time limit, for example 3 rounds or 10 minutes, plus a clear stop condition. Watch quota use in the first few days. When the limit is hit, make the flow stop and report to a human instead of trying on. This keeps cost and risk under control."
+     }
+    ],
+    "id": [
+     {
+      "q": "Apakah agent selalu lebih canggih dan lebih baik daripada workflow?",
+      "a": "Tidak. Agent lebih fleksibel, tetapi lebih mahal, lebih lambat, dan lebih sulit diprediksi. Untuk tugas rutin dengan langkah pasti, workflow biasanya lebih murah dan lebih dapat diandalkan. Pilih agent hanya ketika langkahnya benar-benar tidak bisa ditentukan di muka. Mulailah sederhana, lalu naikkan otonomi hanya bila ada alasan yang jelas dan terukur."
+     },
+     {
+      "q": "Bagaimana mencegah loop berjalan tanpa henti?",
+      "a": "Pasang batas maksimal putaran dan batas waktu, misalnya 3 putaran atau 10 menit, serta syarat berhenti yang jelas. Pantau pemakaian kuota pada hari-hari awal. Bila batas tercapai, minta alur berhenti dan melapor ke manusia, bukan terus mencoba. Hal ini menjaga biaya dan risiko tetap terkendali."
+     }
+    ]
+   },
+   "pv": {
+    "noCanon": true
+   },
+   "langs": [
+    "en",
+    "id"
+   ],
+   "absHome": true,
+   "blkGap": true,
+   "rootSerSfx": true
+  },
+  "page": {
+   "langScript": "v1",
+   "components": [
+    "preview",
+    "meta-article",
+    "hero",
+    {
+     "post-layout": [
+      "toc",
+      {
+       "prose": [
+        "body",
+        "faq",
+        "pager"
+       ]
+      },
+      "aside"
+     ]
+    },
+    "related",
+    "checklist",
+    "sec"
+   ],
+   "dateModified": "2027-02-09",
+   "styles": [
+    "@style-u458368.html",
+    "@series-style-pv.html",
+    "@style-dr-css-cb3f63.html",
+    "@style-fw-checklist-css.html",
+    "@style-sp-css.html",
+    "@style-u64bad5.html",
+    "@series-style-fx.html"
+   ],
+   "head": {
+    "en": {
+     "title": "Workflows, loops, and AI agents: when to use each and how far",
+     "desc": "A workflow is a fixed sequence of steps you design. The path is set.",
+     "ogTitle": "Workflows, loops, and AI agents: when to use each and how far",
+     "ogDesc": "A workflow is a fixed sequence of steps you design. The path is set.",
+     "ogAlt": "A circular arrow links a blue robot to a gate with a gold checkmark.",
+     "twTitle": "Workflows, loops, and AI agents: when to use each and how far",
+     "twDesc": "A workflow is a fixed sequence of steps you design. The path is set.",
+     "ld": {
+      "raw": {
+       "@context": "https://schema.org",
+       "@graph": [
+        {
+         "@type": "BlogPosting",
+         "headline": "Workflows, loops, and AI agents: when to use each and how far",
+         "alternativeHeadline": "Workflow, loop, dan agent AI: kapan dipakai dan sejauh apa",
+         "description": "A workflow is a fixed sequence of steps you design. The path is set.",
+         "inLanguage": "en",
+         "author": {
+          "@type": "Person",
+          "name": "Febrianto Widyoutomo",
+          "url": "https://punokawan.github.io/febriwidyo/"
+         },
+         "datePublished": "2027-02-09",
+         "dateModified": "2027-02-09"
+        },
+        {
+         "@type": "FAQPage",
+         "inLanguage": "en",
+         "mainEntity": [
+          {
+           "@type": "Question",
+           "name": "Is an agent always more advanced and better than a workflow?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. An agent is more flexible, but also costlier, slower, and harder to predict. For routine tasks with set steps, a workflow is usually cheaper and more reliable. Choose an agent only when the steps truly cannot be defined in advance. Start simple, then raise autonomy only when there is a clear, measurable reason."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "How do I stop a loop from running forever?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Set a maximum number of rounds and a time limit, for example 3 rounds or 10 minutes, plus a clear stop condition. Watch quota use in the first few days. When the limit is hit, make the flow stop and report to a human instead of trying on. This keeps cost and risk under control."
+           }
+          }
+         ]
+        },
+        {
+         "@type": "BreadcrumbList",
+         "itemListElement": [
+          {
+           "@type": "ListItem",
+           "position": 1,
+           "name": "Home",
+           "item": "https://punokawan.github.io/febriwidyo/"
+          },
+          {
+           "@type": "ListItem",
+           "position": 2,
+           "name": "Blog",
+           "item": "https://punokawan.github.io/febriwidyo/blog/"
+          },
+          {
+           "@type": "ListItem",
+           "position": 3,
+           "name": "Workflows, loops, and AI agents: when to use each and how far"
+          }
+         ]
+        }
+       ]
+      },
+      "rawFaqLang": "en",
+      "cfgFaq": [
+       "@type",
+       "inLanguage",
+       "mainEntity"
+      ]
+     }
+    },
+    "id": {
+     "title": "Workflow, loop, dan agent AI: kapan dipakai dan sejauh apa",
+     "desc": "Workflow adalah urutan langkah tetap yang Anda rancang. Jalurnya sudah pasti.",
+     "ogTitle": "Workflow, loop, dan agent AI: kapan dipakai dan sejauh apa",
+     "ogDesc": "Workflow adalah urutan langkah tetap yang Anda rancang. Jalurnya sudah pasti.",
+     "ogAlt": "Panah melingkar menghubungkan robot biru dengan gerbang bertanda centang emas.",
+     "twTitle": "Workflow, loop, dan agent AI: kapan dipakai dan sejauh apa",
+     "twDesc": "Workflow adalah urutan langkah tetap yang Anda rancang. Jalurnya sudah pasti.",
+     "ld": {
+      "raw": {
+       "@context": "https://schema.org",
+       "@graph": [
+        {
+         "@type": "BlogPosting",
+         "headline": "Workflow, loop, dan agent AI: kapan dipakai dan sejauh apa",
+         "alternativeHeadline": "Workflows, loops, and AI agents: when to use each and how far",
+         "description": "Workflow adalah urutan langkah tetap yang Anda rancang. Jalurnya sudah pasti.",
+         "inLanguage": "id",
+         "author": {
+          "@type": "Person",
+          "name": "Febrianto Widyoutomo",
+          "url": "https://punokawan.github.io/febriwidyo/"
+         },
+         "datePublished": "2027-02-09",
+         "dateModified": "2027-02-09"
+        },
+        {
+         "@type": "FAQPage",
+         "inLanguage": "id",
+         "mainEntity": [
+          {
+           "@type": "Question",
+           "name": "Apakah agent selalu lebih canggih dan lebih baik daripada workflow?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tidak. Agent lebih fleksibel, tetapi lebih mahal, lebih lambat, dan lebih sulit diprediksi. Untuk tugas rutin dengan langkah pasti, workflow biasanya lebih murah dan lebih dapat diandalkan. Pilih agent hanya ketika langkahnya benar-benar tidak bisa ditentukan di muka. Mulailah sederhana, lalu naikkan otonomi hanya bila ada alasan yang jelas dan terukur."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "Bagaimana mencegah loop berjalan tanpa henti?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pasang batas maksimal putaran dan batas waktu, misalnya 3 putaran atau 10 menit, serta syarat berhenti yang jelas. Pantau pemakaian kuota pada hari-hari awal. Bila batas tercapai, minta alur berhenti dan melapor ke manusia, bukan terus mencoba. Hal ini menjaga biaya dan risiko tetap terkendali."
+           }
+          }
+         ]
+        },
+        {
+         "@type": "BreadcrumbList",
+         "itemListElement": [
+          {
+           "@type": "ListItem",
+           "position": 1,
+           "name": "Beranda",
+           "item": "https://punokawan.github.io/febriwidyo/"
+          },
+          {
+           "@type": "ListItem",
+           "position": 2,
+           "name": "Blog",
+           "item": "https://punokawan.github.io/febriwidyo/blog/"
+          },
+          {
+           "@type": "ListItem",
+           "position": 3,
+           "name": "Workflow, loop, dan agent AI: kapan dipakai dan sejauh apa"
+          }
+         ]
+        }
+       ]
+      },
+      "rawFaqLang": "id",
+      "cfgFaq": [
+       "@type",
+       "inLanguage",
+       "mainEntity"
+      ]
+     }
+    }
+   },
+   "en": {
+    "cfgDesc": "A workflow is a fixed sequence of steps you design. The path is set.",
+    "cfgTitle": "Workflows, loops, and AI agents: when to use each and how far",
+    "cat": "Learning AI",
+    "title": "Workflows, loops, and AI agents: when to use each and how far",
+    "desc": "A workflow is a fixed sequence of steps you design. The path is set.",
+    "readMin": 5,
+    "heroAlt": "A circular arrow links a blue robot to a gate with a gold checkmark.",
+    "toc": "<li><a href=\"#en-s1\">Three levels of autonomy</a></li><li><a href=\"#en-s2\">Quick table</a></li><li><a href=\"#en-s3\">Three real examples</a></li><li><a href=\"#en-s4\">How much freedom to give</a></li><li><a href=\"#en-s5\">Step-by-step exercise (40 minutes)</a></li><li><a href=\"#en-s6\">Common mistakes</a></li><li><a href=\"#en-s7\">Raising autonomy step by step</a></li><li><a href=\"#en-s8\">How to check</a></li><li><a href=\"#en-s9\">Key takeaways</a></li><li><a href=\"#en-faq\">FAQ</a></li>",
+    "kicker": "Series C · Learning AI from Zero · C8 <span class=\"badge-draft\">Draft · Preview</span>",
+    "dateText": "Planned Feb 9, 2027",
+    "heroFigure": "<img src=\"./d8-1-v2-960.webp?v=2\" srcset=\"./d8-1-v2-640.webp?v=2 640w, ./d8-1-v2-960.webp?v=2 960w\" sizes=\"(max-width:600px) 92vw, 560px\" width=\"960\" height=\"540\" alt=\"A circular arrow links a blue robot to a gate with a gold checkmark.\" fetchpriority=\"high\" />",
+    "cta": {
+     "kick": "Summary",
+     "title": "Want the short version?",
+     "text": "Read the quick summary and FAQ on this page.",
+     "href": "#en-faq",
+     "btn": "Open the FAQ"
+    },
+    "relatedRaw": "<article class=\"card\"><a class=\"card-media\" href=\"../no-code-automation-start-with-one-task/en/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../no-code-automation-start-with-one-task/d6-1-v2-960.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Learning AI</span><span class=\"badge-draft\">Draft · Preview</span></div><h3><a href=\"../no-code-automation-start-with-one-task/en/\">Automation Without Coding: Start with One Task</a></h3><p><a class=\"more\" href=\"../no-code-automation-start-with-one-task/en/\">Read article →</a></p></div></article><article class=\"card\"><a class=\"card-media\" href=\"../skills-plugins-mcp-projects-what-differs/en/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../skills-plugins-mcp-projects-what-differs/d7-1-v2-960.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Learning AI</span><span class=\"badge-draft\">Draft · Preview</span></div><h3><a href=\"../skills-plugins-mcp-projects-what-differs/en/\">Skills, Plugins, MCP, and Projects: Which to Use When</a></h3><p><a class=\"more\" href=\"../skills-plugins-mcp-projects-what-differs/en/\">Read article →</a></p></div></article><article class=\"card\"><a class=\"card-media\" href=\"../vibe-coding-first-app-prototype/en/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../vibe-coding-first-app-prototype/d9-1-v2-960.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Learning AI</span><span class=\"badge-draft\">Draft · Preview</span></div><h3><a href=\"../vibe-coding-first-app-prototype/en/\">Vibe coding: building your first app prototype with AI</a></h3><p><a class=\"more\" href=\"../vibe-coding-first-app-prototype/en/\">Read article →</a></p></div></article>",
+    "pagerAria": "Series C navigation",
+    "spMeta": "Series C · Part 8 of 9 · ",
+    "sideKick": "Series",
+    "sideTitle": "Learning AI from Zero",
+    "sideLine": "Series C, part 8 of 9.",
+    "body": "workflows-loops-ai-agents-when-and-how-far/page.en.body.html",
+    "nextOverride": {
+     "slug": "vibe-coding-first-app-prototype",
+     "dir": "Next · C9 →",
+     "title": "Vibe coding: building your first app prototype with AI"
+    }
+   },
+   "id": {
+    "cfgDesc": "Workflow adalah urutan langkah tetap yang Anda rancang. Jalurnya sudah pasti.",
+    "cfgTitle": "Workflow, loop, dan agent AI: kapan dipakai dan sejauh apa",
+    "cat": "Belajar AI",
+    "title": "Workflow, loop, dan agent AI: kapan dipakai dan sejauh apa",
+    "desc": "Workflow adalah urutan langkah tetap yang Anda rancang. Jalurnya sudah pasti.",
+    "readMin": 4,
+    "heroAlt": "Panah melingkar menghubungkan robot biru dengan gerbang bertanda centang emas.",
+    "toc": "<li><a href=\"#id-s1\">Tiga tingkat otonomi</a></li><li><a href=\"#id-s2\">Tabel ringkas</a></li><li><a href=\"#id-s3\">Tiga contoh nyata</a></li><li><a href=\"#id-s4\">Seberapa jauh memberi kebebasan</a></li><li><a href=\"#id-s5\">Latihan langkah demi langkah (40 menit)</a></li><li><a href=\"#id-s6\">Kesalahan umum</a></li><li><a href=\"#id-s7\">Cara menaikkan tingkat otonomi secara bertahap</a></li><li><a href=\"#id-s8\">Cara memeriksa</a></li><li><a href=\"#id-s9\">Ringkasan poin utama</a></li><li><a href=\"#id-faq\">Tanya jawab</a></li>",
+    "kicker": "Serial C · Belajar AI dari Nol · C8 <span class=\"badge-draft\">Draf · Pratinjau</span>",
+    "dateText": "Perkiraan terbit 9 Feb 2027",
+    "heroFigure": "<img src=\"./d8-1-v2-960.webp?v=2\" srcset=\"./d8-1-v2-640.webp?v=2 640w, ./d8-1-v2-960.webp?v=2 960w\" sizes=\"(max-width:600px) 92vw, 560px\" width=\"960\" height=\"540\" alt=\"Panah melingkar menghubungkan robot biru dengan gerbang bertanda centang emas.\" fetchpriority=\"high\" />",
+    "cta": {
+     "kick": "Ringkasan",
+     "title": "Ingin versi singkat?",
+     "text": "Baca ringkasan cepat dan tanya jawab di halaman ini.",
+     "href": "#id-faq",
+     "btn": "Buka tanya jawab"
+    },
+    "relatedRaw": "<article class=\"card\"><a class=\"card-media\" href=\"../no-code-automation-start-with-one-task/id/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../no-code-automation-start-with-one-task/d6-1-v2-960.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Belajar AI</span><span class=\"badge-draft\">Draf · Pratinjau</span></div><h3><a href=\"../no-code-automation-start-with-one-task/id/\">Otomatisasi Tanpa Coding: Mulai dari Satu Tugas</a></h3><p><a class=\"more\" href=\"../no-code-automation-start-with-one-task/id/\">Baca artikel →</a></p></div></article><article class=\"card\"><a class=\"card-media\" href=\"../skills-plugins-mcp-projects-what-differs/id/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../skills-plugins-mcp-projects-what-differs/d7-1-v2-960.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Belajar AI</span><span class=\"badge-draft\">Draf · Pratinjau</span></div><h3><a href=\"../skills-plugins-mcp-projects-what-differs/id/\">Skill, Plugin, MCP, dan Project: Apa Bedanya dan Kapan Dipakai</a></h3><p><a class=\"more\" href=\"../skills-plugins-mcp-projects-what-differs/id/\">Baca artikel →</a></p></div></article><article class=\"card\"><a class=\"card-media\" href=\"../vibe-coding-first-app-prototype/id/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../vibe-coding-first-app-prototype/d9-1-v2-960.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Belajar AI</span><span class=\"badge-draft\">Draf · Pratinjau</span></div><h3><a href=\"../vibe-coding-first-app-prototype/id/\">Vibe coding: membuat prototipe aplikasi pertama dengan bantuan AI</a></h3><p><a class=\"more\" href=\"../vibe-coding-first-app-prototype/id/\">Baca artikel →</a></p></div></article>",
+    "pagerAria": "Navigasi Serial C",
+    "spMeta": "Serial C · Bagian 8 dari 9 · ",
+    "sideKick": "Serial",
+    "sideTitle": "Belajar AI dari Nol",
+    "sideLine": "Serial C, bagian 8 dari 9.",
+    "body": "workflows-loops-ai-agents-when-and-how-far/page.id.body.html",
+    "nextOverride": {
+     "slug": "vibe-coding-first-app-prototype",
+     "dir": "Berikutnya · C9 →",
+     "title": "Vibe coding: membuat prototipe aplikasi pertama dengan bantuan AI"
+    }
+   },
+   "faq": {
+    "en": [
+     {
+      "q": "Is an agent always more advanced and better than a workflow?",
+      "a": "No. An agent is more flexible, but also costlier, slower, and harder to predict. For routine tasks with set steps, a workflow is usually cheaper and more reliable. Choose an agent only when the steps truly cannot be defined in advance. Start simple, then raise autonomy only when there is a clear, measurable reason."
+     },
+     {
+      "q": "How do I stop a loop from running forever?",
+      "a": "Set a maximum number of rounds and a time limit, for example 3 rounds or 10 minutes, plus a clear stop condition. Watch quota use in the first few days. When the limit is hit, make the flow stop and report to a human instead of trying on. This keeps cost and risk under control."
+     }
+    ],
+    "id": [
+     {
+      "q": "Apakah agent selalu lebih canggih dan lebih baik daripada workflow?",
+      "a": "Tidak. Agent lebih fleksibel, tetapi lebih mahal, lebih lambat, dan lebih sulit diprediksi. Untuk tugas rutin dengan langkah pasti, workflow biasanya lebih murah dan lebih dapat diandalkan. Pilih agent hanya ketika langkahnya benar-benar tidak bisa ditentukan di muka. Mulailah sederhana, lalu naikkan otonomi hanya bila ada alasan yang jelas dan terukur."
+     },
+     {
+      "q": "Bagaimana mencegah loop berjalan tanpa henti?",
+      "a": "Pasang batas maksimal putaran dan batas waktu, misalnya 3 putaran atau 10 menit, serta syarat berhenti yang jelas. Pantau pemakaian kuota pada hari-hari awal. Bila batas tercapai, minta alur berhenti dan melapor ke manusia, bukan terus mencoba. Hal ini menjaga biaya dan risiko tetap terkendali."
+     }
+    ]
+   },
+   "pv": {
+    "noCanon": true
+   },
+   "absHome": true,
+   "blkGap": true,
+   "cardSfx": true,
+   "idBody": {
+    "en": "workflows-loops-ai-agents-when-and-how-far/page.en.id-ed.body.html",
+    "id": "workflows-loops-ai-agents-when-and-how-far/page.id.id-ed.body.html"
+   },
+   "metaBlk": true
+  }
+ }
+}

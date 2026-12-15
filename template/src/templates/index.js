@@ -26,15 +26,17 @@ const card = (c, l, pfx, d) => {
 function serial(s, l, pfx, seriesList, articles) {
   const t = T[l]; const S = seriesList.find((x) => x.slug === s.slug); const total = s.total !== undefined ? s.total : (S.total || S.articles.length); const pub = S.articles.length;
   const n = S.articles.length + 1;
-  const sl = s.slides.map((x, i) => '<div class="sa-slide" role="group" aria-roledescription="' + (l === 'id' ? 'lembar' : 'slide') + '" aria-label="' + (x.aria !== undefined ? x.aria : (i + 1) + ' ' + t.part[1] + ' ' + s.slides.length + ': ' + x.code + ' ' + x.title + ', ' + x.badge) + '"><a class="sa-card" href="' + pfx + x.slug + '/' + l + '/"><span class="sa-media">' + x.media.split('PFX').join(pfx) + '</span><span class="sa-cap"><span class="sa-row"><span class="sa-code">' + x.code + '</span><span class="sa-badge is-live">' + x.badge + '</span></span><span class="sa-title">' + x.title + '</span></span></a></div>').join('');
+  const sl = s.slides.map((x, i) => '<div class="sa-slide" role="group" aria-roledescription="' + (l === 'id' ? 'lembar' : 'slide') + '" aria-label="' + (x.aria !== undefined ? x.aria.replace(/^(\d+ (?:of|dari) )\d+/, '$1' + s.slides.length) : (i + 1) + ' ' + t.part[1] + ' ' + s.slides.length + ': ' + x.code + ' ' + x.title + ', ' + x.badge) + '"><a class="sa-card" href="' + pfx + x.slug + '/' + l + '/"><span class="sa-media">' + x.media.split('PFX').join(pfx) + '</span><span class="sa-cap"><span class="sa-row"><span class="sa-code">' + x.code + '</span><span class="sa-badge is-live">' + x.badge + '</span></span><span class="sa-title">' + x.title + '</span></span></a></div>').join('');
   const w = pub >= total ? '100' : (Math.round(pub / total * 1000) / 10).toString();
   const meta = total + ' ' + (l === 'en' && total === 1 ? 'part' : t.units[0]) + ', ' + pub + ' ' + t.units[1];
   return '<article class="card s-card"><section class="sa sa-compact" aria-roledescription="' + (l === 'id' ? 'korsel' : 'carousel') + '" aria-label="' + s.aria + '" data-dot="' + s.dot + '"><div class="sa-track" id="' + s.id + '" tabindex="0">' + sl + '</div><div class="sa-ctrl"><button type="button" class="sa-btn sa-prev" aria-controls="' + s.id + '" aria-label="' + s.prev + '">&#8592;</button><div class="sa-dots"></div><span class="sa-status" aria-live="polite"></span><button type="button" class="sa-btn sa-next" aria-controls="' + s.id + '" aria-label="' + s.next + '">&#8594;</button></div></section><div class="card-body"><div class="card-top"><span class="cat">' + s.cat + '</span></div><h3><a href="' + pfx + s.slug + '/' + l + '/">' + s.title + '</a></h3><p>' + s.desc + '</p><p class="s-meta">' + meta + '</p><div class="s-bar" role="img" aria-label="' + t.sAria + ': ' + meta + '"><span style="width:' + w + '%"></span></div><p><a class="btn btn-dark" href="' + pfx + s.slug + '/' + l + '/">' + s.btn + '</a></p></div></article>';
 }
 function render(D, key, ctx) {
-  const { articles, seriesOf, seriesList } = ctx; const P = D.pages[key]; const pfx = key === 'root' ? './' : '../';
+  const { articles, seriesOf, seriesList, cmp } = ctx; const P = D.pages[key]; const pfx = key === 'root' ? './' : '../';
   const counts = {};
-  const blocks = P.blocks.map((B) => {
+  // Hanya artikel dan serial yang ada di data (status published) yang tampil; kartu terbaru dulu, slide mengikuti urutan serial.
+  const blocks = P.blocks.map((B0) => {
+    const B = { ...B0, cards: B0.cards.filter((c) => articles[c.slug]).sort((x, y) => cmp(x.slug, y.slug)), serials: B0.serials.filter((s) => seriesList.some((q) => q.slug === s.slug)).map((s) => ({ ...s, slides: s.slides.filter((x) => articles[x.slug] || seriesList.some((q) => q.slug === x.slug)) })) };
     const l = B.lang;
     const cards = B.cards.map((c) => card(c, l, pfx, derive(c.slug, l, articles, seriesOf)));
     const cats = {}; B.cards.forEach((c) => { cats[c.cat] = (cats[c.cat] || 0) + 1; });
