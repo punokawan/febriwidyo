@@ -1,0 +1,20 @@
+{
+  "slug": "connect-domain-and-https-on-vps",
+  "ogImage": "2026-12-08-a4-hero-b-v1",
+  "editions": {
+    "page": {
+      "en": {
+        "title": "Connect Your Domain and Enable HTTPS on a VPS",
+        "cat": "Security & Infrastructure"
+      },
+      "id": {
+        "title": "Hubungkan Domain dan Aktifkan HTTPS di VPS",
+        "cat": "Keamanan & Infrastruktur"
+      }
+    }
+  },
+  "cardCat": {
+    "en": "Security & Infrastructure",
+    "id": "Keamanan & Infrastruktur"
+  }
+}

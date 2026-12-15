@@ -1,0 +1,20 @@
+{
+  "slug": "monitor-vps-apps-and-security-updates",
+  "ogImage": "2026-12-08-a6-hero-b-v1",
+  "editions": {
+    "page": {
+      "en": {
+        "title": "Monitor VPS Apps and Manage Security Updates",
+        "cat": "Infrastructure & Security"
+      },
+      "id": {
+        "title": "Pantau Aplikasi VPS dan Kelola Pembaruan Keamanan",
+        "cat": "Infrastruktur & Keamanan"
+      }
+    }
+  },
+  "cardCat": {
+    "en": "Security & Infrastructure",
+    "id": "Keamanan & Infrastruktur"
+  }
+}

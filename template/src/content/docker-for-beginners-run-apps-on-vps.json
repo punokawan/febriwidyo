@@ -1,0 +1,16 @@
+{
+  "slug": "docker-for-beginners-run-apps-on-vps",
+  "ogImage": "2026-12-09-a8-hero-a-v2",
+  "editions": {
+    "page": {
+      "en": {
+        "title": "Docker for Beginners: Run Apps in Containers",
+        "cat": "Infrastructure & Security"
+      },
+      "id": {
+        "title": "Docker untuk Pemula: Jalankan Aplikasi di Container",
+        "cat": "Infrastruktur & Keamanan"
+      }
+    }
+  }
+}

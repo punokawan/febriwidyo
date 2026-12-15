@@ -1,0 +1,4 @@
+function setLang(l){l=l==='en'?'en':'id';document.documentElement.lang=l;document.querySelectorAll('[data-language]').forEach(function(e){e.hidden=e.dataset.language!==l;});document.querySelectorAll('[data-l]').forEach(function(a){a.setAttribute('aria-current',String(a.dataset.l===l));});document.title=T[l];try{localStorage.setItem('fw-lang',l);}catch(e){}}
+function fromLocation(){var s=D;if(!/\/(id|en)\/$/.test(location.pathname)){try{s=localStorage.getItem('fw-lang')||D;}catch(e){}}setLang(location.hash==='#en'?'en':location.hash==='#id'?'id':s);}
+document.querySelectorAll('[data-l]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();history.replaceState(null,'',location.pathname+'#'+a.dataset.l);setLang(a.dataset.l);});});
+window.addEventListener('hashchange',fromLocation);fromLocation();

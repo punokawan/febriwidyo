@@ -1,0 +1,10 @@
+{
+  "letter": "A",
+  "slug": "series-secure-vps-to-ai-agents",
+  "title": { "en": "A Secure VPS, from Apps to AI Agents", "id": "VPS Aman, dari Aplikasi ke Agent AI" },
+  "articles": [
+    "secure-your-first-vps", "deploy-app-on-vps-with-systemd", "store-secrets-and-api-keys-safely-vps",
+    "connect-domain-and-https-on-vps", "backup-vps-app-and-test-restore", "monitor-vps-apps-and-security-updates",
+    "run-your-first-ai-bot-safely-on-vps", "docker-for-beginners-run-apps-on-vps", "limit-ai-agent-permissions-and-check-security"
+  ]
+}

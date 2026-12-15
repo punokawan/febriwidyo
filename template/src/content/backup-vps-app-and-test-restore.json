@@ -1,0 +1,20 @@
+{
+  "slug": "backup-vps-app-and-test-restore",
+  "ogImage": "2026-12-08-a5-hero-b-v1",
+  "editions": {
+    "page": {
+      "en": {
+        "title": "Back Up Your VPS App and Test the Restore",
+        "cat": "Security & Infrastructure"
+      },
+      "id": {
+        "title": "Backup Aplikasi VPS dan Uji Pemulihannya",
+        "cat": "Keamanan & Infrastruktur"
+      }
+    }
+  },
+  "cardCat": {
+    "en": "Security & Infrastructure",
+    "id": "Keamanan & Infrastruktur"
+  }
+}

@@ -1,0 +1,590 @@
+{
+ "slug": "series-secure-vps-to-ai-agents",
+ "defaultLang": "id",
+ "dateModified": "2026-12-08",
+ "ogImage": "secure-your-first-vps/2026-12-07-vps-hero-b-v1.png",
+ "titles": {},
+ "lang": {
+  "id": {
+   "title": "Serial A: VPS Aman, dari Aplikasi ke Agent AI | Febrianto Widyoutomo",
+   "desc": "Serial A: 9 artikel bertahap untuk mengamankan VPS, menjalankan aplikasi, lalu lanjut ke bot dan agent AI. Bagian 1 sampai 9 sudah terbit.",
+   "ldDesc": "Serial A: 9 artikel bertahap untuk mengamankan VPS, menjalankan aplikasi, lalu lanjut ke bot dan agent AI. Bagian 1 sampai 9 sudah terbit.",
+   "hasPart": "Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi",
+   "nav": [
+    "Dampak",
+    "Pengalaman",
+    "Karya",
+    "Blog",
+    "Kontak"
+   ],
+   "crumb": {
+    "home": "Beranda",
+    "series": "Serial A"
+   },
+   "kicker": "// Serial A · 9 bagian · 9 terbit",
+   "h1": {
+    "pre": "Serial A: ",
+    "accent": "VPS Aman, dari Aplikasi ke Agent AI."
+   },
+   "sub": "Panduan bertahap untuk pemula dan builder: amankan VPS, jalankan aplikasi, lalu lanjut ke bot dan agent AI.",
+   "glossary": "Glosarium bersama (118 istilah) →",
+   "glossaryHref": "../glosarium/id/",
+   "sa": {
+    "role": "korsel",
+    "label": "Lembar episode Serial A",
+    "dot": "Ke lembar",
+    "slideRole": "lembar",
+    "prev": "Lembar sebelumnya",
+    "next": "Lembar berikutnya",
+    "hint": "Geser atau pakai panah untuk melihat A1-A9."
+   },
+   "ofWord": "dari",
+   "cover": {
+    "badge": "9 bagian",
+    "title": "VPS Aman, dari Aplikasi ke Agent AI",
+    "aria": "Serial A: VPS Aman, dari Aplikasi ke Agent AI"
+   },
+   "state": "Terbit",
+   "slides": [
+    {
+     "slug": "secure-your-first-vps",
+     "code": "A1",
+     "draft": false,
+     "short": "Amankan VPS-mu"
+    },
+    {
+     "slug": "deploy-app-on-vps-with-systemd",
+     "code": "A2",
+     "draft": false,
+     "short": "Deploy dengan systemd"
+    },
+    {
+     "slug": "store-secrets-and-api-keys-safely-vps",
+     "code": "A3",
+     "draft": false,
+     "short": "Secret &amp; kunci API"
+    },
+    {
+     "slug": "connect-domain-and-https-on-vps",
+     "code": "A4",
+     "draft": false,
+     "short": "Domain &amp; HTTPS"
+    },
+    {
+     "slug": "backup-vps-app-and-test-restore",
+     "code": "A5",
+     "draft": false,
+     "short": "Backup &amp; uji restore"
+    },
+    {
+     "slug": "monitor-vps-apps-and-security-updates",
+     "code": "A6",
+     "draft": false,
+     "short": "Pantau &amp; pembaruan"
+    },
+    {
+     "slug": "run-your-first-ai-bot-safely-on-vps",
+     "code": "A7",
+     "draft": false,
+     "short": "Bot AI pertama"
+    },
+    {
+     "slug": "docker-for-beginners-run-apps-on-vps",
+     "code": "A8",
+     "draft": false,
+     "short": "Docker untuk pemula"
+    },
+    {
+     "slug": "limit-ai-agent-permissions-and-check-security",
+     "code": "A9",
+     "draft": true,
+     "short": "Batasi agent AI"
+    }
+   ],
+   "fork": "Setelah A6, pilih sesuai kebutuhan",
+   "lanes": [
+    {
+     "cls": "rm-lane rm-main",
+     "tag": "Jalur utama",
+     "h": "Jalur aplikasi umum",
+     "p": "Cukup sampai A6 bila VPS-mu hanya untuk web atau aplikasi biasa.",
+     "codes": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6"
+     ],
+     "titles": [
+      "Amankan VPS-mu",
+      "Deploy dengan systemd",
+      "Secret &amp; kunci API",
+      "Domain &amp; HTTPS",
+      "Backup &amp; uji restore",
+      "Pantau &amp; pembaruan"
+     ]
+    },
+    {
+     "cls": "rm-lane rm-opt",
+     "tag": "Opsional · setelah A6",
+     "h": "Opsional: container",
+     "p": "A8 setelah A6, bila ingin memakai Docker. Bukan syarat untuk A7.",
+     "codes": [
+      "A8"
+     ],
+     "titles": [
+      "Docker untuk pemula"
+     ]
+    },
+    {
+     "cls": "rm-lane rm-ai",
+     "tag": "Lanjutan · setelah A1-A6",
+     "h": "Jalur agent AI",
+     "p": "A7 → A9, setelah A1-A6. A7 memakai ulang layanan, secret, backup, dan pemantauan dari A2-A6.",
+     "codes": [
+      "A7",
+      "A9"
+     ],
+     "titles": [
+      "Bot AI pertama",
+      "Batasi agent AI"
+     ]
+    }
+   ],
+   "laneBreak": true,
+   "warn": "Nama model, harga, kuota, dan versi perangkat lunak cepat berubah. Setiap artikel mencantumkan sumber dan tanggal tinjauannya; perintah di A1 diuji di VPS publik Ubuntu 24.04.5 pada 8 Des 2026 (panel penyedia dan salinan off-site belum diuji, mengikuti dokumentasi resmi penyedia). A2-A9 sudah terbit dan perintahnya belum diuji di VPS nyata.",
+   "order": "Urutan baca",
+   "list": "Daftar artikel",
+   "cards": [
+    {
+     "slug": "secure-your-first-vps",
+     "srcset": "2026-12-07-vps-hero-b-v1-800.webp 800w",
+     "png": "2026-12-07-vps-hero-b-v1.png",
+     "w": 1672,
+     "h": 941,
+     "cat": "Bagian 1 · A1",
+     "badge": "Terbit",
+     "title": "Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi",
+     "blurb": "SSH key, firewall, pembaruan otomatis, secret terlindungi, dan backup teruji sebelum VPS dipakai produksi.",
+     "read": "Baca →"
+    },
+    {
+     "slug": "deploy-app-on-vps-with-systemd",
+     "srcset": "2026-12-08-a2-hero-b-v1-800.webp 800w",
+     "png": "2026-12-08-a2-hero-b-v1.png",
+     "w": 1672,
+     "h": 941,
+     "cat": "Bagian 2 · A2",
+     "badge": "Terbit",
+     "title": "Deploy Aplikasi Pertamamu di VPS dengan systemd",
+     "blurb": "User layanan tanpa sudo, hardening aman, log journalctl, pembaruan versi, dan rollback sederhana.",
+     "read": "Baca →"
+    },
+    {
+     "slug": "store-secrets-and-api-keys-safely-vps",
+     "srcset": "2026-12-08-a3-hero-b-v1-800.webp 800w",
+     "png": "2026-12-08-a3-hero-b-v1.png",
+     "w": 1672,
+     "h": 941,
+     "cat": "Bagian 3 · A3",
+     "badge": "Terbit",
+     "title": "Simpan Secret dan Kunci API dengan Aman di VPS",
+     "blurb": "EnvironmentFile 600 vs credential systemd terenkripsi, secret di luar Git, rotasi, dan batas pemakaian.",
+     "read": "Baca →"
+    },
+    {
+     "slug": "connect-domain-and-https-on-vps",
+     "srcset": "2026-12-08-a4-hero-b-v1-800.webp 800w",
+     "png": "2026-12-08-a4-hero-b-v1.png",
+     "w": 1672,
+     "h": 941,
+     "cat": "Bagian 4 · A4",
+     "badge": "Terbit",
+     "title": "Hubungkan Domain dan Aktifkan HTTPS di VPS",
+     "blurb": "Record DNS A/AAAA, UFW 80/443, reverse proxy Caddy dengan HTTPS otomatis, dan cek TLS.",
+     "read": "Baca →"
+    },
+    {
+     "slug": "backup-vps-app-and-test-restore",
+     "srcset": "2026-12-08-a5-hero-b-v1-800.webp 800w",
+     "png": "2026-12-08-a5-hero-b-v1.png",
+     "w": 1672,
+     "h": 941,
+     "cat": "Bagian 5 · A5",
+     "badge": "Terbit",
+     "title": "Backup Aplikasi VPS dan Uji Pemulihannya",
+     "blurb": "Backup Restic terenkripsi lewat timer systemd, salinan di luar server, retensi, dan uji restore terpisah.",
+     "read": "Baca →"
+    },
+    {
+     "slug": "monitor-vps-apps-and-security-updates",
+     "srcset": "2026-12-08-a6-hero-b-v1-800.webp 800w",
+     "png": "2026-12-08-a6-hero-b-v1.png",
+     "w": 1672,
+     "h": 941,
+     "cat": "Bagian 6 · A6",
+     "badge": "Terbit",
+     "title": "Pantau Aplikasi VPS dan Kelola Pembaruan Keamanan",
+     "blurb": "Cek kesehatan layanan, batasi log, peringatan saat layanan gagal, dan pembaruan keamanan otomatis.",
+     "read": "Baca →"
+    },
+    {
+     "slug": "run-your-first-ai-bot-safely-on-vps",
+     "srcset": "2026-12-08-a7-hero-b-v1-800.webp 800w",
+     "png": "2026-12-08-a7-hero-b-v1.png",
+     "w": 1672,
+     "h": 941,
+     "cat": "Bagian 7 · A7",
+     "badge": "Terbit",
+     "title": "Jalankan Bot AI Pertamamu di VPS dengan Aman",
+     "blurb": "Bot Telegram dengan long polling, allowlist chat, secret lewat LoadCredential, hardening, dan batas biaya API.",
+     "read": "Baca →"
+    },
+    {
+     "slug": "docker-for-beginners-run-apps-on-vps",
+     "srcset": "2026-12-09-a8-hero-a-v2-800.webp 800w, 2026-12-09-a8-hero-a-v2-1600.webp 1600w",
+     "png": "2026-12-09-a8-hero-a-v2.png",
+     "w": 1672,
+     "h": 941,
+     "cat": "Bagian 8 · A8",
+     "badge": "Terbit",
+     "title": "Docker untuk Pemula: Jalankan Aplikasi di Container",
+     "blurb": "Opsional: jalankan aplikasi di container Docker dan Docker Compose tanpa membuka akses berlebih.",
+     "read": "Baca →"
+    },
+    {
+     "slug": "limit-ai-agent-permissions-and-check-security",
+     "srcset": "2026-12-09-a9-hero-a-v2-800.webp 800w, 2026-12-09-a9-hero-a-v2-1600.webp 1600w",
+     "png": "2026-12-09-a9-hero-a-v2.png",
+     "w": 1672,
+     "h": 941,
+     "cat": "Bagian 9 · A9",
+     "badge": "Terbit",
+     "title": "Batasi Wewenang dan Periksa Keamanan Agent AI",
+     "blurb": "Batasi tool yang boleh dipakai agent, minta persetujuan tindakan, dan periksa keamanannya secara berkala.",
+     "read": "Baca →"
+    }
+   ],
+   "date": "8 Des 2026",
+   "start": {
+    "h": "Mulai dari mana?",
+    "p": "Tidak harus mulai dari A1. Pilih titik mulai sesuai yang sudah kamu punya.",
+    "items": [
+     {
+      "slug": "secure-your-first-vps",
+      "label": "Baru menyewa VPS Ubuntu 24.04 kosong? Mulai di A1",
+      "note": "Sudah punya VPS baru Ubuntu 24.04 LTS dengan SSH port 22, IP server, dan laptop dengan OpenSSH."
+     },
+     {
+      "slug": "deploy-app-on-vps-with-systemd",
+      "label": "Sudah punya VPS aman dan user sudo? Mulai di A2",
+      "note": "Sudah punya VPS Ubuntu 24.04 LTS yang diamankan (SSH key, UFW, update) serta akun user sudo non-root (bukan root) dan systemd/Python 3.12."
+     },
+     {
+      "slug": "connect-domain-and-https-on-vps",
+      "label": "Aplikasi sudah jalan di VPS dan punya domain? Mulai di A4",
+      "note": "Sudah punya VPS aman dengan layanan systemd aktif di 127.0.0.1:3000 (secret sudah di luar kode) dan domain aktif yang catatan DNS A/AAAA-nya bisa diatur."
+     },
+     {
+      "slug": "run-your-first-ai-bot-safely-on-vps",
+      "label": "Fondasi VPS produksi lengkap dan ingin pasang bot AI? Mulai di A7",
+      "note": "Sudah punya VPS Ubuntu 24.04 dengan fondasi A1 sampai A6 aktif (user sudo, Python 3.12, pola secret root-only, backup terjadwal, pemantauan/OnFailure), plus token bot Telegram (@BotFather) dan kunci API LLM."
+     }
+    ],
+    "note": "A3, A5, dan A6 memakai hasil artikel sebelumnya, jadi baca berurutan."
+   }
+  },
+  "en": {
+   "title": "Series A: A Secure VPS, from Apps to AI Agents | Febrianto Widyoutomo",
+   "desc": "Series A: 9 step-by-step articles to secure a VPS, run apps, then move on to bots and AI agents. Parts 1 to 9 are published.",
+   "ldDesc": "Series A: 9 step-by-step articles to secure a VPS, run apps, then move on to bots and AI agents. Parts 1 to 9 are published.",
+   "hasPart": "Secure Your First VPS Before Using It for Production",
+   "nav": [
+    "Impact",
+    "Experience",
+    "Work",
+    "Blog",
+    "Contact"
+   ],
+   "crumb": {
+    "home": "Home",
+    "series": "Series A"
+   },
+   "kicker": "// Series A · 9 parts · 9 published",
+   "h1": {
+    "pre": "Series A: ",
+    "accent": "A Secure VPS, from Apps to AI Agents."
+   },
+   "sub": "A step-by-step guide for beginners and builders: secure a VPS, run apps, then move on to bots and AI agents.",
+   "glossary": "Shared glossary (118 terms) →",
+   "glossaryHref": "../glosarium/en/",
+   "sa": {
+    "role": "carousel",
+    "label": "Series A episode slides",
+    "dot": "Go to slide",
+    "slideRole": "slide",
+    "prev": "Previous slide",
+    "next": "Next slide",
+    "hint": "Swipe or use the arrows to browse A1-A9."
+   },
+   "ofWord": "of",
+   "cover": {
+    "badge": "9 parts",
+    "title": "A Secure VPS, from Apps to AI Agents",
+    "aria": "Series A: A Secure VPS, from Apps to AI Agents"
+   },
+   "state": "Published",
+   "slides": [
+    {
+     "slug": "secure-your-first-vps",
+     "code": "A1",
+     "draft": false,
+     "short": "Secure your VPS"
+    },
+    {
+     "slug": "deploy-app-on-vps-with-systemd",
+     "code": "A2",
+     "draft": false,
+     "short": "Deploy with systemd"
+    },
+    {
+     "slug": "store-secrets-and-api-keys-safely-vps",
+     "code": "A3",
+     "draft": false,
+     "short": "Secrets &amp; API keys"
+    },
+    {
+     "slug": "connect-domain-and-https-on-vps",
+     "code": "A4",
+     "draft": false,
+     "short": "Domain &amp; HTTPS"
+    },
+    {
+     "slug": "backup-vps-app-and-test-restore",
+     "code": "A5",
+     "draft": false,
+     "short": "Backup &amp; restore test"
+    },
+    {
+     "slug": "monitor-vps-apps-and-security-updates",
+     "code": "A6",
+     "draft": false,
+     "short": "Monitoring &amp; updates"
+    },
+    {
+     "slug": "run-your-first-ai-bot-safely-on-vps",
+     "code": "A7",
+     "draft": false,
+     "short": "Your first AI bot"
+    },
+    {
+     "slug": "docker-for-beginners-run-apps-on-vps",
+     "code": "A8",
+     "draft": true,
+     "short": "Docker for beginners"
+    },
+    {
+     "slug": "limit-ai-agent-permissions-and-check-security",
+     "code": "A9",
+     "draft": true,
+     "short": "Limit AI agents"
+    }
+   ],
+   "fork": "After A6, pick what you need",
+   "lanes": [
+    {
+     "cls": "rm-lane rm-main",
+     "tag": "Main track",
+     "h": "General app track",
+     "p": "Stopping at A6 is fine if your VPS only runs a website or regular app.",
+     "codes": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6"
+     ],
+     "titles": [
+      "Secure your VPS",
+      "Deploy with systemd",
+      "Secrets &amp; API keys",
+      "Domain &amp; HTTPS",
+      "Backup &amp; restore test",
+      "Monitoring &amp; updates"
+     ]
+    },
+    {
+     "cls": "rm-lane rm-opt",
+     "tag": "Optional · after A6",
+     "h": "Optional: containers",
+     "p": "A8 after A6 if you want Docker. It is not required for A7.",
+     "codes": [
+      "A8"
+     ],
+     "titles": [
+      "Docker for beginners"
+     ]
+    },
+    {
+     "cls": "rm-lane rm-ai",
+     "tag": "Next · after A1-A6",
+     "h": "AI agent track",
+     "p": "A7 → A9, after A1-A6. A7 reuses the services, secrets, backups, and monitoring from A2-A6.",
+     "codes": [
+      "A7",
+      "A9"
+     ],
+     "titles": [
+      "Your first AI bot",
+      "Limit AI agents"
+     ]
+    }
+   ],
+   "laneBreak": true,
+   "warn": "Model names, prices, quotas, and software versions change quickly. Each article lists its sources and review date; the commands in A1 were tested on a public Ubuntu 24.04.5 VPS on 8 Dec 2026 (provider-panel parts and off-site copies were not tested and follow the providers’ official documentation). A2-A9 are published and their commands have not been tested on a real VPS.",
+   "order": "Reading order",
+   "list": "Articles",
+   "cards": [
+    {
+     "slug": "secure-your-first-vps",
+     "srcset": "2026-12-07-vps-hero-b-v1-800.webp 800w",
+     "png": "2026-12-07-vps-hero-b-v1.png",
+     "w": 1672,
+     "h": 941,
+     "cat": "Part 1 · A1",
+     "badge": "Published",
+     "title": "Secure Your First VPS Before Using It for Production",
+     "blurb": "SSH keys, firewall, automatic updates, protected secrets, and tested backups before production use.",
+     "read": "Read →"
+    },
+    {
+     "slug": "deploy-app-on-vps-with-systemd",
+     "srcset": "2026-12-08-a2-hero-b-v1-800.webp 800w",
+     "png": "2026-12-08-a2-hero-b-v1.png",
+     "w": 1672,
+     "h": 941,
+     "cat": "Part 2 · A2",
+     "badge": "Published",
+     "title": "Deploy Your First App on a VPS with systemd",
+     "blurb": "Non-sudo service user, safe hardening, journalctl logs, version updates, and simple rollback.",
+     "read": "Read →"
+    },
+    {
+     "slug": "store-secrets-and-api-keys-safely-vps",
+     "srcset": "2026-12-08-a3-hero-b-v1-800.webp 800w",
+     "png": "2026-12-08-a3-hero-b-v1.png",
+     "w": 1672,
+     "h": 941,
+     "cat": "Part 3 · A3",
+     "badge": "Published",
+     "title": "Store Secrets and API Keys Safely on a VPS",
+     "blurb": "EnvironmentFile 600 vs encrypted systemd credentials, secrets out of Git, rotation, and usage caps.",
+     "read": "Read →"
+    },
+    {
+     "slug": "connect-domain-and-https-on-vps",
+     "srcset": "2026-12-08-a4-hero-b-v1-800.webp 800w",
+     "png": "2026-12-08-a4-hero-b-v1.png",
+     "w": 1672,
+     "h": 941,
+     "cat": "Part 4 · A4",
+     "badge": "Published",
+     "title": "Connect Your Domain and Enable HTTPS on a VPS",
+     "blurb": "DNS A/AAAA records, UFW 80/443, Caddy reverse proxy with automatic HTTPS, and TLS checks.",
+     "read": "Read →"
+    },
+    {
+     "slug": "backup-vps-app-and-test-restore",
+     "srcset": "2026-12-08-a5-hero-b-v1-800.webp 800w",
+     "png": "2026-12-08-a5-hero-b-v1.png",
+     "w": 1672,
+     "h": 941,
+     "cat": "Part 5 · A5",
+     "badge": "Published",
+     "title": "Back Up Your VPS App and Test the Restore",
+     "blurb": "Encrypted Restic backups on a systemd timer, off-site copies, retention, and an isolated restore test.",
+     "read": "Read →"
+    },
+    {
+     "slug": "monitor-vps-apps-and-security-updates",
+     "srcset": "2026-12-08-a6-hero-b-v1-800.webp 800w",
+     "png": "2026-12-08-a6-hero-b-v1.png",
+     "w": 1672,
+     "h": 941,
+     "cat": "Part 6 · A6",
+     "badge": "Published",
+     "title": "Monitor VPS Apps and Manage Security Updates",
+     "blurb": "Check service health, cap logs, get alerted on failures, and apply automatic security updates.",
+     "read": "Read →"
+    },
+    {
+     "slug": "run-your-first-ai-bot-safely-on-vps",
+     "srcset": "2026-12-08-a7-hero-b-v1-800.webp 800w",
+     "png": "2026-12-08-a7-hero-b-v1.png",
+     "w": 1672,
+     "h": 941,
+     "cat": "Part 7 · A7",
+     "badge": "Published",
+     "title": "Run Your First AI Bot Safely on a VPS",
+     "blurb": "A Telegram bot with long polling, a chat allowlist, LoadCredential secrets, hardening, and API spend caps.",
+     "read": "Read →"
+    },
+    {
+     "slug": "docker-for-beginners-run-apps-on-vps",
+     "srcset": "2026-12-09-a8-hero-a-v2-800.webp 800w, 2026-12-09-a8-hero-a-v2-1600.webp 1600w",
+     "png": "2026-12-09-a8-hero-a-v2.png",
+     "w": 1672,
+     "h": 941,
+     "cat": "Part 8 · A8",
+     "badge": "Published",
+     "title": "Docker for Beginners: Run Apps in Containers",
+     "blurb": "Optional: run apps in Docker containers and Docker Compose without granting excess access.",
+     "read": "Read →"
+    },
+    {
+     "slug": "limit-ai-agent-permissions-and-check-security",
+     "srcset": "2026-12-09-a9-hero-a-v2-800.webp 800w, 2026-12-09-a9-hero-a-v2-1600.webp 1600w",
+     "png": "2026-12-09-a9-hero-a-v2.png",
+     "w": 1672,
+     "h": 941,
+     "cat": "Part 9 · A9",
+     "badge": "Published",
+     "title": "Limit AI Agent Permissions and Check Its Security",
+     "blurb": "Limit which tools an agent may use, require approval for actions, and review its security regularly.",
+     "read": "Read →"
+    }
+   ],
+   "date": "Dec 8, 2026",
+   "start": {
+    "h": "Where should I start?",
+    "p": "You do not have to start at A1. Pick the entry point that matches what you already have.",
+    "items": [
+     {
+      "slug": "secure-your-first-vps",
+      "label": "Just rented a fresh Ubuntu 24.04 VPS? Start at A1",
+      "note": "You already have a fresh Ubuntu 24.04 LTS VPS with SSH on port 22, its server IP, and a laptop with OpenSSH."
+     },
+     {
+      "slug": "deploy-app-on-vps-with-systemd",
+      "label": "Already have a secured VPS and sudo user? Start at A2",
+      "note": "You already have a hardened Ubuntu 24.04 LTS VPS (SSH key, UFW, updates), a non-root sudo user (not root), and systemd/Python 3.12."
+     },
+     {
+      "slug": "connect-domain-and-https-on-vps",
+      "label": "App already running on VPS and have a domain? Start at A4",
+      "note": "You already have a secured VPS with an active systemd app on 127.0.0.1:3000 (secrets kept out of code) and an active domain whose DNS A/AAAA records you control."
+     },
+     {
+      "slug": "run-your-first-ai-bot-safely-on-vps",
+      "label": "Production VPS foundation ready and want an AI bot? Start at A7",
+      "note": "You already have an Ubuntu 24.04 VPS with the A1 through A6 foundation active (sudo user, Python 3.12, root-only secrets pattern, scheduled backups, monitoring/OnFailure), plus a Telegram @BotFather token and an LLM API key."
+     }
+    ],
+    "note": "A3, A5, and A6 reuse the previous articles, so read them in order."
+   }
+  }
+ },
+ "episodes": []
+}

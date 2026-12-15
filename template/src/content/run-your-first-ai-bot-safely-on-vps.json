@@ -1,0 +1,20 @@
+{
+  "slug": "run-your-first-ai-bot-safely-on-vps",
+  "ogImage": "2026-12-08-a7-hero-b-v1",
+  "editions": {
+    "page": {
+      "en": {
+        "title": "Run Your First AI Bot Safely on a VPS",
+        "cat": "Agents & Integrations"
+      },
+      "id": {
+        "title": "Jalankan Bot AI Pertamamu di VPS dengan Aman",
+        "cat": "Agent & Integrasi"
+      }
+    }
+  },
+  "cardCat": {
+    "en": "Agents & Integrations",
+    "id": "Agent & Integrasi"
+  }
+}
