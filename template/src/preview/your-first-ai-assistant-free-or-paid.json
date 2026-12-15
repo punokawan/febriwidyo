@@ -1,0 +1,599 @@
+{
+  "slug": "your-first-ai-assistant-free-or-paid",
+  "kind": "article",
+  "date": "2026-12-29",
+  "ogAlt": "A glowing blue glass speech-bubble orb stands between a plain open cream porcelain box on the left and a gold-ribboned box with a stack of gold coins on the right, linked by thin blue glass arrows on a large cream podium.",
+  "moreRead": [],
+  "editions": {
+    "root": {
+      "langScript": "v1",
+      "components": [
+        "preview",
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm"
+      ],
+      "dateModified": "2026-12-29",
+      "styles": [
+        "@style-u866b24.html",
+        "@style-u458368.html",
+        "@series-style-pv.html",
+        "@style-dr-css-cb3f63.html",
+        "@style-fw-checklist-css.html",
+        "@style-sp-css.html",
+        "@style-u64bad5.html"
+      ],
+      "head": {
+        "en": {
+          "title": "Your First AI Assistant: Free or Paid?",
+          "desc": "Compare free and paid plans for ChatGPT, Claude, Google Gemini, and Meta AI as of Dec 10, 2026. Learn when free is enough and when paying makes sense now.",
+          "ogTitle": "Your First AI Assistant: Free or Paid?",
+          "ogDesc": "Compare free and paid plans for ChatGPT, Claude, Google Gemini, and Meta AI as of Dec 10, 2026. Learn when free is enough and when paying makes sense now.",
+          "ogAlt": "A glowing blue glass speech-bubble orb stands between a plain open cream porcelain box on the left and a gold-ribboned box with a stack of gold coins on the right, linked by thin blue glass arrows on a large cream podium.",
+          "twTitle": "Your First AI Assistant: Free or Paid?",
+          "twDesc": "Compare free and paid plans for ChatGPT, Claude, Google Gemini, and Meta AI as of Dec 10, 2026. Learn when free is enough and when paying makes sense now.",
+          "ld": {
+            "raw": {
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "BlogPosting",
+                  "headline": "Your First AI Assistant: Free or Paid?",
+                  "alternativeHeadline": "Asisten AI Pertama: Pilih Gratis atau Berbayar?",
+                  "description": "Compare free and paid plans for ChatGPT, Claude, Google Gemini, and Meta AI as of Dec 10, 2026. Learn when free is enough and when paying makes sense now.",
+                  "inLanguage": "en",
+                  "author": {
+                    "@type": "Person",
+                    "name": "Febrianto Widyoutomo"
+                  },
+                  "datePublished": "2026-12-29",
+                  "dateModified": "2026-12-29"
+                },
+                {
+                  "@type": "FAQPage",
+                  "inLanguage": "en",
+                  "mainEntity": [
+                    {
+                      "@type": "Question",
+                      "name": "Should beginners pay for an AI assistant subscription right away?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "No. ChatGPT Free, Claude Free, and free Google Gemini already cover prompt practice, short document summaries, and everyday drafting. Consider upgrading only after free message caps, file upload limits, or reasoning depth start slowing down real recurring work multiple times a week."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "What is the main difference between Google AI Plus and ChatGPT Go as of December 2026?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "As of Dec 10, 2026, Google AI Plus costs $4.99/month (Rp 75k/month in Indonesia) and bundles 400 GB of cloud storage, Gemini 4 Hydrogen access, and Gemini in Gmail. ChatGPT Go ($8/month US, localized in select markets) expands Free-tier tools, uploads, and image limits, but explicitly notes that the plan may include ads."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "When is a $20/month standard plan like Claude Pro or ChatGPT Plus worth paying for?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "A $20/month plan makes sense when you rely on AI nearly every day for serious work, upload long documents regularly, need stronger reasoning models such as Claude Opus or GPT-6.2, want built-in coding tools like Claude Code or Codex, or prefer an ad-free workspace with higher limits."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "Should beginners use an AI API instead of a chat subscription to save money?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "For everyday personal chatting, a consumer subscription is simpler because your monthly cost stays predictable and includes web/mobile apps, web search, memory, and file uploads out of the box. Pay-per-token APIs only become worthwhile when you build your own scripts, bots, or custom software automations."
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "rawFaqLang": "en",
+            "cfgFaq": [
+              "@type",
+              "inLanguage",
+              "mainEntity"
+            ]
+          }
+        }
+      },
+      "en": {
+        "cfgDesc": "Compare free and paid plans for ChatGPT, Claude, Google Gemini, and Meta AI as of Dec 10, 2026. Learn when free is enough and when paying makes sense now.",
+        "cfgTitle": "Your First AI Assistant: Free or Paid?",
+        "cat": "Learning AI",
+        "title": "Your First AI Assistant: Free or Paid?",
+        "desc": "Compare free and paid plans for ChatGPT, Claude, Google Gemini, and Meta AI as of Dec 10, 2026. Learn when free is enough and when paying makes sense now.",
+        "readMin": 6,
+        "heroAlt": "A glowing blue glass speech-bubble orb stands between a plain open cream porcelain box on the left and a gold-ribboned box with a stack of gold coins on the right, linked by thin blue glass arrows on a large cream podium.",
+        "toc": "<li><a href=\"#en-s1\">Comparing the free tiers of 4 popular assistants</a></li><li><a href=\"#en-s2\">Paid plans: budget and standard tiers</a></li><li><a href=\"#en-s3\">Three signs you are ready to upgrade</a></li><li><a href=\"#en-s4\">How to check your choice</a></li><li><a href=\"#en-s5\">Privacy before pasting personal information</a></li><li><a href=\"#en-s6\">Why you do not need an API yet</a></li><li><a href=\"#en-s7\">Sources and attribution</a></li><li><a href=\"#en-faq\">Frequently asked questions</a></li>",
+        "kicker": "Learning AI from Zero · C2 <span class=\"badge-draft\">Draft · Preview</span>",
+        "dateText": "Planned Dec 29, 2026",
+        "heroFigure": "<img src=\"./d2-1.webp?v=2\" width=\"960\" height=\"540\" alt=\"A glowing blue glass speech-bubble orb stands between a plain open cream porcelain box on the left and a gold-ribboned box with a stack of gold coins on the right, linked by thin blue glass arrows on a large cream podium.\" fetchpriority=\"high\" />",
+        "cta": {
+          "kick": "Summary",
+          "title": "Want the short version?",
+          "text": "Read the quick summary and FAQ on this page.",
+          "href": "#en-faq",
+          "btn": "Open the FAQ"
+        },
+        "relatedRaw": "<article class=\"card\"><a class=\"card-media\" href=\"../ai-for-beginners-6-levels-of-using-ai/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../ai-for-beginners-6-levels-of-using-ai/d1-hero.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Learning AI</span><span class=\"badge-draft\">Draft · Preview</span></div><h3><a href=\"../ai-for-beginners-6-levels-of-using-ai/\">AI for Beginners: 6 Levels of Using AI</a></h3><p><a class=\"more\" href=\"../ai-for-beginners-6-levels-of-using-ai/\">Read article →</a></p></div></article><article class=\"card\"><a class=\"card-media\" href=\"../save-tokens-trim-context-before-sending/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../save-tokens-trim-context-before-sending/t8-1.webp\" width=\"1672\" height=\"941\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Cost & Efficiency</span><span class=\"badge-draft\">Draft · Preview</span></div><h3><a href=\"../save-tokens-trim-context-before-sending/\">Save Tokens: Trim Your Context Before Sending</a></h3><p><a class=\"more\" href=\"../save-tokens-trim-context-before-sending/\">Read article →</a></p></div></article>",
+        "pagerAria": "Series C: Learning AI from Zero navigation",
+        "spMeta": "Series C: Learning AI from Zero · Part 2 of 9 · ",
+        "sideKick": "Series",
+        "sideTitle": "Series C: Learning AI from Zero",
+        "sideLine": "Part 2 of 9.",
+        "body": "your-first-ai-assistant-free-or-paid/root.en.body.html",
+        "nextOverride": {
+          "slug": "better-ai-prompts-context-task-criteria-examples",
+          "dir": "Next · C3 →",
+          "title": "Better AI Prompts: Context, Task, Criteria, Examples"
+        }
+      },
+      "id": {
+        "cfgDesc": "Bandingkan paket gratis dan berbayar ChatGPT, Claude, Google Gemini, dan Meta AI per 10 Des 2026. Ketahui kapan cukup gratis dan kapan layak berlangganan.",
+        "cfgTitle": "Asisten AI Pertama: Pilih Gratis atau Berbayar?",
+        "cat": "Belajar AI",
+        "title": "Asisten AI Pertama: Pilih Gratis atau Berbayar?",
+        "desc": "Bandingkan paket gratis dan berbayar ChatGPT, Claude, Google Gemini, dan Meta AI per 10 Des 2026. Ketahui kapan cukup gratis dan kapan layak berlangganan.",
+        "readMin": 6,
+        "heroAlt": "Bola gelembung percakapan kaca biru bercahaya berdiri di antara kotak porselen krem terbuka di kiri dan kotak berpita emas dengan tumpukan koin emas di kanan, dihubungkan panah kaca biru tipis di atas podium krem besar.",
+        "toc": "<li><a href=\"#id-s1\">Perbandingan versi gratis 4 asisten populer</a></li><li><a href=\"#id-s2\">Paket berbayar: kelas hemat dan standar</a></li><li><a href=\"#id-s3\">Tiga tanda layak naik paket</a></li><li><a href=\"#id-s4\">Cara memeriksa pilihanmu</a></li><li><a href=\"#id-s5\">Privasi sebelum menempel informasi pribadi</a></li><li><a href=\"#id-s6\">Kapan belum perlu API?</a></li><li><a href=\"#id-s7\">Sumber dan atribusi</a></li><li><a href=\"#id-faq\">Tanya jawab</a></li>",
+        "kicker": "Belajar AI dari Nol · C2 <span class=\"badge-draft\">Draf · Pratinjau</span>",
+        "dateText": "Perkiraan terbit 29 Des 2026",
+        "heroFigure": "<img src=\"./d2-1.webp?v=2\" width=\"960\" height=\"540\" alt=\"Bola gelembung percakapan kaca biru bercahaya berdiri di antara kotak porselen krem terbuka di kiri dan kotak berpita emas dengan tumpukan koin emas di kanan, dihubungkan panah kaca biru tipis di atas podium krem besar.\" fetchpriority=\"high\" />",
+        "cta": {
+          "kick": "Ringkasan",
+          "title": "Ingin versi singkat?",
+          "text": "Baca ringkasan cepat dan tanya jawab di halaman ini.",
+          "href": "#id-faq",
+          "btn": "Buka tanya jawab"
+        },
+        "relatedRaw": "<article class=\"card\"><a class=\"card-media\" href=\"../ai-for-beginners-6-levels-of-using-ai/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../ai-for-beginners-6-levels-of-using-ai/d1-hero.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Belajar AI</span><span class=\"badge-draft\">Draf · Pratinjau</span></div><h3><a href=\"../ai-for-beginners-6-levels-of-using-ai/\">Belajar AI dari Nol: Kenali 6 Level Penggunaannya</a></h3><p><a class=\"more\" href=\"../ai-for-beginners-6-levels-of-using-ai/\">Baca artikel →</a></p></div></article><article class=\"card\"><a class=\"card-media\" href=\"../save-tokens-trim-context-before-sending/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../save-tokens-trim-context-before-sending/t8-1.webp\" width=\"1672\" height=\"941\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Biaya & Efisiensi</span><span class=\"badge-draft\">Draf · Pratinjau</span></div><h3><a href=\"../save-tokens-trim-context-before-sending/\">Hemat Token: Rapikan Konteks Sebelum Kirim Prompt</a></h3><p><a class=\"more\" href=\"../save-tokens-trim-context-before-sending/\">Baca artikel →</a></p></div></article>",
+        "pagerAria": "Navigasi Serial C: Belajar AI dari Nol",
+        "spMeta": "Serial C: Belajar AI dari Nol · Bagian 2 dari 9 · ",
+        "sideKick": "Seri",
+        "sideTitle": "Serial C: Belajar AI dari Nol",
+        "sideLine": "Bagian 2 dari 9.",
+        "body": "your-first-ai-assistant-free-or-paid/root.id.body.html",
+        "nextOverride": {
+          "slug": "better-ai-prompts-context-task-criteria-examples",
+          "dir": "Berikutnya · C3 →",
+          "title": "Prompt AI: Konteks, Tugas, Kriteria, dan Contoh"
+        }
+      },
+      "faq": {
+        "en": [
+          {
+            "q": "Should beginners pay for an AI assistant subscription right away?",
+            "a": "No. ChatGPT Free, Claude Free, and free Google Gemini already cover prompt practice, short document summaries, and everyday drafting. Consider upgrading only after free message caps, file upload limits, or reasoning depth start slowing down real recurring work multiple times a week."
+          },
+          {
+            "q": "What is the main difference between Google AI Plus and ChatGPT Go as of December 2026?",
+            "a": "As of Dec 10, 2026, Google AI Plus costs $4.99/month (Rp 75k/month in Indonesia) and bundles 400 GB of cloud storage, Gemini 4 Hydrogen access, and Gemini in Gmail. ChatGPT Go ($8/month US, localized in select markets) expands Free-tier tools, uploads, and image limits, but explicitly notes that the plan may include ads."
+          },
+          {
+            "q": "When is a $20/month standard plan like Claude Pro or ChatGPT Plus worth paying for?",
+            "a": "A $20/month plan makes sense when you rely on AI nearly every day for serious work, upload long documents regularly, need stronger reasoning models such as Claude Opus or GPT-6.2, want built-in coding tools like Claude Code or Codex, or prefer an ad-free workspace with higher limits."
+          },
+          {
+            "q": "Should beginners use an AI API instead of a chat subscription to save money?",
+            "a": "For everyday personal chatting, a consumer subscription is simpler because your monthly cost stays predictable and includes web/mobile apps, web search, memory, and file uploads out of the box. Pay-per-token APIs only become worthwhile when you build your own scripts, bots, or custom software automations."
+          }
+        ],
+        "id": [
+          {
+            "q": "Apakah pemula harus langsung berlangganan asisten AI berbayar?",
+            "a": "Tidak perlu. ChatGPT Free, Claude Free, dan Google Gemini gratis sudah cukup untuk belajar menulis prompt, meringkas dokumen pendek, dan membantu pekerjaan harian. Kamu baru perlu mempertimbangkan paket berbayar apabila batas pesan, unggahan berkas, atau kualitas penalaran versi gratis mulai sering menghambat pekerjaan rutin setiap minggu."
+          },
+          {
+            "q": "Apa perbedaan utama paket hemat Google AI Plus dan ChatGPT Go per Desember 2026?",
+            "a": "Per 10 Des 2026, Google AI Plus berharga Rp 75 rb/bln ($4.99 AS) dengan penyimpanan cloud 400 GB, akses Gemini 4 Hydrogen, dan integrasi Gmail. ChatGPT Go ($8 AS, dengan harga lokal di pasar tertentu) memperluas kuota chat, unggahan, dan pembuatan gambar dari paket Free, tetapi mencantumkan keterangan bahwa paket ini dapat memuat iklan."
+          },
+          {
+            "q": "Kapan sebaiknya memilih paket standar $20 per bulan seperti Claude Pro atau ChatGPT Plus?",
+            "a": "Paket sekitar $20 per bulan layak dipilih jika kamu memakai AI hampir setiap hari untuk pekerjaan serius, sering mengunggah berkas panjang, membutuhkan model penalaran lebih kuat seperti Claude Opus atau GPT-6.2, ingin memakai fitur coding seperti Claude Code atau Codex, serta menginginkan ruang kerja bebas iklan."
+          },
+          {
+            "q": "Apakah pemula perlu mendaftar API agar biaya AI lebih murah daripada langganan chat?",
+            "a": "Bagi pemula yang hanya memakai AI lewat jendela chat harian, langganan paket chat lebih praktis karena biayanya tetap tiap bulan dan langsung menyediakan antarmuka web, aplikasi ponsel, pencarian web, serta unggah berkas. API bayar-per-token baru relevan ketika kamu mulai membangun skrip, bot, atau otomatisasi aplikasi sendiri."
+          }
+        ]
+      },
+      "pv": {
+        "robots": 2,
+        "assets": "local",
+        "noCanon": true,
+        "noOgUrl": true,
+        "noOgImage": true,
+        "comment": true,
+        "banner": [
+          "plain",
+          "draft"
+        ],
+        "footerFlag": true
+      },
+      "langs": [
+        "en",
+        "id"
+      ],
+      "pmKey": "d2-pm",
+      "absHome": true,
+      "serLinkUp": true
+    },
+    "page": {
+      "langScript": "v1",
+      "components": [
+        "preview",
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm",
+        "sec"
+      ],
+      "dateModified": "2026-12-29",
+      "styles": [
+        "@style-u866b24.html",
+        "@style-u458368.html",
+        "@series-style-pv.html",
+        "@style-dr-css-cb3f63.html",
+        "@style-fw-checklist-css.html",
+        "@style-sp-css.html",
+        "@style-u64bad5.html",
+        "@series-style-fx.html"
+      ],
+      "head": {
+        "en": {
+          "title": "Your First AI Assistant: Free or Paid?",
+          "desc": "Compare free and paid plans for ChatGPT, Claude, Google Gemini, and Meta AI as of Dec 10, 2026. Learn when free is enough and when paying makes sense now.",
+          "ogTitle": "Your First AI Assistant: Free or Paid?",
+          "ogDesc": "Compare free and paid plans for ChatGPT, Claude, Google Gemini, and Meta AI as of Dec 10, 2026. Learn when free is enough and when paying makes sense now.",
+          "ogAlt": "A glowing blue glass speech-bubble orb stands between a plain open cream porcelain box on the left and a gold-ribboned box with a stack of gold coins on the right, linked by thin blue glass arrows on a large cream podium.",
+          "twTitle": "Your First AI Assistant: Free or Paid?",
+          "twDesc": "Compare free and paid plans for ChatGPT, Claude, Google Gemini, and Meta AI as of Dec 10, 2026. Learn when free is enough and when paying makes sense now.",
+          "ld": {
+            "raw": {
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "BlogPosting",
+                  "headline": "Your First AI Assistant: Free or Paid?",
+                  "alternativeHeadline": "Asisten AI Pertama: Pilih Gratis atau Berbayar?",
+                  "description": "Compare free and paid plans for ChatGPT, Claude, Google Gemini, and Meta AI as of Dec 10, 2026. Learn when free is enough and when paying makes sense now.",
+                  "inLanguage": "en",
+                  "author": {
+                    "@type": "Person",
+                    "name": "Febrianto Widyoutomo",
+                    "url": "https://punokawan.github.io/febriwidyo/"
+                  },
+                  "datePublished": "2026-12-29",
+                  "dateModified": "2026-12-29",
+                  "url": "https://punokawan.github.io/febriwidyo/blog/your-first-ai-assistant-free-or-paid/en/",
+                  "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/your-first-ai-assistant-free-or-paid/en/"
+                },
+                {
+                  "@type": "FAQPage",
+                  "inLanguage": "en",
+                  "mainEntity": [
+                    {
+                      "@type": "Question",
+                      "name": "Should beginners pay for an AI assistant subscription right away?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "No. ChatGPT Free, Claude Free, and free Google Gemini already cover prompt practice, short document summaries, and everyday drafting. Consider upgrading only after free message caps, file upload limits, or reasoning depth start slowing down real recurring work multiple times a week."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "What is the main difference between Google AI Plus and ChatGPT Go as of December 2026?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "As of Dec 10, 2026, Google AI Plus costs $4.99/month (Rp 75k/month in Indonesia) and bundles 400 GB of cloud storage, Gemini 4 Hydrogen access, and Gemini in Gmail. ChatGPT Go ($8/month US, localized in select markets) expands Free-tier tools, uploads, and image limits, but explicitly notes that the plan may include ads."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "When is a $20/month standard plan like Claude Pro or ChatGPT Plus worth paying for?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "A $20/month plan makes sense when you rely on AI nearly every day for serious work, upload long documents regularly, need stronger reasoning models such as Claude Opus or GPT-6.2, want built-in coding tools like Claude Code or Codex, or prefer an ad-free workspace with higher limits."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "Should beginners use an AI API instead of a chat subscription to save money?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "For everyday personal chatting, a consumer subscription is simpler because your monthly cost stays predictable and includes web/mobile apps, web search, memory, and file uploads out of the box. Pay-per-token APIs only become worthwhile when you build your own scripts, bots, or custom software automations."
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "BreadcrumbList",
+                  "itemListElement": [
+                    {
+                      "@type": "ListItem",
+                      "position": 1,
+                      "name": "Home",
+                      "item": "https://punokawan.github.io/febriwidyo/"
+                    },
+                    {
+                      "@type": "ListItem",
+                      "position": 2,
+                      "name": "Blog",
+                      "item": "https://punokawan.github.io/febriwidyo/blog/"
+                    },
+                    {
+                      "@type": "ListItem",
+                      "position": 3,
+                      "name": "Your First AI Assistant: Free or Paid?",
+                      "item": "https://punokawan.github.io/febriwidyo/blog/your-first-ai-assistant-free-or-paid/en/"
+                    }
+                  ]
+                }
+              ]
+            },
+            "rawFaqLang": "en",
+            "cfgFaq": [
+              "@type",
+              "inLanguage",
+              "mainEntity"
+            ]
+          }
+        },
+        "id": {
+          "title": "Asisten AI Pertama: Pilih Gratis atau Berbayar?",
+          "desc": "Bandingkan paket gratis dan berbayar ChatGPT, Claude, Google Gemini, dan Meta AI per 10 Des 2026. Ketahui kapan cukup gratis dan kapan layak berlangganan.",
+          "ogTitle": "Asisten AI Pertama: Pilih Gratis atau Berbayar?",
+          "ogDesc": "Bandingkan paket gratis dan berbayar ChatGPT, Claude, Google Gemini, dan Meta AI per 10 Des 2026. Ketahui kapan cukup gratis dan kapan layak berlangganan.",
+          "ogAlt": "Bola gelembung percakapan kaca biru bercahaya berdiri di antara kotak porselen krem terbuka di kiri dan kotak berpita emas dengan tumpukan koin emas di kanan, dihubungkan panah kaca biru tipis di atas podium krem besar.",
+          "twTitle": "Asisten AI Pertama: Pilih Gratis atau Berbayar?",
+          "twDesc": "Bandingkan paket gratis dan berbayar ChatGPT, Claude, Google Gemini, dan Meta AI per 10 Des 2026. Ketahui kapan cukup gratis dan kapan layak berlangganan.",
+          "ld": {
+            "raw": {
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "BlogPosting",
+                  "headline": "Asisten AI Pertama: Pilih Gratis atau Berbayar?",
+                  "alternativeHeadline": "Your First AI Assistant: Free or Paid?",
+                  "description": "Bandingkan paket gratis dan berbayar ChatGPT, Claude, Google Gemini, dan Meta AI per 10 Des 2026. Ketahui kapan cukup gratis dan kapan layak berlangganan.",
+                  "inLanguage": "id",
+                  "author": {
+                    "@type": "Person",
+                    "name": "Febrianto Widyoutomo",
+                    "url": "https://punokawan.github.io/febriwidyo/"
+                  },
+                  "datePublished": "2026-12-29",
+                  "dateModified": "2026-12-29",
+                  "url": "https://punokawan.github.io/febriwidyo/blog/your-first-ai-assistant-free-or-paid/id/",
+                  "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/your-first-ai-assistant-free-or-paid/id/"
+                },
+                {
+                  "@type": "FAQPage",
+                  "inLanguage": "id",
+                  "mainEntity": [
+                    {
+                      "@type": "Question",
+                      "name": "Apakah pemula harus langsung berlangganan asisten AI berbayar?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Tidak perlu. ChatGPT Free, Claude Free, dan Google Gemini gratis sudah cukup untuk belajar menulis prompt, meringkas dokumen pendek, dan membantu pekerjaan harian. Kamu baru perlu mempertimbangkan paket berbayar apabila batas pesan, unggahan berkas, atau kualitas penalaran versi gratis mulai sering menghambat pekerjaan rutin setiap minggu."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "Apa perbedaan utama paket hemat Google AI Plus dan ChatGPT Go per Desember 2026?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Per 10 Des 2026, Google AI Plus berharga Rp 75 rb/bln ($4.99 AS) dengan penyimpanan cloud 400 GB, akses Gemini 4 Hydrogen, dan integrasi Gmail. ChatGPT Go ($8 AS, dengan harga lokal di pasar tertentu) memperluas kuota chat, unggahan, dan pembuatan gambar dari paket Free, tetapi mencantumkan keterangan bahwa paket ini dapat memuat iklan."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "Kapan sebaiknya memilih paket standar $20 per bulan seperti Claude Pro atau ChatGPT Plus?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Paket sekitar $20 per bulan layak dipilih jika kamu memakai AI hampir setiap hari untuk pekerjaan serius, sering mengunggah berkas panjang, membutuhkan model penalaran lebih kuat seperti Claude Opus atau GPT-6.2, ingin memakai fitur coding seperti Claude Code atau Codex, serta menginginkan ruang kerja bebas iklan."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "Apakah pemula perlu mendaftar API agar biaya AI lebih murah daripada langganan chat?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Bagi pemula yang hanya memakai AI lewat jendela chat harian, langganan paket chat lebih praktis karena biayanya tetap tiap bulan dan langsung menyediakan antarmuka web, aplikasi ponsel, pencarian web, serta unggah berkas. API bayar-per-token baru relevan ketika kamu mulai membangun skrip, bot, atau otomatisasi aplikasi sendiri."
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "BreadcrumbList",
+                  "itemListElement": [
+                    {
+                      "@type": "ListItem",
+                      "position": 1,
+                      "name": "Beranda",
+                      "item": "https://punokawan.github.io/febriwidyo/"
+                    },
+                    {
+                      "@type": "ListItem",
+                      "position": 2,
+                      "name": "Blog",
+                      "item": "https://punokawan.github.io/febriwidyo/blog/"
+                    },
+                    {
+                      "@type": "ListItem",
+                      "position": 3,
+                      "name": "Asisten AI Pertama: Pilih Gratis atau Berbayar?",
+                      "item": "https://punokawan.github.io/febriwidyo/blog/your-first-ai-assistant-free-or-paid/id/"
+                    }
+                  ]
+                }
+              ]
+            },
+            "rawFaqLang": "id",
+            "cfgFaq": [
+              "@type",
+              "inLanguage",
+              "mainEntity"
+            ]
+          }
+        }
+      },
+      "en": {
+        "cfgDesc": "Compare free and paid plans for ChatGPT, Claude, Google Gemini, and Meta AI as of Dec 10, 2026. Learn when free is enough and when paying makes sense now.",
+        "cfgTitle": "Your First AI Assistant: Free or Paid?",
+        "cat": "Learning AI",
+        "title": "Your First AI Assistant: Free or Paid?",
+        "desc": "Compare free and paid plans for ChatGPT, Claude, Google Gemini, and Meta AI as of Dec 10, 2026. Learn when free is enough and when paying makes sense now.",
+        "readMin": 6,
+        "heroAlt": "A glowing blue glass speech-bubble orb stands between a plain open cream porcelain box on the left and a gold-ribboned box with a stack of gold coins on the right, linked by thin blue glass arrows on a large cream podium.",
+        "toc": "<li><a href=\"#en-s1\">Comparing the free tiers of 4 popular assistants</a></li><li><a href=\"#en-s2\">Paid plans: budget and standard tiers</a></li><li><a href=\"#en-s3\">Three signs you are ready to upgrade</a></li><li><a href=\"#en-s4\">How to check your choice</a></li><li><a href=\"#en-s5\">Privacy before pasting personal information</a></li><li><a href=\"#en-s6\">Why you do not need an API yet</a></li><li><a href=\"#en-s7\">Sources and attribution</a></li><li><a href=\"#en-faq\">Frequently asked questions</a></li>",
+        "kicker": "Series C · Learning AI from Zero · C2 <span class=\"badge-draft\">Draft · Preview</span>",
+        "dateText": "Planned Dec 29, 2026",
+        "heroFigure": "<img src=\"./d2-1.webp?v=2\" width=\"960\" height=\"540\" alt=\"A glowing blue glass speech-bubble orb stands between a plain open cream porcelain box on the left and a gold-ribboned box with a stack of gold coins on the right, linked by thin blue glass arrows on a large cream podium.\" fetchpriority=\"high\" />",
+        "cta": {
+          "kick": "Summary",
+          "title": "Want the short version?",
+          "text": "Read the quick summary and FAQ on this page.",
+          "href": "#en-faq",
+          "btn": "Open the FAQ"
+        },
+        "relatedRaw": "<article class=\"card\"><a class=\"card-media\" href=\"../ai-for-beginners-6-levels-of-using-ai/en/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../ai-for-beginners-6-levels-of-using-ai/d1-hero.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Learning AI</span><span class=\"badge-draft\">Draft · Preview</span></div><h3><a href=\"../ai-for-beginners-6-levels-of-using-ai/en/\">AI for Beginners: 6 Levels of Using AI</a></h3><p><a class=\"more\" href=\"../ai-for-beginners-6-levels-of-using-ai/en/\">Read article →</a></p></div></article><article class=\"card\"><a class=\"card-media\" href=\"../save-tokens-trim-context-before-sending/en/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../save-tokens-trim-context-before-sending/t8-1.webp\" width=\"1672\" height=\"941\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Cost & Efficiency</span><span class=\"badge-draft\">Draft · Preview</span></div><h3><a href=\"../save-tokens-trim-context-before-sending/en/\">Save Tokens: Trim Your Context Before Sending</a></h3><p><a class=\"more\" href=\"../save-tokens-trim-context-before-sending/en/\">Read article →</a></p></div></article>",
+        "pagerAria": "Series C navigation",
+        "spMeta": "Series C · Part 2 of 9 · ",
+        "sideKick": "Series",
+        "sideTitle": "Learning AI from Zero",
+        "sideLine": "Series C, part 2 of 9.",
+        "body": "your-first-ai-assistant-free-or-paid/page.en.body.html",
+        "nextOverride": {
+          "slug": "better-ai-prompts-context-task-criteria-examples",
+          "dir": "Next · C3 →",
+          "title": "Better AI Prompts: Context, Task, Criteria, Examples"
+        }
+      },
+      "id": {
+        "cfgDesc": "Bandingkan paket gratis dan berbayar ChatGPT, Claude, Google Gemini, dan Meta AI per 10 Des 2026. Ketahui kapan cukup gratis dan kapan layak berlangganan.",
+        "cfgTitle": "Asisten AI Pertama: Pilih Gratis atau Berbayar?",
+        "cat": "Belajar AI",
+        "title": "Asisten AI Pertama: Pilih Gratis atau Berbayar?",
+        "desc": "Bandingkan paket gratis dan berbayar ChatGPT, Claude, Google Gemini, dan Meta AI per 10 Des 2026. Ketahui kapan cukup gratis dan kapan layak berlangganan.",
+        "readMin": 6,
+        "heroAlt": "Bola gelembung percakapan kaca biru bercahaya berdiri di antara kotak porselen krem terbuka di kiri dan kotak berpita emas dengan tumpukan koin emas di kanan, dihubungkan panah kaca biru tipis di atas podium krem besar.",
+        "toc": "<li><a href=\"#id-s1\">Perbandingan versi gratis 4 asisten populer</a></li><li><a href=\"#id-s2\">Paket berbayar: kelas hemat dan standar</a></li><li><a href=\"#id-s3\">Tiga tanda layak naik paket</a></li><li><a href=\"#id-s4\">Cara memeriksa pilihanmu</a></li><li><a href=\"#id-s5\">Privasi sebelum menempel informasi pribadi</a></li><li><a href=\"#id-s6\">Kapan belum perlu API?</a></li><li><a href=\"#id-s7\">Sumber dan atribusi</a></li><li><a href=\"#id-faq\">Tanya jawab</a></li>",
+        "kicker": "Serial C · Belajar AI dari Nol · C2 <span class=\"badge-draft\">Draf · Pratinjau</span>",
+        "dateText": "Perkiraan terbit 29 Des 2026",
+        "heroFigure": "<img src=\"./d2-1.webp?v=2\" width=\"960\" height=\"540\" alt=\"Bola gelembung percakapan kaca biru bercahaya berdiri di antara kotak porselen krem terbuka di kiri dan kotak berpita emas dengan tumpukan koin emas di kanan, dihubungkan panah kaca biru tipis di atas podium krem besar.\" fetchpriority=\"high\" />",
+        "cta": {
+          "kick": "Ringkasan",
+          "title": "Ingin versi singkat?",
+          "text": "Baca ringkasan cepat dan tanya jawab di halaman ini.",
+          "href": "#id-faq",
+          "btn": "Buka tanya jawab"
+        },
+        "relatedRaw": "<article class=\"card\"><a class=\"card-media\" href=\"../ai-for-beginners-6-levels-of-using-ai/id/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../ai-for-beginners-6-levels-of-using-ai/d1-hero.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Belajar AI</span><span class=\"badge-draft\">Draf · Pratinjau</span></div><h3><a href=\"../ai-for-beginners-6-levels-of-using-ai/id/\">Belajar AI dari Nol: Kenali 6 Level Penggunaannya</a></h3><p><a class=\"more\" href=\"../ai-for-beginners-6-levels-of-using-ai/id/\">Baca artikel →</a></p></div></article><article class=\"card\"><a class=\"card-media\" href=\"../save-tokens-trim-context-before-sending/id/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../save-tokens-trim-context-before-sending/t8-1.webp\" width=\"1672\" height=\"941\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Biaya & Efisiensi</span><span class=\"badge-draft\">Draf · Pratinjau</span></div><h3><a href=\"../save-tokens-trim-context-before-sending/id/\">Hemat Token: Rapikan Konteks Sebelum Kirim Prompt</a></h3><p><a class=\"more\" href=\"../save-tokens-trim-context-before-sending/id/\">Baca artikel →</a></p></div></article>",
+        "pagerAria": "Navigasi Serial C",
+        "spMeta": "Serial C · Bagian 2 dari 9 · ",
+        "sideKick": "Serial",
+        "sideTitle": "Belajar AI dari Nol",
+        "sideLine": "Serial C, bagian 2 dari 9.",
+        "body": "your-first-ai-assistant-free-or-paid/page.id.body.html",
+        "nextOverride": {
+          "slug": "better-ai-prompts-context-task-criteria-examples",
+          "dir": "Berikutnya · C3 →",
+          "title": "Prompt AI: Konteks, Tugas, Kriteria, dan Contoh"
+        }
+      },
+      "faq": {
+        "en": [
+          {
+            "q": "Should beginners pay for an AI assistant subscription right away?",
+            "a": "No. ChatGPT Free, Claude Free, and free Google Gemini already cover prompt practice, short document summaries, and everyday drafting. Consider upgrading only after free message caps, file upload limits, or reasoning depth start slowing down real recurring work multiple times a week."
+          },
+          {
+            "q": "What is the main difference between Google AI Plus and ChatGPT Go as of December 2026?",
+            "a": "As of Dec 10, 2026, Google AI Plus costs $4.99/month (Rp 75k/month in Indonesia) and bundles 400 GB of cloud storage, Gemini 4 Hydrogen access, and Gemini in Gmail. ChatGPT Go ($8/month US, localized in select markets) expands Free-tier tools, uploads, and image limits, but explicitly notes that the plan may include ads."
+          },
+          {
+            "q": "When is a $20/month standard plan like Claude Pro or ChatGPT Plus worth paying for?",
+            "a": "A $20/month plan makes sense when you rely on AI nearly every day for serious work, upload long documents regularly, need stronger reasoning models such as Claude Opus or GPT-6.2, want built-in coding tools like Claude Code or Codex, or prefer an ad-free workspace with higher limits."
+          },
+          {
+            "q": "Should beginners use an AI API instead of a chat subscription to save money?",
+            "a": "For everyday personal chatting, a consumer subscription is simpler because your monthly cost stays predictable and includes web/mobile apps, web search, memory, and file uploads out of the box. Pay-per-token APIs only become worthwhile when you build your own scripts, bots, or custom software automations."
+          }
+        ],
+        "id": [
+          {
+            "q": "Apakah pemula harus langsung berlangganan asisten AI berbayar?",
+            "a": "Tidak perlu. ChatGPT Free, Claude Free, dan Google Gemini gratis sudah cukup untuk belajar menulis prompt, meringkas dokumen pendek, dan membantu pekerjaan harian. Kamu baru perlu mempertimbangkan paket berbayar apabila batas pesan, unggahan berkas, atau kualitas penalaran versi gratis mulai sering menghambat pekerjaan rutin setiap minggu."
+          },
+          {
+            "q": "Apa perbedaan utama paket hemat Google AI Plus dan ChatGPT Go per Desember 2026?",
+            "a": "Per 10 Des 2026, Google AI Plus berharga Rp 75 rb/bln ($4.99 AS) dengan penyimpanan cloud 400 GB, akses Gemini 4 Hydrogen, dan integrasi Gmail. ChatGPT Go ($8 AS, dengan harga lokal di pasar tertentu) memperluas kuota chat, unggahan, dan pembuatan gambar dari paket Free, tetapi mencantumkan keterangan bahwa paket ini dapat memuat iklan."
+          },
+          {
+            "q": "Kapan sebaiknya memilih paket standar $20 per bulan seperti Claude Pro atau ChatGPT Plus?",
+            "a": "Paket sekitar $20 per bulan layak dipilih jika kamu memakai AI hampir setiap hari untuk pekerjaan serius, sering mengunggah berkas panjang, membutuhkan model penalaran lebih kuat seperti Claude Opus atau GPT-6.2, ingin memakai fitur coding seperti Claude Code atau Codex, serta menginginkan ruang kerja bebas iklan."
+          },
+          {
+            "q": "Apakah pemula perlu mendaftar API agar biaya AI lebih murah daripada langganan chat?",
+            "a": "Bagi pemula yang hanya memakai AI lewat jendela chat harian, langganan paket chat lebih praktis karena biayanya tetap tiap bulan dan langsung menyediakan antarmuka web, aplikasi ponsel, pencarian web, serta unggah berkas. API bayar-per-token baru relevan ketika kamu mulai membangun skrip, bot, atau otomatisasi aplikasi sendiri."
+          }
+        ]
+      },
+      "pv": {
+        "robots": 2,
+        "assets": "local",
+        "noCanon": true,
+        "noOgUrl": true,
+        "noOgImage": true,
+        "comment": true,
+        "banner": [
+          "plain",
+          "draft"
+        ],
+        "footerFlag": true
+      },
+      "pmKey": "d2-pm",
+      "absHome": true,
+      "cardSfx": "l",
+      "idBody": {
+        "en": "your-first-ai-assistant-free-or-paid/page.en.id-ed.body.html",
+        "id": "your-first-ai-assistant-free-or-paid/page.id.id-ed.body.html"
+      },
+      "metaBlk": true
+    }
+  }
+}

@@ -8,6 +8,7 @@ module.exports = {
     const { sub, ed, edition, page: art } = ctx;
     const I = I18N[l];
     const target = (slug) => ctx.global.articles[slug];
+    if (D.relatedRaw) return '<section class="more-read"><div class="shell"><h2>' + I.moreRead + '</h2><div class="card-grid">' + ctx.shift(D.relatedRaw) + '</div></div></section>\n';
     const cards = art.moreRead.map((m) => card(target(m.slug || m), l, I, !!m.plain, ctx, !!m.flat)).join('') + (D.glos ? glosCard(ctx.global.seriesList.find((x) => x.slug === D.glos), l, ctx) : '');
     return '<section class="more-read"><div class="shell"><h2>' + I.moreRead + '</h2><div class="card-grid">' + cards + '</div></div></section>\n';
   },

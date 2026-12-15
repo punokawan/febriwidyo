@@ -1,21 +1,18 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8" />
-<meta name="robots" content="noindex,nofollow" />
-<meta name="robots" content="noindex,nofollow" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#f7f4ec" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="robots" content="noindex,nofollow" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
 <meta name="color-scheme" content="light" />
 <title>Save Tokens: Trim Your Context Before Sending</title>
 <meta name="description" content="Save AI tokens before sending a prompt: start fresh threads, trim history and logs, cap output tokens, and count tokens for free with Claude and Gemini." />
 <link rel="icon" href="../favicon-green.svg" type="image/svg+xml" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
 <link rel="stylesheet" href="../blog-v3.css" />
-<style>.pm-toggle{display:inline-flex;padding:3px;gap:2px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);margin:6px 0 14px}.pm-toggle[hidden]{display:none}.pm-btn{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:9px 14px;min-height:36px;line-height:1;cursor:pointer}.pm-btn[aria-pressed="true"]{background:var(--dark);color:var(--surface)}.pm-btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}[data-pm-panel][hidden]{display:none}</style>
-<style>.prose .tbl-wrap{overflow-x:auto;margin:14px 0 24px}.prose .tbl-wrap table{margin:0;min-width:520px}.prose table.tbl td:last-child,.prose table.tbl th:last-child{text-align:left;width:auto}</style>
-<!-- Saat terbit: canonical, hreflang, og:url, og:image (absolut) diisi dengan alamat final. Pratinjau sengaja tanpa alamat absolut. -->
 <meta property="og:type" content="article" />
 <meta property="og:title" content="Save Tokens: Trim Your Context Before Sending" />
 <meta property="og:description" content="Save AI tokens before sending a prompt: start fresh threads, trim history and logs, cap output tokens, and count tokens for free with Claude and Gemini." />
@@ -107,6 +104,9 @@
     }
   ]
 }</script>
+<!-- Saat terbit: canonical, hreflang, og:url, og:image (absolut) diisi dengan alamat final. Pratinjau sengaja tanpa alamat absolut. -->
+<style>.pm-toggle{display:inline-flex;padding:3px;gap:2px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);margin:6px 0 14px}.pm-toggle[hidden]{display:none}.pm-btn{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:9px 14px;min-height:36px;line-height:1;cursor:pointer}.pm-btn[aria-pressed="true"]{background:var(--dark);color:var(--surface)}.pm-btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}[data-pm-panel][hidden]{display:none}</style>
+<style>.prose .tbl-wrap{overflow-x:auto;margin:14px 0 24px}.prose .tbl-wrap table{margin:0;min-width:520px}.prose table.tbl td:last-child,.prose table.tbl th:last-child{text-align:left;width:auto}</style>
 <style>.pv-banner{position:relative;z-index:60;background:var(--dark,#0b1410);color:var(--lime,#b5f86b);font:600 12px/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 12px}</style>
 <style id="dr-css">/* Label draf (pratinjau) */
 .badge-draft{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#fde7b0;color:#6b4200;border:1px solid #e0a526;padding:2px 8px;border-radius:6px;white-space:nowrap}

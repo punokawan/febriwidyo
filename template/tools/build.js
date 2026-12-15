@@ -7,13 +7,15 @@ const PV = process.argv.includes('--preview');
 const SRC = path.join(__dirname, '..', 'src'), OUT = path.join(__dirname, '..', 'out');
 const rd = (...p) => fs.readFileSync(path.join(SRC, ...p), 'utf8');
 const seriesList = JSON.parse(rd('series.json'));
+// Mode pratinjau: src/preview/series.json menambah seri baru, atau (append:true) menambah artikel ke seri live dengan slug sama.
+if (PV && fs.existsSync(path.join(SRC, 'preview', 'series.json'))) for (const s of JSON.parse(rd('preview', 'series.json'))) { const live = seriesList.find((x) => x.slug === s.slug); if (live && s.append) { live.articles.push(...s.articles); live.codes.push(...s.codes); if (live.rootCodes) live.rootCodes.push(...(s.rootCodes || s.codes)); } else seriesList.push(s); }
 const seriesOf = (slug) => seriesList.find((s) => s.articles.includes(slug));
 
 // Muat artikel dari satu folder data (isi badan .html di samping .json, termasuk isi khusus halaman id).
 function loadArticles(dir) {
   const out = {};
   if (!fs.existsSync(path.join(SRC, dir))) return out;
-  for (const f of fs.readdirSync(path.join(SRC, dir)).filter((x) => x.endsWith('.json'))) {
+  for (const f of fs.readdirSync(path.join(SRC, dir)).filter((x) => x.endsWith('.json') && x !== 'series.json')) {
     const a = JSON.parse(rd(dir, f)); a.kind = a.kind || 'article';
     for (const ed of Object.values(a.editions)) {
       for (const l of ['en', 'id']) if (ed[l] && typeof ed[l].body === 'string' && ed[l].body.endsWith('.html')) ed[l].body = rd(dir, ed[l].body);

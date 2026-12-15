@@ -23,9 +23,9 @@ module.exports = {
       '      <p class="kicker">' + (D.kicker || (l === 'en' ? 'Series ' : 'Serial ') + series.letter + ' · ' + series.title[l] + ' · ' + label(art.slug)) + '</p>',
       '      <h1>' + D.title + '</h1>',
       '      <p class="lead">' + D.desc + '</p>',
-      '      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="' + HOME + '">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="' + (art.bylineDate || art.date) + '">' + (D.dateText || dateLabel(art.bylineDate || art.date, I)) + '</time><span class="dot">·</span><span>' + fmt(I.readMin, { n: D.readMin }) + '</span>' + (D.bylineExtra || '') + '</div>',
+      '      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="' + HOME + '">Febrianto Widyoutomo</a><span class="dot">·</span>' + (D.noTime ? '<span>' + D.dateText + '</span>' : '<time datetime="' + (art.bylineDate || art.date) + '">' + (D.dateText || dateLabel(art.bylineDate || art.date, I)) + '</time>') + '<span class="dot">·</span><span>' + fmt(I.readMin, { n: D.readMin }) + '</span>' + (D.bylineExtra || '') + '</div>',
       '    </div>',
-      '    <figure class="hero-figure">' + heroPicture(art, D, sub) + '</figure>',
+      '    <figure class="hero-figure">' + (D.heroFigure ? ctx.shift(D.heroFigure) : heroPicture(art, D, sub)) + '</figure>',
       '  </div>',
       '</div></section>',
     ].join('\n') + '\n';

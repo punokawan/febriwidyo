@@ -1,0 +1,105 @@
+[
+  {
+    "letter": "C",
+    "slug": "series-learning-ai-from-zero",
+    "title": {
+      "id": "Belajar AI dari Nol",
+      "en": "Learning AI from Zero"
+    },
+    "total": 9,
+    "articles": [
+      "ai-for-beginners-6-levels-of-using-ai",
+      "your-first-ai-assistant-free-or-paid",
+      "better-ai-prompts-context-task-criteria-examples",
+      "ai-can-be-wrong-check-facts-protect-your-data",
+      "choosing-an-ai-model-differences-and-benchmarks",
+      "no-code-automation-start-with-one-task",
+      "skills-plugins-mcp-projects-what-differs",
+      "workflows-loops-ai-agents-when-and-how-far",
+      "vibe-coding-first-app-prototype"
+    ],
+    "codes": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9"
+    ]
+  },
+  {
+    "letter": "J",
+    "slug": "series-ai-security-and-resilience-testing",
+    "title": {
+      "id": "Keamanan AI &amp; Uji Ketahanan",
+      "en": "AI Security &amp; Resilience Testing"
+    },
+    "total": 2,
+    "articles": [
+      "ai-security-risk-map-2026",
+      "diy-ai-red-teaming-for-small-apps"
+    ],
+    "codes": [
+      "J1",
+      "J2"
+    ]
+  },
+  {
+    "letter": "D",
+    "slug": "series-agent-integration-and-operations",
+    "title": {
+      "id": "Integrasi &amp; Operasi Agent",
+      "en": "Agent Integration &amp; Operations"
+    },
+    "total": 3,
+    "articles": [
+      "understand-mcp-and-limit-tool-permissions",
+      "build-your-first-ai-voice-assistant",
+      "check-ai-agent-production-readiness"
+    ],
+    "codes": [
+      "D1",
+      "D2",
+      "D3"
+    ]
+  },
+  {
+    "letter": "L",
+    "slug": "series-big-tech-architecture-teardowns",
+    "title": {
+      "en": "Big Tech Architecture Teardowns",
+      "id": "Bedah Arsitektur Big Tech Company"
+    },
+    "total": 2,
+    "articles": [
+      "netflix-open-connect",
+      "spotify-streaming-llm-data"
+    ],
+    "codes": [
+      "L1",
+      "L2"
+    ]
+  },
+  {
+    "letter": "F",
+    "slug": "series-hacks-tips-and-tricks",
+    "title": {
+      "en": "Hacks, Tips and Tricks",
+      "id": "Hacks, Tips and Tricks"
+    },
+    "total": 14,
+    "articles": [
+      "save-tokens-trim-context-before-sending"
+    ],
+    "codes": [
+      "F8"
+    ],
+    "append": true,
+    "rootCodes": [
+      "T8"
+    ]
+  }
+]

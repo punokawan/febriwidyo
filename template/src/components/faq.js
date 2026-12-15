@@ -8,8 +8,8 @@ module.exports = {
   render(d, l, ctx) {
     const items = faqItems(ctx.ed, ctx.edition, l);
     const ind = ctx.ed.faqIndent || 0;
-    const sep = ind ? '\n' + ' '.repeat(ind) : '\n';
-    return '<div class="faq-list">' + items.map((f) => '<details class="faq-item"><summary>' + f.q + '</summary><p>' + f.a + '</p></details>').join(sep) + (ind ? '\n' + ' '.repeat(ind - 2) : '') + '</div>';
+    const sep = ctx.ed.faqJoin0 ? '' : ind ? '\n' + ' '.repeat(ind) : '\n';
+    return '<div class="faq-list">' + (ctx.ed.faqOpenNl ? '\n' : '') + items.map((f) => '<details class="faq-item"><summary>' + f.q + '</summary><p>' + f.a + '</p></details>').join(sep) + (ind ? '\n' + ' '.repeat(ind - 2) : ctx.ed.faqCloseNl ? '\n' : '') + '</div>';
   },
   // Simpul FAQPage untuk bahasa l. Hasil tanpa kunci tambahan; pemanggil memilih kunci yang diperlukan.
   jsonld(ctx, l, faqLang, rootUrl) {

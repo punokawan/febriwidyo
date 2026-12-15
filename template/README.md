@@ -124,4 +124,21 @@ Halaman pratinjau dibangun dari data terpisah supaya penyuntingan pratinjau tida
 - `tools/extract-preview.js <repo> <slug...>`: alat sekali pakai untuk mengisi data pratinjau dari HTML yang sudah ada. Setelah data ada, sunting data dan isi, bukan HTML hasil build. `tools/pvdiff.js <repo> [filter]` meringkas beda hasil build dan berkas di repo.
 - Cek: `node tools/eqcheck.js <repo> preview/` (SAMA, URUTAN-HEAD, atau BEDA terhadap berkas pratinjau di repo).
 
-Status: 20 artikel pratinjau yang juga ada di live sudah lewat template. Artikel config lain, halaman serial draf, artikel stub, `review-konten`, dan `series-roadmap` belum.
+### Opsi artikel pratinjau generasi lama (keluarga b)
+
+Artikel pratinjau yang lebih tua punya bentuk berbeda dari live. Perbedaannya ditampung sebagai opsi data per edisi (`ed.<opsi>`), bukan cabang template:
+
+- `langs`, `defLang`, `htmlLang`: bahasa berkas, bahasa blok yang tampil, dan `<html lang>` root.
+- `heroFigure`, `relatedRaw`: potongan HTML mentah untuk hero dan kartu terkait (tanpa tabel gambar).
+- `blkGap`, `pagerRootSfx`, `toggle` / `toggleL`: spasi antarblok, akhiran tautan pager di root, alamat tombol bahasa.
+- `canon`, `xDef`, `comments`, `noTime`, `bylineExtra`, `navAria`, `sideSolo`: kanonik, x-default, komentar head, tanpa jam, tambahan byline, label navigasi, kartu samping tunggal.
+- `langScript: "none"`, `rootFixed`, `fromLocDup`: varian skrip bahasa.
+- `shareVar` / `shareScriptVar`: varian partial berbagi (dibuat otomatis oleh ekstraktor di `src/partials/`).
+- `cfgDesc`, `cfgTitle`, `cfgFaqId`: nilai config bahasa yang beda dari meta.
+- `proseClose0`, `asideClose4`, `faqIndent`, `faqJoin0`, `faqOpenNl`, `faqCloseNl`: indentasi dan baris baru penutup/pemisah.
+- Komponen `dg`: skrip diagram `.dg` (hanya skrip).
+- Seri pratinjau (C, D, J, L, tambahan F) ada di `src/preview/series.json` (`append: true` menambah ke data live).
+
+Opsi ini mencatat drift apa adanya. Penyeragaman dilakukan di paket terpisah.
+
+Status: 20 artikel pratinjau yang juga live dan 19 artikel pratinjau lain (keluarga b) sudah lewat template. Halaman serial draf, artikel stub, `review-konten`, dan `series-roadmap` belum.

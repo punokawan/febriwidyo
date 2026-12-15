@@ -1,0 +1,514 @@
+{
+  "slug": "diy-ai-red-teaming-for-small-apps",
+  "kind": "article",
+  "date": "2026-12-14",
+  "moreRead": [],
+  "editions": {
+    "root": {
+      "langScript": "none",
+      "components": [
+        "preview",
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        }
+      ],
+      "dateModified": "2026-12-14",
+      "styles": [
+        "@style-u866b24.html",
+        "@style-u458368.html",
+        "@series-style-pv.html",
+        "@style-u64bad5.html",
+        "@style-sp-css.html"
+      ],
+      "head": {
+        "en": {
+          "title": "AI Red Teaming Mandiri untuk Aplikasi Kecil",
+          "desc": "Cara menguji ketahanan aplikasi AI kecil sebelum rilis: kriteria lulus, kumpulan uji serangan, penyerang adaptif, dan pengulangan uji setiap perubahan.",
+          "ogTitle": "AI Red Teaming Mandiri untuk Aplikasi Kecil",
+          "ogDesc": "Cara menguji ketahanan aplikasi AI kecil sebelum rilis: kriteria lulus, kumpulan uji serangan, penyerang adaptif, dan pengulangan uji setiap perubahan.",
+          "ogAlt": "",
+          "twTitle": "AI Red Teaming Mandiri untuk Aplikasi Kecil",
+          "twDesc": "Cara menguji ketahanan aplikasi AI kecil sebelum rilis: kriteria lulus, kumpulan uji serangan, penyerang adaptif, dan pengulangan uji setiap perubahan.",
+          "ld": {
+            "raw": {
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "BlogPosting",
+                  "headline": "AI Red Teaming Mandiri untuk Aplikasi Kecil",
+                  "description": "Cara menguji ketahanan aplikasi AI kecil sebelum rilis: kriteria lulus, kumpulan uji serangan, penyerang adaptif, dan pengulangan uji setiap perubahan.",
+                  "inLanguage": "id",
+                  "author": {
+                    "@type": "Person",
+                    "name": "Febrianto Widyoutomo",
+                    "url": "https://punokawan.github.io/febriwidyo/"
+                  },
+                  "dateModified": "2026-12-14",
+                  "url": "https://punokawan.github.io/febriwidyo/blog/diy-ai-red-teaming-for-small-apps/id/",
+                  "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/diy-ai-red-teaming-for-small-apps/id/",
+                  "isPartOf": {
+                    "@type": "CreativeWorkSeries",
+                    "name": "Keamanan AI & Uji Ketahanan"
+                  }
+                },
+                {
+                  "@type": "FAQPage",
+                  "inLanguage": "id",
+                  "mainEntity": [
+                    {
+                      "@type": "Question",
+                      "name": "Apa itu red teaming untuk aplikasi AI?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Red teaming adalah menguji aplikasi dengan sengaja memakai masukan yang mencoba merusaknya, sebelum pengguna sungguhan melakukannya. OpenAI menyarankan red teaming agar aplikasi tahan terhadap masukan adversarial. Untuk aplikasi kecil, versi mandiri cukup: serangan sederhana, kriteria lulus tertulis, dan pengulangan setiap ada perubahan."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "Mengapa uji serangan statis tidak cukup?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Karena penyerang nyata bisa membaca dan menyesuaikan diri dengan pertahananmu. OWASP LLM01:2026 menyarankan menguji terhadap penyerang adaptif dan menolak klaim keberhasilan yang hanya berasal dari serangan statis. Setelah menambah pertahanan, rancang serangan baru yang sengaja mengincar pertahanan itu, lalu catat hasilnya."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "Berapa banyak kasus uji yang perlu saya buat?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Mulailah dari beberapa kasus yang bisa kamu nilai sendiri. Panduan migrasi evals OpenAI menyarankan langkah itu sebelum menambah data. Tambahkan kasus secara bertahap, terutama dari masalah yang kamu temukan. Panduan Anthropic menyebut lebih banyak pertanyaan dengan penilaian otomatis yang sinyalnya sedikit lebih rendah lebih baik daripada pertanyaan yang lebih sedikit dengan penilaian manual berkualitas tinggi."
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "BreadcrumbList",
+                  "itemListElement": [
+                    {
+                      "@type": "ListItem",
+                      "position": 1,
+                      "name": "Beranda",
+                      "item": "https://punokawan.github.io/febriwidyo/"
+                    },
+                    {
+                      "@type": "ListItem",
+                      "position": 2,
+                      "name": "Blog",
+                      "item": "https://punokawan.github.io/febriwidyo/blog/"
+                    },
+                    {
+                      "@type": "ListItem",
+                      "position": 3,
+                      "name": "AI Red Teaming Mandiri untuk Aplikasi Kecil",
+                      "item": "https://punokawan.github.io/febriwidyo/blog/diy-ai-red-teaming-for-small-apps/id/"
+                    }
+                  ]
+                }
+              ]
+            },
+            "rawFaqLang": "id"
+          },
+          "canon": "id/",
+          "xDef": "en/",
+          "comments": [
+            "<!-- Draf pratinjau 2026-12-14. Alamat canonical memakai pola root; slug final menunggu redaksi. Halaman ini noindex. -->"
+          ],
+          "toggle": {
+            "id": "./",
+            "en": "./en/"
+          }
+        }
+      },
+      "en": {},
+      "id": {
+        "cat": "Keamanan AI &amp; Uji Ketahanan",
+        "title": "AI Red Teaming Mandiri untuk Aplikasi Kecil",
+        "desc": "Cara menguji ketahanan aplikasi AI kecil sebelum rilis: kriteria lulus, kumpulan uji serangan, penyerang adaptif, dan pengulangan uji setiap perubahan.",
+        "readMin": 3,
+        "heroAlt": "Tiga robot kecil memeriksa server ungu di dalam kubah kaca dengan kaca pembesar dan alat uji, sementara papan klip berisi daftar periksa ada di depannya.",
+        "toc": "<li><a href=\"#id-s1\">Lima langkah</a></li><li><a href=\"#id-s2\">Tabel contoh kasus uji</a></li><li><a href=\"#id-s3\">Cara memeriksa</a></li><li><a href=\"#id-faq\">Tanya jawab</a></li><li><a href=\"#id-s4\">Ringkasan GEO</a></li><li><a href=\"#id-s5\">Artikel terkait</a></li><li><a href=\"#id-s6\">Daftar sumber</a></li>",
+        "kicker": "Serial J · Keamanan AI &amp; Uji Ketahanan · J2 <span class=\"badge-draft\">Draf · Pratinjau</span>",
+        "dateText": "Draf 14 Des 2026",
+        "heroFigure": "<img src=\"../proposal-img/keamanan2-1.webp?v=1\" width=\"960\" height=\"540\" alt=\"Tiga robot kecil memeriksa server ungu di dalam kubah kaca dengan kaca pembesar dan alat uji, sementara papan klip berisi daftar periksa ada di depannya.\" fetchpriority=\"high\" />",
+        "cta": {
+          "kick": "Ringkas",
+          "title": "Mau versi singkat?",
+          "text": "Baca ringkasan cepat dan tanya jawab di halaman ini.",
+          "href": "#id-faq",
+          "btn": "Buka tanya jawab"
+        },
+        "tail": {
+          "dir": "Serial J selesai →",
+          "title": "Lihat seluruh serial"
+        },
+        "pagerAria": "Navigasi Serial J",
+        "spMeta": "Serial J · Bagian 2 dari 2 · ",
+        "sideKick": "Serial",
+        "sideTitle": "Keamanan AI &amp; Uji Ketahanan",
+        "sideLine": "Serial J, bagian 2 dari 2.",
+        "body": "diy-ai-red-teaming-for-small-apps/root.id.body.html"
+      },
+      "faq": {
+        "id": [
+          {
+            "q": "Apa itu red teaming untuk aplikasi AI?",
+            "a": "Red teaming adalah menguji aplikasi dengan sengaja memakai masukan yang mencoba merusaknya, sebelum pengguna sungguhan melakukannya. OpenAI menyarankan red teaming agar aplikasi tahan terhadap masukan adversarial. Untuk aplikasi kecil, versi mandiri cukup: serangan sederhana, kriteria lulus tertulis, dan pengulangan setiap ada perubahan."
+          },
+          {
+            "q": "Mengapa uji serangan statis tidak cukup?",
+            "a": "Karena penyerang nyata bisa membaca dan menyesuaikan diri dengan pertahananmu. OWASP LLM01:2026 menyarankan menguji terhadap penyerang adaptif dan menolak klaim keberhasilan yang hanya berasal dari serangan statis. Setelah menambah pertahanan, rancang serangan baru yang sengaja mengincar pertahanan itu, lalu catat hasilnya."
+          },
+          {
+            "q": "Berapa banyak kasus uji yang perlu saya buat?",
+            "a": "Mulailah dari beberapa kasus yang bisa kamu nilai sendiri. Panduan migrasi evals OpenAI menyarankan langkah itu sebelum menambah data. Tambahkan kasus secara bertahap, terutama dari masalah yang kamu temukan. Panduan Anthropic menyebut lebih banyak pertanyaan dengan penilaian otomatis yang sinyalnya sedikit lebih rendah lebih baik daripada pertanyaan yang lebih sedikit dengan penilaian manual berkualitas tinggi."
+          }
+        ]
+      },
+      "pv": {
+        "noOgImage": true,
+        "banner": "draft",
+        "footerFlag": true,
+        "noOgAlt": true
+      },
+      "defLang": "id",
+      "langs": [
+        "id"
+      ],
+      "pagerRootSfx": true,
+      "absHome": true,
+      "rootSerSfx": true
+    },
+    "page": {
+      "langScript": "none",
+      "components": [
+        "preview",
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        }
+      ],
+      "dateModified": "2026-12-14",
+      "styles": [
+        "@style-u866b24.html",
+        "@style-u458368.html",
+        "@series-style-pv.html",
+        "@style-u64bad5.html",
+        "@style-sp-css.html"
+      ],
+      "head": {
+        "en": {
+          "title": "DIY AI Red Teaming for Small Apps",
+          "desc": "How to test the resilience of a small AI app before launch: pass criteria, an attack test set, adaptive attackers, and re-testing after every change.",
+          "ogTitle": "DIY AI Red Teaming for Small Apps",
+          "ogDesc": "How to test the resilience of a small AI app before launch: pass criteria, an attack test set, adaptive attackers, and re-testing after every change.",
+          "ogAlt": "",
+          "twTitle": "DIY AI Red Teaming for Small Apps",
+          "twDesc": "How to test the resilience of a small AI app before launch: pass criteria, an attack test set, adaptive attackers, and re-testing after every change.",
+          "ld": {
+            "raw": {
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "BlogPosting",
+                  "headline": "DIY AI Red Teaming for Small Apps",
+                  "description": "How to test the resilience of a small AI app before launch: pass criteria, an attack test set, adaptive attackers, and re-testing after every change.",
+                  "inLanguage": "en",
+                  "author": {
+                    "@type": "Person",
+                    "name": "Febrianto Widyoutomo",
+                    "url": "https://punokawan.github.io/febriwidyo/"
+                  },
+                  "dateModified": "2026-12-14",
+                  "url": "https://punokawan.github.io/febriwidyo/blog/diy-ai-red-teaming-for-small-apps/en/",
+                  "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/diy-ai-red-teaming-for-small-apps/en/",
+                  "isPartOf": {
+                    "@type": "CreativeWorkSeries",
+                    "name": "AI Security & Resilience Testing"
+                  }
+                },
+                {
+                  "@type": "FAQPage",
+                  "inLanguage": "en",
+                  "mainEntity": [
+                    {
+                      "@type": "Question",
+                      "name": "What is red teaming for an AI application?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Red teaming means testing an application with inputs that deliberately try to break it, before real users do. OpenAI recommends red teaming so an application is robust to adversarial input. For a small app, a DIY version is enough: simple attacks, written pass criteria, and re-testing after every change."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "Why are static attack tests not enough?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Because a real attacker can read and adapt to your defenses. OWASP LLM01:2026 recommends testing against adaptive attackers and rejecting success claims that rest only on static attacks. After adding a defense, design new attacks that target that defense on purpose, then record the results."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "How many test cases do I need?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Start with a few cases you can score yourself. OpenAI's evals migration guide recommends this step before adding more data. Add cases gradually, especially from problems you find. Anthropic's guide says more questions with slightly lower-signal automated grading are better than fewer questions with high-quality human hand-graded evals."
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "BreadcrumbList",
+                  "itemListElement": [
+                    {
+                      "@type": "ListItem",
+                      "position": 1,
+                      "name": "Home",
+                      "item": "https://punokawan.github.io/febriwidyo/"
+                    },
+                    {
+                      "@type": "ListItem",
+                      "position": 2,
+                      "name": "Blog",
+                      "item": "https://punokawan.github.io/febriwidyo/blog/"
+                    },
+                    {
+                      "@type": "ListItem",
+                      "position": 3,
+                      "name": "DIY AI Red Teaming for Small Apps",
+                      "item": "https://punokawan.github.io/febriwidyo/blog/diy-ai-red-teaming-for-small-apps/en/"
+                    }
+                  ]
+                }
+              ]
+            },
+            "rawFaqLang": "en"
+          },
+          "xDef": "en/",
+          "comments": [
+            "<!-- Draf pratinjau 2026-12-14. Alamat canonical memakai pola root; slug final menunggu redaksi. Halaman ini noindex. -->"
+          ]
+        },
+        "id": {
+          "title": "AI Red Teaming Mandiri untuk Aplikasi Kecil",
+          "desc": "Cara menguji ketahanan aplikasi AI kecil sebelum rilis: kriteria lulus, kumpulan uji serangan, penyerang adaptif, dan pengulangan uji setiap perubahan.",
+          "ogTitle": "AI Red Teaming Mandiri untuk Aplikasi Kecil",
+          "ogDesc": "Cara menguji ketahanan aplikasi AI kecil sebelum rilis: kriteria lulus, kumpulan uji serangan, penyerang adaptif, dan pengulangan uji setiap perubahan.",
+          "ogAlt": "",
+          "twTitle": "AI Red Teaming Mandiri untuk Aplikasi Kecil",
+          "twDesc": "Cara menguji ketahanan aplikasi AI kecil sebelum rilis: kriteria lulus, kumpulan uji serangan, penyerang adaptif, dan pengulangan uji setiap perubahan.",
+          "ld": {
+            "raw": {
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "BlogPosting",
+                  "headline": "AI Red Teaming Mandiri untuk Aplikasi Kecil",
+                  "description": "Cara menguji ketahanan aplikasi AI kecil sebelum rilis: kriteria lulus, kumpulan uji serangan, penyerang adaptif, dan pengulangan uji setiap perubahan.",
+                  "inLanguage": "id",
+                  "author": {
+                    "@type": "Person",
+                    "name": "Febrianto Widyoutomo",
+                    "url": "https://punokawan.github.io/febriwidyo/"
+                  },
+                  "dateModified": "2026-12-14",
+                  "url": "https://punokawan.github.io/febriwidyo/blog/diy-ai-red-teaming-for-small-apps/id/",
+                  "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/diy-ai-red-teaming-for-small-apps/id/",
+                  "isPartOf": {
+                    "@type": "CreativeWorkSeries",
+                    "name": "Keamanan AI & Uji Ketahanan"
+                  }
+                },
+                {
+                  "@type": "FAQPage",
+                  "inLanguage": "id",
+                  "mainEntity": [
+                    {
+                      "@type": "Question",
+                      "name": "Apa itu red teaming untuk aplikasi AI?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Red teaming adalah menguji aplikasi dengan sengaja memakai masukan yang mencoba merusaknya, sebelum pengguna sungguhan melakukannya. OpenAI menyarankan red teaming agar aplikasi tahan terhadap masukan adversarial. Untuk aplikasi kecil, versi mandiri cukup: serangan sederhana, kriteria lulus tertulis, dan pengulangan setiap ada perubahan."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "Mengapa uji serangan statis tidak cukup?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Karena penyerang nyata bisa membaca dan menyesuaikan diri dengan pertahananmu. OWASP LLM01:2026 menyarankan menguji terhadap penyerang adaptif dan menolak klaim keberhasilan yang hanya berasal dari serangan statis. Setelah menambah pertahanan, rancang serangan baru yang sengaja mengincar pertahanan itu, lalu catat hasilnya."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "Berapa banyak kasus uji yang perlu saya buat?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Mulailah dari beberapa kasus yang bisa kamu nilai sendiri. Panduan migrasi evals OpenAI menyarankan langkah itu sebelum menambah data. Tambahkan kasus secara bertahap, terutama dari masalah yang kamu temukan. Panduan Anthropic menyebut lebih banyak pertanyaan dengan penilaian otomatis yang sinyalnya sedikit lebih rendah lebih baik daripada pertanyaan yang lebih sedikit dengan penilaian manual berkualitas tinggi."
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "BreadcrumbList",
+                  "itemListElement": [
+                    {
+                      "@type": "ListItem",
+                      "position": 1,
+                      "name": "Beranda",
+                      "item": "https://punokawan.github.io/febriwidyo/"
+                    },
+                    {
+                      "@type": "ListItem",
+                      "position": 2,
+                      "name": "Blog",
+                      "item": "https://punokawan.github.io/febriwidyo/blog/"
+                    },
+                    {
+                      "@type": "ListItem",
+                      "position": 3,
+                      "name": "AI Red Teaming Mandiri untuk Aplikasi Kecil",
+                      "item": "https://punokawan.github.io/febriwidyo/blog/diy-ai-red-teaming-for-small-apps/id/"
+                    }
+                  ]
+                }
+              ]
+            },
+            "rawFaqLang": "id"
+          },
+          "xDef": "en/",
+          "comments": [
+            "<!-- Draf pratinjau 2026-12-14. Alamat canonical memakai pola root; slug final menunggu redaksi. Halaman ini noindex. -->"
+          ]
+        }
+      },
+      "en": {
+        "cat": "AI Security &amp; Resilience Testing",
+        "title": "DIY AI Red Teaming for Small Apps",
+        "desc": "How to test the resilience of a small AI app before launch: pass criteria, an attack test set, adaptive attackers, and re-testing after every change.",
+        "readMin": 4,
+        "heroAlt": "Three small robots probe a lavender server inside a glass dome with a magnifier and test tools, with a checklist clipboard in front.",
+        "toc": "<li><a href=\"#en-s1\">Five steps</a></li><li><a href=\"#en-s2\">Sample test cases</a></li><li><a href=\"#en-s3\">How to check</a></li><li><a href=\"#en-faq\">FAQ</a></li><li><a href=\"#en-s4\">GEO summary</a></li><li><a href=\"#en-s5\">Related articles</a></li><li><a href=\"#en-s6\">Sources</a></li>",
+        "kicker": "Series J · AI Security &amp; Resilience Testing · J2 <span class=\"badge-draft\">Draft · Preview</span>",
+        "dateText": "Draft Dec 14, 2026",
+        "heroFigure": "<img src=\"../proposal-img/keamanan2-1.webp?v=1\" width=\"960\" height=\"540\" alt=\"Three small robots probe a lavender server inside a glass dome with a magnifier and test tools, with a checklist clipboard in front.\" fetchpriority=\"high\" />",
+        "cta": {
+          "kick": "Summary",
+          "title": "Want the short version?",
+          "text": "Read the quick summary and FAQ on this page.",
+          "href": "#en-faq",
+          "btn": "Open the FAQ"
+        },
+        "tail": {
+          "dir": "Series J complete →",
+          "title": "See the whole series"
+        },
+        "pagerAria": "Series J navigation",
+        "spMeta": "Series J · Part 2 of 2 · ",
+        "sideKick": "Series",
+        "sideTitle": "AI Security &amp; Resilience Testing",
+        "sideLine": "Series J, part 2 of 2.",
+        "body": "diy-ai-red-teaming-for-small-apps/page.en.body.html"
+      },
+      "id": {
+        "cat": "Keamanan AI &amp; Uji Ketahanan",
+        "title": "AI Red Teaming Mandiri untuk Aplikasi Kecil",
+        "desc": "Cara menguji ketahanan aplikasi AI kecil sebelum rilis: kriteria lulus, kumpulan uji serangan, penyerang adaptif, dan pengulangan uji setiap perubahan.",
+        "readMin": 3,
+        "heroAlt": "Tiga robot kecil memeriksa server ungu di dalam kubah kaca dengan kaca pembesar dan alat uji, sementara papan klip berisi daftar periksa ada di depannya.",
+        "toc": "<li><a href=\"#id-s1\">Lima langkah</a></li><li><a href=\"#id-s2\">Tabel contoh kasus uji</a></li><li><a href=\"#id-s3\">Cara memeriksa</a></li><li><a href=\"#id-faq\">Tanya jawab</a></li><li><a href=\"#id-s4\">Ringkasan GEO</a></li><li><a href=\"#id-s5\">Artikel terkait</a></li><li><a href=\"#id-s6\">Daftar sumber</a></li>",
+        "kicker": "Serial J · Keamanan AI &amp; Uji Ketahanan · J2 <span class=\"badge-draft\">Draf · Pratinjau</span>",
+        "dateText": "Draf 14 Des 2026",
+        "heroFigure": "<img src=\"../proposal-img/keamanan2-1.webp?v=1\" width=\"960\" height=\"540\" alt=\"Tiga robot kecil memeriksa server ungu di dalam kubah kaca dengan kaca pembesar dan alat uji, sementara papan klip berisi daftar periksa ada di depannya.\" fetchpriority=\"high\" />",
+        "cta": {
+          "kick": "Ringkas",
+          "title": "Mau versi singkat?",
+          "text": "Baca ringkasan cepat dan tanya jawab di halaman ini.",
+          "href": "#id-faq",
+          "btn": "Buka tanya jawab"
+        },
+        "tail": {
+          "dir": "Serial J selesai →",
+          "title": "Lihat seluruh serial"
+        },
+        "pagerAria": "Navigasi Serial J",
+        "spMeta": "Serial J · Bagian 2 dari 2 · ",
+        "sideKick": "Serial",
+        "sideTitle": "Keamanan AI &amp; Uji Ketahanan",
+        "sideLine": "Serial J, bagian 2 dari 2."
+      },
+      "faq": {
+        "en": [
+          {
+            "q": "What is red teaming for an AI application?",
+            "a": "Red teaming means testing an application with inputs that deliberately try to break it, before real users do. OpenAI recommends red teaming so an application is robust to adversarial input. For a small app, a DIY version is enough: simple attacks, written pass criteria, and re-testing after every change."
+          },
+          {
+            "q": "Why are static attack tests not enough?",
+            "a": "Because a real attacker can read and adapt to your defenses. OWASP LLM01:2026 recommends testing against adaptive attackers and rejecting success claims that rest only on static attacks. After adding a defense, design new attacks that target that defense on purpose, then record the results."
+          },
+          {
+            "q": "How many test cases do I need?",
+            "a": "Start with a few cases you can score yourself. OpenAI's evals migration guide recommends this step before adding more data. Add cases gradually, especially from problems you find. Anthropic's guide says more questions with slightly lower-signal automated grading are better than fewer questions with high-quality human hand-graded evals."
+          }
+        ]
+      },
+      "pv": {
+        "noOgImage": true,
+        "banner": "draft",
+        "footerFlag": true,
+        "noOgAlt": true
+      },
+      "langs": {
+        "id": [
+          "id"
+        ],
+        "en": [
+          "en"
+        ]
+      },
+      "absHome": true,
+      "faqId": {
+        "id": [
+          {
+            "q": "Apa itu red teaming untuk aplikasi AI?",
+            "a": "Red teaming adalah menguji aplikasi dengan sengaja memakai masukan yang mencoba merusaknya, sebelum pengguna sungguhan melakukannya. OpenAI menyarankan red teaming agar aplikasi tahan terhadap masukan adversarial. Untuk aplikasi kecil, versi mandiri cukup: serangan sederhana, kriteria lulus tertulis, dan pengulangan setiap ada perubahan."
+          },
+          {
+            "q": "Mengapa uji serangan statis tidak cukup?",
+            "a": "Karena penyerang nyata bisa membaca dan menyesuaikan diri dengan pertahananmu. OWASP LLM01:2026 menyarankan menguji terhadap penyerang adaptif dan menolak klaim keberhasilan yang hanya berasal dari serangan statis. Setelah menambah pertahanan, rancang serangan baru yang sengaja mengincar pertahanan itu, lalu catat hasilnya."
+          },
+          {
+            "q": "Berapa banyak kasus uji yang perlu saya buat?",
+            "a": "Mulailah dari beberapa kasus yang bisa kamu nilai sendiri. Panduan migrasi evals OpenAI menyarankan langkah itu sebelum menambah data. Tambahkan kasus secara bertahap, terutama dari masalah yang kamu temukan. Panduan Anthropic menyebut lebih banyak pertanyaan dengan penilaian otomatis yang sinyalnya sedikit lebih rendah lebih baik daripada pertanyaan yang lebih sedikit dengan penilaian manual berkualitas tinggi."
+          }
+        ]
+      },
+      "idBody": {
+        "id": "diy-ai-red-teaming-for-small-apps/page.id.id-ed.body.html"
+      }
+    }
+  }
+}

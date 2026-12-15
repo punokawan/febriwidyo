@@ -46,14 +46,14 @@ module.exports = {
       '<meta name="color-scheme" content="light" />',
       '<title>' + H.title + '</title>',
       '<meta name="description" content="' + H.desc + '" />',
-      '<link rel="canonical" href="' + url + '" />',
+      '<link rel="canonical" href="' + (H.canon === undefined ? url : rootUrl + H.canon) + '" />',
       '<link rel="alternate" hreflang="en" href="' + rootUrl + 'en/" />',
       '<link rel="alternate" hreflang="id" href="' + rootUrl + 'id/" />',
-      '<link rel="alternate" hreflang="x-default" href="' + rootUrl + '" />',
+      '<link rel="alternate" hreflang="x-default" href="' + rootUrl + (H.xDef || '') + '" />',
       '<link rel="icon" href="' + (asset || HOME_REL) + 'favicon-green.svg" type="image/svg+xml" />',
       '<link rel="stylesheet" href="' + (asset || (sub ? '../../' : '../')) + 'blog-v3.css" />',
       '<meta property="og:type" content="article" />',
-      '<meta property="og:url" content="' + url + '" />',
+      '<meta property="og:url" content="' + (H.canon === undefined ? url : rootUrl + H.canon) + '" />',
       '<meta property="og:title" content="' + H.ogTitle + '" />',
       '<meta property="og:description" content="' + H.ogDesc + '" />',
       '<meta property="og:image" content="' + ogImage + '" />',
@@ -67,8 +67,9 @@ module.exports = {
       '<script id="structured-data" type="application/ld+json">' + JSON.stringify(jsonld, null, 2) + '</script>',
     ];
     // pratinjau: tanpa alamat absolut (canonical, hreflang, og:url, og:image, twitter:image); diisi saat terbit
-    const drop = [pv.noCanon && /rel="canonical"|rel="alternate"/, pv.noOgUrl && /og:url/, pv.noOgImage && /og:image"|twitter:image/].filter(Boolean);
+    const drop = [pv.noCanon && /rel="canonical"|rel="alternate"/, pv.noOgUrl && /og:url/, pv.noOgImage && /og:image"|twitter:image/, pv.noOgAlt && /og:image:alt/].filter(Boolean);
     const out = lines.filter((x) => !drop.some((r) => r.test(x)));
+    if (H.comments) out.push(...H.comments);
     if (pv.comment) out.push('<!-- Saat terbit: canonical, hreflang, og:url, og:image (absolut) diisi dengan alamat final. Pratinjau sengaja tanpa alamat absolut. -->');
     return out;
   },

@@ -1,0 +1,46 @@
+    <div class="quick"><h2>Quick summary</h2><ol><li><span>Keep new topics separate from irrelevant history.</span></li><li><span>Send necessary file or log excerpts instead of all raw material.</span></li><li><span>Count input before generation, then set an answer format and limit.</span></li></ol></div>
+<p>Tokens are pieces of data processed by a model. In conversations carrying history, earlier messages and replies become part of later input. <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" rel="noopener">Anthropic documentation</a> (checked Dec 10, 2026), explains this accumulation. Do not assume every chat app sends history identically.</p>
+<h2 id="en-s1">4 steps to trim context before sending a prompt</h2>
+<h3>1. Start a fresh topic or summarize history</h3>
+<p>Open a fresh conversation when switching jobs. Carry a summary of important decisions rather than the whole conversation. Compaction means condensing history while preserving needed context.</p>
+<p><strong>Location and account: AI chat app, your personal account in the old conversation.</strong> This prompt selects decisions worth carrying forward; read and correct the summary before opening a new conversation.</p>
+<pre><code>Summarize the final decisions, technical constraints, and unfinished steps from this conversation in no more than 8 short points (under 200 words). Leave out abandoned ideas and old trial outputs so I can use the summary as starting context in a new thread.</code></pre>
+<h3>2. Trim raw files and logs</h3>
+<p><strong>Location and account: local laptop, your developer account in the Git project directory.</strong> These commands show change size, an example diff excerpt, and the final 60 log lines so you can select relevant material.</p>
+<pre><code>git diff --stat
+git diff -- src/app.js | head -n 120
+tail -n 60 logs/error.log</code></pre>
+<p>Replace src/app.js and logs/error.log with project files. The 120 and 60 limits are examples rather than universal rules. Do not remove the underlying error or context needed to reproduce it. Remove access tokens and customer data before sending.</p>
+<h3>3. Count input using official endpoints</h3>
+<p>According to <a href="https://platform.claude.com/docs/en/build-with-claude/token-counting" rel="noopener">Anthropic Token counting</a> (checked Dec 10, 2026), its counting endpoint is free and has separate request limits. Counting still sends material to the provider, so do not use secrets as sample input.</p>
+<p><strong>Location and account: local laptop terminal, your Claude API developer account with ANTHROPIC_API_KEY set in the environment.</strong> This example counts a text payload before paid generation. Replace the sample text with screened material.</p>
+<pre><code>curl https://api.anthropic.com/v1/messages/count_tokens \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "content-type: application/json" \
+  -H "anthropic-version: 2026-10-21" \
+  -d '{"model":"claude-opus-5-5","system":"Summarize the error in at most 3 points.","messages":[{"role":"user","content":"Replace this with the relevant error log excerpt."}]}'</code></pre>
+<p><strong>Location and account: local laptop terminal, your Gemini API developer account with GEMINI_API_KEY set in the environment.</strong> This calls Gemini's counter to compare input size before and after trimming.</p>
+<pre><code>curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:countTokens" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Api-Revision: 2026-05-20" \
+  -d '{"contents":[{"parts":[{"text":"Replace this with the text or log excerpt to count."}]}]}'</code></pre>
+<p>Model names and API versions refer to official documentation (checked Dec 10, 2026). Check <a href="https://platform.claude.com/docs/en/build-with-claude/token-counting" rel="noopener">Claude</a> and <a href="https://ai.google.dev/gemini-api/docs/tokens" rel="noopener">Gemini</a> before copying, especially if your account rejects a model or header. Sample payloads use English; your input can use another language.</p>
+<h3>4. Cap answer length and specify a format</h3>
+<p>Request a clear format, such as at most 3 points covering cause, change, and verification. In generation requests, set the output cap appropriate to the API and model: max_tokens for Claude or max_output_tokens where that field is supported. Do not copy parameter names across providers without checking the format.</p>
+<p>An excessively small limit can cut an answer off before completion. Leave enough room for the required result rather than choosing the smallest possible number.</p>
+<figure class="inline-fig"><img src="./t8-2.webp" width="1664" height="936" loading="lazy" decoding="async" alt="Bar chart comparing growing input token accumulation in one long thread versus resetting with a compact summary." /></figure>
+<h2 id="en-s2">How to verify your token savings</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Step</th><th>Compare</th></tr></thead><tbody><tr><td>Establish a baseline</td><td>Same task, model, and answer criteria</td></tr><tr><td>Count input</td><td>Claude input_tokens or Gemini countTokens totalTokens before and after</td></tr><tr><td>Check generation</td><td>Claude/OpenAI usage or Gemini usageMetadata from actual responses</td></tr><tr><td>Check quality</td><td>Necessary evidence and context remain available</td></tr><tr><td>Record cost</td><td>Token usage and applicable rates rather than text length alone</td></tr></tbody></table></div>
+<p>Pre-generation counts help estimate input. Actual response metadata supports usage verification; field names can vary by API version.</p>
+<figure class="inline-fig"><img src="./t8-3.webp" width="1664" height="936" loading="lazy" decoding="async" alt="Three-step API token-saving workflow: trim inputs, count tokens first, then send with an output cap." /></figure>
+<h2 id="en-s3">Notes that affect your decision</h2>
+<p><a href="https://developers.openai.com/api/docs/guides/conversation-state" rel="noopener">OpenAI Conversation state</a> (checked Dec 10, 2026), explains that previous_response_id still bills earlier input tokens in the chain. Saving a conversation ID does not automatically make its history free. The guide also covers context compaction.</p>
+<p>The <a href="https://ai.google.dev/gemini-api/docs/long-context" rel="noopener">Gemini Long context</a> (checked Dec 10, 2026) records a Gemini 4 context window of 1,048,576 tokens shared by input, thinking, and output. Do not fill the whole space with input without leaving answer room; check the limits of your actual model.</p>
+<h2 id="en-s4">Sources and attribution</h2>
+<p>Official documentation (checked Dec 10, 2026).</p>
+<ul><li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" rel="noopener">platform.claude.com: context-windows</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/token-counting" rel="noopener">platform.claude.com: token-counting</a></li><li><a href="https://platform.claude.com/docs/en/api/overview" rel="noopener">platform.claude.com: overview</a></li><li><a href="https://ai.google.dev/gemini-api/docs/tokens" rel="noopener">ai.google.dev: tokens</a></li><li><a href="https://ai.google.dev/gemini-api/docs/long-context" rel="noopener">ai.google.dev: long-context</a></li><li><a href="https://developers.openai.com/api/docs/guides/conversation-state" rel="noopener">developers.openai.com: conversation-state</a></li></ul>
+<h2 id="en-faq">Frequently asked questions</h2>
+{{faq}}
+
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Continue to T13</h2><p>When you are done, continue to T13: Set API Spending Caps and Usage Alerts.</p></div><a class="btn btn-lime" href="#en-s1">Back to the first step</a></div>

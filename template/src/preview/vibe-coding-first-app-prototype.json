@@ -1,0 +1,497 @@
+{
+  "slug": "vibe-coding-first-app-prototype",
+  "kind": "article",
+  "date": "2027-02-16",
+  "ogAlt": "A blue figure atop steps faces an app wireframe on a phone screen.",
+  "moreRead": [],
+  "editions": {
+    "root": {
+      "langScript": "v1",
+      "components": [
+        "preview",
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist"
+      ],
+      "dateModified": "2027-02-16",
+      "styles": [
+        "@style-u458368.html",
+        "@series-style-pv.html",
+        "@style-dr-css-cb3f63.html",
+        "@style-fw-checklist-css.html",
+        "@style-sp-css.html",
+        "@style-u64bad5.html"
+      ],
+      "head": {
+        "en": {
+          "title": "Vibe coding: building your first app prototype with AI",
+          "desc": "Vibe coding means building software by describing what you want in everyday language and letting AI write the code.",
+          "ogTitle": "Vibe coding: building your first app prototype with AI",
+          "ogDesc": "Vibe coding means building software by describing what you want in everyday language and letting AI write the code.",
+          "ogAlt": "A blue figure atop steps faces an app wireframe on a phone screen.",
+          "twTitle": "Vibe coding: building your first app prototype with AI",
+          "twDesc": "Vibe coding means building software by describing what you want in everyday language and letting AI write the code.",
+          "ld": {
+            "raw": {
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "BlogPosting",
+                  "headline": "Vibe coding: building your first app prototype with AI",
+                  "alternativeHeadline": "Vibe coding: membuat prototipe aplikasi pertama dengan bantuan AI",
+                  "description": "Vibe coding means building software by describing what you want in everyday language and letting AI write the code.",
+                  "inLanguage": "en",
+                  "author": {
+                    "@type": "Person",
+                    "name": "Febrianto Widyoutomo"
+                  },
+                  "datePublished": "2027-02-16",
+                  "dateModified": "2027-02-16"
+                },
+                {
+                  "@type": "FAQPage",
+                  "inLanguage": "en",
+                  "mainEntity": [
+                    {
+                      "@type": "Question",
+                      "name": "Do I need to learn coding to do vibe coding?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Not to begin, but basic understanding helps a lot. Knowing the data flow and how to test lets you judge AI output and describe problems precisely. Ask the AI to explain any part you do not yet understand. That way you learn while building, not just copying results."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "Can vibe-coded results be used for a real business?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "For low-risk internal tools, yes, after testing and review. For apps that store customer data or take payments, involve someone who understands security before launch, because AI-written code can still have holes. Treat the first version as an experiment, not a finished product."
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "rawFaqLang": "en",
+            "cfgFaq": [
+              "@type",
+              "inLanguage",
+              "mainEntity"
+            ]
+          }
+        }
+      },
+      "en": {
+        "cfgDesc": "Vibe coding means building software by describing what you want in everyday language and letting AI write the code.",
+        "cfgTitle": "Vibe coding: building your first app prototype with AI",
+        "cat": "Learning AI",
+        "title": "Vibe coding: building your first app prototype with AI",
+        "desc": "Vibe coding means building software by describing what you want in everyday language and letting AI write the code.",
+        "readMin": 5,
+        "heroAlt": "A blue figure atop steps faces an app wireframe on a phone screen.",
+        "toc": "<li><a href=\"#en-s1\">What vibe coding is</a></li><li><a href=\"#en-s2\">When it fits, when it does not</a></li><li><a href=\"#en-s3\">Three real examples</a></li><li><a href=\"#en-s4\">Step-by-step exercise: your first prototype (60 minutes)</a></li><li><a href=\"#en-s5\">Common mistakes</a></li><li><a href=\"#en-s6\">A good starting prompt</a></li><li><a href=\"#en-s7\">How to check</a></li><li><a href=\"#en-s8\">Key takeaways</a></li><li><a href=\"#en-faq\">FAQ</a></li>",
+        "kicker": "Series C · Learning AI from Zero · C9 <span class=\"badge-draft\">Draft · Preview</span>",
+        "dateText": "Planned Feb 16, 2027",
+        "heroFigure": "<img src=\"./d9-1-v2-960.webp?v=2\" srcset=\"./d9-1-v2-640.webp?v=2 640w, ./d9-1-v2-960.webp?v=2 960w\" sizes=\"(max-width:600px) 92vw, 560px\" width=\"960\" height=\"540\" alt=\"A blue figure atop steps faces an app wireframe on a phone screen.\" fetchpriority=\"high\" />",
+        "cta": {
+          "kick": "Summary",
+          "title": "Want the short version?",
+          "text": "Read the quick summary and FAQ on this page.",
+          "href": "#en-faq",
+          "btn": "Open the FAQ"
+        },
+        "relatedRaw": "<article class=\"card\"><a class=\"card-media\" href=\"../better-ai-prompts-context-task-criteria-examples/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../better-ai-prompts-context-task-criteria-examples/d3-1-v2-960.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Learning AI</span><span class=\"badge-draft\">Draft · Preview</span></div><h3><a href=\"../better-ai-prompts-context-task-criteria-examples/\">Better prompts: context, task, criteria, and examples</a></h3><p><a class=\"more\" href=\"../better-ai-prompts-context-task-criteria-examples/\">Read article →</a></p></div></article><article class=\"card\"><a class=\"card-media\" href=\"../ai-can-be-wrong-check-facts-protect-your-data/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../ai-can-be-wrong-check-facts-protect-your-data/d4-1-v2-960.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Learning AI</span><span class=\"badge-draft\">Draft · Preview</span></div><h3><a href=\"../ai-can-be-wrong-check-facts-protect-your-data/\">AI can be wrong: how to fact-check and protect your data</a></h3><p><a class=\"more\" href=\"../ai-can-be-wrong-check-facts-protect-your-data/\">Read article →</a></p></div></article><article class=\"card\"><a class=\"card-media\" href=\"../workflows-loops-ai-agents-when-and-how-far/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../workflows-loops-ai-agents-when-and-how-far/d8-1-v2-960.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Learning AI</span><span class=\"badge-draft\">Draft · Preview</span></div><h3><a href=\"../workflows-loops-ai-agents-when-and-how-far/\">Workflows, loops, and AI agents: when to use each and how far</a></h3><p><a class=\"more\" href=\"../workflows-loops-ai-agents-when-and-how-far/\">Read article →</a></p></div></article>",
+        "pagerAria": "Series C navigation",
+        "spMeta": "Series C · Part 9 of 9 · ",
+        "sideKick": "Series",
+        "sideTitle": "Learning AI from Zero",
+        "sideLine": "Series C, part 9 of 9.",
+        "body": "vibe-coding-first-app-prototype/root.en.body.html"
+      },
+      "id": {
+        "cfgDesc": "Vibe coding berarti membangun perangkat lunak dengan mendeskripsikan keinginan dalam bahasa sehari-hari, lalu membiarkan AI menulis kodenya.",
+        "cfgTitle": "Vibe coding: membuat prototipe aplikasi pertama dengan bantuan AI",
+        "cat": "Belajar AI",
+        "title": "Vibe coding: membuat prototipe aplikasi pertama dengan bantuan AI",
+        "desc": "Vibe coding berarti membangun perangkat lunak dengan mendeskripsikan keinginan dalam bahasa sehari-hari, lalu membiarkan AI menulis kodenya.",
+        "readMin": 4,
+        "heroAlt": "Sosok biru di atas tangga menghadap sketsa aplikasi di layar ponsel.",
+        "toc": "<li><a href=\"#id-s1\">Apa itu vibe coding</a></li><li><a href=\"#id-s2\">Kapan cocok, kapan jangan</a></li><li><a href=\"#id-s3\">Tiga contoh nyata</a></li><li><a href=\"#id-s4\">Latihan langkah demi langkah: prototipe pertama (60 menit)</a></li><li><a href=\"#id-s5\">Kesalahan umum</a></li><li><a href=\"#id-s6\">Contoh prompt awal yang baik</a></li><li><a href=\"#id-s7\">Cara memeriksa</a></li><li><a href=\"#id-s8\">Ringkasan poin utama</a></li><li><a href=\"#id-faq\">Tanya jawab</a></li>",
+        "kicker": "Serial C · Belajar AI dari Nol · C9 <span class=\"badge-draft\">Draf · Pratinjau</span>",
+        "dateText": "Perkiraan terbit 16 Feb 2027",
+        "heroFigure": "<img src=\"./d9-1-v2-960.webp?v=2\" srcset=\"./d9-1-v2-640.webp?v=2 640w, ./d9-1-v2-960.webp?v=2 960w\" sizes=\"(max-width:600px) 92vw, 560px\" width=\"960\" height=\"540\" alt=\"Sosok biru di atas tangga menghadap sketsa aplikasi di layar ponsel.\" fetchpriority=\"high\" />",
+        "cta": {
+          "kick": "Ringkasan",
+          "title": "Ingin versi singkat?",
+          "text": "Baca ringkasan cepat dan tanya jawab di halaman ini.",
+          "href": "#id-faq",
+          "btn": "Buka tanya jawab"
+        },
+        "relatedRaw": "<article class=\"card\"><a class=\"card-media\" href=\"../better-ai-prompts-context-task-criteria-examples/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../better-ai-prompts-context-task-criteria-examples/d3-1-v2-960.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Belajar AI</span><span class=\"badge-draft\">Draf · Pratinjau</span></div><h3><a href=\"../better-ai-prompts-context-task-criteria-examples/\">Prompt yang lebih baik: konteks, tugas, kriteria, dan contoh</a></h3><p><a class=\"more\" href=\"../better-ai-prompts-context-task-criteria-examples/\">Baca artikel →</a></p></div></article><article class=\"card\"><a class=\"card-media\" href=\"../ai-can-be-wrong-check-facts-protect-your-data/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../ai-can-be-wrong-check-facts-protect-your-data/d4-1-v2-960.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Belajar AI</span><span class=\"badge-draft\">Draf · Pratinjau</span></div><h3><a href=\"../ai-can-be-wrong-check-facts-protect-your-data/\">AI bisa salah: cara cek fakta dan melindungi data Anda</a></h3><p><a class=\"more\" href=\"../ai-can-be-wrong-check-facts-protect-your-data/\">Baca artikel →</a></p></div></article><article class=\"card\"><a class=\"card-media\" href=\"../workflows-loops-ai-agents-when-and-how-far/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../workflows-loops-ai-agents-when-and-how-far/d8-1-v2-960.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Belajar AI</span><span class=\"badge-draft\">Draf · Pratinjau</span></div><h3><a href=\"../workflows-loops-ai-agents-when-and-how-far/\">Workflow, loop, dan agent AI: kapan dipakai dan sejauh apa</a></h3><p><a class=\"more\" href=\"../workflows-loops-ai-agents-when-and-how-far/\">Baca artikel →</a></p></div></article>",
+        "pagerAria": "Navigasi Serial C",
+        "spMeta": "Serial C · Bagian 9 dari 9 · ",
+        "sideKick": "Serial",
+        "sideTitle": "Belajar AI dari Nol",
+        "sideLine": "Serial C, bagian 9 dari 9.",
+        "body": "vibe-coding-first-app-prototype/root.id.body.html"
+      },
+      "faq": {
+        "en": [
+          {
+            "q": "Do I need to learn coding to do vibe coding?",
+            "a": "Not to begin, but basic understanding helps a lot. Knowing the data flow and how to test lets you judge AI output and describe problems precisely. Ask the AI to explain any part you do not yet understand. That way you learn while building, not just copying results."
+          },
+          {
+            "q": "Can vibe-coded results be used for a real business?",
+            "a": "For low-risk internal tools, yes, after testing and review. For apps that store customer data or take payments, involve someone who understands security before launch, because AI-written code can still have holes. Treat the first version as an experiment, not a finished product."
+          }
+        ],
+        "id": [
+          {
+            "q": "Apakah saya perlu belajar coding untuk vibe coding?",
+            "a": "Tidak wajib untuk memulai, tetapi pemahaman dasar sangat membantu. Dengan memahami alur data dan cara menguji, Anda bisa menilai hasil AI dan menjelaskan masalah dengan tepat. Minta AI menjelaskan setiap bagian yang belum Anda mengerti. Dengan begitu Anda belajar sambil membangun, bukan sekadar menyalin hasil."
+          },
+          {
+            "q": "Bolehkah hasil vibe coding dipakai untuk usaha sungguhan?",
+            "a": "Boleh untuk alat internal berisiko rendah, setelah diuji dan ditinjau. Untuk aplikasi yang menyimpan data pelanggan atau menerima pembayaran, libatkan orang yang paham keamanan sebelum diluncurkan, karena kode buatan AI tetap bisa memiliki celah. Anggap versi pertama sebagai percobaan, bukan produk jadi."
+          }
+        ]
+      },
+      "pv": {
+        "robots": 2,
+        "assets": "local",
+        "noCanon": true,
+        "noOgUrl": true,
+        "noOgImage": true,
+        "comment": true,
+        "banner": [
+          "plain",
+          "draft"
+        ],
+        "footerFlag": true
+      },
+      "langs": [
+        "en",
+        "id"
+      ],
+      "absHome": true,
+      "blkGap": true,
+      "rootSerSfx": true
+    },
+    "page": {
+      "langScript": "v1",
+      "components": [
+        "preview",
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "sec"
+      ],
+      "dateModified": "2027-02-16",
+      "styles": [
+        "@style-u458368.html",
+        "@series-style-pv.html",
+        "@style-dr-css-cb3f63.html",
+        "@style-fw-checklist-css.html",
+        "@style-sp-css.html",
+        "@style-u64bad5.html",
+        "@series-style-fx.html"
+      ],
+      "head": {
+        "en": {
+          "title": "Vibe coding: building your first app prototype with AI",
+          "desc": "Vibe coding means building software by describing what you want in everyday language and letting AI write the code.",
+          "ogTitle": "Vibe coding: building your first app prototype with AI",
+          "ogDesc": "Vibe coding means building software by describing what you want in everyday language and letting AI write the code.",
+          "ogAlt": "A blue figure atop steps faces an app wireframe on a phone screen.",
+          "twTitle": "Vibe coding: building your first app prototype with AI",
+          "twDesc": "Vibe coding means building software by describing what you want in everyday language and letting AI write the code.",
+          "ld": {
+            "raw": {
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "BlogPosting",
+                  "headline": "Vibe coding: building your first app prototype with AI",
+                  "alternativeHeadline": "Vibe coding: membuat prototipe aplikasi pertama dengan bantuan AI",
+                  "description": "Vibe coding means building software by describing what you want in everyday language and letting AI write the code.",
+                  "inLanguage": "en",
+                  "author": {
+                    "@type": "Person",
+                    "name": "Febrianto Widyoutomo",
+                    "url": "https://punokawan.github.io/febriwidyo/"
+                  },
+                  "datePublished": "2027-02-16",
+                  "dateModified": "2027-02-16"
+                },
+                {
+                  "@type": "FAQPage",
+                  "inLanguage": "en",
+                  "mainEntity": [
+                    {
+                      "@type": "Question",
+                      "name": "Do I need to learn coding to do vibe coding?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Not to begin, but basic understanding helps a lot. Knowing the data flow and how to test lets you judge AI output and describe problems precisely. Ask the AI to explain any part you do not yet understand. That way you learn while building, not just copying results."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "Can vibe-coded results be used for a real business?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "For low-risk internal tools, yes, after testing and review. For apps that store customer data or take payments, involve someone who understands security before launch, because AI-written code can still have holes. Treat the first version as an experiment, not a finished product."
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "BreadcrumbList",
+                  "itemListElement": [
+                    {
+                      "@type": "ListItem",
+                      "position": 1,
+                      "name": "Home",
+                      "item": "https://punokawan.github.io/febriwidyo/"
+                    },
+                    {
+                      "@type": "ListItem",
+                      "position": 2,
+                      "name": "Blog",
+                      "item": "https://punokawan.github.io/febriwidyo/blog/"
+                    },
+                    {
+                      "@type": "ListItem",
+                      "position": 3,
+                      "name": "Vibe coding: building your first app prototype with AI"
+                    }
+                  ]
+                }
+              ]
+            },
+            "rawFaqLang": "en",
+            "cfgFaq": [
+              "@type",
+              "inLanguage",
+              "mainEntity"
+            ]
+          }
+        },
+        "id": {
+          "title": "Vibe coding: membuat prototipe aplikasi pertama dengan bantuan AI",
+          "desc": "Vibe coding berarti membangun perangkat lunak dengan mendeskripsikan keinginan dalam bahasa sehari-hari, lalu membiarkan AI menulis kodenya.",
+          "ogTitle": "Vibe coding: membuat prototipe aplikasi pertama dengan bantuan AI",
+          "ogDesc": "Vibe coding berarti membangun perangkat lunak dengan mendeskripsikan keinginan dalam bahasa sehari-hari, lalu membiarkan AI menulis kodenya.",
+          "ogAlt": "Sosok biru di atas tangga menghadap sketsa aplikasi di layar ponsel.",
+          "twTitle": "Vibe coding: membuat prototipe aplikasi pertama dengan bantuan AI",
+          "twDesc": "Vibe coding berarti membangun perangkat lunak dengan mendeskripsikan keinginan dalam bahasa sehari-hari, lalu membiarkan AI menulis kodenya.",
+          "ld": {
+            "raw": {
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "BlogPosting",
+                  "headline": "Vibe coding: membuat prototipe aplikasi pertama dengan bantuan AI",
+                  "alternativeHeadline": "Vibe coding: building your first app prototype with AI",
+                  "description": "Vibe coding berarti membangun perangkat lunak dengan mendeskripsikan keinginan dalam bahasa sehari-hari, lalu membiarkan AI menulis kodenya.",
+                  "inLanguage": "id",
+                  "author": {
+                    "@type": "Person",
+                    "name": "Febrianto Widyoutomo",
+                    "url": "https://punokawan.github.io/febriwidyo/"
+                  },
+                  "datePublished": "2027-02-16",
+                  "dateModified": "2027-02-16"
+                },
+                {
+                  "@type": "FAQPage",
+                  "inLanguage": "id",
+                  "mainEntity": [
+                    {
+                      "@type": "Question",
+                      "name": "Apakah saya perlu belajar coding untuk vibe coding?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Tidak wajib untuk memulai, tetapi pemahaman dasar sangat membantu. Dengan memahami alur data dan cara menguji, Anda bisa menilai hasil AI dan menjelaskan masalah dengan tepat. Minta AI menjelaskan setiap bagian yang belum Anda mengerti. Dengan begitu Anda belajar sambil membangun, bukan sekadar menyalin hasil."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "Bolehkah hasil vibe coding dipakai untuk usaha sungguhan?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Boleh untuk alat internal berisiko rendah, setelah diuji dan ditinjau. Untuk aplikasi yang menyimpan data pelanggan atau menerima pembayaran, libatkan orang yang paham keamanan sebelum diluncurkan, karena kode buatan AI tetap bisa memiliki celah. Anggap versi pertama sebagai percobaan, bukan produk jadi."
+                      }
+                    }
+                  ]
+                },
+                {
+                  "@type": "BreadcrumbList",
+                  "itemListElement": [
+                    {
+                      "@type": "ListItem",
+                      "position": 1,
+                      "name": "Beranda",
+                      "item": "https://punokawan.github.io/febriwidyo/"
+                    },
+                    {
+                      "@type": "ListItem",
+                      "position": 2,
+                      "name": "Blog",
+                      "item": "https://punokawan.github.io/febriwidyo/blog/"
+                    },
+                    {
+                      "@type": "ListItem",
+                      "position": 3,
+                      "name": "Vibe coding: membuat prototipe aplikasi pertama dengan bantuan AI"
+                    }
+                  ]
+                }
+              ]
+            },
+            "rawFaqLang": "id",
+            "cfgFaq": [
+              "@type",
+              "inLanguage",
+              "mainEntity"
+            ]
+          }
+        }
+      },
+      "en": {
+        "cfgDesc": "Vibe coding means building software by describing what you want in everyday language and letting AI write the code.",
+        "cfgTitle": "Vibe coding: building your first app prototype with AI",
+        "cat": "Learning AI",
+        "title": "Vibe coding: building your first app prototype with AI",
+        "desc": "Vibe coding means building software by describing what you want in everyday language and letting AI write the code.",
+        "readMin": 5,
+        "heroAlt": "A blue figure atop steps faces an app wireframe on a phone screen.",
+        "toc": "<li><a href=\"#en-s1\">What vibe coding is</a></li><li><a href=\"#en-s2\">When it fits, when it does not</a></li><li><a href=\"#en-s3\">Three real examples</a></li><li><a href=\"#en-s4\">Step-by-step exercise: your first prototype (60 minutes)</a></li><li><a href=\"#en-s5\">Common mistakes</a></li><li><a href=\"#en-s6\">A good starting prompt</a></li><li><a href=\"#en-s7\">How to check</a></li><li><a href=\"#en-s8\">Key takeaways</a></li><li><a href=\"#en-faq\">FAQ</a></li>",
+        "kicker": "Series C · Learning AI from Zero · C9 <span class=\"badge-draft\">Draft · Preview</span>",
+        "dateText": "Planned Feb 16, 2027",
+        "heroFigure": "<img src=\"./d9-1-v2-960.webp?v=2\" srcset=\"./d9-1-v2-640.webp?v=2 640w, ./d9-1-v2-960.webp?v=2 960w\" sizes=\"(max-width:600px) 92vw, 560px\" width=\"960\" height=\"540\" alt=\"A blue figure atop steps faces an app wireframe on a phone screen.\" fetchpriority=\"high\" />",
+        "cta": {
+          "kick": "Summary",
+          "title": "Want the short version?",
+          "text": "Read the quick summary and FAQ on this page.",
+          "href": "#en-faq",
+          "btn": "Open the FAQ"
+        },
+        "relatedRaw": "<article class=\"card\"><a class=\"card-media\" href=\"../better-ai-prompts-context-task-criteria-examples/en/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../better-ai-prompts-context-task-criteria-examples/d3-1-v2-960.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Learning AI</span><span class=\"badge-draft\">Draft · Preview</span></div><h3><a href=\"../better-ai-prompts-context-task-criteria-examples/en/\">Better AI Prompts: Context, Task, Criteria, Examples</a></h3><p><a class=\"more\" href=\"../better-ai-prompts-context-task-criteria-examples/en/\">Read article →</a></p></div></article><article class=\"card\"><a class=\"card-media\" href=\"../ai-can-be-wrong-check-facts-protect-your-data/en/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../ai-can-be-wrong-check-facts-protect-your-data/d4-1-v2-960.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Learning AI</span><span class=\"badge-draft\">Draft · Preview</span></div><h3><a href=\"../ai-can-be-wrong-check-facts-protect-your-data/en/\">AI Can Be Wrong: Check Facts and Protect Your Data</a></h3><p><a class=\"more\" href=\"../ai-can-be-wrong-check-facts-protect-your-data/en/\">Read article →</a></p></div></article><article class=\"card\"><a class=\"card-media\" href=\"../workflows-loops-ai-agents-when-and-how-far/en/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../workflows-loops-ai-agents-when-and-how-far/d8-1-v2-960.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Learning AI</span><span class=\"badge-draft\">Draft · Preview</span></div><h3><a href=\"../workflows-loops-ai-agents-when-and-how-far/en/\">Workflows, loops, and AI agents: when to use each and how far</a></h3><p><a class=\"more\" href=\"../workflows-loops-ai-agents-when-and-how-far/en/\">Read article →</a></p></div></article>",
+        "tail": {
+          "dir": "Series C complete →",
+          "title": "See the whole series"
+        },
+        "pagerAria": "Series C navigation",
+        "spMeta": "Series C · Part 9 of 9 · ",
+        "sideKick": "Series",
+        "sideTitle": "Learning AI from Zero",
+        "sideLine": "Series C, part 9 of 9.",
+        "body": "vibe-coding-first-app-prototype/page.en.body.html"
+      },
+      "id": {
+        "cfgDesc": "Vibe coding berarti membangun perangkat lunak dengan mendeskripsikan keinginan dalam bahasa sehari-hari, lalu membiarkan AI menulis kodenya.",
+        "cfgTitle": "Vibe coding: membuat prototipe aplikasi pertama dengan bantuan AI",
+        "cat": "Belajar AI",
+        "title": "Vibe coding: membuat prototipe aplikasi pertama dengan bantuan AI",
+        "desc": "Vibe coding berarti membangun perangkat lunak dengan mendeskripsikan keinginan dalam bahasa sehari-hari, lalu membiarkan AI menulis kodenya.",
+        "readMin": 4,
+        "heroAlt": "Sosok biru di atas tangga menghadap sketsa aplikasi di layar ponsel.",
+        "toc": "<li><a href=\"#id-s1\">Apa itu vibe coding</a></li><li><a href=\"#id-s2\">Kapan cocok, kapan jangan</a></li><li><a href=\"#id-s3\">Tiga contoh nyata</a></li><li><a href=\"#id-s4\">Latihan langkah demi langkah: prototipe pertama (60 menit)</a></li><li><a href=\"#id-s5\">Kesalahan umum</a></li><li><a href=\"#id-s6\">Contoh prompt awal yang baik</a></li><li><a href=\"#id-s7\">Cara memeriksa</a></li><li><a href=\"#id-s8\">Ringkasan poin utama</a></li><li><a href=\"#id-faq\">Tanya jawab</a></li>",
+        "kicker": "Serial C · Belajar AI dari Nol · C9 <span class=\"badge-draft\">Draf · Pratinjau</span>",
+        "dateText": "Perkiraan terbit 16 Feb 2027",
+        "heroFigure": "<img src=\"./d9-1-v2-960.webp?v=2\" srcset=\"./d9-1-v2-640.webp?v=2 640w, ./d9-1-v2-960.webp?v=2 960w\" sizes=\"(max-width:600px) 92vw, 560px\" width=\"960\" height=\"540\" alt=\"Sosok biru di atas tangga menghadap sketsa aplikasi di layar ponsel.\" fetchpriority=\"high\" />",
+        "cta": {
+          "kick": "Ringkasan",
+          "title": "Ingin versi singkat?",
+          "text": "Baca ringkasan cepat dan tanya jawab di halaman ini.",
+          "href": "#id-faq",
+          "btn": "Buka tanya jawab"
+        },
+        "relatedRaw": "<article class=\"card\"><a class=\"card-media\" href=\"../better-ai-prompts-context-task-criteria-examples/id/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../better-ai-prompts-context-task-criteria-examples/d3-1-v2-960.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Belajar AI</span><span class=\"badge-draft\">Draf · Pratinjau</span></div><h3><a href=\"../better-ai-prompts-context-task-criteria-examples/id/\">Prompt AI: Konteks, Tugas, Kriteria, dan Contoh</a></h3><p><a class=\"more\" href=\"../better-ai-prompts-context-task-criteria-examples/id/\">Baca artikel →</a></p></div></article><article class=\"card\"><a class=\"card-media\" href=\"../ai-can-be-wrong-check-facts-protect-your-data/id/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../ai-can-be-wrong-check-facts-protect-your-data/d4-1-v2-960.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Belajar AI</span><span class=\"badge-draft\">Draf · Pratinjau</span></div><h3><a href=\"../ai-can-be-wrong-check-facts-protect-your-data/id/\">Jawaban AI Bisa Salah: Cek Fakta dan Jaga Data Pribadi</a></h3><p><a class=\"more\" href=\"../ai-can-be-wrong-check-facts-protect-your-data/id/\">Baca artikel →</a></p></div></article><article class=\"card\"><a class=\"card-media\" href=\"../workflows-loops-ai-agents-when-and-how-far/id/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../workflows-loops-ai-agents-when-and-how-far/d8-1-v2-960.webp?v=2\" width=\"960\" height=\"540\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Belajar AI</span><span class=\"badge-draft\">Draf · Pratinjau</span></div><h3><a href=\"../workflows-loops-ai-agents-when-and-how-far/id/\">Workflow, loop, dan agent AI: kapan dipakai dan sejauh apa</a></h3><p><a class=\"more\" href=\"../workflows-loops-ai-agents-when-and-how-far/id/\">Baca artikel →</a></p></div></article>",
+        "tail": {
+          "dir": "Serial C selesai →",
+          "title": "Lihat seluruh serial"
+        },
+        "pagerAria": "Navigasi Serial C",
+        "spMeta": "Serial C · Bagian 9 dari 9 · ",
+        "sideKick": "Serial",
+        "sideTitle": "Belajar AI dari Nol",
+        "sideLine": "Serial C, bagian 9 dari 9.",
+        "body": "vibe-coding-first-app-prototype/page.id.body.html"
+      },
+      "faq": {
+        "en": [
+          {
+            "q": "Do I need to learn coding to do vibe coding?",
+            "a": "Not to begin, but basic understanding helps a lot. Knowing the data flow and how to test lets you judge AI output and describe problems precisely. Ask the AI to explain any part you do not yet understand. That way you learn while building, not just copying results."
+          },
+          {
+            "q": "Can vibe-coded results be used for a real business?",
+            "a": "For low-risk internal tools, yes, after testing and review. For apps that store customer data or take payments, involve someone who understands security before launch, because AI-written code can still have holes. Treat the first version as an experiment, not a finished product."
+          }
+        ],
+        "id": [
+          {
+            "q": "Apakah saya perlu belajar coding untuk vibe coding?",
+            "a": "Tidak wajib untuk memulai, tetapi pemahaman dasar sangat membantu. Dengan memahami alur data dan cara menguji, Anda bisa menilai hasil AI dan menjelaskan masalah dengan tepat. Minta AI menjelaskan setiap bagian yang belum Anda mengerti. Dengan begitu Anda belajar sambil membangun, bukan sekadar menyalin hasil."
+          },
+          {
+            "q": "Bolehkah hasil vibe coding dipakai untuk usaha sungguhan?",
+            "a": "Boleh untuk alat internal berisiko rendah, setelah diuji dan ditinjau. Untuk aplikasi yang menyimpan data pelanggan atau menerima pembayaran, libatkan orang yang paham keamanan sebelum diluncurkan, karena kode buatan AI tetap bisa memiliki celah. Anggap versi pertama sebagai percobaan, bukan produk jadi."
+          }
+        ]
+      },
+      "pv": {
+        "robots": 2,
+        "assets": "local",
+        "noCanon": true,
+        "noOgUrl": true,
+        "noOgImage": true,
+        "comment": true,
+        "banner": [
+          "plain",
+          "draft"
+        ],
+        "footerFlag": true
+      },
+      "absHome": true,
+      "blkGap": true,
+      "cardSfx": "l",
+      "idBody": {
+        "en": "vibe-coding-first-app-prototype/page.en.id-ed.body.html",
+        "id": "vibe-coding-first-app-prototype/page.id.id-ed.body.html"
+      },
+      "metaBlk": true
+    }
+  }
+}

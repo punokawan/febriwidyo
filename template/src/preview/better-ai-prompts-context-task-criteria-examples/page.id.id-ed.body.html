@@ -1,0 +1,92 @@
+    <div class="quick"><h2>Ringkasan cepat</h2><p>Prompt yang baik tidak harus panjang, tetapi harus lengkap. Pakai empat bagian: konteks (situasi dan tujuanmu), tugas (satu pekerjaan yang jelas), kriteria (bagaimana hasil yang benar terlihat dan apa yang boleh diputuskan AI sendiri), dan contoh (satu sampai lima, mirip pekerjaan aslimu). Lalu uji prompt itu pada beberapa input nyata sebelum kamu mempercayainya.</p></div>
+<h2 id="id-s1">Mengapa prompt singkat sering meleset</h2>
+<p>Dokumentasi <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" rel="noopener">Anthropic tentang praktik prompting</a>, dicek 14 Desember 2026, memberi perumpamaan: "Think of Claude as a brilliant but new employee who lacks context on your norms and workflows." Model pintar, tetapi ia tidak tahu siapa kamu, untuk siapa tulisannya, dan seperti apa hasil yang kamu anggap benar. Semua yang tidak kamu tulis harus ia tebak. Empat bagian di bawah ini menutup tebakan itu.</p>
+<h2 id="id-s2">Bagian 1: konteks</h2>
+<p>Ceritakan situasinya: siapa kamu, untuk siapa hasilnya, dan untuk apa. Halaman Anthropic yang sama menyatakan: "The more precisely you explain what you want, the better the result." Konteks juga membantu model memahami alasan di balik sebuah aturan, sehingga ia bisa menerapkannya dengan wajar. Halaman itu menulis: "Claude can generalize from the explanation."</p>
+<p>Contoh konteks: "Saya pemilik toko kue rumahan. Pelanggan saya kebanyakan ibu rumah tangga, dan saya menjawab pesan mereka lewat WhatsApp."</p>
+<h2 id="id-s3">Bagian 2: tugas</h2>
+<p>Tulis satu pekerjaan yang jelas, dengan kata kerja di depan: "Tulis balasan", "Ringkas", "Kelompokkan". Dokumentasi <a href="https://developers.openai.com/api/docs/guides/prompt-engineering" rel="noopener">OpenAI tentang prompt engineering</a>, dicek 14 Desember 2026, menulis bahwa model "perform best with explicit instructions to create a specific output." Anthropic menambahkan satu kebiasaan kecil: "Tell Claude what to do instead of what not to do". Jadi tulis "balas dengan dua kalimat ramah", bukan "jangan bertele-tele".</p>
+<h2 id="id-s4">Bagian 3: kriteria hasil</h2>
+<p>Kriteria menjawab pertanyaan "hasil seperti apa yang saya terima?" Dalam panduan promptnya untuk GPT-6.3 Astra, OpenAI menyarankan menjelaskan tiga hal: "describe the result you need, how to verify it, and which decisions the model can make on its own." Itu saran untuk model tersebut; di sini dipakai sebagai kebiasaan yang masuk akal untuk model lain. Anthropic juga meminta ketegasan soal bentuk: "Be specific about the output format and constraints you want."</p>
+<p>Kriteria yang berguna biasanya mencakup:</p>
+<ul><li><strong>Bentuk:</strong> poin, tabel, atau paragraf, dan panjangnya.</li><li><strong>Nada:</strong> formal, santai, atau netral.</li><li><strong>Batas:</strong> hal yang tidak boleh dikarang, misalnya harga atau tanggal.</li><li><strong>Cara memeriksa:</strong> bagaimana kamu akan menilai hasilnya.</li><li><strong>Wewenang:</strong> keputusan apa yang boleh diambil AI sendiri, dan kapan ia harus bertanya.</li></ul>
+<h2 id="id-s5">Bagian 4: contoh</h2>
+<p>Contoh adalah cara tercepat menunjukkan bentuk dan nada yang kamu mau. Anthropic menulis: "Examples are one of the most reliable ways to steer Claude's output format, tone, and structure." Syaratnya: contoh harus "Mirror your actual use case closely" dan "Cover edge cases and vary enough that Claude doesn't pick up unintended patterns." Anthropic menyarankan "Include 3-5 examples for best results", sedangkan OpenAI menyebut segelintir pasangan masukan dan keluaran, dengan anjuran "show a diverse range of possible inputs with the desired outputs." Dua pedoman itu mengarah ke hal yang sama: sedikit contoh, tetapi bervariasi.</p>
+<h2 id="id-s5a">Contoh prompt lengkap, lalu dibedah</h2>
+<p>Empat bagian tadi bisa ditambah satu lagi yang opsional: peran, yaitu satu kalimat tentang siapa yang sedang menjawab. Di bawah ini satu prompt utuh untuk skenario yang sering terjadi: pelanggan toko online kecil marah karena pesanannya terlambat. Nama toko, nomor pesanan, dan jam hanyalah ilustrasi buatan penulis.</p>
+<pre class="pre-wrap pre-scroll" tabindex="0"><code>PERAN
+Kamu adalah admin layanan pelanggan Kue Sari, toko kue rumahan di Bandung yang menerima pesanan lewat WhatsApp.
+
+KONTEKS
+Pesanan dibuat sehari sebelum pengambilan. Kurir pihak ketiga mengantar setiap hari pukul 10.00 sampai 16.00. Pelanggan biasanya ibu rumah tangga yang memesan untuk acara keluarga. Pemilik toko akan membaca draf balasanmu sebelum dikirim.
+
+TUGAS
+Tulis satu draf balasan WhatsApp untuk pesan di dalam &lt;pesan_pelanggan&gt;, berdasarkan fakta di dalam &lt;data_pesanan&gt;.
+
+KRITERIA
+- Bentuk: satu pesan, maksimal 4 kalimat, tanpa poin, maksimal satu emoji.
+- Nada: sopan dan hangat. Akui kekesalan pelanggan lebih dulu.
+- Isi: minta maaf, sebut fakta dari data pesanan, lalu tawarkan satu langkah berikutnya.
+- Batas: jangan menjanjikan diskon, ganti rugi, atau jam tiba yang tidak ada di data pesanan. Jangan menebak.
+- Wewenang: bila data kurang atau pelanggan meminta uang kembali, jangan memutuskan sendiri. Katakan bahwa pemilik toko akan menghubungi pelanggan.
+- Pemeriksaan: sebelum menjawab, cek bahwa jumlah kalimat sesuai dan semua fakta ada di data pesanan.
+
+CONTOH
+Pesan: "Kak, kuenya kok belum sampai? Acaranya jam 2!"
+Data: Pesanan #112, kurir berangkat 12.30, estimasi tiba 13.15.
+Balasan: "Mohon maaf atas ketidaknyamanannya, Kak. Kurir sudah berangkat pukul 12.30 dan diperkirakan tiba pukul 13.15. Saya pantau terus, ya. Kalau lewat dari jam itu, kabari saya supaya langsung dicek."
+
+Pesan: "Kuenya telat, saya minta uang kembali!"
+Data: Pesanan #130, belum ada kabar kurir.
+Balasan: "Mohon maaf sekali atas keterlambatannya, Kak. Saya cek posisi kurir sekarang. Permintaan uang kembali saya teruskan ke pemilik toko, dan beliau akan menghubungi Kakak langsung."
+
+&lt;pesan_pelanggan&gt;
+Kak, pesanan #145 belum sampai juga padahal sudah sore. Kecewa banget.
+&lt;/pesan_pelanggan&gt;
+
+&lt;data_pesanan&gt;
+Pesanan #145, kurir berangkat 15.10, estimasi tiba 16.00.
+&lt;/data_pesanan&gt;</code></pre>
+<h3 id="id-s5a-1">Bedah bagian demi bagian</h3>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">Bagian</th><th scope="col">Potongan dari prompt</th><th scope="col">Mengapa penting</th></tr></thead><tbody><tr><td>Peran</td><td>"Kamu adalah admin layanan pelanggan Kue Sari..."</td><td>Anthropic menulis bahwa menetapkan peran "focuses Claude's behavior and tone for your use case", bahkan dengan satu kalimat.</td></tr><tr><td>Konteks</td><td>"Pesanan dibuat sehari sebelum pengambilan... Pemilik toko akan membaca draf balasanmu..."</td><td>Model tidak tahu aturan dan alur kerja tokomu, jadi semua yang tidak kamu tulis harus ia tebak.</td></tr><tr><td>Tugas</td><td>"Tulis satu draf balasan WhatsApp untuk pesan di dalam <code>&lt;pesan_pelanggan&gt;</code>..."</td><td>OpenAI menyatakan model bekerja paling baik dengan instruksi eksplisit untuk keluaran yang spesifik, dan satu pekerjaan jelas lebih mudah diperiksa.</td></tr><tr><td>Kriteria</td><td>"maksimal 4 kalimat... jangan menjanjikan diskon... bila data kurang... jangan memutuskan sendiri"</td><td>Kriteria menjelaskan hasil yang kamu butuhkan, cara memeriksanya, dan keputusan yang boleh diambil model sendiri.</td></tr><tr><td>Contoh</td><td>Dua pasang Pesan, Data, dan Balasan</td><td>Anthropic menyebut contoh sebagai salah satu cara paling andal mengarahkan format, nada, dan struktur. Contoh kedua sengaja memuat kasus sulit (permintaan uang kembali) agar model tidak meniru satu pola saja.</td></tr><tr><td>Pemisah bahan</td><td><code>&lt;pesan_pelanggan&gt;</code> dan <code>&lt;data_pesanan&gt;</code></td><td>Tag XML menandai di mana bahan mulai dan berakhir, jadi pesan pelanggan tidak terbaca sebagai perintah.</td></tr></tbody></table></div>
+<h3 id="id-s5a-2">Pembanding: prompt buruk dan prompt baik</h3>
+<p>Prompt buruk:</p>
+<pre class="pre-wrap pre-scroll" tabindex="0"><code>Balas pelanggan yang marah karena pesanan telat.</code></pre>
+<p>Prompt ini tidak menyebut siapa kamu, apa faktanya, seberapa panjang balasannya, dan apa yang tidak boleh dijanjikan. Model harus menebak semuanya, termasuk jam tiba dan kompensasi. Prompt lengkap di atas menutup tebakan itu satu per satu, dan hasilnya bisa kamu periksa terhadap daftar kriteria.</p>
+<h2 id="id-s6">Pisahkan instruksi dari bahan</h2>
+<p>Bila prompt memuat dokumen, pesan pelanggan, atau data tempelan, beri penanda supaya model tidak mengira isinya perintah. Anthropic menyebut tag XML "help Claude parse complex prompts unambiguously", dan OpenAI menulis bahwa "XML tags can help delineate where one piece of content (like a supporting document used for reference) begins and ends." Header dan daftar Markdown juga disebut OpenAI bisa menandai bagian prompt yang berbeda.</p>
+<h2 id="id-s7">Templat siap pakai</h2>
+<p>Salin kerangka ini, lalu isi bagian dalam kurung. Isi contoh adalah ilustrasi buatan penulis.</p>
+<pre class="pre-wrap"><code>KONTEKS
+Saya pemilik toko kue rumahan. Pelanggan saya menulis lewat WhatsApp.
+
+TUGAS
+Tulis balasan untuk pesan pelanggan di bawah.
+
+KRITERIA
+- Maksimal tiga kalimat, nada ramah dan sopan.
+- Jangan menyebut harga atau tanggal yang tidak ada di daftar saya.
+- Bila informasinya kurang, tanyakan satu pertanyaan singkat.
+
+CONTOH
+Pesan: "Kak, brownies ukuran besar ready?"
+Balasan: "Halo Kak, terima kasih sudah menghubungi. Brownies ukuran besar tersedia. Mau diambil kapan?"
+
+&lt;pesan_pelanggan&gt;
+(tempel pesan di sini)
+&lt;/pesan_pelanggan&gt;</code></pre>
+<h2 id="id-s8">Cara memeriksa</h2>
+<ol><li>Baca prompt-mu seolah kamu orang baru. Anthropic menyarankan: "Show your prompt to a colleague with minimal context on the task and ask them to follow it." Bila rekanmu bingung, model kemungkinan juga bingung.</li><li>Cek bahwa keempat bagian ada: konteks, tugas, kriteria, dan contoh.</li><li>Jalankan prompt pada tiga sampai lima input nyata yang berbeda, termasuk satu yang sulit. Satu hasil bagus belum cukup sebagai bukti.</li><li>Bandingkan hasilnya dengan kriteria yang kamu tulis, bukan dengan perasaan.</li><li>Bila meleset, ubah satu bagian per percobaan agar kamu tahu bagian mana yang membantu.</li></ol>
+<p>Untuk prompt yang dipakai di aplikasi sungguhan, OpenAI menyarankan: "Add representative fixtures, tests, and evaluation checks before changing production prompts."</p>
+<h2 id="id-faq">Tanya jawab</h2>
+{{faq}}
+<h2 id="id-s9">Ringkasan GEO</h2>
+<p>Prompt AI yang baik memuat empat bagian: konteks, tugas, kriteria hasil, dan contoh. Berikan 3 sampai 5 contoh yang bervariasi dan mirip pekerjaan aslimu, pisahkan instruksi dari bahan dengan penanda, lalu uji pada beberapa input nyata.</p>
+<h2 id="id-s10">Artikel terkait</h2>
+<p>Serial A, bagian 9: <a href="../limit-ai-agent-permissions-and-check-security/id/">Batasi Wewenang dan Periksa Keamanan Agent AI</a>.</p>
+<p>Bagian 1: <a href="../ai-for-beginners-6-levels-of-using-ai/id/">Belajar AI dari Nol: Kenali 6 Level Penggunaannya</a>.</p>
+<p>Bagian 2: <a href="../your-first-ai-assistant-free-or-paid/id/">Asisten AI Pertama: Pilih Gratis atau Berbayar?</a>.</p>
+<p>Bagian 4: <a href="../ai-can-be-wrong-check-facts-protect-your-data/id/">Jawaban AI Bisa Salah: Cek Fakta dan Jaga Data Pribadi</a>.</p>
+<h2 id="id-s11">Sumber</h2>
+<p>Sumber dicek 14 Desember 2026.</p>
+<ul><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" rel="noopener">Anthropic: prompting best practices</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" rel="noopener">Anthropic: prompt engineering overview</a></li><li><a href="https://developers.openai.com/api/docs/guides/prompt-engineering" rel="noopener">OpenAI: prompt engineering</a></li></ul>

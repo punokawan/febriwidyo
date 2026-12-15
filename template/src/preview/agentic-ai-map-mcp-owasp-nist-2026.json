@@ -1,0 +1,636 @@
+{
+  "slug": "agentic-ai-map-mcp-owasp-nist-2026",
+  "kind": "article",
+  "date": "2026-12-11",
+  "ogAlt": "A 2026 Agentic AI map connects MCP, OWASP, and NIST to four paths: cloud, server, desktop, and code.",
+  "moreRead": [],
+  "editions": {
+    "root": {
+      "langScript": "v1",
+      "components": [
+        "preview",
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm",
+        "sec"
+      ],
+      "dateModified": "2026-12-11",
+      "styles": [
+        "@style-u866b24.html",
+        "@style-u458368.html",
+        "@series-style-pv.html",
+        "@style-dr-css-cb3f63.html",
+        "@style-fw-checklist-css.html",
+        "@style-sp-css.html",
+        "@series-style-fx.html"
+      ],
+      "head": {
+        "en": {
+          "title": "Peta Agentic AI 2026: Standar MCP, OWASP, dan NIST",
+          "desc": "Pahami Agentic AI akhir 2026: cara kerja agent, koneksi MCP, risiko OWASP dan draf NIST, serta empat tipe platform untuk memilih langkah awal yang sesuai.",
+          "ogTitle": "Peta Agentic AI 2026: Standar MCP, OWASP, dan NIST",
+          "ogDesc": "Pahami Agentic AI akhir 2026: cara kerja agent, koneksi MCP, risiko OWASP dan draf NIST, serta empat tipe platform untuk memilih langkah awal yang sesuai.",
+          "ogAlt": "Peta Agentic AI 2026 menghubungkan MCP, OWASP, dan NIST dengan empat jalur: cloud, server, desktop, dan kode.",
+          "twTitle": "Peta Agentic AI 2026: Standar MCP, OWASP, dan NIST",
+          "twDesc": "Pahami Agentic AI akhir 2026: cara kerja agent, koneksi MCP, risiko OWASP dan draf NIST, serta empat tipe platform untuk memilih langkah awal yang sesuai.",
+          "ld": {
+            "raw": {
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Person",
+                  "@id": "https://punokawan.github.io/febriwidyo/#author",
+                  "name": "Febrianto Widyoutomo",
+                  "url": "https://punokawan.github.io/febriwidyo/"
+                },
+                {
+                  "@type": "BlogPosting",
+                  "headline": "Peta Agentic AI 2026: Standar MCP, OWASP, dan NIST",
+                  "description": "Pahami Agentic AI akhir 2026: cara kerja agent, koneksi MCP, risiko OWASP dan draf NIST, serta empat tipe platform untuk memilih langkah awal yang sesuai.",
+                  "datePublished": "2026-12-11",
+                  "dateModified": "2026-12-11",
+                  "inLanguage": "id",
+                  "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/agentic-ai-map-mcp-owasp-nist-2026/id/",
+                  "author": {
+                    "@id": "https://punokawan.github.io/febriwidyo/#author"
+                  },
+                  "@id": "https://punokawan.github.io/febriwidyo/blog/agentic-ai-map-mcp-owasp-nist-2026/id/#article",
+                  "publisher": {
+                    "@id": "https://punokawan.github.io/febriwidyo/#author"
+                  },
+                  "image": "https://punokawan.github.io/febriwidyo/blog/agentic-ai-map-mcp-owasp-nist-2026/2026-12-11-g1-hero-a-v1.png",
+                  "keywords": [
+                    "Agentic AI",
+                    "MCP",
+                    "OWASP",
+                    "NIST",
+                    "AI Agent"
+                  ]
+                },
+                {
+                  "@type": "FAQPage",
+                  "mainEntity": [
+                    {
+                      "@type": "Question",
+                      "name": "Apa bedanya AI Agent dengan chatbot AI biasa?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Chatbot AI biasa hanya menerima teks lalu mengembalikan satu jawaban teks tanpa menyentuh sistem luar. Sebaliknya, AI Agent bekerja dalam loop berulang: menyusun rencana, memanggil tool seperti browser atau API, memeriksa hasil, lalu memperbaiki langkah sampai target tercapai atau berhenti saat batas keamanan serta persetujuan manusia tercapai."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "Apa fungsi MCP (Model Context Protocol) dalam ekosistem Agentic AI?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "MCP atau Model Context Protocol adalah standar terbuka di bawah Agentic AI Foundation (Linux Foundation) yang menyatukan cara aplikasi AI terhubung ke tool, berkas, dan sumber data lewat JSON-RPC 2.0. Tanpa MCP, setiap model dan tool membutuhkan integrasi khusus. Dengan spesifikasi 2026-07-28, satu server MCP bisa dipakai banyak aplikasi."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "Mengapa builder perlu merujuk OWASP dan NIST sejak proyek agent pertama?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Karena AI Agent bisa membaca data sensitif dan menjalankan perintah nyata, kesalahan kecil langsung berdampak ke sistem atau biaya API. OWASP Top 10 Agentic 2026 dan draf NIST SP 2400-102 membantu builder mengenali risiko utama seperti pembajakan tujuan, penyalahgunaan tool, serta racun memori sejak rancangan awal."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "Pemula sebaiknya mulai dari AI Agent cloud atau langsung self-host di VPS?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Pemula tanpa latar server sebaiknya mulai dari AI Agent cloud siap pakai agar cepat memahami alur kerja tanpa mengurus VPS, Docker, atau kunci API. Pindah ke platform lokal atau self-host masuk akal ketika kamu butuh kendali data penuh, memakai kunci API sendiri, atau menekan biaya langganan tim bulanan."
+                      }
+                    }
+                  ],
+                  "inLanguage": "id"
+                },
+                {
+                  "@type": "BreadcrumbList",
+                  "itemListElement": [
+                    {
+                      "@type": "ListItem",
+                      "position": 1,
+                      "name": "Febrianto Widyoutomo",
+                      "item": "https://punokawan.github.io/febriwidyo/"
+                    },
+                    {
+                      "@type": "ListItem",
+                      "position": 2,
+                      "name": "Blog",
+                      "item": "https://punokawan.github.io/febriwidyo/blog/id/"
+                    },
+                    {
+                      "@type": "ListItem",
+                      "position": 3,
+                      "name": "Peta Agentic AI 2026: Standar MCP, OWASP, dan NIST",
+                      "item": "https://punokawan.github.io/febriwidyo/blog/agentic-ai-map-mcp-owasp-nist-2026/id/"
+                    }
+                  ]
+                }
+              ]
+            },
+            "rawFaqLang": "id",
+            "cfgFaq": [
+              "@type",
+              "inLanguage",
+              "mainEntity"
+            ]
+          }
+        }
+      },
+      "en": {
+        "cfgDesc": "Understand late-2026 Agentic AI: agent loops, MCP connections, OWASP risks and NIST drafts, plus four platform types to choose a practical starting point.",
+        "cfgTitle": "Agentic AI Map 2026: MCP, OWASP, and NIST Standards",
+        "cat": "Agents &amp; Integrations",
+        "title": "Agentic AI Map 2026: MCP, OWASP, and NIST Standards",
+        "desc": "Understand late-2026 Agentic AI: agent loops, MCP connections, OWASP risks and NIST drafts, plus four platform types to choose a practical starting point.",
+        "readMin": 8,
+        "heroAlt": "A 2026 Agentic AI map connects MCP, OWASP, and NIST to four paths: cloud, server, desktop, and code.",
+        "toc": "<li><a href=\"#en-s1\">1. From a chatbot to an agent loop</a></li><li><a href=\"#en-s2\">2. MCP connects applications to tools</a></li><li><a href=\"#en-s3\">3. Use OWASP and NIST to set action boundaries</a></li><li><a href=\"#en-s4\">4. Four platform types for different needs</a></li><li><a href=\"#en-s5\">5. Plan your first 15 minutes</a></li><li><a href=\"#en-s6\">Frequently asked questions</a></li><li><a href=\"#en-s7\">Sources and review date</a></li>",
+        "kicker": "Series G: Agentic AI &amp; Bot Platforms · #1",
+        "heroFigure": "<img src=\"./2026-12-11-g1-hero-a-v1.png\" width=\"1672\" height=\"941\" alt=\"A 2026 Agentic AI map connects MCP, OWASP, and NIST to four paths: cloud, server, desktop, and code.\" fetchpriority=\"high\" />",
+        "cta": {
+          "kick": "Start",
+          "title": "Ready to try?",
+          "text": "Jump to the first-15-minutes plan.",
+          "href": "#en-s5",
+          "btn": "Open the plan"
+        },
+        "relatedRaw": "<article class=\"card\"><a class=\"card-media\" href=\"../run-your-first-ai-bot-safely-on-vps/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../run-your-first-ai-bot-safely-on-vps/2026-12-08-a7-hero-b-v1.png\" width=\"1672\" height=\"941\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Agents & Integrations</span></div><h3><a href=\"../run-your-first-ai-bot-safely-on-vps/\">Run Your First AI Bot Safely on a VPS</a></h3><p><a class=\"more\" href=\"../run-your-first-ai-bot-safely-on-vps/\">Read article →</a></p></div></article><article class=\"card\"><a class=\"card-media\" href=\"../limit-ai-agent-permissions-and-check-security/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../limit-ai-agent-permissions-and-check-security/2026-12-09-a9-hero-a-v2.png\" width=\"1672\" height=\"941\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Agents & Integrations</span></div><h3><a href=\"../limit-ai-agent-permissions-and-check-security/\">Limit AI Agent Permissions and Check Its Security</a></h3><p><a class=\"more\" href=\"../limit-ai-agent-permissions-and-check-security/\">Read article →</a></p></div></article>",
+        "sideSolo": true,
+        "sideKick": "Series",
+        "sideTitle": "Series G: Agentic AI & Bot Platforms",
+        "sideLine": "Part 1. The next articles are coming soon.",
+        "body": "agentic-ai-map-mcp-owasp-nist-2026/root.en.body.html"
+      },
+      "id": {
+        "cfgDesc": "Pahami Agentic AI akhir 2026: cara kerja agent, koneksi MCP, risiko OWASP dan draf NIST, serta empat tipe platform untuk memilih langkah awal yang sesuai.",
+        "cfgTitle": "Peta Agentic AI 2026: Standar MCP, OWASP, dan NIST",
+        "cat": "Agent &amp; Integrasi",
+        "title": "Peta Agentic AI 2026: Standar MCP, OWASP, dan NIST",
+        "desc": "Pahami Agentic AI akhir 2026: cara kerja agent, koneksi MCP, risiko OWASP dan draf NIST, serta empat tipe platform untuk memilih langkah awal yang sesuai.",
+        "readMin": 8,
+        "heroAlt": "Peta Agentic AI 2026 menghubungkan MCP, OWASP, dan NIST dengan empat jalur: cloud, server, desktop, dan kode.",
+        "toc": "<li><a href=\"#id-s1\">1. Dari chatbot ke loop kerja agent</a></li><li><a href=\"#id-s2\">2. MCP menghubungkan aplikasi dengan tool</a></li><li><a href=\"#id-s3\">3. Gunakan OWASP dan NIST untuk menentukan batas tindakan</a></li><li><a href=\"#id-s4\">4. Empat tipe platform untuk kebutuhan berbeda</a></li><li><a href=\"#id-s5\">5. Rencanakan 15 menit pertama</a></li><li><a href=\"#id-s6\">Tanya jawab</a></li><li><a href=\"#id-s7\">Sumber dan tanggal tinjauan</a></li>",
+        "kicker": "Serial G: Agentic AI &amp; Platform Bot · #1",
+        "heroFigure": "<img src=\"./2026-12-11-g1-hero-a-v1.png\" width=\"1672\" height=\"941\" alt=\"Peta Agentic AI 2026 menghubungkan MCP, OWASP, dan NIST dengan empat jalur: cloud, server, desktop, dan kode.\" fetchpriority=\"high\" />",
+        "cta": {
+          "kick": "Mulai",
+          "title": "Siap mencoba?",
+          "text": "Lompat ke rencana 15 menit pertama.",
+          "href": "#id-s5",
+          "btn": "Buka rencananya"
+        },
+        "relatedRaw": "<article class=\"card\"><a class=\"card-media\" href=\"../run-your-first-ai-bot-safely-on-vps/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../run-your-first-ai-bot-safely-on-vps/2026-12-08-a7-hero-b-v1.png\" width=\"1672\" height=\"941\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Agent & Integrasi</span></div><h3><a href=\"../run-your-first-ai-bot-safely-on-vps/\">Jalankan Bot AI Pertamamu di VPS dengan Aman</a></h3><p><a class=\"more\" href=\"../run-your-first-ai-bot-safely-on-vps/\">Baca artikel →</a></p></div></article><article class=\"card\"><a class=\"card-media\" href=\"../limit-ai-agent-permissions-and-check-security/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../limit-ai-agent-permissions-and-check-security/2026-12-09-a9-hero-a-v2.png\" width=\"1672\" height=\"941\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Agent & Integrasi</span></div><h3><a href=\"../limit-ai-agent-permissions-and-check-security/\">Batasi Wewenang dan Periksa Keamanan Agent AI</a></h3><p><a class=\"more\" href=\"../limit-ai-agent-permissions-and-check-security/\">Baca artikel →</a></p></div></article>",
+        "sideSolo": true,
+        "sideKick": "Serial",
+        "sideTitle": "Serial G: Agentic AI & Platform Bot",
+        "sideLine": "Bagian 1. Artikel berikutnya segera hadir.",
+        "body": "agentic-ai-map-mcp-owasp-nist-2026/root.id.body.html"
+      },
+      "faq": {
+        "en": [
+          {
+            "q": "What is the difference between an AI Agent and a regular AI chatbot?",
+            "a": "A regular AI chatbot takes a prompt and returns a single text response without touching external systems. An AI Agent runs a repeating loop: it plans steps, invokes tools such as APIs or browsers, inspects outcomes, and adjusts until the task finishes or pauses for safety limits and human approval."
+          },
+          {
+            "q": "What role does MCP (Model Context Protocol) play in Agentic AI?",
+            "a": "Model Context Protocol (MCP) is an open standard under the Linux Foundation Agentic AI Foundation that standardizes how AI apps connect to external tools and data via JSON-RPC 2.0. Instead of writing custom glue code for each model, builders expose one MCP server compatible with any compliant client under spec 2026-07-28."
+          },
+          {
+            "q": "Why should builders follow OWASP and NIST guidelines from their first agent?",
+            "a": "Because AI Agents can read sensitive files and trigger real actions, small mistakes can expose credentials or inflate API bills quickly. OWASP Top 10 for Agentic Applications 2026 and draft NIST SP 2400-102 give builders a clear checklist against goal hijacking, tool misuse, and memory poisoning from day one."
+          },
+          {
+            "q": "Should beginners start with a cloud AI Agent or self-host on a VPS?",
+            "a": "Beginners without server experience should start with a managed cloud AI Agent to learn agent workflows without configuring VPS servers, Docker, or API keys. Moving to a local or self-hosted platform makes sense once you need strict data control, bring-your-own API keys, or predictable costs for a growing team."
+          }
+        ],
+        "id": [
+          {
+            "q": "Apa bedanya AI Agent dengan chatbot AI biasa?",
+            "a": "Chatbot AI biasa hanya menerima teks lalu mengembalikan satu jawaban teks tanpa menyentuh sistem luar. Sebaliknya, AI Agent bekerja dalam loop berulang: menyusun rencana, memanggil tool seperti browser atau API, memeriksa hasil, lalu memperbaiki langkah sampai target tercapai atau berhenti saat batas keamanan serta persetujuan manusia tercapai."
+          },
+          {
+            "q": "Apa fungsi MCP (Model Context Protocol) dalam ekosistem Agentic AI?",
+            "a": "MCP atau Model Context Protocol adalah standar terbuka di bawah Agentic AI Foundation (Linux Foundation) yang menyatukan cara aplikasi AI terhubung ke tool, berkas, dan sumber data lewat JSON-RPC 2.0. Tanpa MCP, setiap model dan tool membutuhkan integrasi khusus. Dengan spesifikasi 2026-07-28, satu server MCP bisa dipakai banyak aplikasi."
+          },
+          {
+            "q": "Mengapa builder perlu merujuk OWASP dan NIST sejak proyek agent pertama?",
+            "a": "Karena AI Agent bisa membaca data sensitif dan menjalankan perintah nyata, kesalahan kecil langsung berdampak ke sistem atau biaya API. OWASP Top 10 Agentic 2026 dan draf NIST SP 2400-102 membantu builder mengenali risiko utama seperti pembajakan tujuan, penyalahgunaan tool, serta racun memori sejak rancangan awal."
+          },
+          {
+            "q": "Pemula sebaiknya mulai dari AI Agent cloud atau langsung self-host di VPS?",
+            "a": "Pemula tanpa latar server sebaiknya mulai dari AI Agent cloud siap pakai agar cepat memahami alur kerja tanpa mengurus VPS, Docker, atau kunci API. Pindah ke platform lokal atau self-host masuk akal ketika kamu butuh kendali data penuh, memakai kunci API sendiri, atau menekan biaya langganan tim bulanan."
+          }
+        ]
+      },
+      "pv": {
+        "assets": "local",
+        "noCanon": true,
+        "noOgUrl": true,
+        "noOgImage": true,
+        "comment": true,
+        "banner": "draft",
+        "footerFlag": true
+      },
+      "asideClose4": true,
+      "fromLocDup": true,
+      "defLang": "id",
+      "langs": [
+        "en",
+        "id"
+      ],
+      "pmKey": "a9-pm",
+      "absHome": true,
+      "serLinkUp": true
+    },
+    "page": {
+      "langScript": "v1",
+      "components": [
+        "preview",
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm",
+        "sec"
+      ],
+      "dateModified": "2026-12-11",
+      "styles": [
+        "@style-u866b24.html",
+        "@style-u458368.html",
+        "@series-style-pv.html",
+        "@style-dr-css-cb3f63.html",
+        "@style-fw-checklist-css.html",
+        "@style-sp-css.html",
+        "@series-style-fx.html"
+      ],
+      "head": {
+        "en": {
+          "title": "Agentic AI Map 2026: MCP, OWASP, and NIST Standards",
+          "desc": "Understand late-2026 Agentic AI: agent loops, MCP connections, OWASP risks and NIST drafts, plus four platform types to choose a practical starting point.",
+          "ogTitle": "Agentic AI Map 2026: MCP, OWASP, and NIST Standards",
+          "ogDesc": "Understand late-2026 Agentic AI: agent loops, MCP connections, OWASP risks and NIST drafts, plus four platform types to choose a practical starting point.",
+          "ogAlt": "A 2026 Agentic AI map connects MCP, OWASP, and NIST to four paths: cloud, server, desktop, and code.",
+          "twTitle": "Agentic AI Map 2026: MCP, OWASP, and NIST Standards",
+          "twDesc": "Understand late-2026 Agentic AI: agent loops, MCP connections, OWASP risks and NIST drafts, plus four platform types to choose a practical starting point.",
+          "ld": {
+            "raw": {
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Person",
+                  "@id": "https://punokawan.github.io/febriwidyo/#author",
+                  "name": "Febrianto Widyoutomo",
+                  "url": "https://punokawan.github.io/febriwidyo/"
+                },
+                {
+                  "@type": "BlogPosting",
+                  "headline": "Agentic AI Map 2026: MCP, OWASP, and NIST Standards",
+                  "description": "Understand late-2026 Agentic AI: agent loops, MCP connections, OWASP risks and NIST drafts, plus four platform types to choose a practical starting point.",
+                  "datePublished": "2026-12-11",
+                  "dateModified": "2026-12-11",
+                  "inLanguage": "en",
+                  "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/agentic-ai-map-mcp-owasp-nist-2026/en/",
+                  "author": {
+                    "@id": "https://punokawan.github.io/febriwidyo/#author"
+                  },
+                  "@id": "https://punokawan.github.io/febriwidyo/blog/agentic-ai-map-mcp-owasp-nist-2026/en/#article",
+                  "publisher": {
+                    "@id": "https://punokawan.github.io/febriwidyo/#author"
+                  },
+                  "image": "https://punokawan.github.io/febriwidyo/blog/agentic-ai-map-mcp-owasp-nist-2026/2026-12-11-g1-hero-a-v1.png",
+                  "keywords": [
+                    "Agentic AI",
+                    "MCP",
+                    "OWASP",
+                    "NIST",
+                    "AI Agent"
+                  ]
+                },
+                {
+                  "@type": "FAQPage",
+                  "mainEntity": [
+                    {
+                      "@type": "Question",
+                      "name": "What is the difference between an AI Agent and a regular AI chatbot?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "A regular AI chatbot takes a prompt and returns a single text response without touching external systems. An AI Agent runs a repeating loop: it plans steps, invokes tools such as APIs or browsers, inspects outcomes, and adjusts until the task finishes or pauses for safety limits and human approval."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "What role does MCP (Model Context Protocol) play in Agentic AI?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Model Context Protocol (MCP) is an open standard under the Linux Foundation Agentic AI Foundation that standardizes how AI apps connect to external tools and data via JSON-RPC 2.0. Instead of writing custom glue code for each model, builders expose one MCP server compatible with any compliant client under spec 2026-07-28."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "Why should builders follow OWASP and NIST guidelines from their first agent?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Because AI Agents can read sensitive files and trigger real actions, small mistakes can expose credentials or inflate API bills quickly. OWASP Top 10 for Agentic Applications 2026 and draft NIST SP 2400-102 give builders a clear checklist against goal hijacking, tool misuse, and memory poisoning from day one."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "Should beginners start with a cloud AI Agent or self-host on a VPS?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Beginners without server experience should start with a managed cloud AI Agent to learn agent workflows without configuring VPS servers, Docker, or API keys. Moving to a local or self-hosted platform makes sense once you need strict data control, bring-your-own API keys, or predictable costs for a growing team."
+                      }
+                    }
+                  ],
+                  "inLanguage": "en"
+                },
+                {
+                  "@type": "BreadcrumbList",
+                  "itemListElement": [
+                    {
+                      "@type": "ListItem",
+                      "position": 1,
+                      "name": "Febrianto Widyoutomo",
+                      "item": "https://punokawan.github.io/febriwidyo/"
+                    },
+                    {
+                      "@type": "ListItem",
+                      "position": 2,
+                      "name": "Blog",
+                      "item": "https://punokawan.github.io/febriwidyo/blog/en/"
+                    },
+                    {
+                      "@type": "ListItem",
+                      "position": 3,
+                      "name": "Agentic AI Map 2026: MCP, OWASP, and NIST Standards",
+                      "item": "https://punokawan.github.io/febriwidyo/blog/agentic-ai-map-mcp-owasp-nist-2026/en/"
+                    }
+                  ]
+                }
+              ]
+            },
+            "rawFaqLang": "en",
+            "cfgFaq": [
+              "@type",
+              "inLanguage",
+              "mainEntity"
+            ]
+          },
+          "toggle": {
+            "id": "./",
+            "en": "../en/"
+          }
+        },
+        "id": {
+          "title": "Peta Agentic AI 2026: Standar MCP, OWASP, dan NIST",
+          "desc": "Pahami Agentic AI akhir 2026: cara kerja agent, koneksi MCP, risiko OWASP dan draf NIST, serta empat tipe platform untuk memilih langkah awal yang sesuai.",
+          "ogTitle": "Peta Agentic AI 2026: Standar MCP, OWASP, dan NIST",
+          "ogDesc": "Pahami Agentic AI akhir 2026: cara kerja agent, koneksi MCP, risiko OWASP dan draf NIST, serta empat tipe platform untuk memilih langkah awal yang sesuai.",
+          "ogAlt": "Peta Agentic AI 2026 menghubungkan MCP, OWASP, dan NIST dengan empat jalur: cloud, server, desktop, dan kode.",
+          "twTitle": "Peta Agentic AI 2026: Standar MCP, OWASP, dan NIST",
+          "twDesc": "Pahami Agentic AI akhir 2026: cara kerja agent, koneksi MCP, risiko OWASP dan draf NIST, serta empat tipe platform untuk memilih langkah awal yang sesuai.",
+          "ld": {
+            "raw": {
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Person",
+                  "@id": "https://punokawan.github.io/febriwidyo/#author",
+                  "name": "Febrianto Widyoutomo",
+                  "url": "https://punokawan.github.io/febriwidyo/"
+                },
+                {
+                  "@type": "BlogPosting",
+                  "headline": "Peta Agentic AI 2026: Standar MCP, OWASP, dan NIST",
+                  "description": "Pahami Agentic AI akhir 2026: cara kerja agent, koneksi MCP, risiko OWASP dan draf NIST, serta empat tipe platform untuk memilih langkah awal yang sesuai.",
+                  "datePublished": "2026-12-11",
+                  "dateModified": "2026-12-11",
+                  "inLanguage": "id",
+                  "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/agentic-ai-map-mcp-owasp-nist-2026/id/",
+                  "author": {
+                    "@id": "https://punokawan.github.io/febriwidyo/#author"
+                  },
+                  "@id": "https://punokawan.github.io/febriwidyo/blog/agentic-ai-map-mcp-owasp-nist-2026/id/#article",
+                  "publisher": {
+                    "@id": "https://punokawan.github.io/febriwidyo/#author"
+                  },
+                  "image": "https://punokawan.github.io/febriwidyo/blog/agentic-ai-map-mcp-owasp-nist-2026/2026-12-11-g1-hero-a-v1.png",
+                  "keywords": [
+                    "Agentic AI",
+                    "MCP",
+                    "OWASP",
+                    "NIST",
+                    "AI Agent"
+                  ]
+                },
+                {
+                  "@type": "FAQPage",
+                  "mainEntity": [
+                    {
+                      "@type": "Question",
+                      "name": "Apa bedanya AI Agent dengan chatbot AI biasa?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Chatbot AI biasa hanya menerima teks lalu mengembalikan satu jawaban teks tanpa menyentuh sistem luar. Sebaliknya, AI Agent bekerja dalam loop berulang: menyusun rencana, memanggil tool seperti browser atau API, memeriksa hasil, lalu memperbaiki langkah sampai target tercapai atau berhenti saat batas keamanan serta persetujuan manusia tercapai."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "Apa fungsi MCP (Model Context Protocol) dalam ekosistem Agentic AI?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "MCP atau Model Context Protocol adalah standar terbuka di bawah Agentic AI Foundation (Linux Foundation) yang menyatukan cara aplikasi AI terhubung ke tool, berkas, dan sumber data lewat JSON-RPC 2.0. Tanpa MCP, setiap model dan tool membutuhkan integrasi khusus. Dengan spesifikasi 2026-07-28, satu server MCP bisa dipakai banyak aplikasi."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "Mengapa builder perlu merujuk OWASP dan NIST sejak proyek agent pertama?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Karena AI Agent bisa membaca data sensitif dan menjalankan perintah nyata, kesalahan kecil langsung berdampak ke sistem atau biaya API. OWASP Top 10 Agentic 2026 dan draf NIST SP 2400-102 membantu builder mengenali risiko utama seperti pembajakan tujuan, penyalahgunaan tool, serta racun memori sejak rancangan awal."
+                      }
+                    },
+                    {
+                      "@type": "Question",
+                      "name": "Pemula sebaiknya mulai dari AI Agent cloud atau langsung self-host di VPS?",
+                      "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Pemula tanpa latar server sebaiknya mulai dari AI Agent cloud siap pakai agar cepat memahami alur kerja tanpa mengurus VPS, Docker, atau kunci API. Pindah ke platform lokal atau self-host masuk akal ketika kamu butuh kendali data penuh, memakai kunci API sendiri, atau menekan biaya langganan tim bulanan."
+                      }
+                    }
+                  ],
+                  "inLanguage": "id"
+                },
+                {
+                  "@type": "BreadcrumbList",
+                  "itemListElement": [
+                    {
+                      "@type": "ListItem",
+                      "position": 1,
+                      "name": "Febrianto Widyoutomo",
+                      "item": "https://punokawan.github.io/febriwidyo/"
+                    },
+                    {
+                      "@type": "ListItem",
+                      "position": 2,
+                      "name": "Blog",
+                      "item": "https://punokawan.github.io/febriwidyo/blog/id/"
+                    },
+                    {
+                      "@type": "ListItem",
+                      "position": 3,
+                      "name": "Peta Agentic AI 2026: Standar MCP, OWASP, dan NIST",
+                      "item": "https://punokawan.github.io/febriwidyo/blog/agentic-ai-map-mcp-owasp-nist-2026/id/"
+                    }
+                  ]
+                }
+              ]
+            },
+            "rawFaqLang": "id",
+            "cfgFaq": [
+              "@type",
+              "inLanguage",
+              "mainEntity"
+            ]
+          }
+        }
+      },
+      "en": {
+        "cfgDesc": "Understand late-2026 Agentic AI: agent loops, MCP connections, OWASP risks and NIST drafts, plus four platform types to choose a practical starting point.",
+        "cfgTitle": "Agentic AI Map 2026: MCP, OWASP, and NIST Standards",
+        "cat": "Agents &amp; Integrations",
+        "title": "Agentic AI Map 2026: MCP, OWASP, and NIST Standards",
+        "desc": "Understand late-2026 Agentic AI: agent loops, MCP connections, OWASP risks and NIST drafts, plus four platform types to choose a practical starting point.",
+        "readMin": 8,
+        "heroAlt": "A 2026 Agentic AI map connects MCP, OWASP, and NIST to four paths: cloud, server, desktop, and code.",
+        "toc": "<li><a href=\"#en-s1\">1. From a chatbot to an agent loop</a></li><li><a href=\"#en-s2\">2. MCP connects applications to tools</a></li><li><a href=\"#en-s3\">3. Use OWASP and NIST to set action boundaries</a></li><li><a href=\"#en-s4\">4. Four platform types for different needs</a></li><li><a href=\"#en-s5\">5. Plan your first 15 minutes</a></li><li><a href=\"#en-s6\">Frequently asked questions</a></li><li><a href=\"#en-s7\">Sources and review date</a></li>",
+        "kicker": "Series G: Agentic AI &amp; Bot Platforms · #1",
+        "heroFigure": "<img src=\"./2026-12-11-g1-hero-a-v1.png\" width=\"1672\" height=\"941\" alt=\"A 2026 Agentic AI map connects MCP, OWASP, and NIST to four paths: cloud, server, desktop, and code.\" fetchpriority=\"high\" />",
+        "cta": {
+          "kick": "Start",
+          "title": "Ready to try?",
+          "text": "Jump to the first-15-minutes plan.",
+          "href": "#en-s5",
+          "btn": "Open the plan"
+        },
+        "relatedRaw": "<article class=\"card\"><a class=\"card-media\" href=\"../run-your-first-ai-bot-safely-on-vps/en/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../run-your-first-ai-bot-safely-on-vps/2026-12-08-a7-hero-b-v1.png\" width=\"1672\" height=\"941\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Agents & Integrations</span></div><h3><a href=\"../run-your-first-ai-bot-safely-on-vps/en/\">Run Your First AI Bot Safely on a VPS</a></h3><p><a class=\"more\" href=\"../run-your-first-ai-bot-safely-on-vps/en/\">Read article →</a></p></div></article><article class=\"card\"><a class=\"card-media\" href=\"../limit-ai-agent-permissions-and-check-security/en/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../limit-ai-agent-permissions-and-check-security/2026-12-09-a9-hero-a-v2.png\" width=\"1672\" height=\"941\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Agents & Integrations</span></div><h3><a href=\"../limit-ai-agent-permissions-and-check-security/en/\">Limit AI Agent Permissions and Check Its Security</a></h3><p><a class=\"more\" href=\"../limit-ai-agent-permissions-and-check-security/en/\">Read article →</a></p></div></article>",
+        "sideSolo": true,
+        "sideKick": "Series",
+        "sideTitle": "Series G: Agentic AI & Bot Platforms",
+        "sideLine": "Part 1. The next articles are coming soon.",
+        "body": "agentic-ai-map-mcp-owasp-nist-2026/page.en.body.html"
+      },
+      "id": {
+        "cfgDesc": "Pahami Agentic AI akhir 2026: cara kerja agent, koneksi MCP, risiko OWASP dan draf NIST, serta empat tipe platform untuk memilih langkah awal yang sesuai.",
+        "cfgTitle": "Peta Agentic AI 2026: Standar MCP, OWASP, dan NIST",
+        "cat": "Agent &amp; Integrasi",
+        "title": "Peta Agentic AI 2026: Standar MCP, OWASP, dan NIST",
+        "desc": "Pahami Agentic AI akhir 2026: cara kerja agent, koneksi MCP, risiko OWASP dan draf NIST, serta empat tipe platform untuk memilih langkah awal yang sesuai.",
+        "readMin": 8,
+        "heroAlt": "Peta Agentic AI 2026 menghubungkan MCP, OWASP, dan NIST dengan empat jalur: cloud, server, desktop, dan kode.",
+        "toc": "<li><a href=\"#id-s1\">1. Dari chatbot ke loop kerja agent</a></li><li><a href=\"#id-s2\">2. MCP menghubungkan aplikasi dengan tool</a></li><li><a href=\"#id-s3\">3. Gunakan OWASP dan NIST untuk menentukan batas tindakan</a></li><li><a href=\"#id-s4\">4. Empat tipe platform untuk kebutuhan berbeda</a></li><li><a href=\"#id-s5\">5. Rencanakan 15 menit pertama</a></li><li><a href=\"#id-s6\">Tanya jawab</a></li><li><a href=\"#id-s7\">Sumber dan tanggal tinjauan</a></li>",
+        "kicker": "Serial G: Agentic AI &amp; Platform Bot · #1",
+        "heroFigure": "<img src=\"./2026-12-11-g1-hero-a-v1.png\" width=\"1672\" height=\"941\" alt=\"Peta Agentic AI 2026 menghubungkan MCP, OWASP, dan NIST dengan empat jalur: cloud, server, desktop, dan kode.\" fetchpriority=\"high\" />",
+        "cta": {
+          "kick": "Mulai",
+          "title": "Siap mencoba?",
+          "text": "Lompat ke rencana 15 menit pertama.",
+          "href": "#id-s5",
+          "btn": "Buka rencananya"
+        },
+        "relatedRaw": "<article class=\"card\"><a class=\"card-media\" href=\"../run-your-first-ai-bot-safely-on-vps/id/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../run-your-first-ai-bot-safely-on-vps/2026-12-08-a7-hero-b-v1.png\" width=\"1672\" height=\"941\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Agent & Integrasi</span></div><h3><a href=\"../run-your-first-ai-bot-safely-on-vps/id/\">Jalankan Bot AI Pertamamu di VPS dengan Aman</a></h3><p><a class=\"more\" href=\"../run-your-first-ai-bot-safely-on-vps/id/\">Baca artikel →</a></p></div></article><article class=\"card\"><a class=\"card-media\" href=\"../limit-ai-agent-permissions-and-check-security/id/\" tabindex=\"-1\" aria-hidden=\"true\"><img src=\"../limit-ai-agent-permissions-and-check-security/2026-12-09-a9-hero-a-v2.png\" width=\"1672\" height=\"941\" alt=\"\" loading=\"lazy\" /></a><div class=\"card-body\"><div class=\"card-top\"><span class=\"cat\">Agent & Integrasi</span></div><h3><a href=\"../limit-ai-agent-permissions-and-check-security/id/\">Batasi Wewenang dan Periksa Keamanan Agent AI</a></h3><p><a class=\"more\" href=\"../limit-ai-agent-permissions-and-check-security/id/\">Baca artikel →</a></p></div></article>",
+        "sideSolo": true,
+        "sideKick": "Serial",
+        "sideTitle": "Serial G: Agentic AI & Platform Bot",
+        "sideLine": "Bagian 1. Artikel berikutnya segera hadir.",
+        "body": "agentic-ai-map-mcp-owasp-nist-2026/page.id.body.html"
+      },
+      "faq": {
+        "en": [
+          {
+            "q": "What is the difference between an AI Agent and a regular AI chatbot?",
+            "a": "A regular AI chatbot takes a prompt and returns a single text response without touching external systems. An AI Agent runs a repeating loop: it plans steps, invokes tools such as APIs or browsers, inspects outcomes, and adjusts until the task finishes or pauses for safety limits and human approval."
+          },
+          {
+            "q": "What role does MCP (Model Context Protocol) play in Agentic AI?",
+            "a": "Model Context Protocol (MCP) is an open standard under the Linux Foundation Agentic AI Foundation that standardizes how AI apps connect to external tools and data via JSON-RPC 2.0. Instead of writing custom glue code for each model, builders expose one MCP server compatible with any compliant client under spec 2026-07-28."
+          },
+          {
+            "q": "Why should builders follow OWASP and NIST guidelines from their first agent?",
+            "a": "Because AI Agents can read sensitive files and trigger real actions, small mistakes can expose credentials or inflate API bills quickly. OWASP Top 10 for Agentic Applications 2026 and draft NIST SP 2400-102 give builders a clear checklist against goal hijacking, tool misuse, and memory poisoning from day one."
+          },
+          {
+            "q": "Should beginners start with a cloud AI Agent or self-host on a VPS?",
+            "a": "Beginners without server experience should start with a managed cloud AI Agent to learn agent workflows without configuring VPS servers, Docker, or API keys. Moving to a local or self-hosted platform makes sense once you need strict data control, bring-your-own API keys, or predictable costs for a growing team."
+          }
+        ],
+        "id": [
+          {
+            "q": "Apa bedanya AI Agent dengan chatbot AI biasa?",
+            "a": "Chatbot AI biasa hanya menerima teks lalu mengembalikan satu jawaban teks tanpa menyentuh sistem luar. Sebaliknya, AI Agent bekerja dalam loop berulang: menyusun rencana, memanggil tool seperti browser atau API, memeriksa hasil, lalu memperbaiki langkah sampai target tercapai atau berhenti saat batas keamanan serta persetujuan manusia tercapai."
+          },
+          {
+            "q": "Apa fungsi MCP (Model Context Protocol) dalam ekosistem Agentic AI?",
+            "a": "MCP atau Model Context Protocol adalah standar terbuka di bawah Agentic AI Foundation (Linux Foundation) yang menyatukan cara aplikasi AI terhubung ke tool, berkas, dan sumber data lewat JSON-RPC 2.0. Tanpa MCP, setiap model dan tool membutuhkan integrasi khusus. Dengan spesifikasi 2026-07-28, satu server MCP bisa dipakai banyak aplikasi."
+          },
+          {
+            "q": "Mengapa builder perlu merujuk OWASP dan NIST sejak proyek agent pertama?",
+            "a": "Karena AI Agent bisa membaca data sensitif dan menjalankan perintah nyata, kesalahan kecil langsung berdampak ke sistem atau biaya API. OWASP Top 10 Agentic 2026 dan draf NIST SP 2400-102 membantu builder mengenali risiko utama seperti pembajakan tujuan, penyalahgunaan tool, serta racun memori sejak rancangan awal."
+          },
+          {
+            "q": "Pemula sebaiknya mulai dari AI Agent cloud atau langsung self-host di VPS?",
+            "a": "Pemula tanpa latar server sebaiknya mulai dari AI Agent cloud siap pakai agar cepat memahami alur kerja tanpa mengurus VPS, Docker, atau kunci API. Pindah ke platform lokal atau self-host masuk akal ketika kamu butuh kendali data penuh, memakai kunci API sendiri, atau menekan biaya langganan tim bulanan."
+          }
+        ]
+      },
+      "pv": {
+        "assets": "local",
+        "noCanon": true,
+        "noOgUrl": true,
+        "noOgImage": true,
+        "comment": true,
+        "banner": "draft",
+        "footerFlag": true
+      },
+      "asideClose4": true,
+      "pmKey": "a9-pm",
+      "absHome": true,
+      "cardSfx": "l",
+      "idBody": {
+        "en": "agentic-ai-map-mcp-owasp-nist-2026/page.en.id-ed.body.html",
+        "id": "agentic-ai-map-mcp-owasp-nist-2026/page.id.id-ed.body.html"
+      }
+    }
+  }
+}

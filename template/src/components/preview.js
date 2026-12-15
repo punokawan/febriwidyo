@@ -10,9 +10,11 @@ module.exports = {
     const pv = ctx.ed.pv || {};
     return [
       ...Array((pv.robots === undefined ? 1 : pv.robots)).fill('<meta name="robots" content="noindex,nofollow" />'),
+      ...(pv.noFonts ? [] : [
       '<link rel="preconnect" href="https://fonts.googleapis.com" />',
       '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />',
       '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />',
+      ]),
     ];
   },
   bodyStart(ctx) { return [].concat((ctx.ed.pv || {}).banner || []).map((k) => BANNER[k]).join(''); },

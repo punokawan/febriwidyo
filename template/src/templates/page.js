@@ -29,7 +29,7 @@ function renderPage(page, edition, global) {
   const ctx = {
     kind, page, ed, edition, sub, global, rootUrl,
     url: rootUrl + (sub ? edition + '/' : ''),
-    htmlLang: kind === 'article' ? (edition === 'root' ? (ed.defLang || 'en') : edition) : (sub ? edition : 'id'),
+    htmlLang: kind === 'article' ? (edition === 'root' ? (ed.htmlLang || ed.defLang || 'en') : edition) : (sub ? edition : 'id'),
     headKey: edition === 'root' ? 'en' : edition,
     HOME_REL: sub ? '../../../' : '../../', BLOG: sub ? '../../' : '../',
     shift: (h) => (sub ? shiftHtml(h) : h), // alamat bentuk root -> bentuk halaman
@@ -38,7 +38,7 @@ function renderPage(page, edition, global) {
   };
   ctx.HOME = ed.absHome ? SITE : ctx.HOME_REL;
   const blockData = (l) => (ed.blocksFrom ? { ...page.editions[ed.blocksFrom][l], ...ed[l] } : ed[l]);
-  const LANGS = page.langOrder || ['en', 'id'];
+  const LANGS = (Array.isArray(ed.langs) ? ed.langs : ed.langs && ed.langs[edition]) || page.langOrder || ['en', 'id']; // ed.langs: daftar, atau per berkas {id:[..], en:[..]} untuk halaman satu bahasa
 
   const hooks = (h) => used.map((n) => need(n)[h]).map((f, i) => (f ? f(ctx) : null)).filter((x) => x !== null);
   const headLines = used.flatMap((n) => (need(n).head ? need(n).head(ctx) : []));
@@ -56,8 +56,8 @@ function renderPage(page, edition, global) {
   }
   const block = (l) => {
     const d = blockData(l);
-    const hidden = kind === 'article' && !((ed.defLang ? l === ed.defLang : sub ? l === edition : l === 'en')) ? ' hidden' : '';
-    return '<div lang="' + l + '" data-language="' + l + '"' + hidden + '>\n' + COMP.header.render(d, l, ctx) + '<main>\n' + render(ed.components, d, l) + '</main>\n' + COMP.footer.render(d, l, ctx) + '</div>\n';
+    const hidden = kind === 'article' && !(((typeof ed.defLang === 'object' ? ed.defLang[edition] : ed.defLang) ? l === (typeof ed.defLang === 'object' ? ed.defLang[edition] : ed.defLang) : sub ? l === edition : l === 'en')) ? ' hidden' : '';
+    return '<div lang="' + l + '" data-language="' + l + '"' + hidden + '>\n' + (ed.blkGap ? '\n' : '') + COMP.header.render(d, l, ctx) + '<main>\n' + render(ed.components, d, l) + '</main>\n' + COMP.footer.render(d, l, ctx) + '</div>\n';
   };
 
   const scripts = COMP['lang-script'].script(ctx) + used.map((n) => (need(n).script ? need(n).script(ctx) : '')).join('');

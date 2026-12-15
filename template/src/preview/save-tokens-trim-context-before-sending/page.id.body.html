@@ -1,0 +1,46 @@
+    <div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Pisahkan topik baru dari riwayat lama yang tidak relevan.</span></li><li><span>Kirim potongan berkas atau log yang diperlukan, bukan semua bahan mentah.</span></li><li><span>Hitung input sebelum generasi, lalu tentukan batas dan format jawaban.</span></li></ol></div>
+<p>Token adalah potongan data yang diproses model. Dalam percakapan yang membawa riwayat, pesan dan jawaban sebelumnya menjadi bagian input berikutnya. <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" rel="noopener">Dokumentasi Anthropic</a> (dicek 10 Des 2026), menjelaskan akumulasi ini. Jangan menganggap semua aplikasi chat mengirim riwayat dengan cara identik.</p>
+<h2 id="id-s1">4 langkah merapikan konteks sebelum kirim prompt</h2>
+<h3>1. Pisahkan topik atau ringkas riwayat</h3>
+<p>Saat berpindah pekerjaan, buka percakapan baru. Jika masih ada keputusan penting, bawa ringkasannya, bukan semua percakapan. Compaction berarti memadatkan riwayat agar konteks yang diperlukan tetap tersedia.</p>
+<p><strong>Tempat dan akun: aplikasi chat AI, akun pribadi dalam percakapan lama.</strong> Prompt ini menyaring keputusan yang perlu dibawa; baca dan koreksi ringkasannya sebelum membuka percakapan baru.</p>
+<pre><code>Ringkas keputusan final, batasan teknis, dan daftar langkah yang belum selesai dari percakapan ini menjadi maksimal 8 poin singkat (di bawah 200 kata). Abaikan ide yang sudah dibatalkan dan keluaran percobaan lama, agar ringkasan ini bisa saya pakai sebagai konteks awal di thread baru.</code></pre>
+<h3>2. Pangkas berkas dan log mentah</h3>
+<p><strong>Tempat dan akun: laptop lokal, akun pengembangmu di folder proyek Git.</strong> Perintah berikut menunjukkan ukuran perubahan, contoh potongan diff, dan 60 baris akhir log agar kamu bisa memilih bahan relevan.</p>
+<pre><code>git diff --stat
+git diff -- src/app.js | head -n 120
+tail -n 60 logs/error.log</code></pre>
+<p>Ganti src/app.js dan logs/error.log dengan berkas proyekmu. Angka 120 dan 60 adalah batas contoh, bukan aturan universal. Jangan memotong pesan penyebab galat atau konteks yang dibutuhkan untuk mereproduksinya. Hapus token akses dan data pelanggan sebelum mengirim.</p>
+<h3>3. Hitung token input lewat endpoint resmi</h3>
+<p>Menurut <a href="https://platform.claude.com/docs/en/build-with-claude/token-counting" rel="noopener">Anthropic Token counting</a> (dicek 10 Des 2026), endpoint penghitung token gratis dan memiliki batas permintaan terpisah. Penghitungan tetap mengirim bahan ke penyedia, jadi jangan gunakan rahasia sebagai bahan contoh.</p>
+<p><strong>Tempat dan akun: terminal laptop lokal, akun pengembang Claude API dengan ANTHROPIC_API_KEY tersedia di lingkungan.</strong> Contoh ini menghitung payload teks sebelum menjalankan generasi berbayar. Ganti teks contoh dengan bahan yang telah disaring.</p>
+<pre><code>curl https://api.anthropic.com/v1/messages/count_tokens \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "content-type: application/json" \
+  -H "anthropic-version: 2026-10-21" \
+  -d '{"model":"claude-opus-5-5","system":"Summarize the error in at most 3 points.","messages":[{"role":"user","content":"Replace this with the relevant error log excerpt."}]}'</code></pre>
+<p><strong>Tempat dan akun: terminal laptop lokal, akun pengembang Gemini API dengan GEMINI_API_KEY tersedia di lingkungan.</strong> Contoh ini memanggil penghitung Gemini untuk membandingkan ukuran teks sebelum dan sesudah dirapikan.</p>
+<pre><code>curl -X POST "https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:countTokens" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Api-Revision: 2026-05-20" \
+  -d '{"contents":[{"parts":[{"text":"Replace this with the text or log excerpt to count."}]}]}'</code></pre>
+<p>Nama model dan versi API merujuk dokumentasi resmi (dicek 10 Des 2026). Cek <a href="https://platform.claude.com/docs/en/build-with-claude/token-counting" rel="noopener">Claude</a> dan <a href="https://ai.google.dev/gemini-api/docs/tokens" rel="noopener">Gemini</a> sebelum menyalin, terutama bila akun menolak model atau header. Payload contoh berbahasa Inggris; bahasa inputmu boleh berbeda.</p>
+<h3>4. Batasi panjang dan format jawaban</h3>
+<p>Minta bentuk yang jelas, misalnya maksimal 3 poin: penyebab, perubahan, dan cara memeriksa. Pada permintaan generasi, atur batas output sesuai API dan model: max_tokens pada Claude atau max_output_tokens pada API yang memakai nama itu. Jangan menyalin nama parameter antarpenyedia tanpa memeriksa formatnya.</p>
+<p>Batas terlalu kecil dapat memotong jawaban sebelum selesai. Sisakan ruang untuk hasil yang diperlukan, bukan sekadar memilih angka terkecil.</p>
+<figure class="inline-fig"><img src="./t8-2.webp" width="1664" height="936" loading="lazy" decoding="async" alt="Grafik perbandingan penumpukan token input pada satu thread panjang versus meringkas konteks ke thread baru." /></figure>
+<h2 id="id-s2">Cara memeriksa hasil penghematan</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Langkah</th><th>Yang dibandingkan</th></tr></thead><tbody><tr><td>Siapkan pembanding</td><td>Tugas, model, dan kriteria jawaban sama</td></tr><tr><td>Hitung input</td><td>input_tokens Claude atau totalTokens hasil countTokens Gemini sebelum dan sesudah</td></tr><tr><td>Periksa generasi</td><td>usage Claude/OpenAI atau usageMetadata Gemini pada respons sebenarnya</td></tr><tr><td>Periksa kualitas</td><td>Jawaban tetap memiliki bukti dan konteks yang diperlukan</td></tr><tr><td>Catat biaya</td><td>Pemakaian token dan tarif yang berlaku, bukan panjang teks saja</td></tr></tbody></table></div>
+<p>Hitungan sebelum generasi membantu memperkirakan input. Metadata respons sebenarnya menjadi dasar pemeriksaan pemakaian; nama bidang bisa berbeda menurut versi API.</p>
+<figure class="inline-fig"><img src="./t8-3.webp" width="1664" height="936" loading="lazy" decoding="async" alt="Diagram alur tiga tahap hemat token API: pangkas berkas, hitung token gratis, lalu kirim dengan batas output." /></figure>
+<h2 id="id-s3">Catatan yang mengubah keputusan</h2>
+<p><a href="https://developers.openai.com/api/docs/guides/conversation-state" rel="noopener">OpenAI Conversation state</a> (dicek 10 Des 2026), menjelaskan bahwa previous_response_id tetap menagih token input sebelumnya dalam rantai. Menyimpan ID percakapan tidak otomatis membuat riwayat gratis. Dokumentasi itu juga membahas pemadatan konteks.</p>
+<p><a href="https://ai.google.dev/gemini-api/docs/long-context" rel="noopener">Gemini Long context</a> (dicek 10 Des 2026) mencatat konteks Gemini 4 sebesar 1,048,576 token yang digunakan bersama input, thinking, dan output. Jangan memakai seluruh ruang untuk input tanpa menyediakan ruang jawaban; periksa batas model yang benar-benar dipakai.</p>
+<h2 id="id-s4">Sumber dan atribusi</h2>
+<p>Dokumentasi resmi (dicek 10 Des 2026).</p>
+<ul><li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" rel="noopener">platform.claude.com: context-windows</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/token-counting" rel="noopener">platform.claude.com: token-counting</a></li><li><a href="https://platform.claude.com/docs/en/api/overview" rel="noopener">platform.claude.com: overview</a></li><li><a href="https://ai.google.dev/gemini-api/docs/tokens" rel="noopener">ai.google.dev: tokens</a></li><li><a href="https://ai.google.dev/gemini-api/docs/long-context" rel="noopener">ai.google.dev: long-context</a></li><li><a href="https://developers.openai.com/api/docs/guides/conversation-state" rel="noopener">developers.openai.com: conversation-state</a></li></ul>
+<h2 id="id-faq">Tanya jawab</h2>
+{{faq}}
+
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke F13</h2><p>Setelah selesai, lanjut ke F13: Atur Batas Biaya dan Alarm Penggunaan API.</p></div><a class="btn btn-lime" href="#id-s1">Kembali ke langkah pertama</a></div>

@@ -12,7 +12,7 @@ module.exports = {
     const labels = art ? [I.nav[0], I.nav[1], I.nav[2], I.blog, I.nav[3]] : d.nav;
     const blogHref = art ? ctx.BLOG : ctx.sh('../');
     const toggle = ['id', 'en'].map((x) => art
-      ? '<a href="' + (sub ? (x === (ed.toggleBlk ? l : edition) ? './' : '../' + x + '/') : '#' + x) + '" data-l="' + x + '" hreflang="' + x + '" aria-current="' + (x === l) + '">' + x.toUpperCase() + '</a>'
+      ? '<a href="' + ((((ed.head[ctx.headKey] || {}).toggleL || {})[l] || {})[x] || ((ed.head[ctx.headKey] || {}).toggle || {})[x] || (sub ? (x === (ed.toggleBlk ? l : edition) ? './' : '../' + x + '/') : '#' + x)) + '" data-l="' + x + '" hreflang="' + x + '" aria-current="' + (x === l) + '">' + x.toUpperCase() + '</a>'
       : '<a href="#' + x + '" data-l="' + x + '" hreflang="' + x + '">' + x.toUpperCase() + '</a>').join('');
     return [
       '<header class="site-header"><nav class="shell nav" aria-label="' + (d.navAria || 'Primary navigation') + '">',

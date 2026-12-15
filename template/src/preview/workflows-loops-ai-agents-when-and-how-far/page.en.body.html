@@ -1,0 +1,32 @@
+    <div class="quick"><h2>Quick summary</h2><ol><li><span>A <strong>workflow</strong> is a fixed sequence of steps you design. The path is set.</span></li><li><span>A <strong>loop</strong> is repetition: the AI tries, checks, then fixes until a condition is met or a limit runs out.</span></li><li><span>An <strong>agent</strong> is an AI that chooses its own steps and tools to reach a goal.</span></li><li><span>The more autonomous, the more flexible, but also the harder to predict and supervise. <strong>Start with the simplest thing that is enough.</strong></span></li><li><span>Terms and features change fast. Check the official documentation of the product you use.</span></li></ol></div>
+<h2 id="en-s1">Three levels of autonomy</h2>
+<p>Picture three kinds of workers. The first follows a checklist and never strays. The second repeats the job until it passes quality control. The third is given a goal and decides the method alone. All three are useful, but for different tasks.</p>
+<h3>Workflow: a fixed path</h3>
+<p>Example: "Fetch new reviews, summarize with AI, email them." The order is always the same, so it is easy to test and cheap to run. Choose a workflow when you can write the steps in advance.</p>
+<h3>Loop: try, check, fix</h3>
+<p>Example: the AI writes a draft, it is checked against a list of criteria, fixed if any fail, and repeated at most 3 times. Choose a loop when result quality can be checked clearly, for instance with automated tests or a criteria list.</p>
+<h3>Agent: the AI chooses the steps</h3>
+<p>Example: "Find 5 competitors, collect their prices, and make a comparison table." The AI decides where to search, which tools to use, and when it is done. Choose an agent when the steps cannot be set in advance and a human can review the result.</p>
+<h2 id="en-s2">Quick table</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Trait</th><th>Workflow</th><th>Loop</th><th>Agent</th></tr></thead><tbody><tr><td>Who picks the steps</td><td>You</td><td>You, with repetition</td><td>The AI</td></tr><tr><td>Predictability</td><td>High</td><td>Medium</td><td>Low</td></tr><tr><td>Cost per task</td><td>Low</td><td>Medium</td><td>High and variable</td></tr><tr><td>Suited to</td><td>Routine tasks</td><td>Measurable quality</td><td>Open-ended tasks</td></tr></tbody></table></div>
+<h2 id="en-s3">Three real examples</h2>
+<p><strong>Example 1: a shop's daily report.</strong> Every night, sales data is summarized and sent to the owner. This is a pure workflow. Using an agent here only adds cost and uncertainty.</p>
+<p><strong>Example 2: an article that follows a style guide.</strong> The style guide has 8 rules. The AI writes a draft, it is checked against those 8 rules, then revised until all pass, with a cap of 3 rounds. This is a loop. The round cap stops the AI from repeating endlessly and burning quota.</p>
+<p><strong>Example 3: competitor price research.</strong> The steps are hard to set beforehand because every site differs. An agent fits, as long as it may only read, and a human checks the result before it is used.</p>
+<h2 id="en-s4">How much freedom to give</h2>
+<p>Use four safety limits:</p>
+<ol><li><strong>A step and time limit.</strong> Set a maximum number of rounds or minutes.</li><li><strong>The smallest permission.</strong> Read-only if that is enough. Actions that cannot be undone, such as sending, paying, or deleting, need human approval.</li><li><strong>An activity log.</strong> Make sure you can see what the AI did.</li><li><strong>Review points.</strong> A human checks the result before it reaches customers or important systems.</li></ol>
+<h2 id="en-s5">Step-by-step exercise (40 minutes)</h2>
+<ol><li>Pick one task you now do by hand, such as writing a weekly summary.</li><li>Write down the steps. If the path is certain, decide: <strong>workflow</strong>. Done here.</li><li>If quality needs guarding, write 5 checkable criteria, then design a <strong>loop</strong>: write, check, fix, at most 3 rounds.</li><li>Only if the steps truly cannot be set, consider an <strong>agent</strong>, with read-only permission.</li><li>Run it 3 times on test data. Note the time, estimated cost, and number of corrections.</li><li>Compare with doing it by hand. Continue only if it saves time and the result is trustworthy.</li></ol>
+<h2 id="en-s6">Common mistakes</h2>
+<ul><li><strong>Jumping to an agent for a routine task.</strong> A workflow is cheaper and steadier.</li><li><strong>A loop with no limit.</strong> Always set a round cap.</li><li><strong>Granting write and send permission from the start.</strong></li><li><strong>No activity log,</strong> which makes errors hard to trace.</li><li><strong>Assuming agent output is correct.</strong> Review it, especially for important matters.</li><li><strong>Measuring only speed,</strong> not cost and number of corrections.</li></ul>
+<h2 id="en-s7">Raising autonomy step by step</h2>
+<p>Start with a workflow and run it for 2 weeks. If it is stable and you find cases that need judgment, add one checking loop. If some steps still cannot be defined, try an agent on one small part with read-only permission. This way every rise in autonomy is backed by data from the previous stage, and you can always step back one level if the results disappoint.</p>
+<h2 id="en-s8">How to check</h2>
+<p>Read the execution log and answer: did the steps match the plan, did it stop at the limit, and did it take any action you did not permit. Compare 5 results with the manual version. If the agent does something unexpected, reduce its permissions or turn it into a workflow.</p>
+<h2 id="en-s9">Key takeaways</h2>
+<ul><li>Workflow, loop, agent: the more autonomous, the harder to predict.</li><li>Choose the simplest one that is enough.</li><li>Set step limits, small permissions, a log, and review points.</li><li>Actions that cannot be undone need human approval.</li><li>Terms and features change fast, so check official documentation.</li></ul>
+<h2 id="en-faq">FAQ</h2>
+{{faq}}
+
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Continue to C9</h2><p>When you are done, continue to C9: Vibe coding: building your first app prototype with AI.</p></div><a class="btn btn-lime" href="#en-s1">Back to the first step</a></div>
