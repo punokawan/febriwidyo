@@ -1,5 +1,6 @@
 {
   "slug": "api-design-data-contracts-idempotency-ai-agents",
+  "kind": "article",
   "date": "2026-12-14",
   "hero": "2026-12-09-sd2-hero-a-v2",
   "ogImage": "2026-12-09-sd2-hero-a-v2",
@@ -12,6 +13,26 @@
     "root": {
       "rootSerSfx": true,
       "langScript": "v1",
+      "components": [
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm"
+      ],
       "dateModified": "2026-12-14",
       "absHome": true,
       "pmKey": "sd2-pm",
@@ -105,37 +126,37 @@
         "en": [
           {
             "q": "What is an idempotency key and why does it matter when AI agents call APIs?",
-            "a": "An idempotency key is a client-generated unique identifier, such as a random UUID in the Idempotency-Key header, that lets a server recognize retried POST requests. When a network timeout occurs or an AI agent repeats a tool call, the server returns the original outcome instead of duplicating actions."
+            "a": "An idempotency key is a client-generated unique identifier, such as a random UUID in the <code>Idempotency-Key</code> header, that lets a server recognize retried <code>POST</code> requests. When a network timeout occurs or an AI agent repeats a tool call, the server returns the original outcome instead of duplicating actions."
           },
           {
             "q": "Why must a server still validate AI model outputs even when JSON Schema is enabled?",
-            "a": "Gemini API documentation notes that structured output mode enforces only a JSON Schema subset and ignores rules such as minLength, maxLength, or uniqueItems during token generation. Even syntactically valid JSON can carry wrong business values, so application code must validate every payload before triggering real actions."
+            "a": "Gemini API documentation notes that structured output mode enforces only a JSON Schema subset and ignores rules such as <code>minLength</code>, <code>maxLength</code>, or <code>uniqueItems</code> during token generation. Even syntactically valid JSON can carry wrong business values, so application code must validate every payload before triggering real actions."
           },
           {
-            "q": "When should an API return HTTP 400, 422, or 409 status codes?",
-            "a": "Under RFC 9110, return 400 Bad Request when the request syntax is malformed, such as broken JSON. Return 422 Unprocessable Content when JSON parses cleanly but fails semantic or schema validation. Return 409 Conflict for state clashes, such as reusing an idempotency key with a different payload."
+            "q": "When should an API return HTTP <code>400</code>, <code>422</code>, or <code>409</code> status codes?",
+            "a": "Under RFC 9110, return <code>400 Bad Request</code> when the request syntax is malformed, such as broken JSON. Return <code>422 Unprocessable Content</code> when JSON parses cleanly but fails semantic or schema validation. Return <code>409 Conflict</code> for state clashes, such as reusing an idempotency key with a different payload."
           },
           {
-            "q": "Do GET and DELETE requests also need an Idempotency-Key header?",
-            "a": "No. Both RFC 9110 and Stripe documentation explain that safe methods such as GET, along with PUT and DELETE, are already idempotent by HTTP definition. Reserve Idempotency-Key for POST endpoints or actions that create new records and trigger external side effects."
+            "q": "Do <code>GET</code> and <code>DELETE</code> requests also need an <code>Idempotency-Key</code> header?",
+            "a": "No. Both RFC 9110 and Stripe documentation explain that safe methods such as <code>GET</code>, along with <code>PUT</code> and <code>DELETE</code>, are already idempotent by HTTP definition. Reserve <code>Idempotency-Key</code> for <code>POST</code> endpoints or actions that create new records and trigger external side effects."
           }
         ],
         "id": [
           {
             "q": "Apa itu idempotency key dan mengapa sangat penting saat agent AI memanggil API?",
-            "a": "Idempotency key adalah pengenal unik buatan klien, misalnya UUID acak pada header Idempotency-Key, yang disimpan server untuk mengenali pengiriman ulang permintaan POST yang sama. Saat jaringan putus atau agent AI mengulang pemanggilan tool, server mengembalikan hasil permintaan pertama sehingga pembayaran, email, atau tiket tidak dibuat dua kali."
+            "a": "Idempotency key adalah pengenal unik buatan klien, misalnya UUID acak pada header <code>Idempotency-Key</code>, yang disimpan server untuk mengenali pengiriman ulang permintaan <code>POST</code> yang sama. Saat jaringan putus atau agent AI mengulang pemanggilan tool, server mengembalikan hasil permintaan pertama sehingga pembayaran, email, atau tiket tidak dibuat dua kali."
           },
           {
             "q": "Mengapa output model AI tetap harus divalidasi di server meski sudah memakai JSON Schema?",
-            "a": "Dokumentasi Gemini API mencatat bahwa mode structured output hanya menegakkan sebagian spesifikasi JSON Schema dan mengabaikan aturan seperti minLength, maxLength, atau uniqueItems saat generasi token. Selain itu, JSON yang valid secara sintaks tetap bisa berisi nilai bisnis yang salah, sehingga server wajib memvalidasi ulang sebelum menjalankan aksi."
+            "a": "Dokumentasi Gemini API mencatat bahwa mode structured output hanya menegakkan sebagian spesifikasi JSON Schema dan mengabaikan aturan seperti <code>minLength</code>, <code>maxLength</code>, atau <code>uniqueItems</code> saat generasi token. Selain itu, JSON yang valid secara sintaks tetap bisa berisi nilai bisnis yang salah, sehingga server wajib memvalidasi ulang sebelum menjalankan aksi."
           },
           {
-            "q": "Kapan sebaiknya mengembalikan kode status HTTP 400, 422, atau 409?",
-            "a": "Menurut RFC 9110, gunakan 400 Bad Request saat format permintaan rusak seperti JSON tidak bisa diurai. Gunakan 422 Unprocessable Content saat sintaks JSON benar tetapi melanggar aturan isi atau validasi. Gunakan 409 Conflict saat permintaan bentrok dengan status sumber daya, misalnya kunci idempotency dipakai ulang untuk payload berbeda."
+            "q": "Kapan sebaiknya mengembalikan kode status HTTP <code>400</code>, <code>422</code>, atau <code>409</code>?",
+            "a": "Menurut RFC 9110, gunakan <code>400 Bad Request</code> saat format permintaan rusak seperti JSON tidak bisa diurai. Gunakan <code>422 Unprocessable Content</code> saat sintaks JSON benar tetapi melanggar aturan isi atau validasi. Gunakan <code>409 Conflict</code> saat permintaan bentrok dengan status sumber daya, misalnya kunci idempotency dipakai ulang untuk payload berbeda."
           },
           {
-            "q": "Apakah permintaan GET dan DELETE juga perlu diberi header Idempotency-Key?",
-            "a": "Tidak perlu. RFC 9110 dan dokumentasi Stripe menjelaskan bahwa metode aman seperti GET serta metode PUT dan DELETE sudah bersifat idempoten menurut definisi HTTP. Fokuskan Idempotency-Key pada endpoint POST atau aksi yang membuat sumber daya baru dan memicu efek samping nyata di sistem luar."
+            "q": "Apakah permintaan <code>GET</code> dan <code>DELETE</code> juga perlu diberi header <code>Idempotency-Key</code>?",
+            "a": "Tidak perlu. RFC 9110 dan dokumentasi Stripe menjelaskan bahwa metode aman seperti <code>GET</code> serta metode <code>PUT</code> dan <code>DELETE</code> sudah bersifat idempoten menurut definisi HTTP. Fokuskan <code>Idempotency-Key</code> pada endpoint <code>POST</code> atau aksi yang membuat sumber daya baru dan memicu efek samping nyata di sistem luar."
           }
         ]
       }
@@ -143,6 +164,27 @@
     "page": {
       "sideEd": true,
       "langScript": "v1",
+      "components": [
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm",
+        "sec"
+      ],
       "pagerEdLang": true,
       "cardSfx": true,
       "dateModified": "2026-12-14",
@@ -270,37 +312,37 @@
         "en": [
           {
             "q": "What is an idempotency key and why does it matter when AI agents call APIs?",
-            "a": "An idempotency key is a client-generated unique identifier, such as a random UUID in the Idempotency-Key header, that lets a server recognize retried POST requests. When a network timeout occurs or an AI agent repeats a tool call, the server returns the original outcome instead of duplicating actions."
+            "a": "An idempotency key is a client-generated unique identifier, such as a random UUID in the <code>Idempotency-Key</code> header, that lets a server recognize retried <code>POST</code> requests. When a network timeout occurs or an AI agent repeats a tool call, the server returns the original outcome instead of duplicating actions."
           },
           {
             "q": "Why must a server still validate AI model outputs even when JSON Schema is enabled?",
-            "a": "Gemini API documentation notes that structured output mode enforces only a JSON Schema subset and ignores rules such as minLength, maxLength, or uniqueItems during token generation. Even syntactically valid JSON can carry wrong business values, so application code must validate every payload before triggering real actions."
+            "a": "Gemini API documentation notes that structured output mode enforces only a JSON Schema subset and ignores rules such as <code>minLength</code>, <code>maxLength</code>, or <code>uniqueItems</code> during token generation. Even syntactically valid JSON can carry wrong business values, so application code must validate every payload before triggering real actions."
           },
           {
-            "q": "When should an API return HTTP 400, 422, or 409 status codes?",
-            "a": "Under RFC 9110, return 400 Bad Request when the request syntax is malformed, such as broken JSON. Return 422 Unprocessable Content when JSON parses cleanly but fails semantic or schema validation. Return 409 Conflict for state clashes, such as reusing an idempotency key with a different payload."
+            "q": "When should an API return HTTP <code>400</code>, <code>422</code>, or <code>409</code> status codes?",
+            "a": "Under RFC 9110, return <code>400 Bad Request</code> when the request syntax is malformed, such as broken JSON. Return <code>422 Unprocessable Content</code> when JSON parses cleanly but fails semantic or schema validation. Return <code>409 Conflict</code> for state clashes, such as reusing an idempotency key with a different payload."
           },
           {
-            "q": "Do GET and DELETE requests also need an Idempotency-Key header?",
-            "a": "No. Both RFC 9110 and Stripe documentation explain that safe methods such as GET, along with PUT and DELETE, are already idempotent by HTTP definition. Reserve Idempotency-Key for POST endpoints or actions that create new records and trigger external side effects."
+            "q": "Do <code>GET</code> and <code>DELETE</code> requests also need an <code>Idempotency-Key</code> header?",
+            "a": "No. Both RFC 9110 and Stripe documentation explain that safe methods such as <code>GET</code>, along with <code>PUT</code> and <code>DELETE</code>, are already idempotent by HTTP definition. Reserve <code>Idempotency-Key</code> for <code>POST</code> endpoints or actions that create new records and trigger external side effects."
           }
         ],
         "id": [
           {
             "q": "Apa itu idempotency key dan mengapa sangat penting saat agent AI memanggil API?",
-            "a": "Idempotency key adalah pengenal unik buatan klien, misalnya UUID acak pada header Idempotency-Key, yang disimpan server untuk mengenali pengiriman ulang permintaan POST yang sama. Saat jaringan putus atau agent AI mengulang pemanggilan tool, server mengembalikan hasil permintaan pertama sehingga pembayaran, email, atau tiket tidak dibuat dua kali."
+            "a": "Idempotency key adalah pengenal unik buatan klien, misalnya UUID acak pada header <code>Idempotency-Key</code>, yang disimpan server untuk mengenali pengiriman ulang permintaan <code>POST</code> yang sama. Saat jaringan putus atau agent AI mengulang pemanggilan tool, server mengembalikan hasil permintaan pertama sehingga pembayaran, email, atau tiket tidak dibuat dua kali."
           },
           {
             "q": "Mengapa output model AI tetap harus divalidasi di server meski sudah memakai JSON Schema?",
-            "a": "Dokumentasi Gemini API mencatat bahwa mode structured output hanya menegakkan sebagian spesifikasi JSON Schema dan mengabaikan aturan seperti minLength, maxLength, atau uniqueItems saat generasi token. Selain itu, JSON yang valid secara sintaks tetap bisa berisi nilai bisnis yang salah, sehingga server wajib memvalidasi ulang sebelum menjalankan aksi."
+            "a": "Dokumentasi Gemini API mencatat bahwa mode structured output hanya menegakkan sebagian spesifikasi JSON Schema dan mengabaikan aturan seperti <code>minLength</code>, <code>maxLength</code>, atau <code>uniqueItems</code> saat generasi token. Selain itu, JSON yang valid secara sintaks tetap bisa berisi nilai bisnis yang salah, sehingga server wajib memvalidasi ulang sebelum menjalankan aksi."
           },
           {
-            "q": "Kapan sebaiknya mengembalikan kode status HTTP 400, 422, atau 409?",
-            "a": "Menurut RFC 9110, gunakan 400 Bad Request saat format permintaan rusak seperti JSON tidak bisa diurai. Gunakan 422 Unprocessable Content saat sintaks JSON benar tetapi melanggar aturan isi atau validasi. Gunakan 409 Conflict saat permintaan bentrok dengan status sumber daya, misalnya kunci idempotency dipakai ulang untuk payload berbeda."
+            "q": "Kapan sebaiknya mengembalikan kode status HTTP <code>400</code>, <code>422</code>, atau <code>409</code>?",
+            "a": "Menurut RFC 9110, gunakan <code>400 Bad Request</code> saat format permintaan rusak seperti JSON tidak bisa diurai. Gunakan <code>422 Unprocessable Content</code> saat sintaks JSON benar tetapi melanggar aturan isi atau validasi. Gunakan <code>409 Conflict</code> saat permintaan bentrok dengan status sumber daya, misalnya kunci idempotency dipakai ulang untuk payload berbeda."
           },
           {
-            "q": "Apakah permintaan GET dan DELETE juga perlu diberi header Idempotency-Key?",
-            "a": "Tidak perlu. RFC 9110 dan dokumentasi Stripe menjelaskan bahwa metode aman seperti GET serta metode PUT dan DELETE sudah bersifat idempoten menurut definisi HTTP. Fokuskan Idempotency-Key pada endpoint POST atau aksi yang membuat sumber daya baru dan memicu efek samping nyata di sistem luar."
+            "q": "Apakah permintaan <code>GET</code> dan <code>DELETE</code> juga perlu diberi header <code>Idempotency-Key</code>?",
+            "a": "Tidak perlu. RFC 9110 dan dokumentasi Stripe menjelaskan bahwa metode aman seperti <code>GET</code> serta metode <code>PUT</code> dan <code>DELETE</code> sudah bersifat idempoten menurut definisi HTTP. Fokuskan <code>Idempotency-Key</code> pada endpoint <code>POST</code> atau aksi yang membuat sumber daya baru dan memicu efek samping nyata di sistem luar."
           }
         ]
       }

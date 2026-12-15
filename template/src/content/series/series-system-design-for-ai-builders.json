@@ -1,58 +1,32 @@
 {
  "slug": "series-system-design-for-ai-builders",
  "dateModified": "2026-12-14",
- "head": {
-  "root": {
-   "title": "Serial B: System Design untuk AI Builder | Febrianto Widyoutomo",
-   "desc": "Serial B: 8 artikel bertahap tentang system design untuk aplikasi dan agent AI di VPS. Semua 8 bagian sudah terbit.",
-   "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Serial B: System Design untuk AI Builder\",\"description\":\"Serial B: 8 artikel bertahap tentang system design untuk aplikasi dan agent AI di VPS. Semua 8 bagian sudah terbit.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-system-design-for-ai-builders/id/\",\"inLanguage\":\"id\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-14\",\"hasPart\":[{\"@type\":\"BlogPosting\",\"headline\":\"Peta Dasar System Design untuk Pemula AI dan Builder\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Desain API, Kontrak Data, dan Idempotency untuk Agent AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/api-design-data-contracts-idempotency-ai-agents/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Pilih Penyimpanan Data: SQLite, Postgres, dan Memori Agent\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/choosing-data-storage-sqlite-postgres-agent-memory/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Caching dan Rate Limiting untuk Aplikasi AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/caching-and-rate-limiting-for-ai-apps/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Antrean Tugas dan Worker Asinkron untuk Agent AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/task-queues-async-workers-ai-agent-workflows/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Desain Tahan Gagal: Timeout, Retry, dan Fallback AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/resilient-system-design-timeouts-retries-ai-fallbacks/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Observability dan Evaluasi untuk Agent AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/system-observability-and-ai-agent-evaluation/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Skala dan Isolasi Multi-Tenant\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/scaling-from-one-vps-to-multi-service-multi-tenant/id/\"}]}",
-   "og": "system-design-basics-for-ai-builders/2026-12-09-sd1-hero-a-v2.png",
-   "styles": [
-    "series2-style-fa0240.html",
-    "series2-style-8bd724.html",
-    "series2-style-dr-css.html",
-    "series2-style-sa-css.html",
-    "series2-style-fx-ideas.html",
-    "series2-style-st-css.html",
-    "series2-style-soon-css.html"
-   ],
-   "sec": true
-  },
-  "id": {
-   "title": "Serial B: System Design untuk AI Builder | Febrianto Widyoutomo",
-   "desc": "Serial B: 8 artikel bertahap tentang system design untuk aplikasi dan agent AI di VPS. Semua 8 bagian sudah terbit.",
-   "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Serial B: System Design untuk AI Builder\",\"description\":\"Serial B: 8 artikel bertahap tentang system design untuk aplikasi dan agent AI di VPS. Semua 8 bagian sudah terbit.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-system-design-for-ai-builders/id/\",\"inLanguage\":\"id\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-14\",\"hasPart\":[{\"@type\":\"BlogPosting\",\"headline\":\"Peta Dasar System Design untuk Pemula AI dan Builder\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Desain API, Kontrak Data, dan Idempotency untuk Agent AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/api-design-data-contracts-idempotency-ai-agents/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Pilih Penyimpanan Data: SQLite, Postgres, dan Memori Agent\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/choosing-data-storage-sqlite-postgres-agent-memory/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Caching dan Rate Limiting untuk Aplikasi AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/caching-and-rate-limiting-for-ai-apps/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Antrean Tugas dan Worker Asinkron untuk Agent AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/task-queues-async-workers-ai-agent-workflows/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Desain Tahan Gagal: Timeout, Retry, dan Fallback AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/resilient-system-design-timeouts-retries-ai-fallbacks/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Observability dan Evaluasi untuk Agent AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/system-observability-and-ai-agent-evaluation/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Skala dan Isolasi Multi-Tenant\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/scaling-from-one-vps-to-multi-service-multi-tenant/id/\"}]}",
-   "og": "system-design-basics-for-ai-builders/2026-12-09-sd1-hero-a-v2.png",
-   "styles": [
-    "series2-style-fa0240.html",
-    "series2-style-8bd724.html",
-    "series2-style-dr-css.html",
-    "series2-style-sa-css.html",
-    "series2-style-fx-ideas.html",
-    "series2-style-st-css.html",
-    "series2-style-soon-css.html"
-   ],
-   "sec": true
-  },
-  "en": {
-   "title": "Series B: System Design for AI Builders | Febrianto Widyoutomo",
-   "desc": "Series B: 8 step-by-step articles on system design for AI apps and agents on a VPS. All 8 parts are published.",
-   "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Series B: System Design for AI Builders\",\"description\":\"Series B: 8 step-by-step articles on system design for AI apps and agents on a VPS. All 8 parts are published.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-system-design-for-ai-builders/en/\",\"inLanguage\":\"en\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-14\",\"hasPart\":[{\"@type\":\"BlogPosting\",\"headline\":\"System Design Basics for AI Beginners and Builders\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/en/\"},{\"@type\":\"BlogPosting\",\"headline\":\"API Design, Data Contracts, and Idempotency for AI Agents\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/api-design-data-contracts-idempotency-ai-agents/en/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Choosing Data Storage: SQLite, Postgres, and Agent Memory\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/choosing-data-storage-sqlite-postgres-agent-memory/en/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Caching and Rate Limiting for AI Apps\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/caching-and-rate-limiting-for-ai-apps/en/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Task Queues and Async Workers for AI Agents\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/task-queues-async-workers-ai-agent-workflows/en/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Resilient Design: Timeouts, Retries, and AI Fallbacks\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/resilient-system-design-timeouts-retries-ai-fallbacks/en/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Observability and Evaluation for AI Agents\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/system-observability-and-ai-agent-evaluation/en/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Scaling and Multi-Tenant Isolation\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/scaling-from-one-vps-to-multi-service-multi-tenant/en/\"}]}",
-   "og": "system-design-basics-for-ai-builders/2026-12-09-sd1-hero-a-v2.png",
-   "styles": [
-    "series2-style-fa0240.html",
-    "series2-style-8bd724.html",
-    "series2-style-dr-css.html",
-    "series2-style-sa-css.html",
-    "series2-style-fx-ideas.html",
-    "series2-style-st-css.html",
-    "series2-style-soon-css.html"
-   ],
-   "sec": true
-  }
- },
  "editions": {
   "root": {
+   "head": {
+    "title": "Serial B: System Design untuk AI Builder | Febrianto Widyoutomo",
+    "desc": "Serial B: 8 artikel bertahap tentang system design untuk aplikasi dan agent AI di VPS. Semua 8 bagian sudah terbit.",
+    "og": "system-design-basics-for-ai-builders/2026-12-09-sd1-hero-a-v2.png",
+    "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Serial B: System Design untuk AI Builder\",\"description\":\"Serial B: 8 artikel bertahap tentang system design untuk aplikasi dan agent AI di VPS. Semua 8 bagian sudah terbit.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-system-design-for-ai-builders/id/\",\"inLanguage\":\"id\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-14\",\"hasPart\":[{\"@type\":\"BlogPosting\",\"headline\":\"Peta Dasar System Design untuk Pemula AI dan Builder\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Desain API, Kontrak Data, dan Idempotency untuk Agent AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/api-design-data-contracts-idempotency-ai-agents/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Pilih Penyimpanan Data: SQLite, Postgres, dan Memori Agent\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/choosing-data-storage-sqlite-postgres-agent-memory/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Caching dan Rate Limiting untuk Aplikasi AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/caching-and-rate-limiting-for-ai-apps/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Antrean Tugas dan Worker Asinkron untuk Agent AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/task-queues-async-workers-ai-agent-workflows/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Desain Tahan Gagal: Timeout, Retry, dan Fallback AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/resilient-system-design-timeouts-retries-ai-fallbacks/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Observability dan Evaluasi untuk Agent AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/system-observability-and-ai-agent-evaluation/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Skala dan Isolasi Multi-Tenant\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/scaling-from-one-vps-to-multi-service-multi-tenant/id/\"}]}",
+    "T": {
+     "id": "Serial B: System Design untuk AI Builder | Febrianto Widyoutomo",
+     "en": "Series B: System Design for AI Builders | Febrianto Widyoutomo"
+    }
+   },
+   "components": [
+    "meta-collection",
+    "series-hero",
+    {
+     "shell": [
+      "start",
+      "route",
+      "cards",
+      "updated"
+     ]
+    },
+    "slider-script",
+    "sec"
+   ],
    "id": {
     "nav": [
      "Dampak",
@@ -674,9 +648,42 @@
      }
     ],
     "date": "Dec 14, 2026"
-   }
+   },
+   "styles": [
+    "@series-style-route.html",
+    "@series-style-pv.html",
+    "@series-style-dr.html",
+    "@series-style-sa.html",
+    "@series-style-fx.html",
+    "@series-style-st.html",
+    "@series-style-soon.html"
+   ]
   },
   "id": {
+   "head": {
+    "title": "Serial B: System Design untuk AI Builder | Febrianto Widyoutomo",
+    "desc": "Serial B: 8 artikel bertahap tentang system design untuk aplikasi dan agent AI di VPS. Semua 8 bagian sudah terbit.",
+    "og": "system-design-basics-for-ai-builders/2026-12-09-sd1-hero-a-v2.png",
+    "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Serial B: System Design untuk AI Builder\",\"description\":\"Serial B: 8 artikel bertahap tentang system design untuk aplikasi dan agent AI di VPS. Semua 8 bagian sudah terbit.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-system-design-for-ai-builders/id/\",\"inLanguage\":\"id\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-14\",\"hasPart\":[{\"@type\":\"BlogPosting\",\"headline\":\"Peta Dasar System Design untuk Pemula AI dan Builder\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Desain API, Kontrak Data, dan Idempotency untuk Agent AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/api-design-data-contracts-idempotency-ai-agents/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Pilih Penyimpanan Data: SQLite, Postgres, dan Memori Agent\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/choosing-data-storage-sqlite-postgres-agent-memory/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Caching dan Rate Limiting untuk Aplikasi AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/caching-and-rate-limiting-for-ai-apps/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Antrean Tugas dan Worker Asinkron untuk Agent AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/task-queues-async-workers-ai-agent-workflows/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Desain Tahan Gagal: Timeout, Retry, dan Fallback AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/resilient-system-design-timeouts-retries-ai-fallbacks/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Observability dan Evaluasi untuk Agent AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/system-observability-and-ai-agent-evaluation/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Skala dan Isolasi Multi-Tenant\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/scaling-from-one-vps-to-multi-service-multi-tenant/id/\"}]}",
+    "T": {
+     "id": "Serial B: System Design untuk AI Builder | Febrianto Widyoutomo",
+     "en": "Series B: System Design for AI Builders | Febrianto Widyoutomo"
+    }
+   },
+   "components": [
+    "meta-collection",
+    "series-hero",
+    {
+     "shell": [
+      "start",
+      "route",
+      "cards",
+      "updated"
+     ]
+    },
+    "slider-script",
+    "sec"
+   ],
    "id": {
     "nav": [
      "Dampak",
@@ -1298,9 +1305,42 @@
      }
     ],
     "date": "Dec 14, 2026"
-   }
+   },
+   "styles": [
+    "@series-style-route.html",
+    "@series-style-pv.html",
+    "@series-style-dr.html",
+    "@series-style-sa.html",
+    "@series-style-fx.html",
+    "@series-style-st.html",
+    "@series-style-soon.html"
+   ]
   },
   "en": {
+   "head": {
+    "title": "Series B: System Design for AI Builders | Febrianto Widyoutomo",
+    "desc": "Series B: 8 step-by-step articles on system design for AI apps and agents on a VPS. All 8 parts are published.",
+    "og": "system-design-basics-for-ai-builders/2026-12-09-sd1-hero-a-v2.png",
+    "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Series B: System Design for AI Builders\",\"description\":\"Series B: 8 step-by-step articles on system design for AI apps and agents on a VPS. All 8 parts are published.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-system-design-for-ai-builders/en/\",\"inLanguage\":\"en\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-14\",\"hasPart\":[{\"@type\":\"BlogPosting\",\"headline\":\"System Design Basics for AI Beginners and Builders\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/en/\"},{\"@type\":\"BlogPosting\",\"headline\":\"API Design, Data Contracts, and Idempotency for AI Agents\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/api-design-data-contracts-idempotency-ai-agents/en/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Choosing Data Storage: SQLite, Postgres, and Agent Memory\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/choosing-data-storage-sqlite-postgres-agent-memory/en/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Caching and Rate Limiting for AI Apps\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/caching-and-rate-limiting-for-ai-apps/en/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Task Queues and Async Workers for AI Agents\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/task-queues-async-workers-ai-agent-workflows/en/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Resilient Design: Timeouts, Retries, and AI Fallbacks\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/resilient-system-design-timeouts-retries-ai-fallbacks/en/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Observability and Evaluation for AI Agents\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/system-observability-and-ai-agent-evaluation/en/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Scaling and Multi-Tenant Isolation\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/scaling-from-one-vps-to-multi-service-multi-tenant/en/\"}]}",
+    "T": {
+     "id": "Serial B: System Design untuk AI Builder | Febrianto Widyoutomo",
+     "en": "Series B: System Design for AI Builders | Febrianto Widyoutomo"
+    }
+   },
+   "components": [
+    "meta-collection",
+    "series-hero",
+    {
+     "shell": [
+      "start",
+      "route",
+      "cards",
+      "updated"
+     ]
+    },
+    "slider-script",
+    "sec"
+   ],
    "id": {
     "nav": [
      "Dampak",
@@ -1922,7 +1962,16 @@
      }
     ],
     "date": "Dec 14, 2026"
-   }
+   },
+   "styles": [
+    "@series-style-route.html",
+    "@series-style-pv.html",
+    "@series-style-dr.html",
+    "@series-style-sa.html",
+    "@series-style-fx.html",
+    "@series-style-st.html",
+    "@series-style-soon.html"
+   ]
   }
  }
 }

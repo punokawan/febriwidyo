@@ -1,5 +1,6 @@
 {
   "slug": "deploy-app-on-vps-with-systemd",
+  "kind": "article",
   "date": "2026-12-08",
   "hero": "2026-12-08-a2-hero-a-v1",
   "ogImage": "2026-12-08-a2-hero-b-v1",
@@ -12,6 +13,26 @@
   "editions": {
     "root": {
       "langScript": "v2",
+      "components": [
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm"
+      ],
       "dateModified": "2026-12-08",
       "absHome": true,
       "pmKey": "a2-pm",
@@ -112,7 +133,7 @@
             "a": "Yes, separating accounts is still recommended even on a personal VPS. If a vulnerability appears in your application code or a third-party dependency, a process running as a non-sudo service user cannot directly modify system configuration or read your sudo user home directory, keeping any damage tightly contained."
           },
           {
-            "q": "Why bind the application to 127.0.0.1:3000 instead of exposing it publicly right away?",
+            "q": "Why bind the application to <code>127.0.0.1:3000</code> instead of exposing it publicly right away?",
             "a": "Binding your app to 127.0.0.1 ensures it only accepts connections from inside the VPS itself rather than exposing unencrypted HTTP directly to the public internet. Keeping it local protects the port while you configure secrets in A3, before adding an HTTPS reverse proxy in A4 to serve public traffic."
           },
           {
@@ -130,7 +151,7 @@
             "a": "Ya, pemisahan akun tetap disarankan walaupun VPS hanya dipakai sendiri. Jika ada celah keamanan di kode aplikasi atau pustaka pihak ketiga, proses yang berjalan sebagai akun layanan non-sudo tidak bisa langsung mengubah konfigurasi sistem atau membaca folder pribadi user sudo kamu. Dampaknya jauh lebih mudah dibatasi."
           },
           {
-            "q": "Mengapa aplikasi diikat ke 127.0.0.1:3000 dan belum dibuka ke alamat publik?",
+            "q": "Mengapa aplikasi diikat ke <code>127.0.0.1:3000</code> dan belum dibuka ke alamat publik?",
             "a": "Mengikat aplikasi ke 127.0.0.1 membuat aplikasi hanya menerima koneksi dari dalam VPS itu sendiri, bukan langsung dari internet tanpa enkripsi. Di tahap A2, ini menjaga port aplikasi tetap tertutup saat kamu menata layanan dan secret di A3. Nanti di A4, reverse proxy HTTPS akan meneruskan trafik publik dengan aman."
           },
           {
@@ -142,6 +163,27 @@
     },
     "page": {
       "langScript": "v2",
+      "components": [
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm",
+        "sec"
+      ],
       "dateModified": "2026-12-08",
       "absHome": true,
       "pmKey": "a2-pm",
@@ -278,7 +320,7 @@
             "a": "Yes, separating accounts is still recommended even on a personal VPS. If a vulnerability appears in your application code or a third-party dependency, a process running as a non-sudo service user cannot directly modify system configuration or read your sudo user home directory, keeping any damage tightly contained."
           },
           {
-            "q": "Why bind the application to 127.0.0.1:3000 instead of exposing it publicly right away?",
+            "q": "Why bind the application to <code>127.0.0.1:3000</code> instead of exposing it publicly right away?",
             "a": "Binding your app to 127.0.0.1 ensures it only accepts connections from inside the VPS itself rather than exposing unencrypted HTTP directly to the public internet. Keeping it local protects the port while you configure secrets in A3, before adding an HTTPS reverse proxy in A4 to serve public traffic."
           },
           {
@@ -296,7 +338,7 @@
             "a": "Ya, pemisahan akun tetap disarankan walaupun VPS hanya dipakai sendiri. Jika ada celah keamanan di kode aplikasi atau pustaka pihak ketiga, proses yang berjalan sebagai akun layanan non-sudo tidak bisa langsung mengubah konfigurasi sistem atau membaca folder pribadi user sudo kamu. Dampaknya jauh lebih mudah dibatasi."
           },
           {
-            "q": "Mengapa aplikasi diikat ke 127.0.0.1:3000 dan belum dibuka ke alamat publik?",
+            "q": "Mengapa aplikasi diikat ke <code>127.0.0.1:3000</code> dan belum dibuka ke alamat publik?",
             "a": "Mengikat aplikasi ke 127.0.0.1 membuat aplikasi hanya menerima koneksi dari dalam VPS itu sendiri, bukan langsung dari internet tanpa enkripsi. Di tahap A2, ini menjaga port aplikasi tetap tertutup saat kamu menata layanan dan secret di A3. Nanti di A4, reverse proxy HTTPS akan meneruskan trafik publik dengan aman."
           },
           {

@@ -1,5 +1,6 @@
 {
   "slug": "resilient-system-design-timeouts-retries-ai-fallbacks",
+  "kind": "article",
   "date": "2026-12-14",
   "hero": "2026-12-09-sd6-hero-a-v1",
   "ogImage": "2026-12-09-sd6-hero-a-v1",
@@ -12,6 +13,26 @@
     "root": {
       "rootSerSfx": true,
       "langScript": "v1",
+      "components": [
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm"
+      ],
       "dateModified": "2026-12-14",
       "absHome": true,
       "pmKey": "sd6-pm",
@@ -119,15 +140,15 @@
           },
           {
             "q": "Which HTTP errors are safe to retry and which should stop immediately?",
-            "a": "Only retry transient failures such as network timeouts, 429 Too Many Requests (honoring the Retry-After header), and 503 Service Unavailable, and only when the operation is idempotent under RFC 9110. Client errors like 400, 401, 403, or 422 will not succeed on repeat calls and must fail fast immediately."
+            "a": "Only retry transient failures such as network timeouts, <code>429 Too Many Requests</code> (honoring the <code>Retry-After</code> header), and <code>503 Service Unavailable</code>, and only when the operation is idempotent under RFC 9110. Client errors like <code>400</code>, <code>401</code>, <code>403</code>, or <code>422</code> will not succeed on repeat calls and must fail fast immediately."
           },
           {
             "q": "Why do you still need a circuit breaker if you already have timeouts and retries?",
-            "a": "Timeouts and retries guard individual calls, but during a real provider outage every incoming request still waits until timeout and exhausts threads or connections. A circuit breaker trips Open after repeated failures to fail fast, then sends limited probes in Half-Open before returning to Closed once the upstream recovers."
+            "a": "Timeouts and retries guard individual calls, but during a real provider outage every incoming request still waits until timeout and exhausts threads or connections. A circuit breaker trips <code>Open</code> after repeated failures to fail fast, then sends limited probes in <code>Half-Open</code> before returning to <code>Closed</code> once the upstream recovers."
           },
           {
             "q": "How do you configure model fallbacks in Cloudflare AI Gateway as of Dec 9, 2026?",
-            "a": "As of Dec 9, 2026, Cloudflare AI Gateway organizes fallbacks under Routing using four options: Model aliases in Default order (custom/alias-name), Multi-provider routing enabled by default on gateways created on or after Dec 9, 2026, versioned Dynamic routes (dynamic/route-name) with Rate Limit and Budget Limit branches, and Auto Router without editing app code."
+            "a": "As of Dec 9, 2026, Cloudflare AI Gateway organizes fallbacks under Routing using four options: Model aliases in Default order (<code>custom/alias-name</code>), Multi-provider routing enabled by default on gateways created on or after Dec 9, 2026, versioned Dynamic routes (<code>dynamic/route-name</code>) with Rate Limit and Budget Limit branches, and Auto Router without editing app code."
           }
         ],
         "id": [
@@ -137,15 +158,15 @@
           },
           {
             "q": "Error HTTP mana yang aman di-retry dan mana yang harus langsung berhenti?",
-            "a": "Retry hanya masuk akal untuk kegagalan sementara seperti timeout jaringan, 429 Too Many Requests (hormati header Retry-After), dan 503 Service Unavailable, serta hanya pada operasi yang idempoten sesuai RFC 9110. Kesalahan klien seperti 400, 401, 403, atau 422 tidak akan membaik jika diulang dan wajib langsung dihentikan tanpa menghabiskan kuota retry."
+            "a": "Retry hanya masuk akal untuk kegagalan sementara seperti timeout jaringan, <code>429 Too Many Requests</code> (hormati header <code>Retry-After</code>), dan <code>503 Service Unavailable</code>, serta hanya pada operasi yang idempoten sesuai RFC 9110. Kesalahan klien seperti <code>400</code>, <code>401</code>, <code>403</code>, atau <code>422</code> tidak akan membaik jika diulang dan wajib langsung dihentikan tanpa menghabiskan kuota retry."
           },
           {
             "q": "Apa fungsi circuit breaker jika aplikasi sudah punya timeout dan retry?",
-            "a": "Timeout dan retry melindungi satu permintaan, tetapi ketika penyedia model benar-benar down, ribuan permintaan tetap akan menunggu hingga timeout dan menghabiskan koneksi atau memori server. Circuit breaker memutus jalur lebih cepat saat tingkat kegagalan melewati ambang (Open), lalu menguji pulihnya layanan secara bertahap lewat status Half-Open sebelum kembali ke Closed."
+            "a": "Timeout dan retry melindungi satu permintaan, tetapi ketika penyedia model benar-benar down, ribuan permintaan tetap akan menunggu hingga timeout dan menghabiskan koneksi atau memori server. Circuit breaker memutus jalur lebih cepat saat tingkat kegagalan melewati ambang (<code>Open</code>), lalu menguji pulihnya layanan secara bertahap lewat status <code>Half-Open</code> sebelum kembali ke <code>Closed</code>."
           },
           {
             "q": "Bagaimana cara mengatur fallback model di Cloudflare AI Gateway per 9 Des 2026?",
-            "a": "Per 9 Des 2026, fitur fallback Cloudflare AI Gateway berada di bawah menu Routing melalui empat jalur: Model aliases dengan mode Default order (custom/nama-alias), Multi-provider routing yang aktif otomatis untuk gateway baru mulai 9 Des 2026, Dynamic routes (dynamic/nama-rute) dengan node Rate Limit dan Budget Limit, serta Auto Router tanpa mengubah kode aplikasi."
+            "a": "Per 9 Des 2026, fitur fallback Cloudflare AI Gateway berada di bawah menu Routing melalui empat jalur: Model aliases dengan mode Default order (<code>custom/nama-alias</code>), Multi-provider routing yang aktif otomatis untuk gateway baru mulai 9 Des 2026, Dynamic routes (<code>dynamic/nama-rute</code>) dengan node Rate Limit dan Budget Limit, serta Auto Router tanpa mengubah kode aplikasi."
           }
         ]
       }
@@ -153,6 +174,27 @@
     "page": {
       "sideEd": true,
       "langScript": "v1",
+      "components": [
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm",
+        "sec"
+      ],
       "pagerEdLang": true,
       "cardSfx": true,
       "dateModified": "2026-12-14",
@@ -291,15 +333,15 @@
           },
           {
             "q": "Which HTTP errors are safe to retry and which should stop immediately?",
-            "a": "Only retry transient failures such as network timeouts, 429 Too Many Requests (honoring the Retry-After header), and 503 Service Unavailable, and only when the operation is idempotent under RFC 9110. Client errors like 400, 401, 403, or 422 will not succeed on repeat calls and must fail fast immediately."
+            "a": "Only retry transient failures such as network timeouts, <code>429 Too Many Requests</code> (honoring the <code>Retry-After</code> header), and <code>503 Service Unavailable</code>, and only when the operation is idempotent under RFC 9110. Client errors like <code>400</code>, <code>401</code>, <code>403</code>, or <code>422</code> will not succeed on repeat calls and must fail fast immediately."
           },
           {
             "q": "Why do you still need a circuit breaker if you already have timeouts and retries?",
-            "a": "Timeouts and retries guard individual calls, but during a real provider outage every incoming request still waits until timeout and exhausts threads or connections. A circuit breaker trips Open after repeated failures to fail fast, then sends limited probes in Half-Open before returning to Closed once the upstream recovers."
+            "a": "Timeouts and retries guard individual calls, but during a real provider outage every incoming request still waits until timeout and exhausts threads or connections. A circuit breaker trips <code>Open</code> after repeated failures to fail fast, then sends limited probes in <code>Half-Open</code> before returning to <code>Closed</code> once the upstream recovers."
           },
           {
             "q": "How do you configure model fallbacks in Cloudflare AI Gateway as of Dec 9, 2026?",
-            "a": "As of Dec 9, 2026, Cloudflare AI Gateway organizes fallbacks under Routing using four options: Model aliases in Default order (custom/alias-name), Multi-provider routing enabled by default on gateways created on or after Dec 9, 2026, versioned Dynamic routes (dynamic/route-name) with Rate Limit and Budget Limit branches, and Auto Router without editing app code."
+            "a": "As of Dec 9, 2026, Cloudflare AI Gateway organizes fallbacks under Routing using four options: Model aliases in Default order (<code>custom/alias-name</code>), Multi-provider routing enabled by default on gateways created on or after Dec 9, 2026, versioned Dynamic routes (<code>dynamic/route-name</code>) with Rate Limit and Budget Limit branches, and Auto Router without editing app code."
           }
         ],
         "id": [
@@ -309,15 +351,15 @@
           },
           {
             "q": "Error HTTP mana yang aman di-retry dan mana yang harus langsung berhenti?",
-            "a": "Retry hanya masuk akal untuk kegagalan sementara seperti timeout jaringan, 429 Too Many Requests (hormati header Retry-After), dan 503 Service Unavailable, serta hanya pada operasi yang idempoten sesuai RFC 9110. Kesalahan klien seperti 400, 401, 403, atau 422 tidak akan membaik jika diulang dan wajib langsung dihentikan tanpa menghabiskan kuota retry."
+            "a": "Retry hanya masuk akal untuk kegagalan sementara seperti timeout jaringan, <code>429 Too Many Requests</code> (hormati header <code>Retry-After</code>), dan <code>503 Service Unavailable</code>, serta hanya pada operasi yang idempoten sesuai RFC 9110. Kesalahan klien seperti <code>400</code>, <code>401</code>, <code>403</code>, atau <code>422</code> tidak akan membaik jika diulang dan wajib langsung dihentikan tanpa menghabiskan kuota retry."
           },
           {
             "q": "Apa fungsi circuit breaker jika aplikasi sudah punya timeout dan retry?",
-            "a": "Timeout dan retry melindungi satu permintaan, tetapi ketika penyedia model benar-benar down, ribuan permintaan tetap akan menunggu hingga timeout dan menghabiskan koneksi atau memori server. Circuit breaker memutus jalur lebih cepat saat tingkat kegagalan melewati ambang (Open), lalu menguji pulihnya layanan secara bertahap lewat status Half-Open sebelum kembali ke Closed."
+            "a": "Timeout dan retry melindungi satu permintaan, tetapi ketika penyedia model benar-benar down, ribuan permintaan tetap akan menunggu hingga timeout dan menghabiskan koneksi atau memori server. Circuit breaker memutus jalur lebih cepat saat tingkat kegagalan melewati ambang (<code>Open</code>), lalu menguji pulihnya layanan secara bertahap lewat status <code>Half-Open</code> sebelum kembali ke <code>Closed</code>."
           },
           {
             "q": "Bagaimana cara mengatur fallback model di Cloudflare AI Gateway per 9 Des 2026?",
-            "a": "Per 9 Des 2026, fitur fallback Cloudflare AI Gateway berada di bawah menu Routing melalui empat jalur: Model aliases dengan mode Default order (custom/nama-alias), Multi-provider routing yang aktif otomatis untuk gateway baru mulai 9 Des 2026, Dynamic routes (dynamic/nama-rute) dengan node Rate Limit dan Budget Limit, serta Auto Router tanpa mengubah kode aplikasi."
+            "a": "Per 9 Des 2026, fitur fallback Cloudflare AI Gateway berada di bawah menu Routing melalui empat jalur: Model aliases dengan mode Default order (<code>custom/nama-alias</code>), Multi-provider routing yang aktif otomatis untuk gateway baru mulai 9 Des 2026, Dynamic routes (<code>dynamic/nama-rute</code>) dengan node Rate Limit dan Budget Limit, serta Auto Router tanpa mengubah kode aplikasi."
           }
         ]
       }

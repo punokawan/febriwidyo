@@ -1,58 +1,32 @@
 {
  "slug": "series-hacks-tips-and-tricks",
  "dateModified": "2026-12-14",
- "head": {
-  "root": {
-   "title": "Serial F: Hacks, Tips and Tricks | Febrianto Widyoutomo",
-   "desc": "Serial F: tulisan pendek berkala tentang kebiasaan aman dan hemat untuk builder AI. 14 bagian, 2 sudah terbit.",
-   "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Serial F: Hacks, Tips and Tricks\",\"description\":\"Serial F: tulisan pendek berkala tentang kebiasaan aman dan hemat untuk builder AI. 14 bagian, 2 sudah terbit.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-hacks-tips-and-tricks/id/\",\"inLanguage\":\"id\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-14\",\"hasPart\":[{\"@type\":\"BlogPosting\",\"headline\":\"Amankan VPS Baru dalam 10 Menit (SSH Key, Firewall, Update)\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/secure-new-vps-10-minutes-ssh-firewall-updates/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Kebiasaan Aman API Key: Simpan, Batasi, Ganti Saat Bocor\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/id/\"}]}",
-   "og": "secure-new-vps-10-minutes-ssh-firewall-updates/t12-1.webp",
-   "styles": [
-    "series2-style-fa0240.html",
-    "series2-style-8bd724.html",
-    "series2-style-dr-css.html",
-    "series2-style-sa-css.html",
-    "series2-style-fx-ideas.html",
-    "series2-style-st-css.html",
-    "series2-style-soon-css.html"
-   ],
-   "sec": true
-  },
-  "id": {
-   "title": "Serial F: Hacks, Tips and Tricks | Febrianto Widyoutomo",
-   "desc": "Serial F: tulisan pendek berkala tentang kebiasaan aman dan hemat untuk builder AI. 14 bagian, 2 sudah terbit.",
-   "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Serial F: Hacks, Tips and Tricks\",\"description\":\"Serial F: tulisan pendek berkala tentang kebiasaan aman dan hemat untuk builder AI. 14 bagian, 2 sudah terbit.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-hacks-tips-and-tricks/id/\",\"inLanguage\":\"id\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-14\",\"hasPart\":[{\"@type\":\"BlogPosting\",\"headline\":\"Amankan VPS Baru dalam 10 Menit (SSH Key, Firewall, Update)\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/secure-new-vps-10-minutes-ssh-firewall-updates/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Kebiasaan Aman API Key: Simpan, Batasi, Ganti Saat Bocor\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/id/\"}]}",
-   "og": "secure-new-vps-10-minutes-ssh-firewall-updates/t12-1.webp",
-   "styles": [
-    "series2-style-fa0240.html",
-    "series2-style-8bd724.html",
-    "series2-style-dr-css.html",
-    "series2-style-sa-css.html",
-    "series2-style-fx-ideas.html",
-    "series2-style-st-css.html",
-    "series2-style-soon-css.html"
-   ],
-   "sec": true
-  },
-  "en": {
-   "title": "Series F: Hacks, Tips and Tricks | Febrianto Widyoutomo",
-   "desc": "Series F: short recurring posts on safe, frugal habits for AI builders. 14 parts, 2 published.",
-   "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Series F: Hacks, Tips and Tricks\",\"description\":\"Series F: short recurring posts on safe, frugal habits for AI builders. 14 parts, 2 published.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-hacks-tips-and-tricks/en/\",\"inLanguage\":\"en\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-14\",\"hasPart\":[{\"@type\":\"BlogPosting\",\"headline\":\"Secure a New VPS in 10 Minutes (SSH Key, Firewall, Updates)\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/secure-new-vps-10-minutes-ssh-firewall-updates/en/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Safe API Key Habits: Store, Limit, Rotate If Leaked\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/en/\"}]}",
-   "og": "secure-new-vps-10-minutes-ssh-firewall-updates/t12-1.webp",
-   "styles": [
-    "series2-style-fa0240.html",
-    "series2-style-8bd724.html",
-    "series2-style-dr-css.html",
-    "series2-style-sa-css.html",
-    "series2-style-fx-ideas.html",
-    "series2-style-st-css.html",
-    "series2-style-soon-css.html"
-   ],
-   "sec": true
-  }
- },
  "editions": {
   "root": {
+   "head": {
+    "title": "Serial F: Hacks, Tips and Tricks | Febrianto Widyoutomo",
+    "desc": "Serial F: tulisan pendek berkala tentang kebiasaan aman dan hemat untuk builder AI. 14 bagian, 2 sudah terbit.",
+    "og": "secure-new-vps-10-minutes-ssh-firewall-updates/t12-1.webp",
+    "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Serial F: Hacks, Tips and Tricks\",\"description\":\"Serial F: tulisan pendek berkala tentang kebiasaan aman dan hemat untuk builder AI. 14 bagian, 2 sudah terbit.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-hacks-tips-and-tricks/id/\",\"inLanguage\":\"id\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-14\",\"hasPart\":[{\"@type\":\"BlogPosting\",\"headline\":\"Amankan VPS Baru dalam 10 Menit (SSH Key, Firewall, Update)\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/secure-new-vps-10-minutes-ssh-firewall-updates/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Kebiasaan Aman API Key: Simpan, Batasi, Ganti Saat Bocor\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/id/\"}]}",
+    "T": {
+     "id": "Serial F: Hacks, Tips and Tricks | Febrianto Widyoutomo",
+     "en": "Series F: Hacks, Tips and Tricks | Febrianto Widyoutomo"
+    }
+   },
+   "components": [
+    "meta-collection",
+    "series-hero",
+    {
+     "shell": [
+      "start",
+      "route",
+      "cards",
+      "updated"
+     ]
+    },
+    "slider-script",
+    "sec"
+   ],
    "id": {
     "nav": [
      "Dampak",
@@ -308,9 +282,42 @@
      }
     ],
     "date": "Dec 14, 2026"
-   }
+   },
+   "styles": [
+    "@series-style-route.html",
+    "@series-style-pv.html",
+    "@series-style-dr.html",
+    "@series-style-sa.html",
+    "@series-style-fx.html",
+    "@series-style-st.html",
+    "@series-style-soon.html"
+   ]
   },
   "id": {
+   "head": {
+    "title": "Serial F: Hacks, Tips and Tricks | Febrianto Widyoutomo",
+    "desc": "Serial F: tulisan pendek berkala tentang kebiasaan aman dan hemat untuk builder AI. 14 bagian, 2 sudah terbit.",
+    "og": "secure-new-vps-10-minutes-ssh-firewall-updates/t12-1.webp",
+    "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Serial F: Hacks, Tips and Tricks\",\"description\":\"Serial F: tulisan pendek berkala tentang kebiasaan aman dan hemat untuk builder AI. 14 bagian, 2 sudah terbit.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-hacks-tips-and-tricks/id/\",\"inLanguage\":\"id\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-14\",\"hasPart\":[{\"@type\":\"BlogPosting\",\"headline\":\"Amankan VPS Baru dalam 10 Menit (SSH Key, Firewall, Update)\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/secure-new-vps-10-minutes-ssh-firewall-updates/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Kebiasaan Aman API Key: Simpan, Batasi, Ganti Saat Bocor\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/id/\"}]}",
+    "T": {
+     "id": "Serial F: Hacks, Tips and Tricks | Febrianto Widyoutomo",
+     "en": "Series F: Hacks, Tips and Tricks | Febrianto Widyoutomo"
+    }
+   },
+   "components": [
+    "meta-collection",
+    "series-hero",
+    {
+     "shell": [
+      "start",
+      "route",
+      "cards",
+      "updated"
+     ]
+    },
+    "slider-script",
+    "sec"
+   ],
    "id": {
     "nav": [
      "Dampak",
@@ -566,9 +573,42 @@
      }
     ],
     "date": "Dec 14, 2026"
-   }
+   },
+   "styles": [
+    "@series-style-route.html",
+    "@series-style-pv.html",
+    "@series-style-dr.html",
+    "@series-style-sa.html",
+    "@series-style-fx.html",
+    "@series-style-st.html",
+    "@series-style-soon.html"
+   ]
   },
   "en": {
+   "head": {
+    "title": "Series F: Hacks, Tips and Tricks | Febrianto Widyoutomo",
+    "desc": "Series F: short recurring posts on safe, frugal habits for AI builders. 14 parts, 2 published.",
+    "og": "secure-new-vps-10-minutes-ssh-firewall-updates/t12-1.webp",
+    "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Series F: Hacks, Tips and Tricks\",\"description\":\"Series F: short recurring posts on safe, frugal habits for AI builders. 14 parts, 2 published.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-hacks-tips-and-tricks/en/\",\"inLanguage\":\"en\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-14\",\"hasPart\":[{\"@type\":\"BlogPosting\",\"headline\":\"Secure a New VPS in 10 Minutes (SSH Key, Firewall, Updates)\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/secure-new-vps-10-minutes-ssh-firewall-updates/en/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Safe API Key Habits: Store, Limit, Rotate If Leaked\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/en/\"}]}",
+    "T": {
+     "id": "Serial F: Hacks, Tips and Tricks | Febrianto Widyoutomo",
+     "en": "Series F: Hacks, Tips and Tricks | Febrianto Widyoutomo"
+    }
+   },
+   "components": [
+    "meta-collection",
+    "series-hero",
+    {
+     "shell": [
+      "start",
+      "route",
+      "cards",
+      "updated"
+     ]
+    },
+    "slider-script",
+    "sec"
+   ],
    "id": {
     "nav": [
      "Dampak",
@@ -824,7 +864,16 @@
      }
     ],
     "date": "Dec 14, 2026"
-   }
+   },
+   "styles": [
+    "@series-style-route.html",
+    "@series-style-pv.html",
+    "@series-style-dr.html",
+    "@series-style-sa.html",
+    "@series-style-fx.html",
+    "@series-style-st.html",
+    "@series-style-soon.html"
+   ]
   }
  }
 }

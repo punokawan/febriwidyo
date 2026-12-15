@@ -1,58 +1,32 @@
 {
  "slug": "series-monthly-tech-ai-recap",
  "dateModified": "2026-12-14",
- "head": {
-  "root": {
-   "title": "Serial M: Rekap Bulanan Tech &amp; AI | Febrianto Widyoutomo",
-   "desc": "Serial M: tiap tanggal 1, rekap tech dan AI bulan sebelumnya. Rekap AI 2026 adalah edisi tahunan (M0); edisi bulanan mulai Januari 2027.",
-   "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Serial M: Rekap Bulanan Tech & AI\",\"description\":\"Serial M: tiap tanggal 1, rekap tech dan AI bulan sebelumnya. Rekap AI 2026 adalah edisi tahunan (M0); edisi bulanan mulai Januari 2027.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-monthly-tech-ai-recap/id/\",\"inLanguage\":\"id\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-14\",\"hasPart\":[{\"@type\":\"BlogPosting\",\"headline\":\"Rekap AI 2026: Rilis Model, Agent, Aturan, dan Peta 2027\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/ai-recap-2026/id/\"}]}",
-   "og": "ai-recap-2026/2026-12-11-ai-recap-2026-hero-a-sosial-v1.png",
-   "styles": [
-    "series2-style-fa0240.html",
-    "series2-style-8bd724.html",
-    "series2-style-dr-css.html",
-    "series2-style-sa-css.html",
-    "series2-style-fx-ideas.html",
-    "series2-style-st-css.html",
-    "series2-style-soon-css.html"
-   ],
-   "sec": true
-  },
-  "id": {
-   "title": "Serial M: Rekap Bulanan Tech &amp; AI | Febrianto Widyoutomo",
-   "desc": "Serial M: tiap tanggal 1, rekap tech dan AI bulan sebelumnya. Rekap AI 2026 adalah edisi tahunan (M0); edisi bulanan mulai Januari 2027.",
-   "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Serial M: Rekap Bulanan Tech & AI\",\"description\":\"Serial M: tiap tanggal 1, rekap tech dan AI bulan sebelumnya. Rekap AI 2026 adalah edisi tahunan (M0); edisi bulanan mulai Januari 2027.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-monthly-tech-ai-recap/id/\",\"inLanguage\":\"id\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-14\",\"hasPart\":[{\"@type\":\"BlogPosting\",\"headline\":\"Rekap AI 2026: Rilis Model, Agent, Aturan, dan Peta 2027\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/ai-recap-2026/id/\"}]}",
-   "og": "ai-recap-2026/2026-12-11-ai-recap-2026-hero-a-sosial-v1.png",
-   "styles": [
-    "series2-style-fa0240.html",
-    "series2-style-8bd724.html",
-    "series2-style-dr-css.html",
-    "series2-style-sa-css.html",
-    "series2-style-fx-ideas.html",
-    "series2-style-st-css.html",
-    "series2-style-soon-css.html"
-   ],
-   "sec": true
-  },
-  "en": {
-   "title": "Series M: Monthly Tech &amp; AI Recap | Febrianto Widyoutomo",
-   "desc": "Series M: on the 1st of every month, a recap of the previous month in tech and AI. AI Recap 2026 is the annual edition (M0); monthly editions start in January 2027.",
-   "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Series M: Monthly Tech & AI Recap\",\"description\":\"Series M: on the 1st of every month, a recap of the previous month in tech and AI. AI Recap 2026 is the annual edition (M0); monthly editions start in January 2027.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-monthly-tech-ai-recap/en/\",\"inLanguage\":\"en\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-14\",\"hasPart\":[{\"@type\":\"BlogPosting\",\"headline\":\"AI Recap 2026: Models, Agents, Rules, and 2027 Roadmap\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/ai-recap-2026/en/\"}]}",
-   "og": "ai-recap-2026/2026-12-11-ai-recap-2026-hero-a-sosial-v1.png",
-   "styles": [
-    "series2-style-fa0240.html",
-    "series2-style-8bd724.html",
-    "series2-style-dr-css.html",
-    "series2-style-sa-css.html",
-    "series2-style-fx-ideas.html",
-    "series2-style-st-css.html",
-    "series2-style-soon-css.html"
-   ],
-   "sec": true
-  }
- },
  "editions": {
   "root": {
+   "head": {
+    "title": "Serial M: Rekap Bulanan Tech &amp; AI | Febrianto Widyoutomo",
+    "desc": "Serial M: tiap tanggal 1, rekap tech dan AI bulan sebelumnya. Rekap AI 2026 adalah edisi tahunan (M0); edisi bulanan mulai Januari 2027.",
+    "og": "ai-recap-2026/2026-12-11-ai-recap-2026-hero-a-sosial-v1.png",
+    "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Serial M: Rekap Bulanan Tech & AI\",\"description\":\"Serial M: tiap tanggal 1, rekap tech dan AI bulan sebelumnya. Rekap AI 2026 adalah edisi tahunan (M0); edisi bulanan mulai Januari 2027.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-monthly-tech-ai-recap/id/\",\"inLanguage\":\"id\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-14\",\"hasPart\":[{\"@type\":\"BlogPosting\",\"headline\":\"Rekap AI 2026: Rilis Model, Agent, Aturan, dan Peta 2027\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/ai-recap-2026/id/\"}]}",
+    "T": {
+     "id": "Serial M: Rekap Bulanan Tech & AI | Febrianto Widyoutomo",
+     "en": "Series M: Monthly Tech & AI Recap | Febrianto Widyoutomo"
+    }
+   },
+   "components": [
+    "meta-collection",
+    "series-hero",
+    {
+     "shell": [
+      "start",
+      "route",
+      "cards",
+      "updated"
+     ]
+    },
+    "slider-script",
+    "sec"
+   ],
    "id": {
     "nav": [
      "Dampak",
@@ -248,9 +222,42 @@
      }
     ],
     "date": "Dec 14, 2026"
-   }
+   },
+   "styles": [
+    "@series-style-route.html",
+    "@series-style-pv.html",
+    "@series-style-dr.html",
+    "@series-style-sa.html",
+    "@series-style-fx.html",
+    "@series-style-st.html",
+    "@series-style-soon.html"
+   ]
   },
   "id": {
+   "head": {
+    "title": "Serial M: Rekap Bulanan Tech &amp; AI | Febrianto Widyoutomo",
+    "desc": "Serial M: tiap tanggal 1, rekap tech dan AI bulan sebelumnya. Rekap AI 2026 adalah edisi tahunan (M0); edisi bulanan mulai Januari 2027.",
+    "og": "ai-recap-2026/2026-12-11-ai-recap-2026-hero-a-sosial-v1.png",
+    "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Serial M: Rekap Bulanan Tech & AI\",\"description\":\"Serial M: tiap tanggal 1, rekap tech dan AI bulan sebelumnya. Rekap AI 2026 adalah edisi tahunan (M0); edisi bulanan mulai Januari 2027.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-monthly-tech-ai-recap/id/\",\"inLanguage\":\"id\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-14\",\"hasPart\":[{\"@type\":\"BlogPosting\",\"headline\":\"Rekap AI 2026: Rilis Model, Agent, Aturan, dan Peta 2027\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/ai-recap-2026/id/\"}]}",
+    "T": {
+     "id": "Serial M: Rekap Bulanan Tech & AI | Febrianto Widyoutomo",
+     "en": "Series M: Monthly Tech & AI Recap | Febrianto Widyoutomo"
+    }
+   },
+   "components": [
+    "meta-collection",
+    "series-hero",
+    {
+     "shell": [
+      "start",
+      "route",
+      "cards",
+      "updated"
+     ]
+    },
+    "slider-script",
+    "sec"
+   ],
    "id": {
     "nav": [
      "Dampak",
@@ -446,9 +453,42 @@
      }
     ],
     "date": "Dec 14, 2026"
-   }
+   },
+   "styles": [
+    "@series-style-route.html",
+    "@series-style-pv.html",
+    "@series-style-dr.html",
+    "@series-style-sa.html",
+    "@series-style-fx.html",
+    "@series-style-st.html",
+    "@series-style-soon.html"
+   ]
   },
   "en": {
+   "head": {
+    "title": "Series M: Monthly Tech &amp; AI Recap | Febrianto Widyoutomo",
+    "desc": "Series M: on the 1st of every month, a recap of the previous month in tech and AI. AI Recap 2026 is the annual edition (M0); monthly editions start in January 2027.",
+    "og": "ai-recap-2026/2026-12-11-ai-recap-2026-hero-a-sosial-v1.png",
+    "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Series M: Monthly Tech & AI Recap\",\"description\":\"Series M: on the 1st of every month, a recap of the previous month in tech and AI. AI Recap 2026 is the annual edition (M0); monthly editions start in January 2027.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-monthly-tech-ai-recap/en/\",\"inLanguage\":\"en\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-14\",\"hasPart\":[{\"@type\":\"BlogPosting\",\"headline\":\"AI Recap 2026: Models, Agents, Rules, and 2027 Roadmap\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/ai-recap-2026/en/\"}]}",
+    "T": {
+     "id": "Serial M: Rekap Bulanan Tech & AI | Febrianto Widyoutomo",
+     "en": "Series M: Monthly Tech & AI Recap | Febrianto Widyoutomo"
+    }
+   },
+   "components": [
+    "meta-collection",
+    "series-hero",
+    {
+     "shell": [
+      "start",
+      "route",
+      "cards",
+      "updated"
+     ]
+    },
+    "slider-script",
+    "sec"
+   ],
    "id": {
     "nav": [
      "Dampak",
@@ -644,7 +684,16 @@
      }
     ],
     "date": "Dec 14, 2026"
-   }
+   },
+   "styles": [
+    "@series-style-route.html",
+    "@series-style-pv.html",
+    "@series-style-dr.html",
+    "@series-style-sa.html",
+    "@series-style-fx.html",
+    "@series-style-st.html",
+    "@series-style-soon.html"
+   ]
   }
  }
 }

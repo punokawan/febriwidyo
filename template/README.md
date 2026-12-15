@@ -1,53 +1,107 @@
-# Template blog febriwidyo (contoh)
+# Template blog febriwidyo (v3: satu kerangka + komponen)
 
-Contoh kerangka bersama untuk artikel dan halaman serial. Satu template, isi per artikel berbeda.
+Satu kerangka halaman, isi halaman dirakit dari daftar komponen. Penulis tidak menulis halaman utuh: hanya data (json) dan isi artikel (potongan HTML per bahasa).
 
-- `src/templates/article.js`: kerangka halaman artikel (root, id/, en/).
-- `src/templates/series.js`: kerangka halaman serial.
-- `src/partials/`: potongan bersama (header, footer, gaya, skrip).
-- `src/content/<slug>.json` + `src/content/<slug>/*.body.html`: isi yang berbeda per artikel.
-- `src/content/series/series-a.json`, `src/series.json`: data Serial A.
-
-Semua artikel dan serial live di blog/ (kecuali yang tercantum di bagian "Belum dikonversi") dibangun dari template ini.
-Pembanding: `node template/tools/eqcheck.js <repo>` (SAMA = byte sama, URUTAN-HEAD = isi sama, hanya urutan/indentasi tag head beda).
-
-## Bangun
-
-```sh
-node template/tools/build.js
+```
+src/templates/page.js     kerangka tunggal: head, kepala situs + tombol bahasa, <main>, footer, skrip
+src/components/<nama>.js  komponen (satu berkas satu komponen); awalan "_" = pembantu, bukan komponen
+src/partials/             potongan statis bersama (gaya, skrip)
+src/content/<slug>.json   data artikel; isi artikel di src/content/<slug>/*.body.html
+src/content/series/*.json data halaman serial (A, B, F, M)
+src/series.json           daftar serial: urutan artikel, kode A1, A2, dst
+src/i18n.json             teks antarmuka per bahasa
+tools/build.js            bangun semua halaman ke out/blog/
+tools/eqcheck.js          bandingkan out/ dengan repo
 ```
 
-Hasil ada di `template/out/blog/`, lalu disalin ke `blog/`.
-Isi halaman sama dengan versi live; perbedaannya hanya urutan dan indentasi tag di head.
+## Bangun dan cek
 
-## Cara menambah artikel atau serial baru
+```sh
+node template/tools/build.js                 # hasil: template/out/blog/<slug>/{index,id/index,en/index}.html
+node template/tools/eqcheck.js <jalur repo>  # SAMA = byte sama, URUTAN-HEAD = hanya urutan/indentasi head, BEDA = ada perubahan
+```
 
-Catatan jujur: template v2 saat ini lahir dari ekstraksi halaman live, jadi sebagian isi artikel masih berupa potongan HTML isi (body). Penulis tidak menulis halaman utuh, hanya berkas di bawah ini. Kerangka halaman (head, nav, hero, kartu lanjut baca, pager, footer, skrip bahasa) selalu dari template.
+Hasil build disalin ke `blog/`. Tanpa dependensi (node polos). Per 15 Des 2026, ke-72 halaman live hasil build SAMA byte demi byte dengan master 155952c.
 
-### Berkas yang diisi per artikel
-1. `src/content/<slug>.json`: data artikel (satu berkas untuk ID dan EN): `slug`, `date`, `hero`, `ogImage`, `ogAlt`, `moreRead` (kartu lanjut baca) dan `editions`. Tiap edisi (`root` = halaman gabungan, `page` = halaman id/ dan en/) punya blok `en` dan `id` berisi: `cat`, `title`, `desc`, `readMin`, `heroAlt`, `toc`, `cta`, `cardCats`, dan `faq` (daftar tanya/jawab untuk JSON-LD).
-2. Isi artikel adalah DUA berkas terpisah per bahasa dan per edisi, dirujuk dari json: `src/content/<slug>/page.id.body.html`, `page.en.body.html`, `root.id.body.html`, `root.en.body.html`. ID dan EN bukan satu berkas: judul/meta ada di json, paragraf ada di berkas body per bahasa.
-3. Daftarkan slug di `src/series.json` (urutan di dalam serial menentukan kode A1, A2, dan pager).
+## Kerangka dan komponen
 
-Contoh: artikel baru `contoh-artikel` di Serial A butuh `src/content/contoh-artikel.json`, `src/content/contoh-artikel/page.id.body.html`, `page.en.body.html` (dan dua berkas root), lalu entri slug di `series.json`.
+Kerangka (`page.js`) selalu membuat: `<head>` (charset, viewport, theme-color, lalu bagian head dari komponen), kepala situs dan tombol bahasa (`header`), `<main>`, footer, skrip pengalih bahasa (`lang-script`). Semua di antara `<main>` dan `</main>` berasal dari `components` di data tiap edisi (`root` = halaman gabungan, `page` = halaman id/ dan en/ untuk artikel; `root`, `id`, `en` untuk serial).
 
-### Otomatis oleh template atau ditulis penulis
+Contoh daftar (artikel):
+
+```json
+"components": ["meta-article", "hero",
+  { "post-layout": ["toc", { "prose": ["body", "faq", "pager"] }, "aside"] },
+  "related", "checklist", "pm", "sec"]
+```
+
+Item berupa nama, atau objek `{pembungkus: [anak...]}`. Pembungkus menerima HTML anak-anaknya.
+
+| Komponen | Fungsi | Data yang dibaca |
+|---|---|---|
+| `meta-article` | head artikel: title, canonical, hreflang, og, twitter, JSON-LD (BlogPosting, FAQPage, BreadcrumbList dibuat dari data) | `ed.head.<bahasa>`, `title`, `faq` |
+| `meta-collection` | head halaman serial (CollectionPage) | `ed.head` |
+| `hero` | breadcrumb, kicker, judul, lead, byline, gambar | `title`, `desc`, `cat`, `heroAlt`, `readMin` |
+| `post-layout`, `prose`, `shell` | pembungkus tata letak | (anak) |
+| `toc` | daftar isi | `toc` |
+| `body` | isi artikel; penanda `{{nama}}` diganti keluaran komponen bernama itu | berkas body |
+| `faq` | daftar FAQ yang tampil dan simpul FAQPage JSON-LD dari satu data | `ed.faq` |
+| `pager` | pager sebelum/sesudah + baris "Bagian x dari y" | `series.json` |
+| `aside` | kotak CTA, kartu serial, kartu bagikan (+ skripnya) | `cta` |
+| `related` | kartu "Baca lagi" (+ kartu glosarium bila `glos` diisi) | `moreRead` |
+| `checklist`, `pm`, `sec`, `slider-script` | hanya skrip (kotak centang, penanda progres, bagian aman, slider) | `pmKey` untuk `pm` |
+| `series-hero`, `carousel`, `start`, `route`, `cards`, `updated` | bagian halaman serial; semuanya opsional, ambil yang perlu | blok bahasa di json serial |
+| `preview` | mode pratinjau: noindex, font, banner "Pratinjau, belum tayang" (belum dipakai halaman mana pun, belum diuji terhadap berkas preview) | (tanpa data) |
+
+Menghilangkan bagian = menghapus namanya dari daftar (mis. serial tanpa carousel tidak menulis `carousel`). Satu jenis halaman serial dipakai Serial A (dengan carousel) dan B/F/M (tanpa).
+
+## Cara menambah artikel baru
+
+Contoh: artikel `contoh-artikel` di Serial A.
+
+1. `src/content/contoh-artikel.json` (satu data untuk ID dan EN): `slug`, `kind: "article"`, `date`, `hero`, `ogImage`, `ogAlt`, `moreRead` (slug kartu lanjut baca), lalu `editions.root` dan `editions.page`. Tiap edisi berisi `components`, `head.<bahasa>` (title, desc, og, twitter, `ld`), blok `en` dan `id` (`cat`, `title`, `desc`, `readMin`, `heroAlt`, `toc`, `cta`, `cardCats`, `body`) dan `faq`. Salin json artikel yang mirip (mis. `secure-your-first-vps.json`) lalu ganti isinya.
+2. Isi artikel: DUA berkas terpisah per bahasa untuk tiap edisi, dirujuk dari `body` di json: `src/content/contoh-artikel/page.id.body.html`, `page.en.body.html`, `root.id.body.html`, `root.en.body.html`. Jadi data (judul, meta, FAQ) satu berkas json, tetapi paragraf ID dan EN berkas terpisah.
+3. Daftarkan slug di `src/series.json` (urutan menentukan kode A1, A2, dan pager).
+4. `node template/tools/build.js`, lalu `eqcheck.js` dan buka halamannya.
+
+Serial baru: salin `src/content/series/series-b...json` (tanpa carousel) atau `series-a.json` (dengan carousel), isi per edisi (`root`, `id`, `en`) dan per bahasa (`id`, `en`), dan daftarkan di `src/series.json`.
+
+### Otomatis atau ditulis penulis
+
 | Bagian | Dari mana |
 |---|---|
-| Head (title, meta, canonical, hreflang, og), nav, hero, byline, daftar isi (toc), CTA, kartu "lanjut baca", pager serial, footer, skrip bahasa | Otomatis dari json |
-| JSON-LD (BlogPosting, BreadcrumbList, FAQPage) | Otomatis; FAQPage dari `faq` di json (q dan a ditulis penulis) |
-| Kotak "Sebelum mulai" (`<div class="prereq">`) | Ditulis penulis di berkas body |
-| Diagram SVG bernomor (`<figure class="inline-fig">`) | Ditulis penulis di berkas body |
-| FAQ yang tampil (`<div class="faq-item">`) | Ditulis penulis di body (isinya harus sama dengan `faq` di json) |
+| Head, kepala situs, tombol bahasa, hero, byline, daftar isi, CTA, kartu "Baca lagi", pager, footer, skrip bahasa | Otomatis dari data |
+| JSON-LD BlogPosting dan BreadcrumbList | Otomatis dari judul, deskripsi, tanggal di data |
+| FAQ yang tampil dan FAQ JSON-LD | Otomatis dari satu data `faq`: tulis `q` dan `a` sekali (HTML boleh, mis. `<code>`), taruh penanda `{{faq}}` di isi artikel di tempat FAQ muncul; JSON-LD memakai teks polos dari data yang sama |
+| Kotak "Sebelum mulai" (`<div class="prereq">`) | Ditulis penulis di isi artikel (belum jadi komponen) |
+| Diagram SVG bernomor (`<figure class="inline-fig">`) | Ditulis penulis di isi artikel (belum jadi komponen) |
+| Kotak centang daftar periksa | Penulis menulis kotaknya di isi; skripnya dari komponen `checklist` |
 
-Catatan: FAQ tampil dan FAQ JSON-LD saat ini ditulis dua kali; menyatukannya adalah perbaikan lanjutan yang belum dikerjakan.
+## Cara membuat komponen baru
 
-### Perintah build
-```sh
-node template/tools/build.js
+Tambah satu berkas `src/components/<nama>.js`, lalu tulis `"<nama>"` di `components` halaman yang memakainya. Kerangka tidak diubah.
+
+```js
+'use strict';
+module.exports = {
+  // bagian <main>: d = data blok bahasa, l = bahasa, ctx = konteks, inner = HTML anak (untuk pembungkus)
+  render(d, l, ctx, inner) { return '<p>' + d.catatan + '</p>\n'; },
+  // opsional: baris tambahan untuk <head> (array string), HTML tepat setelah <body>, skrip sebelum </body>
+  head(ctx) { return []; },
+  bodyStart(ctx) { return ''; },
+  script(ctx) { return ''; },
+  // opsional: inline = true bila hanya dirender lewat penanda {{nama}} di isi artikel
+};
 ```
-Hasil: `template/out/blog/<slug>/{index.html,id/index.html,en/index.html}`.
 
-## Status konversi
-Semua artikel dan serial live (A1 sampai A9, SD1 sampai SD8, F12, F10, ai-recap-2026, serial A, B, F, M) sudah lewat template. Serial B, F, M memakai `src/templates/series-lite.js` dan data `src/content/series/<slug>.json` (diekstrak dengan `tools/extract-series2.js`).
-Halaman non-artikel yang dilewati: indeks blog, glosarium, start-here, feed.xml, series-covers, tab Posts dan Serial.
+`ctx`: `kind`, `page` (data halaman), `ed` (data edisi), `edition` (`root`/`id`/`en`), `sub` (id/ atau en/), `url`, `rootUrl`, `global` (daftar serial, semua artikel), `shift(html)` dan `sh(url)` (ubah alamat relatif bentuk root ke bentuk id/ en/), `component(nama)`. Urutan head dan skrip mengikuti urutan nama di `components`.
+
+## Drift yang dipertahankan
+
+Perbedaan antar halaman live (label kategori, bentuk JSON-LD, varian skrip bahasa, FAQ JSON-LD A1 versi ID berbahasa Inggris, dll.) tetap ada karena hasil build harus sama dengan live; semuanya tersimpan sebagai data per edisi (mis. `langScript`, `faqId`, `ld.faqLang`), bukan di kerangka. Daftar lengkap ada di laporan tim; penyeragamannya menunggu keputusan Baginda.
+
+JSON-LD ai-recap-2026 masih ditulis tangan (`ld.raw`); hanya daftar FAQ-nya yang diambil dari data `faq`. JSON-LD halaman serial (CollectionPage) disimpan sebagai teks di `head.ld`.
+
+## Dilewati (bukan artikel atau serial)
+
+Indeks blog, glosarium, start-here, feed.xml, series-covers, tab Posts dan Serial. Halaman `preview/blog/` belum dikonversi.

@@ -1,5 +1,6 @@
 {
   "slug": "secure-new-vps-10-minutes-ssh-firewall-updates",
+  "kind": "article",
   "date": "2026-12-14",
   "hero": "t12-1",
   "heroFmt": "webp",
@@ -15,6 +16,26 @@
     "root": {
       "rootSerSfx": true,
       "langScript": "v1",
+      "components": [
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm"
+      ],
       "dateModified": "2026-12-14",
       "absHome": true,
       "pmKey": "t12-pm",
@@ -115,38 +136,38 @@
       "faq": {
         "en": [
           {
-            "q": "Why should you place SSH hardening rules in /etc/ssh/sshd_config.d/ instead of editing the main file?",
-            "a": "Ubuntu includes /etc/ssh/sshd_config.d/*.conf at the very top of /etc/ssh/sshd_config. Because OpenSSH applies the first matching directive it reads, a drop-in file like 01-hardening.conf precedes 50-cloud-init.conf, but cannot override directives read earlier. Keeping custom directives separate also makes local changes easier to maintain."
+            "q": "Why should you place SSH hardening rules in <code>/etc/ssh/sshd_config.d/</code> instead of editing the main file?",
+            "a": "Ubuntu includes <code>/etc/ssh/sshd_config.d/*.conf</code> at the very top of <code>/etc/ssh/sshd_config</code>. Because OpenSSH applies the first matching directive it reads, a drop-in file like <code>01-hardening.conf</code> precedes <code>50-cloud-init.conf</code>, but cannot override directives read earlier. Keeping custom directives separate also makes local changes easier to maintain."
           },
           {
             "q": "How do you avoid locking yourself out when disabling SSH password authentication?",
-            "a": "Keep your first working SSH session open throughout the entire change. After copying your Ed25519 public key and validating syntax with sudo sshd -t, open a second terminal to confirm key-based login and sudo access actually succeed. Always verify that your VPS provider web console works before closing the original session."
+            "a": "Keep your first working SSH session open throughout the entire change. After copying your Ed25519 public key and validating syntax with <code>sudo sshd -t</code>, open a second terminal to confirm key-based login and <code>sudo</code> access actually succeed. Always verify that your VPS provider web console works before closing the original session."
           },
           {
-            "q": "Why must you run sudo ufw allow 22/tcp before running sudo ufw enable?",
-            "a": "Enabling UFW with a default deny policy blocks every incoming port that does not have an explicit allow rule. If you enable the firewall before permitting port 22, new SSH connections will be dropped immediately. Running sudo ufw allow 22/tcp first keeps remote administration open as soon as the firewall activates."
+            "q": "Why must you run <code>sudo ufw allow 22/tcp</code> before running <code>sudo ufw enable</code>?",
+            "a": "Enabling UFW with a default deny policy blocks every incoming port that does not have an explicit allow rule. If you enable the firewall before permitting port 22, new SSH connections will be dropped immediately. Running <code>sudo ufw allow 22/tcp</code> first keeps remote administration open as soon as the firewall activates."
           },
           {
             "q": "Does Ubuntu Server enable automatic security updates out of the box?",
-            "a": "According to official Ubuntu Server documentation checked on Dec 10, 2026, unattended-upgrades enables automatic installation of security updates right after installation and runs once daily. Verify /etc/apt/apt.conf.d/20auto-upgrades shows \"1\" for both Update-Package-Lists and Unattended-Upgrade, and inspect /var/log/unattended-upgrades whenever you want to review applied security patches."
+            "a": "According to official Ubuntu Server documentation checked on Dec 10, 2026, <code>unattended-upgrades</code> enables automatic installation of security updates right after installation and runs once daily. Verify <code>/etc/apt/apt.conf.d/20auto-upgrades</code> shows <code>\"1\"</code> for both <code>Update-Package-Lists</code> and <code>Unattended-Upgrade</code>, and inspect <code>/var/log/unattended-upgrades</code> whenever you want to review applied security patches."
           }
         ],
         "id": [
           {
-            "q": "Mengapa file konfigurasi SSH sebaiknya ditaruh di /etc/ssh/sshd_config.d/ dan bukan mengedit file utama?",
-            "a": "Ubuntu memuat direktori /etc/ssh/sshd_config.d/*.conf di baris paling atas /etc/ssh/sshd_config. Karena OpenSSH menerapkan nilai pertama yang terbaca, berkas terpisah dengan awalan angka kecil seperti 01-hardening.conf mendahului 50-cloud-init.conf, tetapi tidak mengalahkan berkas yang dibaca lebih awal. Cara ini juga mencegah konflik konfigurasi setiap kali paket OpenSSH diperbarui otomatis oleh sistem Ubuntu."
+            "q": "Mengapa file konfigurasi SSH sebaiknya ditaruh di <code>/etc/ssh/sshd_config.d/</code> dan bukan mengedit file utama?",
+            "a": "Ubuntu memuat direktori <code>/etc/ssh/sshd_config.d/*.conf</code> di baris paling atas <code>/etc/ssh/sshd_config</code>. Karena OpenSSH menerapkan nilai pertama yang terbaca, berkas terpisah dengan awalan angka kecil seperti <code>01-hardening.conf</code> mendahului <code>50-cloud-init.conf</code>, tetapi tidak mengalahkan berkas yang dibaca lebih awal. Cara ini juga mencegah konflik konfigurasi setiap kali paket OpenSSH diperbarui otomatis oleh sistem Ubuntu."
           },
           {
             "q": "Apa yang harus dilakukan agar tidak terkunci keluar saat mematikan login password SSH?",
-            "a": "Selalu biarkan sesi SSH pertama tetap terbuka selama proses konfigurasi berlangsung. Setelah mengirim kunci publik Ed25519 dan menguji sintaks dengan sudo sshd -t, buka jendela terminal kedua untuk memastikan login memakai kunci berhasil masuk dan sudo berfungsi. Pastikan juga kamu sudah mengetahui lokasi konsol pemulihan web di panel penyedia VPS."
+            "a": "Selalu biarkan sesi SSH pertama tetap terbuka selama proses konfigurasi berlangsung. Setelah mengirim kunci publik Ed25519 dan menguji sintaks dengan <code>sudo sshd -t</code>, buka jendela terminal kedua untuk memastikan login memakai kunci berhasil masuk dan <code>sudo</code> berfungsi. Pastikan juga kamu sudah mengetahui lokasi konsol pemulihan web di panel penyedia VPS."
           },
           {
-            "q": "Mengapa perintah sudo ufw allow 22/tcp harus dijalankan sebelum sudo ufw enable?",
+            "q": "Mengapa perintah <code>sudo ufw allow 22/tcp</code> harus dijalankan sebelum <code>sudo ufw enable</code>?",
             "a": "Saat UFW diaktifkan dengan kebijakan bawaan menolak lalu lintas masuk, semua port yang belum diizinkan akan langsung diblokir. Jika port 22 belum dibuka sebelumnya, sesi SSH baru tidak akan bisa terhubung lagi ke server. Izinkan port SSH yang benar sebelum aktivasi dan periksa juga firewall penyedia."
           },
           {
             "q": "Apakah Ubuntu Server sudah mengaktifkan pembaruan keamanan otomatis secara bawaan?",
-            "a": "Menurut dokumentasi resmi Ubuntu Server per 10 Des 2026, paket unattended-upgrades mengaktifkan pemasangan otomatis pembaruan keamanan tepat setelah instalasi dan berjalan sekali sehari. Kamu cukup memeriksa berkas /etc/apt/apt.conf.d/20auto-upgrades untuk memastikan Update-Package-Lists dan Unattended-Upgrade bernilai \"1\", lalu mengecek catatan kerjanya secara berkala di direktori /var/log/unattended-upgrades."
+            "a": "Menurut dokumentasi resmi Ubuntu Server per 10 Des 2026, paket <code>unattended-upgrades</code> mengaktifkan pemasangan otomatis pembaruan keamanan tepat setelah instalasi dan berjalan sekali sehari. Kamu cukup memeriksa berkas <code>/etc/apt/apt.conf.d/20auto-upgrades</code> untuk memastikan <code>Update-Package-Lists</code> dan <code>Unattended-Upgrade</code> bernilai <code>\"1\"</code>, lalu mengecek catatan kerjanya secara berkala di direktori <code>/var/log/unattended-upgrades</code>."
           }
         ]
       }
@@ -154,6 +175,27 @@
     "page": {
       "metaBlk": true,
       "langScript": "v1",
+      "components": [
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm",
+        "sec"
+      ],
       "pagerEdLang": true,
       "cardSfx": true,
       "dateModified": "2026-12-14",
@@ -284,38 +326,38 @@
       "faq": {
         "en": [
           {
-            "q": "Why should you place SSH hardening rules in /etc/ssh/sshd_config.d/ instead of editing the main file?",
-            "a": "Ubuntu includes /etc/ssh/sshd_config.d/*.conf at the very top of /etc/ssh/sshd_config. Because OpenSSH applies the first matching directive it reads, a drop-in file like 01-hardening.conf precedes 50-cloud-init.conf, but cannot override directives read earlier. Keeping custom directives separate also makes local changes easier to maintain."
+            "q": "Why should you place SSH hardening rules in <code>/etc/ssh/sshd_config.d/</code> instead of editing the main file?",
+            "a": "Ubuntu includes <code>/etc/ssh/sshd_config.d/*.conf</code> at the very top of <code>/etc/ssh/sshd_config</code>. Because OpenSSH applies the first matching directive it reads, a drop-in file like <code>01-hardening.conf</code> precedes <code>50-cloud-init.conf</code>, but cannot override directives read earlier. Keeping custom directives separate also makes local changes easier to maintain."
           },
           {
             "q": "How do you avoid locking yourself out when disabling SSH password authentication?",
-            "a": "Keep your first working SSH session open throughout the entire change. After copying your Ed25519 public key and validating syntax with sudo sshd -t, open a second terminal to confirm key-based login and sudo access actually succeed. Always verify that your VPS provider web console works before closing the original session."
+            "a": "Keep your first working SSH session open throughout the entire change. After copying your Ed25519 public key and validating syntax with <code>sudo sshd -t</code>, open a second terminal to confirm key-based login and <code>sudo</code> access actually succeed. Always verify that your VPS provider web console works before closing the original session."
           },
           {
-            "q": "Why must you run sudo ufw allow 22/tcp before running sudo ufw enable?",
-            "a": "Enabling UFW with a default deny policy blocks every incoming port that does not have an explicit allow rule. If you enable the firewall before permitting port 22, new SSH connections will be dropped immediately. Running sudo ufw allow 22/tcp first keeps remote administration open as soon as the firewall activates."
+            "q": "Why must you run <code>sudo ufw allow 22/tcp</code> before running <code>sudo ufw enable</code>?",
+            "a": "Enabling UFW with a default deny policy blocks every incoming port that does not have an explicit allow rule. If you enable the firewall before permitting port 22, new SSH connections will be dropped immediately. Running <code>sudo ufw allow 22/tcp</code> first keeps remote administration open as soon as the firewall activates."
           },
           {
             "q": "Does Ubuntu Server enable automatic security updates out of the box?",
-            "a": "According to official Ubuntu Server documentation checked on Dec 10, 2026, unattended-upgrades enables automatic installation of security updates right after installation and runs once daily. Verify /etc/apt/apt.conf.d/20auto-upgrades shows \"1\" for both Update-Package-Lists and Unattended-Upgrade, and inspect /var/log/unattended-upgrades whenever you want to review applied security patches."
+            "a": "According to official Ubuntu Server documentation checked on Dec 10, 2026, <code>unattended-upgrades</code> enables automatic installation of security updates right after installation and runs once daily. Verify <code>/etc/apt/apt.conf.d/20auto-upgrades</code> shows <code>\"1\"</code> for both <code>Update-Package-Lists</code> and <code>Unattended-Upgrade</code>, and inspect <code>/var/log/unattended-upgrades</code> whenever you want to review applied security patches."
           }
         ],
         "id": [
           {
-            "q": "Mengapa file konfigurasi SSH sebaiknya ditaruh di /etc/ssh/sshd_config.d/ dan bukan mengedit file utama?",
-            "a": "Ubuntu memuat direktori /etc/ssh/sshd_config.d/*.conf di baris paling atas /etc/ssh/sshd_config. Karena OpenSSH menerapkan nilai pertama yang terbaca, berkas terpisah dengan awalan angka kecil seperti 01-hardening.conf mendahului 50-cloud-init.conf, tetapi tidak mengalahkan berkas yang dibaca lebih awal. Cara ini juga mencegah konflik konfigurasi setiap kali paket OpenSSH diperbarui otomatis oleh sistem Ubuntu."
+            "q": "Mengapa file konfigurasi SSH sebaiknya ditaruh di <code>/etc/ssh/sshd_config.d/</code> dan bukan mengedit file utama?",
+            "a": "Ubuntu memuat direktori <code>/etc/ssh/sshd_config.d/*.conf</code> di baris paling atas <code>/etc/ssh/sshd_config</code>. Karena OpenSSH menerapkan nilai pertama yang terbaca, berkas terpisah dengan awalan angka kecil seperti <code>01-hardening.conf</code> mendahului <code>50-cloud-init.conf</code>, tetapi tidak mengalahkan berkas yang dibaca lebih awal. Cara ini juga mencegah konflik konfigurasi setiap kali paket OpenSSH diperbarui otomatis oleh sistem Ubuntu."
           },
           {
             "q": "Apa yang harus dilakukan agar tidak terkunci keluar saat mematikan login password SSH?",
-            "a": "Selalu biarkan sesi SSH pertama tetap terbuka selama proses konfigurasi berlangsung. Setelah mengirim kunci publik Ed25519 dan menguji sintaks dengan sudo sshd -t, buka jendela terminal kedua untuk memastikan login memakai kunci berhasil masuk dan sudo berfungsi. Pastikan juga kamu sudah mengetahui lokasi konsol pemulihan web di panel penyedia VPS."
+            "a": "Selalu biarkan sesi SSH pertama tetap terbuka selama proses konfigurasi berlangsung. Setelah mengirim kunci publik Ed25519 dan menguji sintaks dengan <code>sudo sshd -t</code>, buka jendela terminal kedua untuk memastikan login memakai kunci berhasil masuk dan <code>sudo</code> berfungsi. Pastikan juga kamu sudah mengetahui lokasi konsol pemulihan web di panel penyedia VPS."
           },
           {
-            "q": "Mengapa perintah sudo ufw allow 22/tcp harus dijalankan sebelum sudo ufw enable?",
+            "q": "Mengapa perintah <code>sudo ufw allow 22/tcp</code> harus dijalankan sebelum <code>sudo ufw enable</code>?",
             "a": "Saat UFW diaktifkan dengan kebijakan bawaan menolak lalu lintas masuk, semua port yang belum diizinkan akan langsung diblokir. Jika port 22 belum dibuka sebelumnya, sesi SSH baru tidak akan bisa terhubung lagi ke server. Izinkan port SSH yang benar sebelum aktivasi dan periksa juga firewall penyedia."
           },
           {
             "q": "Apakah Ubuntu Server sudah mengaktifkan pembaruan keamanan otomatis secara bawaan?",
-            "a": "Menurut dokumentasi resmi Ubuntu Server per 10 Des 2026, paket unattended-upgrades mengaktifkan pemasangan otomatis pembaruan keamanan tepat setelah instalasi dan berjalan sekali sehari. Kamu cukup memeriksa berkas /etc/apt/apt.conf.d/20auto-upgrades untuk memastikan Update-Package-Lists dan Unattended-Upgrade bernilai \"1\", lalu mengecek catatan kerjanya secara berkala di direktori /var/log/unattended-upgrades."
+            "a": "Menurut dokumentasi resmi Ubuntu Server per 10 Des 2026, paket <code>unattended-upgrades</code> mengaktifkan pemasangan otomatis pembaruan keamanan tepat setelah instalasi dan berjalan sekali sehari. Kamu cukup memeriksa berkas <code>/etc/apt/apt.conf.d/20auto-upgrades</code> untuk memastikan <code>Update-Package-Lists</code> dan <code>Unattended-Upgrade</code> bernilai <code>\"1\"</code>, lalu mengecek catatan kerjanya secara berkala di direktori <code>/var/log/unattended-upgrades</code>."
           }
         ]
       }

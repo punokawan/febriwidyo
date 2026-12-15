@@ -1,5 +1,6 @@
 {
   "slug": "system-observability-and-ai-agent-evaluation",
+  "kind": "article",
   "date": "2026-12-14",
   "hero": "sd7-1",
   "heroFmt": "webp",
@@ -15,6 +16,26 @@
     "root": {
       "rootSerSfx": true,
       "langScript": "v1",
+      "components": [
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm"
+      ],
       "dateModified": "2026-12-14",
       "absHome": true,
       "pmKey": "sd7-pm",
@@ -150,6 +171,27 @@
     "page": {
       "sideEd": true,
       "langScript": "v1",
+      "components": [
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm",
+        "sec"
+      ],
       "pagerEdLang": true,
       "cardSfx": true,
       "dateModified": "2026-12-14",

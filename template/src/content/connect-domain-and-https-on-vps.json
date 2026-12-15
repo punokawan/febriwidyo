@@ -1,5 +1,6 @@
 {
   "slug": "connect-domain-and-https-on-vps",
+  "kind": "article",
   "date": "2026-12-08",
   "hero": "2026-12-08-a4-hero-a-v1",
   "ogImage": "2026-12-08-a4-hero-b-v1",
@@ -12,6 +13,26 @@
   "editions": {
     "root": {
       "langScript": "v1",
+      "components": [
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm"
+      ],
       "dateModified": "2026-12-08",
       "absHome": true,
       "pmKey": "a4-pm",
@@ -142,6 +163,27 @@
     },
     "page": {
       "langScript": "v1",
+      "components": [
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm",
+        "sec"
+      ],
       "dateModified": "2026-12-08",
       "absHome": true,
       "pmKey": "a4-pm",

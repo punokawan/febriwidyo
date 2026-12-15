@@ -1,5 +1,6 @@
 {
   "slug": "docker-for-beginners-run-apps-on-vps",
+  "kind": "article",
   "date": "2026-12-09",
   "hero": "2026-12-09-a8-hero-a-v2",
   "ogImage": "2026-12-09-a8-hero-a-v2",
@@ -11,6 +12,26 @@
   "editions": {
     "root": {
       "langScript": "v1",
+      "components": [
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm"
+      ],
       "dateModified": "2026-12-09",
       "absHome": true,
       "pmKey": "a8-pm",
@@ -100,43 +121,64 @@
         "en": [
           {
             "q": "Why are published Docker ports reachable from the internet even when UFW is enabled?",
-            "a": "Docker routes container traffic through the iptables nat table, diverting packets before they reach the INPUT and OUTPUT chains managed by UFW. Publishing 8080:8080 therefore exposes the container publicly. Bind published ports explicitly to 127.0.0.1:8080:8080 and route external HTTPS traffic only through your Caddy reverse proxy."
+            "a": "Docker routes container traffic through the <code>iptables</code> <code>nat</code> table, diverting packets before they reach the <code>INPUT</code> and <code>OUTPUT</code> chains managed by UFW. Publishing <code>8080:8080</code> therefore exposes the container publicly. Bind published ports explicitly to <code>127.0.0.1:8080:8080</code> and route external HTTPS traffic only through your Caddy reverse proxy."
           },
           {
-            "q": "Is it safe to add a regular user to the docker group to avoid typing sudo?",
-            "a": "Official Docker documentation warns that the docker group grants root-level privileges because anyone who controls the Docker daemon can mount the host / filesystem inside a container. On a single VPS, run commands with sudo docker, or consider Rootless mode when you need a daemon without full root rights."
+            "q": "Is it safe to add a regular user to the <code>docker</code> group to avoid typing <code>sudo</code>?",
+            "a": "Official Docker documentation warns that the <code>docker</code> group grants root-level privileges because anyone who controls the Docker daemon can mount the host <code>/</code> filesystem inside a container. On a single VPS, run commands with <code>sudo docker</code>, or consider Rootless mode when you need a daemon without full <code>root</code> rights."
           },
           {
-            "q": "Why should Docker Compose use secrets: instead of environment: variables for sensitive values?",
-            "a": "Environment variables are visible to every process inside a container and often leak into debug logs or docker inspect output. Docker Compose secrets: bind-mounts each secret file read-only at /run/secrets/<name> only for services explicitly granted access, which reduces accidental key exposure across your container stack."
+            "q": "Why should Docker Compose use <code>secrets:</code> instead of <code>environment:</code> variables for sensitive values?",
+            "a": "Environment variables are visible to every process inside a container and often leak into debug logs or <code>docker inspect</code> output. Docker Compose <code>secrets:</code> bind-mounts each secret file read-only at <code>/run/secrets/&lt;name&gt;</code> only for services explicitly granted access, which reduces accidental key exposure across your container stack."
           },
           {
-            "q": "When should I use Docker instead of running an app directly with systemd like in A2?",
-            "a": "Stick with systemd from A2 when you run a single simple app on Ubuntu's built-in runtime and want minimal overhead. Choose Docker and Compose when an app needs a pinned runtime version, bundles multiple companion services across local development and your VPS, or requires strict per-project dependency isolation."
+            "q": "When should I use Docker instead of running an app directly with <code>systemd</code> like in A2?",
+            "a": "Stick with <code>systemd</code> from A2 when you run a single simple app on Ubuntu's built-in runtime and want minimal overhead. Choose Docker and Compose when an app needs a pinned runtime version, bundles multiple companion services across local development and your VPS, or requires strict per-project dependency isolation."
           }
         ],
         "id": [
           {
             "q": "Mengapa port Docker yang dipublikasikan bisa diakses dari internet meski firewall UFW aktif?",
-            "a": "Docker mengatur lalu lintas container melalui tabel nat pada iptables sehingga paket dialihkan sebelum menyentuh rantai INPUT dan OUTPUT milik UFW. Akibatnya, publikasi port biasa seperti 8080:8080 membuka akses ke seluruh antarmuka jaringan. Ikat port secara eksplisit ke 127.0.0.1:8080:8080, lalu teruskan trafik publik hanya lewat reverse proxy Caddy."
+            "a": "Docker mengatur lalu lintas container melalui tabel <code>nat</code> pada <code>iptables</code> sehingga paket dialihkan sebelum menyentuh rantai <code>INPUT</code> dan <code>OUTPUT</code> milik UFW. Akibatnya, publikasi port biasa seperti <code>8080:8080</code> membuka akses ke seluruh antarmuka jaringan. Ikat port secara eksplisit ke <code>127.0.0.1:8080:8080</code>, lalu teruskan trafik publik hanya lewat reverse proxy Caddy."
           },
           {
-            "q": "Apakah aman menambahkan user biasa ke grup docker agar tidak perlu mengetik sudo?",
-            "a": "Dokumentasi resmi Docker memperingatkan bahwa keanggotaan grup docker memberi hak setara root karena siapa pun yang mengontrol daemon Docker bisa me-mount direktori / milik host ke dalam container. Pada VPS pribadi, jalankan perintah dengan sudo docker, atau pertimbangkan Rootless mode bila membutuhkan daemon tanpa hak root penuh."
+            "q": "Apakah aman menambahkan user biasa ke grup <code>docker</code> agar tidak perlu mengetik <code>sudo</code>?",
+            "a": "Dokumentasi resmi Docker memperingatkan bahwa keanggotaan grup <code>docker</code> memberi hak setara <code>root</code> karena siapa pun yang mengontrol daemon Docker bisa me-mount direktori <code>/</code> milik host ke dalam container. Pada VPS pribadi, jalankan perintah dengan <code>sudo docker</code>, atau pertimbangkan Rootless mode bila membutuhkan daemon tanpa hak <code>root</code> penuh."
           },
           {
-            "q": "Mengapa secret di Docker Compose sebaiknya memakai secrets: dan bukan variabel lingkungan environment:?",
-            "a": "Variabel lingkungan mudah terbaca oleh seluruh proses di dalam container dan sering ikut tercetak pada log error atau hasil docker inspect. Fitur secrets: pada Docker Compose memasang berkas rahasia secara baca-saja ke /run/secrets/<nama> hanya untuk layanan yang diberi izin, sehingga permukaan kebocoran kunci API jauh lebih kecil."
+            "q": "Mengapa secret di Docker Compose sebaiknya memakai <code>secrets:</code> dan bukan variabel lingkungan <code>environment:</code>?",
+            "a": "Variabel lingkungan mudah terbaca oleh seluruh proses di dalam container dan sering ikut tercetak pada log error atau hasil <code>docker inspect</code>. Fitur <code>secrets:</code> pada Docker Compose memasang berkas rahasia secara baca-saja ke <code>/run/secrets/&lt;nama&gt;</code> hanya untuk layanan yang diberi izin, sehingga permukaan kebocoran kunci API jauh lebih kecil."
           },
           {
-            "q": "Kapan saya perlu memakai Docker dibandingkan menjalankan aplikasi langsung dengan systemd seperti di A2?",
-            "a": "Pilih systemd dari A2 bila kamu hanya menjalankan satu aplikasi sederhana dengan runtime bawaan Ubuntu agar server tetap ringan dan mudah dipantau. Gunakan Docker dan Compose saat aplikasi butuh versi runtime khusus, memiliki beberapa layanan pendamping yang harus seragam antara laptop dan VPS, atau perlu isolasi ketergantungan per proyek."
+            "q": "Kapan saya perlu memakai Docker dibandingkan menjalankan aplikasi langsung dengan <code>systemd</code> seperti di A2?",
+            "a": "Pilih <code>systemd</code> dari A2 bila kamu hanya menjalankan satu aplikasi sederhana dengan runtime bawaan Ubuntu agar server tetap ringan dan mudah dipantau. Gunakan Docker dan Compose saat aplikasi butuh versi runtime khusus, memiliki beberapa layanan pendamping yang harus seragam antara laptop dan VPS, atau perlu isolasi ketergantungan per proyek."
           }
         ]
       }
     },
     "page": {
       "langScript": "v1",
+      "components": [
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm",
+        "sec"
+      ],
       "pagerEdLang": true,
       "cardSfx": true,
       "dateModified": "2026-12-09",
@@ -267,37 +309,37 @@
         "en": [
           {
             "q": "Why are published Docker ports reachable from the internet even when UFW is enabled?",
-            "a": "Docker routes container traffic through the iptables nat table, diverting packets before they reach the INPUT and OUTPUT chains managed by UFW. Publishing 8080:8080 therefore exposes the container publicly. Bind published ports explicitly to 127.0.0.1:8080:8080 and route external HTTPS traffic only through your Caddy reverse proxy."
+            "a": "Docker routes container traffic through the <code>iptables</code> <code>nat</code> table, diverting packets before they reach the <code>INPUT</code> and <code>OUTPUT</code> chains managed by UFW. Publishing <code>8080:8080</code> therefore exposes the container publicly. Bind published ports explicitly to <code>127.0.0.1:8080:8080</code> and route external HTTPS traffic only through your Caddy reverse proxy."
           },
           {
-            "q": "Is it safe to add a regular user to the docker group to avoid typing sudo?",
-            "a": "Official Docker documentation warns that the docker group grants root-level privileges because anyone who controls the Docker daemon can mount the host / filesystem inside a container. On a single VPS, run commands with sudo docker, or consider Rootless mode when you need a daemon without full root rights."
+            "q": "Is it safe to add a regular user to the <code>docker</code> group to avoid typing <code>sudo</code>?",
+            "a": "Official Docker documentation warns that the <code>docker</code> group grants root-level privileges because anyone who controls the Docker daemon can mount the host <code>/</code> filesystem inside a container. On a single VPS, run commands with <code>sudo docker</code>, or consider Rootless mode when you need a daemon without full <code>root</code> rights."
           },
           {
-            "q": "Why should Docker Compose use secrets: instead of environment: variables for sensitive values?",
-            "a": "Environment variables are visible to every process inside a container and often leak into debug logs or docker inspect output. Docker Compose secrets: bind-mounts each secret file read-only at /run/secrets/<name> only for services explicitly granted access, which reduces accidental key exposure across your container stack."
+            "q": "Why should Docker Compose use <code>secrets:</code> instead of <code>environment:</code> variables for sensitive values?",
+            "a": "Environment variables are visible to every process inside a container and often leak into debug logs or <code>docker inspect</code> output. Docker Compose <code>secrets:</code> bind-mounts each secret file read-only at <code>/run/secrets/&lt;name&gt;</code> only for services explicitly granted access, which reduces accidental key exposure across your container stack."
           },
           {
-            "q": "When should I use Docker instead of running an app directly with systemd like in A2?",
-            "a": "Stick with systemd from A2 when you run a single simple app on Ubuntu's built-in runtime and want minimal overhead. Choose Docker and Compose when an app needs a pinned runtime version, bundles multiple companion services across local development and your VPS, or requires strict per-project dependency isolation."
+            "q": "When should I use Docker instead of running an app directly with <code>systemd</code> like in A2?",
+            "a": "Stick with <code>systemd</code> from A2 when you run a single simple app on Ubuntu's built-in runtime and want minimal overhead. Choose Docker and Compose when an app needs a pinned runtime version, bundles multiple companion services across local development and your VPS, or requires strict per-project dependency isolation."
           }
         ],
         "id": [
           {
             "q": "Mengapa port Docker yang dipublikasikan bisa diakses dari internet meski firewall UFW aktif?",
-            "a": "Docker mengatur lalu lintas container melalui tabel nat pada iptables sehingga paket dialihkan sebelum menyentuh rantai INPUT dan OUTPUT milik UFW. Akibatnya, publikasi port biasa seperti 8080:8080 membuka akses ke seluruh antarmuka jaringan. Ikat port secara eksplisit ke 127.0.0.1:8080:8080, lalu teruskan trafik publik hanya lewat reverse proxy Caddy."
+            "a": "Docker mengatur lalu lintas container melalui tabel <code>nat</code> pada <code>iptables</code> sehingga paket dialihkan sebelum menyentuh rantai <code>INPUT</code> dan <code>OUTPUT</code> milik UFW. Akibatnya, publikasi port biasa seperti <code>8080:8080</code> membuka akses ke seluruh antarmuka jaringan. Ikat port secara eksplisit ke <code>127.0.0.1:8080:8080</code>, lalu teruskan trafik publik hanya lewat reverse proxy Caddy."
           },
           {
-            "q": "Apakah aman menambahkan user biasa ke grup docker agar tidak perlu mengetik sudo?",
-            "a": "Dokumentasi resmi Docker memperingatkan bahwa keanggotaan grup docker memberi hak setara root karena siapa pun yang mengontrol daemon Docker bisa me-mount direktori / milik host ke dalam container. Pada VPS pribadi, jalankan perintah dengan sudo docker, atau pertimbangkan Rootless mode bila membutuhkan daemon tanpa hak root penuh."
+            "q": "Apakah aman menambahkan user biasa ke grup <code>docker</code> agar tidak perlu mengetik <code>sudo</code>?",
+            "a": "Dokumentasi resmi Docker memperingatkan bahwa keanggotaan grup <code>docker</code> memberi hak setara <code>root</code> karena siapa pun yang mengontrol daemon Docker bisa me-mount direktori <code>/</code> milik host ke dalam container. Pada VPS pribadi, jalankan perintah dengan <code>sudo docker</code>, atau pertimbangkan Rootless mode bila membutuhkan daemon tanpa hak <code>root</code> penuh."
           },
           {
-            "q": "Mengapa secret di Docker Compose sebaiknya memakai secrets: dan bukan variabel lingkungan environment:?",
-            "a": "Variabel lingkungan mudah terbaca oleh seluruh proses di dalam container dan sering ikut tercetak pada log error atau hasil docker inspect. Fitur secrets: pada Docker Compose memasang berkas rahasia secara baca-saja ke /run/secrets/<nama> hanya untuk layanan yang diberi izin, sehingga permukaan kebocoran kunci API jauh lebih kecil."
+            "q": "Mengapa secret di Docker Compose sebaiknya memakai <code>secrets:</code> dan bukan variabel lingkungan <code>environment:</code>?",
+            "a": "Variabel lingkungan mudah terbaca oleh seluruh proses di dalam container dan sering ikut tercetak pada log error atau hasil <code>docker inspect</code>. Fitur <code>secrets:</code> pada Docker Compose memasang berkas rahasia secara baca-saja ke <code>/run/secrets/&lt;nama&gt;</code> hanya untuk layanan yang diberi izin, sehingga permukaan kebocoran kunci API jauh lebih kecil."
           },
           {
-            "q": "Kapan saya perlu memakai Docker dibandingkan menjalankan aplikasi langsung dengan systemd seperti di A2?",
-            "a": "Pilih systemd dari A2 bila kamu hanya menjalankan satu aplikasi sederhana dengan runtime bawaan Ubuntu agar server tetap ringan dan mudah dipantau. Gunakan Docker dan Compose saat aplikasi butuh versi runtime khusus, memiliki beberapa layanan pendamping yang harus seragam antara laptop dan VPS, atau perlu isolasi ketergantungan per proyek."
+            "q": "Kapan saya perlu memakai Docker dibandingkan menjalankan aplikasi langsung dengan <code>systemd</code> seperti di A2?",
+            "a": "Pilih <code>systemd</code> dari A2 bila kamu hanya menjalankan satu aplikasi sederhana dengan runtime bawaan Ubuntu agar server tetap ringan dan mudah dipantau. Gunakan Docker dan Compose saat aplikasi butuh versi runtime khusus, memiliki beberapa layanan pendamping yang harus seragam antara laptop dan VPS, atau perlu isolasi ketergantungan per proyek."
           }
         ]
       }

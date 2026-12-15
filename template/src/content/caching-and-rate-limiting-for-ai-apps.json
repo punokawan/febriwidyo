@@ -1,5 +1,6 @@
 {
   "slug": "caching-and-rate-limiting-for-ai-apps",
+  "kind": "article",
   "date": "2026-12-14",
   "hero": "2026-12-09-sd4-hero-a-v1",
   "ogImage": "2026-12-09-sd4-hero-a-v1",
@@ -12,6 +13,26 @@
     "root": {
       "rootSerSfx": true,
       "langScript": "v1",
+      "components": [
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm"
+      ],
       "dateModified": "2026-12-14",
       "absHome": true,
       "pmKey": "sd4-pm",
@@ -108,7 +129,7 @@
         "en": [
           {
             "q": "What is the difference between HTTP caching, gateway caching, and prompt caching for AI apps?",
-            "a": "HTTP caching stores full HTTP responses in browsers or shared proxies using Cache-Control headers. Gateway caching, such as Cloudflare AI Gateway, caches model responses for exact-match requests hashed with SHA-256. Prompt caching runs inside the AI model provider to reuse long static prompt prefixes, cutting input token costs and latency even when each user question produces a unique answer."
+            "a": "HTTP caching stores full HTTP responses in browsers or shared proxies using <code>Cache-Control</code> headers. Gateway caching, such as Cloudflare AI Gateway, caches model responses for exact-match requests hashed with SHA-256. Prompt caching runs inside the AI model provider to reuse long static prompt prefixes, cutting input token costs and latency even when each user question produces a unique answer."
           },
           {
             "q": "What are the minimum token thresholds for prompt caching on Anthropic, Gemini, and OpenAI as of Dec 9, 2026?",
@@ -116,7 +137,7 @@
           },
           {
             "q": "Why must user-specific responses never be stored in a shared cache?",
-            "a": "Under RFC 9111 and MDN HTTP caching rules, a shared cache may serve a stored response to another user who hits a matching request. Cookies alone do not mark a response as private for shared caches. Personalized or sensitive responses must explicitly send Cache-Control: private or no-store so private account data never leaks across users."
+            "a": "Under RFC 9111 and MDN HTTP caching rules, a shared cache may serve a stored response to another user who hits a matching request. Cookies alone do not mark a response as private for shared caches. Personalized or sensitive responses must explicitly send <code>Cache-Control: private</code> or <code>no-store</code> so private account data never leaks across users."
           },
           {
             "q": "When should you pick a sliding window over a fixed window for rate limiting?",
@@ -126,7 +147,7 @@
         "id": [
           {
             "q": "Apa bedanya HTTP caching, gateway caching, dan prompt caching untuk aplikasi AI?",
-            "a": "HTTP caching menyimpan respons HTTP penuh di browser atau proxy menggunakan header Cache-Control. Gateway caching seperti Cloudflare AI Gateway menyimpan jawaban model untuk permintaan yang persis sama berdasarkan hash SHA-256. Prompt caching bekerja di sisi penyedia model AI untuk memakai ulang prefiks prompt statis yang panjang agar biaya input dan latensi turun tanpa menyamakan seluruh jawaban."
+            "a": "HTTP caching menyimpan respons HTTP penuh di browser atau proxy menggunakan header <code>Cache-Control</code>. Gateway caching seperti Cloudflare AI Gateway menyimpan jawaban model untuk permintaan yang persis sama berdasarkan hash SHA-256. Prompt caching bekerja di sisi penyedia model AI untuk memakai ulang prefiks prompt statis yang panjang agar biaya input dan latensi turun tanpa menyamakan seluruh jawaban."
           },
           {
             "q": "Berapa ambang token minimum prompt caching di Anthropic, Gemini, dan OpenAI per 9 Des 2026?",
@@ -134,7 +155,7 @@
           },
           {
             "q": "Mengapa respons berisi data pengguna tidak boleh masuk ke shared cache?",
-            "a": "Menurut RFC 9111 dan dokumentasi MDN, cache bersama dapat menyajikan respons tersimpan kepada pengguna lain yang mengirim permintaan serupa. Kehadiran cookie saja tidak otomatis menjadikan respons bersifat privat di cache bersama. Oleh karena itu, respons personal atau rahasia wajib memakai header Cache-Control: private atau no-store agar data pelanggan tidak pernah bocor lintas akun."
+            "a": "Menurut RFC 9111 dan dokumentasi MDN, cache bersama dapat menyajikan respons tersimpan kepada pengguna lain yang mengirim permintaan serupa. Kehadiran cookie saja tidak otomatis menjadikan respons bersifat privat di cache bersama. Oleh karena itu, respons personal atau rahasia wajib memakai header <code>Cache-Control: private</code> atau <code>no-store</code> agar data pelanggan tidak pernah bocor lintas akun."
           },
           {
             "q": "Kapan sebaiknya memakai sliding window dibanding fixed window pada rate limiting?",
@@ -146,6 +167,27 @@
     "page": {
       "sideEd": true,
       "langScript": "v1",
+      "components": [
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm",
+        "sec"
+      ],
       "pagerEdLang": true,
       "cardSfx": true,
       "dateModified": "2026-12-14",
@@ -273,7 +315,7 @@
         "en": [
           {
             "q": "What is the difference between HTTP caching, gateway caching, and prompt caching for AI apps?",
-            "a": "HTTP caching stores full HTTP responses in browsers or shared proxies using Cache-Control headers. Gateway caching, such as Cloudflare AI Gateway, caches model responses for exact-match requests hashed with SHA-256. Prompt caching runs inside the AI model provider to reuse long static prompt prefixes, cutting input token costs and latency even when each user question produces a unique answer."
+            "a": "HTTP caching stores full HTTP responses in browsers or shared proxies using <code>Cache-Control</code> headers. Gateway caching, such as Cloudflare AI Gateway, caches model responses for exact-match requests hashed with SHA-256. Prompt caching runs inside the AI model provider to reuse long static prompt prefixes, cutting input token costs and latency even when each user question produces a unique answer."
           },
           {
             "q": "What are the minimum token thresholds for prompt caching on Anthropic, Gemini, and OpenAI as of Dec 9, 2026?",
@@ -281,7 +323,7 @@
           },
           {
             "q": "Why must user-specific responses never be stored in a shared cache?",
-            "a": "Under RFC 9111 and MDN HTTP caching rules, a shared cache may serve a stored response to another user who hits a matching request. Cookies alone do not mark a response as private for shared caches. Personalized or sensitive responses must explicitly send Cache-Control: private or no-store so private account data never leaks across users."
+            "a": "Under RFC 9111 and MDN HTTP caching rules, a shared cache may serve a stored response to another user who hits a matching request. Cookies alone do not mark a response as private for shared caches. Personalized or sensitive responses must explicitly send <code>Cache-Control: private</code> or <code>no-store</code> so private account data never leaks across users."
           },
           {
             "q": "When should you pick a sliding window over a fixed window for rate limiting?",
@@ -291,7 +333,7 @@
         "id": [
           {
             "q": "Apa bedanya HTTP caching, gateway caching, dan prompt caching untuk aplikasi AI?",
-            "a": "HTTP caching menyimpan respons HTTP penuh di browser atau proxy menggunakan header Cache-Control. Gateway caching seperti Cloudflare AI Gateway menyimpan jawaban model untuk permintaan yang persis sama berdasarkan hash SHA-256. Prompt caching bekerja di sisi penyedia model AI untuk memakai ulang prefiks prompt statis yang panjang agar biaya input dan latensi turun tanpa menyamakan seluruh jawaban."
+            "a": "HTTP caching menyimpan respons HTTP penuh di browser atau proxy menggunakan header <code>Cache-Control</code>. Gateway caching seperti Cloudflare AI Gateway menyimpan jawaban model untuk permintaan yang persis sama berdasarkan hash SHA-256. Prompt caching bekerja di sisi penyedia model AI untuk memakai ulang prefiks prompt statis yang panjang agar biaya input dan latensi turun tanpa menyamakan seluruh jawaban."
           },
           {
             "q": "Berapa ambang token minimum prompt caching di Anthropic, Gemini, dan OpenAI per 9 Des 2026?",
@@ -299,7 +341,7 @@
           },
           {
             "q": "Mengapa respons berisi data pengguna tidak boleh masuk ke shared cache?",
-            "a": "Menurut RFC 9111 dan dokumentasi MDN, cache bersama dapat menyajikan respons tersimpan kepada pengguna lain yang mengirim permintaan serupa. Kehadiran cookie saja tidak otomatis menjadikan respons bersifat privat di cache bersama. Oleh karena itu, respons personal atau rahasia wajib memakai header Cache-Control: private atau no-store agar data pelanggan tidak pernah bocor lintas akun."
+            "a": "Menurut RFC 9111 dan dokumentasi MDN, cache bersama dapat menyajikan respons tersimpan kepada pengguna lain yang mengirim permintaan serupa. Kehadiran cookie saja tidak otomatis menjadikan respons bersifat privat di cache bersama. Oleh karena itu, respons personal atau rahasia wajib memakai header <code>Cache-Control: private</code> atau <code>no-store</code> agar data pelanggan tidak pernah bocor lintas akun."
           },
           {
             "q": "Kapan sebaiknya memakai sliding window dibanding fixed window pada rate limiting?",

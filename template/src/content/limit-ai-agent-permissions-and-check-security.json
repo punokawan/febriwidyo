@@ -1,5 +1,6 @@
 {
   "slug": "limit-ai-agent-permissions-and-check-security",
+  "kind": "article",
   "date": "2026-12-09",
   "hero": "2026-12-09-a9-hero-a-v2",
   "ogImage": "2026-12-09-a9-hero-a-v2",
@@ -11,6 +12,26 @@
   "editions": {
     "root": {
       "langScript": "v1",
+      "components": [
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm"
+      ],
       "dateModified": "2026-12-09",
       "absHome": true,
       "pmKey": "a9-pm",
@@ -116,11 +137,11 @@
           },
           {
             "q": "How can I reduce indirect prompt injection risks from content my agent reads?",
-            "a": "Anthropic and OWASP guidance recommends separating instructions from untrusted data: pass text from files, webpages, or APIs only inside JSON-encoded tool_result blocks, never put your own application instructions inside tool_result, keep tools at least privilege, and pause any high-impact action until the owner explicitly approves it."
+            "a": "Anthropic and OWASP guidance recommends separating instructions from untrusted data: pass text from files, webpages, or APIs only inside JSON-encoded <code>tool_result</code> blocks, never put your own application instructions inside <code>tool_result</code>, keep tools at least privilege, and pause any high-impact action until the owner explicitly approves it."
           },
           {
             "q": "What should I check before connecting an AI agent to an MCP server?",
-            "a": "Under the 2026-07-28 MCP specification, treat tool descriptions and annotations as untrusted input unless they come from a trusted server. Require explicit user consent before invoking tools, enforce OAuth 2.1 without token passthrough on HTTP servers, and isolate local stdio servers with restricted filesystem, credential, and network access."
+            "a": "Under the <code>2026-07-28</code> MCP specification, treat tool descriptions and annotations as untrusted input unless they come from a trusted server. Require explicit user consent before invoking tools, enforce OAuth 2.1 without token passthrough on HTTP servers, and isolate local <code>stdio</code> servers with restricted filesystem, credential, and network access."
           }
         ],
         "id": [
@@ -134,17 +155,38 @@
           },
           {
             "q": "Bagaimana cara mengurangi risiko indirect prompt injection dari konten yang dibaca agent?",
-            "a": "Dokumentasi Anthropic dan OWASP menyarankan pemisahan jelas antara perintah dan data eksternal: masukkan teks dari berkas, web, atau API hanya ke dalam blok tool_result berformat JSON ter-escape, jangan taruh instruksi aplikasi di dalam tool_result, batasi tool ke hak minimum, dan tahan aksi berisiko tinggi sampai pemilik menyetujuinya."
+            "a": "Dokumentasi Anthropic dan OWASP menyarankan pemisahan jelas antara perintah dan data eksternal: masukkan teks dari berkas, web, atau API hanya ke dalam blok <code>tool_result</code> berformat JSON ter-escape, jangan taruh instruksi aplikasi di dalam <code>tool_result</code>, batasi tool ke hak minimum, dan tahan aksi berisiko tinggi sampai pemilik menyetujuinya."
           },
           {
             "q": "Apa yang harus diperiksa sebelum menyambungkan agent AI ke server MCP?",
-            "a": "Menurut spesifikasi MCP 2026-07-28, anggap deskripsi dan anotasi tool sebagai input tidak tepercaya kecuali berasal dari server tepercaya. Pastikan host meminta persetujuan pengguna sebelum memanggil tool, server HTTP memakai OAuth 2.1 tanpa token passthrough, dan server lokal stdio berjalan terisolasi dengan akses berkas, kredensial, serta jaringan keluar terbatas."
+            "a": "Menurut spesifikasi MCP <code>2026-07-28</code>, anggap deskripsi dan anotasi tool sebagai input tidak tepercaya kecuali berasal dari server tepercaya. Pastikan host meminta persetujuan pengguna sebelum memanggil tool, server HTTP memakai OAuth 2.1 tanpa token passthrough, dan server lokal <code>stdio</code> berjalan terisolasi dengan akses berkas, kredensial, serta jaringan keluar terbatas."
           }
         ]
       }
     },
     "page": {
       "langScript": "v1",
+      "components": [
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm",
+        "sec"
+      ],
       "pagerEdLang": true,
       "cardSfx": true,
       "dateModified": "2026-12-09",
@@ -291,11 +333,11 @@
           },
           {
             "q": "How can I reduce indirect prompt injection risks from content my agent reads?",
-            "a": "Anthropic and OWASP guidance recommends separating instructions from untrusted data: pass text from files, webpages, or APIs only inside JSON-encoded tool_result blocks, never put your own application instructions inside tool_result, keep tools at least privilege, and pause any high-impact action until the owner explicitly approves it."
+            "a": "Anthropic and OWASP guidance recommends separating instructions from untrusted data: pass text from files, webpages, or APIs only inside JSON-encoded <code>tool_result</code> blocks, never put your own application instructions inside <code>tool_result</code>, keep tools at least privilege, and pause any high-impact action until the owner explicitly approves it."
           },
           {
             "q": "What should I check before connecting an AI agent to an MCP server?",
-            "a": "Under the 2026-07-28 MCP specification, treat tool descriptions and annotations as untrusted input unless they come from a trusted server. Require explicit user consent before invoking tools, enforce OAuth 2.1 without token passthrough on HTTP servers, and isolate local stdio servers with restricted filesystem, credential, and network access."
+            "a": "Under the <code>2026-07-28</code> MCP specification, treat tool descriptions and annotations as untrusted input unless they come from a trusted server. Require explicit user consent before invoking tools, enforce OAuth 2.1 without token passthrough on HTTP servers, and isolate local <code>stdio</code> servers with restricted filesystem, credential, and network access."
           }
         ],
         "id": [
@@ -309,11 +351,11 @@
           },
           {
             "q": "Bagaimana cara mengurangi risiko indirect prompt injection dari konten yang dibaca agent?",
-            "a": "Dokumentasi Anthropic dan OWASP menyarankan pemisahan jelas antara perintah dan data eksternal: masukkan teks dari berkas, web, atau API hanya ke dalam blok tool_result berformat JSON ter-escape, jangan taruh instruksi aplikasi di dalam tool_result, batasi tool ke hak minimum, dan tahan aksi berisiko tinggi sampai pemilik menyetujuinya."
+            "a": "Dokumentasi Anthropic dan OWASP menyarankan pemisahan jelas antara perintah dan data eksternal: masukkan teks dari berkas, web, atau API hanya ke dalam blok <code>tool_result</code> berformat JSON ter-escape, jangan taruh instruksi aplikasi di dalam <code>tool_result</code>, batasi tool ke hak minimum, dan tahan aksi berisiko tinggi sampai pemilik menyetujuinya."
           },
           {
             "q": "Apa yang harus diperiksa sebelum menyambungkan agent AI ke server MCP?",
-            "a": "Menurut spesifikasi MCP 2026-07-28, anggap deskripsi dan anotasi tool sebagai input tidak tepercaya kecuali berasal dari server tepercaya. Pastikan host meminta persetujuan pengguna sebelum memanggil tool, server HTTP memakai OAuth 2.1 tanpa token passthrough, dan server lokal stdio berjalan terisolasi dengan akses berkas, kredensial, serta jaringan keluar terbatas."
+            "a": "Menurut spesifikasi MCP <code>2026-07-28</code>, anggap deskripsi dan anotasi tool sebagai input tidak tepercaya kecuali berasal dari server tepercaya. Pastikan host meminta persetujuan pengguna sebelum memanggil tool, server HTTP memakai OAuth 2.1 tanpa token passthrough, dan server lokal <code>stdio</code> berjalan terisolasi dengan akses berkas, kredensial, serta jaringan keluar terbatas."
           }
         ]
       }

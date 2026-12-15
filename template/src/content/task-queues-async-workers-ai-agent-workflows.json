@@ -1,5 +1,6 @@
 {
   "slug": "task-queues-async-workers-ai-agent-workflows",
+  "kind": "article",
   "date": "2026-12-14",
   "hero": "2026-12-09-sd5-hero-a-v1",
   "ogImage": "2026-12-09-sd5-hero-a-v1",
@@ -12,6 +13,26 @@
     "root": {
       "rootSerSfx": true,
       "langScript": "v1",
+      "components": [
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm"
+      ],
       "dateModified": "2026-12-14",
       "absHome": true,
       "pmKey": "sd5-pm",
@@ -118,37 +139,37 @@
         "en": [
           {
             "q": "When should an AI task move from synchronous HTTP to an async queue and worker?",
-            "a": "Move a task to a queue whenever it can run longer than a few seconds, chains multiple model or tool calls, or risks failing if the user closes their tab. The HTTP endpoint stores the job, returns 202 Accepted with a job_id, and lets background workers run the slow work safely."
+            "a": "Move a task to a queue whenever it can run longer than a few seconds, chains multiple model or tool calls, or risks failing if the user closes their tab. The HTTP endpoint stores the job, returns <code>202 Accepted</code> with a <code>job_id</code>, and lets background workers run the slow work safely."
           },
           {
-            "q": "Is PostgreSQL FOR UPDATE SKIP LOCKED enough for an initial AI worker queue?",
-            "a": "Yes, for small to medium workloads on a single VPS, a PostgreSQL queue table using FOR UPDATE SKIP LOCKED avoids operating an extra broker. PostgreSQL 19.0 documentation specifically notes that SKIP LOCKED suits multiple consumers pulling from a queue-like table without lock contention when paired with ORDER BY and LIMIT."
+            "q": "Is PostgreSQL <code>FOR UPDATE SKIP LOCKED</code> enough for an initial AI worker queue?",
+            "a": "Yes, for small to medium workloads on a single VPS, a PostgreSQL queue table using <code>FOR UPDATE SKIP LOCKED</code> avoids operating an extra broker. PostgreSQL 19.0 documentation specifically notes that <code>SKIP LOCKED</code> suits multiple consumers pulling from a queue-like table without lock contention when paired with <code>ORDER BY</code> and <code>LIMIT</code>."
           },
           {
             "q": "When does Redis Streams make more sense than a PostgreSQL queue table?",
-            "a": "Switch to Redis Streams when message throughput is high, multiple independent consumer groups need to read the same event stream, or frequent queue polling starts competing with primary relational queries. Redis Streams provides XADD, XGROUP CREATE, XREADGROUP, XACK, XPENDING, and XAUTOCLAIM to recover stalled consumer work."
+            "a": "Switch to Redis Streams when message throughput is high, multiple independent consumer groups need to read the same event stream, or frequent queue polling starts competing with primary relational queries. Redis Streams provides <code>XADD</code>, <code>XGROUP CREATE</code>, <code>XREADGROUP</code>, <code>XACK</code>, <code>XPENDING</code>, and <code>XAUTOCLAIM</code> to recover stalled consumer work."
           },
           {
             "q": "Why is SSE often better than rapid polling for long AI agent progress updates?",
-            "a": "Server-Sent Events pushes unidirectional updates from server to browser over standard HTTP using Content-Type: text/event-stream. By attaching event id: fields and resuming via Last-Event-ID after reconnects, clients stream live agent steps cleanly without flooding your API with repeated polling requests every second."
+            "a": "Server-Sent Events pushes unidirectional updates from server to browser over standard HTTP using <code>Content-Type: text/event-stream</code>. By attaching event <code>id:</code> fields and resuming via <code>Last-Event-ID</code> after reconnects, clients stream live agent steps cleanly without flooding your API with repeated polling requests every second."
           }
         ],
         "id": [
           {
             "q": "Kapan tugas AI sebaiknya dipindah dari HTTP sinkron ke antrean dan worker asinkron?",
-            "a": "Pindahkan tugas ke antrean begitu prosesnya berpotensi melewati beberapa detik, menjalankan beberapa panggilan model atau tool beruntun, atau rawan terputus saat pengguna menutup tab. Endpoint HTTP cukup menyimpan pekerjaan, mengembalikan 202 Accepted beserta job_id, lalu menyerahkan eksekusi berat kepada worker latar belakang agar koneksi web tidak macet."
+            "a": "Pindahkan tugas ke antrean begitu prosesnya berpotensi melewati beberapa detik, menjalankan beberapa panggilan model atau tool beruntun, atau rawan terputus saat pengguna menutup tab. Endpoint HTTP cukup menyimpan pekerjaan, mengembalikan <code>202 Accepted</code> beserta <code>job_id</code>, lalu menyerahkan eksekusi berat kepada worker latar belakang agar koneksi web tidak macet."
           },
           {
-            "q": "Apakah PostgreSQL FOR UPDATE SKIP LOCKED cukup untuk antrean worker AI awal?",
-            "a": "Ya, untuk skala awal hingga menengah pada satu VPS, tabel antrean PostgreSQL dengan FOR UPDATE SKIP LOCKED sangat praktis karena tidak menambah layanan baru. Dokumentasi PostgreSQL 19.0 mencatat secara khusus bahwa SKIP LOCKED cocok mencegah bentrokan kunci saat banyak consumer mengambil baris dari tabel bergaya antrean dengan ORDER BY dan LIMIT."
+            "q": "Apakah PostgreSQL <code>FOR UPDATE SKIP LOCKED</code> cukup untuk antrean worker AI awal?",
+            "a": "Ya, untuk skala awal hingga menengah pada satu VPS, tabel antrean PostgreSQL dengan <code>FOR UPDATE SKIP LOCKED</code> sangat praktis karena tidak menambah layanan baru. Dokumentasi PostgreSQL 19.0 mencatat secara khusus bahwa <code>SKIP LOCKED</code> cocok mencegah bentrokan kunci saat banyak consumer mengambil baris dari tabel bergaya antrean dengan <code>ORDER BY</code> dan <code>LIMIT</code>."
           },
           {
             "q": "Kapan lebih masuk akal beralih ke Redis Streams dibanding tabel antrean PostgreSQL?",
-            "a": "Pertimbangkan Redis Streams ketika laju pesan sangat tinggi, banyak consumer group berbeda perlu membaca aliran event yang sama, atau Anda tidak ingin polling antrean membebani database transaksional utama. Redis Streams menyediakan XADD, XGROUP CREATE, XREADGROUP, XACK, XPENDING, dan XAUTOCLAIM untuk mengklaim ulang pesan yang macet."
+            "a": "Pertimbangkan Redis Streams ketika laju pesan sangat tinggi, banyak consumer group berbeda perlu membaca aliran event yang sama, atau Anda tidak ingin polling antrean membebani database transaksional utama. Redis Streams menyediakan <code>XADD</code>, <code>XGROUP CREATE</code>, <code>XREADGROUP</code>, <code>XACK</code>, <code>XPENDING</code>, dan <code>XAUTOCLAIM</code> untuk mengklaim ulang pesan yang macet."
           },
           {
             "q": "Mengapa progres tugas agent AI panjang sering dikirim memakai SSE dibanding polling terus-menerus?",
-            "a": "Server-Sent Events mengirim aliran pembaruan satu arah dari server ke browser melalui Content-Type: text/event-stream memakai koneksi HTTP standar. Dengan field id: dan header Last-Event-ID saat tersambung ulang, klien dapat melanjutkan log progres agent tanpa mengirim permintaan polling berulang setiap detik yang memboroskan beban API."
+            "a": "Server-Sent Events mengirim aliran pembaruan satu arah dari server ke browser melalui <code>Content-Type: text/event-stream</code> memakai koneksi HTTP standar. Dengan field <code>id:</code> dan header <code>Last-Event-ID</code> saat tersambung ulang, klien dapat melanjutkan log progres agent tanpa mengirim permintaan polling berulang setiap detik yang memboroskan beban API."
           }
         ]
       }
@@ -156,6 +177,27 @@
     "page": {
       "sideEd": true,
       "langScript": "v1",
+      "components": [
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm",
+        "sec"
+      ],
       "pagerEdLang": true,
       "cardSfx": true,
       "dateModified": "2026-12-14",
@@ -289,37 +331,37 @@
         "en": [
           {
             "q": "When should an AI task move from synchronous HTTP to an async queue and worker?",
-            "a": "Move a task to a queue whenever it can run longer than a few seconds, chains multiple model or tool calls, or risks failing if the user closes their tab. The HTTP endpoint stores the job, returns 202 Accepted with a job_id, and lets background workers run the slow work safely."
+            "a": "Move a task to a queue whenever it can run longer than a few seconds, chains multiple model or tool calls, or risks failing if the user closes their tab. The HTTP endpoint stores the job, returns <code>202 Accepted</code> with a <code>job_id</code>, and lets background workers run the slow work safely."
           },
           {
-            "q": "Is PostgreSQL FOR UPDATE SKIP LOCKED enough for an initial AI worker queue?",
-            "a": "Yes, for small to medium workloads on a single VPS, a PostgreSQL queue table using FOR UPDATE SKIP LOCKED avoids operating an extra broker. PostgreSQL 19.0 documentation specifically notes that SKIP LOCKED suits multiple consumers pulling from a queue-like table without lock contention when paired with ORDER BY and LIMIT."
+            "q": "Is PostgreSQL <code>FOR UPDATE SKIP LOCKED</code> enough for an initial AI worker queue?",
+            "a": "Yes, for small to medium workloads on a single VPS, a PostgreSQL queue table using <code>FOR UPDATE SKIP LOCKED</code> avoids operating an extra broker. PostgreSQL 19.0 documentation specifically notes that <code>SKIP LOCKED</code> suits multiple consumers pulling from a queue-like table without lock contention when paired with <code>ORDER BY</code> and <code>LIMIT</code>."
           },
           {
             "q": "When does Redis Streams make more sense than a PostgreSQL queue table?",
-            "a": "Switch to Redis Streams when message throughput is high, multiple independent consumer groups need to read the same event stream, or frequent queue polling starts competing with primary relational queries. Redis Streams provides XADD, XGROUP CREATE, XREADGROUP, XACK, XPENDING, and XAUTOCLAIM to recover stalled consumer work."
+            "a": "Switch to Redis Streams when message throughput is high, multiple independent consumer groups need to read the same event stream, or frequent queue polling starts competing with primary relational queries. Redis Streams provides <code>XADD</code>, <code>XGROUP CREATE</code>, <code>XREADGROUP</code>, <code>XACK</code>, <code>XPENDING</code>, and <code>XAUTOCLAIM</code> to recover stalled consumer work."
           },
           {
             "q": "Why is SSE often better than rapid polling for long AI agent progress updates?",
-            "a": "Server-Sent Events pushes unidirectional updates from server to browser over standard HTTP using Content-Type: text/event-stream. By attaching event id: fields and resuming via Last-Event-ID after reconnects, clients stream live agent steps cleanly without flooding your API with repeated polling requests every second."
+            "a": "Server-Sent Events pushes unidirectional updates from server to browser over standard HTTP using <code>Content-Type: text/event-stream</code>. By attaching event <code>id:</code> fields and resuming via <code>Last-Event-ID</code> after reconnects, clients stream live agent steps cleanly without flooding your API with repeated polling requests every second."
           }
         ],
         "id": [
           {
             "q": "Kapan tugas AI sebaiknya dipindah dari HTTP sinkron ke antrean dan worker asinkron?",
-            "a": "Pindahkan tugas ke antrean begitu prosesnya berpotensi melewati beberapa detik, menjalankan beberapa panggilan model atau tool beruntun, atau rawan terputus saat pengguna menutup tab. Endpoint HTTP cukup menyimpan pekerjaan, mengembalikan 202 Accepted beserta job_id, lalu menyerahkan eksekusi berat kepada worker latar belakang agar koneksi web tidak macet."
+            "a": "Pindahkan tugas ke antrean begitu prosesnya berpotensi melewati beberapa detik, menjalankan beberapa panggilan model atau tool beruntun, atau rawan terputus saat pengguna menutup tab. Endpoint HTTP cukup menyimpan pekerjaan, mengembalikan <code>202 Accepted</code> beserta <code>job_id</code>, lalu menyerahkan eksekusi berat kepada worker latar belakang agar koneksi web tidak macet."
           },
           {
-            "q": "Apakah PostgreSQL FOR UPDATE SKIP LOCKED cukup untuk antrean worker AI awal?",
-            "a": "Ya, untuk skala awal hingga menengah pada satu VPS, tabel antrean PostgreSQL dengan FOR UPDATE SKIP LOCKED sangat praktis karena tidak menambah layanan baru. Dokumentasi PostgreSQL 19.0 mencatat secara khusus bahwa SKIP LOCKED cocok mencegah bentrokan kunci saat banyak consumer mengambil baris dari tabel bergaya antrean dengan ORDER BY dan LIMIT."
+            "q": "Apakah PostgreSQL <code>FOR UPDATE SKIP LOCKED</code> cukup untuk antrean worker AI awal?",
+            "a": "Ya, untuk skala awal hingga menengah pada satu VPS, tabel antrean PostgreSQL dengan <code>FOR UPDATE SKIP LOCKED</code> sangat praktis karena tidak menambah layanan baru. Dokumentasi PostgreSQL 19.0 mencatat secara khusus bahwa <code>SKIP LOCKED</code> cocok mencegah bentrokan kunci saat banyak consumer mengambil baris dari tabel bergaya antrean dengan <code>ORDER BY</code> dan <code>LIMIT</code>."
           },
           {
             "q": "Kapan lebih masuk akal beralih ke Redis Streams dibanding tabel antrean PostgreSQL?",
-            "a": "Pertimbangkan Redis Streams ketika laju pesan sangat tinggi, banyak consumer group berbeda perlu membaca aliran event yang sama, atau Anda tidak ingin polling antrean membebani database transaksional utama. Redis Streams menyediakan XADD, XGROUP CREATE, XREADGROUP, XACK, XPENDING, dan XAUTOCLAIM untuk mengklaim ulang pesan yang macet."
+            "a": "Pertimbangkan Redis Streams ketika laju pesan sangat tinggi, banyak consumer group berbeda perlu membaca aliran event yang sama, atau Anda tidak ingin polling antrean membebani database transaksional utama. Redis Streams menyediakan <code>XADD</code>, <code>XGROUP CREATE</code>, <code>XREADGROUP</code>, <code>XACK</code>, <code>XPENDING</code>, dan <code>XAUTOCLAIM</code> untuk mengklaim ulang pesan yang macet."
           },
           {
             "q": "Mengapa progres tugas agent AI panjang sering dikirim memakai SSE dibanding polling terus-menerus?",
-            "a": "Server-Sent Events mengirim aliran pembaruan satu arah dari server ke browser melalui Content-Type: text/event-stream memakai koneksi HTTP standar. Dengan field id: dan header Last-Event-ID saat tersambung ulang, klien dapat melanjutkan log progres agent tanpa mengirim permintaan polling berulang setiap detik yang memboroskan beban API."
+            "a": "Server-Sent Events mengirim aliran pembaruan satu arah dari server ke browser melalui <code>Content-Type: text/event-stream</code> memakai koneksi HTTP standar. Dengan field <code>id:</code> dan header <code>Last-Event-ID</code> saat tersambung ulang, klien dapat melanjutkan log progres agent tanpa mengirim permintaan polling berulang setiap detik yang memboroskan beban API."
           }
         ]
       }

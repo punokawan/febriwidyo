@@ -1,5 +1,6 @@
 {
   "slug": "secure-your-first-vps",
+  "kind": "article",
   "date": "2026-12-06",
   "hero": "2026-12-07-vps-hero-a-v1",
   "ogImage": "2026-12-07-vps-hero-b-v1",
@@ -15,6 +16,26 @@
   "editions": {
     "root": {
       "langScript": "v1",
+      "components": [
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm"
+      ],
       "dateModified": "2026-12-09",
       "pmKey": "a1-pm",
       "styles": [
@@ -149,10 +170,32 @@
             "a": "Port database, panel administrasi, dan API gateway internal sebaiknya tidak dibuka ke publik tanpa kebutuhan yang jelas. Contohnya PostgreSQL, MySQL, Redis, serta endpoint pengelolaan gateway AI. Batasi layanan ke localhost atau jaringan privat, lalu gunakan SSH tunnel bila perlu. Port web publik tetap membutuhkan autentikasi dan pengamanan yang sesuai."
           }
         ]
-      }
+      },
+      "faqIndent": 12
     },
     "page": {
       "langScript": "v1",
+      "components": [
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm",
+        "sec"
+      ],
       "fromLocGap": true,
       "dateModified": "2026-12-09",
       "pmKey": "a1-pm",
@@ -327,7 +370,8 @@
             "a": "Port database, panel administrasi, dan API gateway internal sebaiknya tidak dibuka ke publik tanpa kebutuhan yang jelas. Contohnya PostgreSQL, MySQL, Redis, serta endpoint pengelolaan gateway AI. Batasi layanan ke localhost atau jaringan privat, lalu gunakan SSH tunnel bila perlu. Port web publik tetap membutuhkan autentikasi dan pengamanan yang sesuai."
           }
         ]
-      }
+      },
+      "faqIndent": 12
     }
   }
 }

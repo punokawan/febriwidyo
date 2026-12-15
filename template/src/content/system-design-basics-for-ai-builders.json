@@ -1,5 +1,6 @@
 {
   "slug": "system-design-basics-for-ai-builders",
+  "kind": "article",
   "date": "2026-12-14",
   "hero": "2026-12-09-sd1-hero-a-v2",
   "ogImage": "2026-12-09-sd1-hero-a-v2",
@@ -13,6 +14,26 @@
       "rootSerSfx": true,
       "sideSep": "\n",
       "langScript": "v1",
+      "components": [
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm"
+      ],
       "dateModified": "2026-12-14",
       "absHome": true,
       "pmKey": "sd1-pm",
@@ -146,6 +167,27 @@
       "metaBlk": true,
       "sideSep": "\n",
       "langScript": "v1",
+      "components": [
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm",
+        "sec"
+      ],
       "pagerEdLang": true,
       "cardSfx": true,
       "dateModified": "2026-12-14",
