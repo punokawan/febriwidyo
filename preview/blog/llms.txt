@@ -18,7 +18,7 @@ RSS: https://punokawan.github.io/febriwidyo/blog/feed.xml
 
 ## Serial A: Dari VPS aman ke agent AI (Bahasa Indonesia)
 
-- [Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi](https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/id/): Amankan VPS pertama sebelum dipakai untuk produksi: SSH key, firewall, pembaruan otomatis, perlindungan secret, dan backup teruji untuk aplikasi, API, atau web.
+- [Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi](https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/id/): Amankan VPS pertama sebelum dipakai untuk produksi: SSH key, firewall, pembaruan otomatis, perlindungan secret, dan backup teruji untuk aplikasi, API, bot, atau AI agent.
 - [Deploy Aplikasi Pertamamu di VPS dengan systemd](https://punokawan.github.io/febriwidyo/blog/deploy-app-on-vps-with-systemd/id/): Panduan deploy aplikasi web pertamamu di VPS Ubuntu 24.04 memakai systemd: akun non-sudo, hardening dasar, log journalctl, update versi, dan rollback sederhana.
 - [Simpan Secret dan Kunci API dengan Aman di VPS](https://punokawan.github.io/febriwidyo/blog/store-secrets-and-api-keys-safely-vps/id/): Cara aman simpan kunci API di VPS Ubuntu 24.04: bandingkan EnvironmentFile 600 vs systemd credentials terenkripsi, hindari bocor di Git, rotasi, dan limit.
 - [Hubungkan Domain dan Aktifkan HTTPS di VPS](https://punokawan.github.io/febriwidyo/blog/connect-domain-and-https-on-vps/id/): Hubungkan domain ke VPS Ubuntu 24.04 dan aktifkan HTTPS otomatis lewat Caddy reverse proxy: atur DNS A/AAAA, buka UFW 80/443, redirect 308, dan cek TLS.

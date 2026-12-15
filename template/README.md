@@ -102,9 +102,23 @@ Perbedaan antar halaman live (label kategori, bentuk JSON-LD, varian skrip bahas
 
 JSON-LD ai-recap-2026 masih ditulis tangan (`ld.raw`); hanya daftar FAQ-nya yang diambil dari data `faq`. JSON-LD halaman serial (CollectionPage) disimpan sebagai teks di `head.ld`.
 
-## Dilewati (bukan artikel atau serial)
+## Halaman situs (indeks, glosarium, start-here, feed, llms.txt)
 
-Indeks blog, glosarium, start-here, feed.xml, series-covers, tab Posts dan Serial. Halaman `preview/blog/` belum dikonversi.
+Dibangun oleh `src/templates/site.js` dan `src/templates/index.js`; datanya di `src/site.json` dan `src/site/*.json`. Tidak ada HTML utuh yang ditulis tangan.
+
+| Halaman | Data | Diturunkan otomatis |
+|---|---|---|
+| `blog/`, `blog/id/`, `blog/en/` (indeks, tab Posts dan Serial) | `src/site/index-live.json` | judul, deskripsi, menit baca, tanggal, label "Serial X · n/N" (dari artikel dan `series.json`), hitungan tab, chip kategori, hasil "x artikel", teks "x bagian, y terbit", lebar bar, JSON-LD ItemList |
+| `preview/blog/` (indeks pratinjau) | `src/site/index-preview.json` | label serial, judul dan deskripsi (bila sama dengan data artikel), teks "x bagian, y terbit, z draf pratinjau, w usulan", lebar bar, hitungan tab, chip, kicker "x terbit, y draf, z usulan" dari status kartu |
+| glosarium (live dan pratinjau) | `src/site/glosarium-*.json` | halaman pengalihan Serial A |
+| start-here | `src/site/start-here.json` | (isi ditulis di data) |
+| feed.xml dan llms.txt | `src/site.json` + data artikel | daftar item dari data artikel live |
+
+Menambah artikel live ke indeks: tambahkan satu kartu di `index-live.json` (slug, kategori, tag, teks pencarian, gambar, tingkat, ringkasan hasil baca); judul, tanggal, label serial dan semua hitungan ikut dari data. Kartu pratinjau (Draf atau Usulan) ditulis sebagai HTML kartu di `index-preview.json`; token \u0005 (label serial), \u0006T dan \u0006D (judul, deskripsi) diganti otomatis. Berkas ekstraksi sekali pakai: `tools/extract-index.js`, `tools/extract-index-pv.js`, `tools/extract-glosarium*.js`, `tools/extract-starthere.js`.
+
+Data serial E, G, H, I, K ada di `src/preview/series.json` (`total`, `codes`, `articles` masih kosong); label "Serial G · 2/4" di halaman serialnya diturunkan dari `total` lewat `sTag: {"s":"G","n":2}` (tambahkan `"t":1` bila judul serial ikut di atribut title).
+
+Di luar template: berkas aset (series-covers, proposal-img, gambar artikel) dan `blog-v3.css`, karena bukan halaman HTML.
 
 ## Mode pratinjau (preview/blog)
 
@@ -159,7 +173,7 @@ dengan slug yang sama, menyisipkan komponen `preview` (banner Draf, noindex, foo
 - Kolom yang bisa diturunkan dari data artikel dan serial (judul ID/EN, kode serial, tanggal terbit, tautan pratinjau dan live,
   judul kartu roadmap, tautan kartu, label status) tidak perlu ditulis. Bila kolom ditulis di JSON, nilai itu menang
   (override), dipakai untuk teks yang memang sengaja berbeda dari data.
-- Label serial ("Serial F · 3/14") diturunkan dari data serial: huruf, urutan artikel, dan kolom `total` (jumlah bagian RENCANA, bukan jumlah artikel yang sudah ada; bawaan = jumlah artikel). Baris tabel B tanpa artikel (kunci `g1`, `e1`, `resep-uc1`, dst.) dan serial yang belum ada di data (E, G, H, I, K) tetap memakai label yang ditulis tangan. Serial M dan "Tanpa serial" memakai override.
+- Label serial ("Serial F · 3/14") diturunkan dari data serial: huruf, urutan artikel, dan kolom `total` (jumlah bagian RENCANA, bukan jumlah artikel yang sudah ada; bawaan = jumlah artikel). Baris tabel B tanpa artikel (kunci `g1`, `e1`, `resep-uc1`, dst.) tetap memakai label yang ditulis tangan. Serial M dan "Tanpa serial" memakai override.
 - Tanggal tabel C ditulis sebagai override (tanggal yang tampil di halaman), karena tanggal di data artikel berbeda.
 - Teks editorial (ringkasan, fakta, skor, level, jadwal, deskripsi kelompok) ditulis di JSON.
 - Merapikan override: `node tools/build.js --preview --fit-review` atau `--fit-roadmap` (membuang nilai yang sama dengan turunan dan mencetak yang berbeda).

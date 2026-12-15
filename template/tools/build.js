@@ -6,6 +6,7 @@ const { renderPage } = require('../src/templates/page');
 const { renderStub } = require('../src/templates/stub');
 const { renderRoadmap } = require('../src/templates/roadmap');
 const { renderReview } = require('../src/templates/review');
+const site = require('../src/templates/site');
 const PV = process.argv.includes('--preview');
 const SRC = path.join(__dirname, '..', 'src'), OUT = path.join(__dirname, '..', 'out');
 const rd = (...p) => fs.readFileSync(path.join(SRC, ...p), 'utf8');
@@ -60,4 +61,13 @@ for (const p of todo) {
   if (p.kind === 'stub') { for (const l of ['id', 'en']) { write('preview/blog/' + p.slug + '/' + l + '/index.html', renderStub(p, l)); n++; } continue; }
   for (const [ed, sub] of [['root', ''], ['id', 'id/'], ['en', 'en/']]) { if (ed === 'root' && p.skipRoot) continue; write((PV ? 'preview/' : '') + 'blog/' + p.slug + '/' + sub + 'index.html', renderPage(p, ed, global)); n++; }
 }
+const SITE = JSON.parse(rd('site.json'));
+write((PV ? 'preview/' : '') + 'blog/feed.xml', site.renderFeed(PV ? SITE.feed.preview : SITE.feed.live, articles)); n++;
+for (const [ed, sub] of [['root', ''], ['id', 'id/'], ['en', 'en/']]) { write((PV ? 'preview/' : '') + 'blog/series-secure-vps-to-ai-agents/glosarium/' + sub + 'index.html', site.renderGlossaryMoved(ed)); n++; }
+const SH = JSON.parse(rd('site', 'start-here.json'));
+for (const l of ['id', 'en']) { write((PV ? 'preview/' : '') + 'blog/start-here/' + l + '/index.html', site.renderStartHere(SH[(PV ? 'preview-' : 'live-') + l], l, PV, articles)); n++; }
+if (PV) { const IXD = JSON.parse(rd('site', 'index-preview.json')); for (const [k, sub] of [['root', ''], ['id', 'id/'], ['en', 'en/']]) { write('preview/blog/' + sub + 'index.html', require('../src/templates/index').renderPv(IXD, k, { articles, seriesList })); n++; } }
+if (!PV) { const IXD = JSON.parse(rd('site', 'index-live.json')); for (const [k, sub] of [['root', ''], ['id', 'id/'], ['en', 'en/']]) { write('blog/' + sub + 'index.html', require('../src/templates/index').render(IXD, k, { articles, seriesOf, seriesList })); n++; } }
+{ const GL = JSON.parse(rd('site', 'glosarium-live.json')); const GP = PV ? JSON.parse(rd('site', 'glosarium-preview.json')) : null; for (const l of ['id', 'en']) { write((PV ? 'preview/' : '') + 'blog/glosarium/' + l + '/index.html', site.renderGlossary(GL, l, PV, GP).html); n++; } }
+if (PV) { write('preview/blog/llms.txt', site.renderLlms(SITE.llms, articles)); n++; }
 console.log('selesai: ' + n + ' halaman' + (PV ? ' (preview)' : ' (' + Object.values(pages).filter((p) => p.kind === 'article').length + ' artikel, ' + Object.values(pages).filter((p) => p.kind === 'series').length + ' serial)'));

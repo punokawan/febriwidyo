@@ -1,0 +1,654 @@
+{
+ "live-id": {
+  "title": "Mulai dari sini: AI dan praktik builder",
+  "desc": "Pilih bacaan AI dan praktik builder sesuai pengalamanmu. Mulai dari dasar, lanjut ke pengelolaan VPS, lalu pelajari bot dan agent AI dengan langkah yang jelas.",
+  "og": "blog/run-your-first-ai-bot-safely-on-vps/2026-12-08-a7-hero-b-v1.png",
+  "ogAlt": "A robot waving from a server under a glass arch, with a chat bubble and a padlocked shield.",
+  "stylesA": [
+   "@sh-df90d4.html",
+   "@sh-97c811.html",
+   "@sh-7da27c.html",
+   "@sh-d2005c.html",
+   "@sh-504eb3.html",
+   "@sh-62a384.html"
+  ],
+  "stylesB": [
+   "@sh-0b3079.html",
+   "@sh-07be2d.html"
+  ],
+  "nav": [
+   "Dampak",
+   "Pengalaman",
+   "Karya",
+   "Blog",
+   "Kontak"
+  ],
+  "crumb": [
+   "Beranda",
+   "Mulai dari sini"
+  ],
+  "kicker": "// Mulai dari sini",
+  "h1": "Mulai dari sini: AI dan praktik builder",
+  "sub": "Pilih tingkat yang sesuai dengan pengalamanmu. Gunakan panduan ini untuk menentukan bacaan berikutnya.",
+  "levels": [
+   {
+    "id": "sh-beg",
+    "h": "Pemula",
+    "desc": "Untuk kamu yang baru mulai memakai AI, tanpa perlu coding.",
+    "why": "Artikel di jalur ini sedang disiapkan dan akan terbit bertahap.",
+    "items": [
+     {
+      "t": "Belajar AI dari Nol: Kenali 6 Level Penggunaannya",
+      "badge": "Segera hadir",
+      "draft": true
+     },
+     {
+      "t": "Asisten AI Pertama: Pilih Gratis atau Berbayar?",
+      "badge": "Segera hadir",
+      "draft": true
+     },
+     {
+      "t": "Hemat Token: Rapikan Konteks Sebelum Kirim Prompt",
+      "badge": "Segera hadir",
+      "draft": true
+     }
+    ]
+   },
+   {
+    "id": "sh-mid",
+    "h": "Menengah",
+    "desc": "Untuk kamu yang siap menyiapkan VPS sendiri: keamanan, aplikasi, secret, HTTPS, backup, sampai bot AI pertama.",
+    "why": "Tiap artikel memakai hasil artikel sebelumnya: A2 memakai akun sudo A1, A3 dan A4 memakai app.service A2, A5 dan A6 mencadangkan serta memantau layanan A2 sampai A5, dan A7 membangun bot di atas fondasi A1 sampai A6.",
+    "items": [
+     {
+      "t": "Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi",
+      "badge": "Terbit",
+      "slug": "secure-your-first-vps"
+     },
+     {
+      "t": "Deploy Aplikasi Pertamamu di VPS dengan systemd",
+      "badge": "Terbit",
+      "slug": "deploy-app-on-vps-with-systemd"
+     },
+     {
+      "t": "Simpan Secret dan Kunci API dengan Aman di VPS",
+      "badge": "Terbit",
+      "slug": "store-secrets-and-api-keys-safely-vps"
+     },
+     {
+      "t": "Hubungkan Domain dan Aktifkan HTTPS di VPS",
+      "badge": "Terbit",
+      "slug": "connect-domain-and-https-on-vps"
+     },
+     {
+      "t": "Backup Aplikasi VPS dan Uji Pemulihannya",
+      "badge": "Terbit",
+      "slug": "backup-vps-app-and-test-restore"
+     },
+     {
+      "t": "Pantau Aplikasi VPS dan Kelola Pembaruan Keamanan",
+      "badge": "Terbit",
+      "slug": "monitor-vps-apps-and-security-updates"
+     },
+     {
+      "t": "Jalankan Bot AI Pertamamu di VPS dengan Aman",
+      "badge": "Terbit",
+      "slug": "run-your-first-ai-bot-safely-on-vps"
+     },
+     {
+      "t": "Batasi Wewenang dan Periksa Keamanan Agent AI",
+      "badge": "Terbit",
+      "slug": "limit-ai-agent-permissions-and-check-security"
+     }
+    ]
+   },
+   {
+    "id": "sh-adv",
+    "h": "Lanjut",
+    "desc": "Untuk kamu yang sudah menjalankan aplikasi atau agent AI dan ingin merancang sistem yang tahan beban dan gagal.",
+    "why": "Kedelapan artikel di jalur ini sudah terbit. Baca berurutan, tiap artikel membangun di atas yang sebelumnya.",
+    "items": [
+     {
+      "t": "Peta Dasar System Design untuk Pemula AI dan Builder",
+      "badge": "Terbit",
+      "slug": "system-design-basics-for-ai-builders"
+     },
+     {
+      "t": "Desain API, Kontrak Data, dan Idempotency untuk Agent AI",
+      "badge": "Terbit",
+      "slug": "api-design-data-contracts-idempotency-ai-agents"
+     },
+     {
+      "t": "Pilih Penyimpanan Data: SQLite, Postgres, dan Memori Agent",
+      "badge": "Terbit",
+      "slug": "choosing-data-storage-sqlite-postgres-agent-memory"
+     },
+     {
+      "t": "Caching dan Rate Limiting untuk Aplikasi dan Agent AI",
+      "badge": "Terbit",
+      "slug": "caching-and-rate-limiting-for-ai-apps"
+     },
+     {
+      "t": "Antrean Tugas dan Worker Asinkron untuk Agent AI",
+      "badge": "Terbit",
+      "slug": "task-queues-async-workers-ai-agent-workflows"
+     },
+     {
+      "t": "Desain Tahan Gagal: Timeout, Retry, dan Fallback AI",
+      "badge": "Terbit",
+      "slug": "resilient-system-design-timeouts-retries-ai-fallbacks"
+     },
+     {
+      "t": "Observability dan Evaluasi untuk Agent AI",
+      "badge": "Terbit",
+      "slug": "system-observability-and-ai-agent-evaluation"
+     },
+     {
+      "t": "Skala dan Isolasi Multi-Tenant",
+      "badge": "Terbit",
+      "slug": "scaling-from-one-vps-to-multi-service-multi-tenant"
+     }
+    ]
+   }
+  ]
+ },
+ "live-en": {
+  "title": "Start here: AI and practical building",
+  "desc": "Choose AI and builder guides for your experience level. Start with the basics, move on to VPS management, then learn about AI bots and agents step by step.",
+  "og": "blog/run-your-first-ai-bot-safely-on-vps/2026-12-08-a7-hero-b-v1.png",
+  "ogAlt": "A robot waving from a server under a glass arch, with a chat bubble and a padlocked shield.",
+  "stylesA": [
+   "@sh-df90d4.html",
+   "@sh-97c811.html",
+   "@sh-7da27c.html",
+   "@sh-d2005c.html",
+   "@sh-504eb3.html",
+   "@sh-62a384.html"
+  ],
+  "stylesB": [
+   "@sh-0b3079.html",
+   "@sh-07be2d.html"
+  ],
+  "nav": [
+   "Impact",
+   "Experience",
+   "Work",
+   "Blog",
+   "Contact"
+  ],
+  "crumb": [
+   "Home",
+   "Start here"
+  ],
+  "kicker": "// Start here",
+  "h1": "Start here: AI and practical building",
+  "sub": "Choose the level that matches your experience. Use this guide to decide what to read next.",
+  "levels": [
+   {
+    "id": "sh-beg",
+    "h": "Beginner",
+    "desc": "For readers just starting with AI, no coding needed.",
+    "why": "The guides on this path are being prepared and will be published step by step.",
+    "items": [
+     {
+      "t": "AI for Beginners: 6 Levels of Using AI",
+      "badge": "Coming soon",
+      "draft": true
+     },
+     {
+      "t": "Your First AI Assistant: Free or Paid?",
+      "badge": "Coming soon",
+      "draft": true
+     },
+     {
+      "t": "Save Tokens: Trim Your Context Before Sending",
+      "badge": "Coming soon",
+      "draft": true
+     }
+    ]
+   },
+   {
+    "id": "sh-mid",
+    "h": "Intermediate",
+    "desc": "For readers ready to set up their own VPS: security, apps, secrets, HTTPS, backups, up to a first AI bot.",
+    "why": "Each article reuses the prior step's setup: A2 uses the A1 sudo account, A3 and A4 build on A2's app.service, A5 and A6 back up and monitor A2 through A5 services, and A7 runs a bot on the A1 through A6 foundation.",
+    "items": [
+     {
+      "t": "Secure Your First VPS Before Using It for Production",
+      "badge": "Published",
+      "slug": "secure-your-first-vps"
+     },
+     {
+      "t": "Deploy Your First App on a VPS with systemd",
+      "badge": "Published",
+      "slug": "deploy-app-on-vps-with-systemd"
+     },
+     {
+      "t": "Store Secrets and API Keys Safely on a VPS",
+      "badge": "Published",
+      "slug": "store-secrets-and-api-keys-safely-vps"
+     },
+     {
+      "t": "Connect Your Domain and Enable HTTPS on a VPS",
+      "badge": "Published",
+      "slug": "connect-domain-and-https-on-vps"
+     },
+     {
+      "t": "Back Up Your VPS App and Test the Restore",
+      "badge": "Published",
+      "slug": "backup-vps-app-and-test-restore"
+     },
+     {
+      "t": "Monitor VPS Apps and Manage Security Updates",
+      "badge": "Published",
+      "slug": "monitor-vps-apps-and-security-updates"
+     },
+     {
+      "t": "Run Your First AI Bot Safely on a VPS",
+      "badge": "Published",
+      "slug": "run-your-first-ai-bot-safely-on-vps"
+     },
+     {
+      "t": "Limit AI Agent Permissions and Check Its Security",
+      "badge": "Published",
+      "slug": "limit-ai-agent-permissions-and-check-security"
+     }
+    ]
+   },
+   {
+    "id": "sh-adv",
+    "h": "Advanced",
+    "desc": "For readers who already run an AI app or agent and want a system that holds up under load and failure.",
+    "why": "All eight guides on this path are published. Read them in order, each builds on the one before.",
+    "items": [
+     {
+      "t": "System Design Basics for AI Beginners and Builders",
+      "badge": "Published",
+      "slug": "system-design-basics-for-ai-builders"
+     },
+     {
+      "t": "API Design, Data Contracts, and Idempotency Around AI Agents",
+      "badge": "Published",
+      "slug": "api-design-data-contracts-idempotency-ai-agents"
+     },
+     {
+      "t": "Choosing Data Storage: SQLite, Postgres, and Agent Memory",
+      "badge": "Published",
+      "slug": "choosing-data-storage-sqlite-postgres-agent-memory"
+     },
+     {
+      "t": "Caching and Rate Limiting for AI Apps and Agents",
+      "badge": "Published",
+      "slug": "caching-and-rate-limiting-for-ai-apps"
+     },
+     {
+      "t": "Task Queues and Async Workers for AI Agent Workflows",
+      "badge": "Published",
+      "slug": "task-queues-async-workers-ai-agent-workflows"
+     },
+     {
+      "t": "Resilient AI Design: Timeouts, Retries, and Fallbacks",
+      "badge": "Published",
+      "slug": "resilient-system-design-timeouts-retries-ai-fallbacks"
+     },
+     {
+      "t": "Observability and Evaluation for AI Agents",
+      "badge": "Published",
+      "slug": "system-observability-and-ai-agent-evaluation"
+     },
+     {
+      "t": "Scaling and Multi-Tenant Isolation",
+      "badge": "Published",
+      "slug": "scaling-from-one-vps-to-multi-service-multi-tenant"
+     }
+    ]
+   }
+  ]
+ },
+ "preview-id": {
+  "title": "Mulai dari sini: AI dan praktik builder",
+  "desc": "Pilih bacaan AI dan praktik builder sesuai pengalamanmu. Mulai dari dasar, lanjut ke pengelolaan VPS, lalu pelajari bot dan agent AI dengan langkah yang jelas.",
+  "og": "blog/run-your-first-ai-bot-safely-on-vps/2026-12-08-a7-hero-b-v1.png",
+  "ogAlt": "A robot waving from a server under a glass arch, with a chat bubble and a padlocked shield.",
+  "stylesA": [
+   "@sh-df90d4.html",
+   "@sh-d4dbce.html",
+   "@sh-3a9bf4.html",
+   "@sh-d2005c.html",
+   "@sh-504eb3.html",
+   "@sh-62a384.html"
+  ],
+  "stylesB": [
+   "@sh-0b3079.html",
+   "@sh-07be2d.html"
+  ],
+  "nav": [
+   "Dampak",
+   "Pengalaman",
+   "Karya",
+   "Blog",
+   "Kontak"
+  ],
+  "crumb": [
+   "Beranda",
+   "Mulai dari sini"
+  ],
+  "kicker": "// Mulai dari sini",
+  "h1": "Mulai dari sini: AI dan praktik builder",
+  "sub": "Pilih tingkat yang sesuai dengan pengalamanmu. Gunakan panduan ini untuk menentukan bacaan berikutnya.",
+  "levels": [
+   {
+    "id": "sh-beg",
+    "h": "Pemula",
+    "desc": "Untuk kamu yang baru mulai memakai AI, tanpa perlu coding.",
+    "why": "Urutan mengikuti alur di C1 dan C2: mulai dari peta 6 level tanpa coding (C1), pilih asisten pertama (C2), susun prompt dan pangkas konteks (C3, T8), jaga fakta serta privasi (C4), lalu naik ke otomatisasi (C6) dan prototipe aplikasi (C9).",
+    "items": [
+     {
+      "t": "Belajar AI dari Nol: Kenali 6 Level Penggunaannya",
+      "badge": "Draf, belum terbit",
+      "draft": true
+     },
+     {
+      "t": "Asisten AI Pertama: Pilih Gratis atau Berbayar?",
+      "badge": "Draf, belum terbit",
+      "draft": true
+     },
+     {
+      "t": "Prompt AI: Konteks, Tugas, Kriteria, dan Contoh",
+      "badge": "Usulan",
+      "draft": true
+     },
+     {
+      "t": "Hemat Token: Rapikan Konteks Sebelum Kirim Prompt",
+      "badge": "Draf, belum terbit",
+      "draft": true
+     },
+     {
+      "t": "Jawaban AI Bisa Salah: Cek Fakta dan Jaga Data Pribadi",
+      "badge": "Usulan",
+      "draft": true
+     },
+     {
+      "t": "Otomatisasi Tanpa Coding: Mulai dari Satu Tugas",
+      "badge": "Usulan",
+      "draft": true
+     },
+     {
+      "t": "Vibe Coding: Buat Prototipe Aplikasi Pertamamu",
+      "badge": "Usulan",
+      "draft": true
+     }
+    ]
+   },
+   {
+    "id": "sh-mid",
+    "h": "Menengah",
+    "desc": "Untuk kamu yang siap menyiapkan VPS sendiri: keamanan, aplikasi, secret, HTTPS, backup, sampai bot AI pertama.",
+    "why": "Tiap artikel memakai hasil artikel sebelumnya: A2 memakai akun sudo A1, A3 dan A4 memakai app.service A2, A5 dan A6 mencadangkan serta memantau layanan A2 sampai A5, A7 membangun bot di atas fondasi A1 sampai A6, dan A9 memperketat ai-bot.service dari A7.",
+    "items": [
+     {
+      "t": "Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi",
+      "badge": "Terbit",
+      "slug": "secure-your-first-vps"
+     },
+     {
+      "t": "Deploy Aplikasi Pertamamu di VPS dengan systemd",
+      "badge": "Terbit",
+      "slug": "deploy-app-on-vps-with-systemd"
+     },
+     {
+      "t": "Simpan Secret dan Kunci API dengan Aman di VPS",
+      "badge": "Terbit",
+      "slug": "store-secrets-and-api-keys-safely-vps"
+     },
+     {
+      "t": "Hubungkan Domain dan Aktifkan HTTPS di VPS",
+      "badge": "Terbit",
+      "slug": "connect-domain-and-https-on-vps"
+     },
+     {
+      "t": "Backup Aplikasi VPS dan Uji Pemulihannya",
+      "badge": "Terbit",
+      "slug": "backup-vps-app-and-test-restore"
+     },
+     {
+      "t": "Pantau Aplikasi VPS dan Kelola Pembaruan Keamanan",
+      "badge": "Terbit",
+      "slug": "monitor-vps-apps-and-security-updates"
+     },
+     {
+      "t": "Jalankan Bot AI Pertamamu di VPS dengan Aman",
+      "badge": "Terbit",
+      "slug": "run-your-first-ai-bot-safely-on-vps"
+     },
+     {
+      "t": "Batasi Wewenang dan Periksa Keamanan Agent AI",
+      "badge": "Draf, belum terbit",
+      "draft": true
+     }
+    ]
+   },
+   {
+    "id": "sh-adv",
+    "h": "Lanjut",
+    "desc": "Untuk kamu yang sudah menjalankan aplikasi atau agent AI dan ingin merancang sistem yang tahan beban dan gagal.",
+    "why": "Dimulai dari peta komponen dan SLO satu VPS (SD1), lalu kontrak API/idempotency (SD2) dan penyimpanan data (SD3) yang dipakai antrean SD5, ditambah caching serta retry/fallback (SD4, SD6), lalu observability (SD7) sebelum skala multi-tenant (SD8).",
+    "items": [
+     {
+      "t": "Peta Dasar System Design untuk Pemula AI dan Builder",
+      "badge": "Draf, belum terbit",
+      "draft": true
+     },
+     {
+      "t": "Desain API, Kontrak Data, dan Idempotency untuk Agent AI",
+      "badge": "Draf, belum terbit",
+      "draft": true
+     },
+     {
+      "t": "Pilih Penyimpanan Data: SQLite, Postgres, dan Memori Agent",
+      "badge": "Draf, belum terbit",
+      "draft": true
+     },
+     {
+      "t": "Caching dan Rate Limiting untuk Aplikasi dan Agent AI",
+      "badge": "Draf, belum terbit",
+      "draft": true
+     },
+     {
+      "t": "Antrean Tugas dan Worker Asinkron untuk Agent AI",
+      "badge": "Draf, belum terbit",
+      "draft": true
+     },
+     {
+      "t": "Desain Tahan Gagal: Timeout, Retry, dan Fallback AI",
+      "badge": "Draf, belum terbit",
+      "draft": true
+     },
+     {
+      "t": "Observability dan Evaluasi untuk Agent AI",
+      "badge": "Draf, belum terbit",
+      "draft": true
+     },
+     {
+      "t": "Skala dan Isolasi Multi-Tenant",
+      "badge": "Draf, belum terbit",
+      "draft": true
+     }
+    ]
+   }
+  ]
+ },
+ "preview-en": {
+  "title": "Start here: AI and practical building",
+  "desc": "Choose AI and builder guides for your experience level. Start with the basics, move on to VPS management, then learn about AI bots and agents step by step.",
+  "og": "blog/run-your-first-ai-bot-safely-on-vps/2026-12-08-a7-hero-b-v1.png",
+  "ogAlt": "A robot waving from a server under a glass arch, with a chat bubble and a padlocked shield.",
+  "stylesA": [
+   "@sh-df90d4.html",
+   "@sh-d4dbce.html",
+   "@sh-3a9bf4.html",
+   "@sh-d2005c.html",
+   "@sh-504eb3.html",
+   "@sh-62a384.html"
+  ],
+  "stylesB": [
+   "@sh-0b3079.html",
+   "@sh-07be2d.html"
+  ],
+  "nav": [
+   "Impact",
+   "Experience",
+   "Work",
+   "Blog",
+   "Contact"
+  ],
+  "crumb": [
+   "Home",
+   "Start here"
+  ],
+  "kicker": "// Start here",
+  "h1": "Start here: AI and practical building",
+  "sub": "Choose the level that matches your experience. Use this guide to decide what to read next.",
+  "levels": [
+   {
+    "id": "sh-beg",
+    "h": "Beginner",
+    "desc": "For readers just starting with AI, no coding needed.",
+    "why": "This order follows the path in C1 and C2: start with the 6-level no-code map (C1), choose a first assistant (C2), write prompts and trim context (C3, T8), verify facts and privacy (C4), then progress to automation (C6) and a first app prototype (C9).",
+    "items": [
+     {
+      "t": "AI for Beginners: 6 Levels of Using AI",
+      "badge": "Draft, not yet published",
+      "draft": true
+     },
+     {
+      "t": "Your First AI Assistant: Free or Paid?",
+      "badge": "Draft, not yet published",
+      "draft": true
+     },
+     {
+      "t": "Better AI Prompts: Context, Task, Criteria, Examples",
+      "badge": "Proposal",
+      "draft": true
+     },
+     {
+      "t": "Save Tokens: Trim Your Context Before Sending",
+      "badge": "Draft, not yet published",
+      "draft": true
+     },
+     {
+      "t": "AI Can Be Wrong: Check Facts and Protect Your Data",
+      "badge": "Proposal",
+      "draft": true
+     },
+     {
+      "t": "Automation Without Coding: Start with One Task",
+      "badge": "Proposal",
+      "draft": true
+     },
+     {
+      "t": "Vibe Coding: Build Your First App Prototype",
+      "badge": "Proposal",
+      "draft": true
+     }
+    ]
+   },
+   {
+    "id": "sh-mid",
+    "h": "Intermediate",
+    "desc": "For readers ready to set up their own VPS: security, apps, secrets, HTTPS, backups, up to a first AI bot.",
+    "why": "Each article reuses the prior step's setup: A2 uses the A1 sudo account, A3 and A4 build on A2's app.service, A5 and A6 back up and monitor A2 through A5 services, A7 runs a bot on the A1 through A6 foundation, and A9 hardens A7's ai-bot.service.",
+    "items": [
+     {
+      "t": "Secure Your First VPS Before Using It for Production",
+      "badge": "Published",
+      "slug": "secure-your-first-vps"
+     },
+     {
+      "t": "Deploy Your First App on a VPS with systemd",
+      "badge": "Published",
+      "slug": "deploy-app-on-vps-with-systemd"
+     },
+     {
+      "t": "Store Secrets and API Keys Safely on a VPS",
+      "badge": "Published",
+      "slug": "store-secrets-and-api-keys-safely-vps"
+     },
+     {
+      "t": "Connect Your Domain and Enable HTTPS on a VPS",
+      "badge": "Published",
+      "slug": "connect-domain-and-https-on-vps"
+     },
+     {
+      "t": "Back Up Your VPS App and Test the Restore",
+      "badge": "Published",
+      "slug": "backup-vps-app-and-test-restore"
+     },
+     {
+      "t": "Monitor VPS Apps and Manage Security Updates",
+      "badge": "Published",
+      "slug": "monitor-vps-apps-and-security-updates"
+     },
+     {
+      "t": "Run Your First AI Bot Safely on a VPS",
+      "badge": "Published",
+      "slug": "run-your-first-ai-bot-safely-on-vps"
+     },
+     {
+      "t": "Limit AI Agent Permissions and Check Its Security",
+      "badge": "Draft, not yet published",
+      "draft": true
+     }
+    ]
+   },
+   {
+    "id": "sh-adv",
+    "h": "Advanced",
+    "desc": "For readers who already run an AI app or agent and want a system that holds up under load and failure.",
+    "why": "It starts with a single-VPS component map and SLOs (SD1), defines API/idempotency contracts (SD2) and storage (SD3) reused by SD5 queues, adds caching and resilience (SD4, SD6), and finishes observability (SD7) before multi-tenant scaling (SD8).",
+    "items": [
+     {
+      "t": "System Design Basics for AI Beginners and Builders",
+      "badge": "Draft, not yet published",
+      "draft": true
+     },
+     {
+      "t": "API Design, Data Contracts, and Idempotency Around AI Agents",
+      "badge": "Draft, not yet published",
+      "draft": true
+     },
+     {
+      "t": "Choosing Data Storage: SQLite, Postgres, and Agent Memory",
+      "badge": "Draft, not yet published",
+      "draft": true
+     },
+     {
+      "t": "Caching and Rate Limiting for AI Apps and Agents",
+      "badge": "Draft, not yet published",
+      "draft": true
+     },
+     {
+      "t": "Task Queues and Async Workers for AI Agent Workflows",
+      "badge": "Draft, not yet published",
+      "draft": true
+     },
+     {
+      "t": "Resilient AI Design: Timeouts, Retries, and Fallbacks",
+      "badge": "Draft, not yet published",
+      "draft": true
+     },
+     {
+      "t": "Observability and Evaluation for AI Agents",
+      "badge": "Draft, not yet published",
+      "draft": true
+     },
+     {
+      "t": "Scaling and Multi-Tenant Isolation",
+      "badge": "Draft, not yet published",
+      "draft": true
+     }
+    ]
+   }
+  ]
+ }
+}
