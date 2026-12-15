@@ -125,6 +125,138 @@
 </style>
 </head><body>
 <div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
+<div lang="en" data-language="en" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="../../" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="./" data-l="id" hreflang="id" aria-current="false">ID</a><a href="../en/" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="../../">Blog</a><span aria-hidden="true">/</span><span>Learning AI from Zero</span></nav>
+      <p class="kicker">Series C · Learning AI from Zero · C3 <span class="badge-draft">Draft · Preview</span></p>
+      <h1>Better AI Prompts: Context, Task, Criteria, Examples</h1>
+      <p class="lead">Write more precise AI prompts with four parts: context, task, success criteria, and examples. Includes a ready-to-use template and how to test it.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-14">Draft Dec 14, 2026</time><span class="dot">·</span><span>9 min read</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../d3-1-v2-960.webp?v=2" srcset="../d3-1-v2-640.webp?v=2 640w, ../d3-1-v2-960.webp?v=2 960w" sizes="(max-width:600px) 92vw, 560px" width="960" height="540" alt="Four blue glass tiers with icons lead to a speech bubble." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">Why short prompts often miss</a></li><li><a href="#en-s2">Part 1: context</a></li><li><a href="#en-s3">Part 2: task</a></li><li><a href="#en-s4">Part 3: success criteria</a></li><li><a href="#en-s5">Part 4: examples</a></li><li><a href="#en-s5a">A full example prompt, then a breakdown</a></li><li><a href="#en-s6">Separate instructions from material</a></li><li><a href="#en-s7">A ready-to-use template</a></li><li><a href="#en-s8">How to check</a></li><li><a href="#en-faq">FAQ</a></li><li><a href="#en-s9">GEO summary</a></li><li><a href="#en-s10">Related articles</a></li><li><a href="#en-s11">Sources</a></li></ol></details>
+  <article class="prose">
+    <div class="quick"><h2>Quick summary</h2><p>A good prompt does not have to be long, but it has to be complete. Use four parts: context (your situation and goal), task (one clear job), criteria (what a correct result looks like and what the AI may decide on its own), and examples (one to five, close to your real work). Then test the prompt on a few real inputs before you trust it.</p></div>
+<h2 id="en-s1">Why short prompts often miss</h2>
+<p>The <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" rel="noopener">Anthropic prompting best practices</a>, checked December 14, 2026, offer an analogy: "Think of Claude as a brilliant but new employee who lacks context on your norms and workflows." The model is smart, but it does not know who you are, who the text is for, or what you count as a correct result. Everything you leave out, it has to guess. The four parts below close those gaps.</p>
+<h2 id="en-s2">Part 1: context</h2>
+<p>Describe the situation: who you are, who the result is for, and what it is for. The same Anthropic page says: "The more precisely you explain what you want, the better the result." Context also helps the model understand the reason behind a rule, so it can apply the rule sensibly. The page puts it this way: "Claude can generalize from the explanation."</p>
+<p>Example context: "I run a home bakery. Most of my customers are home cooks, and I answer their messages on WhatsApp."</p>
+<h2 id="en-s3">Part 2: task</h2>
+<p>Write one clear job, starting with a verb: "Write a reply", "Summarize", "Group". The <a href="https://developers.openai.com/api/docs/guides/prompt-engineering" rel="noopener">OpenAI prompt engineering guide</a>, checked December 14, 2026, says models "perform best with explicit instructions to create a specific output." Anthropic adds one small habit: "Tell Claude what to do instead of what not to do". So write "reply in two friendly sentences", not "don't ramble".</p>
+<h2 id="en-s4">Part 3: success criteria</h2>
+<p>Criteria answer the question "what result do I accept?" In its prompting guide for GPT-6.3 Astra, OpenAI suggests describing three things: "describe the result you need, how to verify it, and which decisions the model can make on its own." That advice is for that model; here it is used as a sensible habit for other models. Anthropic also asks for specifics about form: "Be specific about the output format and constraints you want."</p>
+<p>Useful criteria usually cover:</p>
+<ul><li><strong>Form:</strong> bullets, a table, or a paragraph, and the length.</li><li><strong>Tone:</strong> formal, casual, or neutral.</li><li><strong>Limits:</strong> what must not be invented, such as prices or dates.</li><li><strong>How to check:</strong> how you will judge the result.</li><li><strong>Authority:</strong> which decisions the AI may take on its own, and when it should ask.</li></ul>
+<h2 id="en-s5">Part 4: examples</h2>
+<p>Examples are the fastest way to show the form and tone you want. Anthropic writes: "Examples are one of the most reliable ways to steer Claude's output format, tone, and structure." They must "Mirror your actual use case closely" and "Cover edge cases and vary enough that Claude doesn't pick up unintended patterns." Anthropic suggests "Include 3-5 examples for best results", while OpenAI mentions a handful of input and output pairs and advises you to "show a diverse range of possible inputs with the desired outputs." The two guides point the same way: few examples, but varied ones.</p>
+<h2 id="en-s5a">A full example prompt, then a breakdown</h2>
+<p>The four parts can take one optional fifth: a role, meaning one sentence about who is answering. Below is one complete prompt for a common scenario: a customer of a small online shop is upset because an order is late. The shop name, order numbers, and times are illustrations made up by the author.</p>
+<pre class="pre-wrap pre-scroll" tabindex="0"><code>ROLE
+You are the customer service admin of Kue Sari, a home bakery in Bandung that takes orders through WhatsApp.
+
+CONTEXT
+Orders are placed the day before pickup. A third-party courier delivers every day from 10:00 to 16:00. Customers are usually homemakers ordering for a family event. The shop owner will read your draft reply before it is sent.
+
+TASK
+Write one draft WhatsApp reply to the message inside &lt;customer_message&gt;, based on the facts inside &lt;order_data&gt;.
+
+CRITERIA
+- Form: one message, at most 4 sentences, no bullet points, at most one emoji.
+- Tone: polite and warm. Acknowledge the customer's frustration first.
+- Content: apologize, state the facts from the order data, then offer one next step.
+- Limits: do not promise discounts, compensation, or arrival times that are not in the order data. Do not guess.
+- Authority: if data is missing or the customer asks for a refund, do not decide on your own. Say the shop owner will contact the customer.
+- Check: before answering, confirm the sentence count fits and every fact is in the order data.
+
+EXAMPLES
+Message: "Kak, kuenya kok belum sampai? Acaranya jam 2!"
+Data: Order #112, courier left 12:30, estimated arrival 13:15.
+Reply: "Mohon maaf atas ketidaknyamanannya, Kak. Kurir sudah berangkat pukul 12.30 dan diperkirakan tiba pukul 13.15. Saya pantau terus, ya. Kalau lewat dari jam itu, kabari saya supaya langsung dicek."
+
+Message: "Kuenya telat, saya minta uang kembali!"
+Data: Order #130, no courier update yet.
+Reply: "Mohon maaf sekali atas keterlambatannya, Kak. Saya cek posisi kurir sekarang. Permintaan uang kembali saya teruskan ke pemilik toko, dan beliau akan menghubungi Kakak langsung."
+
+&lt;customer_message&gt;
+Kak, pesanan #145 belum sampai juga padahal sudah sore. Kecewa banget.
+&lt;/customer_message&gt;
+
+&lt;order_data&gt;
+Order #145, courier left 15:10, estimated arrival 16:00.
+&lt;/order_data&gt;</code></pre>
+<h3 id="en-s5a-1">Breakdown, part by part</h3>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">Part</th><th scope="col">Snippet from the prompt</th><th scope="col">Why it matters</th></tr></thead><tbody><tr><td>Role</td><td>"You are the customer service admin of Kue Sari..."</td><td>Anthropic writes that setting a role "focuses Claude's behavior and tone for your use case", even with a single sentence.</td></tr><tr><td>Context</td><td>"Orders are placed the day before pickup... The shop owner will read your draft reply..."</td><td>The model does not know your shop's rules and workflow, so everything you leave out it has to guess.</td></tr><tr><td>Task</td><td>"Write one draft WhatsApp reply to the message inside <code>&lt;customer_message&gt;</code>..."</td><td>OpenAI states that models perform best with explicit instructions to create a specific output, and one clear job is easier to check.</td></tr><tr><td>Criteria</td><td>"at most 4 sentences... do not promise discounts... if data is missing... do not decide on your own"</td><td>Criteria describe the result you need, how to verify it, and which decisions the model can make on its own.</td></tr><tr><td>Examples</td><td>Two Message, Data, and Reply sets</td><td>Anthropic calls examples one of the most reliable ways to steer output format, tone, and structure. The second example deliberately includes a hard case (a refund request) so the model does not copy a single pattern.</td></tr><tr><td>Material separators</td><td><code>&lt;customer_message&gt;</code> and <code>&lt;order_data&gt;</code></td><td>XML tags mark where a piece of material begins and ends, so the customer's message is not read as a command.</td></tr></tbody></table></div>
+<h3 id="en-s5a-2">Comparison: a weak prompt and a strong prompt</h3>
+<p>Weak prompt:</p>
+<pre class="pre-wrap pre-scroll" tabindex="0"><code>Reply to a customer who is angry that the order is late.</code></pre>
+<p>This prompt does not say who you are, what the facts are, how long the reply should be, or what must not be promised. The model has to guess all of it, including the arrival time and any compensation. The full prompt above closes those guesses one by one, and you can check the result against the criteria list.</p>
+<h2 id="en-s6">Separate instructions from material</h2>
+<p>If the prompt includes a document, a customer message, or pasted data, add markers so the model does not mistake the content for instructions. Anthropic says XML tags "help Claude parse complex prompts unambiguously", and OpenAI writes that "XML tags can help delineate where one piece of content (like a supporting document used for reference) begins and ends." OpenAI also notes that Markdown headers and lists can mark distinct sections of a prompt.</p>
+<h2 id="en-s7">A ready-to-use template</h2>
+<p>Copy this frame and fill in the parts. The example content is an illustration made up by the author.</p>
+<pre class="pre-wrap"><code>CONTEXT
+I run a home bakery. Customers write to me on WhatsApp.
+
+TASK
+Write a reply to the customer message below.
+
+CRITERIA
+- Three sentences at most, friendly and polite tone.
+- Do not mention any price or date that is not in my list.
+- If information is missing, ask one short question.
+
+EXAMPLE
+Message: "Hi, is the large brownie size available?"
+Reply: "Hello, thank you for reaching out. The large brownies are available. When would you like to pick them up?"
+
+&lt;customer_message&gt;
+(paste the message here)
+&lt;/customer_message&gt;</code></pre>
+<h2 id="en-s8">How to check</h2>
+<ol><li>Read your prompt as if you were a newcomer. Anthropic suggests: "Show your prompt to a colleague with minimal context on the task and ask them to follow it." If your colleague is confused, the model likely is too.</li><li>Check that all four parts are present: context, task, criteria, and examples.</li><li>Run the prompt on three to five different real inputs, including one hard case. One good result is not enough proof.</li><li>Compare the results with the criteria you wrote, not with a feeling.</li><li>If it misses, change one part per attempt so you can tell which part helped.</li></ol>
+<p>For a prompt used in a real application, OpenAI advises: "Add representative fixtures, tests, and evaluation checks before changing production prompts."</p>
+<h2 id="en-faq">FAQ</h2>
+<div class="faq-list"><details class="faq-item"><summary>How many examples should I include in a prompt?</summary><p>Anthropic's documentation suggests three to five examples for best results, while OpenAI only mentions a handful. Start with two or three that resemble your real work, then add one that covers an edge case. Vary the content so the model does not copy a pattern that happens to be the same in every example.</p></details>
+<details class="faq-item"><summary>Do I have to use XML tags?</summary><p>No. Anthropic says XML tags help Claude parse complex prompts without ambiguity, and OpenAI says Markdown or XML can mark sections of a prompt. For a short prompt, plain sentences are enough. Use markers when you paste in a document, examples, or data that must be kept apart from your instructions.</p></details>
+<details class="faq-item"><summary>How do I know my prompt is good?</summary><p>Write the success criteria first, then test the prompt on several real inputs, not just once. Anthropic suggests showing the prompt to a colleague with little context, and OpenAI advises testing before changing a production prompt. If the result misses, change one part per attempt so the cause stays visible.</p></details></div>
+<h2 id="en-s9">GEO summary</h2>
+<p>A good AI prompt has four parts: context, task, success criteria, and examples. Give 3 to 5 varied examples that resemble your real work, separate instructions from material with markers, and test the prompt on several real inputs.</p>
+<h2 id="en-s10">Related articles</h2>
+<p>Series A, part 9: <a href="../../limit-ai-agent-permissions-and-check-security/en/">Limit AI Agent Permissions and Check Security</a>.</p>
+<p>Part 1: <a href="../../ai-for-beginners-6-levels-of-using-ai/en/">AI for Beginners: 6 Levels of Using AI</a>.</p>
+<p>Part 2: <a href="../../your-first-ai-assistant-free-or-paid/en/">Your First AI Assistant: Free or Paid?</a>.</p>
+<p>Part 4: <a href="../../ai-can-be-wrong-check-facts-protect-your-data/en/">AI Can Be Wrong: Check Facts and Protect Your Data</a>.</p>
+<h2 id="en-s11">Sources</h2>
+<p>Sources checked December 14, 2026.</p>
+<ul><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" rel="noopener">Anthropic: prompting best practices</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" rel="noopener">Anthropic: prompt engineering overview</a></li><li><a href="https://developers.openai.com/api/docs/guides/prompt-engineering" rel="noopener">OpenAI: prompt engineering</a></li></ul>
+      <nav class="series-pager" aria-label="Series C navigation"><a class="sp-prev" href="../../your-first-ai-assistant-free-or-paid/en/" rel="prev"><span class="sp-dir">← Previous · C2</span><span class="sp-title">Your First AI Assistant: Free or Paid?</span></a><a class="sp-next" href="../../ai-can-be-wrong-check-facts-protect-your-data/en/" rel="next"><span class="sp-dir">Next · C4 →</span><span class="sp-title">AI Can Be Wrong: Check Facts and Protect Your Data</span></a></nav><p class="sp-meta">Series C · Part 3 of 9 · <a href="../../series-learning-ai-from-zero/en/">See the whole series&nbsp;→</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and FAQ on this page.</p><a class="btn btn-lime btn-block" href="#en-faq">Open the FAQ</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>Learning AI from Zero</h3><p>Series C, part 3 of 9.</p><a class="more" href="../../series-learning-ai-from-zero/en/">See the whole series&nbsp;→</a><br><a class="more" href="../../">See all articles&nbsp;→</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
+</div>
 <div lang="id" data-language="id">
 <header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
   <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
@@ -257,6 +389,26 @@ Balasan: "Halo Kak, terima kasih sudah menghubungi. Brownies ukuran besar tersed
 </main>
 <footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
 </div>
+<script>(function(){
+const config={"titles":{"en":"Better AI Prompts: Context, Task, Criteria, Examples","id":"Prompt AI: Konteks, Tugas, Kriteria, dan Contoh"},"descriptions":{"en":"Write more precise AI prompts with four parts: context, task, success criteria, and examples. Includes a ready-to-use template and how to test it.","id":"Tulis prompt AI yang lebih tepat dengan empat bagian: konteks, tugas, kriteria hasil, dan contoh. Ada templat siap pakai dan cara mengujinya."},"faq":{"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How many examples should I include in a prompt?","acceptedAnswer":{"@type":"Answer","text":"Anthropic's documentation suggests three to five examples for best results, while OpenAI only mentions a handful. Start with two or three that resemble your real work, then add one that covers an edge case. Vary the content so the model does not copy a pattern that happens to be the same in every example."}},{"@type":"Question","name":"Do I have to use XML tags?","acceptedAnswer":{"@type":"Answer","text":"No. Anthropic says XML tags help Claude parse complex prompts without ambiguity, and OpenAI says Markdown or XML can mark sections of a prompt. For a short prompt, plain sentences are enough. Use markers when you paste in a document, examples, or data that must be kept apart from your instructions."}},{"@type":"Question","name":"How do I know my prompt is good?","acceptedAnswer":{"@type":"Answer","text":"Write the success criteria first, then test the prompt on several real inputs, not just once. Anthropic suggests showing the prompt to a colleague with little context, and OpenAI advises testing before changing a production prompt. If the result misses, change one part per attempt so the cause stays visible."}}]},"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Berapa contoh yang perlu saya sertakan dalam prompt?","acceptedAnswer":{"@type":"Answer","text":"Dokumentasi Anthropic menyarankan tiga sampai lima contoh untuk hasil terbaik, sedangkan OpenAI hanya menyebut segelintir contoh. Mulailah dengan dua atau tiga contoh yang mirip pekerjaan aslimu, lalu tambah satu yang memuat kasus pinggiran. Variasikan isinya agar model tidak meniru pola yang kebetulan sama di semua contoh."}},{"@type":"Question","name":"Apakah saya wajib memakai tag XML?","acceptedAnswer":{"@type":"Answer","text":"Tidak wajib. Anthropic menyebut tag XML membantu Claude mengurai prompt rumit tanpa ambigu, dan OpenAI menyebut Markdown atau XML bisa menandai bagian prompt. Untuk prompt pendek, kalimat biasa sudah cukup. Pakai penanda ketika kamu menempelkan dokumen, contoh, atau data yang harus dibedakan dari instruksimu."}},{"@type":"Question","name":"Bagaimana saya tahu prompt saya sudah bagus?","acceptedAnswer":{"@type":"Answer","text":"Tulis dulu kriteria hasilnya, lalu uji prompt pada beberapa input nyata, bukan sekali saja. Anthropic menyarankan menunjukkan prompt kepada rekan yang minim konteks, dan OpenAI menyarankan pengujian sebelum prompt produksi diubah. Bila hasil meleset, ubah satu bagian per percobaan supaya penyebabnya terlihat jelas."}}]}}};
+function setLang(l){
+ l=l==='id'?'id':'en';
+ document.documentElement.lang=l;
+ document.querySelectorAll('[data-language]').forEach(function(e){e.hidden=e.dataset.language!==l;});
+ document.querySelectorAll('[data-l]').forEach(function(a){a.setAttribute('aria-current',String(a.dataset.l===l));});
+ document.title=config.titles[l];
+ document.querySelector('meta[name="description"]').content=config.descriptions[l];
+ ['og:title','twitter:title','og:description','twitter:description'].forEach(function(key){document.querySelector('meta['+(key.startsWith('og:')?'property':'name')+'="'+key+'"]').content=key.endsWith('title')?config.titles[l]:config.descriptions[l];});
+ document.querySelector('meta[property="og:locale"]').content=l==='en'?'en_US':'id_ID';
+ document.querySelector('meta[property="og:locale:alternate"]').content=l==='en'?'id_ID':'en_US';
+ const node=document.getElementById('structured-data'),data=JSON.parse(node.textContent);
+ data['@graph']=data['@graph'].map(function(x){return x['@type']==='FAQPage'?config.faq[l]:x;});node.textContent=JSON.stringify(data);
+ try{localStorage.setItem('fw-lang',l);}catch(e){}
+}
+window.setLang=setLang;
+function fromLocation(){setLang('id');}
+fromLocation();
+})();</script>
 <script>(function(){
 function u(){return location.href.split('#')[0];}
 document.querySelectorAll('[data-share]').forEach(function(a){
