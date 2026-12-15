@@ -1,165 +1,424 @@
 {
  "slug": "your-first-ml-project-without-a-gpu",
- "kind": "stub",
+ "kind": "article",
  "status": "draft",
- "langs": {
-  "en": {
-   "title": "Your First ML Project Without a GPU",
-   "desc": "Start a CPU ML project: choose a small dataset, separate training and test data, use a Pipeline, and check results before saving the model.",
-   "mid": "1b8ef8",
-   "comment": "Draf pratinjau 2026-12-13. Alamat canonical memakai pola root; slug final menunggu redaksi. Halaman ini noindex.",
+ "skipRoot": true,
+ "date": "2026-12-13",
+ "moreRead": [
+  "from-prompt-engineering-to-context-engineering",
+  "structured-output-and-simple-evals",
+  "choosing-an-ai-model-differences-and-benchmarks"
+ ],
+ "editions": {
+  "page": {
+   "langScript": "v1",
+   "components": [
+    "preview",
+    "meta-article",
+    "hero",
+    {
+     "post-layout": [
+      "toc",
+      {
+       "prose": [
+        "body",
+        "faq",
+        "pager"
+       ]
+      },
+      "aside"
+     ]
+    },
+    "related"
+   ],
    "dateModified": "2026-12-13",
-   "series": "Practical AI & ML Foundations",
-   "crumb": [
-    "Home",
-    "Blog",
-    "Your First ML Project Without a GPU"
+   "styles": [
+    "@style-u866b24.html",
+    "@style-u458368.html",
+    "@series-style-pv.html",
+    "@style-u64bad5.html",
+    "@style-sp-css.html"
    ],
-   "faqLd": [
-    {
-     "q": "Does machine learning require a GPU?",
-     "a": "Not every machine learning project requires a GPU. For a small tabular exercise with a classic model, start on a CPU and learn how to split, train, and evaluate properly. Compute needs depend on dataset size and model type. Deep learning projects require a separate assessment of hardware needs."
+   "head": {
+    "en": {
+     "title": "Your First ML Project Without a GPU",
+     "desc": "Start a CPU ML project: choose a small dataset, separate training and test data, use a Pipeline, and check results before saving the model.",
+     "ogTitle": "Your First ML Project Without a GPU",
+     "ogDesc": "Start a CPU ML project: choose a small dataset, separate training and test data, use a Pipeline, and check results before saving the model.",
+     "ogAlt": "",
+     "twTitle": "Your First ML Project Without a GPU",
+     "twDesc": "Start a CPU ML project: choose a small dataset, separate training and test data, use a Pipeline, and check results before saving the model.",
+     "ld": {
+      "raw": {
+       "@context": "https://schema.org",
+       "@graph": [
+        {
+         "@type": "BlogPosting",
+         "headline": "Your First ML Project Without a GPU",
+         "description": "Start a CPU ML project: choose a small dataset, separate training and test data, use a Pipeline, and check results before saving the model.",
+         "inLanguage": "en",
+         "author": {
+          "@type": "Person",
+          "name": "Febrianto Widyoutomo",
+          "url": "https://punokawan.github.io/febriwidyo/"
+         },
+         "dateModified": "2026-12-13",
+         "url": "https://punokawan.github.io/febriwidyo/blog/your-first-ml-project-without-a-gpu/en/",
+         "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/your-first-ml-project-without-a-gpu/en/",
+         "isPartOf": {
+          "@type": "CreativeWorkSeries",
+          "name": "Practical AI & ML Foundations"
+         }
+        },
+        {
+         "@type": "FAQPage",
+         "inLanguage": "en",
+         "mainEntity": [
+          {
+           "@type": "Question",
+           "name": "Does machine learning require a GPU?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not every machine learning project requires a GPU. For a small tabular exercise with a classic model, start on a CPU and learn how to split, train, and evaluate properly. Compute needs depend on dataset size and model type. Deep learning projects require a separate assessment of hardware needs."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "How much data do I need for a first project?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no single dataset size that suits every task. Requirements depend on example diversity, problem difficulty, and evaluation design. Start with a built-in dataset such as Iris to learn the workflow. Then assess whether your real project data represents the conditions the model will encounter after deployment."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "What is data leakage?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Data leakage occurs when information that should be unavailable during training influences the model or its selection. Scaling the entire dataset before splitting is one example. Split data early, use a Pipeline, and select settings through validation on the training data before inspecting results from the reserved test set."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "Is free Colab enough to start?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Colab can provide a starting environment for notebook exercises, but do not depend on free GPU availability. Its official FAQ explains that resources and usage limits can change. For this small dataset project, keep a local Python option available and save your work so you can resume when a notebook environment ends."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "When should I switch to a GPU?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Do not switch simply because the model score looks disappointing. First check data quality, feature choices, and evaluation design. Consider a GPU when the model type and workload scale call for it. This Iris project teaches the classic ML workflow and does not establish hardware requirements for deep learning training."
+           }
+          }
+         ]
+        },
+        {
+         "@type": "BreadcrumbList",
+         "itemListElement": [
+          {
+           "@type": "ListItem",
+           "position": 1,
+           "name": "Home",
+           "item": "https://punokawan.github.io/febriwidyo/"
+          },
+          {
+           "@type": "ListItem",
+           "position": 2,
+           "name": "Blog",
+           "item": "https://punokawan.github.io/febriwidyo/blog/"
+          },
+          {
+           "@type": "ListItem",
+           "position": 3,
+           "name": "Your First ML Project Without a GPU",
+           "item": "https://punokawan.github.io/febriwidyo/blog/your-first-ml-project-without-a-gpu/en/"
+          }
+         ]
+        }
+       ]
+      },
+      "rawFaqLang": "en",
+      "cfgFaq": [
+       "@type",
+       "inLanguage",
+       "mainEntity"
+      ]
+     },
+     "xDef": "en/",
+     "comments": [
+      "<!-- Draf pratinjau 2026-12-13. Alamat canonical memakai pola root; slug final menunggu redaksi. Halaman ini noindex. -->"
+     ]
     },
-    {
-     "q": "How much data do I need for a first project?",
-     "a": "There is no single dataset size that suits every task. Requirements depend on example diversity, problem difficulty, and evaluation design. Start with a built-in dataset such as Iris to learn the workflow. Then assess whether your real project data represents the conditions the model will encounter after deployment."
-    },
-    {
-     "q": "What is data leakage?",
-     "a": "Data leakage occurs when information that should be unavailable during training influences the model or its selection. Scaling the entire dataset before splitting is one example. Split data early, use a Pipeline, and select settings through validation on the training data before inspecting results from the reserved test set."
-    },
-    {
-     "q": "Is free Colab enough to start?",
-     "a": "Colab can provide a starting environment for notebook exercises, but do not depend on free GPU availability. Its official FAQ explains that resources and usage limits can change. For this small dataset project, keep a local Python option available and save your work so you can resume when a notebook environment ends."
-    },
-    {
-     "q": "When should I switch to a GPU?",
-     "a": "Do not switch simply because the model score looks disappointing. First check data quality, feature choices, and evaluation design. Consider a GPU when the model type and workload scale call for it. This Iris project teaches the classic ML workflow and does not establish hardware requirements for deep learning training."
+    "id": {
+     "title": "Proyek ML Pertama Tanpa GPU Mahal",
+     "desc": "Mulai proyek ML di CPU: pilih data kecil, pisahkan data latih dan uji, gunakan Pipeline, lalu periksa hasil sebelum menyimpan model.",
+     "ogTitle": "Proyek ML Pertama Tanpa GPU Mahal",
+     "ogDesc": "Mulai proyek ML di CPU: pilih data kecil, pisahkan data latih dan uji, gunakan Pipeline, lalu periksa hasil sebelum menyimpan model.",
+     "ogAlt": "",
+     "twTitle": "Proyek ML Pertama Tanpa GPU Mahal",
+     "twDesc": "Mulai proyek ML di CPU: pilih data kecil, pisahkan data latih dan uji, gunakan Pipeline, lalu periksa hasil sebelum menyimpan model.",
+     "ld": {
+      "raw": {
+       "@context": "https://schema.org",
+       "@graph": [
+        {
+         "@type": "BlogPosting",
+         "headline": "Proyek ML Pertama Tanpa GPU Mahal",
+         "description": "Mulai proyek ML di CPU: pilih data kecil, pisahkan data latih dan uji, gunakan Pipeline, lalu periksa hasil sebelum menyimpan model.",
+         "inLanguage": "id",
+         "author": {
+          "@type": "Person",
+          "name": "Febrianto Widyoutomo",
+          "url": "https://punokawan.github.io/febriwidyo/"
+         },
+         "dateModified": "2026-12-13",
+         "url": "https://punokawan.github.io/febriwidyo/blog/your-first-ml-project-without-a-gpu/id/",
+         "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/your-first-ml-project-without-a-gpu/id/",
+         "isPartOf": {
+          "@type": "CreativeWorkSeries",
+          "name": "Fondasi AI & ML Praktis"
+         }
+        },
+        {
+         "@type": "FAQPage",
+         "inLanguage": "id",
+         "mainEntity": [
+          {
+           "@type": "Question",
+           "name": "Apakah machine learning butuh GPU?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tidak semua proyek machine learning membutuhkan GPU. Untuk latihan data tabel kecil dengan model klasik, mulailah dari CPU dan pahami alur pembagian, pelatihan, serta evaluasi data. Kebutuhan komputasi berubah mengikuti ukuran data dan jenis model. Proyek deep learning perlu penilaian kebutuhan perangkat tersendiri."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "Berapa data minimal untuk proyek pertama?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tidak ada satu jumlah data yang cocok untuk semua tugas. Kebutuhan bergantung pada keragaman contoh, kesulitan masalah, dan cara evaluasi. Untuk mempelajari alur kerja, gunakan dataset bawaan seperti Iris. Setelah itu, periksa apakah data proyek nyata cukup mewakili kondisi yang akan dihadapi model."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "Apa itu data leakage?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Data leakage terjadi ketika informasi yang seharusnya belum tersedia saat pelatihan ikut memengaruhi model atau pemilihannya. Contohnya, menghitung penskalaan dari seluruh dataset sebelum membagi data. Pisahkan data lebih awal, gunakan Pipeline, dan pilih pengaturan melalui validasi pada data latih sebelum membuka hasil data uji."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "Apakah Colab gratis cukup untuk mulai?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Colab dapat menjadi tempat memulai latihan notebook, tetapi jangan bergantung pada ketersediaan GPU gratis. FAQ resminya menjelaskan bahwa sumber daya dan batas pemakaian dapat berubah. Untuk proyek data kecil ini, siapkan juga pilihan lingkungan Python lokal dan simpan pekerjaan agar dapat dilanjutkan ketika lingkungan notebook berakhir."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "Kapan harus pindah ke GPU?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jangan pindah hanya karena skor model belum bagus. Periksa lebih dulu kualitas data, pemilihan fitur, dan cara evaluasi. Pertimbangkan kebutuhan GPU ketika jenis model serta skala pekerjaan memang memerlukannya. Proyek Iris dengan model klasik ini bertujuan mengajarkan alur ML, sehingga tidak menjadi patokan untuk latihan deep learning."
+           }
+          }
+         ]
+        },
+        {
+         "@type": "BreadcrumbList",
+         "itemListElement": [
+          {
+           "@type": "ListItem",
+           "position": 1,
+           "name": "Beranda",
+           "item": "https://punokawan.github.io/febriwidyo/"
+          },
+          {
+           "@type": "ListItem",
+           "position": 2,
+           "name": "Blog",
+           "item": "https://punokawan.github.io/febriwidyo/blog/"
+          },
+          {
+           "@type": "ListItem",
+           "position": 3,
+           "name": "Proyek ML Pertama Tanpa GPU Mahal",
+           "item": "https://punokawan.github.io/febriwidyo/blog/your-first-ml-project-without-a-gpu/id/"
+          }
+         ]
+        }
+       ]
+      },
+      "rawFaqLang": "id",
+      "cfgFaq": [
+       "@type",
+       "inLanguage",
+       "mainEntity"
+      ]
+     },
+     "xDef": "en/",
+     "comments": [
+      "<!-- Draf pratinjau 2026-12-13. Alamat canonical memakai pola root; slug final menunggu redaksi. Halaman ini noindex. -->"
+     ]
     }
-   ],
-   "banner": "<div class=\"pv-banner is-draft\" role=\"note\"><span lang=\"id\">DRAF · Pratinjau, belum tayang</span><span aria-hidden=\"true\"> · </span><span lang=\"en\">DRAFT · Preview, not live</span></div>\n",
-   "crumbSeries": "Practical AI &amp; ML Foundations",
-   "kicker": "Series H · Practical AI &amp; ML Foundations · H2",
-   "badge": "Draft · Preview",
-   "h1": "Your First ML Project Without a GPU",
-   "lead": "Start a CPU ML project: choose a small dataset, separate training and test data, use a Pipeline, and check results before saving the model.",
-   "dt": "2026-12-13",
-   "dateText": "Draft Dec 13, 2026",
-   "read": "4 min read",
-   "heroSrc": "../../proposal-img/fondasi2-1.webp?v=4",
-   "heroAlt": "A navy-blue ceramic laptop with a clean screen showing a dotted trend chart sits on a large cream podium with a navy rim, next to a scatter of navy and gold beads. A blue glass tube winds from the laptop up cream stairs to a glass dome holding a small navy decision tree with gold beads.",
-   "heroSize": "960x540",
-   "tocTitle": "On this page",
-   "toc": "<li><a href=\"#en-s1\">Choose a concrete first project</a></li><li><a href=\"#en-s2\">Practical steps</a></li><li><a href=\"#en-s3\">How to check</a></li><li><a href=\"#en-faq\">Frequently asked questions</a></li><li><a href=\"#en-s4\">GEO summary</a></li><li><a href=\"#en-s5\">Related articles</a></li><li><a href=\"#en-s6\">Sources</a></li>",
-   "faq": [
-    {
-     "q": "Does machine learning require a GPU?",
-     "a": "Not every machine learning project requires a GPU. For a small tabular exercise with a classic model, start on a CPU and learn how to split, train, and evaluate properly. Compute needs depend on dataset size and model type. Deep learning projects require a separate assessment of hardware needs."
+   },
+   "faq": {
+    "en": [
+     {
+      "q": "Does machine learning require a GPU?",
+      "a": "Not every machine learning project requires a GPU. For a small tabular exercise with a classic model, start on a CPU and learn how to split, train, and evaluate properly. Compute needs depend on dataset size and model type. Deep learning projects require a separate assessment of hardware needs."
+     },
+     {
+      "q": "How much data do I need for a first project?",
+      "a": "There is no single dataset size that suits every task. Requirements depend on example diversity, problem difficulty, and evaluation design. Start with a built-in dataset such as Iris to learn the workflow. Then assess whether your real project data represents the conditions the model will encounter after deployment."
+     },
+     {
+      "q": "What is data leakage?",
+      "a": "Data leakage occurs when information that should be unavailable during training influences the model or its selection. Scaling the entire dataset before splitting is one example. Split data early, use a Pipeline, and select settings through validation on the training data before inspecting results from the reserved test set."
+     },
+     {
+      "q": "Is free Colab enough to start?",
+      "a": "Colab can provide a starting environment for notebook exercises, but do not depend on free GPU availability. Its official FAQ explains that resources and usage limits can change. For this small dataset project, keep a local Python option available and save your work so you can resume when a notebook environment ends."
+     },
+     {
+      "q": "When should I switch to a GPU?",
+      "a": "Do not switch simply because the model score looks disappointing. First check data quality, feature choices, and evaluation design. Consider a GPU when the model type and workload scale call for it. This Iris project teaches the classic ML workflow and does not establish hardware requirements for deep learning training."
+     }
+    ],
+    "id": [
+     {
+      "q": "Apakah machine learning butuh GPU?",
+      "a": "Tidak semua proyek machine learning membutuhkan GPU. Untuk latihan data tabel kecil dengan model klasik, mulailah dari CPU dan pahami alur pembagian, pelatihan, serta evaluasi data. Kebutuhan komputasi berubah mengikuti ukuran data dan jenis model. Proyek deep learning perlu penilaian kebutuhan perangkat tersendiri."
+     },
+     {
+      "q": "Berapa data minimal untuk proyek pertama?",
+      "a": "Tidak ada satu jumlah data yang cocok untuk semua tugas. Kebutuhan bergantung pada keragaman contoh, kesulitan masalah, dan cara evaluasi. Untuk mempelajari alur kerja, gunakan dataset bawaan seperti Iris. Setelah itu, periksa apakah data proyek nyata cukup mewakili kondisi yang akan dihadapi model."
+     },
+     {
+      "q": "Apa itu data leakage?",
+      "a": "Data leakage terjadi ketika informasi yang seharusnya belum tersedia saat pelatihan ikut memengaruhi model atau pemilihannya. Contohnya, menghitung penskalaan dari seluruh dataset sebelum membagi data. Pisahkan data lebih awal, gunakan Pipeline, dan pilih pengaturan melalui validasi pada data latih sebelum membuka hasil data uji."
+     },
+     {
+      "q": "Apakah Colab gratis cukup untuk mulai?",
+      "a": "Colab dapat menjadi tempat memulai latihan notebook, tetapi jangan bergantung pada ketersediaan GPU gratis. FAQ resminya menjelaskan bahwa sumber daya dan batas pemakaian dapat berubah. Untuk proyek data kecil ini, siapkan juga pilihan lingkungan Python lokal dan simpan pekerjaan agar dapat dilanjutkan ketika lingkungan notebook berakhir."
+     },
+     {
+      "q": "Kapan harus pindah ke GPU?",
+      "a": "Jangan pindah hanya karena skor model belum bagus. Periksa lebih dulu kualitas data, pemilihan fitur, dan cara evaluasi. Pertimbangkan kebutuhan GPU ketika jenis model serta skala pekerjaan memang memerlukannya. Proyek Iris dengan model klasik ini bertujuan mengajarkan alur ML, sehingga tidak menjadi patokan untuk latihan deep learning."
+     }
+    ]
+   },
+   "pv": {
+    "noOgAlt": true
+   },
+   "absHome": true,
+   "cardSfx": "l",
+   "metaBlk": true,
+   "en": {
+    "cat": "Practical AI &amp; ML Foundations",
+    "title": "Your First ML Project Without a GPU",
+    "desc": "Start a CPU ML project: choose a small dataset, separate training and test data, use a Pipeline, and check results before saving the model.",
+    "readMin": 4,
+    "heroAlt": "A navy-blue ceramic laptop with a clean screen showing a dotted trend chart sits on a large cream podium with a navy rim, next to a scatter of navy and gold beads. A blue glass tube winds from the laptop up cream stairs to a glass dome holding a small navy decision tree with gold beads.",
+    "toc": "<li><a href=\"#en-s1\">Choose a concrete first project</a></li><li><a href=\"#en-s2\">Practical steps</a></li><li><a href=\"#en-s3\">How to check</a></li><li><a href=\"#en-faq\">Frequently asked questions</a></li><li><a href=\"#en-s4\">GEO summary</a></li><li><a href=\"#en-s5\">Related articles</a></li><li><a href=\"#en-s6\">Sources</a></li>",
+    "kicker": "Series H · Practical AI &amp; ML Foundations · H2 <span class=\"badge-draft\">Draft · Preview</span>",
+    "dateText": "Draft Dec 13, 2026",
+    "heroFigure": "<img src=\"../proposal-img/fondasi2-1.webp?v=4\" width=\"960\" height=\"540\" alt=\"A navy-blue ceramic laptop with a clean screen showing a dotted trend chart sits on a large cream podium with a navy rim, next to a scatter of navy and gold beads. A blue glass tube winds from the laptop up cream stairs to a glass dome holding a small navy decision tree with gold beads.\" fetchpriority=\"high\" />",
+    "cta": {
+     "kick": "Summary",
+     "title": "Want the short version?",
+     "text": "Read the quick summary and FAQ on this page.",
+     "href": "#en-faq",
+     "btn": "Open the FAQ"
     },
-    {
-     "q": "How much data do I need for a first project?",
-     "a": "There is no single dataset size that suits every task. Requirements depend on example diversity, problem difficulty, and evaluation design. Start with a built-in dataset such as Iris to learn the workflow. Then assess whether your real project data represents the conditions the model will encounter after deployment."
+    "pagerAria": "Series H navigation",
+    "spMeta": "Series H · Part 2 of 4 · ",
+    "sideKick": "Series",
+    "sideTitle": "Practical AI &amp; ML Foundations",
+    "sideLine": "Series H, part 2 of 4.",
+    "body": "your-first-ml-project-without-a-gpu/page.en.body.html",
+    "prevSoon": {
+     "dir": "← Previous · H1 · Proposal",
+     "title": "When to Use Classic Machine Learning vs LLMs: A Budget-Friendly Guide for Beginners and Builders"
     },
-    {
-     "q": "What is data leakage?",
-     "a": "Data leakage occurs when information that should be unavailable during training influences the model or its selection. Scaling the entire dataset before splitting is one example. Split data early, use a Pipeline, and select settings through validation on the training data before inspecting results from the reserved test set."
+    "cardImgSrc": {
+     "from-prompt-engineering-to-context-engineering": {
+      "src": "proposal-img/fondasi3-1.webp?v=1",
+      "w": 960,
+      "h": 540
+     },
+     "structured-output-and-simple-evals": {
+      "src": "proposal-img/fondasi4-1.webp?v=1",
+      "w": 960,
+      "h": 540
+     },
+     "choosing-an-ai-model-differences-and-benchmarks": {
+      "src": "choosing-an-ai-model-differences-and-benchmarks/d5-1-v2-960.webp?v=2",
+      "w": 960,
+      "h": 540
+     }
     },
-    {
-     "q": "Is free Colab enough to start?",
-     "a": "Colab can provide a starting environment for notebook exercises, but do not depend on free GPU availability. Its official FAQ explains that resources and usage limits can change. For this small dataset project, keep a local Python option available and save your work so you can resume when a notebook environment ends."
+    "cardBadges": [
+     "from-prompt-engineering-to-context-engineering",
+     "structured-output-and-simple-evals",
+     "choosing-an-ai-model-differences-and-benchmarks"
+    ]
+   },
+   "id": {
+    "cat": "Fondasi AI &amp; ML Praktis",
+    "title": "Proyek ML Pertama Tanpa GPU Mahal",
+    "desc": "Mulai proyek ML di CPU: pilih data kecil, pisahkan data latih dan uji, gunakan Pipeline, lalu periksa hasil sebelum menyimpan model.",
+    "readMin": 4,
+    "heroAlt": "Laptop keramik biru navy dengan layar bersih berisi grafik tren bertitik berdiri di atas podium krem besar bertepi navy, di samping taburan manik biru navy dan emas. Pipa kaca biru berkelok dari laptop naik melewati tangga krem ke kubah kaca berisi pohon keputusan biru navy kecil dengan manik emas.",
+    "toc": "<li><a href=\"#id-s1\">Bangun satu proyek yang jelas</a></li><li><a href=\"#id-s2\">Langkah praktis</a></li><li><a href=\"#id-s3\">Cara memeriksa</a></li><li><a href=\"#id-faq\">Tanya jawab</a></li><li><a href=\"#id-s4\">Ringkasan GEO</a></li><li><a href=\"#id-s5\">Artikel terkait</a></li><li><a href=\"#id-s6\">Daftar sumber</a></li>",
+    "kicker": "Serial H · Fondasi AI &amp; ML Praktis · H2 <span class=\"badge-draft\">Draf · Pratinjau</span>",
+    "dateText": "Draf 13 Des 2026",
+    "heroFigure": "<img src=\"../proposal-img/fondasi2-1.webp?v=4\" width=\"960\" height=\"540\" alt=\"Laptop keramik biru navy dengan layar bersih berisi grafik tren bertitik berdiri di atas podium krem besar bertepi navy, di samping taburan manik biru navy dan emas. Pipa kaca biru berkelok dari laptop naik melewati tangga krem ke kubah kaca berisi pohon keputusan biru navy kecil dengan manik emas.\" fetchpriority=\"high\" />",
+    "cta": {
+     "kick": "Ringkas",
+     "title": "Mau versi singkat?",
+     "text": "Baca ringkasan cepat dan tanya jawab di halaman ini.",
+     "href": "#id-faq",
+     "btn": "Buka tanya jawab"
     },
-    {
-     "q": "When should I switch to a GPU?",
-     "a": "Do not switch simply because the model score looks disappointing. First check data quality, feature choices, and evaluation design. Consider a GPU when the model type and workload scale call for it. This Iris project teaches the classic ML workflow and does not establish hardware requirements for deep learning training."
-    }
-   ],
-   "body": "en.body.html",
-   "pager": "<nav class=\"series-pager\" aria-label=\"Series H navigation\"><span class=\"sp-card sp-prev sp-soon\"><span class=\"sp-dir\">← Previous · H1 · Proposal</span><span class=\"sp-title\">When to Use Classic Machine Learning vs LLMs: A Budget-Friendly Guide for Beginners and Builders</span></span><a class=\"sp-next\" href=\"../../from-prompt-engineering-to-context-engineering/en/\" rel=\"next\"><span class=\"sp-dir\">Next · H3 →</span><span class=\"sp-title\">From Prompt Engineering to Context Engineering: Managing Memory, Tokens, and Prompt Caching for Accurate, Low-Cost AI</span></a></nav><p class=\"sp-meta\">Series H · Part 2 of 4 · <a href=\"../../series-practical-ai-ml-foundations/en/\">See the whole series&nbsp;→</a></p>",
-   "cta": "<p class=\"kicker\">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and FAQ on this page.</p><a class=\"btn btn-lime btn-block\" href=\"#en-faq\">Open the FAQ</a>",
-   "sideLine": "Series H, part 2 of 4.",
-   "sideKick": "Series",
-   "seriesSlug": "series-practical-ai-ml-foundations",
-   "moreSeries": "See the whole series",
-   "moreAll": "See all articles"
-  },
-  "id": {
-   "title": "Proyek ML Pertama Tanpa GPU Mahal",
-   "desc": "Mulai proyek ML di CPU: pilih data kecil, pisahkan data latih dan uji, gunakan Pipeline, lalu periksa hasil sebelum menyimpan model.",
-   "mid": "1b8ef8",
-   "comment": "Draf pratinjau 2026-12-13. Alamat canonical memakai pola root; slug final menunggu redaksi. Halaman ini noindex.",
-   "dateModified": "2026-12-13",
-   "series": "Fondasi AI & ML Praktis",
-   "crumb": [
-    "Beranda",
-    "Blog",
-    "Proyek ML Pertama Tanpa GPU Mahal"
-   ],
-   "faqLd": [
-    {
-     "q": "Apakah machine learning butuh GPU?",
-     "a": "Tidak semua proyek machine learning membutuhkan GPU. Untuk latihan data tabel kecil dengan model klasik, mulailah dari CPU dan pahami alur pembagian, pelatihan, serta evaluasi data. Kebutuhan komputasi berubah mengikuti ukuran data dan jenis model. Proyek deep learning perlu penilaian kebutuhan perangkat tersendiri."
+    "pagerAria": "Navigasi Serial H",
+    "spMeta": "Serial H · Bagian 2 dari 4 · ",
+    "sideKick": "Serial",
+    "sideTitle": "Fondasi AI &amp; ML Praktis",
+    "sideLine": "Serial H, bagian 2 dari 4.",
+    "body": "your-first-ml-project-without-a-gpu/page.id.body.html",
+    "prevSoon": {
+     "dir": "← Sebelumnya · H1 · Usulan",
+     "title": "Kapan Pakai Machine Learning Klasik vs LLM: Panduan Hemat Biaya untuk Pemula dan Builder"
     },
-    {
-     "q": "Berapa data minimal untuk proyek pertama?",
-     "a": "Tidak ada satu jumlah data yang cocok untuk semua tugas. Kebutuhan bergantung pada keragaman contoh, kesulitan masalah, dan cara evaluasi. Untuk mempelajari alur kerja, gunakan dataset bawaan seperti Iris. Setelah itu, periksa apakah data proyek nyata cukup mewakili kondisi yang akan dihadapi model."
+    "cardImgSrc": {
+     "from-prompt-engineering-to-context-engineering": {
+      "src": "proposal-img/fondasi3-1.webp?v=1",
+      "w": 960,
+      "h": 540
+     },
+     "structured-output-and-simple-evals": {
+      "src": "proposal-img/fondasi4-1.webp?v=1",
+      "w": 960,
+      "h": 540
+     },
+     "choosing-an-ai-model-differences-and-benchmarks": {
+      "src": "choosing-an-ai-model-differences-and-benchmarks/d5-1-v2-960.webp?v=2",
+      "w": 960,
+      "h": 540
+     }
     },
-    {
-     "q": "Apa itu data leakage?",
-     "a": "Data leakage terjadi ketika informasi yang seharusnya belum tersedia saat pelatihan ikut memengaruhi model atau pemilihannya. Contohnya, menghitung penskalaan dari seluruh dataset sebelum membagi data. Pisahkan data lebih awal, gunakan Pipeline, dan pilih pengaturan melalui validasi pada data latih sebelum membuka hasil data uji."
-    },
-    {
-     "q": "Apakah Colab gratis cukup untuk mulai?",
-     "a": "Colab dapat menjadi tempat memulai latihan notebook, tetapi jangan bergantung pada ketersediaan GPU gratis. FAQ resminya menjelaskan bahwa sumber daya dan batas pemakaian dapat berubah. Untuk proyek data kecil ini, siapkan juga pilihan lingkungan Python lokal dan simpan pekerjaan agar dapat dilanjutkan ketika lingkungan notebook berakhir."
-    },
-    {
-     "q": "Kapan harus pindah ke GPU?",
-     "a": "Jangan pindah hanya karena skor model belum bagus. Periksa lebih dulu kualitas data, pemilihan fitur, dan cara evaluasi. Pertimbangkan kebutuhan GPU ketika jenis model serta skala pekerjaan memang memerlukannya. Proyek Iris dengan model klasik ini bertujuan mengajarkan alur ML, sehingga tidak menjadi patokan untuk latihan deep learning."
-    }
-   ],
-   "banner": "<div class=\"pv-banner is-draft\" role=\"note\"><span lang=\"id\">DRAF · Pratinjau, belum tayang</span><span aria-hidden=\"true\"> · </span><span lang=\"en\">DRAFT · Preview, not live</span></div>\n",
-   "crumbSeries": "Fondasi AI &amp; ML Praktis",
-   "kicker": "Serial H · Fondasi AI &amp; ML Praktis · H2",
-   "badge": "Draf · Pratinjau",
-   "h1": "Proyek ML Pertama Tanpa GPU Mahal",
-   "lead": "Mulai proyek ML di CPU: pilih data kecil, pisahkan data latih dan uji, gunakan Pipeline, lalu periksa hasil sebelum menyimpan model.",
-   "dt": "2026-12-13",
-   "dateText": "Draf 13 Des 2026",
-   "read": "4 menit baca",
-   "heroSrc": "../../proposal-img/fondasi2-1.webp?v=4",
-   "heroAlt": "Laptop keramik biru navy dengan layar bersih berisi grafik tren bertitik berdiri di atas podium krem besar bertepi navy, di samping taburan manik biru navy dan emas. Pipa kaca biru berkelok dari laptop naik melewati tangga krem ke kubah kaca berisi pohon keputusan biru navy kecil dengan manik emas.",
-   "heroSize": "960x540",
-   "tocTitle": "Di halaman ini",
-   "toc": "<li><a href=\"#id-s1\">Bangun satu proyek yang jelas</a></li><li><a href=\"#id-s2\">Langkah praktis</a></li><li><a href=\"#id-s3\">Cara memeriksa</a></li><li><a href=\"#id-faq\">Tanya jawab</a></li><li><a href=\"#id-s4\">Ringkasan GEO</a></li><li><a href=\"#id-s5\">Artikel terkait</a></li><li><a href=\"#id-s6\">Daftar sumber</a></li>",
-   "faq": [
-    {
-     "q": "Apakah machine learning butuh GPU?",
-     "a": "Tidak semua proyek machine learning membutuhkan GPU. Untuk latihan data tabel kecil dengan model klasik, mulailah dari CPU dan pahami alur pembagian, pelatihan, serta evaluasi data. Kebutuhan komputasi berubah mengikuti ukuran data dan jenis model. Proyek deep learning perlu penilaian kebutuhan perangkat tersendiri."
-    },
-    {
-     "q": "Berapa data minimal untuk proyek pertama?",
-     "a": "Tidak ada satu jumlah data yang cocok untuk semua tugas. Kebutuhan bergantung pada keragaman contoh, kesulitan masalah, dan cara evaluasi. Untuk mempelajari alur kerja, gunakan dataset bawaan seperti Iris. Setelah itu, periksa apakah data proyek nyata cukup mewakili kondisi yang akan dihadapi model."
-    },
-    {
-     "q": "Apa itu data leakage?",
-     "a": "Data leakage terjadi ketika informasi yang seharusnya belum tersedia saat pelatihan ikut memengaruhi model atau pemilihannya. Contohnya, menghitung penskalaan dari seluruh dataset sebelum membagi data. Pisahkan data lebih awal, gunakan Pipeline, dan pilih pengaturan melalui validasi pada data latih sebelum membuka hasil data uji."
-    },
-    {
-     "q": "Apakah Colab gratis cukup untuk mulai?",
-     "a": "Colab dapat menjadi tempat memulai latihan notebook, tetapi jangan bergantung pada ketersediaan GPU gratis. FAQ resminya menjelaskan bahwa sumber daya dan batas pemakaian dapat berubah. Untuk proyek data kecil ini, siapkan juga pilihan lingkungan Python lokal dan simpan pekerjaan agar dapat dilanjutkan ketika lingkungan notebook berakhir."
-    },
-    {
-     "q": "Kapan harus pindah ke GPU?",
-     "a": "Jangan pindah hanya karena skor model belum bagus. Periksa lebih dulu kualitas data, pemilihan fitur, dan cara evaluasi. Pertimbangkan kebutuhan GPU ketika jenis model serta skala pekerjaan memang memerlukannya. Proyek Iris dengan model klasik ini bertujuan mengajarkan alur ML, sehingga tidak menjadi patokan untuk latihan deep learning."
-    }
-   ],
-   "body": "id.body.html",
-   "pager": "<nav class=\"series-pager\" aria-label=\"Navigasi Serial H\"><span class=\"sp-card sp-prev sp-soon\"><span class=\"sp-dir\">← Sebelumnya · H1 · Usulan</span><span class=\"sp-title\">Kapan Pakai Machine Learning Klasik vs LLM: Panduan Hemat Biaya untuk Pemula dan Builder</span></span><a class=\"sp-next\" href=\"../../from-prompt-engineering-to-context-engineering/id/\" rel=\"next\"><span class=\"sp-dir\">Berikutnya · H3 →</span><span class=\"sp-title\">Prompt Engineering ke Context Engineering: Cara Mengatur Memori, Token, dan Prompt Caching agar AI Lebih Akurat dan Hemat</span></a></nav><p class=\"sp-meta\">Serial H · Bagian 2 dari 4 · <a href=\"../../series-practical-ai-ml-foundations/id/\">Lihat seluruh serial&nbsp;→</a></p>",
-   "cta": "<p class=\"kicker\">// Ringkas</p><h3>Mau versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class=\"btn btn-lime btn-block\" href=\"#id-faq\">Buka tanya jawab</a>",
-   "sideLine": "Serial H, bagian 2 dari 4.",
-   "sideKick": "Serial",
-   "seriesSlug": "series-practical-ai-ml-foundations",
-   "moreSeries": "Lihat seluruh serial",
-   "moreAll": "Lihat semua artikel"
+    "cardBadges": [
+     "from-prompt-engineering-to-context-engineering",
+     "structured-output-and-simple-evals",
+     "choosing-an-ai-model-differences-and-benchmarks"
+    ]
+   }
   }
  }
 }

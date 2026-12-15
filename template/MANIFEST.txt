@@ -141,8 +141,8 @@ d8b011a276b467d839c747405f3241db  ./preview/blog/deterministic-workflows-vs-ai-a
 59022a234b6e3b8172e6761cfb8a4b9d  ./preview/blog/docker-for-beginners-run-apps-on-vps/index.html
 2e0601668db843cd40c437bbbde03816  ./preview/blog/en/index.html
 acd0d64e9616ca68cd15b4ac33d90e5a  ./preview/blog/feed.xml
-3f703a2bba5b4ae88279329720d068d5  ./preview/blog/from-prompt-engineering-to-context-engineering/en/index.html
-57715874f8bdcc4d91eb927cdfb848bc  ./preview/blog/from-prompt-engineering-to-context-engineering/id/index.html
+9073519a96728a8ff5a04e05d1d0785d  ./preview/blog/from-prompt-engineering-to-context-engineering/en/index.html
+746cc773f257e9ff5c5700b85a078a79  ./preview/blog/from-prompt-engineering-to-context-engineering/id/index.html
 785d470995858754d15464db17cbcf1d  ./preview/blog/glosarium/en/index.html
 49a19af3d1de3f329a6223abdbef0037  ./preview/blog/glosarium/id/index.html
 44e964390324aff8eb063bfcfa850278  ./preview/blog/id/index.html
@@ -231,8 +231,8 @@ d18ebc9406cfd352a8a0b53d340f6f4a  ./preview/blog/start-here/id/index.html
 0edb9b747831c88b975e073c7d00a4af  ./preview/blog/store-secrets-and-api-keys-safely-vps/en/index.html
 2b8d2053629d8efb886280527c4f09f6  ./preview/blog/store-secrets-and-api-keys-safely-vps/id/index.html
 bc956504a0dbbb19b6bee114777ad729  ./preview/blog/store-secrets-and-api-keys-safely-vps/index.html
-7f8e1ae0134378d8ab18428de80257e1  ./preview/blog/structured-output-and-simple-evals/en/index.html
-3bded94b44fec83fbcd4c903731f5a27  ./preview/blog/structured-output-and-simple-evals/id/index.html
+824158f7e9202db1cfbcc58acfae1e69  ./preview/blog/structured-output-and-simple-evals/en/index.html
+b486f1f747ff3921e400aac68ca0ac87  ./preview/blog/structured-output-and-simple-evals/id/index.html
 7a1e1a61c74892733c12c41b59e9250a  ./preview/blog/system-design-basics-for-ai-builders/en/index.html
 44b00980fcc5130f17f66344a819d740  ./preview/blog/system-design-basics-for-ai-builders/id/index.html
 dba95f77dc04c2f1860fec8814d5a6e5  ./preview/blog/system-design-basics-for-ai-builders/index.html
@@ -254,5 +254,5 @@ ccbee5c8efac0181fe691822fff51701  ./preview/blog/workflows-loops-ai-agents-when-
 230a5c90a195d3ed29e46d6236dff25a  ./preview/blog/your-first-ai-assistant-free-or-paid/en/index.html
 2b39a39132a9fd6fff6471d19f02baa3  ./preview/blog/your-first-ai-assistant-free-or-paid/id/index.html
 5a019bb1cc137453bc44fe1edfc0ac6b  ./preview/blog/your-first-ai-assistant-free-or-paid/index.html
-52f9732c4147ac6b482eb6f7423e14c0  ./preview/blog/your-first-ml-project-without-a-gpu/en/index.html
-d546f615932fee7a9964778c0d87b17a  ./preview/blog/your-first-ml-project-without-a-gpu/id/index.html
+6517a377e0e09bd7348a22039d95a089  ./preview/blog/your-first-ml-project-without-a-gpu/en/index.html
+40ec0b08d60c4ade5180a741f12f1ffc  ./preview/blog/your-first-ml-project-without-a-gpu/id/index.html

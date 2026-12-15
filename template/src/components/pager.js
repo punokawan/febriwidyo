@@ -16,6 +16,7 @@ module.exports = {
     const prev = series.articles[idx - 1], next = series.articles[idx + 1];
     const pt = D.pagerTitles || {};
     if (prev) pager += '<a class="sp-prev" href="' + href(prev) + '" rel="prev"><span class="sp-dir">' + fmt(I.prev, { p: label(prev) }) + '</span><span class="sp-title">' + (pt.prev || target(prev).editions.page[l].title) + '</span></a>';
+    else if (D.prevSoon) pager += '<span class="sp-card sp-prev sp-soon"><span class="sp-dir">' + D.prevSoon.dir + '</span><span class="sp-title">' + D.prevSoon.title + '</span></span>'; // bagian sebelumnya masih usulan: kartu tanpa tautan
     else if (!D.noEmpty) pager += '<span class="sp-card sp-empty">' + I.pagerEmpty + '</span>';
     const no = D.nextOverride;
     if (no) pager += '<a class="sp-next" href="' + href(no.slug) + '" rel="next"><span class="sp-dir">' + no.dir + '</span><span class="sp-title">' + no.title + '</span></a>';

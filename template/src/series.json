@@ -240,9 +240,12 @@
    "en": "Practical AI &amp; ML Foundations"
   },
   "total": 4,
-  "articles": [],
+  "articles": [
+   "your-first-ml-project-without-a-gpu",
+   "from-prompt-engineering-to-context-engineering",
+   "structured-output-and-simple-evals"
+  ],
   "codes": [
-   "H1",
    "H2",
    "H3",
    "H4"
