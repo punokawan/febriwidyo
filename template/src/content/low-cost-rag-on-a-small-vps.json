@@ -1,147 +1,383 @@
 {
  "slug": "low-cost-rag-on-a-small-vps",
- "kind": "stub",
+ "kind": "article",
  "status": "draft",
- "langs": {
-  "en": {
-   "title": "Low-Cost RAG on a Small VPS",
-   "desc": "Build RAG around documents, embeddings, and vector retrieval. Compare pgvector and sqlite-vec, then estimate costs from explicit token assumptions.",
-   "mid": "1b8ef8",
-   "comment": "Draf pratinjau 2026-12-13. Alamat canonical memakai pola root; slug final menunggu redaksi. Halaman ini noindex.",
+ "skipRoot": true,
+ "date": "2026-12-13",
+ "moreRead": [
+  "safe-controlled-vibe-coding",
+  "deterministic-workflows-vs-ai-agents",
+  {
+   "slug": "choosing-data-storage-sqlite-postgres-agent-memory",
+   "plain": true
+  }
+ ],
+ "editions": {
+  "page": {
+   "langScript": "v1",
+   "components": [
+    "preview",
+    "meta-article",
+    "hero",
+    {
+     "post-layout": [
+      "toc",
+      {
+       "prose": [
+        "body",
+        "faq",
+        "pager"
+       ]
+      },
+      "aside"
+     ]
+    },
+    "related"
+   ],
    "dateModified": "2026-12-13",
-   "series": "Low-Cost, Controlled AI Apps & Agents",
-   "crumb": [
-    "Home",
-    "Blog",
-    "Low-Cost RAG on a Small VPS"
+   "styles": [
+    "@style-u866b24.html",
+    "@style-u458368.html",
+    "@series-style-pv.html",
+    "@style-u64bad5.html",
+    "@style-sp-css.html"
    ],
-   "faqLd": [
-    {
-     "q": "Does RAG require a GPU?",
-     "a": "A RAG design can use API embeddings rather than running an embedding model locally on the VPS. Compute requirements still depend on the chosen components. Assess collection size, storage, and the answer model separately. Do not assume every local model will fit simply because the VPS can already run the application."
+   "head": {
+    "en": {
+     "title": "Low-Cost RAG on a Small VPS",
+     "desc": "Build RAG around documents, embeddings, and vector retrieval. Compare pgvector and sqlite-vec, then estimate costs from explicit token assumptions.",
+     "ogTitle": "Low-Cost RAG on a Small VPS",
+     "ogDesc": "Build RAG around documents, embeddings, and vector retrieval. Compare pgvector and sqlite-vec, then estimate costs from explicit token assumptions.",
+     "ogAlt": "",
+     "twTitle": "Low-Cost RAG on a Small VPS",
+     "twDesc": "Build RAG around documents, embeddings, and vector retrieval. Compare pgvector and sqlite-vec, then estimate costs from explicit token assumptions.",
+     "ld": {
+      "raw": {
+       "@context": "https://schema.org",
+       "@graph": [
+        {
+         "@type": "BlogPosting",
+         "headline": "Low-Cost RAG on a Small VPS",
+         "description": "Build RAG around documents, embeddings, and vector retrieval. Compare pgvector and sqlite-vec, then estimate costs from explicit token assumptions.",
+         "inLanguage": "en",
+         "author": {
+          "@type": "Person",
+          "name": "Febrianto Widyoutomo",
+          "url": "https://punokawan.github.io/febriwidyo/"
+         },
+         "dateModified": "2026-12-13",
+         "url": "https://punokawan.github.io/febriwidyo/blog/low-cost-rag-on-a-small-vps/en/",
+         "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/low-cost-rag-on-a-small-vps/en/",
+         "isPartOf": {
+          "@type": "CreativeWorkSeries",
+          "name": "Low-Cost, Controlled AI Apps & Agents"
+         }
+        },
+        {
+         "@type": "FAQPage",
+         "inLanguage": "en",
+         "mainEntity": [
+          {
+           "@type": "Question",
+           "name": "Does RAG require a GPU?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A RAG design can use API embeddings rather than running an embedding model locally on the VPS. Compute requirements still depend on the chosen components. Assess collection size, storage, and the answer model separately. Do not assume every local model will fit simply because the VPS can already run the application."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "Should I choose pgvector or sqlite-vec?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start with your existing storage environment and application requirements. Consider pgvector when your data lives in Postgres, and sqlite-vec for a SQLite-based design. Check update operations, memory usage, and compatibility. The checked source describes sqlite-vec as pre-v1, so prepare for changes and keep copies of data before upgrading."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "How much does embedding 1000 pages cost?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Assuming 500 tokens per page, 1000 pages produce 500000 tokens. At the Standard text-embedding-3-small rate of USD 0.02 per 1000000 tokens checked December 13, 2026, initial embeddings cost USD 0.01 in this example. That excludes question embeddings, document updates, answer generation, storage, and the cost of the VPS."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "How can I reduce invented RAG answers?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check that retrieval finds the right source before judging answer wording. Ask answers to reference available passages and define behavior when information is missing. Use questions with reference answers and questions outside the documents to test both situations. Source references still need checking rather than acceptance merely because they look convincing."
+           }
+          }
+         ]
+        },
+        {
+         "@type": "BreadcrumbList",
+         "itemListElement": [
+          {
+           "@type": "ListItem",
+           "position": 1,
+           "name": "Home",
+           "item": "https://punokawan.github.io/febriwidyo/"
+          },
+          {
+           "@type": "ListItem",
+           "position": 2,
+           "name": "Blog",
+           "item": "https://punokawan.github.io/febriwidyo/blog/"
+          },
+          {
+           "@type": "ListItem",
+           "position": 3,
+           "name": "Low-Cost RAG on a Small VPS",
+           "item": "https://punokawan.github.io/febriwidyo/blog/low-cost-rag-on-a-small-vps/en/"
+          }
+         ]
+        }
+       ]
+      },
+      "rawFaqLang": "en",
+      "cfgFaq": [
+       "@type",
+       "inLanguage",
+       "mainEntity"
+      ]
+     },
+     "xDef": "en/",
+     "comments": [
+      "<!-- Draf pratinjau 2026-12-13. Alamat canonical memakai pola root; slug final menunggu redaksi. Halaman ini noindex. -->"
+     ]
     },
-    {
-     "q": "Should I choose pgvector or sqlite-vec?",
-     "a": "Start with your existing storage environment and application requirements. Consider pgvector when your data lives in Postgres, and sqlite-vec for a SQLite-based design. Check update operations, memory usage, and compatibility. The checked source describes sqlite-vec as pre-v1, so prepare for changes and keep copies of data before upgrading."
-    },
-    {
-     "q": "How much does embedding 1000 pages cost?",
-     "a": "Assuming 500 tokens per page, 1000 pages produce 500000 tokens. At the Standard text-embedding-3-small rate of USD 0.02 per 1000000 tokens checked December 13, 2026, initial embeddings cost USD 0.01 in this example. That excludes question embeddings, document updates, answer generation, storage, and the cost of the VPS."
-    },
-    {
-     "q": "How can I reduce invented RAG answers?",
-     "a": "Check that retrieval finds the right source before judging answer wording. Ask answers to reference available passages and define behavior when information is missing. Use questions with reference answers and questions outside the documents to test both situations. Source references still need checking rather than acceptance merely because they look convincing."
+    "id": {
+     "title": "RAG Hemat di VPS Kecil",
+     "desc": "Susun RAG dari dokumen, embedding, dan pencarian vektor. Bandingkan pgvector dengan sqlite-vec serta hitung biaya dari asumsi token yang jelas.",
+     "ogTitle": "RAG Hemat di VPS Kecil",
+     "ogDesc": "Susun RAG dari dokumen, embedding, dan pencarian vektor. Bandingkan pgvector dengan sqlite-vec serta hitung biaya dari asumsi token yang jelas.",
+     "ogAlt": "",
+     "twTitle": "RAG Hemat di VPS Kecil",
+     "twDesc": "Susun RAG dari dokumen, embedding, dan pencarian vektor. Bandingkan pgvector dengan sqlite-vec serta hitung biaya dari asumsi token yang jelas.",
+     "ld": {
+      "raw": {
+       "@context": "https://schema.org",
+       "@graph": [
+        {
+         "@type": "BlogPosting",
+         "headline": "RAG Hemat di VPS Kecil",
+         "description": "Susun RAG dari dokumen, embedding, dan pencarian vektor. Bandingkan pgvector dengan sqlite-vec serta hitung biaya dari asumsi token yang jelas.",
+         "inLanguage": "id",
+         "author": {
+          "@type": "Person",
+          "name": "Febrianto Widyoutomo",
+          "url": "https://punokawan.github.io/febriwidyo/"
+         },
+         "dateModified": "2026-12-13",
+         "url": "https://punokawan.github.io/febriwidyo/blog/low-cost-rag-on-a-small-vps/id/",
+         "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/low-cost-rag-on-a-small-vps/id/",
+         "isPartOf": {
+          "@type": "CreativeWorkSeries",
+          "name": "Aplikasi & Agen AI Hemat dan Terkendali"
+         }
+        },
+        {
+         "@type": "FAQPage",
+         "inLanguage": "id",
+         "mainEntity": [
+          {
+           "@type": "Question",
+           "name": "Apakah RAG membutuhkan GPU?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rancangan RAG dapat memakai embedding melalui API sehingga tidak perlu menjalankan model embedding lokal pada VPS. Namun, kebutuhan komputasi tetap bergantung pada komponen yang dipilih. Periksa ukuran koleksi, penyimpanan, dan model jawaban secara terpisah. Jangan menganggap semua model lokal akan muat hanya karena VPS sudah bisa menjalankan aplikasi."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "Pilih pgvector atau sqlite-vec?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mulailah dari lingkungan penyimpanan yang sudah dipakai dan kebutuhan aplikasi. pgvector layak dipertimbangkan jika data berada di Postgres, sedangkan sqlite-vec merupakan pilihan untuk rancangan SQLite. Periksa operasi pembaruan, penggunaan memori, dan kompatibilitas. sqlite-vec masih pra-v1 menurut sumber yang dicek, sehingga perubahan perlu dipersiapkan dengan salinan data."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "Berapa biaya embedding 1000 halaman?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dengan asumsi 500 token per halaman, 1000 halaman menghasilkan 500000 token. Pada tarif Standard text-embedding-3-small USD 0.02 per 1000000 token yang dicek 13 Desember 2026, contoh biaya embedding awal adalah USD 0.01. Itu belum mencakup embedding pertanyaan, pembaruan dokumen, model jawaban, penyimpanan, atau biaya VPS."
+           }
+          },
+          {
+           "@type": "Question",
+           "name": "Bagaimana mengurangi jawaban RAG yang mengarang?",
+           "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Periksa apakah pencarian mengambil sumber yang benar sebelum menilai kalimat jawaban. Minta jawaban merujuk potongan dokumen yang tersedia dan tetapkan perilaku saat informasi tidak ditemukan. Gunakan pertanyaan berjawaban acuan serta pertanyaan di luar dokumen untuk menguji kedua keadaan. Rujukan sumber tetap perlu diperiksa, bukan diterima hanya karena tampil meyakinkan."
+           }
+          }
+         ]
+        },
+        {
+         "@type": "BreadcrumbList",
+         "itemListElement": [
+          {
+           "@type": "ListItem",
+           "position": 1,
+           "name": "Beranda",
+           "item": "https://punokawan.github.io/febriwidyo/"
+          },
+          {
+           "@type": "ListItem",
+           "position": 2,
+           "name": "Blog",
+           "item": "https://punokawan.github.io/febriwidyo/blog/"
+          },
+          {
+           "@type": "ListItem",
+           "position": 3,
+           "name": "RAG Hemat di VPS Kecil",
+           "item": "https://punokawan.github.io/febriwidyo/blog/low-cost-rag-on-a-small-vps/id/"
+          }
+         ]
+        }
+       ]
+      },
+      "rawFaqLang": "id",
+      "cfgFaq": [
+       "@type",
+       "inLanguage",
+       "mainEntity"
+      ]
+     },
+     "xDef": "en/",
+     "comments": [
+      "<!-- Draf pratinjau 2026-12-13. Alamat canonical memakai pola root; slug final menunggu redaksi. Halaman ini noindex. -->"
+     ]
     }
-   ],
-   "banner": "<div class=\"pv-banner is-draft\" role=\"note\"><span lang=\"id\">DRAF · Pratinjau, belum tayang</span><span aria-hidden=\"true\"> · </span><span lang=\"en\">DRAFT · Preview, not live</span></div>\n",
-   "crumbSeries": "Low-Cost, Controlled AI Apps &amp; Agents",
-   "kicker": "Series I · Low-Cost, Controlled AI Apps &amp; Agents · I2",
-   "badge": "Draft · Preview",
-   "h1": "Low-Cost RAG on a Small VPS",
-   "lead": "Build RAG around documents, embeddings, and vector retrieval. Compare pgvector and sqlite-vec, then estimate costs from explicit token assumptions.",
-   "dt": "2026-12-13",
-   "dateText": "Draft Dec 13, 2026",
-   "read": "4 min read",
-   "heroSrc": "../../proposal-img/aplikasi2-hero.webp?v=1",
-   "heroAlt": "A jade-green mini server on a cream podium with stacks of document cards and a green glass tube leading to a magnifier inside a glass dome.",
-   "tocTitle": "On this page",
-   "toc": "<li><a href=\"#en-s1\">RAG in four steps</a></li><li><a href=\"#en-s2\">Choose vector storage</a></li><li><a href=\"#en-s3\">An embedding cost example</a></li><li><a href=\"#en-s4\">How to check</a></li><li><a href=\"#en-faq\">Frequently asked questions</a></li><li><a href=\"#en-s5\">GEO summary</a></li><li><a href=\"#en-s6\">Related articles</a></li><li><a href=\"#en-s7\">Sources</a></li>",
-   "faq": [
-    {
-     "q": "Does RAG require a GPU?",
-     "a": "A RAG design can use API embeddings rather than running an embedding model locally on the VPS. Compute requirements still depend on the chosen components. Assess collection size, storage, and the answer model separately. Do not assume every local model will fit simply because the VPS can already run the application."
+   },
+   "faq": {
+    "en": [
+     {
+      "q": "Does RAG require a GPU?",
+      "a": "A RAG design can use API embeddings rather than running an embedding model locally on the VPS. Compute requirements still depend on the chosen components. Assess collection size, storage, and the answer model separately. Do not assume every local model will fit simply because the VPS can already run the application."
+     },
+     {
+      "q": "Should I choose pgvector or sqlite-vec?",
+      "a": "Start with your existing storage environment and application requirements. Consider pgvector when your data lives in Postgres, and sqlite-vec for a SQLite-based design. Check update operations, memory usage, and compatibility. The checked source describes sqlite-vec as pre-v1, so prepare for changes and keep copies of data before upgrading."
+     },
+     {
+      "q": "How much does embedding 1000 pages cost?",
+      "a": "Assuming 500 tokens per page, 1000 pages produce 500000 tokens. At the Standard text-embedding-3-small rate of USD 0.02 per 1000000 tokens checked December 13, 2026, initial embeddings cost USD 0.01 in this example. That excludes question embeddings, document updates, answer generation, storage, and the cost of the VPS."
+     },
+     {
+      "q": "How can I reduce invented RAG answers?",
+      "a": "Check that retrieval finds the right source before judging answer wording. Ask answers to reference available passages and define behavior when information is missing. Use questions with reference answers and questions outside the documents to test both situations. Source references still need checking rather than acceptance merely because they look convincing."
+     }
+    ],
+    "id": [
+     {
+      "q": "Apakah RAG membutuhkan GPU?",
+      "a": "Rancangan RAG dapat memakai embedding melalui API sehingga tidak perlu menjalankan model embedding lokal pada VPS. Namun, kebutuhan komputasi tetap bergantung pada komponen yang dipilih. Periksa ukuran koleksi, penyimpanan, dan model jawaban secara terpisah. Jangan menganggap semua model lokal akan muat hanya karena VPS sudah bisa menjalankan aplikasi."
+     },
+     {
+      "q": "Pilih pgvector atau sqlite-vec?",
+      "a": "Mulailah dari lingkungan penyimpanan yang sudah dipakai dan kebutuhan aplikasi. pgvector layak dipertimbangkan jika data berada di Postgres, sedangkan sqlite-vec merupakan pilihan untuk rancangan SQLite. Periksa operasi pembaruan, penggunaan memori, dan kompatibilitas. sqlite-vec masih pra-v1 menurut sumber yang dicek, sehingga perubahan perlu dipersiapkan dengan salinan data."
+     },
+     {
+      "q": "Berapa biaya embedding 1000 halaman?",
+      "a": "Dengan asumsi 500 token per halaman, 1000 halaman menghasilkan 500000 token. Pada tarif Standard text-embedding-3-small USD 0.02 per 1000000 token yang dicek 13 Desember 2026, contoh biaya embedding awal adalah USD 0.01. Itu belum mencakup embedding pertanyaan, pembaruan dokumen, model jawaban, penyimpanan, atau biaya VPS."
+     },
+     {
+      "q": "Bagaimana mengurangi jawaban RAG yang mengarang?",
+      "a": "Periksa apakah pencarian mengambil sumber yang benar sebelum menilai kalimat jawaban. Minta jawaban merujuk potongan dokumen yang tersedia dan tetapkan perilaku saat informasi tidak ditemukan. Gunakan pertanyaan berjawaban acuan serta pertanyaan di luar dokumen untuk menguji kedua keadaan. Rujukan sumber tetap perlu diperiksa, bukan diterima hanya karena tampil meyakinkan."
+     }
+    ]
+   },
+   "pv": {
+    "noOgAlt": true
+   },
+   "absHome": true,
+   "cardSfx": "l",
+   "metaBlk": true,
+   "en": {
+    "cat": "Low-Cost, Controlled AI Apps &amp; Agents",
+    "title": "Low-Cost RAG on a Small VPS",
+    "desc": "Build RAG around documents, embeddings, and vector retrieval. Compare pgvector and sqlite-vec, then estimate costs from explicit token assumptions.",
+    "readMin": 4,
+    "heroAlt": "A jade-green mini server on a cream podium with stacks of document cards and a green glass tube leading to a magnifier inside a glass dome.",
+    "toc": "<li><a href=\"#en-s1\">RAG in four steps</a></li><li><a href=\"#en-s2\">Choose vector storage</a></li><li><a href=\"#en-s3\">An embedding cost example</a></li><li><a href=\"#en-s4\">How to check</a></li><li><a href=\"#en-faq\">Frequently asked questions</a></li><li><a href=\"#en-s5\">GEO summary</a></li><li><a href=\"#en-s6\">Related articles</a></li><li><a href=\"#en-s7\">Sources</a></li>",
+    "kicker": "Series I · Low-Cost, Controlled AI Apps &amp; Agents · I2 <span class=\"badge-draft\">Draft · Preview</span>",
+    "dateText": "Draft Dec 13, 2026",
+    "heroFigure": "<img src=\"../proposal-img/aplikasi2-hero.webp?v=1\" width=\"1600\" height=\"900\" alt=\"A jade-green mini server on a cream podium with stacks of document cards and a green glass tube leading to a magnifier inside a glass dome.\" fetchpriority=\"high\" />",
+    "cta": {
+     "kick": "Summary",
+     "title": "Want the short version?",
+     "text": "Read the quick summary and FAQ on this page.",
+     "href": "#en-faq",
+     "btn": "Open the FAQ"
     },
-    {
-     "q": "Should I choose pgvector or sqlite-vec?",
-     "a": "Start with your existing storage environment and application requirements. Consider pgvector when your data lives in Postgres, and sqlite-vec for a SQLite-based design. Check update operations, memory usage, and compatibility. The checked source describes sqlite-vec as pre-v1, so prepare for changes and keep copies of data before upgrading."
+    "pagerAria": "Series I navigation",
+    "spMeta": "Series I · Part 2 of 5 · ",
+    "sideKick": "Series",
+    "sideTitle": "Low-Cost, Controlled AI Apps &amp; Agents",
+    "sideLine": "Series I, part 2 of 5.",
+    "body": "low-cost-rag-on-a-small-vps/page.en.body.html",
+    "cardImgSrc": {
+     "safe-controlled-vibe-coding": {
+      "src": "proposal-img/aplikasi1-hero.webp?v=1",
+      "w": 1600,
+      "h": 900
+     },
+     "deterministic-workflows-vs-ai-agents": {
+      "src": "proposal-img/aplikasi3-hero.webp?v=1",
+      "w": 1600,
+      "h": 900
+     }
     },
-    {
-     "q": "How much does embedding 1000 pages cost?",
-     "a": "Assuming 500 tokens per page, 1000 pages produce 500000 tokens. At the Standard text-embedding-3-small rate of USD 0.02 per 1000000 tokens checked December 13, 2026, initial embeddings cost USD 0.01 in this example. That excludes question embeddings, document updates, answer generation, storage, and the cost of the VPS."
+    "cardBadges": [
+     "safe-controlled-vibe-coding",
+     "deterministic-workflows-vs-ai-agents"
+    ]
+   },
+   "id": {
+    "cat": "Aplikasi &amp; Agen AI Hemat dan Terkendali",
+    "title": "RAG Hemat di VPS Kecil",
+    "desc": "Susun RAG dari dokumen, embedding, dan pencarian vektor. Bandingkan pgvector dengan sqlite-vec serta hitung biaya dari asumsi token yang jelas.",
+    "readMin": 4,
+    "heroAlt": "Server mini hijau giok di podium krem, tumpukan kartu dokumen di depannya, dan pipa kaca hijau menuju kaca pembesar di dalam kubah kaca.",
+    "toc": "<li><a href=\"#id-s1\">RAG dalam empat langkah</a></li><li><a href=\"#id-s2\">Pilih penyimpan vektor</a></li><li><a href=\"#id-s3\">Contoh hitung biaya embedding</a></li><li><a href=\"#id-s4\">Cara memeriksa</a></li><li><a href=\"#id-faq\">Tanya jawab</a></li><li><a href=\"#id-s5\">Ringkasan GEO</a></li><li><a href=\"#id-s6\">Artikel terkait</a></li><li><a href=\"#id-s7\">Daftar sumber</a></li>",
+    "kicker": "Serial I · Aplikasi &amp; Agen AI Hemat dan Terkendali · I2 <span class=\"badge-draft\">Draf · Pratinjau</span>",
+    "dateText": "Draf 13 Des 2026",
+    "heroFigure": "<img src=\"../proposal-img/aplikasi2-hero.webp?v=1\" width=\"1600\" height=\"900\" alt=\"Server mini hijau giok di podium krem, tumpukan kartu dokumen di depannya, dan pipa kaca hijau menuju kaca pembesar di dalam kubah kaca.\" fetchpriority=\"high\" />",
+    "cta": {
+     "kick": "Ringkas",
+     "title": "Mau versi singkat?",
+     "text": "Baca ringkasan cepat dan tanya jawab di halaman ini.",
+     "href": "#id-faq",
+     "btn": "Buka tanya jawab"
     },
-    {
-     "q": "How can I reduce invented RAG answers?",
-     "a": "Check that retrieval finds the right source before judging answer wording. Ask answers to reference available passages and define behavior when information is missing. Use questions with reference answers and questions outside the documents to test both situations. Source references still need checking rather than acceptance merely because they look convincing."
-    }
-   ],
-   "body": "en.body.html",
-   "pager": "<nav class=\"series-pager\" aria-label=\"Series I navigation\"><a class=\"sp-prev\" href=\"../../safe-controlled-vibe-coding/en/\" rel=\"prev\"><span class=\"sp-dir\">← Previous · I1</span><span class=\"sp-title\">Safe and Controlled Vibe Coding: Spec-Driven Workflows, Git Checkpoints, Automated Tests, and Secret Protection</span></a><a class=\"sp-next\" href=\"../../deterministic-workflows-vs-ai-agents/en/\" rel=\"next\"><span class=\"sp-dir\">Next · I3 →</span><span class=\"sp-title\">Deterministic Workflows vs AI Agents: When You Actually Need an Agent and How to Stop Token-Burning Loops</span></a></nav><p class=\"sp-meta\">Series I · Part 2 of 5 · <a href=\"../../series-low-cost-controlled-ai-apps-and-agents/en/\">See the whole series&nbsp;→</a></p>",
-   "cta": "<p class=\"kicker\">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and FAQ on this page.</p><a class=\"btn btn-lime btn-block\" href=\"#en-faq\">Open the FAQ</a>",
-   "sideLine": "Series I, part 2 of 5.",
-   "sideKick": "Series",
-   "seriesSlug": "series-low-cost-controlled-ai-apps-and-agents",
-   "moreSeries": "See the whole series",
-   "moreAll": "See all articles"
-  },
-  "id": {
-   "title": "RAG Hemat di VPS Kecil",
-   "desc": "Susun RAG dari dokumen, embedding, dan pencarian vektor. Bandingkan pgvector dengan sqlite-vec serta hitung biaya dari asumsi token yang jelas.",
-   "mid": "1b8ef8",
-   "comment": "Draf pratinjau 2026-12-13. Alamat canonical memakai pola root; slug final menunggu redaksi. Halaman ini noindex.",
-   "dateModified": "2026-12-13",
-   "series": "Aplikasi & Agen AI Hemat dan Terkendali",
-   "crumb": [
-    "Beranda",
-    "Blog",
-    "RAG Hemat di VPS Kecil"
-   ],
-   "faqLd": [
-    {
-     "q": "Apakah RAG membutuhkan GPU?",
-     "a": "Rancangan RAG dapat memakai embedding melalui API sehingga tidak perlu menjalankan model embedding lokal pada VPS. Namun, kebutuhan komputasi tetap bergantung pada komponen yang dipilih. Periksa ukuran koleksi, penyimpanan, dan model jawaban secara terpisah. Jangan menganggap semua model lokal akan muat hanya karena VPS sudah bisa menjalankan aplikasi."
+    "pagerAria": "Navigasi Serial I",
+    "spMeta": "Serial I · Bagian 2 dari 5 · ",
+    "sideKick": "Serial",
+    "sideTitle": "Aplikasi &amp; Agen AI Hemat dan Terkendali",
+    "sideLine": "Serial I, bagian 2 dari 5.",
+    "body": "low-cost-rag-on-a-small-vps/page.id.body.html",
+    "cardImgSrc": {
+     "safe-controlled-vibe-coding": {
+      "src": "proposal-img/aplikasi1-hero.webp?v=1",
+      "w": 1600,
+      "h": 900
+     },
+     "deterministic-workflows-vs-ai-agents": {
+      "src": "proposal-img/aplikasi3-hero.webp?v=1",
+      "w": 1600,
+      "h": 900
+     }
     },
-    {
-     "q": "Pilih pgvector atau sqlite-vec?",
-     "a": "Mulailah dari lingkungan penyimpanan yang sudah dipakai dan kebutuhan aplikasi. pgvector layak dipertimbangkan jika data berada di Postgres, sedangkan sqlite-vec merupakan pilihan untuk rancangan SQLite. Periksa operasi pembaruan, penggunaan memori, dan kompatibilitas. sqlite-vec masih pra-v1 menurut sumber yang dicek, sehingga perubahan perlu dipersiapkan dengan salinan data."
-    },
-    {
-     "q": "Berapa biaya embedding 1000 halaman?",
-     "a": "Dengan asumsi 500 token per halaman, 1000 halaman menghasilkan 500000 token. Pada tarif Standard text-embedding-3-small USD 0.02 per 1000000 token yang dicek 13 Desember 2026, contoh biaya embedding awal adalah USD 0.01. Itu belum mencakup embedding pertanyaan, pembaruan dokumen, model jawaban, penyimpanan, atau biaya VPS."
-    },
-    {
-     "q": "Bagaimana mengurangi jawaban RAG yang mengarang?",
-     "a": "Periksa apakah pencarian mengambil sumber yang benar sebelum menilai kalimat jawaban. Minta jawaban merujuk potongan dokumen yang tersedia dan tetapkan perilaku saat informasi tidak ditemukan. Gunakan pertanyaan berjawaban acuan serta pertanyaan di luar dokumen untuk menguji kedua keadaan. Rujukan sumber tetap perlu diperiksa, bukan diterima hanya karena tampil meyakinkan."
-    }
-   ],
-   "banner": "<div class=\"pv-banner is-draft\" role=\"note\"><span lang=\"id\">DRAF · Pratinjau, belum tayang</span><span aria-hidden=\"true\"> · </span><span lang=\"en\">DRAFT · Preview, not live</span></div>\n",
-   "crumbSeries": "Aplikasi &amp; Agen AI Hemat dan Terkendali",
-   "kicker": "Serial I · Aplikasi &amp; Agen AI Hemat dan Terkendali · I2",
-   "badge": "Draf · Pratinjau",
-   "h1": "RAG Hemat di VPS Kecil",
-   "lead": "Susun RAG dari dokumen, embedding, dan pencarian vektor. Bandingkan pgvector dengan sqlite-vec serta hitung biaya dari asumsi token yang jelas.",
-   "dt": "2026-12-13",
-   "dateText": "Draf 13 Des 2026",
-   "read": "4 menit baca",
-   "heroSrc": "../../proposal-img/aplikasi2-hero.webp?v=1",
-   "heroAlt": "Server mini hijau giok di podium krem, tumpukan kartu dokumen di depannya, dan pipa kaca hijau menuju kaca pembesar di dalam kubah kaca.",
-   "tocTitle": "Di halaman ini",
-   "toc": "<li><a href=\"#id-s1\">RAG dalam empat langkah</a></li><li><a href=\"#id-s2\">Pilih penyimpan vektor</a></li><li><a href=\"#id-s3\">Contoh hitung biaya embedding</a></li><li><a href=\"#id-s4\">Cara memeriksa</a></li><li><a href=\"#id-faq\">Tanya jawab</a></li><li><a href=\"#id-s5\">Ringkasan GEO</a></li><li><a href=\"#id-s6\">Artikel terkait</a></li><li><a href=\"#id-s7\">Daftar sumber</a></li>",
-   "faq": [
-    {
-     "q": "Apakah RAG membutuhkan GPU?",
-     "a": "Rancangan RAG dapat memakai embedding melalui API sehingga tidak perlu menjalankan model embedding lokal pada VPS. Namun, kebutuhan komputasi tetap bergantung pada komponen yang dipilih. Periksa ukuran koleksi, penyimpanan, dan model jawaban secara terpisah. Jangan menganggap semua model lokal akan muat hanya karena VPS sudah bisa menjalankan aplikasi."
-    },
-    {
-     "q": "Pilih pgvector atau sqlite-vec?",
-     "a": "Mulailah dari lingkungan penyimpanan yang sudah dipakai dan kebutuhan aplikasi. pgvector layak dipertimbangkan jika data berada di Postgres, sedangkan sqlite-vec merupakan pilihan untuk rancangan SQLite. Periksa operasi pembaruan, penggunaan memori, dan kompatibilitas. sqlite-vec masih pra-v1 menurut sumber yang dicek, sehingga perubahan perlu dipersiapkan dengan salinan data."
-    },
-    {
-     "q": "Berapa biaya embedding 1000 halaman?",
-     "a": "Dengan asumsi 500 token per halaman, 1000 halaman menghasilkan 500000 token. Pada tarif Standard text-embedding-3-small USD 0.02 per 1000000 token yang dicek 13 Desember 2026, contoh biaya embedding awal adalah USD 0.01. Itu belum mencakup embedding pertanyaan, pembaruan dokumen, model jawaban, penyimpanan, atau biaya VPS."
-    },
-    {
-     "q": "Bagaimana mengurangi jawaban RAG yang mengarang?",
-     "a": "Periksa apakah pencarian mengambil sumber yang benar sebelum menilai kalimat jawaban. Minta jawaban merujuk potongan dokumen yang tersedia dan tetapkan perilaku saat informasi tidak ditemukan. Gunakan pertanyaan berjawaban acuan serta pertanyaan di luar dokumen untuk menguji kedua keadaan. Rujukan sumber tetap perlu diperiksa, bukan diterima hanya karena tampil meyakinkan."
-    }
-   ],
-   "body": "id.body.html",
-   "pager": "<nav class=\"series-pager\" aria-label=\"Navigasi Serial I\"><a class=\"sp-prev\" href=\"../../safe-controlled-vibe-coding/id/\" rel=\"prev\"><span class=\"sp-dir\">← Sebelumnya · I1</span><span class=\"sp-title\">Vibe Coding yang Aman dan Terkendali: Alur Kerja Spec, Git, Tes Otomatis, dan Anti Bocor Rahasia</span></a><a class=\"sp-next\" href=\"../../deterministic-workflows-vs-ai-agents/id/\" rel=\"next\"><span class=\"sp-dir\">Berikutnya · I3 →</span><span class=\"sp-title\">Workflow Deterministik vs AI Agent: Kapan Agen Benar-Benar Dibutuhkan dan Cara Mencegah Loop Boros Token</span></a></nav><p class=\"sp-meta\">Serial I · Bagian 2 dari 5 · <a href=\"../../series-low-cost-controlled-ai-apps-and-agents/id/\">Lihat seluruh serial&nbsp;→</a></p>",
-   "cta": "<p class=\"kicker\">// Ringkas</p><h3>Mau versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class=\"btn btn-lime btn-block\" href=\"#id-faq\">Buka tanya jawab</a>",
-   "sideLine": "Serial I, bagian 2 dari 5.",
-   "sideKick": "Serial",
-   "seriesSlug": "series-low-cost-controlled-ai-apps-and-agents",
-   "moreSeries": "Lihat seluruh serial",
-   "moreAll": "Lihat semua artikel"
+    "cardBadges": [
+     "safe-controlled-vibe-coding",
+     "deterministic-workflows-vs-ai-agents"
+    ]
+   }
   }
  }
 }

@@ -259,7 +259,13 @@
    "en": "Low-Cost, Controlled AI Apps &amp; Agents"
   },
   "total": 5,
-  "articles": [],
+  "articles": [
+   "safe-controlled-vibe-coding",
+   "low-cost-rag-on-a-small-vps",
+   "deterministic-workflows-vs-ai-agents",
+   "practical-mcp-with-least-privilege",
+   "agent-memory-and-light-observability"
+  ],
   "codes": [
    "I1",
    "I2",

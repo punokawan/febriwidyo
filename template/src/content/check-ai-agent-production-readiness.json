@@ -547,7 +547,7 @@
     "noOgAlt": true
    },
    "absHome": true,
-   "cardSfx": true,
+   "cardSfx": "l",
    "metaBlk": true
   }
  }
