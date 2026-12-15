@@ -13,7 +13,7 @@ sudo systemd-creds has-tpm2 || true</code></pre>
 <p>File <code>.env</code> dan kunci di dalam kode bisa ikut masuk commit tanpa sengaja. Pisahkan secret dari kode, lalu periksa apa yang dilacak Git sebelum commit. <code>.gitignore</code> membantu untuk berkas yang belum dilacak; aturan itu tidak menghapus riwayat.</p>
 <h3>1.1 Tambahkan pola secret ke <code>.gitignore</code></h3>
 <p class="where"><strong>Konfigurasi repositori (.gitignore), bukan perintah shell</strong></p>
-<pre><code># Local secrets and credentials — never commit
+<pre><code># Local secrets and credentials: never commit
 .env
 .env.*
 !.env.example

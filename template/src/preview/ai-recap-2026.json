@@ -234,11 +234,7 @@
         ]
       },
       "pv": {
-        "assets": "local",
-        "noCanon": true,
-        "noOgUrl": true,
-        "noOgImage": true,
-        "comment": true
+        "noCanon": true
       }
     },
     "page": {
@@ -266,7 +262,7 @@
         },
         "related"
       ],
-      "cardSfx": "l",
+      "cardSfx": true,
       "dateModified": "2026-12-26",
       "absHome": true,
       "styles": [
@@ -588,11 +584,7 @@
         ]
       },
       "pv": {
-        "assets": "local",
-        "noCanon": true,
-        "noOgUrl": true,
-        "noOgImage": true,
-        "comment": true
+        "noCanon": true
       },
       "metaBlk": true
     }

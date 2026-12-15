@@ -23,7 +23,7 @@ function article(ctx) {
   if (keys) for (const l of ['en', 'id']) { const f = config.faq[l]; if (fid) f['@id'] = fid[l]; config.faq[l] = Object.fromEntries(keys.map((k) => [k, f[k]])); }
   else if (LS === 'v2') for (const l of ['en', 'id']) { const f = config.faq[l]; config.faq[l] = { '@type': f['@type'], inLanguage: f.inLanguage, mainEntity: f.mainEntity }; }
   return P('script-lang-' + LS + '.js').replace(ed.cfgNoSemi ? '{{CONFIG}};' : '\0', '{{CONFIG}}').replace('{{CONFIG}}', () => JSON.stringify(config)).replace('{{L}}', edition)
-    .replace('{{FROMLOC}}', () => sub ? P('fromloc-fixed.js').replace('{{L}}', edition).replace(ed.fromLocGap ? '\0' : '\n\n', '\n') : ed.rootFixed ? P('fromloc-fixed.js').replace('{{L}}', ed.rootFixed).replace(ed.fromLocGap ? '\0' : '\n\n', '\n') : P('fromloc-root.js') + (ed.fromLocDup ? 'fromLocation();\n' : ''));
+    .replace('{{FROMLOC}}', () => sub ? P('fromloc-fixed.js').replace('{{L}}', edition).replace(ed.fromLocGap ? '\0' : '\n\n', '\n') : ed.rootFixed ? P('fromloc-fixed.js').replace('{{L}}', ed.rootFixed).replace(ed.fromLocGap ? '\0' : '\n\n', '\n') : P('fromloc-root.js'));
 }
 
 function series(ctx) {

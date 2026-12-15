@@ -100,7 +100,6 @@
      "fact": "Menunggu cek fakta"
     },
     {
-     "ser": "Serial F · 3/14",
      "lvl": "Pemula",
      "key": "save-tokens-trim-context-before-sending",
      "slug": "save-tokens-trim-context-before-sending",
@@ -411,7 +410,7 @@
      "en": "Understand AI Token Pricing and Estimate Your Costs",
      "ser": "Serial G · 1/4",
      "lvl": "Pemula",
-     "key": "$1",
+     "key": "g1",
      "sum": "-",
      "score": "-"
     },
@@ -420,7 +419,7 @@
      "en": "Track AI Usage and Set Spending Caps",
      "ser": "Serial G · 2/4",
      "lvl": "Pemula",
-     "key": "$2",
+     "key": "g2",
      "sum": "-",
      "score": "-"
     },
@@ -429,7 +428,7 @@
      "en": "Choose Between a Cloud API and a Local Model",
      "ser": "Serial G · 3/4",
      "lvl": "Menengah",
-     "key": "$3",
+     "key": "g3",
      "sum": "-",
      "score": "-"
     },
@@ -438,7 +437,7 @@
      "en": "Choose and Secure an AI Gateway",
      "ser": "Serial G · 4/4",
      "lvl": "Lanjut",
-     "key": "$4",
+     "key": "g4",
      "sum": "-",
      "score": "-"
     },
@@ -568,13 +567,11 @@
      "date": "14 Des 2026"
     },
     {
-     "ser": "Serial F · 2/14",
      "lvl": "Menengah",
      "slug": "safe-api-key-habits-store-limit-rotate-leaked",
      "date": "14 Des 2026"
     },
     {
-     "ser": "Serial F · 1/14",
      "lvl": "Menengah",
      "slug": "secure-new-vps-10-minutes-ssh-firewall-updates",
      "date": "14 Des 2026"

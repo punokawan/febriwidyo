@@ -160,11 +160,7 @@
         ]
       },
       "pv": {
-        "assets": "local",
-        "noCanon": true,
-        "noOgUrl": true,
-        "noOgImage": true,
-        "comment": true
+        "noCanon": true
       }
     },
     "page": {
@@ -192,7 +188,7 @@
         "pm",
         "sec"
       ],
-      "cardSfx": "l",
+      "cardSfx": true,
       "dateModified": "2026-12-09",
       "absHome": true,
       "pmKey": "sd1-pm",
@@ -348,11 +344,7 @@
         ]
       },
       "pv": {
-        "assets": "local",
-        "noCanon": true,
-        "noOgUrl": true,
-        "noOgImage": true,
-        "comment": true
+        "noCanon": true
       },
       "idBody": {
         "en": "system-design-basics-for-ai-builders/page.en.id-ed.body.html",

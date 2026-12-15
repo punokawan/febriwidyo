@@ -4,24 +4,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#f7f4ec" />
 <meta name="robots" content="noindex,nofollow" />
-<meta name="robots" content="noindex,nofollow" />
+<style>.pv-banner.is-draft{background:#fde7b0;color:#6b4200}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
 <meta name="color-scheme" content="light" />
 <title>Scaling and Multi-Tenant Isolation</title>
 <meta name="description" content="Plan growth from one VPS to multiple services, check Caddy routing locally, and introduce PostgreSQL tenant policies with explicit authorization boundaries." />
-<link rel="icon" href="../favicon-green.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="../blog-v3.css" />
+<link rel="icon" href="../../../favicon-green.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../blog-v3.css" />
 <meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/scaling-from-one-vps-to-multi-service-multi-tenant/en/" />
 <meta property="og:title" content="Scaling and Multi-Tenant Isolation" />
 <meta property="og:description" content="Plan growth from one VPS to multiple services, check Caddy routing locally, and introduce PostgreSQL tenant policies with explicit authorization boundaries." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/scaling-from-one-vps-to-multi-service-multi-tenant/sd8-1.webp" />
 <meta property="og:image:alt" content="The architecture grows from one VPS to a separate database and worker, then two APIs behind a proxy." />
 <meta property="og:locale" content="en_US" />
 <meta property="og:locale:alternate" content="id_ID" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Scaling and Multi-Tenant Isolation" />
 <meta name="twitter:description" content="Plan growth from one VPS to multiple services, check Caddy routing locally, and introduce PostgreSQL tenant policies with explicit authorization boundaries." />
+<meta name="twitter:image" content="https://punokawan.github.io/febriwidyo/blog/scaling-from-one-vps-to-multi-service-multi-tenant/sd8-1.webp" />
 <script id="structured-data" type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -39,7 +42,8 @@
       "datePublished": "2027-02-19",
       "dateModified": "2027-02-19",
       "url": "https://punokawan.github.io/febriwidyo/blog/scaling-from-one-vps-to-multi-service-multi-tenant/en/",
-      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/scaling-from-one-vps-to-multi-service-multi-tenant/en/"
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/scaling-from-one-vps-to-multi-service-multi-tenant/en/",
+      "image": "https://punokawan.github.io/febriwidyo/blog/scaling-from-one-vps-to-multi-service-multi-tenant/sd8-1.webp"
     },
     {
       "@type": "FAQPage",
@@ -96,7 +100,6 @@
     }
   ]
 }</script>
-<!-- Saat terbit: canonical, hreflang, og:url, og:image (absolut) diisi dengan alamat final. Pratinjau sengaja tanpa alamat absolut. -->
 <style>.pm-toggle{display:inline-flex;padding:3px;gap:2px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);margin:6px 0 14px}.pm-toggle[hidden]{display:none}.pm-btn{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:9px 14px;min-height:36px;line-height:1;cursor:pointer}.pm-btn[aria-pressed="true"]{background:var(--dark);color:var(--surface)}.pm-btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}[data-pm-panel][hidden]{display:none}</style>
 <style>.prose .tbl-wrap{overflow-x:auto;margin:14px 0 24px}.prose .tbl-wrap table{margin:0;min-width:520px}.prose table.tbl td:last-child,.prose table.tbl th:last-child{text-align:left;width:auto}</style>
 <style>.pv-banner{position:relative;z-index:60;background:var(--dark,#0b1410);color:var(--lime,#b5f86b);font:600 12px/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 12px}</style>
@@ -107,7 +110,7 @@
 .rm-node.is-draft:not(:last-child)::after{border-top:2px dashed #c98a0a}
 @media (max-width:760px){.rm-node.is-draft:not(:last-child)::after{border-top:0;border-left:2px dashed #c98a0a}}
 .s-bar span.dr{background:repeating-linear-gradient(135deg,#e0a526 0 6px,#fde7b0 6px 12px)}
-.pv-banner.is-draft{background:#fde7b0;color:#6b4200}
+
 </style>
 <style id="fw-checklist-css">
 [data-fw-checklist] label{cursor:pointer}
@@ -144,11 +147,6 @@ ul.fwc-list,ol.fwc-list{list-style:none;padding-left:0}
 <style>.pv-banner{position:relative;z-index:60;background:var(--dark,#0b1410);color:var(--lime,#b5f86b);font:600 12px/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 12px}.badge-draft{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#fde7b0;color:#6b4200;border:1px solid #e0a526;padding:2px 8px;border-radius:6px;white-space:nowrap;vertical-align:middle}.prose blockquote{border-left:3px solid var(--lime,#b5f86b);margin:1em 0;padding:.25em 1em}.prose pre.pre-wrap code{white-space:pre-wrap}</style>
 <style id="fx-ideas">@media (max-width:360px){.nav{gap:12px}.brand{gap:8px}.brand strong{font-size:13px}.lang-toggle a{padding:7px 8px}}.byline .checked{white-space:nowrap}</style>
 </head><body>
-<div class="pv-banner" role="note">
-<span lang="id">Pratinjau, belum tayang</span>
-<span aria-hidden="true"> · </span>
-<span lang="en">Preview, not live</span>
-</div>
 <div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
 <div lang="en" data-language="en">
 <header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
@@ -438,7 +436,7 @@ ROLLBACK;</code></pre>
     </div><p class="share-status" aria-live="polite"></p></div>
   </aside>
 </div>
-<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../system-observability-and-ai-agent-evaluation/id/" tabindex="-1" aria-hidden="true"><img src="../../system-observability-and-ai-agent-evaluation/sd7-1.webp" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../system-observability-and-ai-agent-evaluation/id/">Observability dan Evaluasi untuk Agent AI</a></h3><p><a class="more" href="../../system-observability-and-ai-agent-evaluation/id/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../choosing-data-storage-sqlite-postgres-agent-memory/id/" tabindex="-1" aria-hidden="true"><img src="../../choosing-data-storage-sqlite-postgres-agent-memory/2026-12-09-sd3-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../choosing-data-storage-sqlite-postgres-agent-memory/id/">Pilih Penyimpanan Data: SQLite, Postgres, dan Memori Agent</a></h3><p><a class="more" href="../../choosing-data-storage-sqlite-postgres-agent-memory/id/">Baca artikel →</a></p></div></article></div></div></section>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../system-observability-and-ai-agent-evaluation/en/" tabindex="-1" aria-hidden="true"><img src="../../system-observability-and-ai-agent-evaluation/sd7-1.webp" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../system-observability-and-ai-agent-evaluation/en/">Observability dan Evaluasi untuk Agent AI</a></h3><p><a class="more" href="../../system-observability-and-ai-agent-evaluation/en/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../choosing-data-storage-sqlite-postgres-agent-memory/en/" tabindex="-1" aria-hidden="true"><img src="../../choosing-data-storage-sqlite-postgres-agent-memory/2026-12-09-sd3-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../choosing-data-storage-sqlite-postgres-agent-memory/en/">Pilih Penyimpanan Data: SQLite, Postgres, dan Memori Agent</a></h3><p><a class="more" href="../../choosing-data-storage-sqlite-postgres-agent-memory/en/">Baca artikel →</a></p></div></article></div></div></section>
 </main>
 <footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
 </div>

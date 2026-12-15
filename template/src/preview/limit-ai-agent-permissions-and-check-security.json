@@ -163,11 +163,7 @@
         ]
       },
       "pv": {
-        "assets": "local",
-        "noCanon": true,
-        "noOgUrl": true,
-        "noOgImage": true,
-        "comment": true
+        "noCanon": true
       }
     },
     "page": {
@@ -194,7 +190,7 @@
         "pm",
         "sec"
       ],
-      "cardSfx": "l",
+      "cardSfx": true,
       "dateModified": "2026-12-09",
       "absHome": true,
       "pmKey": "a9-pm",
@@ -358,11 +354,7 @@
         ]
       },
       "pv": {
-        "assets": "local",
-        "noCanon": true,
-        "noOgUrl": true,
-        "noOgImage": true,
-        "comment": true
+        "noCanon": true
       },
       "idBody": {
         "en": "limit-ai-agent-permissions-and-check-security/page.en.id-ed.body.html",

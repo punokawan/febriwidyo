@@ -178,9 +178,6 @@
         ]
       },
       "pv": {
-        "noOgImage": true,
-        "banner": "draft",
-        "footerFlag": true,
         "noOgAlt": true
       },
       "defLang": "id",
@@ -511,13 +508,10 @@
         ]
       },
       "pv": {
-        "noOgImage": true,
-        "banner": "draft",
-        "footerFlag": true,
         "noOgAlt": true
       },
       "absHome": true,
-      "cardSfx": "l",
+      "cardSfx": true,
       "idBody": {
         "en": "better-ai-prompts-context-task-criteria-examples/page.en.id-ed.body.html",
         "id": "better-ai-prompts-context-task-criteria-examples/page.id.id-ed.body.html"

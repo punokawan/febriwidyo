@@ -37,9 +37,7 @@
     },
     "sec"
    ],
-   "pv": {
-    "banner": "line"
-   },
+   "pv": {},
    "styles": [
     "@series-style-route.html",
     "@series-style-pv.html",
@@ -829,9 +827,7 @@
     },
     "sec"
    ],
-   "pv": {
-    "banner": "line"
-   },
+   "pv": {},
    "styles": [
     "@series-style-route.html",
     "@series-style-pv.html",

@@ -92,7 +92,7 @@
         },
         "cardCats": {
           "choosing-data-storage-sqlite-postgres-agent-memory": "System Design",
-          "connect-domain-and-https-on-vps": "Infrastructure & Security"
+          "connect-domain-and-https-on-vps": "Security & Infrastructure"
         },
         "kicker": "System Design for AI Builders · #4",
         "seriesAllText": "See the whole Series B (8 parts)&nbsp;→",
@@ -118,7 +118,7 @@
         },
         "cardCats": {
           "choosing-data-storage-sqlite-postgres-agent-memory": "System Design",
-          "connect-domain-and-https-on-vps": "Infrastruktur & Keamanan"
+          "connect-domain-and-https-on-vps": "Keamanan & Infrastruktur"
         },
         "kicker": "Seri System Design untuk AI Builder · #4",
         "sideKick": "Seri",
@@ -288,7 +288,7 @@
         },
         "cardCats": {
           "choosing-data-storage-sqlite-postgres-agent-memory": "System Design",
-          "connect-domain-and-https-on-vps": "Infrastructure & Security"
+          "connect-domain-and-https-on-vps": "Security & Infrastructure"
         }
       },
       "id": {
@@ -308,7 +308,7 @@
         },
         "cardCats": {
           "choosing-data-storage-sqlite-postgres-agent-memory": "System Design",
-          "connect-domain-and-https-on-vps": "Infrastruktur & Keamanan"
+          "connect-domain-and-https-on-vps": "Keamanan & Infrastruktur"
         }
       },
       "faq": {

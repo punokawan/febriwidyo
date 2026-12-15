@@ -177,9 +177,6 @@
         ]
       },
       "pv": {
-        "noOgImage": true,
-        "banner": "draft",
-        "footerFlag": true,
         "noOgAlt": true
       },
       "defLang": "id",
@@ -476,9 +473,6 @@
         ]
       },
       "pv": {
-        "noOgImage": true,
-        "banner": "draft",
-        "footerFlag": true,
         "noOgAlt": true
       },
       "langs": {

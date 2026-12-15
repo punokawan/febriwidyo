@@ -167,8 +167,7 @@
         ]
       },
       "pv": {
-        "noCanon": true,
-        "banner": "plain"
+        "noCanon": true
       }
     },
     "page": {
@@ -355,10 +354,9 @@
         ]
       },
       "pv": {
-        "noCanon": true,
-        "banner": "plain"
+        "noCanon": true
       },
-      "cardSfx": "l",
+      "cardSfx": true,
       "idBody": {
         "en": "connect-domain-and-https-on-vps/page.en.id-ed.body.html",
         "id": "connect-domain-and-https-on-vps/page.id.id-ed.body.html"

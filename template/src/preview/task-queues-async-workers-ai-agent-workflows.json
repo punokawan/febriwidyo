@@ -179,13 +179,7 @@
         ]
       },
       "pv": {
-        "assets": "local",
-        "noCanon": true,
-        "noOgUrl": true,
-        "noOgImage": true,
-        "comment": true,
-        "banner": "draft",
-        "footerFlag": true
+        "noCanon": true
       }
     },
     "page": {
@@ -212,7 +206,7 @@
         "pm",
         "sec"
       ],
-      "cardSfx": "l",
+      "cardSfx": true,
       "dateModified": "2026-12-09",
       "absHome": true,
       "pmKey": "sd5-pm",
@@ -374,13 +368,7 @@
         ]
       },
       "pv": {
-        "assets": "local",
-        "noCanon": true,
-        "noOgUrl": true,
-        "noOgImage": true,
-        "comment": true,
-        "banner": "draft",
-        "footerFlag": true
+        "noCanon": true
       },
       "idBody": {
         "en": "task-queues-async-workers-ai-agent-workflows/page.en.id-ed.body.html",

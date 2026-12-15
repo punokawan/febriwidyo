@@ -216,17 +216,7 @@
         ]
       },
       "pv": {
-        "robots": 2,
-        "assets": "local",
-        "noCanon": true,
-        "noOgUrl": true,
-        "noOgImage": true,
-        "comment": true,
-        "banner": [
-          "plain",
-          "draft"
-        ],
-        "footerFlag": true
+        "noCanon": true
       },
       "langs": [
         "en",
@@ -574,21 +564,11 @@
         ]
       },
       "pv": {
-        "robots": 2,
-        "assets": "local",
-        "noCanon": true,
-        "noOgUrl": true,
-        "noOgImage": true,
-        "comment": true,
-        "banner": [
-          "plain",
-          "draft"
-        ],
-        "footerFlag": true
+        "noCanon": true
       },
       "pmKey": "d2-pm",
       "absHome": true,
-      "cardSfx": "l",
+      "cardSfx": true,
       "idBody": {
         "en": "your-first-ai-assistant-free-or-paid/page.en.id-ed.body.html",
         "id": "your-first-ai-assistant-free-or-paid/page.id.id-ed.body.html"

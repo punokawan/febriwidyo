@@ -6,6 +6,7 @@
       "en": "A Secure VPS, from Apps to AI Agents",
       "id": "VPS Aman, dari Aplikasi ke Agent AI"
     },
+    "total": 9,
     "articles": [
       "secure-your-first-vps",
       "deploy-app-on-vps-with-systemd",
@@ -50,6 +51,7 @@
       "en": "System Design for AI Builders",
       "id": "System Design untuk AI Builder"
     },
+    "total": 8,
     "articles": [
       "system-design-basics-for-ai-builders",
       "api-design-data-contracts-idempotency-ai-agents",

@@ -83,7 +83,7 @@
         }
       },
       "en": {
-        "cat": "Infrastructure & Security",
+        "cat": "Security & Infrastructure",
         "title": "Docker for Beginners: Run Apps in Containers",
         "desc": "Beginner Docker guide for Ubuntu 24.04 VPS: install Compose v2, bind ports to 127.0.0.1 behind Caddy to avoid UFW bypass, and use non-root secrets.",
         "readMin": 8,
@@ -99,11 +99,11 @@
         },
         "glos": "series-secure-vps-to-ai-agents",
         "cardCats": {
-          "deploy-app-on-vps-with-systemd": "Infrastructure & Security"
+          "deploy-app-on-vps-with-systemd": "Security & Infrastructure"
         }
       },
       "id": {
-        "cat": "Infrastruktur & Keamanan",
+        "cat": "Keamanan & Infrastruktur",
         "title": "Docker untuk Pemula: Jalankan Aplikasi di Container",
         "desc": "Panduan Docker untuk pemula di VPS Ubuntu 24.04: pasang Docker Compose v2, kunci port 127.0.0.1 di balik Caddy agar aman dari bypass UFW, dan pakai secret.",
         "readMin": 7,
@@ -119,7 +119,7 @@
         },
         "glos": "series-secure-vps-to-ai-agents",
         "cardCats": {
-          "deploy-app-on-vps-with-systemd": "Infrastruktur & Keamanan"
+          "deploy-app-on-vps-with-systemd": "Keamanan & Infrastruktur"
         }
       },
       "faq": {
@@ -161,11 +161,7 @@
         ]
       },
       "pv": {
-        "assets": "local",
-        "noCanon": true,
-        "noOgUrl": true,
-        "noOgImage": true,
-        "comment": true
+        "noCanon": true
       }
     },
     "page": {
@@ -192,7 +188,7 @@
         "pm",
         "sec"
       ],
-      "cardSfx": "l",
+      "cardSfx": true,
       "dateModified": "2026-12-09",
       "absHome": true,
       "pmKey": "a8-pm",
@@ -276,7 +272,7 @@
         }
       },
       "en": {
-        "cat": "Infrastructure & Security",
+        "cat": "Security & Infrastructure",
         "title": "Docker for Beginners: Run Apps in Containers",
         "desc": "Beginner Docker guide for Ubuntu 24.04 VPS: install Compose v2, bind ports to 127.0.0.1 behind Caddy to avoid UFW bypass, and use non-root secrets.",
         "readMin": 8,
@@ -292,11 +288,11 @@
         },
         "glos": "series-secure-vps-to-ai-agents",
         "cardCats": {
-          "deploy-app-on-vps-with-systemd": "Infrastructure & Security"
+          "deploy-app-on-vps-with-systemd": "Security & Infrastructure"
         }
       },
       "id": {
-        "cat": "Infrastruktur & Keamanan",
+        "cat": "Keamanan & Infrastruktur",
         "title": "Docker untuk Pemula: Jalankan Aplikasi di Container",
         "desc": "Panduan Docker untuk pemula di VPS Ubuntu 24.04: pasang Docker Compose v2, kunci port 127.0.0.1 di balik Caddy agar aman dari bypass UFW, dan pakai secret.",
         "readMin": 7,
@@ -312,7 +308,7 @@
         },
         "glos": "series-secure-vps-to-ai-agents",
         "cardCats": {
-          "deploy-app-on-vps-with-systemd": "Infrastruktur & Keamanan"
+          "deploy-app-on-vps-with-systemd": "Keamanan & Infrastruktur"
         }
       },
       "faq": {
@@ -354,11 +350,7 @@
         ]
       },
       "pv": {
-        "assets": "local",
-        "noCanon": true,
-        "noOgUrl": true,
-        "noOgImage": true,
-        "comment": true
+        "noCanon": true
       },
       "idBody": {
         "en": "docker-for-beginners-run-apps-on-vps/page.en.id-ed.body.html",

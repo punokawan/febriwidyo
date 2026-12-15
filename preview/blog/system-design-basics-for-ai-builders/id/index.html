@@ -4,23 +4,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#f7f4ec" />
 <meta name="robots" content="noindex,nofollow" />
+<style>.pv-banner.is-draft{background:#fde7b0;color:#6b4200}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
 <meta name="color-scheme" content="light" />
 <title>Peta Dasar System Design untuk Pemula AI dan Builder</title>
 <meta name="description" content="Pelajari peta dasar system design untuk aplikasi dan agent AI: komponen inti, simulasi kapasitas VPS, latensi p95, dan target SLO awal sebelum memecah server." />
-<link rel="icon" href="../favicon-green.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="../blog-v3.css" />
+<link rel="icon" href="../../../favicon-green.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../blog-v3.css" />
 <meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/id/" />
 <meta property="og:title" content="Peta Dasar System Design untuk Pemula AI dan Builder" />
 <meta property="og:description" content="Pelajari peta dasar system design untuk aplikasi dan agent AI: komponen inti, simulasi kapasitas VPS, latensi p95, dan target SLO awal sebelum memecah server." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/2026-12-09-sd1-hero-a-v2.png" />
 <meta property="og:image:alt" content="Robot dengan laptop menghadap gerbang hijau, rak server dengan pengukur berjarum, penyimpanan data, dan cip AI." />
 <meta property="og:locale" content="id_ID" />
 <meta property="og:locale:alternate" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Peta Dasar System Design untuk Pemula AI dan Builder" />
 <meta name="twitter:description" content="Pelajari peta dasar system design untuk aplikasi dan agent AI: komponen inti, simulasi kapasitas VPS, latensi p95, dan target SLO awal sebelum memecah server." />
+<meta name="twitter:image" content="https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/2026-12-09-sd1-hero-a-v2.png" />
 <script id="structured-data" type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -38,7 +42,8 @@
       "datePublished": "2026-12-09",
       "dateModified": "2026-12-09",
       "url": "https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/id/",
-      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/id/"
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/id/",
+      "image": "https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/2026-12-09-sd1-hero-a-v2.png"
     },
     {
       "@type": "FAQPage",
@@ -103,7 +108,6 @@
     }
   ]
 }</script>
-<!-- Saat terbit: canonical, hreflang, og:url, og:image (absolut) diisi dengan alamat final. Pratinjau sengaja tanpa alamat absolut. -->
 <style>.pm-toggle{display:inline-flex;padding:3px;gap:2px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);margin:6px 0 14px}.pm-toggle[hidden]{display:none}.pm-btn{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:9px 14px;min-height:36px;line-height:1;cursor:pointer}.pm-btn[aria-pressed="true"]{background:var(--dark);color:var(--surface)}.pm-btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}[data-pm-panel][hidden]{display:none}</style>
 <style>.prose .tbl-wrap{overflow-x:auto;margin:14px 0 24px}.prose .tbl-wrap table{margin:0;min-width:520px}.prose table.tbl td:last-child,.prose table.tbl th:last-child{text-align:left;width:auto}</style>
 <style>.pv-banner{position:relative;z-index:60;background:var(--dark,#0b1410);color:var(--lime,#b5f86b);font:600 12px/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 12px}</style>
@@ -114,7 +118,7 @@
 .rm-node.is-draft:not(:last-child)::after{border-top:2px dashed #c98a0a}
 @media (max-width:760px){.rm-node.is-draft:not(:last-child)::after{border-top:0;border-left:2px dashed #c98a0a}}
 .s-bar span.dr{background:repeating-linear-gradient(135deg,#e0a526 0 6px,#fde7b0 6px 12px)}
-.pv-banner.is-draft{background:#fde7b0;color:#6b4200}
+
 </style>
 <style id="fw-checklist-css">
 [data-fw-checklist] label{cursor:pointer}
@@ -150,6 +154,7 @@ ul.fwc-list,ol.fwc-list{list-style:none;padding-left:0}
 </style>
 <style id="fx-ideas">@media (max-width:360px){.nav{gap:12px}.brand{gap:8px}.brand strong{font-size:13px}.lang-toggle a{padding:7px 8px}}.byline .checked{white-space:nowrap}</style>
 </head><body>
+<div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
 <div lang="en" data-language="en" hidden>
 <header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
   <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
@@ -456,9 +461,9 @@ or deferred) and the first 3 real metrics I should measure next.</code></pre>
     </div><p class="share-status" aria-live="polite"></p></div>
   </aside>
 </div>
-<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../run-your-first-ai-bot-safely-on-vps/en/" tabindex="-1" aria-hidden="true"><img src="../../run-your-first-ai-bot-safely-on-vps/2026-12-08-a7-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Agents & Integrations</span></div><h3><a href="../../run-your-first-ai-bot-safely-on-vps/en/">Run Your First AI Bot Safely on a VPS</a></h3><p><a class="more" href="../../run-your-first-ai-bot-safely-on-vps/en/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../monitor-vps-apps-and-security-updates/en/" tabindex="-1" aria-hidden="true"><img src="../../monitor-vps-apps-and-security-updates/2026-12-08-a6-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Infrastructure & Security</span></div><h3><a href="../../monitor-vps-apps-and-security-updates/en/">Monitor VPS Apps and Manage Security Updates</a></h3><p><a class="more" href="../../monitor-vps-apps-and-security-updates/en/">Read article →</a></p></div></article></div></div></section>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../run-your-first-ai-bot-safely-on-vps/id/" tabindex="-1" aria-hidden="true"><img src="../../run-your-first-ai-bot-safely-on-vps/2026-12-08-a7-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Agents & Integrations</span></div><h3><a href="../../run-your-first-ai-bot-safely-on-vps/id/">Run Your First AI Bot Safely on a VPS</a></h3><p><a class="more" href="../../run-your-first-ai-bot-safely-on-vps/id/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../monitor-vps-apps-and-security-updates/id/" tabindex="-1" aria-hidden="true"><img src="../../monitor-vps-apps-and-security-updates/2026-12-08-a6-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="../../monitor-vps-apps-and-security-updates/id/">Monitor VPS Apps and Manage Security Updates</a></h3><p><a class="more" href="../../monitor-vps-apps-and-security-updates/id/">Read article →</a></p></div></article></div></div></section>
 </main>
-<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span></div></footer>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
 </div>
 <div lang="id" data-language="id">
 <header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
@@ -770,9 +775,9 @@ nyata, atau ditunda) dan 3 angka nyata pertama yang perlu saya ukur.</code></pre
     </div><p class="share-status" aria-live="polite"></p></div>
   </aside>
 </div>
-<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../run-your-first-ai-bot-safely-on-vps/id/" tabindex="-1" aria-hidden="true"><img src="../../run-your-first-ai-bot-safely-on-vps/2026-12-08-a7-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Agent & Integrasi</span></div><h3><a href="../../run-your-first-ai-bot-safely-on-vps/id/">Jalankan Bot AI Pertamamu di VPS dengan Aman</a></h3><p><a class="more" href="../../run-your-first-ai-bot-safely-on-vps/id/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../monitor-vps-apps-and-security-updates/id/" tabindex="-1" aria-hidden="true"><img src="../../monitor-vps-apps-and-security-updates/2026-12-08-a6-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Infrastruktur & Keamanan</span></div><h3><a href="../../monitor-vps-apps-and-security-updates/id/">Pantau Aplikasi VPS dan Kelola Pembaruan Keamanan</a></h3><p><a class="more" href="../../monitor-vps-apps-and-security-updates/id/">Baca artikel →</a></p></div></article></div></div></section>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../run-your-first-ai-bot-safely-on-vps/id/" tabindex="-1" aria-hidden="true"><img src="../../run-your-first-ai-bot-safely-on-vps/2026-12-08-a7-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Agent & Integrasi</span></div><h3><a href="../../run-your-first-ai-bot-safely-on-vps/id/">Jalankan Bot AI Pertamamu di VPS dengan Aman</a></h3><p><a class="more" href="../../run-your-first-ai-bot-safely-on-vps/id/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../monitor-vps-apps-and-security-updates/id/" tabindex="-1" aria-hidden="true"><img src="../../monitor-vps-apps-and-security-updates/2026-12-08-a6-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="../../monitor-vps-apps-and-security-updates/id/">Pantau Aplikasi VPS dan Kelola Pembaruan Keamanan</a></h3><p><a class="more" href="../../monitor-vps-apps-and-security-updates/id/">Baca artikel →</a></p></div></article></div></div></section>
 </main>
-<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span></div></footer>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
 </div>
 <script>(function(){
 const config={"titles":{"en":"System Design Basics for AI Beginners and Builders","id":"Peta Dasar System Design untuk Pemula AI dan Builder"},"descriptions":{"en":"Learn system design basics for AI apps and agents: map core components, simulate single-VPS capacity, track p95 latency, and set practical starter SLO targets.","id":"Pelajari peta dasar system design untuk aplikasi dan agent AI: komponen inti, simulasi kapasitas VPS, latensi p95, dan target SLO awal sebelum memecah server."},"faq":{"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Do AI beginners need to start with microservices on their first project?","acceptedAnswer":{"@type":"Answer","text":"No. For an early project or small team, a single clean VPS with a reverse proxy, application server, and local storage is far easier to monitor and cheaper to run. Evolutionary architecture recommends starting with the simplest reversible setup and splitting components only when real traffic metrics reveal bottlenecks."}},{"@type":"Question","name":"Why should latency be measured with percentiles like p95 instead of only averages?","acceptedAnswer":{"@type":"Answer","text":"The Google SRE Book notes that arithmetic averages hide long-tail slow responses. Most requests may finish quickly while the slowest five percent of users face severe delays. Tracking p95 or p99 latency exposes those tail delays clearly, helping builders fix slow steps before users lose trust in the app."}},{"@type":"Question","name":"What is the difference between an AI workflow and an AI agent in system design?","acceptedAnswer":{"@type":"Answer","text":"Anthropic Engineering distinguishes them by control flow. In a workflow, predefined code orchestrates model calls and tools along predictable paths, keeping latency and cost easier to estimate. In an agent, the model dynamically chooses steps and tools itself, trading predictability for flexibility on open-ended tasks at runtime."}},{"@type":"Question","name":"What are the main signs that a single VPS from Series A is reaching its limits?","acceptedAnswer":{"@type":"Answer","text":"Four practical signs stand out: sustained CPU or memory saturation during peak hours, request queues building up while waiting on concurrent AI model calls, database write contention slowing down user actions, and business requirements for high availability so the service stays reachable during server maintenance or hardware failure."}}]},"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Apakah pemula AI harus langsung memakai arsitektur microservices sejak proyek pertama?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Untuk proyek awal atau tim kecil, satu VPS yang rapi dengan reverse proxy, aplikasi, dan penyimpanan lokal jauh lebih mudah dipantau dan hemat biaya. Prinsip arsitektur evolusioner menyarankan memulai dari desain paling sederhana yang mudah diubah, lalu memecah komponen hanya ketika data beban nyata menunjukkan hambatan."}},{"@type":"Question","name":"Mengapa latensi sebaiknya diukur dengan persentil seperti p95, bukan hanya rata-rata?","acceptedAnswer":{"@type":"Answer","text":"Google SRE Book menjelaskan bahwa nilai rata-rata mudah menyembunyikan ekor panjang permintaan yang lambat. Sebagian besar permintaan bisa terasa cepat, sementara lima persen pengguna terlama mengalami jeda jauh lebih buruk. Persentil p95 atau p99 memperlihatkan pengalaman nyata pada kondisi lambat yang paling sering memicu keluhan pengguna."}},{"@type":"Question","name":"Apa perbedaan antara workflow dan agent AI dalam perancangan sistem?","acceptedAnswer":{"@type":"Answer","text":"Anthropic Engineering membedakan keduanya dari kendali alur kerja. Pada workflow, kode program menentukan urutan pemanggilan model AI dan tool secara tetap sehingga latensi serta biaya lebih mudah ditebak. Pada agent, model AI memilih sendiri langkah dan tool secara dinamis, yang lebih fleksibel tetapi menambah variasi latensi dan biaya."}},{"@type":"Question","name":"Kapan tanda bahwa satu VPS dari Serial A sudah mulai tidak cukup?","acceptedAnswer":{"@type":"Answer","text":"Empat tanda utama yang perlu dipantau adalah lonjakan CPU atau RAM yang terus menyentuh batas pada jam sibuk, antrean permintaan lambat akibat panggilan model AI serentak, penyimpanan database yang mulai terhambat saat banyak penulisan bersamaan, serta kebutuhan ketersediaan tinggi agar aplikasi tetap hidup saat satu server diperbarui."}}]}}};

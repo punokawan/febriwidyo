@@ -4,24 +4,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#f7f4ec" />
 <meta name="robots" content="noindex,nofollow" />
-<meta name="robots" content="noindex,nofollow" />
+<style>.pv-banner.is-draft{background:#fde7b0;color:#6b4200}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
 <meta name="color-scheme" content="light" />
 <title>Kebiasaan Aman API Key: Simpan, Batasi, Ganti Saat Bocor</title>
 <meta name="description" content="Kebiasaan aman mengelola API key di proyek AI: simpan di environment variable bukan kode, batasi izin kunci, nyalakan push protection, dan rotasi cepat." />
-<link rel="icon" href="../favicon-green.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="../blog-v3.css" />
+<link rel="icon" href="../../../favicon-green.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../blog-v3.css" />
 <meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/id/" />
 <meta property="og:title" content="Kebiasaan Aman API Key: Simpan, Batasi, Ganti Saat Bocor" />
 <meta property="og:description" content="Kebiasaan aman mengelola API key di proyek AI: simpan di environment variable bukan kode, batasi izin kunci, nyalakan push protection, dan rotasi cepat." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/t10-1.webp" />
 <meta property="og:image:alt" content="Ilustrasi pengamanan API key dengan brankas .env, gerbang Push Protection Git, dan ikon rotasi kunci." />
 <meta property="og:locale" content="id_ID" />
 <meta property="og:locale:alternate" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Kebiasaan Aman API Key: Simpan, Batasi, Ganti Saat Bocor" />
 <meta name="twitter:description" content="Kebiasaan aman mengelola API key di proyek AI: simpan di environment variable bukan kode, batasi izin kunci, nyalakan push protection, dan rotasi cepat." />
+<meta name="twitter:image" content="https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/t10-1.webp" />
 <script id="structured-data" type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -39,7 +42,8 @@
       "datePublished": "2026-12-23",
       "dateModified": "2026-12-23",
       "url": "https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/id/",
-      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/id/"
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/id/",
+      "image": "https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/t10-1.webp"
     },
     {
       "@type": "FAQPage",
@@ -104,7 +108,6 @@
     }
   ]
 }</script>
-<!-- Saat terbit: canonical, hreflang, og:url, og:image (absolut) diisi dengan alamat final. Pratinjau sengaja tanpa alamat absolut. -->
 <style>.pm-toggle{display:inline-flex;padding:3px;gap:2px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);margin:6px 0 14px}.pm-toggle[hidden]{display:none}.pm-btn{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:9px 14px;min-height:36px;line-height:1;cursor:pointer}.pm-btn[aria-pressed="true"]{background:var(--dark);color:var(--surface)}.pm-btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}[data-pm-panel][hidden]{display:none}</style>
 <style>.prose .tbl-wrap{overflow-x:auto;margin:14px 0 24px}.prose .tbl-wrap table{margin:0;min-width:520px}.prose table.tbl td:last-child,.prose table.tbl th:last-child{text-align:left;width:auto}</style>
 <style>.pv-banner{position:relative;z-index:60;background:var(--dark,#0b1410);color:var(--lime,#b5f86b);font:600 12px/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 12px}</style>
@@ -115,7 +118,7 @@
 .rm-node.is-draft:not(:last-child)::after{border-top:2px dashed #c98a0a}
 @media (max-width:760px){.rm-node.is-draft:not(:last-child)::after{border-top:0;border-left:2px dashed #c98a0a}}
 .s-bar span.dr{background:repeating-linear-gradient(135deg,#e0a526 0 6px,#fde7b0 6px 12px)}
-.pv-banner.is-draft{background:#fde7b0;color:#6b4200}
+
 </style>
 <style id="fw-checklist-css">
 [data-fw-checklist] label{cursor:pointer}
@@ -152,11 +155,7 @@ ul.fwc-list,ol.fwc-list{list-style:none;padding-left:0}
 <style>.pv-banner{position:relative;z-index:60;background:var(--dark,#0b1410);color:var(--lime,#b5f86b);font:600 12px/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 12px}.badge-draft{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#fde7b0;color:#6b4200;border:1px solid #e0a526;padding:2px 8px;border-radius:6px;white-space:nowrap;vertical-align:middle}.prose blockquote{border-left:3px solid var(--lime,#b5f86b);margin:1em 0;padding:.25em 1em}.prose pre.pre-wrap code{white-space:pre-wrap}</style>
 <style id="fx-ideas">@media (max-width:360px){.nav{gap:12px}.brand{gap:8px}.brand strong{font-size:13px}.lang-toggle a{padding:7px 8px}}.byline .checked{white-space:nowrap}</style>
 </head><body>
-<div class="pv-banner" role="note">
-<span lang="id">Pratinjau, belum tayang</span>
-<span aria-hidden="true"> · </span>
-<span lang="en">Preview, not live</span>
-</div>
+<div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
 <div lang="en" data-language="en" hidden>
 <header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
   <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
@@ -167,7 +166,7 @@ ul.fwc-list,ol.fwc-list{list-style:none;padding-left:0}
 <section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
   <div class="article-hero">
     <div>
-      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="../../">Blog</a><span aria-hidden="true">/</span><span>Infrastructure & Security</span></nav>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="../../">Blog</a><span aria-hidden="true">/</span><span>Security & Infrastructure</span></nav>
       <p class="kicker">Series F · Hacks, Tips and Tricks · F10</p>
       <h1>Safe API Key Habits: Store, Limit, Rotate If Leaked</h1>
       <p class="lead">Safe daily habits for API keys in AI projects: store keys in environment variables, restrict scope and origins, enable push protection, and rotate fast.</p>
@@ -240,9 +239,9 @@ git commit -m "chore: stop tracking local env file"</code></pre>
     </div><p class="share-status" aria-live="polite"></p></div>
   </aside>
 </div>
-<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../store-secrets-and-api-keys-safely-vps/en/" tabindex="-1" aria-hidden="true"><img src="../../store-secrets-and-api-keys-safely-vps/2026-12-08-a3-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Infrastructure & Security</span></div><h3><a href="../../store-secrets-and-api-keys-safely-vps/en/">Store Secrets and API Keys Safely on a VPS</a></h3><p><a class="more" href="../../store-secrets-and-api-keys-safely-vps/en/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../secure-new-vps-10-minutes-ssh-firewall-updates/en/" tabindex="-1" aria-hidden="true"><img src="../../secure-new-vps-10-minutes-ssh-firewall-updates/t12-1.webp" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Infrastructure & Security</span></div><h3><a href="../../secure-new-vps-10-minutes-ssh-firewall-updates/en/">Secure a New VPS in 10 Minutes (SSH Key, Firewall, Updates)</a></h3><p><a class="more" href="../../secure-new-vps-10-minutes-ssh-firewall-updates/en/">Read article →</a></p></div></article></div></div></section>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../store-secrets-and-api-keys-safely-vps/id/" tabindex="-1" aria-hidden="true"><img src="../../store-secrets-and-api-keys-safely-vps/2026-12-08-a3-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="../../store-secrets-and-api-keys-safely-vps/id/">Store Secrets and API Keys Safely on a VPS</a></h3><p><a class="more" href="../../store-secrets-and-api-keys-safely-vps/id/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../secure-new-vps-10-minutes-ssh-firewall-updates/id/" tabindex="-1" aria-hidden="true"><img src="../../secure-new-vps-10-minutes-ssh-firewall-updates/t12-1.webp" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="../../secure-new-vps-10-minutes-ssh-firewall-updates/id/">Secure a New VPS in 10 Minutes (SSH Key, Firewall, Updates)</a></h3><p><a class="more" href="../../secure-new-vps-10-minutes-ssh-firewall-updates/id/">Read article →</a></p></div></article></div></div></section>
 </main>
-<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span></div></footer>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
 </div>
 <div lang="id" data-language="id">
 <header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
@@ -254,7 +253,7 @@ git commit -m "chore: stop tracking local env file"</code></pre>
 <section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
   <div class="article-hero">
     <div>
-      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="../../">Blog</a><span aria-hidden="true">/</span><span>Infrastruktur & Keamanan</span></nav>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="../../">Blog</a><span aria-hidden="true">/</span><span>Keamanan & Infrastruktur</span></nav>
       <p class="kicker">Serial F · Hacks, Tips and Tricks · F10</p>
       <h1>Kebiasaan Aman API Key: Simpan, Batasi, Ganti Saat Bocor</h1>
       <p class="lead">Kebiasaan aman mengelola API key di proyek AI: simpan di environment variable bukan kode, batasi izin kunci, nyalakan push protection, dan rotasi cepat.</p>
@@ -327,9 +326,9 @@ git commit -m "chore: stop tracking local env file"</code></pre>
     </div><p class="share-status" aria-live="polite"></p></div>
   </aside>
 </div>
-<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../store-secrets-and-api-keys-safely-vps/id/" tabindex="-1" aria-hidden="true"><img src="../../store-secrets-and-api-keys-safely-vps/2026-12-08-a3-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Infrastruktur & Keamanan</span></div><h3><a href="../../store-secrets-and-api-keys-safely-vps/id/">Simpan Secret dan Kunci API dengan Aman di VPS</a></h3><p><a class="more" href="../../store-secrets-and-api-keys-safely-vps/id/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../secure-new-vps-10-minutes-ssh-firewall-updates/id/" tabindex="-1" aria-hidden="true"><img src="../../secure-new-vps-10-minutes-ssh-firewall-updates/t12-1.webp" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Infrastruktur & Keamanan</span></div><h3><a href="../../secure-new-vps-10-minutes-ssh-firewall-updates/id/">Amankan VPS Baru dalam 10 Menit (SSH Key, Firewall, Update)</a></h3><p><a class="more" href="../../secure-new-vps-10-minutes-ssh-firewall-updates/id/">Baca artikel →</a></p></div></article></div></div></section>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../store-secrets-and-api-keys-safely-vps/id/" tabindex="-1" aria-hidden="true"><img src="../../store-secrets-and-api-keys-safely-vps/2026-12-08-a3-hero-b-v1.png" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="../../store-secrets-and-api-keys-safely-vps/id/">Simpan Secret dan Kunci API dengan Aman di VPS</a></h3><p><a class="more" href="../../store-secrets-and-api-keys-safely-vps/id/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../secure-new-vps-10-minutes-ssh-firewall-updates/id/" tabindex="-1" aria-hidden="true"><img src="../../secure-new-vps-10-minutes-ssh-firewall-updates/t12-1.webp" width="1672" height="941" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="../../secure-new-vps-10-minutes-ssh-firewall-updates/id/">Amankan VPS Baru dalam 10 Menit (SSH Key, Firewall, Update)</a></h3><p><a class="more" href="../../secure-new-vps-10-minutes-ssh-firewall-updates/id/">Baca artikel →</a></p></div></article></div></div></section>
 </main>
-<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span></div></footer>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
 </div>
 <script>(function(){
 const config={"titles":{"en":"Safe API Key Habits: Store, Limit, Rotate If Leaked","id":"Kebiasaan Aman API Key: Simpan, Batasi, Ganti Saat Bocor"},"descriptions":{"en":"Safe daily habits for API keys in AI projects: store keys in environment variables, restrict scope and origins, enable push protection, and rotate fast.","id":"Kebiasaan aman mengelola API key di proyek AI: simpan di environment variable bukan kode, batasi izin kunci, nyalakan push protection, dan rotasi cepat."},"faq":{"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Is deleting a leaked API key in a new Git commit enough after pushing it?","acceptedAnswer":{"@type":"Answer","text":"No. Removing a key in a follow-up commit still leaves the exposed value readable inside earlier Git history. GitHub's official secret scanning documentation stresses that you must revoke or delete the affected credential immediately in the provider console and issue a replacement key before worrying about rewriting repository history."}},{"@type":"Question","name":"Why should AI API keys never be placed directly inside frontend or mobile client code?","acceptedAnswer":{"@type":"Answer","text":"Any code shipped to a web browser or mobile device can be inspected by users, allowing anyone to extract embedded keys and run charges on your account. Official Google Gemini API guidance recommends routing client requests through a backend proxy where the secret stays server-side under your control."}},{"@type":"Question","name":"How does GitHub Push Protection help solo AI builders avoid accidental leaks?","acceptedAnswer":{"@type":"Answer","text":"GitHub Push Protection scans commits from the command line, web UI, file uploads, and REST API before changes land in your repository. When it detects a supported API key or token pattern, it blocks the push immediately so the credential never enters public history or gets harvested by bots."}},{"@type":"Question","name":"Why should you create separate API keys for local experiments and production apps?","acceptedAnswer":{"@type":"Answer","text":"Using separate keys per project and environment follows the least-privilege guidance in the OWASP Secrets Management Cheat Sheet. If a local test key leaks or needs stricter scope limits, you can revoke and rotate it immediately in the provider console without breaking production bots or customer-facing services."}}]},"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Apakah menghapus API key di commit Git terbaru sudah cukup bila kunci terlanjur ter-push?","acceptedAnswer":{"@type":"Answer","text":"Belum cukup. Menghapus baris kunci di commit baru tetap meninggalkan nilai kunci lama di dalam riwayat commit Git sehingga siapa pun yang membuka histori masih bisa membacanya. Langkah paling utama menurut dokumentasi GitHub adalah langsung mencabut atau menghapus kunci tersebut di konsol penyedia, lalu menerbitkan kunci pengganti."}},{"@type":"Question","name":"Mengapa API key AI tidak boleh ditaruh langsung di kode frontend browser atau aplikasi mobile?","acceptedAnswer":{"@type":"Answer","text":"Kode yang berjalan di browser atau perangkat pengguna selalu bisa dibuka dan diinspeksi sehingga kunci API di dalamnya mudah disalin siapa saja. Dokumentasi resmi Google Gemini API menyarankan menjalankan backend proxy di server sendiri untuk menyimpan kunci rahasia, memvalidasi permintaan, dan meneruskan panggilan ke penyedia AI secara aman."}},{"@type":"Question","name":"Apa fungsi GitHub Push Protection bagi proyek AI builder pemula?","acceptedAnswer":{"@type":"Answer","text":"GitHub Push Protection memeriksa kode secara otomatis sebelum push dari terminal, unggahan berkas, atau commit di antarmuka web masuk ke repositori. Bila sistem mendeteksi format API key atau token penyedia yang didukung, push akan diblokir lebih dulu sehingga kunci tidak sempat tersebar ke repositori publik maupun log histori."}},{"@type":"Question","name":"Mengapa saya perlu membuat kunci API berbeda untuk proyek eksperimen dan produksi?","acceptedAnswer":{"@type":"Answer","text":"Memisahkan kunci per proyek dan lingkungan menerapkan prinsip hak istimewa minimal sesuai panduan OWASP Secrets Management. Jika satu kunci eksperimen bocor atau perlu dibatasi ulang, kamu dapat langsung mencabut dan menggantinya di konsol penyedia tanpa memutus layanan bot atau aplikasi produksi lain yang masih melayani pengguna."}}]}}};

@@ -439,12 +439,6 @@
     {
      "code": "SD2",
      "st": "soon",
-     "t": {
-      "id": "Desain API, Kontrak Data, dan Idempotency di Sekitar Agent AI"
-     },
-     "alt": {
-      "en": "Desain API, Kontrak Data, dan Idempotency di Sekitar Agent AI"
-     },
      "sum": {
       "en": "Design clear APIs and data contracts, plus idempotency so agent actions never run twice.",
       "id": "Merancang API dan kontrak data yang jelas, plus idempotency agar aksi agent tidak terulang dua kali."
@@ -480,14 +474,6 @@
     {
      "code": "SD3",
      "st": "soon",
-     "t": {
-      "en": "Choosing Data Storage: SQLite, PostgreSQL, Object Storage, and Agent Memory",
-      "id": "Memilih Penyimpanan Data: SQLite, PostgreSQL, Objek, dan Memori Agent"
-     },
-     "alt": {
-      "en": "Memilih Penyimpanan Data: SQLite, PostgreSQL, Objek, dan Memori Agent",
-      "id": "Choosing Data Storage: SQLite, PostgreSQL, Object Storage, and Agent Memory"
-     },
      "sum": {
       "en": "When SQLite is enough, when to move to PostgreSQL or object storage, and where agent memory lives.",
       "id": "Kapan cukup SQLite, kapan perlu PostgreSQL atau penyimpanan objek, dan di mana memori agent disimpan."
@@ -523,14 +509,6 @@
     {
      "code": "SD4",
      "st": "soon",
-     "t": {
-      "en": "Caching and Rate Limiting to Cut Latency and Token Costs",
-      "id": "Caching dan Rate Limiting untuk Menghemat Latensi dan Biaya Token"
-     },
-     "alt": {
-      "en": "Caching dan Rate Limiting untuk Menghemat Latensi dan Biaya Token",
-      "id": "Caching and Rate Limiting to Cut Latency and Token Costs"
-     },
      "sum": {
       "en": "Cache frequent results and limit request rates so AI apps get faster and cheaper.",
       "id": "Menyimpan hasil yang sering dipakai dan membatasi laju permintaan agar aplikasi AI lebih cepat dan murah."
@@ -566,14 +544,6 @@
     {
      "code": "SD5",
      "st": "soon",
-     "t": {
-      "en": "Task Queues, Async Workers, and Long-Running AI Agent Workflows",
-      "id": "Antrean Tugas, Worker Asinkron, dan Alur Agent AI Jangka Panjang"
-     },
-     "alt": {
-      "en": "Antrean Tugas, Worker Asinkron, dan Alur Agent AI Jangka Panjang",
-      "id": "Task Queues, Async Workers, and Long-Running AI Agent Workflows"
-     },
      "sum": {
       "en": "Move slow work to queues and workers so agent workflows do not stall or get lost midway.",
       "id": "Memindahkan pekerjaan lama ke antrean dan worker agar alur agent tidak macet atau hilang di tengah jalan."
@@ -609,14 +579,6 @@
     {
      "code": "SD6",
      "st": "soon",
-     "t": {
-      "en": "Resilient System Design: Timeouts, Retries, Circuit Breakers, and AI Model Fallbacks",
-      "id": "Desain Tahan Gagal: Timeout, Retry, Circuit Breaker, dan Fallback Model AI"
-     },
-     "alt": {
-      "en": "Desain Tahan Gagal: Timeout, Retry, Circuit Breaker, dan Fallback Model AI",
-      "id": "Resilient System Design: Timeouts, Retries, Circuit Breakers, and AI Model Fallbacks"
-     },
      "sum": {
       "en": "Prepare for failing services or models with timeouts, retries, circuit breakers, and backup models.",
       "id": "Menyiapkan sistem saat layanan atau model AI gagal: batas waktu, coba ulang, pemutus, dan model cadangan."

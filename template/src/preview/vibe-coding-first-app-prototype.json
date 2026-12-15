@@ -172,17 +172,7 @@
         ]
       },
       "pv": {
-        "robots": 2,
-        "assets": "local",
-        "noCanon": true,
-        "noOgUrl": true,
-        "noOgImage": true,
-        "comment": true,
-        "banner": [
-          "plain",
-          "draft"
-        ],
-        "footerFlag": true
+        "noCanon": true
       },
       "langs": [
         "en",
@@ -472,21 +462,11 @@
         ]
       },
       "pv": {
-        "robots": 2,
-        "assets": "local",
-        "noCanon": true,
-        "noOgUrl": true,
-        "noOgImage": true,
-        "comment": true,
-        "banner": [
-          "plain",
-          "draft"
-        ],
-        "footerFlag": true
+        "noCanon": true
       },
       "absHome": true,
       "blkGap": true,
-      "cardSfx": "l",
+      "cardSfx": true,
       "idBody": {
         "en": "vibe-coding-first-app-prototype/page.en.id-ed.body.html",
         "id": "vibe-coding-first-app-prototype/page.id.id-ed.body.html"

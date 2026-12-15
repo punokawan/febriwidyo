@@ -154,12 +154,7 @@
         "sideKick": "Serial",
         "sideTitle": "Integrasi &amp; Operasi Agent",
         "sideLine": "Serial D, bagian 1 dari 3.",
-        "body": "understand-mcp-and-limit-tool-permissions/root.id.body.html",
-        "nextOverride": {
-          "slug": "build-your-first-ai-voice-assistant",
-          "dir": "Berikutnya · D2 →",
-          "title": "Bangun Asisten Suara AI Pertamamu"
-        }
+        "body": "understand-mcp-and-limit-tool-permissions/root.id.body.html"
       },
       "faq": {
         "id": [
@@ -178,9 +173,6 @@
         ]
       },
       "pv": {
-        "noOgImage": true,
-        "banner": "draft",
-        "footerFlag": true,
         "noOgAlt": true
       },
       "defLang": "id",
@@ -427,12 +419,7 @@
         "sideKick": "Series",
         "sideTitle": "Agent Integration &amp; Operations",
         "sideLine": "Series D, part 1 of 3.",
-        "body": "understand-mcp-and-limit-tool-permissions/page.en.body.html",
-        "nextOverride": {
-          "slug": "build-your-first-ai-voice-assistant",
-          "dir": "Next · D2 →",
-          "title": "Build Your First AI Voice Assistant"
-        }
+        "body": "understand-mcp-and-limit-tool-permissions/page.en.body.html"
       },
       "id": {
         "cat": "Integrasi &amp; Operasi Agent",
@@ -474,9 +461,6 @@
         ]
       },
       "pv": {
-        "noOgImage": true,
-        "banner": "draft",
-        "footerFlag": true,
         "noOgAlt": true
       },
       "langs": {

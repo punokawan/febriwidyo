@@ -92,7 +92,7 @@
         },
         "cardCats": {
           "caching-and-rate-limiting-for-ai-apps": "System Design",
-          "docker-for-beginners-run-apps-on-vps": "Infrastructure & Security"
+          "docker-for-beginners-run-apps-on-vps": "Security & Infrastructure"
         },
         "kicker": "System Design for AI Builders · #5",
         "seriesAllText": "See the whole Series B (8 parts)&nbsp;→",
@@ -122,7 +122,7 @@
         },
         "cardCats": {
           "caching-and-rate-limiting-for-ai-apps": "System Design",
-          "docker-for-beginners-run-apps-on-vps": "Infrastruktur & Keamanan"
+          "docker-for-beginners-run-apps-on-vps": "Keamanan & Infrastruktur"
         },
         "kicker": "Seri System Design untuk AI Builder · #5",
         "sideKick": "Seri",
@@ -298,7 +298,7 @@
         },
         "cardCats": {
           "caching-and-rate-limiting-for-ai-apps": "System Design",
-          "docker-for-beginners-run-apps-on-vps": "Infrastructure & Security"
+          "docker-for-beginners-run-apps-on-vps": "Security & Infrastructure"
         },
         "cardTitles": {
           "caching-and-rate-limiting-for-ai-apps": "Caching and Rate Limiting for AI Apps"
@@ -321,7 +321,7 @@
         },
         "cardCats": {
           "caching-and-rate-limiting-for-ai-apps": "System Design",
-          "docker-for-beginners-run-apps-on-vps": "Infrastruktur & Keamanan"
+          "docker-for-beginners-run-apps-on-vps": "Keamanan & Infrastruktur"
         },
         "cardTitles": {
           "caching-and-rate-limiting-for-ai-apps": "Caching dan Rate Limiting untuk Aplikasi AI"

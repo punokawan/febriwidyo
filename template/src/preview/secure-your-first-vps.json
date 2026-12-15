@@ -177,8 +177,7 @@
       },
       "faqIndent": 12,
       "pv": {
-        "noCanon": true,
-        "banner": "plain"
+        "noCanon": true
       }
     },
     "page": {
@@ -380,10 +379,9 @@
       },
       "faqIndent": 12,
       "pv": {
-        "noCanon": true,
-        "banner": "plain"
+        "noCanon": true
       },
-      "cardSfx": "l",
+      "cardSfx": true,
       "idBody": {
         "en": "secure-your-first-vps/page.en.id-ed.body.html",
         "id": "secure-your-first-vps/page.id.id-ed.body.html"

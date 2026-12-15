@@ -277,7 +277,7 @@
               "url"
             ],
             "desc": "Amankan VPS pertama sebelum dipakai untuk produksi: SSH key, firewall, pembaruan otomatis, perlindungan secret, dan backup teruji untuk aplikasi, API, atau web.",
-            "faqLang": "en",
+            "faqLang": "id",
             "personUrl": true,
             "authorUrl": true
           }

@@ -91,7 +91,7 @@
         }
       },
       "en": {
-        "cat": "Infrastructure & Security",
+        "cat": "Security & Infrastructure",
         "title": "Monitor VPS Apps and Manage Security Updates",
         "desc": "Monitor your Ubuntu 24.04 VPS services with systemd and Caddy logs, cap log growth, and manage automatic security updates and reboots without guesswork.",
         "readMin": 15,
@@ -107,7 +107,7 @@
         }
       },
       "id": {
-        "cat": "Infrastruktur & Keamanan",
+        "cat": "Keamanan & Infrastruktur",
         "title": "Pantau Aplikasi VPS dan Kelola Pembaruan Keamanan",
         "desc": "Pantau kesehatan layanan VPS Ubuntu 24.04 lewat systemd dan Caddy, batasi ukuran log, lalu kelola pembaruan keamanan serta jadwal reboot dengan tenang.",
         "readMin": 14,
@@ -161,8 +161,7 @@
         ]
       },
       "pv": {
-        "noCanon": true,
-        "banner": "plain"
+        "noCanon": true
       }
     },
     "page": {
@@ -273,7 +272,7 @@
         }
       },
       "en": {
-        "cat": "Infrastructure & Security",
+        "cat": "Security & Infrastructure",
         "title": "Monitor VPS Apps and Manage Security Updates",
         "desc": "Monitor your Ubuntu 24.04 VPS services with systemd and Caddy logs, cap log growth, and manage automatic security updates and reboots without guesswork.",
         "readMin": 15,
@@ -289,7 +288,7 @@
         }
       },
       "id": {
-        "cat": "Infrastruktur & Keamanan",
+        "cat": "Keamanan & Infrastruktur",
         "title": "Pantau Aplikasi VPS dan Kelola Pembaruan Keamanan",
         "desc": "Pantau kesehatan layanan VPS Ubuntu 24.04 lewat systemd dan Caddy, batasi ukuran log, lalu kelola pembaruan keamanan serta jadwal reboot dengan tenang.",
         "readMin": 14,
@@ -343,10 +342,9 @@
         ]
       },
       "pv": {
-        "noCanon": true,
-        "banner": "plain"
+        "noCanon": true
       },
-      "cardSfx": "l",
+      "cardSfx": true,
       "idBody": {
         "en": "monitor-vps-apps-and-security-updates/page.en.id-ed.body.html",
         "id": "monitor-vps-apps-and-security-updates/page.id.id-ed.body.html"

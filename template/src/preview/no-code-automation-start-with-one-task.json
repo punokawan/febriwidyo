@@ -154,12 +154,7 @@
         "sideKick": "Serial",
         "sideTitle": "Belajar AI dari Nol",
         "sideLine": "Serial C, bagian 6 dari 9.",
-        "body": "no-code-automation-start-with-one-task/root.id.body.html",
-        "nextOverride": {
-          "slug": "skills-plugins-mcp-projects-what-differs",
-          "dir": "Berikutnya · C7 →",
-          "title": "Skill, Plugin, MCP, dan Project: Apa Bedanya dan Kapan Dipakai"
-        }
+        "body": "no-code-automation-start-with-one-task/root.id.body.html"
       },
       "faq": {
         "id": [
@@ -178,9 +173,6 @@
         ]
       },
       "pv": {
-        "noOgImage": true,
-        "banner": "draft",
-        "footerFlag": true,
         "noOgAlt": true
       },
       "defLang": "id",
@@ -441,12 +433,7 @@
         "sideKick": "Series",
         "sideTitle": "Learning AI from Zero",
         "sideLine": "Series C, part 6 of 9.",
-        "body": "no-code-automation-start-with-one-task/page.en.body.html",
-        "nextOverride": {
-          "slug": "skills-plugins-mcp-projects-what-differs",
-          "dir": "Next · C7 →",
-          "title": "Skills, Plugins, MCP, and Projects: Which to Use When"
-        }
+        "body": "no-code-automation-start-with-one-task/page.en.body.html"
       },
       "id": {
         "cfgDesc": "Pahami trigger, action, dan run, lalu bangun otomatisasi tanpa coding pertamamu di Zapier, n8n, atau Make: satu tugas kecil, diuji sebelum diaktifkan.",
@@ -473,12 +460,7 @@
         "sideKick": "Serial",
         "sideTitle": "Belajar AI dari Nol",
         "sideLine": "Serial C, bagian 6 dari 9.",
-        "body": "no-code-automation-start-with-one-task/page.id.body.html",
-        "nextOverride": {
-          "slug": "skills-plugins-mcp-projects-what-differs",
-          "dir": "Berikutnya · C7 →",
-          "title": "Skill, Plugin, MCP, dan Project: Apa Bedanya dan Kapan Dipakai"
-        }
+        "body": "no-code-automation-start-with-one-task/page.id.body.html"
       },
       "faq": {
         "en": [
@@ -511,13 +493,10 @@
         ]
       },
       "pv": {
-        "noOgImage": true,
-        "banner": "draft",
-        "footerFlag": true,
         "noOgAlt": true
       },
       "absHome": true,
-      "cardSfx": "l",
+      "cardSfx": true,
       "idBody": {
         "en": "no-code-automation-start-with-one-task/page.en.id-ed.body.html",
         "id": "no-code-automation-start-with-one-task/page.id.id-ed.body.html"

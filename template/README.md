@@ -51,7 +51,7 @@ Item berupa nama, atau objek `{pembungkus: [anak...]}`. Pembungkus menerima HTML
 | `related` | kartu "Baca lagi" (+ kartu glosarium bila `glos` diisi) | `moreRead` |
 | `checklist`, `pm`, `sec`, `slider-script` | hanya skrip (kotak centang, penanda progres, bagian aman, slider) | `pmKey` untuk `pm` |
 | `series-hero`, `carousel`, `start`, `route`, `cards`, `updated` | bagian halaman serial; semuanya opsional, ambil yang perlu | blok bahasa di json serial |
-| `preview` | mode pratinjau: noindex, font, banner "Pratinjau, belum tayang" (belum dipakai halaman mana pun, belum diuji terhadap berkas preview) | (tanpa data) |
+| `preview` | mode pratinjau: noindex,nofollow, font, satu banner Draf, tanda Draf di footer | (tanpa data) |
 
 Menghilangkan bagian = menghapus namanya dari daftar (mis. serial tanpa carousel tidak menulis `carousel`). Satu jenis halaman serial dipakai Serial A (dengan carousel) dan B/F/M (tanpa).
 
@@ -112,14 +112,9 @@ Halaman pratinjau dibangun dari data terpisah supaya penyuntingan pratinjau tida
 
 - Data: `src/preview/<slug>.json` dan isi per bahasa di `src/preview/<slug>/*.body.html` (bentuknya sama dengan `src/content/`).
 - Build: `node tools/build.js --preview` menulis ke `out/preview/blog/<slug>/{,id/,en/}index.html`. Tanpa `--preview`, hanya halaman live yang dibangun (`out/blog/`).
-- Komponen `preview` (taruh di `components` paling depan): meta `robots noindex`, tautan font Google, banner "Pratinjau, belum tayang". Gaya banner ikut di `ed.styles`.
-- Pilihan per edisi di `ed.pv`:
-  - `robots`: jumlah baris meta robots (bawaan 1).
-  - `banner`: `"plain"`, `"draft"`, atau daftar keduanya (ada halaman yang memang memuat dua banner).
-  - `assets: "local"`: aset (css, gambar) diambil dari folder halaman sendiri, bukan `../../`.
-  - `noCanon`, `noOgUrl`, `noOgImage`: tanpa canonical/hreflang, og:url, og:image/twitter:image (alamat absolut diisi saat terbit).
-  - `comment`: baris komentar "Saat terbit: ...".
-  - `footerFlag`: tanda "Draf · pratinjau · tidak diindeks" di footer.
+- Komponen `preview` (taruh di `components` paling depan): satu meta `robots noindex,nofollow`, tautan font Google, SATU banner Draf di awal body, dan tanda "Draf · pratinjau · tidak diindeks" di footer. Semua otomatis, tanpa pilihan banner, robots, atau jalur aset: semua halaman pratinjau seragam (og:url dan og:image selalu ada, jalur aset sama dengan live, akhiran tautan kartu mengikuti bahasa edisi: `cardSfx: true`).
+- Pilihan per edisi di `ed.pv`: `noFonts` (tanpa tautan font) dan `png` (gambar kartu png). `noCanon` dan `noOgAlt` tetap tersedia untuk halaman yang memang tidak punya canonical atau og:image:alt.
+- Artikel pratinjau tanpa gambar sampul sendiri memakai gambar hero yang tampil di halaman sebagai og:image.
 - Pilihan lain yang dipakai halaman pratinjau: `art.heroFmt: "png"`, `art.bylineDate`, per bahasa `kicker` (termasuk lencana Draf), `dateText` (mis. "Perkiraan terbit ..."), `cardBadges`, `cardImgs`, `cardTitles`, `cardCats`, `pagerTitles`, `nextSoon`, `nextOverride`; per edisi `cardSfx: "l"`, `sideEd`, `sideLineBlk`, `glosEd`, `serLinkUp`, `sideSep`. Awalan `+` pada entri `ed.styles` menempelkan gaya ke baris sebelumnya tanpa baris baru.
 - `tools/extract-preview.js <repo> <slug...>`: alat sekali pakai untuk mengisi data pratinjau dari HTML yang sudah ada. Setelah data ada, sunting data dan isi, bukan HTML hasil build. `tools/pvdiff.js <repo> [filter]` meringkas beda hasil build dan berkas di repo.
 - Cek: `node tools/eqcheck.js <repo> preview/` (SAMA, URUTAN-HEAD, atau BEDA terhadap berkas pratinjau di repo).
@@ -154,8 +149,8 @@ Status: 20 artikel pratinjau yang juga live, 19 artikel pratinjau lain (keluarga
 ### Serial pratinjau turunan dari data live (derive)
 
 Pratinjau Serial A dan Serial D tidak punya data sendiri. `src/preview/<slug>.json` cukup berisi
-`{"slug":"...","kind":"series","derive":{"banner":"plain","noCanon":true,"png":true}}`. Build menyalin data serial live
-dengan slug yang sama, menyisipkan komponen `preview` (banner, noindex, footer Draf), dan `png:true` memakai gambar png
+`{"slug":"...","kind":"series","derive":{"noCanon":true,"png":true}}`. Build menyalin data serial live
+dengan slug yang sama, menyisipkan komponen `preview` (banner Draf, noindex, footer Draf), dan `png:true` memakai gambar png
 (folder pratinjau belum punya webp). Status dan urutan kartu mengikuti data live.
 
 ### review-konten dan series-roadmap (halaman daftar dari data)
@@ -164,6 +159,8 @@ dengan slug yang sama, menyisipkan komponen `preview` (banner, noindex, footer D
 - Kolom yang bisa diturunkan dari data artikel dan serial (judul ID/EN, kode serial, tanggal terbit, tautan pratinjau dan live,
   judul kartu roadmap, tautan kartu, label status) tidak perlu ditulis. Bila kolom ditulis di JSON, nilai itu menang
   (override), dipakai untuk teks yang memang sengaja berbeda dari data.
+- Label serial ("Serial F · 3/14") diturunkan dari data serial: huruf, urutan artikel, dan kolom `total` (jumlah bagian RENCANA, bukan jumlah artikel yang sudah ada; bawaan = jumlah artikel). Baris tabel B tanpa artikel (kunci `g1`, `e1`, `resep-uc1`, dst.) dan serial yang belum ada di data (E, G, H, I, K) tetap memakai label yang ditulis tangan. Serial M dan "Tanpa serial" memakai override.
+- Tanggal tabel C ditulis sebagai override (tanggal yang tampil di halaman), karena tanggal di data artikel berbeda.
 - Teks editorial (ringkasan, fakta, skor, level, jadwal, deskripsi kelompok) ditulis di JSON.
 - Merapikan override: `node tools/build.js --preview --fit-review` atau `--fit-roadmap` (membuang nilai yang sama dengan turunan dan mencetak yang berbeda).
 - Berkas ekstraksi sekali pakai: `tools/extract-review.js`, `tools/extract-roadmap.js`. Cek aset dan tautan: `node tools/assetcheck.js <repo> <filter>`.

@@ -190,9 +190,6 @@
         ]
       },
       "pv": {
-        "noOgImage": true,
-        "banner": "draft",
-        "footerFlag": true,
         "noOgAlt": true
       },
       "defLang": "id",
@@ -547,13 +544,10 @@
         ]
       },
       "pv": {
-        "noOgImage": true,
-        "banner": "draft",
-        "footerFlag": true,
         "noOgAlt": true
       },
       "absHome": true,
-      "cardSfx": "l",
+      "cardSfx": true,
       "idBody": {
         "en": "choosing-an-ai-model-differences-and-benchmarks/page.en.id-ed.body.html",
         "id": "choosing-an-ai-model-differences-and-benchmarks/page.id.id-ed.body.html"

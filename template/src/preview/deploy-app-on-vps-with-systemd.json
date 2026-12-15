@@ -161,8 +161,7 @@
         ]
       },
       "pv": {
-        "noCanon": true,
-        "banner": "plain"
+        "noCanon": true
       }
     },
     "page": {
@@ -343,10 +342,9 @@
         ]
       },
       "pv": {
-        "noCanon": true,
-        "banner": "plain"
+        "noCanon": true
       },
-      "cardSfx": "l",
+      "cardSfx": true,
       "idBody": {
         "en": "deploy-app-on-vps-with-systemd/page.en.id-ed.body.html",
         "id": "deploy-app-on-vps-with-systemd/page.id.id-ed.body.html"

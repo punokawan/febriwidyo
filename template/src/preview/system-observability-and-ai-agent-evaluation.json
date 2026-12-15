@@ -181,17 +181,7 @@
         ]
       },
       "pv": {
-        "robots": 2,
-        "assets": "local",
-        "noCanon": true,
-        "noOgUrl": true,
-        "noOgImage": true,
-        "comment": true,
-        "banner": [
-          "plain",
-          "draft"
-        ],
-        "footerFlag": true
+        "noCanon": true
       }
     },
     "page": {
@@ -218,7 +208,7 @@
         "pm",
         "sec"
       ],
-      "cardSfx": "l",
+      "cardSfx": true,
       "dateModified": "2027-02-12",
       "absHome": true,
       "pmKey": "sd7-pm",
@@ -385,17 +375,7 @@
         ]
       },
       "pv": {
-        "robots": 2,
-        "assets": "local",
-        "noCanon": true,
-        "noOgUrl": true,
-        "noOgImage": true,
-        "comment": true,
-        "banner": [
-          "plain",
-          "draft"
-        ],
-        "footerFlag": true
+        "noCanon": true
       },
       "idBody": {
         "en": "system-observability-and-ai-agent-evaluation/page.en.id-ed.body.html",

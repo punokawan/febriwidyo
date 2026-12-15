@@ -92,7 +92,7 @@
         },
         "cardCats": {
           "api-design-data-contracts-idempotency-ai-agents": "System Design",
-          "backup-vps-app-and-test-restore": "Infrastructure & Security"
+          "backup-vps-app-and-test-restore": "Security & Infrastructure"
         },
         "kicker": "System Design for AI Builders · #3",
         "seriesAllText": "See the whole Series B (8 parts)&nbsp;→",
@@ -122,7 +122,7 @@
         },
         "cardCats": {
           "api-design-data-contracts-idempotency-ai-agents": "System Design",
-          "backup-vps-app-and-test-restore": "Infrastruktur & Keamanan"
+          "backup-vps-app-and-test-restore": "Keamanan & Infrastruktur"
         },
         "kicker": "Seri System Design untuk AI Builder · #3",
         "sideKick": "Seri",
@@ -295,7 +295,7 @@
         },
         "cardCats": {
           "api-design-data-contracts-idempotency-ai-agents": "System Design",
-          "backup-vps-app-and-test-restore": "Infrastructure & Security"
+          "backup-vps-app-and-test-restore": "Security & Infrastructure"
         },
         "cardTitles": {
           "api-design-data-contracts-idempotency-ai-agents": "API Design, Data Contracts, and Idempotency for AI Agents"
@@ -318,7 +318,7 @@
         },
         "cardCats": {
           "api-design-data-contracts-idempotency-ai-agents": "System Design",
-          "backup-vps-app-and-test-restore": "Infrastruktur & Keamanan"
+          "backup-vps-app-and-test-restore": "Keamanan & Infrastruktur"
         }
       },
       "faq": {

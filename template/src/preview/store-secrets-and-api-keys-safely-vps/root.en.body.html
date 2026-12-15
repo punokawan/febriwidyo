@@ -13,7 +13,7 @@ sudo systemd-creds has-tpm2 || true</code></pre>
 <p>An <code>.env</code> file or a hardcoded key can end up in a commit by accident. Separate secrets from code and check what Git tracks before committing. Ignore rules help with untracked files; they do not erase history.</p>
 <h3>1.1 Add secret patterns to <code>.gitignore</code></h3>
 <p class="where"><strong>Repository configuration (.gitignore), not a shell command</strong></p>
-<pre><code># Local secrets and credentials — never commit
+<pre><code># Local secrets and credentials: never commit
 .env
 .env.*
 !.env.example

@@ -42,7 +42,7 @@ for (const p of Object.values(pv)) {
   const base = JSON.parse(JSON.stringify(pages[p.slug])); const dv = p.derive;
   for (const ed of Object.values(base.editions)) {
     ed.components.splice(ed.components.indexOf('meta-collection') + 1, 0, 'preview');
-    ed.pv = { banner: dv.banner, ...(dv.png ? { png: true } : {}) };
+    ed.pv = dv.png ? { png: true } : {};
     if (dv.noCanon) ed.head.noCanon = true;
   }
   pv[p.slug] = base;

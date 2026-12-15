@@ -81,7 +81,7 @@
         }
       },
       "en": {
-        "cat": "Infrastructure & Security",
+        "cat": "Security & Infrastructure",
         "title": "Safe API Key Habits: Store, Limit, Rotate If Leaked",
         "desc": "Safe daily habits for API keys in AI projects: store keys in environment variables, restrict scope and origins, enable push protection, and rotate fast.",
         "readMin": 5,
@@ -97,8 +97,8 @@
           "kick": "Summary"
         },
         "cardCats": {
-          "store-secrets-and-api-keys-safely-vps": "Infrastructure & Security",
-          "secure-new-vps-10-minutes-ssh-firewall-updates": "Infrastructure & Security"
+          "store-secrets-and-api-keys-safely-vps": "Security & Infrastructure",
+          "secure-new-vps-10-minutes-ssh-firewall-updates": "Security & Infrastructure"
         },
         "kicker": "Tips · T10",
         "sideLine": "Part 2 of 14.",
@@ -111,7 +111,7 @@
         }
       },
       "id": {
-        "cat": "Infrastruktur & Keamanan",
+        "cat": "Keamanan & Infrastruktur",
         "title": "Kebiasaan Aman API Key: Simpan, Batasi, Ganti Saat Bocor",
         "desc": "Kebiasaan aman mengelola API key di proyek AI: simpan di environment variable bukan kode, batasi izin kunci, nyalakan push protection, dan rotasi cepat.",
         "readMin": 5,
@@ -127,8 +127,8 @@
           "kick": "Ringkasan"
         },
         "cardCats": {
-          "store-secrets-and-api-keys-safely-vps": "Infrastruktur & Keamanan",
-          "secure-new-vps-10-minutes-ssh-firewall-updates": "Infrastruktur & Keamanan"
+          "store-secrets-and-api-keys-safely-vps": "Keamanan & Infrastruktur",
+          "secure-new-vps-10-minutes-ssh-firewall-updates": "Keamanan & Infrastruktur"
         },
         "kicker": "Tips · T10",
         "sideKick": "Seri",
@@ -290,7 +290,7 @@
         }
       },
       "en": {
-        "cat": "Infrastructure & Security",
+        "cat": "Security & Infrastructure",
         "title": "Safe API Key Habits: Store, Limit, Rotate If Leaked",
         "desc": "Safe daily habits for API keys in AI projects: store keys in environment variables, restrict scope and origins, enable push protection, and rotate fast.",
         "readMin": 5,
@@ -306,8 +306,8 @@
           "kick": "Summary"
         },
         "cardCats": {
-          "store-secrets-and-api-keys-safely-vps": "Infrastructure & Security",
-          "secure-new-vps-10-minutes-ssh-firewall-updates": "Infrastructure & Security"
+          "store-secrets-and-api-keys-safely-vps": "Security & Infrastructure",
+          "secure-new-vps-10-minutes-ssh-firewall-updates": "Security & Infrastructure"
         },
         "tail": {
           "soon": true,
@@ -316,7 +316,7 @@
         }
       },
       "id": {
-        "cat": "Infrastruktur & Keamanan",
+        "cat": "Keamanan & Infrastruktur",
         "title": "Kebiasaan Aman API Key: Simpan, Batasi, Ganti Saat Bocor",
         "desc": "Kebiasaan aman mengelola API key di proyek AI: simpan di environment variable bukan kode, batasi izin kunci, nyalakan push protection, dan rotasi cepat.",
         "readMin": 5,
@@ -332,8 +332,8 @@
           "kick": "Ringkasan"
         },
         "cardCats": {
-          "store-secrets-and-api-keys-safely-vps": "Infrastruktur & Keamanan",
-          "secure-new-vps-10-minutes-ssh-firewall-updates": "Infrastruktur & Keamanan"
+          "store-secrets-and-api-keys-safely-vps": "Keamanan & Infrastruktur",
+          "secure-new-vps-10-minutes-ssh-firewall-updates": "Keamanan & Infrastruktur"
         },
         "tail": {
           "soon": true,

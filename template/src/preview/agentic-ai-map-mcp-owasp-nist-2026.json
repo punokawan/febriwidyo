@@ -242,16 +242,9 @@
         ]
       },
       "pv": {
-        "assets": "local",
-        "noCanon": true,
-        "noOgUrl": true,
-        "noOgImage": true,
-        "comment": true,
-        "banner": "draft",
-        "footerFlag": true
+        "noCanon": true
       },
       "asideClose4": true,
-      "fromLocDup": true,
       "defLang": "id",
       "langs": [
         "en",
@@ -615,18 +608,12 @@
         ]
       },
       "pv": {
-        "assets": "local",
-        "noCanon": true,
-        "noOgUrl": true,
-        "noOgImage": true,
-        "comment": true,
-        "banner": "draft",
-        "footerFlag": true
+        "noCanon": true
       },
       "asideClose4": true,
       "pmKey": "a9-pm",
       "absHome": true,
-      "cardSfx": "l",
+      "cardSfx": true,
       "idBody": {
         "en": "agentic-ai-map-mcp-owasp-nist-2026/page.en.id-ed.body.html",
         "id": "agentic-ai-map-mcp-owasp-nist-2026/page.id.id-ed.body.html"

@@ -107,7 +107,7 @@
           "api-design-data-contracts-idempotency-ai-agents": "2026-12-09-sd2-hero-b-v2"
         },
         "cardCats": {
-          "backup-vps-app-and-test-restore": "Infrastructure & Security"
+          "backup-vps-app-and-test-restore": "Security & Infrastructure"
         },
         "pagerTitles": {
           "prev": "API Design, Data Contracts, and Idempotency for AI Agents",
@@ -137,7 +137,7 @@
           "api-design-data-contracts-idempotency-ai-agents": "2026-12-09-sd2-hero-b-v2"
         },
         "cardCats": {
-          "backup-vps-app-and-test-restore": "Infrastruktur & Keamanan"
+          "backup-vps-app-and-test-restore": "Keamanan & Infrastruktur"
         },
         "pagerTitles": {
           "next": "Caching dan Rate Limiting untuk Aplikasi AI"
@@ -182,13 +182,7 @@
         ]
       },
       "pv": {
-        "assets": "local",
-        "noCanon": true,
-        "noOgUrl": true,
-        "noOgImage": true,
-        "comment": true,
-        "banner": "draft",
-        "footerFlag": true
+        "noCanon": true
       }
     },
     "page": {
@@ -215,7 +209,7 @@
         "pm",
         "sec"
       ],
-      "cardSfx": "l",
+      "cardSfx": true,
       "dateModified": "2026-12-09",
       "absHome": true,
       "pmKey": "sd3-pm",
@@ -318,7 +312,7 @@
           "api-design-data-contracts-idempotency-ai-agents": "2026-12-09-sd2-hero-b-v2"
         },
         "cardCats": {
-          "backup-vps-app-and-test-restore": "Infrastructure & Security"
+          "backup-vps-app-and-test-restore": "Security & Infrastructure"
         }
       },
       "id": {
@@ -341,7 +335,7 @@
           "api-design-data-contracts-idempotency-ai-agents": "2026-12-09-sd2-hero-b-v2"
         },
         "cardCats": {
-          "backup-vps-app-and-test-restore": "Infrastruktur & Keamanan"
+          "backup-vps-app-and-test-restore": "Keamanan & Infrastruktur"
         }
       },
       "faq": {
@@ -383,13 +377,7 @@
         ]
       },
       "pv": {
-        "assets": "local",
-        "noCanon": true,
-        "noOgUrl": true,
-        "noOgImage": true,
-        "comment": true,
-        "banner": "draft",
-        "footerFlag": true
+        "noCanon": true
       },
       "idBody": {
         "en": "choosing-data-storage-sqlite-postgres-agent-memory/page.en.id-ed.body.html",

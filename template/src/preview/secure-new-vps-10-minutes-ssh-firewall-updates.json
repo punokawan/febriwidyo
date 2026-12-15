@@ -84,7 +84,7 @@
         }
       },
       "en": {
-        "cat": "Infrastructure & Security",
+        "cat": "Security & Infrastructure",
         "title": "Secure a New VPS in 10 Minutes (SSH Key, Firewall, Updates)",
         "desc": "A 10-minute checklist to secure a new Ubuntu VPS: add an Ed25519 SSH key, disable password login, enable the UFW firewall, and verify automatic updates.",
         "readMin": 5,
@@ -105,11 +105,11 @@
         "spMeta": "Hacks, Tips and Tricks · Part 1 of 14 · ",
         "noEmpty": true,
         "cardCats": {
-          "store-secrets-and-api-keys-safely-vps": "Infrastructure & Security"
+          "store-secrets-and-api-keys-safely-vps": "Security & Infrastructure"
         }
       },
       "id": {
-        "cat": "Infrastruktur & Keamanan",
+        "cat": "Keamanan & Infrastruktur",
         "title": "Amankan VPS Baru dalam 10 Menit (SSH Key, Firewall, Update)",
         "desc": "Checklist 10 menit mengamankan VPS Ubuntu baru: pasang SSH key Ed25519, matikan login password, aktifkan firewall UFW, dan nyalakan update otomatis aman.",
         "readMin": 4,
@@ -131,7 +131,7 @@
         "spMeta": "Hacks, Tips and Tricks · Bagian 1 dari 14 · ",
         "noEmpty": true,
         "cardCats": {
-          "store-secrets-and-api-keys-safely-vps": "Infrastruktur & Keamanan"
+          "store-secrets-and-api-keys-safely-vps": "Keamanan & Infrastruktur"
         }
       },
       "faq": {
@@ -173,13 +173,7 @@
         ]
       },
       "pv": {
-        "robots": 2,
-        "assets": "local",
-        "noCanon": true,
-        "noOgUrl": true,
-        "noOgImage": true,
-        "comment": true,
-        "banner": "plain"
+        "noCanon": true
       },
       "serLinkUp": true
     },
@@ -208,7 +202,7 @@
         "pm",
         "sec"
       ],
-      "cardSfx": "l",
+      "cardSfx": true,
       "dateModified": "2026-12-16",
       "absHome": true,
       "pmKey": "t12-pm",
@@ -293,7 +287,7 @@
         }
       },
       "en": {
-        "cat": "Infrastructure & Security",
+        "cat": "Security & Infrastructure",
         "title": "Secure a New VPS in 10 Minutes (SSH Key, Firewall, Updates)",
         "desc": "A 10-minute checklist to secure a new Ubuntu VPS: add an Ed25519 SSH key, disable password login, enable the UFW firewall, and verify automatic updates.",
         "readMin": 5,
@@ -309,11 +303,11 @@
           "kick": "Summary"
         },
         "cardCats": {
-          "store-secrets-and-api-keys-safely-vps": "Infrastructure & Security"
+          "store-secrets-and-api-keys-safely-vps": "Security & Infrastructure"
         }
       },
       "id": {
-        "cat": "Infrastruktur & Keamanan",
+        "cat": "Keamanan & Infrastruktur",
         "title": "Amankan VPS Baru dalam 10 Menit (SSH Key, Firewall, Update)",
         "desc": "Checklist 10 menit mengamankan VPS Ubuntu baru: pasang SSH key Ed25519, matikan login password, aktifkan firewall UFW, dan nyalakan update otomatis aman.",
         "readMin": 4,
@@ -329,7 +323,7 @@
           "kick": "Ringkasan"
         },
         "cardCats": {
-          "store-secrets-and-api-keys-safely-vps": "Infrastruktur & Keamanan"
+          "store-secrets-and-api-keys-safely-vps": "Keamanan & Infrastruktur"
         }
       },
       "faq": {
@@ -371,13 +365,7 @@
         ]
       },
       "pv": {
-        "robots": 2,
-        "assets": "local",
-        "noCanon": true,
-        "noOgUrl": true,
-        "noOgImage": true,
-        "comment": true,
-        "banner": "plain"
+        "noCanon": true
       },
       "idBody": {
         "en": "secure-new-vps-10-minutes-ssh-firewall-updates/page.en.id-ed.body.html",

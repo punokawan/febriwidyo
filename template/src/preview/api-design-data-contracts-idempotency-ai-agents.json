@@ -166,13 +166,7 @@
         ]
       },
       "pv": {
-        "assets": "local",
-        "noCanon": true,
-        "noOgUrl": true,
-        "noOgImage": true,
-        "comment": true,
-        "banner": "draft",
-        "footerFlag": true
+        "noCanon": true
       }
     },
     "page": {
@@ -199,7 +193,7 @@
         "pm",
         "sec"
       ],
-      "cardSfx": "l",
+      "cardSfx": true,
       "dateModified": "2026-12-09",
       "absHome": true,
       "pmKey": "sd2-pm",
@@ -361,13 +355,7 @@
         ]
       },
       "pv": {
-        "assets": "local",
-        "noCanon": true,
-        "noOgUrl": true,
-        "noOgImage": true,
-        "comment": true,
-        "banner": "draft",
-        "footerFlag": true
+        "noCanon": true
       },
       "idBody": {
         "en": "api-design-data-contracts-idempotency-ai-agents/page.en.id-ed.body.html",

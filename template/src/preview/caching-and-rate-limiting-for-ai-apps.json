@@ -104,7 +104,7 @@
           "choosing-data-storage-sqlite-postgres-agent-memory": "2026-12-09-sd3-hero-b-v2"
         },
         "cardCats": {
-          "connect-domain-and-https-on-vps": "Infrastructure & Security"
+          "connect-domain-and-https-on-vps": "Security & Infrastructure"
         },
         "pagerTitles": {
           "next": "Task Queues and Async Workers for AI Agents"
@@ -133,7 +133,7 @@
           "choosing-data-storage-sqlite-postgres-agent-memory": "2026-12-09-sd3-hero-b-v2"
         },
         "cardCats": {
-          "connect-domain-and-https-on-vps": "Infrastruktur & Keamanan"
+          "connect-domain-and-https-on-vps": "Keamanan & Infrastruktur"
         }
       },
       "faq": {
@@ -175,13 +175,7 @@
         ]
       },
       "pv": {
-        "assets": "local",
-        "noCanon": true,
-        "noOgUrl": true,
-        "noOgImage": true,
-        "comment": true,
-        "banner": "draft",
-        "footerFlag": true
+        "noCanon": true
       }
     },
     "page": {
@@ -208,7 +202,7 @@
         "pm",
         "sec"
       ],
-      "cardSfx": "l",
+      "cardSfx": true,
       "dateModified": "2026-12-09",
       "absHome": true,
       "pmKey": "sd4-pm",
@@ -311,7 +305,7 @@
           "choosing-data-storage-sqlite-postgres-agent-memory": "2026-12-09-sd3-hero-b-v2"
         },
         "cardCats": {
-          "connect-domain-and-https-on-vps": "Infrastructure & Security"
+          "connect-domain-and-https-on-vps": "Security & Infrastructure"
         }
       },
       "id": {
@@ -334,7 +328,7 @@
           "choosing-data-storage-sqlite-postgres-agent-memory": "2026-12-09-sd3-hero-b-v2"
         },
         "cardCats": {
-          "connect-domain-and-https-on-vps": "Infrastruktur & Keamanan"
+          "connect-domain-and-https-on-vps": "Keamanan & Infrastruktur"
         }
       },
       "faq": {
@@ -376,13 +370,7 @@
         ]
       },
       "pv": {
-        "assets": "local",
-        "noCanon": true,
-        "noOgUrl": true,
-        "noOgImage": true,
-        "comment": true,
-        "banner": "draft",
-        "footerFlag": true
+        "noCanon": true
       },
       "idBody": {
         "en": "caching-and-rate-limiting-for-ai-apps/page.en.id-ed.body.html",

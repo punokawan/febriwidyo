@@ -86,7 +86,6 @@ function fillNewEd(art, ed, edn, sub, files, slug) {
   if (/\n<\/article>\n  <aside/.test(t0)) ed.proseClose0 = true; else delete ed.proseClose0;
   if (!sub) { const hl = (t0.match(/<html lang="(\w+)"/) || [])[1]; const dflt = (vis(files.root).find((x) => x[1]) || [])[0]; if (hl && hl !== dflt) ed.htmlLang = hl; else delete ed.htmlLang; }
   if (/\n    <\/aside>/.test(t0)) ed.asideClose4 = true; else delete ed.asideClose4;
-  if (!sub && /fromLocation\(\);\nfromLocation\(\);\n/.test(t0)) ed.fromLocDup = true; else delete ed.fromLocDup;
   { const fx = !sub && t0.match(/function fromLocation\(\)\{setLang\('(id|en)'\);\}/); if (fx) ed.rootFixed = fx[1]; else delete ed.rootFixed; }
   { // varian blok bagikan dan skripnya bila beda dari partial standar
     const PD = path.join(SRC, 'partials'); const std = (n) => fs.readFileSync(path.join(PD, n), 'utf8');

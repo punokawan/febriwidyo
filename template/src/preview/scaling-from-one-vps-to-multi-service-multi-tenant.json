@@ -175,17 +175,7 @@
         ]
       },
       "pv": {
-        "robots": 2,
-        "assets": "local",
-        "noCanon": true,
-        "noOgUrl": true,
-        "noOgImage": true,
-        "comment": true,
-        "banner": [
-          "plain",
-          "draft"
-        ],
-        "footerFlag": true
+        "noCanon": true
       }
     },
     "page": {
@@ -212,7 +202,7 @@
         "pm",
         "sec"
       ],
-      "cardSfx": "l",
+      "cardSfx": true,
       "dateModified": "2027-02-19",
       "absHome": true,
       "pmKey": "sd8-pm",
@@ -387,17 +377,7 @@
         ]
       },
       "pv": {
-        "robots": 2,
-        "assets": "local",
-        "noCanon": true,
-        "noOgUrl": true,
-        "noOgImage": true,
-        "comment": true,
-        "banner": [
-          "plain",
-          "draft"
-        ],
-        "footerFlag": true
+        "noCanon": true
       },
       "idBody": {
         "en": "scaling-from-one-vps-to-multi-service-multi-tenant/page.en.id-ed.body.html",

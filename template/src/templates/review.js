@@ -23,7 +23,7 @@ function derive(tk, row, g) {
     d.prev = [SITE + 'preview/blog/' + slug + '/id/', SITE + 'preview/blog/' + slug + '/en/'];
     d.live = [SITE + 'blog/' + slug + '/id/', SITE + 'blog/' + slug + '/en/'];
     d.t = titleOf(a, 'id'); d.en = titleOf(a, 'en');
-    if (s) { const i = s.articles.indexOf(slug); d.ser = 'Serial ' + s.letter + ' · ' + (i + 1) + '/' + s.articles.length; }
+    if (s) { const i = s.articles.indexOf(slug); d.ser = 'Serial ' + s.letter + ' · ' + (i + 1) + '/' + (s.total || s.articles.length); }
     if (a && a.date) d.date = dateId(a.date);
   }
   return d;
