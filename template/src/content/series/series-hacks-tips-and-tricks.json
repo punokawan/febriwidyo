@@ -1,0 +1,830 @@
+{
+ "slug": "series-hacks-tips-and-tricks",
+ "dateModified": "2026-12-14",
+ "head": {
+  "root": {
+   "title": "Serial F: Hacks, Tips and Tricks | Febrianto Widyoutomo",
+   "desc": "Serial F: tulisan pendek berkala tentang kebiasaan aman dan hemat untuk builder AI. 14 bagian, 2 sudah terbit.",
+   "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Serial F: Hacks, Tips and Tricks\",\"description\":\"Serial F: tulisan pendek berkala tentang kebiasaan aman dan hemat untuk builder AI. 14 bagian, 2 sudah terbit.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-hacks-tips-and-tricks/id/\",\"inLanguage\":\"id\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-14\",\"hasPart\":[{\"@type\":\"BlogPosting\",\"headline\":\"Amankan VPS Baru dalam 10 Menit (SSH Key, Firewall, Update)\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/secure-new-vps-10-minutes-ssh-firewall-updates/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Kebiasaan Aman API Key: Simpan, Batasi, Ganti Saat Bocor\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/id/\"}]}",
+   "og": "secure-new-vps-10-minutes-ssh-firewall-updates/t12-1.webp",
+   "styles": [
+    "series2-style-fa0240.html",
+    "series2-style-8bd724.html",
+    "series2-style-dr-css.html",
+    "series2-style-sa-css.html",
+    "series2-style-fx-ideas.html",
+    "series2-style-st-css.html",
+    "series2-style-soon-css.html"
+   ],
+   "sec": true
+  },
+  "id": {
+   "title": "Serial F: Hacks, Tips and Tricks | Febrianto Widyoutomo",
+   "desc": "Serial F: tulisan pendek berkala tentang kebiasaan aman dan hemat untuk builder AI. 14 bagian, 2 sudah terbit.",
+   "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Serial F: Hacks, Tips and Tricks\",\"description\":\"Serial F: tulisan pendek berkala tentang kebiasaan aman dan hemat untuk builder AI. 14 bagian, 2 sudah terbit.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-hacks-tips-and-tricks/id/\",\"inLanguage\":\"id\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-14\",\"hasPart\":[{\"@type\":\"BlogPosting\",\"headline\":\"Amankan VPS Baru dalam 10 Menit (SSH Key, Firewall, Update)\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/secure-new-vps-10-minutes-ssh-firewall-updates/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Kebiasaan Aman API Key: Simpan, Batasi, Ganti Saat Bocor\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/id/\"}]}",
+   "og": "secure-new-vps-10-minutes-ssh-firewall-updates/t12-1.webp",
+   "styles": [
+    "series2-style-fa0240.html",
+    "series2-style-8bd724.html",
+    "series2-style-dr-css.html",
+    "series2-style-sa-css.html",
+    "series2-style-fx-ideas.html",
+    "series2-style-st-css.html",
+    "series2-style-soon-css.html"
+   ],
+   "sec": true
+  },
+  "en": {
+   "title": "Series F: Hacks, Tips and Tricks | Febrianto Widyoutomo",
+   "desc": "Series F: short recurring posts on safe, frugal habits for AI builders. 14 parts, 2 published.",
+   "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Series F: Hacks, Tips and Tricks\",\"description\":\"Series F: short recurring posts on safe, frugal habits for AI builders. 14 parts, 2 published.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-hacks-tips-and-tricks/en/\",\"inLanguage\":\"en\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-14\",\"hasPart\":[{\"@type\":\"BlogPosting\",\"headline\":\"Secure a New VPS in 10 Minutes (SSH Key, Firewall, Updates)\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/secure-new-vps-10-minutes-ssh-firewall-updates/en/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Safe API Key Habits: Store, Limit, Rotate If Leaked\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/safe-api-key-habits-store-limit-rotate-leaked/en/\"}]}",
+   "og": "secure-new-vps-10-minutes-ssh-firewall-updates/t12-1.webp",
+   "styles": [
+    "series2-style-fa0240.html",
+    "series2-style-8bd724.html",
+    "series2-style-dr-css.html",
+    "series2-style-sa-css.html",
+    "series2-style-fx-ideas.html",
+    "series2-style-st-css.html",
+    "series2-style-soon-css.html"
+   ],
+   "sec": true
+  }
+ },
+ "editions": {
+  "root": {
+   "id": {
+    "nav": [
+     "Dampak",
+     "Pengalaman",
+     "Karya",
+     "Blog",
+     "Kontak"
+    ],
+    "crumb": {
+     "home": "Beranda",
+     "series": "Serial F"
+    },
+    "kicker": "// Serial F · 14 bagian · 2 terbit",
+    "h1": {
+     "pre": "Serial F: ",
+     "accent": "Hacks, Tips and Tricks."
+    },
+    "sub": "Tulisan pendek berkala. Yang cepat basi (harga, kuota, model) ditinjau ulang 7 sampai 60 hari sekali.",
+    "start": {
+     "h": "Mulai dari mana?",
+     "p": "Serial F berisi tulisan pendek yang berdiri sendiri, jadi boleh dibaca dari mana saja. Dua tulisan sudah terbit; yang lain terbit bertahap.",
+     "items": [
+      {
+       "a": {
+        "s": "secure-new-vps-10-minutes-ssh-firewall-updates",
+        "l": "id"
+       },
+       "label": "Baru menyewa VPS? Mulai di F12",
+       "note": "Checklist singkat: SSH key, firewall, dan update otomatis."
+      },
+      {
+       "a": {
+        "s": "safe-api-key-habits-store-limit-rotate-leaked",
+        "l": "id"
+       },
+       "label": "Sudah memakai API AI? Mulai di F10",
+       "note": "Kebiasaan aman menyimpan, membatasi, dan mengganti API key."
+      }
+     ],
+     "note": "Tulisan lain belum terbit dan akan ditautkan di sini saat terbit."
+    },
+    "order": "Urutan baca",
+    "fork": "Tiap tulisan berdiri sendiri",
+    "laneWrap": false,
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Sudah terbit",
+      "h": "Kebiasaan aman",
+      "p": "VPS dan API key.",
+      "n": 2,
+      "nodes": [
+       {
+        "st": "is-live",
+        "code": "F12",
+        "a": {
+         "s": "secure-new-vps-10-minutes-ssh-firewall-updates",
+         "l": "id"
+        },
+        "title": "Amankan VPS Baru dalam 10 Menit",
+        "state": "Terbit"
+       },
+       {
+        "st": "is-live",
+        "code": "F10",
+        "a": {
+         "s": "safe-api-key-habits-store-limit-rotate-leaked",
+         "l": "id"
+        },
+        "title": "Kebiasaan Aman API Key",
+        "state": "Terbit"
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Berikutnya",
+      "h": "Terbit bertahap",
+      "p": "Tiap tulisan berdiri sendiri.",
+      "n": 1,
+      "nodes": [
+       {
+        "st": "is-soon",
+        "code": "+12",
+        "title": "12 tulisan lain, judul ditambahkan saat terbit",
+        "state": "Belum terbit"
+       }
+      ]
+     }
+    ],
+    "warn": "Nama model, harga, kuota, dan versi perangkat lunak cepat berubah. Setiap artikel mencantumkan sumber dan tanggal tinjauannya.",
+    "list": "Daftar artikel",
+    "cards": [
+     {
+      "a": {
+       "s": "secure-new-vps-10-minutes-ssh-firewall-updates",
+       "l": "id"
+      },
+      "img": {
+       "src": "t12-1.webp",
+       "w": 1664,
+       "h": 936
+      },
+      "cat": "Bagian 1 · F12",
+      "badge": "Terbit",
+      "title": "Amankan VPS Baru dalam 10 Menit (SSH Key, Firewall, Update)",
+      "blurb": "Checklist 10 menit mengamankan VPS Ubuntu baru: pasang SSH key Ed25519, matikan login password, aktifkan firewall UFW, dan nyalakan update otomatis aman.",
+      "read": "Baca →"
+     },
+     {
+      "a": {
+       "s": "safe-api-key-habits-store-limit-rotate-leaked",
+       "l": "id"
+      },
+      "img": {
+       "src": "t10-1.webp",
+       "w": 1664,
+       "h": 936
+      },
+      "cat": "Bagian 2 · F10",
+      "badge": "Terbit",
+      "title": "Kebiasaan Aman API Key: Simpan, Batasi, Ganti Saat Bocor",
+      "blurb": "Kebiasaan aman mengelola API key di proyek AI: simpan di environment variable bukan kode, batasi izin kunci, nyalakan push protection, dan rotasi cepat.",
+      "read": "Baca →"
+     }
+    ],
+    "date": "14 Des 2026"
+   },
+   "en": {
+    "nav": [
+     "Impact",
+     "Experience",
+     "Work",
+     "Blog",
+     "Contact"
+    ],
+    "crumb": {
+     "home": "Home",
+     "series": "Series F"
+    },
+    "kicker": "// Series F · 14 parts · 2 published",
+    "h1": {
+     "pre": "Series F: ",
+     "accent": "Hacks, Tips and Tricks."
+    },
+    "sub": "Short recurring posts. Fast-changing ones (prices, quotas, models) are reviewed every 7 to 60 days.",
+    "start": {
+     "h": "Where should I start?",
+     "p": "Series F is a set of short, standalone posts, so you can read them in any order. Two are published; the rest follow gradually.",
+     "items": [
+      {
+       "a": {
+        "s": "secure-new-vps-10-minutes-ssh-firewall-updates",
+        "l": "en"
+       },
+       "label": "Just rented a VPS? Start at F12",
+       "note": "A short checklist: SSH key, firewall, and automatic updates."
+      },
+      {
+       "a": {
+        "s": "safe-api-key-habits-store-limit-rotate-leaked",
+        "l": "en"
+       },
+       "label": "Already using an AI API? Start at F10",
+       "note": "Safe habits to store, restrict, and rotate API keys."
+      }
+     ],
+     "note": "Other posts are not yet published and will be linked here when they are."
+    },
+    "order": "Reading order",
+    "fork": "Each post stands alone",
+    "laneWrap": false,
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Published",
+      "h": "Safe habits",
+      "p": "VPS and API keys.",
+      "n": 2,
+      "nodes": [
+       {
+        "st": "is-live",
+        "code": "F12",
+        "a": {
+         "s": "secure-new-vps-10-minutes-ssh-firewall-updates",
+         "l": "en"
+        },
+        "title": "Secure a New VPS in 10 Minutes",
+        "state": "Published"
+       },
+       {
+        "st": "is-live",
+        "code": "F10",
+        "a": {
+         "s": "safe-api-key-habits-store-limit-rotate-leaked",
+         "l": "en"
+        },
+        "title": "Safe API Key Habits",
+        "state": "Published"
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Next",
+      "h": "Published gradually",
+      "p": "Each post stands alone.",
+      "n": 1,
+      "nodes": [
+       {
+        "st": "is-soon",
+        "code": "+12",
+        "title": "12 more posts, titles added on publication",
+        "state": "Not yet published"
+       }
+      ]
+     }
+    ],
+    "warn": "Model names, prices, quotas, and software versions change quickly. Each article lists its sources and review date.",
+    "list": "Article list",
+    "cards": [
+     {
+      "a": {
+       "s": "secure-new-vps-10-minutes-ssh-firewall-updates",
+       "l": "en"
+      },
+      "img": {
+       "src": "t12-1.webp",
+       "w": 1664,
+       "h": 936
+      },
+      "cat": "Part 1 · F12",
+      "badge": "Published",
+      "title": "Secure a New VPS in 10 Minutes (SSH Key, Firewall, Updates)",
+      "blurb": "A 10-minute checklist to secure a new Ubuntu VPS: add an Ed25519 SSH key, disable password login, enable the UFW firewall, and verify automatic updates.",
+      "read": "Read →"
+     },
+     {
+      "a": {
+       "s": "safe-api-key-habits-store-limit-rotate-leaked",
+       "l": "en"
+      },
+      "img": {
+       "src": "t10-1.webp",
+       "w": 1664,
+       "h": 936
+      },
+      "cat": "Part 2 · F10",
+      "badge": "Published",
+      "title": "Safe API Key Habits: Store, Limit, Rotate If Leaked",
+      "blurb": "Safe daily habits for API keys in AI projects: store keys in environment variables, restrict scope and origins, enable push protection, and rotate fast.",
+      "read": "Read →"
+     }
+    ],
+    "date": "Dec 14, 2026"
+   }
+  },
+  "id": {
+   "id": {
+    "nav": [
+     "Dampak",
+     "Pengalaman",
+     "Karya",
+     "Blog",
+     "Kontak"
+    ],
+    "crumb": {
+     "home": "Beranda",
+     "series": "Serial F"
+    },
+    "kicker": "// Serial F · 14 bagian · 2 terbit",
+    "h1": {
+     "pre": "Serial F: ",
+     "accent": "Hacks, Tips and Tricks."
+    },
+    "sub": "Tulisan pendek berkala. Yang cepat basi (harga, kuota, model) ditinjau ulang 7 sampai 60 hari sekali.",
+    "start": {
+     "h": "Mulai dari mana?",
+     "p": "Serial F berisi tulisan pendek yang berdiri sendiri, jadi boleh dibaca dari mana saja. Dua tulisan sudah terbit; yang lain terbit bertahap.",
+     "items": [
+      {
+       "a": {
+        "s": "secure-new-vps-10-minutes-ssh-firewall-updates",
+        "l": "id"
+       },
+       "label": "Baru menyewa VPS? Mulai di F12",
+       "note": "Checklist singkat: SSH key, firewall, dan update otomatis."
+      },
+      {
+       "a": {
+        "s": "safe-api-key-habits-store-limit-rotate-leaked",
+        "l": "id"
+       },
+       "label": "Sudah memakai API AI? Mulai di F10",
+       "note": "Kebiasaan aman menyimpan, membatasi, dan mengganti API key."
+      }
+     ],
+     "note": "Tulisan lain belum terbit dan akan ditautkan di sini saat terbit."
+    },
+    "order": "Urutan baca",
+    "fork": "Tiap tulisan berdiri sendiri",
+    "laneWrap": false,
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Sudah terbit",
+      "h": "Kebiasaan aman",
+      "p": "VPS dan API key.",
+      "n": 2,
+      "nodes": [
+       {
+        "st": "is-live",
+        "code": "F12",
+        "a": {
+         "s": "secure-new-vps-10-minutes-ssh-firewall-updates",
+         "l": "id"
+        },
+        "title": "Amankan VPS Baru dalam 10 Menit",
+        "state": "Terbit"
+       },
+       {
+        "st": "is-live",
+        "code": "F10",
+        "a": {
+         "s": "safe-api-key-habits-store-limit-rotate-leaked",
+         "l": "id"
+        },
+        "title": "Kebiasaan Aman API Key",
+        "state": "Terbit"
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Berikutnya",
+      "h": "Terbit bertahap",
+      "p": "Tiap tulisan berdiri sendiri.",
+      "n": 1,
+      "nodes": [
+       {
+        "st": "is-soon",
+        "code": "+12",
+        "title": "12 tulisan lain, judul ditambahkan saat terbit",
+        "state": "Belum terbit"
+       }
+      ]
+     }
+    ],
+    "warn": "Nama model, harga, kuota, dan versi perangkat lunak cepat berubah. Setiap artikel mencantumkan sumber dan tanggal tinjauannya.",
+    "list": "Daftar artikel",
+    "cards": [
+     {
+      "a": {
+       "s": "secure-new-vps-10-minutes-ssh-firewall-updates",
+       "l": "id"
+      },
+      "img": {
+       "src": "t12-1.webp",
+       "w": 1664,
+       "h": 936
+      },
+      "cat": "Bagian 1 · F12",
+      "badge": "Terbit",
+      "title": "Amankan VPS Baru dalam 10 Menit (SSH Key, Firewall, Update)",
+      "blurb": "Checklist 10 menit mengamankan VPS Ubuntu baru: pasang SSH key Ed25519, matikan login password, aktifkan firewall UFW, dan nyalakan update otomatis aman.",
+      "read": "Baca →"
+     },
+     {
+      "a": {
+       "s": "safe-api-key-habits-store-limit-rotate-leaked",
+       "l": "id"
+      },
+      "img": {
+       "src": "t10-1.webp",
+       "w": 1664,
+       "h": 936
+      },
+      "cat": "Bagian 2 · F10",
+      "badge": "Terbit",
+      "title": "Kebiasaan Aman API Key: Simpan, Batasi, Ganti Saat Bocor",
+      "blurb": "Kebiasaan aman mengelola API key di proyek AI: simpan di environment variable bukan kode, batasi izin kunci, nyalakan push protection, dan rotasi cepat.",
+      "read": "Baca →"
+     }
+    ],
+    "date": "14 Des 2026"
+   },
+   "en": {
+    "nav": [
+     "Impact",
+     "Experience",
+     "Work",
+     "Blog",
+     "Contact"
+    ],
+    "crumb": {
+     "home": "Home",
+     "series": "Series F"
+    },
+    "kicker": "// Series F · 14 parts · 2 published",
+    "h1": {
+     "pre": "Series F: ",
+     "accent": "Hacks, Tips and Tricks."
+    },
+    "sub": "Short recurring posts. Fast-changing ones (prices, quotas, models) are reviewed every 7 to 60 days.",
+    "start": {
+     "h": "Where should I start?",
+     "p": "Series F is a set of short, standalone posts, so you can read them in any order. Two are published; the rest follow gradually.",
+     "items": [
+      {
+       "a": {
+        "s": "secure-new-vps-10-minutes-ssh-firewall-updates",
+        "l": "en"
+       },
+       "label": "Just rented a VPS? Start at F12",
+       "note": "A short checklist: SSH key, firewall, and automatic updates."
+      },
+      {
+       "a": {
+        "s": "safe-api-key-habits-store-limit-rotate-leaked",
+        "l": "en"
+       },
+       "label": "Already using an AI API? Start at F10",
+       "note": "Safe habits to store, restrict, and rotate API keys."
+      }
+     ],
+     "note": "Other posts are not yet published and will be linked here when they are."
+    },
+    "order": "Reading order",
+    "fork": "Each post stands alone",
+    "laneWrap": false,
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Published",
+      "h": "Safe habits",
+      "p": "VPS and API keys.",
+      "n": 2,
+      "nodes": [
+       {
+        "st": "is-live",
+        "code": "F12",
+        "a": {
+         "s": "secure-new-vps-10-minutes-ssh-firewall-updates",
+         "l": "en"
+        },
+        "title": "Secure a New VPS in 10 Minutes",
+        "state": "Published"
+       },
+       {
+        "st": "is-live",
+        "code": "F10",
+        "a": {
+         "s": "safe-api-key-habits-store-limit-rotate-leaked",
+         "l": "en"
+        },
+        "title": "Safe API Key Habits",
+        "state": "Published"
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Next",
+      "h": "Published gradually",
+      "p": "Each post stands alone.",
+      "n": 1,
+      "nodes": [
+       {
+        "st": "is-soon",
+        "code": "+12",
+        "title": "12 more posts, titles added on publication",
+        "state": "Not yet published"
+       }
+      ]
+     }
+    ],
+    "warn": "Model names, prices, quotas, and software versions change quickly. Each article lists its sources and review date.",
+    "list": "Article list",
+    "cards": [
+     {
+      "a": {
+       "s": "secure-new-vps-10-minutes-ssh-firewall-updates",
+       "l": "en"
+      },
+      "img": {
+       "src": "t12-1.webp",
+       "w": 1664,
+       "h": 936
+      },
+      "cat": "Part 1 · F12",
+      "badge": "Published",
+      "title": "Secure a New VPS in 10 Minutes (SSH Key, Firewall, Updates)",
+      "blurb": "A 10-minute checklist to secure a new Ubuntu VPS: add an Ed25519 SSH key, disable password login, enable the UFW firewall, and verify automatic updates.",
+      "read": "Read →"
+     },
+     {
+      "a": {
+       "s": "safe-api-key-habits-store-limit-rotate-leaked",
+       "l": "en"
+      },
+      "img": {
+       "src": "t10-1.webp",
+       "w": 1664,
+       "h": 936
+      },
+      "cat": "Part 2 · F10",
+      "badge": "Published",
+      "title": "Safe API Key Habits: Store, Limit, Rotate If Leaked",
+      "blurb": "Safe daily habits for API keys in AI projects: store keys in environment variables, restrict scope and origins, enable push protection, and rotate fast.",
+      "read": "Read →"
+     }
+    ],
+    "date": "Dec 14, 2026"
+   }
+  },
+  "en": {
+   "id": {
+    "nav": [
+     "Dampak",
+     "Pengalaman",
+     "Karya",
+     "Blog",
+     "Kontak"
+    ],
+    "crumb": {
+     "home": "Beranda",
+     "series": "Serial F"
+    },
+    "kicker": "// Serial F · 14 bagian · 2 terbit",
+    "h1": {
+     "pre": "Serial F: ",
+     "accent": "Hacks, Tips and Tricks."
+    },
+    "sub": "Tulisan pendek berkala. Yang cepat basi (harga, kuota, model) ditinjau ulang 7 sampai 60 hari sekali.",
+    "start": {
+     "h": "Mulai dari mana?",
+     "p": "Serial F berisi tulisan pendek yang berdiri sendiri, jadi boleh dibaca dari mana saja. Dua tulisan sudah terbit; yang lain terbit bertahap.",
+     "items": [
+      {
+       "a": {
+        "s": "secure-new-vps-10-minutes-ssh-firewall-updates",
+        "l": "id"
+       },
+       "label": "Baru menyewa VPS? Mulai di F12",
+       "note": "Checklist singkat: SSH key, firewall, dan update otomatis."
+      },
+      {
+       "a": {
+        "s": "safe-api-key-habits-store-limit-rotate-leaked",
+        "l": "id"
+       },
+       "label": "Sudah memakai API AI? Mulai di F10",
+       "note": "Kebiasaan aman menyimpan, membatasi, dan mengganti API key."
+      }
+     ],
+     "note": "Tulisan lain belum terbit dan akan ditautkan di sini saat terbit."
+    },
+    "order": "Urutan baca",
+    "fork": "Tiap tulisan berdiri sendiri",
+    "laneWrap": false,
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Sudah terbit",
+      "h": "Kebiasaan aman",
+      "p": "VPS dan API key.",
+      "n": 2,
+      "nodes": [
+       {
+        "st": "is-live",
+        "code": "F12",
+        "a": {
+         "s": "secure-new-vps-10-minutes-ssh-firewall-updates",
+         "l": "id"
+        },
+        "title": "Amankan VPS Baru dalam 10 Menit",
+        "state": "Terbit"
+       },
+       {
+        "st": "is-live",
+        "code": "F10",
+        "a": {
+         "s": "safe-api-key-habits-store-limit-rotate-leaked",
+         "l": "id"
+        },
+        "title": "Kebiasaan Aman API Key",
+        "state": "Terbit"
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Berikutnya",
+      "h": "Terbit bertahap",
+      "p": "Tiap tulisan berdiri sendiri.",
+      "n": 1,
+      "nodes": [
+       {
+        "st": "is-soon",
+        "code": "+12",
+        "title": "12 tulisan lain, judul ditambahkan saat terbit",
+        "state": "Belum terbit"
+       }
+      ]
+     }
+    ],
+    "warn": "Nama model, harga, kuota, dan versi perangkat lunak cepat berubah. Setiap artikel mencantumkan sumber dan tanggal tinjauannya.",
+    "list": "Daftar artikel",
+    "cards": [
+     {
+      "a": {
+       "s": "secure-new-vps-10-minutes-ssh-firewall-updates",
+       "l": "id"
+      },
+      "img": {
+       "src": "t12-1.webp",
+       "w": 1664,
+       "h": 936
+      },
+      "cat": "Bagian 1 · F12",
+      "badge": "Terbit",
+      "title": "Amankan VPS Baru dalam 10 Menit (SSH Key, Firewall, Update)",
+      "blurb": "Checklist 10 menit mengamankan VPS Ubuntu baru: pasang SSH key Ed25519, matikan login password, aktifkan firewall UFW, dan nyalakan update otomatis aman.",
+      "read": "Baca →"
+     },
+     {
+      "a": {
+       "s": "safe-api-key-habits-store-limit-rotate-leaked",
+       "l": "id"
+      },
+      "img": {
+       "src": "t10-1.webp",
+       "w": 1664,
+       "h": 936
+      },
+      "cat": "Bagian 2 · F10",
+      "badge": "Terbit",
+      "title": "Kebiasaan Aman API Key: Simpan, Batasi, Ganti Saat Bocor",
+      "blurb": "Kebiasaan aman mengelola API key di proyek AI: simpan di environment variable bukan kode, batasi izin kunci, nyalakan push protection, dan rotasi cepat.",
+      "read": "Baca →"
+     }
+    ],
+    "date": "14 Des 2026"
+   },
+   "en": {
+    "nav": [
+     "Impact",
+     "Experience",
+     "Work",
+     "Blog",
+     "Contact"
+    ],
+    "crumb": {
+     "home": "Home",
+     "series": "Series F"
+    },
+    "kicker": "// Series F · 14 parts · 2 published",
+    "h1": {
+     "pre": "Series F: ",
+     "accent": "Hacks, Tips and Tricks."
+    },
+    "sub": "Short recurring posts. Fast-changing ones (prices, quotas, models) are reviewed every 7 to 60 days.",
+    "start": {
+     "h": "Where should I start?",
+     "p": "Series F is a set of short, standalone posts, so you can read them in any order. Two are published; the rest follow gradually.",
+     "items": [
+      {
+       "a": {
+        "s": "secure-new-vps-10-minutes-ssh-firewall-updates",
+        "l": "en"
+       },
+       "label": "Just rented a VPS? Start at F12",
+       "note": "A short checklist: SSH key, firewall, and automatic updates."
+      },
+      {
+       "a": {
+        "s": "safe-api-key-habits-store-limit-rotate-leaked",
+        "l": "en"
+       },
+       "label": "Already using an AI API? Start at F10",
+       "note": "Safe habits to store, restrict, and rotate API keys."
+      }
+     ],
+     "note": "Other posts are not yet published and will be linked here when they are."
+    },
+    "order": "Reading order",
+    "fork": "Each post stands alone",
+    "laneWrap": false,
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Published",
+      "h": "Safe habits",
+      "p": "VPS and API keys.",
+      "n": 2,
+      "nodes": [
+       {
+        "st": "is-live",
+        "code": "F12",
+        "a": {
+         "s": "secure-new-vps-10-minutes-ssh-firewall-updates",
+         "l": "en"
+        },
+        "title": "Secure a New VPS in 10 Minutes",
+        "state": "Published"
+       },
+       {
+        "st": "is-live",
+        "code": "F10",
+        "a": {
+         "s": "safe-api-key-habits-store-limit-rotate-leaked",
+         "l": "en"
+        },
+        "title": "Safe API Key Habits",
+        "state": "Published"
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Next",
+      "h": "Published gradually",
+      "p": "Each post stands alone.",
+      "n": 1,
+      "nodes": [
+       {
+        "st": "is-soon",
+        "code": "+12",
+        "title": "12 more posts, titles added on publication",
+        "state": "Not yet published"
+       }
+      ]
+     }
+    ],
+    "warn": "Model names, prices, quotas, and software versions change quickly. Each article lists its sources and review date.",
+    "list": "Article list",
+    "cards": [
+     {
+      "a": {
+       "s": "secure-new-vps-10-minutes-ssh-firewall-updates",
+       "l": "en"
+      },
+      "img": {
+       "src": "t12-1.webp",
+       "w": 1664,
+       "h": 936
+      },
+      "cat": "Part 1 · F12",
+      "badge": "Published",
+      "title": "Secure a New VPS in 10 Minutes (SSH Key, Firewall, Updates)",
+      "blurb": "A 10-minute checklist to secure a new Ubuntu VPS: add an Ed25519 SSH key, disable password login, enable the UFW firewall, and verify automatic updates.",
+      "read": "Read →"
+     },
+     {
+      "a": {
+       "s": "safe-api-key-habits-store-limit-rotate-leaked",
+       "l": "en"
+      },
+      "img": {
+       "src": "t10-1.webp",
+       "w": 1664,
+       "h": 936
+      },
+      "cat": "Part 2 · F10",
+      "badge": "Published",
+      "title": "Safe API Key Habits: Store, Limit, Rotate If Leaked",
+      "blurb": "Safe daily habits for API keys in AI projects: store keys in environment variables, restrict scope and origins, enable push protection, and rotate fast.",
+      "read": "Read →"
+     }
+    ],
+    "date": "Dec 14, 2026"
+   }
+  }
+ }
+}

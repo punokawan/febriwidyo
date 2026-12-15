@@ -1,0 +1,312 @@
+{
+  "slug": "scaling-from-one-vps-to-multi-service-multi-tenant",
+  "date": "2026-12-14",
+  "hero": "sd8-1",
+  "heroFmt": "webp",
+  "ogImage": "sd8-1",
+  "ogExt": "webp",
+  "ogAlt": "The architecture grows from one VPS to a separate database and worker, then two APIs behind a proxy.",
+  "moreRead": [
+    "system-observability-and-ai-agent-evaluation",
+    "choosing-data-storage-sqlite-postgres-agent-memory"
+  ],
+  "heroDims": "1664x936",
+  "editions": {
+    "root": {
+      "rootSerSfx": true,
+      "langScript": "v1",
+      "dateModified": "2026-12-14",
+      "absHome": true,
+      "pmKey": "sd8-pm",
+      "styles": [
+        "@style-u866b24.html",
+        "@style-u458368.html",
+        "@style-dr-css-cb3f63.html",
+        "@style-fw-checklist-css.html",
+        "@style-sp-css.html"
+      ],
+      "head": {
+        "en": {
+          "title": "Scaling and Multi-Tenant Isolation",
+          "desc": "Plan growth from one VPS to multiple services, check Caddy routing locally, and introduce PostgreSQL tenant policies with explicit authorization boundaries.",
+          "ogTitle": "Scaling and Multi-Tenant Isolation",
+          "ogDesc": "Plan growth from one VPS to multiple services, check Caddy routing locally, and introduce PostgreSQL tenant policies with explicit authorization boundaries.",
+          "ogAlt": "The architecture grows from one VPS to a separate database and worker, then two APIs behind a proxy.",
+          "twTitle": "Scaling and Multi-Tenant Isolation",
+          "twDesc": "Plan growth from one VPS to multiple services, check Caddy routing locally, and introduce PostgreSQL tenant policies with explicit authorization boundaries.",
+          "ld": {
+            "style": "inline",
+            "bp": [
+              "headline",
+              "alternativeHeadline",
+              "description",
+              "inLanguage",
+              "author",
+              "datePublished",
+              "dateModified"
+            ],
+            "crumb": false,
+            "cfgFaq": [
+              "@type",
+              "inLanguage",
+              "mainEntity"
+            ],
+            "desc": "Plan growth from one VPS to multiple services, check Caddy routing locally, and introduce PostgreSQL tenant policies with explicit authorization boundaries.",
+            "faqLang": "en",
+            "authorUrl": false
+          }
+        }
+      },
+      "en": {
+        "cat": "System Design",
+        "title": "Scaling and Multi-Tenant Isolation",
+        "desc": "Plan growth from one VPS to multiple services, check Caddy routing locally, and introduce PostgreSQL tenant policies with explicit authorization boundaries.",
+        "readMin": 7,
+        "bylineExtra": "",
+        "heroAlt": "The architecture grows from one VPS to a separate database and worker, then two APIs behind a proxy.",
+        "toc": "<li><a href=\"#en-s1\">0. Choose a growth trigger</a></li><li><a href=\"#en-s2\">1. Prepare processes for replication</a></li><li><a href=\"#en-s3\">2. Inspect routing locally</a></li><li><a href=\"#en-s4\">3. Put tenant authorization before data access</a></li><li><a href=\"#en-s5\">4. Plan the migration and rollback</a></li><li><a href=\"#en-s6\">Final checklist</a></li><li><a href=\"#en-agent\">Apply it with your agent</a></li><li><a href=\"#en-s8\">Key points</a></li><li><a href=\"#en-s9\">Sources</a></li><li><a href=\"#en-faq\">FAQ</a></li>",
+        "body": "scaling-from-one-vps-to-multi-service-multi-tenant/root.en.body.html",
+        "cta": {
+          "title": "Want the short version?",
+          "text": "Read the quick summary and FAQ on this page.",
+          "href": "#en-faq",
+          "btn": "Open the FAQ",
+          "kick": "Summary"
+        },
+        "cardCats": {
+          "system-observability-and-ai-agent-evaluation": "System Design",
+          "choosing-data-storage-sqlite-postgres-agent-memory": "System Design"
+        },
+        "kicker": "System Design for AI Builders · SD8",
+        "sideTitle": "Series B: System Design for AI Builders",
+        "sideLine": "Part 8 of 8.",
+        "pagerAria": "Series B: System Design for AI Builders navigation",
+        "spMeta": "Series B: System Design for AI Builders · Part 8 of 8 · "
+      },
+      "id": {
+        "cat": "System Design",
+        "title": "Skala dan Isolasi Multi-Tenant",
+        "desc": "Rencanakan skala dari satu VPS ke banyak layanan, periksa routing Caddy lokal, dan susun kebijakan tenant PostgreSQL dengan otorisasi jelas.",
+        "readMin": 6,
+        "bylineExtra": "",
+        "heroAlt": "Arsitektur berkembang dari satu VPS menjadi database dan worker terpisah, lalu dua API di belakang proxy.",
+        "toc": "<li><a href=\"#id-s1\">0. Pilih pemicu pertumbuhan</a></li><li><a href=\"#id-s2\">1. Siapkan proses untuk direplikasi</a></li><li><a href=\"#id-s3\">2. Periksa routing secara lokal</a></li><li><a href=\"#id-s4\">3. Letakkan otorisasi tenant sebelum akses data</a></li><li><a href=\"#id-s5\">4. Rencanakan migrasi dan pemulihan</a></li><li><a href=\"#id-s6\">Checklist akhir</a></li><li><a href=\"#id-agent\">Terapkan lewat agent-mu</a></li><li><a href=\"#id-s8\">Ringkasan poin</a></li><li><a href=\"#id-s9\">Sumber</a></li><li><a href=\"#id-faq\">FAQ</a></li>",
+        "body": "scaling-from-one-vps-to-multi-service-multi-tenant/root.id.body.html",
+        "cta": {
+          "title": "Ingin versi singkat?",
+          "text": "Baca ringkasan cepat dan tanya jawab di halaman ini.",
+          "href": "#id-faq",
+          "btn": "Buka tanya jawab",
+          "kick": "Ringkasan"
+        },
+        "cardCats": {
+          "system-observability-and-ai-agent-evaluation": "System Design",
+          "choosing-data-storage-sqlite-postgres-agent-memory": "System Design"
+        },
+        "kicker": "System Design untuk Builder AI · SD8",
+        "sideTitle": "Serial B: System Design untuk Builder AI",
+        "sideKick": "Seri",
+        "sideLine": "Bagian 8 dari 8.",
+        "pagerAria": "Navigasi Serial B: System Design untuk Builder AI",
+        "spMeta": "Serial B: System Design untuk Builder AI · Bagian 8 dari 8 · "
+      },
+      "faq": {
+        "en": [
+          {
+            "q": "When should I choose a larger VPS?",
+            "a": "I would consider it when measurements point to a resource limit that a larger machine can address, and the full cost remains acceptable. First compare query improvements and workload separation. This article gives no universal traffic threshold: choose using your service target, workload evidence, provider quotes, and ability to operate the next design."
+          },
+          {
+            "q": "Does tenant_id provide isolation?",
+            "a": "A tenant label describes context; it does not prove permission. In this design, trusted application code first verifies membership and then selects the authorized context. Review every storage and tool path against that decision. The database example narrows row access, but the surrounding application must still prevent callers from choosing arbitrary tenant settings."
+          },
+          {
+            "q": "Do two API processes remove every failure point?",
+            "a": "The local exercise only demonstrates routing between processes. Before planning multiple machines, I would separately review the proxy, database, queue, shared storage, and external provider. Define which failures the design must tolerate, then inspect each dependency. Keep the availability claim limited to the scenario you can actually demonstrate and operate."
+          }
+        ],
+        "id": [
+          {
+            "q": "Kapan memilih VPS lebih besar?",
+            "a": "Saya akan mempertimbangkannya ketika pengukuran menunjukkan batas sumber daya yang dapat ditangani mesin lebih besar, dan biaya keseluruhannya masih sesuai. Bandingkan dahulu perbaikan kueri serta pemisahan beban. Artikel ini tidak memberikan ambang trafik universal: pilih berdasarkan target layanan, bukti beban, penawaran penyedia, dan kemampuan mengoperasikan rancangan berikutnya secara berkelanjutan."
+          },
+          {
+            "q": "Apakah tenant_id sudah memberi isolasi?",
+            "a": "Label tenant menjelaskan konteks, bukan membuktikan izin. Dalam rancangan ini, kode aplikasi tepercaya memeriksa keanggotaan dahulu, kemudian memilih konteks yang sah. Tinjau setiap jalur penyimpanan dan tool terhadap keputusan tersebut. Contoh database mempersempit akses baris, tetapi aplikasi tetap harus mencegah pemanggil memilih pengaturan tenant sembarang tanpa pemeriksaan otorisasi yang sesuai."
+          },
+          {
+            "q": "Apakah dua proses API menghilangkan semua titik gagal?",
+            "a": "Latihan lokal hanya menunjukkan routing antarproses. Sebelum merencanakan beberapa mesin, saya akan meninjau proxy, database, antrean, penyimpanan bersama, dan penyedia eksternal secara terpisah. Tentukan kegagalan yang harus ditoleransi rancangan, lalu periksa setiap dependensi. Batasi klaim ketersediaan pada skenario yang benar-benar dapat diperagakan dan dioperasikan oleh tim sesuai kemampuan yang tersedia."
+          }
+        ]
+      }
+    },
+    "page": {
+      "sideEd": true,
+      "langScript": "v1",
+      "pagerEdLang": true,
+      "cardSfx": true,
+      "dateModified": "2026-12-14",
+      "absHome": true,
+      "pmKey": "sd8-pm",
+      "styles": [
+        "@style-u866b24.html",
+        "@style-u458368.html",
+        "@style-dr-css-cb3f63.html",
+        "@style-fw-checklist-css.html",
+        "@style-sp-css.html",
+        "@style-fx-ideas.html"
+      ],
+      "head": {
+        "en": {
+          "title": "Scaling and Multi-Tenant Isolation",
+          "desc": "Plan growth from one VPS to multiple services, check Caddy routing locally, and introduce PostgreSQL tenant policies with explicit authorization boundaries.",
+          "ogTitle": "Scaling and Multi-Tenant Isolation",
+          "ogDesc": "Plan growth from one VPS to multiple services, check Caddy routing locally, and introduce PostgreSQL tenant policies with explicit authorization boundaries.",
+          "ogAlt": "The architecture grows from one VPS to a separate database and worker, then two APIs behind a proxy.",
+          "twTitle": "Scaling and Multi-Tenant Isolation",
+          "twDesc": "Plan growth from one VPS to multiple services, check Caddy routing locally, and introduce PostgreSQL tenant policies with explicit authorization boundaries.",
+          "ld": {
+            "style": "inline",
+            "image": "sd8-1.webp",
+            "bp": [
+              "headline",
+              "alternativeHeadline",
+              "description",
+              "inLanguage",
+              "author",
+              "datePublished",
+              "dateModified",
+              "url",
+              "mainEntityOfPage",
+              "image"
+            ],
+            "crumb": "itemPage",
+            "cfgFaq": [
+              "@type",
+              "inLanguage",
+              "mainEntity"
+            ],
+            "desc": "Plan growth from one VPS to multiple services, check Caddy routing locally, and introduce PostgreSQL tenant policies with explicit authorization boundaries.",
+            "faqLang": "en",
+            "authorUrl": true
+          }
+        },
+        "id": {
+          "title": "Skala dan Isolasi Multi-Tenant",
+          "desc": "Rencanakan skala dari satu VPS ke banyak layanan, periksa routing Caddy lokal, dan susun kebijakan tenant PostgreSQL dengan otorisasi jelas.",
+          "ogTitle": "Skala dan Isolasi Multi-Tenant",
+          "ogDesc": "Rencanakan skala dari satu VPS ke banyak layanan, periksa routing Caddy lokal, dan susun kebijakan tenant PostgreSQL dengan otorisasi jelas.",
+          "ogAlt": "Arsitektur berkembang dari satu VPS menjadi database dan worker terpisah, lalu dua API di belakang proxy.",
+          "twTitle": "Skala dan Isolasi Multi-Tenant",
+          "twDesc": "Rencanakan skala dari satu VPS ke banyak layanan, periksa routing Caddy lokal, dan susun kebijakan tenant PostgreSQL dengan otorisasi jelas.",
+          "ld": {
+            "style": "inline",
+            "image": "sd8-1.webp",
+            "bp": [
+              "headline",
+              "alternativeHeadline",
+              "description",
+              "inLanguage",
+              "author",
+              "datePublished",
+              "dateModified",
+              "url",
+              "mainEntityOfPage",
+              "image"
+            ],
+            "crumb": "itemPage",
+            "cfgFaq": [
+              "@type",
+              "inLanguage",
+              "mainEntity"
+            ],
+            "desc": "Rencanakan skala dari satu VPS ke banyak layanan, periksa routing Caddy lokal, dan susun kebijakan tenant PostgreSQL dengan otorisasi jelas.",
+            "faqLang": "id",
+            "authorUrl": true
+          }
+        }
+      },
+      "en": {
+        "cat": "System Design",
+        "title": "Scaling and Multi-Tenant Isolation",
+        "desc": "Plan growth from one VPS to multiple services, check Caddy routing locally, and introduce PostgreSQL tenant policies with explicit authorization boundaries.",
+        "readMin": 7,
+        "bylineExtra": "",
+        "heroAlt": "The architecture grows from one VPS to a separate database and worker, then two APIs behind a proxy.",
+        "toc": "<li><a href=\"#en-s1\">0. Choose a growth trigger</a></li><li><a href=\"#en-s2\">1. Prepare processes for replication</a></li><li><a href=\"#en-s3\">2. Inspect routing locally</a></li><li><a href=\"#en-s4\">3. Put tenant authorization before data access</a></li><li><a href=\"#en-s5\">4. Plan the migration and rollback</a></li><li><a href=\"#en-s6\">Final checklist</a></li><li><a href=\"#en-agent\">Apply it with your agent</a></li><li><a href=\"#en-s8\">Key points</a></li><li><a href=\"#en-s9\">Sources</a></li><li><a href=\"#en-faq\">FAQ</a></li>",
+        "body": "scaling-from-one-vps-to-multi-service-multi-tenant/page.en.body.html",
+        "cta": {
+          "title": "Want the short version?",
+          "text": "Read the quick summary and FAQ on this page.",
+          "href": "#en-faq",
+          "btn": "Open the FAQ",
+          "kick": "Summary"
+        },
+        "cardCats": {
+          "system-observability-and-ai-agent-evaluation": "System Design",
+          "choosing-data-storage-sqlite-postgres-agent-memory": "System Design"
+        },
+        "tail": {
+          "dir": "Series B complete →",
+          "title": "See the whole series"
+        }
+      },
+      "id": {
+        "cat": "System Design",
+        "title": "Skala dan Isolasi Multi-Tenant",
+        "desc": "Rencanakan skala dari satu VPS ke banyak layanan, periksa routing Caddy lokal, dan susun kebijakan tenant PostgreSQL dengan otorisasi jelas.",
+        "readMin": 6,
+        "bylineExtra": "",
+        "heroAlt": "Arsitektur berkembang dari satu VPS menjadi database dan worker terpisah, lalu dua API di belakang proxy.",
+        "toc": "<li><a href=\"#id-s1\">0. Pilih pemicu pertumbuhan</a></li><li><a href=\"#id-s2\">1. Siapkan proses untuk direplikasi</a></li><li><a href=\"#id-s3\">2. Periksa routing secara lokal</a></li><li><a href=\"#id-s4\">3. Letakkan otorisasi tenant sebelum akses data</a></li><li><a href=\"#id-s5\">4. Rencanakan migrasi dan pemulihan</a></li><li><a href=\"#id-s6\">Checklist akhir</a></li><li><a href=\"#id-agent\">Terapkan lewat agent-mu</a></li><li><a href=\"#id-s8\">Ringkasan poin</a></li><li><a href=\"#id-s9\">Sumber</a></li><li><a href=\"#id-faq\">FAQ</a></li>",
+        "body": "scaling-from-one-vps-to-multi-service-multi-tenant/page.id.body.html",
+        "cta": {
+          "title": "Ingin versi singkat?",
+          "text": "Baca ringkasan cepat dan tanya jawab di halaman ini.",
+          "href": "#id-faq",
+          "btn": "Buka tanya jawab",
+          "kick": "Ringkasan"
+        },
+        "cardCats": {
+          "system-observability-and-ai-agent-evaluation": "System Design",
+          "choosing-data-storage-sqlite-postgres-agent-memory": "System Design"
+        },
+        "tail": {
+          "dir": "Serial B selesai →",
+          "title": "Lihat seluruh serial"
+        }
+      },
+      "faq": {
+        "en": [
+          {
+            "q": "When should I choose a larger VPS?",
+            "a": "I would consider it when measurements point to a resource limit that a larger machine can address, and the full cost remains acceptable. First compare query improvements and workload separation. This article gives no universal traffic threshold: choose using your service target, workload evidence, provider quotes, and ability to operate the next design."
+          },
+          {
+            "q": "Does tenant_id provide isolation?",
+            "a": "A tenant label describes context; it does not prove permission. In this design, trusted application code first verifies membership and then selects the authorized context. Review every storage and tool path against that decision. The database example narrows row access, but the surrounding application must still prevent callers from choosing arbitrary tenant settings."
+          },
+          {
+            "q": "Do two API processes remove every failure point?",
+            "a": "The local exercise only demonstrates routing between processes. Before planning multiple machines, I would separately review the proxy, database, queue, shared storage, and external provider. Define which failures the design must tolerate, then inspect each dependency. Keep the availability claim limited to the scenario you can actually demonstrate and operate."
+          }
+        ],
+        "id": [
+          {
+            "q": "Kapan memilih VPS lebih besar?",
+            "a": "Saya akan mempertimbangkannya ketika pengukuran menunjukkan batas sumber daya yang dapat ditangani mesin lebih besar, dan biaya keseluruhannya masih sesuai. Bandingkan dahulu perbaikan kueri serta pemisahan beban. Artikel ini tidak memberikan ambang trafik universal: pilih berdasarkan target layanan, bukti beban, penawaran penyedia, dan kemampuan mengoperasikan rancangan berikutnya secara berkelanjutan."
+          },
+          {
+            "q": "Apakah tenant_id sudah memberi isolasi?",
+            "a": "Label tenant menjelaskan konteks, bukan membuktikan izin. Dalam rancangan ini, kode aplikasi tepercaya memeriksa keanggotaan dahulu, kemudian memilih konteks yang sah. Tinjau setiap jalur penyimpanan dan tool terhadap keputusan tersebut. Contoh database mempersempit akses baris, tetapi aplikasi tetap harus mencegah pemanggil memilih pengaturan tenant sembarang tanpa pemeriksaan otorisasi yang sesuai."
+          },
+          {
+            "q": "Apakah dua proses API menghilangkan semua titik gagal?",
+            "a": "Latihan lokal hanya menunjukkan routing antarproses. Sebelum merencanakan beberapa mesin, saya akan meninjau proxy, database, antrean, penyimpanan bersama, dan penyedia eksternal secara terpisah. Tentukan kegagalan yang harus ditoleransi rancangan, lalu periksa setiap dependensi. Batasi klaim ketersediaan pada skenario yang benar-benar dapat diperagakan dan dioperasikan oleh tim sesuai kemampuan yang tersedia."
+          }
+        ]
+      }
+    }
+  }
+}

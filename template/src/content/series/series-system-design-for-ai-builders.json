@@ -1,0 +1,1928 @@
+{
+ "slug": "series-system-design-for-ai-builders",
+ "dateModified": "2026-12-14",
+ "head": {
+  "root": {
+   "title": "Serial B: System Design untuk AI Builder | Febrianto Widyoutomo",
+   "desc": "Serial B: 8 artikel bertahap tentang system design untuk aplikasi dan agent AI di VPS. Semua 8 bagian sudah terbit.",
+   "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Serial B: System Design untuk AI Builder\",\"description\":\"Serial B: 8 artikel bertahap tentang system design untuk aplikasi dan agent AI di VPS. Semua 8 bagian sudah terbit.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-system-design-for-ai-builders/id/\",\"inLanguage\":\"id\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-14\",\"hasPart\":[{\"@type\":\"BlogPosting\",\"headline\":\"Peta Dasar System Design untuk Pemula AI dan Builder\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Desain API, Kontrak Data, dan Idempotency untuk Agent AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/api-design-data-contracts-idempotency-ai-agents/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Pilih Penyimpanan Data: SQLite, Postgres, dan Memori Agent\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/choosing-data-storage-sqlite-postgres-agent-memory/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Caching dan Rate Limiting untuk Aplikasi AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/caching-and-rate-limiting-for-ai-apps/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Antrean Tugas dan Worker Asinkron untuk Agent AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/task-queues-async-workers-ai-agent-workflows/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Desain Tahan Gagal: Timeout, Retry, dan Fallback AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/resilient-system-design-timeouts-retries-ai-fallbacks/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Observability dan Evaluasi untuk Agent AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/system-observability-and-ai-agent-evaluation/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Skala dan Isolasi Multi-Tenant\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/scaling-from-one-vps-to-multi-service-multi-tenant/id/\"}]}",
+   "og": "system-design-basics-for-ai-builders/2026-12-09-sd1-hero-a-v2.png",
+   "styles": [
+    "series2-style-fa0240.html",
+    "series2-style-8bd724.html",
+    "series2-style-dr-css.html",
+    "series2-style-sa-css.html",
+    "series2-style-fx-ideas.html",
+    "series2-style-st-css.html",
+    "series2-style-soon-css.html"
+   ],
+   "sec": true
+  },
+  "id": {
+   "title": "Serial B: System Design untuk AI Builder | Febrianto Widyoutomo",
+   "desc": "Serial B: 8 artikel bertahap tentang system design untuk aplikasi dan agent AI di VPS. Semua 8 bagian sudah terbit.",
+   "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Serial B: System Design untuk AI Builder\",\"description\":\"Serial B: 8 artikel bertahap tentang system design untuk aplikasi dan agent AI di VPS. Semua 8 bagian sudah terbit.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-system-design-for-ai-builders/id/\",\"inLanguage\":\"id\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-14\",\"hasPart\":[{\"@type\":\"BlogPosting\",\"headline\":\"Peta Dasar System Design untuk Pemula AI dan Builder\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Desain API, Kontrak Data, dan Idempotency untuk Agent AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/api-design-data-contracts-idempotency-ai-agents/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Pilih Penyimpanan Data: SQLite, Postgres, dan Memori Agent\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/choosing-data-storage-sqlite-postgres-agent-memory/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Caching dan Rate Limiting untuk Aplikasi AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/caching-and-rate-limiting-for-ai-apps/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Antrean Tugas dan Worker Asinkron untuk Agent AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/task-queues-async-workers-ai-agent-workflows/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Desain Tahan Gagal: Timeout, Retry, dan Fallback AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/resilient-system-design-timeouts-retries-ai-fallbacks/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Observability dan Evaluasi untuk Agent AI\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/system-observability-and-ai-agent-evaluation/id/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Skala dan Isolasi Multi-Tenant\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/scaling-from-one-vps-to-multi-service-multi-tenant/id/\"}]}",
+   "og": "system-design-basics-for-ai-builders/2026-12-09-sd1-hero-a-v2.png",
+   "styles": [
+    "series2-style-fa0240.html",
+    "series2-style-8bd724.html",
+    "series2-style-dr-css.html",
+    "series2-style-sa-css.html",
+    "series2-style-fx-ideas.html",
+    "series2-style-st-css.html",
+    "series2-style-soon-css.html"
+   ],
+   "sec": true
+  },
+  "en": {
+   "title": "Series B: System Design for AI Builders | Febrianto Widyoutomo",
+   "desc": "Series B: 8 step-by-step articles on system design for AI apps and agents on a VPS. All 8 parts are published.",
+   "ld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Series B: System Design for AI Builders\",\"description\":\"Series B: 8 step-by-step articles on system design for AI apps and agents on a VPS. All 8 parts are published.\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/series-system-design-for-ai-builders/en/\",\"inLanguage\":\"en\",\"author\":{\"@type\":\"Person\",\"name\":\"Febrianto Widyoutomo\"},\"dateModified\":\"2026-12-14\",\"hasPart\":[{\"@type\":\"BlogPosting\",\"headline\":\"System Design Basics for AI Beginners and Builders\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/en/\"},{\"@type\":\"BlogPosting\",\"headline\":\"API Design, Data Contracts, and Idempotency for AI Agents\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/api-design-data-contracts-idempotency-ai-agents/en/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Choosing Data Storage: SQLite, Postgres, and Agent Memory\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/choosing-data-storage-sqlite-postgres-agent-memory/en/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Caching and Rate Limiting for AI Apps\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/caching-and-rate-limiting-for-ai-apps/en/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Task Queues and Async Workers for AI Agents\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/task-queues-async-workers-ai-agent-workflows/en/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Resilient Design: Timeouts, Retries, and AI Fallbacks\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/resilient-system-design-timeouts-retries-ai-fallbacks/en/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Observability and Evaluation for AI Agents\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/system-observability-and-ai-agent-evaluation/en/\"},{\"@type\":\"BlogPosting\",\"headline\":\"Scaling and Multi-Tenant Isolation\",\"url\":\"https://punokawan.github.io/febriwidyo/blog/scaling-from-one-vps-to-multi-service-multi-tenant/en/\"}]}",
+   "og": "system-design-basics-for-ai-builders/2026-12-09-sd1-hero-a-v2.png",
+   "styles": [
+    "series2-style-fa0240.html",
+    "series2-style-8bd724.html",
+    "series2-style-dr-css.html",
+    "series2-style-sa-css.html",
+    "series2-style-fx-ideas.html",
+    "series2-style-st-css.html",
+    "series2-style-soon-css.html"
+   ],
+   "sec": true
+  }
+ },
+ "editions": {
+  "root": {
+   "id": {
+    "nav": [
+     "Dampak",
+     "Pengalaman",
+     "Karya",
+     "Blog",
+     "Kontak"
+    ],
+    "crumb": {
+     "home": "Beranda",
+     "series": "Serial B"
+    },
+    "kicker": "// Serial B · 8 bagian · 8 terbit",
+    "h1": {
+     "pre": "Serial B: ",
+     "accent": "System Design untuk AI Builder."
+    },
+    "sub": "Delapan bagian untuk pemula dan builder: dari peta komponen dan desain API, penyimpanan data, caching, antrean, dan ketahanan, sampai observability dan skala. Dibangun di atas Serial A.",
+    "glossary": {
+     "text": "Glosarium bersama (118 istilah) →",
+     "l": "id"
+    },
+    "start": {
+     "h": "Mulai dari mana?",
+     "p": "Serial B melanjutkan hasil Serial A. Semua bagiannya sudah terbit.",
+     "items": [
+      {
+       "a": {
+        "s": "system-design-basics-for-ai-builders",
+        "l": "id"
+       },
+       "label": "Sudah punya aplikasi atau bot di 1 VPS, belum ada peta sistem? Mulai di SD1",
+       "note": "Sudah punya aplikasi atau bot AI yang berjalan di 1 VPS (setara hasil Serial A) dan ingin memetakan 5 komponen inti, beban puncak (RPS, p95, token), serta target SLO awal."
+      },
+      {
+       "a": {
+        "s": "caching-and-rate-limiting-for-ai-apps",
+        "l": "id"
+       },
+       "label": "API dan database sudah rapi, tapi biaya token dan trafik melonjak? Mulai di SD4",
+       "note": "Sudah punya peta komponen, endpoint API dengan kontrak jelas, penyimpanan data, serta reverse proxy (setara A4 dan SD1 sampai SD3), dan perlu memangkas biaya/latensi dengan cache serta rate limit."
+      },
+      {
+       "a": {
+        "s": "system-observability-and-ai-agent-evaluation",
+        "l": "id"
+       },
+       "label": "Agent sudah jalan stabil, tapi butuh telusuri lambat dan ukur kualitas? Mulai di SD7",
+       "note": "Sudah punya layanan aplikasi/agent AI berjalan dengan alur API, penyimpanan, serta retry dasar (setara SD1 sampai SD6) dan virtual environment Python lokal untuk menyiapkan trace, metrik, dan evaluasi sebelum rilis."
+      }
+     ],
+     "note": "SD2, SD3, SD5, SD6, dan SD8 dibangun di atas artikel sebelumnya, jadi baca berurutan dari titik mulaimu."
+    },
+    "order": "Urutan baca",
+    "fork": "Lanjutan, berurutan",
+    "laneWrap": true,
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Jalur utama",
+      "h": "Fondasi: peta, kontrak, dan penyimpanan",
+      "p": "Mulai dari SD1; SD2 dan SD3 membangun di atasnya.",
+      "n": 3,
+      "nodes": [
+       {
+        "st": "is-live",
+        "code": "SD1",
+        "a": {
+         "s": "system-design-basics-for-ai-builders",
+         "l": "id"
+        },
+        "title": "Dasar system design",
+        "state": "Terbit"
+       },
+       {
+        "st": "is-live",
+        "code": "SD2",
+        "a": {
+         "s": "api-design-data-contracts-idempotency-ai-agents",
+         "l": "id"
+        },
+        "title": "API, kontrak data, idempotency",
+        "state": "Terbit"
+       },
+       {
+        "st": "is-live",
+        "code": "SD3",
+        "a": {
+         "s": "choosing-data-storage-sqlite-postgres-agent-memory",
+         "l": "id"
+        },
+        "title": "Penyimpanan data",
+        "state": "Terbit"
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Lanjutan · setelah SD3",
+      "h": "Andal dan hemat",
+      "p": "Caching, antrean, dan ketahanan agar sistem tetap stabil.",
+      "n": 3,
+      "nodes": [
+       {
+        "st": "is-live",
+        "code": "SD4",
+        "a": {
+         "s": "caching-and-rate-limiting-for-ai-apps",
+         "l": "id"
+        },
+        "title": "Caching dan rate limiting",
+        "state": "Terbit"
+       },
+       {
+        "st": "is-live",
+        "code": "SD5",
+        "a": {
+         "s": "task-queues-async-workers-ai-agent-workflows",
+         "l": "id"
+        },
+        "title": "Antrean dan worker asinkron",
+        "state": "Terbit"
+       },
+       {
+        "st": "is-live",
+        "code": "SD6",
+        "a": {
+         "s": "resilient-system-design-timeouts-retries-ai-fallbacks",
+         "l": "id"
+        },
+        "title": "Timeout, retry, fallback",
+        "state": "Terbit"
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-ai",
+      "tag": "Lanjutan · setelah SD6",
+      "h": "Ukur dan tumbuh",
+      "p": "Pengamatan, evaluasi, dan skala bertahap.",
+      "n": 2,
+      "nodes": [
+       {
+        "st": "is-live",
+        "code": "SD7",
+        "a": {
+         "s": "system-observability-and-ai-agent-evaluation",
+         "l": "id"
+        },
+        "title": "Observability dan evaluasi",
+        "state": "Terbit"
+       },
+       {
+        "st": "is-live",
+        "code": "SD8",
+        "a": {
+         "s": "scaling-from-one-vps-to-multi-service-multi-tenant",
+         "l": "id"
+        },
+        "title": "Skala dan multi-tenant",
+        "state": "Terbit"
+       }
+      ]
+     }
+    ],
+    "warn": "Nama model, harga, kuota, dan versi perangkat lunak cepat berubah. Setiap artikel mencantumkan sumber dan tanggal tinjauannya.",
+    "list": "Daftar artikel",
+    "cards": [
+     {
+      "a": {
+       "s": "system-design-basics-for-ai-builders",
+       "l": "id"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd1-hero-a-v2-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd1-hero-a-v2.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Bagian 1 · SD1",
+      "badge": "Terbit",
+      "title": "Peta Dasar System Design untuk Pemula AI dan Builder",
+      "blurb": "Pelajari peta dasar system design untuk aplikasi dan agent AI: komponen inti, simulasi kapasitas VPS, latensi p95, dan target SLO awal sebelum memecah server.",
+      "read": "Baca →"
+     },
+     {
+      "a": {
+       "s": "api-design-data-contracts-idempotency-ai-agents",
+       "l": "id"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd2-hero-a-v2-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd2-hero-a-v2.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Bagian 2 · SD2",
+      "badge": "Terbit",
+      "title": "Desain API, Kontrak Data, dan Idempotency untuk Agent AI",
+      "blurb": "Panduan desain REST API untuk aplikasi dan agent AI: kontrak data JSON Schema ketat, validasi server, kode status HTTP tepat, dan Idempotency-Key anti-ganda.",
+      "read": "Baca →"
+     },
+     {
+      "a": {
+       "s": "choosing-data-storage-sqlite-postgres-agent-memory",
+       "l": "id"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd3-hero-a-v2-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd3-hero-a-v2.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Bagian 3 · SD3",
+      "badge": "Terbit",
+      "title": "Pilih Penyimpanan Data: SQLite, Postgres, dan Memori Agent",
+      "blurb": "Panduan memilih penyimpanan data di VPS: kapan SQLite WAL cukup, kapan pindah ke PostgreSQL 19.0 dan pgvector, pemisahan object storage, serta strategi backup.",
+      "read": "Baca →"
+     },
+     {
+      "a": {
+       "s": "caching-and-rate-limiting-for-ai-apps",
+       "l": "id"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd4-hero-a-v1-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd4-hero-a-v1.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Bagian 4 · SD4",
+      "badge": "Terbit",
+      "title": "Caching dan Rate Limiting untuk Aplikasi AI",
+      "blurb": "Pelajari cara kerja HTTP caching, prompt caching Anthropic/Gemini/OpenAI per 9 Des 2026, serta rate limiting fixed dan sliding window agar biaya AI terkendali.",
+      "read": "Baca →"
+     },
+     {
+      "a": {
+       "s": "task-queues-async-workers-ai-agent-workflows",
+       "l": "id"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd5-hero-a-v1-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd5-hero-a-v1.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Bagian 5 · SD5",
+      "badge": "Terbit",
+      "title": "Antrean Tugas dan Worker Asinkron untuk Agent AI",
+      "blurb": "Pelajari pola 202 Accepted, antrean PostgreSQL SKIP LOCKED, Redis Streams, SSE, dan pemisahan session-harness-sandbox agar alur agent AI panjang tetap stabil.",
+      "read": "Baca →"
+     },
+     {
+      "a": {
+       "s": "resilient-system-design-timeouts-retries-ai-fallbacks",
+       "l": "id"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd6-hero-a-v1-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd6-hero-a-v1.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Bagian 6 · SD6",
+      "badge": "Terbit",
+      "title": "Desain Tahan Gagal: Timeout, Retry, dan Fallback AI",
+      "blurb": "Pelajari cara memasang timeout, retry dengan backoff ber-jitter, circuit breaker, dan model fallback di AI Gateway per 9 Des 2026 agar aplikasi AI tahan gagal.",
+      "read": "Baca →"
+     },
+     {
+      "a": {
+       "s": "system-observability-and-ai-agent-evaluation",
+       "l": "id"
+      },
+      "img": {
+       "src": "sd7-1.webp",
+       "w": 1664,
+       "h": 936
+      },
+      "cat": "Bagian 7 · SD7",
+      "badge": "Terbit",
+      "title": "Observability dan Evaluasi untuk Agent AI",
+      "blurb": "Hubungkan log, metrik, trace, dan evaluasi agent untuk memahami permintaan lambat serta menemukan penurunan kualitas sebelum rilis.",
+      "read": "Baca →"
+     },
+     {
+      "a": {
+       "s": "scaling-from-one-vps-to-multi-service-multi-tenant",
+       "l": "id"
+      },
+      "img": {
+       "src": "sd8-1.webp",
+       "w": 1664,
+       "h": 936
+      },
+      "cat": "Bagian 8 · SD8",
+      "badge": "Terbit",
+      "title": "Skala dan Isolasi Multi-Tenant",
+      "blurb": "Rencanakan skala dari satu VPS ke banyak layanan, periksa routing Caddy lokal, dan susun kebijakan tenant PostgreSQL dengan otorisasi jelas.",
+      "read": "Baca →"
+     }
+    ],
+    "date": "14 Des 2026"
+   },
+   "en": {
+    "nav": [
+     "Impact",
+     "Experience",
+     "Work",
+     "Blog",
+     "Contact"
+    ],
+    "crumb": {
+     "home": "Home",
+     "series": "Series B"
+    },
+    "kicker": "// Series B · 8 parts · 8 published",
+    "h1": {
+     "pre": "Series B: ",
+     "accent": "System Design for AI Builders."
+    },
+    "sub": "Eight parts for beginners and builders: from a component map and API design to data storage, caching, queues, resilience, observability, and scaling. It builds on Series A.",
+    "glossary": {
+     "text": "Shared glossary (118 terms) →",
+     "l": "en"
+    },
+    "start": {
+     "h": "Where should I start?",
+     "p": "Series B builds on Series A. All its parts are published.",
+     "items": [
+      {
+       "a": {
+        "s": "system-design-basics-for-ai-builders",
+        "l": "en"
+       },
+       "label": "Already run an app or bot on 1 VPS without a system map? Start at SD1",
+       "note": "You already run an AI app or bot on a single VPS (comparable to Series A) and want to map 5 core components, peak load (RPS, p95, tokens), and starter SLO targets."
+      },
+      {
+       "a": {
+        "s": "caching-and-rate-limiting-for-ai-apps",
+        "l": "en"
+       },
+       "label": "API and database are solid, but token costs or traffic spike? Start at SD4",
+       "note": "You already have a component map, clear API contracts, data storage, and a reverse proxy (comparable to A4 and SD1 through SD3), and need caching plus rate limits to curb cost and latency."
+      },
+      {
+       "a": {
+        "s": "system-observability-and-ai-agent-evaluation",
+        "l": "en"
+       },
+       "label": "Agent already runs steadily, but you need latency traces and quality checks? Start at SD7",
+       "note": "You already run an AI app or agent with API contracts, storage, and basic retries (comparable to SD1 through SD6) plus a local Python virtual environment to set up traces, metrics, and pre-release evaluations."
+      }
+     ],
+     "note": "SD2, SD3, SD5, SD6, and SD8 build on earlier articles, so read them in order from your entry point."
+    },
+    "order": "Reading order",
+    "fork": "Next, in order",
+    "laneWrap": true,
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Main track",
+      "h": "Foundations: map, contracts, and storage",
+      "p": "Start with SD1; SD2 and SD3 build on it.",
+      "n": 3,
+      "nodes": [
+       {
+        "st": "is-live",
+        "code": "SD1",
+        "a": {
+         "s": "system-design-basics-for-ai-builders",
+         "l": "en"
+        },
+        "title": "System design basics",
+        "state": "Published"
+       },
+       {
+        "st": "is-live",
+        "code": "SD2",
+        "a": {
+         "s": "api-design-data-contracts-idempotency-ai-agents",
+         "l": "en"
+        },
+        "title": "API, data contracts, idempotency",
+        "state": "Published"
+       },
+       {
+        "st": "is-live",
+        "code": "SD3",
+        "a": {
+         "s": "choosing-data-storage-sqlite-postgres-agent-memory",
+         "l": "en"
+        },
+        "title": "Data storage",
+        "state": "Published"
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Next · after SD3",
+      "h": "Reliable and affordable",
+      "p": "Caching, queues, and resilience to keep the system stable.",
+      "n": 3,
+      "nodes": [
+       {
+        "st": "is-live",
+        "code": "SD4",
+        "a": {
+         "s": "caching-and-rate-limiting-for-ai-apps",
+         "l": "en"
+        },
+        "title": "Caching and rate limiting",
+        "state": "Published"
+       },
+       {
+        "st": "is-live",
+        "code": "SD5",
+        "a": {
+         "s": "task-queues-async-workers-ai-agent-workflows",
+         "l": "en"
+        },
+        "title": "Queues and async workers",
+        "state": "Published"
+       },
+       {
+        "st": "is-live",
+        "code": "SD6",
+        "a": {
+         "s": "resilient-system-design-timeouts-retries-ai-fallbacks",
+         "l": "en"
+        },
+        "title": "Timeouts, retries, fallbacks",
+        "state": "Published"
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-ai",
+      "tag": "Next · after SD6",
+      "h": "Measure and grow",
+      "p": "Observability, evaluation, and gradual scaling.",
+      "n": 2,
+      "nodes": [
+       {
+        "st": "is-live",
+        "code": "SD7",
+        "a": {
+         "s": "system-observability-and-ai-agent-evaluation",
+         "l": "en"
+        },
+        "title": "Observability and evaluation",
+        "state": "Published"
+       },
+       {
+        "st": "is-live",
+        "code": "SD8",
+        "a": {
+         "s": "scaling-from-one-vps-to-multi-service-multi-tenant",
+         "l": "en"
+        },
+        "title": "Scaling and multi-tenant",
+        "state": "Published"
+       }
+      ]
+     }
+    ],
+    "warn": "Model names, prices, quotas, and software versions change quickly. Each article lists its sources and review date.",
+    "list": "Article list",
+    "cards": [
+     {
+      "a": {
+       "s": "system-design-basics-for-ai-builders",
+       "l": "en"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd1-hero-a-v2-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd1-hero-a-v2.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Part 1 · SD1",
+      "badge": "Published",
+      "title": "System Design Basics for AI Beginners and Builders",
+      "blurb": "Learn system design basics for AI apps and agents: map core components, simulate single-VPS capacity, track p95 latency, and set practical starter SLO targets.",
+      "read": "Read →"
+     },
+     {
+      "a": {
+       "s": "api-design-data-contracts-idempotency-ai-agents",
+       "l": "en"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd2-hero-a-v2-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd2-hero-a-v2.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Part 2 · SD2",
+      "badge": "Published",
+      "title": "API Design, Data Contracts, and Idempotency for AI Agents",
+      "blurb": "Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key.",
+      "read": "Read →"
+     },
+     {
+      "a": {
+       "s": "choosing-data-storage-sqlite-postgres-agent-memory",
+       "l": "en"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd3-hero-a-v2-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd3-hero-a-v2.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Part 3 · SD3",
+      "badge": "Published",
+      "title": "Choosing Data Storage: SQLite, Postgres, and Agent Memory",
+      "blurb": "Choose the right data storage on a VPS: when SQLite WAL fits, when to adopt PostgreSQL 19.0 with pgvector, separating object storage, and clean backup patterns.",
+      "read": "Read →"
+     },
+     {
+      "a": {
+       "s": "caching-and-rate-limiting-for-ai-apps",
+       "l": "en"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd4-hero-a-v1-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd4-hero-a-v1.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Part 4 · SD4",
+      "badge": "Published",
+      "title": "Caching and Rate Limiting for AI Apps",
+      "blurb": "Learn HTTP caching, Anthropic, Gemini, and OpenAI prompt caching rules as of Dec 9, 2026, plus fixed and sliding rate limits to control AI app costs safely.",
+      "read": "Read →"
+     },
+     {
+      "a": {
+       "s": "task-queues-async-workers-ai-agent-workflows",
+       "l": "en"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd5-hero-a-v1-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd5-hero-a-v1.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Part 5 · SD5",
+      "badge": "Published",
+      "title": "Task Queues and Async Workers for AI Agents",
+      "blurb": "Learn HTTP 202 Accepted, PostgreSQL SKIP LOCKED queues, Redis Streams, SSE progress updates, and session-harness-sandbox isolation for long AI agent workflows.",
+      "read": "Read →"
+     },
+     {
+      "a": {
+       "s": "resilient-system-design-timeouts-retries-ai-fallbacks",
+       "l": "en"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd6-hero-a-v1-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd6-hero-a-v1.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Part 6 · SD6",
+      "badge": "Published",
+      "title": "Resilient Design: Timeouts, Retries, and AI Fallbacks",
+      "blurb": "Learn how to design timeouts, jittered retries, retry budgets, circuit breakers, and AI Gateway model fallbacks as of Dec 9, 2026 to stop cascading failures.",
+      "read": "Read →"
+     },
+     {
+      "a": {
+       "s": "system-observability-and-ai-agent-evaluation",
+       "l": "id"
+      },
+      "img": {
+       "src": "sd7-1.webp",
+       "w": 1664,
+       "h": 936
+      },
+      "cat": "Part 7 · SD7",
+      "badge": "Published",
+      "title": "Observability and Evaluation for AI Agents",
+      "blurb": "Connect logs, metrics, traces, and agent evaluations to understand slow requests and catch quality regressions before release.",
+      "read": "Read →"
+     },
+     {
+      "a": {
+       "s": "scaling-from-one-vps-to-multi-service-multi-tenant",
+       "l": "id"
+      },
+      "img": {
+       "src": "sd8-1.webp",
+       "w": 1664,
+       "h": 936
+      },
+      "cat": "Part 8 · SD8",
+      "badge": "Published",
+      "title": "Scaling and Multi-Tenant Isolation",
+      "blurb": "Plan growth from one VPS to multiple services, check Caddy routing locally, and introduce PostgreSQL tenant policies with explicit authorization boundaries.",
+      "read": "Read →"
+     }
+    ],
+    "date": "Dec 14, 2026"
+   }
+  },
+  "id": {
+   "id": {
+    "nav": [
+     "Dampak",
+     "Pengalaman",
+     "Karya",
+     "Blog",
+     "Kontak"
+    ],
+    "crumb": {
+     "home": "Beranda",
+     "series": "Serial B"
+    },
+    "kicker": "// Serial B · 8 bagian · 8 terbit",
+    "h1": {
+     "pre": "Serial B: ",
+     "accent": "System Design untuk AI Builder."
+    },
+    "sub": "Delapan bagian untuk pemula dan builder: dari peta komponen dan desain API, penyimpanan data, caching, antrean, dan ketahanan, sampai observability dan skala. Dibangun di atas Serial A.",
+    "glossary": {
+     "text": "Glosarium bersama (118 istilah) →",
+     "l": "id"
+    },
+    "start": {
+     "h": "Mulai dari mana?",
+     "p": "Serial B melanjutkan hasil Serial A. Semua bagiannya sudah terbit.",
+     "items": [
+      {
+       "a": {
+        "s": "system-design-basics-for-ai-builders",
+        "l": "id"
+       },
+       "label": "Sudah punya aplikasi atau bot di 1 VPS, belum ada peta sistem? Mulai di SD1",
+       "note": "Sudah punya aplikasi atau bot AI yang berjalan di 1 VPS (setara hasil Serial A) dan ingin memetakan 5 komponen inti, beban puncak (RPS, p95, token), serta target SLO awal."
+      },
+      {
+       "a": {
+        "s": "caching-and-rate-limiting-for-ai-apps",
+        "l": "id"
+       },
+       "label": "API dan database sudah rapi, tapi biaya token dan trafik melonjak? Mulai di SD4",
+       "note": "Sudah punya peta komponen, endpoint API dengan kontrak jelas, penyimpanan data, serta reverse proxy (setara A4 dan SD1 sampai SD3), dan perlu memangkas biaya/latensi dengan cache serta rate limit."
+      },
+      {
+       "a": {
+        "s": "system-observability-and-ai-agent-evaluation",
+        "l": "id"
+       },
+       "label": "Agent sudah jalan stabil, tapi butuh telusuri lambat dan ukur kualitas? Mulai di SD7",
+       "note": "Sudah punya layanan aplikasi/agent AI berjalan dengan alur API, penyimpanan, serta retry dasar (setara SD1 sampai SD6) dan virtual environment Python lokal untuk menyiapkan trace, metrik, dan evaluasi sebelum rilis."
+      }
+     ],
+     "note": "SD2, SD3, SD5, SD6, dan SD8 dibangun di atas artikel sebelumnya, jadi baca berurutan dari titik mulaimu."
+    },
+    "order": "Urutan baca",
+    "fork": "Lanjutan, berurutan",
+    "laneWrap": true,
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Jalur utama",
+      "h": "Fondasi: peta, kontrak, dan penyimpanan",
+      "p": "Mulai dari SD1; SD2 dan SD3 membangun di atasnya.",
+      "n": 3,
+      "nodes": [
+       {
+        "st": "is-live",
+        "code": "SD1",
+        "a": {
+         "s": "system-design-basics-for-ai-builders",
+         "l": "id"
+        },
+        "title": "Dasar system design",
+        "state": "Terbit"
+       },
+       {
+        "st": "is-live",
+        "code": "SD2",
+        "a": {
+         "s": "api-design-data-contracts-idempotency-ai-agents",
+         "l": "id"
+        },
+        "title": "API, kontrak data, idempotency",
+        "state": "Terbit"
+       },
+       {
+        "st": "is-live",
+        "code": "SD3",
+        "a": {
+         "s": "choosing-data-storage-sqlite-postgres-agent-memory",
+         "l": "id"
+        },
+        "title": "Penyimpanan data",
+        "state": "Terbit"
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Lanjutan · setelah SD3",
+      "h": "Andal dan hemat",
+      "p": "Caching, antrean, dan ketahanan agar sistem tetap stabil.",
+      "n": 3,
+      "nodes": [
+       {
+        "st": "is-live",
+        "code": "SD4",
+        "a": {
+         "s": "caching-and-rate-limiting-for-ai-apps",
+         "l": "id"
+        },
+        "title": "Caching dan rate limiting",
+        "state": "Terbit"
+       },
+       {
+        "st": "is-live",
+        "code": "SD5",
+        "a": {
+         "s": "task-queues-async-workers-ai-agent-workflows",
+         "l": "id"
+        },
+        "title": "Antrean dan worker asinkron",
+        "state": "Terbit"
+       },
+       {
+        "st": "is-live",
+        "code": "SD6",
+        "a": {
+         "s": "resilient-system-design-timeouts-retries-ai-fallbacks",
+         "l": "id"
+        },
+        "title": "Timeout, retry, fallback",
+        "state": "Terbit"
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-ai",
+      "tag": "Lanjutan · setelah SD6",
+      "h": "Ukur dan tumbuh",
+      "p": "Pengamatan, evaluasi, dan skala bertahap.",
+      "n": 2,
+      "nodes": [
+       {
+        "st": "is-live",
+        "code": "SD7",
+        "a": {
+         "s": "system-observability-and-ai-agent-evaluation",
+         "l": "id"
+        },
+        "title": "Observability dan evaluasi",
+        "state": "Terbit"
+       },
+       {
+        "st": "is-live",
+        "code": "SD8",
+        "a": {
+         "s": "scaling-from-one-vps-to-multi-service-multi-tenant",
+         "l": "id"
+        },
+        "title": "Skala dan multi-tenant",
+        "state": "Terbit"
+       }
+      ]
+     }
+    ],
+    "warn": "Nama model, harga, kuota, dan versi perangkat lunak cepat berubah. Setiap artikel mencantumkan sumber dan tanggal tinjauannya.",
+    "list": "Daftar artikel",
+    "cards": [
+     {
+      "a": {
+       "s": "system-design-basics-for-ai-builders",
+       "l": "id"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd1-hero-a-v2-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd1-hero-a-v2.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Bagian 1 · SD1",
+      "badge": "Terbit",
+      "title": "Peta Dasar System Design untuk Pemula AI dan Builder",
+      "blurb": "Pelajari peta dasar system design untuk aplikasi dan agent AI: komponen inti, simulasi kapasitas VPS, latensi p95, dan target SLO awal sebelum memecah server.",
+      "read": "Baca →"
+     },
+     {
+      "a": {
+       "s": "api-design-data-contracts-idempotency-ai-agents",
+       "l": "id"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd2-hero-a-v2-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd2-hero-a-v2.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Bagian 2 · SD2",
+      "badge": "Terbit",
+      "title": "Desain API, Kontrak Data, dan Idempotency untuk Agent AI",
+      "blurb": "Panduan desain REST API untuk aplikasi dan agent AI: kontrak data JSON Schema ketat, validasi server, kode status HTTP tepat, dan Idempotency-Key anti-ganda.",
+      "read": "Baca →"
+     },
+     {
+      "a": {
+       "s": "choosing-data-storage-sqlite-postgres-agent-memory",
+       "l": "id"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd3-hero-a-v2-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd3-hero-a-v2.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Bagian 3 · SD3",
+      "badge": "Terbit",
+      "title": "Pilih Penyimpanan Data: SQLite, Postgres, dan Memori Agent",
+      "blurb": "Panduan memilih penyimpanan data di VPS: kapan SQLite WAL cukup, kapan pindah ke PostgreSQL 19.0 dan pgvector, pemisahan object storage, serta strategi backup.",
+      "read": "Baca →"
+     },
+     {
+      "a": {
+       "s": "caching-and-rate-limiting-for-ai-apps",
+       "l": "id"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd4-hero-a-v1-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd4-hero-a-v1.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Bagian 4 · SD4",
+      "badge": "Terbit",
+      "title": "Caching dan Rate Limiting untuk Aplikasi AI",
+      "blurb": "Pelajari cara kerja HTTP caching, prompt caching Anthropic/Gemini/OpenAI per 9 Des 2026, serta rate limiting fixed dan sliding window agar biaya AI terkendali.",
+      "read": "Baca →"
+     },
+     {
+      "a": {
+       "s": "task-queues-async-workers-ai-agent-workflows",
+       "l": "id"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd5-hero-a-v1-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd5-hero-a-v1.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Bagian 5 · SD5",
+      "badge": "Terbit",
+      "title": "Antrean Tugas dan Worker Asinkron untuk Agent AI",
+      "blurb": "Pelajari pola 202 Accepted, antrean PostgreSQL SKIP LOCKED, Redis Streams, SSE, dan pemisahan session-harness-sandbox agar alur agent AI panjang tetap stabil.",
+      "read": "Baca →"
+     },
+     {
+      "a": {
+       "s": "resilient-system-design-timeouts-retries-ai-fallbacks",
+       "l": "id"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd6-hero-a-v1-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd6-hero-a-v1.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Bagian 6 · SD6",
+      "badge": "Terbit",
+      "title": "Desain Tahan Gagal: Timeout, Retry, dan Fallback AI",
+      "blurb": "Pelajari cara memasang timeout, retry dengan backoff ber-jitter, circuit breaker, dan model fallback di AI Gateway per 9 Des 2026 agar aplikasi AI tahan gagal.",
+      "read": "Baca →"
+     },
+     {
+      "a": {
+       "s": "system-observability-and-ai-agent-evaluation",
+       "l": "id"
+      },
+      "img": {
+       "src": "sd7-1.webp",
+       "w": 1664,
+       "h": 936
+      },
+      "cat": "Bagian 7 · SD7",
+      "badge": "Terbit",
+      "title": "Observability dan Evaluasi untuk Agent AI",
+      "blurb": "Hubungkan log, metrik, trace, dan evaluasi agent untuk memahami permintaan lambat serta menemukan penurunan kualitas sebelum rilis.",
+      "read": "Baca →"
+     },
+     {
+      "a": {
+       "s": "scaling-from-one-vps-to-multi-service-multi-tenant",
+       "l": "id"
+      },
+      "img": {
+       "src": "sd8-1.webp",
+       "w": 1664,
+       "h": 936
+      },
+      "cat": "Bagian 8 · SD8",
+      "badge": "Terbit",
+      "title": "Skala dan Isolasi Multi-Tenant",
+      "blurb": "Rencanakan skala dari satu VPS ke banyak layanan, periksa routing Caddy lokal, dan susun kebijakan tenant PostgreSQL dengan otorisasi jelas.",
+      "read": "Baca →"
+     }
+    ],
+    "date": "14 Des 2026"
+   },
+   "en": {
+    "nav": [
+     "Impact",
+     "Experience",
+     "Work",
+     "Blog",
+     "Contact"
+    ],
+    "crumb": {
+     "home": "Home",
+     "series": "Series B"
+    },
+    "kicker": "// Series B · 8 parts · 8 published",
+    "h1": {
+     "pre": "Series B: ",
+     "accent": "System Design for AI Builders."
+    },
+    "sub": "Eight parts for beginners and builders: from a component map and API design to data storage, caching, queues, resilience, observability, and scaling. It builds on Series A.",
+    "glossary": {
+     "text": "Shared glossary (118 terms) →",
+     "l": "en"
+    },
+    "start": {
+     "h": "Where should I start?",
+     "p": "Series B builds on Series A. All its parts are published.",
+     "items": [
+      {
+       "a": {
+        "s": "system-design-basics-for-ai-builders",
+        "l": "en"
+       },
+       "label": "Already run an app or bot on 1 VPS without a system map? Start at SD1",
+       "note": "You already run an AI app or bot on a single VPS (comparable to Series A) and want to map 5 core components, peak load (RPS, p95, tokens), and starter SLO targets."
+      },
+      {
+       "a": {
+        "s": "caching-and-rate-limiting-for-ai-apps",
+        "l": "en"
+       },
+       "label": "API and database are solid, but token costs or traffic spike? Start at SD4",
+       "note": "You already have a component map, clear API contracts, data storage, and a reverse proxy (comparable to A4 and SD1 through SD3), and need caching plus rate limits to curb cost and latency."
+      },
+      {
+       "a": {
+        "s": "system-observability-and-ai-agent-evaluation",
+        "l": "en"
+       },
+       "label": "Agent already runs steadily, but you need latency traces and quality checks? Start at SD7",
+       "note": "You already run an AI app or agent with API contracts, storage, and basic retries (comparable to SD1 through SD6) plus a local Python virtual environment to set up traces, metrics, and pre-release evaluations."
+      }
+     ],
+     "note": "SD2, SD3, SD5, SD6, and SD8 build on earlier articles, so read them in order from your entry point."
+    },
+    "order": "Reading order",
+    "fork": "Next, in order",
+    "laneWrap": true,
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Main track",
+      "h": "Foundations: map, contracts, and storage",
+      "p": "Start with SD1; SD2 and SD3 build on it.",
+      "n": 3,
+      "nodes": [
+       {
+        "st": "is-live",
+        "code": "SD1",
+        "a": {
+         "s": "system-design-basics-for-ai-builders",
+         "l": "en"
+        },
+        "title": "System design basics",
+        "state": "Published"
+       },
+       {
+        "st": "is-live",
+        "code": "SD2",
+        "a": {
+         "s": "api-design-data-contracts-idempotency-ai-agents",
+         "l": "en"
+        },
+        "title": "API, data contracts, idempotency",
+        "state": "Published"
+       },
+       {
+        "st": "is-live",
+        "code": "SD3",
+        "a": {
+         "s": "choosing-data-storage-sqlite-postgres-agent-memory",
+         "l": "en"
+        },
+        "title": "Data storage",
+        "state": "Published"
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Next · after SD3",
+      "h": "Reliable and affordable",
+      "p": "Caching, queues, and resilience to keep the system stable.",
+      "n": 3,
+      "nodes": [
+       {
+        "st": "is-live",
+        "code": "SD4",
+        "a": {
+         "s": "caching-and-rate-limiting-for-ai-apps",
+         "l": "en"
+        },
+        "title": "Caching and rate limiting",
+        "state": "Published"
+       },
+       {
+        "st": "is-live",
+        "code": "SD5",
+        "a": {
+         "s": "task-queues-async-workers-ai-agent-workflows",
+         "l": "en"
+        },
+        "title": "Queues and async workers",
+        "state": "Published"
+       },
+       {
+        "st": "is-live",
+        "code": "SD6",
+        "a": {
+         "s": "resilient-system-design-timeouts-retries-ai-fallbacks",
+         "l": "en"
+        },
+        "title": "Timeouts, retries, fallbacks",
+        "state": "Published"
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-ai",
+      "tag": "Next · after SD6",
+      "h": "Measure and grow",
+      "p": "Observability, evaluation, and gradual scaling.",
+      "n": 2,
+      "nodes": [
+       {
+        "st": "is-live",
+        "code": "SD7",
+        "a": {
+         "s": "system-observability-and-ai-agent-evaluation",
+         "l": "en"
+        },
+        "title": "Observability and evaluation",
+        "state": "Published"
+       },
+       {
+        "st": "is-live",
+        "code": "SD8",
+        "a": {
+         "s": "scaling-from-one-vps-to-multi-service-multi-tenant",
+         "l": "en"
+        },
+        "title": "Scaling and multi-tenant",
+        "state": "Published"
+       }
+      ]
+     }
+    ],
+    "warn": "Model names, prices, quotas, and software versions change quickly. Each article lists its sources and review date.",
+    "list": "Article list",
+    "cards": [
+     {
+      "a": {
+       "s": "system-design-basics-for-ai-builders",
+       "l": "en"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd1-hero-a-v2-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd1-hero-a-v2.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Part 1 · SD1",
+      "badge": "Published",
+      "title": "System Design Basics for AI Beginners and Builders",
+      "blurb": "Learn system design basics for AI apps and agents: map core components, simulate single-VPS capacity, track p95 latency, and set practical starter SLO targets.",
+      "read": "Read →"
+     },
+     {
+      "a": {
+       "s": "api-design-data-contracts-idempotency-ai-agents",
+       "l": "en"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd2-hero-a-v2-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd2-hero-a-v2.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Part 2 · SD2",
+      "badge": "Published",
+      "title": "API Design, Data Contracts, and Idempotency for AI Agents",
+      "blurb": "Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key.",
+      "read": "Read →"
+     },
+     {
+      "a": {
+       "s": "choosing-data-storage-sqlite-postgres-agent-memory",
+       "l": "en"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd3-hero-a-v2-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd3-hero-a-v2.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Part 3 · SD3",
+      "badge": "Published",
+      "title": "Choosing Data Storage: SQLite, Postgres, and Agent Memory",
+      "blurb": "Choose the right data storage on a VPS: when SQLite WAL fits, when to adopt PostgreSQL 19.0 with pgvector, separating object storage, and clean backup patterns.",
+      "read": "Read →"
+     },
+     {
+      "a": {
+       "s": "caching-and-rate-limiting-for-ai-apps",
+       "l": "en"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd4-hero-a-v1-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd4-hero-a-v1.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Part 4 · SD4",
+      "badge": "Published",
+      "title": "Caching and Rate Limiting for AI Apps",
+      "blurb": "Learn HTTP caching, Anthropic, Gemini, and OpenAI prompt caching rules as of Dec 9, 2026, plus fixed and sliding rate limits to control AI app costs safely.",
+      "read": "Read →"
+     },
+     {
+      "a": {
+       "s": "task-queues-async-workers-ai-agent-workflows",
+       "l": "en"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd5-hero-a-v1-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd5-hero-a-v1.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Part 5 · SD5",
+      "badge": "Published",
+      "title": "Task Queues and Async Workers for AI Agents",
+      "blurb": "Learn HTTP 202 Accepted, PostgreSQL SKIP LOCKED queues, Redis Streams, SSE progress updates, and session-harness-sandbox isolation for long AI agent workflows.",
+      "read": "Read →"
+     },
+     {
+      "a": {
+       "s": "resilient-system-design-timeouts-retries-ai-fallbacks",
+       "l": "en"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd6-hero-a-v1-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd6-hero-a-v1.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Part 6 · SD6",
+      "badge": "Published",
+      "title": "Resilient Design: Timeouts, Retries, and AI Fallbacks",
+      "blurb": "Learn how to design timeouts, jittered retries, retry budgets, circuit breakers, and AI Gateway model fallbacks as of Dec 9, 2026 to stop cascading failures.",
+      "read": "Read →"
+     },
+     {
+      "a": {
+       "s": "system-observability-and-ai-agent-evaluation",
+       "l": "id"
+      },
+      "img": {
+       "src": "sd7-1.webp",
+       "w": 1664,
+       "h": 936
+      },
+      "cat": "Part 7 · SD7",
+      "badge": "Published",
+      "title": "Observability and Evaluation for AI Agents",
+      "blurb": "Connect logs, metrics, traces, and agent evaluations to understand slow requests and catch quality regressions before release.",
+      "read": "Read →"
+     },
+     {
+      "a": {
+       "s": "scaling-from-one-vps-to-multi-service-multi-tenant",
+       "l": "id"
+      },
+      "img": {
+       "src": "sd8-1.webp",
+       "w": 1664,
+       "h": 936
+      },
+      "cat": "Part 8 · SD8",
+      "badge": "Published",
+      "title": "Scaling and Multi-Tenant Isolation",
+      "blurb": "Plan growth from one VPS to multiple services, check Caddy routing locally, and introduce PostgreSQL tenant policies with explicit authorization boundaries.",
+      "read": "Read →"
+     }
+    ],
+    "date": "Dec 14, 2026"
+   }
+  },
+  "en": {
+   "id": {
+    "nav": [
+     "Dampak",
+     "Pengalaman",
+     "Karya",
+     "Blog",
+     "Kontak"
+    ],
+    "crumb": {
+     "home": "Beranda",
+     "series": "Serial B"
+    },
+    "kicker": "// Serial B · 8 bagian · 8 terbit",
+    "h1": {
+     "pre": "Serial B: ",
+     "accent": "System Design untuk AI Builder."
+    },
+    "sub": "Delapan bagian untuk pemula dan builder: dari peta komponen dan desain API, penyimpanan data, caching, antrean, dan ketahanan, sampai observability dan skala. Dibangun di atas Serial A.",
+    "glossary": {
+     "text": "Glosarium bersama (118 istilah) →",
+     "l": "id"
+    },
+    "start": {
+     "h": "Mulai dari mana?",
+     "p": "Serial B melanjutkan hasil Serial A. Semua bagiannya sudah terbit.",
+     "items": [
+      {
+       "a": {
+        "s": "system-design-basics-for-ai-builders",
+        "l": "id"
+       },
+       "label": "Sudah punya aplikasi atau bot di 1 VPS, belum ada peta sistem? Mulai di SD1",
+       "note": "Sudah punya aplikasi atau bot AI yang berjalan di 1 VPS (setara hasil Serial A) dan ingin memetakan 5 komponen inti, beban puncak (RPS, p95, token), serta target SLO awal."
+      },
+      {
+       "a": {
+        "s": "caching-and-rate-limiting-for-ai-apps",
+        "l": "id"
+       },
+       "label": "API dan database sudah rapi, tapi biaya token dan trafik melonjak? Mulai di SD4",
+       "note": "Sudah punya peta komponen, endpoint API dengan kontrak jelas, penyimpanan data, serta reverse proxy (setara A4 dan SD1 sampai SD3), dan perlu memangkas biaya/latensi dengan cache serta rate limit."
+      },
+      {
+       "a": {
+        "s": "system-observability-and-ai-agent-evaluation",
+        "l": "id"
+       },
+       "label": "Agent sudah jalan stabil, tapi butuh telusuri lambat dan ukur kualitas? Mulai di SD7",
+       "note": "Sudah punya layanan aplikasi/agent AI berjalan dengan alur API, penyimpanan, serta retry dasar (setara SD1 sampai SD6) dan virtual environment Python lokal untuk menyiapkan trace, metrik, dan evaluasi sebelum rilis."
+      }
+     ],
+     "note": "SD2, SD3, SD5, SD6, dan SD8 dibangun di atas artikel sebelumnya, jadi baca berurutan dari titik mulaimu."
+    },
+    "order": "Urutan baca",
+    "fork": "Lanjutan, berurutan",
+    "laneWrap": true,
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Jalur utama",
+      "h": "Fondasi: peta, kontrak, dan penyimpanan",
+      "p": "Mulai dari SD1; SD2 dan SD3 membangun di atasnya.",
+      "n": 3,
+      "nodes": [
+       {
+        "st": "is-live",
+        "code": "SD1",
+        "a": {
+         "s": "system-design-basics-for-ai-builders",
+         "l": "id"
+        },
+        "title": "Dasar system design",
+        "state": "Terbit"
+       },
+       {
+        "st": "is-live",
+        "code": "SD2",
+        "a": {
+         "s": "api-design-data-contracts-idempotency-ai-agents",
+         "l": "id"
+        },
+        "title": "API, kontrak data, idempotency",
+        "state": "Terbit"
+       },
+       {
+        "st": "is-live",
+        "code": "SD3",
+        "a": {
+         "s": "choosing-data-storage-sqlite-postgres-agent-memory",
+         "l": "id"
+        },
+        "title": "Penyimpanan data",
+        "state": "Terbit"
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Lanjutan · setelah SD3",
+      "h": "Andal dan hemat",
+      "p": "Caching, antrean, dan ketahanan agar sistem tetap stabil.",
+      "n": 3,
+      "nodes": [
+       {
+        "st": "is-live",
+        "code": "SD4",
+        "a": {
+         "s": "caching-and-rate-limiting-for-ai-apps",
+         "l": "id"
+        },
+        "title": "Caching dan rate limiting",
+        "state": "Terbit"
+       },
+       {
+        "st": "is-live",
+        "code": "SD5",
+        "a": {
+         "s": "task-queues-async-workers-ai-agent-workflows",
+         "l": "id"
+        },
+        "title": "Antrean dan worker asinkron",
+        "state": "Terbit"
+       },
+       {
+        "st": "is-live",
+        "code": "SD6",
+        "a": {
+         "s": "resilient-system-design-timeouts-retries-ai-fallbacks",
+         "l": "id"
+        },
+        "title": "Timeout, retry, fallback",
+        "state": "Terbit"
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-ai",
+      "tag": "Lanjutan · setelah SD6",
+      "h": "Ukur dan tumbuh",
+      "p": "Pengamatan, evaluasi, dan skala bertahap.",
+      "n": 2,
+      "nodes": [
+       {
+        "st": "is-live",
+        "code": "SD7",
+        "a": {
+         "s": "system-observability-and-ai-agent-evaluation",
+         "l": "id"
+        },
+        "title": "Observability dan evaluasi",
+        "state": "Terbit"
+       },
+       {
+        "st": "is-live",
+        "code": "SD8",
+        "a": {
+         "s": "scaling-from-one-vps-to-multi-service-multi-tenant",
+         "l": "id"
+        },
+        "title": "Skala dan multi-tenant",
+        "state": "Terbit"
+       }
+      ]
+     }
+    ],
+    "warn": "Nama model, harga, kuota, dan versi perangkat lunak cepat berubah. Setiap artikel mencantumkan sumber dan tanggal tinjauannya.",
+    "list": "Daftar artikel",
+    "cards": [
+     {
+      "a": {
+       "s": "system-design-basics-for-ai-builders",
+       "l": "id"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd1-hero-a-v2-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd1-hero-a-v2.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Bagian 1 · SD1",
+      "badge": "Terbit",
+      "title": "Peta Dasar System Design untuk Pemula AI dan Builder",
+      "blurb": "Pelajari peta dasar system design untuk aplikasi dan agent AI: komponen inti, simulasi kapasitas VPS, latensi p95, dan target SLO awal sebelum memecah server.",
+      "read": "Baca →"
+     },
+     {
+      "a": {
+       "s": "api-design-data-contracts-idempotency-ai-agents",
+       "l": "id"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd2-hero-a-v2-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd2-hero-a-v2.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Bagian 2 · SD2",
+      "badge": "Terbit",
+      "title": "Desain API, Kontrak Data, dan Idempotency untuk Agent AI",
+      "blurb": "Panduan desain REST API untuk aplikasi dan agent AI: kontrak data JSON Schema ketat, validasi server, kode status HTTP tepat, dan Idempotency-Key anti-ganda.",
+      "read": "Baca →"
+     },
+     {
+      "a": {
+       "s": "choosing-data-storage-sqlite-postgres-agent-memory",
+       "l": "id"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd3-hero-a-v2-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd3-hero-a-v2.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Bagian 3 · SD3",
+      "badge": "Terbit",
+      "title": "Pilih Penyimpanan Data: SQLite, Postgres, dan Memori Agent",
+      "blurb": "Panduan memilih penyimpanan data di VPS: kapan SQLite WAL cukup, kapan pindah ke PostgreSQL 19.0 dan pgvector, pemisahan object storage, serta strategi backup.",
+      "read": "Baca →"
+     },
+     {
+      "a": {
+       "s": "caching-and-rate-limiting-for-ai-apps",
+       "l": "id"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd4-hero-a-v1-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd4-hero-a-v1.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Bagian 4 · SD4",
+      "badge": "Terbit",
+      "title": "Caching dan Rate Limiting untuk Aplikasi AI",
+      "blurb": "Pelajari cara kerja HTTP caching, prompt caching Anthropic/Gemini/OpenAI per 9 Des 2026, serta rate limiting fixed dan sliding window agar biaya AI terkendali.",
+      "read": "Baca →"
+     },
+     {
+      "a": {
+       "s": "task-queues-async-workers-ai-agent-workflows",
+       "l": "id"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd5-hero-a-v1-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd5-hero-a-v1.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Bagian 5 · SD5",
+      "badge": "Terbit",
+      "title": "Antrean Tugas dan Worker Asinkron untuk Agent AI",
+      "blurb": "Pelajari pola 202 Accepted, antrean PostgreSQL SKIP LOCKED, Redis Streams, SSE, dan pemisahan session-harness-sandbox agar alur agent AI panjang tetap stabil.",
+      "read": "Baca →"
+     },
+     {
+      "a": {
+       "s": "resilient-system-design-timeouts-retries-ai-fallbacks",
+       "l": "id"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd6-hero-a-v1-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd6-hero-a-v1.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Bagian 6 · SD6",
+      "badge": "Terbit",
+      "title": "Desain Tahan Gagal: Timeout, Retry, dan Fallback AI",
+      "blurb": "Pelajari cara memasang timeout, retry dengan backoff ber-jitter, circuit breaker, dan model fallback di AI Gateway per 9 Des 2026 agar aplikasi AI tahan gagal.",
+      "read": "Baca →"
+     },
+     {
+      "a": {
+       "s": "system-observability-and-ai-agent-evaluation",
+       "l": "id"
+      },
+      "img": {
+       "src": "sd7-1.webp",
+       "w": 1664,
+       "h": 936
+      },
+      "cat": "Bagian 7 · SD7",
+      "badge": "Terbit",
+      "title": "Observability dan Evaluasi untuk Agent AI",
+      "blurb": "Hubungkan log, metrik, trace, dan evaluasi agent untuk memahami permintaan lambat serta menemukan penurunan kualitas sebelum rilis.",
+      "read": "Baca →"
+     },
+     {
+      "a": {
+       "s": "scaling-from-one-vps-to-multi-service-multi-tenant",
+       "l": "id"
+      },
+      "img": {
+       "src": "sd8-1.webp",
+       "w": 1664,
+       "h": 936
+      },
+      "cat": "Bagian 8 · SD8",
+      "badge": "Terbit",
+      "title": "Skala dan Isolasi Multi-Tenant",
+      "blurb": "Rencanakan skala dari satu VPS ke banyak layanan, periksa routing Caddy lokal, dan susun kebijakan tenant PostgreSQL dengan otorisasi jelas.",
+      "read": "Baca →"
+     }
+    ],
+    "date": "14 Des 2026"
+   },
+   "en": {
+    "nav": [
+     "Impact",
+     "Experience",
+     "Work",
+     "Blog",
+     "Contact"
+    ],
+    "crumb": {
+     "home": "Home",
+     "series": "Series B"
+    },
+    "kicker": "// Series B · 8 parts · 8 published",
+    "h1": {
+     "pre": "Series B: ",
+     "accent": "System Design for AI Builders."
+    },
+    "sub": "Eight parts for beginners and builders: from a component map and API design to data storage, caching, queues, resilience, observability, and scaling. It builds on Series A.",
+    "glossary": {
+     "text": "Shared glossary (118 terms) →",
+     "l": "en"
+    },
+    "start": {
+     "h": "Where should I start?",
+     "p": "Series B builds on Series A. All its parts are published.",
+     "items": [
+      {
+       "a": {
+        "s": "system-design-basics-for-ai-builders",
+        "l": "en"
+       },
+       "label": "Already run an app or bot on 1 VPS without a system map? Start at SD1",
+       "note": "You already run an AI app or bot on a single VPS (comparable to Series A) and want to map 5 core components, peak load (RPS, p95, tokens), and starter SLO targets."
+      },
+      {
+       "a": {
+        "s": "caching-and-rate-limiting-for-ai-apps",
+        "l": "en"
+       },
+       "label": "API and database are solid, but token costs or traffic spike? Start at SD4",
+       "note": "You already have a component map, clear API contracts, data storage, and a reverse proxy (comparable to A4 and SD1 through SD3), and need caching plus rate limits to curb cost and latency."
+      },
+      {
+       "a": {
+        "s": "system-observability-and-ai-agent-evaluation",
+        "l": "en"
+       },
+       "label": "Agent already runs steadily, but you need latency traces and quality checks? Start at SD7",
+       "note": "You already run an AI app or agent with API contracts, storage, and basic retries (comparable to SD1 through SD6) plus a local Python virtual environment to set up traces, metrics, and pre-release evaluations."
+      }
+     ],
+     "note": "SD2, SD3, SD5, SD6, and SD8 build on earlier articles, so read them in order from your entry point."
+    },
+    "order": "Reading order",
+    "fork": "Next, in order",
+    "laneWrap": true,
+    "lanes": [
+     {
+      "cls": "rm-lane rm-main",
+      "tag": "Main track",
+      "h": "Foundations: map, contracts, and storage",
+      "p": "Start with SD1; SD2 and SD3 build on it.",
+      "n": 3,
+      "nodes": [
+       {
+        "st": "is-live",
+        "code": "SD1",
+        "a": {
+         "s": "system-design-basics-for-ai-builders",
+         "l": "en"
+        },
+        "title": "System design basics",
+        "state": "Published"
+       },
+       {
+        "st": "is-live",
+        "code": "SD2",
+        "a": {
+         "s": "api-design-data-contracts-idempotency-ai-agents",
+         "l": "en"
+        },
+        "title": "API, data contracts, idempotency",
+        "state": "Published"
+       },
+       {
+        "st": "is-live",
+        "code": "SD3",
+        "a": {
+         "s": "choosing-data-storage-sqlite-postgres-agent-memory",
+         "l": "en"
+        },
+        "title": "Data storage",
+        "state": "Published"
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-opt",
+      "tag": "Next · after SD3",
+      "h": "Reliable and affordable",
+      "p": "Caching, queues, and resilience to keep the system stable.",
+      "n": 3,
+      "nodes": [
+       {
+        "st": "is-live",
+        "code": "SD4",
+        "a": {
+         "s": "caching-and-rate-limiting-for-ai-apps",
+         "l": "en"
+        },
+        "title": "Caching and rate limiting",
+        "state": "Published"
+       },
+       {
+        "st": "is-live",
+        "code": "SD5",
+        "a": {
+         "s": "task-queues-async-workers-ai-agent-workflows",
+         "l": "en"
+        },
+        "title": "Queues and async workers",
+        "state": "Published"
+       },
+       {
+        "st": "is-live",
+        "code": "SD6",
+        "a": {
+         "s": "resilient-system-design-timeouts-retries-ai-fallbacks",
+         "l": "en"
+        },
+        "title": "Timeouts, retries, fallbacks",
+        "state": "Published"
+       }
+      ]
+     },
+     {
+      "cls": "rm-lane rm-ai",
+      "tag": "Next · after SD6",
+      "h": "Measure and grow",
+      "p": "Observability, evaluation, and gradual scaling.",
+      "n": 2,
+      "nodes": [
+       {
+        "st": "is-live",
+        "code": "SD7",
+        "a": {
+         "s": "system-observability-and-ai-agent-evaluation",
+         "l": "en"
+        },
+        "title": "Observability and evaluation",
+        "state": "Published"
+       },
+       {
+        "st": "is-live",
+        "code": "SD8",
+        "a": {
+         "s": "scaling-from-one-vps-to-multi-service-multi-tenant",
+         "l": "en"
+        },
+        "title": "Scaling and multi-tenant",
+        "state": "Published"
+       }
+      ]
+     }
+    ],
+    "warn": "Model names, prices, quotas, and software versions change quickly. Each article lists its sources and review date.",
+    "list": "Article list",
+    "cards": [
+     {
+      "a": {
+       "s": "system-design-basics-for-ai-builders",
+       "l": "en"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd1-hero-a-v2-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd1-hero-a-v2.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Part 1 · SD1",
+      "badge": "Published",
+      "title": "System Design Basics for AI Beginners and Builders",
+      "blurb": "Learn system design basics for AI apps and agents: map core components, simulate single-VPS capacity, track p95 latency, and set practical starter SLO targets.",
+      "read": "Read →"
+     },
+     {
+      "a": {
+       "s": "api-design-data-contracts-idempotency-ai-agents",
+       "l": "en"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd2-hero-a-v2-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd2-hero-a-v2.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Part 2 · SD2",
+      "badge": "Published",
+      "title": "API Design, Data Contracts, and Idempotency for AI Agents",
+      "blurb": "Practical API design for AI apps and agents: enforce strict JSON Schema data contracts, choose right HTTP status codes, and guard actions with Idempotency-Key.",
+      "read": "Read →"
+     },
+     {
+      "a": {
+       "s": "choosing-data-storage-sqlite-postgres-agent-memory",
+       "l": "en"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd3-hero-a-v2-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd3-hero-a-v2.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Part 3 · SD3",
+      "badge": "Published",
+      "title": "Choosing Data Storage: SQLite, Postgres, and Agent Memory",
+      "blurb": "Choose the right data storage on a VPS: when SQLite WAL fits, when to adopt PostgreSQL 19.0 with pgvector, separating object storage, and clean backup patterns.",
+      "read": "Read →"
+     },
+     {
+      "a": {
+       "s": "caching-and-rate-limiting-for-ai-apps",
+       "l": "en"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd4-hero-a-v1-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd4-hero-a-v1.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Part 4 · SD4",
+      "badge": "Published",
+      "title": "Caching and Rate Limiting for AI Apps",
+      "blurb": "Learn HTTP caching, Anthropic, Gemini, and OpenAI prompt caching rules as of Dec 9, 2026, plus fixed and sliding rate limits to control AI app costs safely.",
+      "read": "Read →"
+     },
+     {
+      "a": {
+       "s": "task-queues-async-workers-ai-agent-workflows",
+       "l": "en"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd5-hero-a-v1-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd5-hero-a-v1.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Part 5 · SD5",
+      "badge": "Published",
+      "title": "Task Queues and Async Workers for AI Agents",
+      "blurb": "Learn HTTP 202 Accepted, PostgreSQL SKIP LOCKED queues, Redis Streams, SSE progress updates, and session-harness-sandbox isolation for long AI agent workflows.",
+      "read": "Read →"
+     },
+     {
+      "a": {
+       "s": "resilient-system-design-timeouts-retries-ai-fallbacks",
+       "l": "en"
+      },
+      "img": {
+       "srcset": "2026-12-09-sd6-hero-a-v1-800.webp 800w",
+       "sizes": "(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px",
+       "src": "2026-12-09-sd6-hero-a-v1.png",
+       "w": 1672,
+       "h": 941
+      },
+      "cat": "Part 6 · SD6",
+      "badge": "Published",
+      "title": "Resilient Design: Timeouts, Retries, and AI Fallbacks",
+      "blurb": "Learn how to design timeouts, jittered retries, retry budgets, circuit breakers, and AI Gateway model fallbacks as of Dec 9, 2026 to stop cascading failures.",
+      "read": "Read →"
+     },
+     {
+      "a": {
+       "s": "system-observability-and-ai-agent-evaluation",
+       "l": "id"
+      },
+      "img": {
+       "src": "sd7-1.webp",
+       "w": 1664,
+       "h": 936
+      },
+      "cat": "Part 7 · SD7",
+      "badge": "Published",
+      "title": "Observability and Evaluation for AI Agents",
+      "blurb": "Connect logs, metrics, traces, and agent evaluations to understand slow requests and catch quality regressions before release.",
+      "read": "Read →"
+     },
+     {
+      "a": {
+       "s": "scaling-from-one-vps-to-multi-service-multi-tenant",
+       "l": "id"
+      },
+      "img": {
+       "src": "sd8-1.webp",
+       "w": 1664,
+       "h": 936
+      },
+      "cat": "Part 8 · SD8",
+      "badge": "Published",
+      "title": "Scaling and Multi-Tenant Isolation",
+      "blurb": "Plan growth from one VPS to multiple services, check Caddy routing locally, and introduce PostgreSQL tenant policies with explicit authorization boundaries.",
+      "read": "Read →"
+     }
+    ],
+    "date": "Dec 14, 2026"
+   }
+  }
+ }
+}

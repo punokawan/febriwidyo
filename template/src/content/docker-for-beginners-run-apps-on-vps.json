@@ -1,15 +1,305 @@
 {
   "slug": "docker-for-beginners-run-apps-on-vps",
+  "date": "2026-12-09",
+  "hero": "2026-12-09-a8-hero-a-v2",
   "ogImage": "2026-12-09-a8-hero-a-v2",
+  "ogAlt": "A VPS rack holds three green containers with a small robot on top.",
+  "moreRead": [
+    "run-your-first-ai-bot-safely-on-vps",
+    "deploy-app-on-vps-with-systemd"
+  ],
   "editions": {
-    "page": {
+    "root": {
+      "langScript": "v1",
+      "dateModified": "2026-12-09",
+      "absHome": true,
+      "pmKey": "a8-pm",
+      "styles": [
+        "@style-u866b24.html",
+        "@style-u458368.html",
+        "@style-ue2ddb1.html",
+        "@style-dr-css-cb3f63.html",
+        "@style-fw-checklist-css.html",
+        "@style-sp-css.html"
+      ],
+      "head": {
+        "en": {
+          "title": "Docker for Beginners: Run Apps in Containers",
+          "desc": "Beginner Docker guide for Ubuntu 24.04 VPS: install Compose v2, bind ports to 127.0.0.1 behind Caddy to avoid UFW bypass, and use non-root secrets.",
+          "ogTitle": "Docker for Beginners: Run Apps in Containers",
+          "ogDesc": "Beginner Docker guide for Ubuntu 24.04 VPS: install Compose v2, bind ports to 127.0.0.1 behind Caddy to avoid UFW bypass, and use non-root secrets.",
+          "ogAlt": "A VPS rack holds three green containers with a small robot on top.",
+          "twTitle": "Docker for Beginners: Run Apps in Containers",
+          "twDesc": "Beginner Docker guide for Ubuntu 24.04 VPS: install Compose v2, bind ports to 127.0.0.1 behind Caddy to avoid UFW bypass, and use non-root secrets.",
+          "ld": {
+            "style": "inline",
+            "bp": [
+              "headline",
+              "alternativeHeadline",
+              "description",
+              "inLanguage",
+              "author",
+              "datePublished",
+              "dateModified"
+            ],
+            "crumb": false,
+            "cfgFaq": [
+              "@type",
+              "inLanguage",
+              "mainEntity"
+            ],
+            "desc": "Beginner Docker guide for Ubuntu 24.04 VPS: install Compose v2, bind ports to 127.0.0.1 behind Caddy to avoid UFW bypass, and use non-root secrets.",
+            "faqLang": "en",
+            "authorUrl": false
+          }
+        }
+      },
       "en": {
+        "cat": "Infrastructure & Security",
         "title": "Docker for Beginners: Run Apps in Containers",
-        "cat": "Infrastructure & Security"
+        "desc": "Beginner Docker guide for Ubuntu 24.04 VPS: install Compose v2, bind ports to 127.0.0.1 behind Caddy to avoid UFW bypass, and use non-root secrets.",
+        "readMin": 8,
+        "bylineExtra": "",
+        "heroAlt": "A VPS rack holds three green containers with a small robot on top.",
+        "toc": "<li><a href=\"#en-s1\">0. Check the foundation</a></li><li><a href=\"#en-s2\">1. Install Docker</a></li><li><a href=\"#en-s3\">2. Build a non-root app</a></li><li><a href=\"#en-s4\">3. Run Compose</a></li><li><a href=\"#en-s5\">4. Connect HTTPS and backups</a></li><li><a href=\"#en-s6\">Final checklist</a></li><li><a href=\"#en-agent\">Apply it with your AI agent</a></li><li><a href=\"#en-s8\">Sources and review date</a></li><li><a href=\"#en-s9\">Frequently asked questions</a></li>",
+        "body": "docker-for-beginners-run-apps-on-vps/root.en.body.html",
+        "cta": {
+          "title": "Container locked down?",
+          "text": "Match your result against the final checklist before moving on to A9.",
+          "href": "#en-s6",
+          "btn": "Open the checklist"
+        },
+        "glos": "series-secure-vps-to-ai-agents",
+        "cardCats": {
+          "run-your-first-ai-bot-safely-on-vps": "Agents & Integrations",
+          "deploy-app-on-vps-with-systemd": "Infrastructure & Security"
+        }
       },
       "id": {
+        "cat": "Infrastruktur & Keamanan",
         "title": "Docker untuk Pemula: Jalankan Aplikasi di Container",
-        "cat": "Infrastruktur & Keamanan"
+        "desc": "Panduan Docker untuk pemula di VPS Ubuntu 24.04: pasang Docker Compose v2, kunci port 127.0.0.1 di balik Caddy agar aman dari bypass UFW, dan pakai secret.",
+        "readMin": 7,
+        "bylineExtra": "",
+        "heroAlt": "Rak VPS berisi tiga kontainer hijau dengan robot kecil di atasnya.",
+        "toc": "<li><a href=\"#id-s1\">0. Periksa fondasi</a></li><li><a href=\"#id-s2\">1. Pasang Docker</a></li><li><a href=\"#id-s3\">2. Bangun aplikasi non-root</a></li><li><a href=\"#id-s4\">3. Jalankan Compose</a></li><li><a href=\"#id-s5\">4. Hubungkan HTTPS dan backup</a></li><li><a href=\"#id-s6\">Checklist akhir</a></li><li><a href=\"#id-agent\">Terapkan lewat agent-mu</a></li><li><a href=\"#id-s8\">Sumber dan tanggal tinjauan</a></li><li><a href=\"#id-s9\">Tanya jawab</a></li>",
+        "body": "docker-for-beginners-run-apps-on-vps/root.id.body.html",
+        "cta": {
+          "title": "Container sudah aman?",
+          "text": "Cocokkan hasilmu dengan checklist akhir sebelum lanjut ke A9.",
+          "href": "#id-s6",
+          "btn": "Buka checklist"
+        },
+        "glos": "series-secure-vps-to-ai-agents",
+        "cardCats": {
+          "run-your-first-ai-bot-safely-on-vps": "Agent & Integrasi",
+          "deploy-app-on-vps-with-systemd": "Infrastruktur & Keamanan"
+        }
+      },
+      "faq": {
+        "en": [
+          {
+            "q": "Why are published Docker ports reachable from the internet even when UFW is enabled?",
+            "a": "Docker routes container traffic through the iptables nat table, diverting packets before they reach the INPUT and OUTPUT chains managed by UFW. Publishing 8080:8080 therefore exposes the container publicly. Bind published ports explicitly to 127.0.0.1:8080:8080 and route external HTTPS traffic only through your Caddy reverse proxy."
+          },
+          {
+            "q": "Is it safe to add a regular user to the docker group to avoid typing sudo?",
+            "a": "Official Docker documentation warns that the docker group grants root-level privileges because anyone who controls the Docker daemon can mount the host / filesystem inside a container. On a single VPS, run commands with sudo docker, or consider Rootless mode when you need a daemon without full root rights."
+          },
+          {
+            "q": "Why should Docker Compose use secrets: instead of environment: variables for sensitive values?",
+            "a": "Environment variables are visible to every process inside a container and often leak into debug logs or docker inspect output. Docker Compose secrets: bind-mounts each secret file read-only at /run/secrets/<name> only for services explicitly granted access, which reduces accidental key exposure across your container stack."
+          },
+          {
+            "q": "When should I use Docker instead of running an app directly with systemd like in A2?",
+            "a": "Stick with systemd from A2 when you run a single simple app on Ubuntu's built-in runtime and want minimal overhead. Choose Docker and Compose when an app needs a pinned runtime version, bundles multiple companion services across local development and your VPS, or requires strict per-project dependency isolation."
+          }
+        ],
+        "id": [
+          {
+            "q": "Mengapa port Docker yang dipublikasikan bisa diakses dari internet meski firewall UFW aktif?",
+            "a": "Docker mengatur lalu lintas container melalui tabel nat pada iptables sehingga paket dialihkan sebelum menyentuh rantai INPUT dan OUTPUT milik UFW. Akibatnya, publikasi port biasa seperti 8080:8080 membuka akses ke seluruh antarmuka jaringan. Ikat port secara eksplisit ke 127.0.0.1:8080:8080, lalu teruskan trafik publik hanya lewat reverse proxy Caddy."
+          },
+          {
+            "q": "Apakah aman menambahkan user biasa ke grup docker agar tidak perlu mengetik sudo?",
+            "a": "Dokumentasi resmi Docker memperingatkan bahwa keanggotaan grup docker memberi hak setara root karena siapa pun yang mengontrol daemon Docker bisa me-mount direktori / milik host ke dalam container. Pada VPS pribadi, jalankan perintah dengan sudo docker, atau pertimbangkan Rootless mode bila membutuhkan daemon tanpa hak root penuh."
+          },
+          {
+            "q": "Mengapa secret di Docker Compose sebaiknya memakai secrets: dan bukan variabel lingkungan environment:?",
+            "a": "Variabel lingkungan mudah terbaca oleh seluruh proses di dalam container dan sering ikut tercetak pada log error atau hasil docker inspect. Fitur secrets: pada Docker Compose memasang berkas rahasia secara baca-saja ke /run/secrets/<nama> hanya untuk layanan yang diberi izin, sehingga permukaan kebocoran kunci API jauh lebih kecil."
+          },
+          {
+            "q": "Kapan saya perlu memakai Docker dibandingkan menjalankan aplikasi langsung dengan systemd seperti di A2?",
+            "a": "Pilih systemd dari A2 bila kamu hanya menjalankan satu aplikasi sederhana dengan runtime bawaan Ubuntu agar server tetap ringan dan mudah dipantau. Gunakan Docker dan Compose saat aplikasi butuh versi runtime khusus, memiliki beberapa layanan pendamping yang harus seragam antara laptop dan VPS, atau perlu isolasi ketergantungan per proyek."
+          }
+        ]
+      }
+    },
+    "page": {
+      "langScript": "v1",
+      "pagerEdLang": true,
+      "cardSfx": true,
+      "dateModified": "2026-12-09",
+      "absHome": true,
+      "pmKey": "a8-pm",
+      "styles": [
+        "@style-u866b24.html",
+        "@style-u458368.html",
+        "@style-ue2ddb1.html",
+        "@style-dr-css-cb3f63.html",
+        "@style-fw-checklist-css.html",
+        "@style-sp-css.html",
+        "@style-fx-ideas.html"
+      ],
+      "head": {
+        "en": {
+          "title": "Docker for Beginners: Run Apps in Containers",
+          "desc": "Beginner Docker guide for Ubuntu 24.04 VPS: install Compose v2, bind ports to 127.0.0.1 behind Caddy to avoid UFW bypass, and use non-root secrets.",
+          "ogTitle": "Docker for Beginners: Run Apps in Containers",
+          "ogDesc": "Beginner Docker guide for Ubuntu 24.04 VPS: install Compose v2, bind ports to 127.0.0.1 behind Caddy to avoid UFW bypass, and use non-root secrets.",
+          "ogAlt": "A VPS rack holds three green containers with a small robot on top.",
+          "twTitle": "Docker for Beginners: Run Apps in Containers",
+          "twDesc": "Beginner Docker guide for Ubuntu 24.04 VPS: install Compose v2, bind ports to 127.0.0.1 behind Caddy to avoid UFW bypass, and use non-root secrets.",
+          "ld": {
+            "style": "inline",
+            "image": "2026-12-09-a8-hero-a-v2.png",
+            "bp": [
+              "headline",
+              "alternativeHeadline",
+              "description",
+              "inLanguage",
+              "author",
+              "datePublished",
+              "dateModified",
+              "url",
+              "mainEntityOfPage",
+              "image"
+            ],
+            "crumb": "itemPage",
+            "cfgFaq": [
+              "@type",
+              "inLanguage",
+              "mainEntity"
+            ],
+            "desc": "Beginner Docker guide for Ubuntu 24.04 VPS: install Compose v2, bind ports to 127.0.0.1 behind Caddy to avoid UFW bypass, and use non-root secrets.",
+            "faqLang": "en",
+            "authorUrl": true
+          }
+        },
+        "id": {
+          "title": "Docker untuk Pemula: Jalankan Aplikasi di Container",
+          "desc": "Panduan Docker untuk pemula di VPS Ubuntu 24.04: pasang Docker Compose v2, kunci port 127.0.0.1 di balik Caddy agar aman dari bypass UFW, dan pakai secret.",
+          "ogTitle": "Docker untuk Pemula: Jalankan Aplikasi di Container",
+          "ogDesc": "Panduan Docker untuk pemula di VPS Ubuntu 24.04: pasang Docker Compose v2, kunci port 127.0.0.1 di balik Caddy agar aman dari bypass UFW, dan pakai secret.",
+          "ogAlt": "Rak VPS berisi tiga kontainer hijau dengan robot kecil di atasnya.",
+          "twTitle": "Docker untuk Pemula: Jalankan Aplikasi di Container",
+          "twDesc": "Panduan Docker untuk pemula di VPS Ubuntu 24.04: pasang Docker Compose v2, kunci port 127.0.0.1 di balik Caddy agar aman dari bypass UFW, dan pakai secret.",
+          "ld": {
+            "style": "inline",
+            "image": "2026-12-09-a8-hero-a-v2.png",
+            "bp": [
+              "headline",
+              "alternativeHeadline",
+              "description",
+              "inLanguage",
+              "author",
+              "datePublished",
+              "dateModified",
+              "url",
+              "mainEntityOfPage",
+              "image"
+            ],
+            "crumb": "itemPage",
+            "cfgFaq": [
+              "@type",
+              "inLanguage",
+              "mainEntity"
+            ],
+            "desc": "Panduan Docker untuk pemula di VPS Ubuntu 24.04: pasang Docker Compose v2, kunci port 127.0.0.1 di balik Caddy agar aman dari bypass UFW, dan pakai secret.",
+            "faqLang": "id",
+            "authorUrl": true
+          }
+        }
+      },
+      "en": {
+        "cat": "Infrastructure & Security",
+        "title": "Docker for Beginners: Run Apps in Containers",
+        "desc": "Beginner Docker guide for Ubuntu 24.04 VPS: install Compose v2, bind ports to 127.0.0.1 behind Caddy to avoid UFW bypass, and use non-root secrets.",
+        "readMin": 8,
+        "bylineExtra": "",
+        "heroAlt": "A VPS rack holds three green containers with a small robot on top.",
+        "toc": "<li><a href=\"#en-s1\">0. Check the foundation</a></li><li><a href=\"#en-s2\">1. Install Docker</a></li><li><a href=\"#en-s3\">2. Build a non-root app</a></li><li><a href=\"#en-s4\">3. Run Compose</a></li><li><a href=\"#en-s5\">4. Connect HTTPS and backups</a></li><li><a href=\"#en-s6\">Final checklist</a></li><li><a href=\"#en-agent\">Apply it with your AI agent</a></li><li><a href=\"#en-s8\">Sources and review date</a></li><li><a href=\"#en-s9\">Frequently asked questions</a></li>",
+        "body": "docker-for-beginners-run-apps-on-vps/page.en.body.html",
+        "cta": {
+          "title": "Container locked down?",
+          "text": "Match your result against the final checklist before moving on to A9.",
+          "href": "#en-s6",
+          "btn": "Open the checklist"
+        },
+        "glos": "series-secure-vps-to-ai-agents",
+        "cardCats": {
+          "run-your-first-ai-bot-safely-on-vps": "Agents & Integrations",
+          "deploy-app-on-vps-with-systemd": "Infrastructure & Security"
+        }
+      },
+      "id": {
+        "cat": "Infrastruktur & Keamanan",
+        "title": "Docker untuk Pemula: Jalankan Aplikasi di Container",
+        "desc": "Panduan Docker untuk pemula di VPS Ubuntu 24.04: pasang Docker Compose v2, kunci port 127.0.0.1 di balik Caddy agar aman dari bypass UFW, dan pakai secret.",
+        "readMin": 7,
+        "bylineExtra": "",
+        "heroAlt": "Rak VPS berisi tiga kontainer hijau dengan robot kecil di atasnya.",
+        "toc": "<li><a href=\"#id-s1\">0. Periksa fondasi</a></li><li><a href=\"#id-s2\">1. Pasang Docker</a></li><li><a href=\"#id-s3\">2. Bangun aplikasi non-root</a></li><li><a href=\"#id-s4\">3. Jalankan Compose</a></li><li><a href=\"#id-s5\">4. Hubungkan HTTPS dan backup</a></li><li><a href=\"#id-s6\">Checklist akhir</a></li><li><a href=\"#id-agent\">Terapkan lewat agent-mu</a></li><li><a href=\"#id-s8\">Sumber dan tanggal tinjauan</a></li><li><a href=\"#id-s9\">Tanya jawab</a></li>",
+        "body": "docker-for-beginners-run-apps-on-vps/page.id.body.html",
+        "cta": {
+          "title": "Container sudah aman?",
+          "text": "Cocokkan hasilmu dengan checklist akhir sebelum lanjut ke A9.",
+          "href": "#id-s6",
+          "btn": "Buka checklist"
+        },
+        "glos": "series-secure-vps-to-ai-agents",
+        "cardCats": {
+          "run-your-first-ai-bot-safely-on-vps": "Agent & Integrasi",
+          "deploy-app-on-vps-with-systemd": "Infrastruktur & Keamanan"
+        }
+      },
+      "faq": {
+        "en": [
+          {
+            "q": "Why are published Docker ports reachable from the internet even when UFW is enabled?",
+            "a": "Docker routes container traffic through the iptables nat table, diverting packets before they reach the INPUT and OUTPUT chains managed by UFW. Publishing 8080:8080 therefore exposes the container publicly. Bind published ports explicitly to 127.0.0.1:8080:8080 and route external HTTPS traffic only through your Caddy reverse proxy."
+          },
+          {
+            "q": "Is it safe to add a regular user to the docker group to avoid typing sudo?",
+            "a": "Official Docker documentation warns that the docker group grants root-level privileges because anyone who controls the Docker daemon can mount the host / filesystem inside a container. On a single VPS, run commands with sudo docker, or consider Rootless mode when you need a daemon without full root rights."
+          },
+          {
+            "q": "Why should Docker Compose use secrets: instead of environment: variables for sensitive values?",
+            "a": "Environment variables are visible to every process inside a container and often leak into debug logs or docker inspect output. Docker Compose secrets: bind-mounts each secret file read-only at /run/secrets/<name> only for services explicitly granted access, which reduces accidental key exposure across your container stack."
+          },
+          {
+            "q": "When should I use Docker instead of running an app directly with systemd like in A2?",
+            "a": "Stick with systemd from A2 when you run a single simple app on Ubuntu's built-in runtime and want minimal overhead. Choose Docker and Compose when an app needs a pinned runtime version, bundles multiple companion services across local development and your VPS, or requires strict per-project dependency isolation."
+          }
+        ],
+        "id": [
+          {
+            "q": "Mengapa port Docker yang dipublikasikan bisa diakses dari internet meski firewall UFW aktif?",
+            "a": "Docker mengatur lalu lintas container melalui tabel nat pada iptables sehingga paket dialihkan sebelum menyentuh rantai INPUT dan OUTPUT milik UFW. Akibatnya, publikasi port biasa seperti 8080:8080 membuka akses ke seluruh antarmuka jaringan. Ikat port secara eksplisit ke 127.0.0.1:8080:8080, lalu teruskan trafik publik hanya lewat reverse proxy Caddy."
+          },
+          {
+            "q": "Apakah aman menambahkan user biasa ke grup docker agar tidak perlu mengetik sudo?",
+            "a": "Dokumentasi resmi Docker memperingatkan bahwa keanggotaan grup docker memberi hak setara root karena siapa pun yang mengontrol daemon Docker bisa me-mount direktori / milik host ke dalam container. Pada VPS pribadi, jalankan perintah dengan sudo docker, atau pertimbangkan Rootless mode bila membutuhkan daemon tanpa hak root penuh."
+          },
+          {
+            "q": "Mengapa secret di Docker Compose sebaiknya memakai secrets: dan bukan variabel lingkungan environment:?",
+            "a": "Variabel lingkungan mudah terbaca oleh seluruh proses di dalam container dan sering ikut tercetak pada log error atau hasil docker inspect. Fitur secrets: pada Docker Compose memasang berkas rahasia secara baca-saja ke /run/secrets/<nama> hanya untuk layanan yang diberi izin, sehingga permukaan kebocoran kunci API jauh lebih kecil."
+          },
+          {
+            "q": "Kapan saya perlu memakai Docker dibandingkan menjalankan aplikasi langsung dengan systemd seperti di A2?",
+            "a": "Pilih systemd dari A2 bila kamu hanya menjalankan satu aplikasi sederhana dengan runtime bawaan Ubuntu agar server tetap ringan dan mudah dipantau. Gunakan Docker dan Compose saat aplikasi butuh versi runtime khusus, memiliki beberapa layanan pendamping yang harus seragam antara laptop dan VPS, atau perlu isolasi ketergantungan per proyek."
+          }
+        ]
       }
     }
   }

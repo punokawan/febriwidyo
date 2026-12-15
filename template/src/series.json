@@ -1,10 +1,109 @@
-{
-  "letter": "A",
-  "slug": "series-secure-vps-to-ai-agents",
-  "title": { "en": "A Secure VPS, from Apps to AI Agents", "id": "VPS Aman, dari Aplikasi ke Agent AI" },
-  "articles": [
-    "secure-your-first-vps", "deploy-app-on-vps-with-systemd", "store-secrets-and-api-keys-safely-vps",
-    "connect-domain-and-https-on-vps", "backup-vps-app-and-test-restore", "monitor-vps-apps-and-security-updates",
-    "run-your-first-ai-bot-safely-on-vps", "docker-for-beginners-run-apps-on-vps", "limit-ai-agent-permissions-and-check-security"
-  ]
-}
+[
+  {
+    "letter": "A",
+    "slug": "series-secure-vps-to-ai-agents",
+    "title": {
+      "en": "A Secure VPS, from Apps to AI Agents",
+      "id": "VPS Aman, dari Aplikasi ke Agent AI"
+    },
+    "articles": [
+      "secure-your-first-vps",
+      "deploy-app-on-vps-with-systemd",
+      "store-secrets-and-api-keys-safely-vps",
+      "connect-domain-and-https-on-vps",
+      "backup-vps-app-and-test-restore",
+      "monitor-vps-apps-and-security-updates",
+      "run-your-first-ai-bot-safely-on-vps",
+      "docker-for-beginners-run-apps-on-vps",
+      "limit-ai-agent-permissions-and-check-security"
+    ],
+    "codes": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7",
+      "A8",
+      "A9"
+    ],
+    "glossary": {
+      "en": {
+        "cat": "Series A reference",
+        "title": "Glossary of Series A",
+        "desc": "Plain-language meanings of the VPS, SSH, systemd, and AI agent terms used in this series.",
+        "cta": "Open the glossary →"
+      },
+      "id": {
+        "cat": "Referensi Serial A",
+        "title": "Glosarium Serial A",
+        "desc": "Arti istilah VPS, SSH, systemd, dan agent AI yang dipakai di serial ini, dalam bahasa sederhana.",
+        "cta": "Buka glosarium →"
+      }
+    }
+  },
+  {
+    "letter": "B",
+    "slug": "series-system-design-for-ai-builders",
+    "title": {
+      "en": "System Design for AI Builders",
+      "id": "System Design untuk AI Builder"
+    },
+    "articles": [
+      "system-design-basics-for-ai-builders",
+      "api-design-data-contracts-idempotency-ai-agents",
+      "choosing-data-storage-sqlite-postgres-agent-memory",
+      "caching-and-rate-limiting-for-ai-apps",
+      "task-queues-async-workers-ai-agent-workflows",
+      "resilient-system-design-timeouts-retries-ai-fallbacks",
+      "system-observability-and-ai-agent-evaluation",
+      "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ],
+    "codes": [
+      "SD1",
+      "SD2",
+      "SD3",
+      "SD4",
+      "SD5",
+      "SD6",
+      "SD7",
+      "SD8"
+    ]
+  },
+  {
+    "letter": "F",
+    "slug": "series-hacks-tips-and-tricks",
+    "title": {
+      "en": "Hacks, Tips and Tricks",
+      "id": "Hacks, Tips and Tricks"
+    },
+    "total": 14,
+    "articles": [
+      "secure-new-vps-10-minutes-ssh-firewall-updates",
+      "safe-api-key-habits-store-limit-rotate-leaked"
+    ],
+    "codes": [
+      "F12",
+      "F10"
+    ],
+    "rootCodes": [
+      "T12",
+      "T10"
+    ]
+  },
+  {
+    "letter": "M",
+    "slug": "series-monthly-tech-ai-recap",
+    "title": {
+      "en": "Monthly Tech &amp; AI Recap",
+      "id": "Rekap Bulanan Tech &amp; AI"
+    },
+    "articles": [
+      "ai-recap-2026"
+    ],
+    "codes": [
+      "M0"
+    ]
+  }
+]

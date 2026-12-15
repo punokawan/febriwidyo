@@ -6,26 +6,24 @@
 <meta name="color-scheme" content="light" />
 <title>System Design Basics for AI Beginners and Builders</title>
 <meta name="description" content="Learn system design basics for AI apps and agents: map core components, simulate single-VPS capacity, track p95 latency, and set practical starter SLO targets." />
-<link rel="icon" href="../../favicon-green.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="../blog-v3.css" />
-<style>.pm-toggle{display:inline-flex;padding:3px;gap:2px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);margin:6px 0 14px}.pm-toggle[hidden]{display:none}.pm-btn{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:9px 14px;min-height:36px;line-height:1;cursor:pointer}.pm-btn[aria-pressed="true"]{background:var(--dark);color:var(--surface)}.pm-btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}[data-pm-panel][hidden]{display:none}</style>
-<style>.prose .tbl-wrap{overflow-x:auto;margin:14px 0 24px}.prose .tbl-wrap table{margin:0;min-width:520px}.prose table.tbl td:last-child,.prose table.tbl th:last-child{text-align:left;width:auto}</style>
 <link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/" />
 <link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/en/" />
 <link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/id/" />
 <link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/" />
-<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/" />
-<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/2026-12-09-sd1-hero-a-v2.png" />
-<meta name="twitter:image" content="https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/2026-12-09-sd1-hero-a-v2.png" />
+<link rel="icon" href="../../favicon-green.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../blog-v3.css" />
 <meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/" />
 <meta property="og:title" content="System Design Basics for AI Beginners and Builders" />
 <meta property="og:description" content="Learn system design basics for AI apps and agents: map core components, simulate single-VPS capacity, track p95 latency, and set practical starter SLO targets." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/2026-12-09-sd1-hero-a-v2.png" />
 <meta property="og:image:alt" content="A robot with a laptop faces a green gateway, a server rack with a dial gauge, data storage, and an AI chip." />
 <meta property="og:locale" content="en_US" />
 <meta property="og:locale:alternate" content="id_ID" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="System Design Basics for AI Beginners and Builders" />
 <meta name="twitter:description" content="Learn system design basics for AI apps and agents: map core components, simulate single-VPS capacity, track p95 latency, and set practical starter SLO targets." />
+<meta name="twitter:image" content="https://punokawan.github.io/febriwidyo/blog/system-design-basics-for-ai-builders/2026-12-09-sd1-hero-a-v2.png" />
 <script id="structured-data" type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -82,6 +80,8 @@
     }
   ]
 }</script>
+<style>.pm-toggle{display:inline-flex;padding:3px;gap:2px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);margin:6px 0 14px}.pm-toggle[hidden]{display:none}.pm-btn{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--muted);background:transparent;border:0;border-radius:9px;padding:9px 14px;min-height:36px;line-height:1;cursor:pointer}.pm-btn[aria-pressed="true"]{background:var(--dark);color:var(--surface)}.pm-btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}[data-pm-panel][hidden]{display:none}</style>
+<style>.prose .tbl-wrap{overflow-x:auto;margin:14px 0 24px}.prose .tbl-wrap table{margin:0;min-width:520px}.prose table.tbl td:last-child,.prose table.tbl th:last-child{text-align:left;width:auto}</style>
 <style>.pv-banner{position:relative;z-index:60;background:var(--dark,#0b1410);color:var(--lime,#b5f86b);font:600 12px/1.4 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:8px 12px}</style>
 <style id="dr-css">/* Label draf (pratinjau) */
 .badge-draft{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:#fde7b0;color:#6b4200;border:1px solid #e0a526;padding:2px 8px;border-radius:6px;white-space:nowrap}

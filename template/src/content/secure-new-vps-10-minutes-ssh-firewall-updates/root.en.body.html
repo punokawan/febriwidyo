@@ -1,0 +1,58 @@
+    <div class="quick"><h2>Quick summary</h2><ol><li><span>Use an Ed25519 SSH key and a non-root sudo account.</span></li><li><span>Allow the SSH port before enabling UFW.</span></li><li><span>Check automatic security updates rather than assuming the VPS image configured them.</span></li></ol></div>
+<p>This checklist targets a new Ubuntu 24.04 LTS VPS with SSH on port 22. Ten minutes is a working estimate, not a package upgrade time guarantee.</p>
+<h2 id="en-s1">Before you start: keep one session open</h2>
+<p>Have the VPS IP, initial access, and provider recovery console ready. Keep your original session open until fresh logins succeed after all changes. Replace VPS_IP with your server IP. Never share the private key. If id_ed25519 already exists on your laptop, reuse it or choose a new filename instead of overwriting it.</p>
+<figure class="inline-fig"><img src="./t12-2.webp" width="1664" height="936" loading="lazy" decoding="async" alt="Four-step diagram showing how to test SSH key login in a second terminal while keeping the first session open." /></figure>
+<h2 id="en-s2">5 practical steps to secure a new VPS</h2>
+<h3>1. Generate a key on your laptop</h3>
+<p><strong>Location and account: local laptop, your personal terminal account.</strong> Generate the key locally so the private key stays on your device. Enter a passphrase when prompted to protect it.</p>
+<pre><code>ssh-keygen -t ed25519 -C "vps-builder"</code></pre>
+<h3>2. Prepare a sudo account and copy the public key</h3>
+<p><strong>Location and account: Ubuntu 24.04 VPS, the provider's initial root session.</strong> Run this only if deploy does not exist, so routine administration can use a separate account.</p>
+<pre><code>adduser deploy
+usermod -aG sudo deploy</code></pre>
+<p><strong>Location and account: local laptop, your personal account.</strong> Copy only the public key, then prove deploy can log in using it and run sudo; sudo may request the deploy account password.</p>
+<pre><code>ssh-copy-id -i ~/.ssh/id_ed25519.pub deploy@VPS_IP
+ssh -t -o PreferredAuthentications=publickey -o PasswordAuthentication=no deploy@VPS_IP "sudo whoami"</code></pre>
+<p>Stop if key login fails or sudo does not print root. The -t option provides a terminal for sudo's password prompt.</p>
+<p>If your provider has already disabled password login, install the deploy public key through the provider web console or an initial account that still has access; ssh-copy-id cannot connect using a password that has been disabled.</p>
+<h3>3. Disable password and root SSH login</h3>
+<p><a href="https://documentation.ubuntu.com/server/how-to/security/openssh-server/" rel="noopener">Ubuntu OpenSSH</a> and <a href="https://man.openbsd.org/sshd_config" rel="noopener">sshd_config</a> (checked Dec 10, 2026), describe how the first value read takes precedence. Inspect earlier configuration files, including 00-*.conf; naming a file 01-hardening.conf cannot override an earlier directive or every special Match rule.</p>
+<p><strong>Location and account: Ubuntu 24.04 VPS, deploy with sudo.</strong> A separate file keeps custom rules easy to find. The &amp;&amp; chain prevents a restart if syntax validation fails.</p>
+<pre><code>sudo tee /etc/ssh/sshd_config.d/01-hardening.conf &gt; /dev/null &lt;&lt;'EOF'
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+EOF
+sudo sshd -t &amp;&amp; sudo systemctl restart ssh.service</code></pre>
+<h3>4. Enable UFW after allowing SSH</h3>
+<p><strong>Location and account: Ubuntu 24.04 VPS, deploy with sudo.</strong> Allowing SSH first prevents the firewall from blocking new sessions. If SSH uses another port, change the rule before enable and adjust login commands.</p>
+<pre><code>sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow 22/tcp
+sudo ufw enable
+sudo ufw status verbose</code></pre>
+<p>These rules target a new server without public applications. Open application ports deliberately when needed. The provider's own firewall must also allow SSH.</p>
+<h3>5. Update packages and check automatic updates</h3>
+<p><strong>Location and account: Ubuntu 24.04 VPS, deploy with sudo.</strong> Updating installs current packages; reading the configuration checks whether automatic updates are configured.</p>
+<pre><code>sudo apt update &amp;&amp; sudo apt upgrade -y
+cat /etc/apt/apt.conf.d/20auto-upgrades</code></pre>
+<p>According to <a href="https://ubuntu.com/server/docs/how-to/software/automatic-updates" rel="noopener">Ubuntu Automatic updates</a> (checked Dec 10, 2026), Update-Package-Lists and Unattended-Upgrade should both be "1". If the file is missing or values differ, finish configuring unattended-upgrades before marking this step complete. Logs live in /var/log/unattended-upgrades.</p>
+<figure class="inline-fig"><img src="./t12-3.webp" width="1664" height="936" loading="lazy" decoding="async" alt="UFW firewall diagram blocking unknown incoming ports while allowing only TCP port 22 for SSH." /></figure>
+<h2 id="en-s3">How to verify your setup</h2>
+<p><strong>Location and account: local laptop, a second terminal under your personal account.</strong> Test fresh connections so an existing session cannot hide a configuration failure.</p>
+<pre><code>ssh -t -o PreferredAuthentications=publickey -o PasswordAuthentication=no deploy@VPS_IP "sudo whoami"
+ssh -o PubkeyAuthentication=no -o PreferredAuthentications=password deploy@VPS_IP</code></pre>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Step</th><th>Pass condition</th></tr></thead><tbody><tr><td>Key</td><td>deploy login succeeds and sudo whoami prints root</td></tr><tr><td>Password</td><td>The second login is denied, usually Permission denied (publickey)</td></tr><tr><td>Firewall</td><td>UFW active, incoming denied, 22/tcp allowed</td></tr><tr><td>Updates</td><td>Both periodic settings show "1"</td></tr><tr><td>Recovery</td><td>Provider console remains available</td></tr></tbody></table></div>
+<p>If password login still works, inspect snippet order and Match rules; keep the original session open.</p>
+<h2 id="en-s4">Sources and attribution</h2>
+<p>Official documentation (checked Dec 10, 2026).</p>
+<ul><li><a href="https://documentation.ubuntu.com/server/how-to/security/openssh-server/" rel="noopener">documentation.ubuntu.com: openssh-server</a></li><li><a href="https://man.openbsd.org/sshd_config" rel="noopener">man.openbsd.org: sshd_config</a></li><li><a href="https://documentation.ubuntu.com/server/how-to/security/firewalls/" rel="noopener">documentation.ubuntu.com: firewalls</a></li><li><a href="https://ubuntu.com/server/docs/how-to/software/automatic-updates" rel="noopener">ubuntu.com: automatic-updates</a></li></ul>
+<h2 id="en-faq">Frequently asked questions</h2>
+<div class="faq-list"><details class="faq-item"><summary>Why should you place SSH hardening rules in <code>/etc/ssh/sshd_config.d/</code> instead of editing the main file?</summary><p>Ubuntu includes <code>/etc/ssh/sshd_config.d/*.conf</code> at the very top of <code>/etc/ssh/sshd_config</code>. Because OpenSSH applies the first matching directive it reads, a drop-in file like <code>01-hardening.conf</code> precedes <code>50-cloud-init.conf</code>, but cannot override directives read earlier. Keeping custom directives separate also makes local changes easier to maintain.</p></details>
+<details class="faq-item"><summary>How do you avoid locking yourself out when disabling SSH password authentication?</summary><p>Keep your first working SSH session open throughout the entire change. After copying your Ed25519 public key and validating syntax with <code>sudo sshd -t</code>, open a second terminal to confirm key-based login and <code>sudo</code> access actually succeed. Always verify that your VPS provider web console works before closing the original session.</p></details>
+<details class="faq-item"><summary>Why must you run <code>sudo ufw allow 22/tcp</code> before running <code>sudo ufw enable</code>?</summary><p>Enabling UFW with a default deny policy blocks every incoming port that does not have an explicit allow rule. If you enable the firewall before permitting port 22, new SSH connections will be dropped immediately. Running <code>sudo ufw allow 22/tcp</code> first keeps remote administration open as soon as the firewall activates.</p></details>
+<details class="faq-item"><summary>Does Ubuntu Server enable automatic security updates out of the box?</summary><p>According to official Ubuntu Server documentation checked on Dec 10, 2026, <code>unattended-upgrades</code> enables automatic installation of security updates right after installation and runs once daily. Verify <code>/etc/apt/apt.conf.d/20auto-upgrades</code> shows <code>"1"</code> for both <code>Update-Package-Lists</code> and <code>Unattended-Upgrade</code>, and inspect <code>/var/log/unattended-upgrades</code> whenever you want to review applied security patches.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Continue to T10</h2><p>When you are done, continue to T10: Safe API Key Habits: Store, Limit, Rotate If Leaked.</p></div><a class="btn btn-lime" href="#en-s1">Back to the first step</a></div>

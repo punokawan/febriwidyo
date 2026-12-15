@@ -35,6 +35,24 @@
           "ld": {
             "style": "inline",
             "image": "2026-12-08-a2-hero-a-v1.png",
+            "bp": [
+              "headline",
+              "alternativeHeadline",
+              "description",
+              "inLanguage",
+              "author",
+              "datePublished",
+              "dateModified",
+              "mainEntityOfPage",
+              "url",
+              "image"
+            ],
+            "crumb": "noitem",
+            "cfgFaq": [
+              "@type",
+              "inLanguage",
+              "mainEntity"
+            ],
             "desc": "Deploy your first web app on an Ubuntu 24.04 VPS with systemd: non-sudo service user, safe hardening, journalctl logs, version updates, and simple rollback.",
             "faqLang": "en",
             "authorUrl": false
@@ -56,20 +74,11 @@
           "href": "#en-s8",
           "btn": "Open the checklist"
         },
-        "_cards": [
-          [
-            "connect-domain-and-https-on-vps",
-            "Security & Infrastructure"
-          ],
-          [
-            "backup-vps-app-and-test-restore",
-            "Security & Infrastructure"
-          ],
-          [
-            "run-your-first-ai-bot-safely-on-vps",
-            "Agents & Integrations"
-          ]
-        ]
+        "cardCats": {
+          "connect-domain-and-https-on-vps": "Security & Infrastructure",
+          "backup-vps-app-and-test-restore": "Security & Infrastructure",
+          "run-your-first-ai-bot-safely-on-vps": "Agents & Integrations"
+        }
       },
       "id": {
         "cat": "Keamanan & Infrastruktur",
@@ -86,20 +95,11 @@
           "href": "#id-s8",
           "btn": "Buka checklist"
         },
-        "_cards": [
-          [
-            "connect-domain-and-https-on-vps",
-            "Keamanan & Infrastruktur"
-          ],
-          [
-            "backup-vps-app-and-test-restore",
-            "Keamanan & Infrastruktur"
-          ],
-          [
-            "run-your-first-ai-bot-safely-on-vps",
-            "Agent & Integrasi"
-          ]
-        ]
+        "cardCats": {
+          "connect-domain-and-https-on-vps": "Keamanan & Infrastruktur",
+          "backup-vps-app-and-test-restore": "Keamanan & Infrastruktur",
+          "run-your-first-ai-bot-safely-on-vps": "Agent & Integrasi"
+        }
       },
       "faq": {
         "en": [
@@ -167,6 +167,24 @@
           "ld": {
             "style": "inline",
             "image": "2026-12-08-a2-hero-a-v1.png",
+            "bp": [
+              "headline",
+              "alternativeHeadline",
+              "description",
+              "inLanguage",
+              "author",
+              "datePublished",
+              "dateModified",
+              "mainEntityOfPage",
+              "url",
+              "image"
+            ],
+            "crumb": "noitem",
+            "cfgFaq": [
+              "@type",
+              "inLanguage",
+              "mainEntity"
+            ],
             "desc": "Deploy your first web app on an Ubuntu 24.04 VPS with systemd: non-sudo service user, safe hardening, journalctl logs, version updates, and simple rollback.",
             "faqLang": "en",
             "authorUrl": true
@@ -183,6 +201,24 @@
           "ld": {
             "style": "inline",
             "image": "2026-12-08-a2-hero-a-v1.png",
+            "bp": [
+              "headline",
+              "alternativeHeadline",
+              "description",
+              "inLanguage",
+              "author",
+              "datePublished",
+              "dateModified",
+              "mainEntityOfPage",
+              "url",
+              "image"
+            ],
+            "crumb": "noitem",
+            "cfgFaq": [
+              "@type",
+              "inLanguage",
+              "mainEntity"
+            ],
             "desc": "Panduan deploy aplikasi web pertamamu di VPS Ubuntu 24.04 memakai systemd: akun non-sudo, hardening dasar, log journalctl, update versi, dan rollback sederhana.",
             "faqLang": "id",
             "authorUrl": true
@@ -204,20 +240,11 @@
           "href": "#en-s8",
           "btn": "Open the checklist"
         },
-        "_cards": [
-          [
-            "connect-domain-and-https-on-vps",
-            "Security & Infrastructure"
-          ],
-          [
-            "backup-vps-app-and-test-restore",
-            "Security & Infrastructure"
-          ],
-          [
-            "run-your-first-ai-bot-safely-on-vps",
-            "Agents & Integrations"
-          ]
-        ]
+        "cardCats": {
+          "connect-domain-and-https-on-vps": "Security & Infrastructure",
+          "backup-vps-app-and-test-restore": "Security & Infrastructure",
+          "run-your-first-ai-bot-safely-on-vps": "Agents & Integrations"
+        }
       },
       "id": {
         "cat": "Keamanan & Infrastruktur",
@@ -234,20 +261,11 @@
           "href": "#id-s8",
           "btn": "Buka checklist"
         },
-        "_cards": [
-          [
-            "connect-domain-and-https-on-vps",
-            "Keamanan & Infrastruktur"
-          ],
-          [
-            "backup-vps-app-and-test-restore",
-            "Keamanan & Infrastruktur"
-          ],
-          [
-            "run-your-first-ai-bot-safely-on-vps",
-            "Agent & Integrasi"
-          ]
-        ]
+        "cardCats": {
+          "connect-domain-and-https-on-vps": "Keamanan & Infrastruktur",
+          "backup-vps-app-and-test-restore": "Keamanan & Infrastruktur",
+          "run-your-first-ai-bot-safely-on-vps": "Agent & Integrasi"
+        }
       },
       "faq": {
         "en": [

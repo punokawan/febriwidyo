@@ -35,6 +35,26 @@
           "ld": {
             "style": "graph",
             "image": "2026-12-07-vps-hero-a-v1.png",
+            "bp": [
+              "mainEntityOfPage",
+              "headline",
+              "description",
+              "inLanguage",
+              "author",
+              "publisher",
+              "datePublished",
+              "dateModified",
+              "alternativeHeadline",
+              "url",
+              "image"
+            ],
+            "crumb": "item",
+            "cfgFaq": [
+              "@type",
+              "mainEntity",
+              "inLanguage",
+              "url"
+            ],
             "desc": "Secure your first VPS before production: SSH keys, firewall, automatic updates, protected secrets, and tested backups for apps, APIs, bots, and AI agents.",
             "faqLang": "en",
             "personUrl": true,
@@ -57,20 +77,11 @@
           "href": "#en-s13",
           "btn": "Open the checklist"
         },
-        "_cards": [
-          [
-            "store-secrets-and-api-keys-safely-vps",
-            "Security & Infrastructure"
-          ],
-          [
-            "monitor-vps-apps-and-security-updates",
-            "Security & Infrastructure"
-          ],
-          [
-            "run-your-first-ai-bot-safely-on-vps",
-            "Agents & Integrations"
-          ]
-        ]
+        "cardCats": {
+          "store-secrets-and-api-keys-safely-vps": "Security & Infrastructure",
+          "monitor-vps-apps-and-security-updates": "Security & Infrastructure",
+          "run-your-first-ai-bot-safely-on-vps": "Agents & Integrations"
+        }
       },
       "id": {
         "cat": "Keamanan & Infrastruktur",
@@ -87,20 +98,11 @@
           "href": "#id-s13",
           "btn": "Buka checklist"
         },
-        "_cards": [
-          [
-            "store-secrets-and-api-keys-safely-vps",
-            "Keamanan & Infrastruktur"
-          ],
-          [
-            "monitor-vps-apps-and-security-updates",
-            "Keamanan & Infrastruktur"
-          ],
-          [
-            "run-your-first-ai-bot-safely-on-vps",
-            "Agent & Integrasi"
-          ]
-        ]
+        "cardCats": {
+          "store-secrets-and-api-keys-safely-vps": "Keamanan & Infrastruktur",
+          "monitor-vps-apps-and-security-updates": "Keamanan & Infrastruktur",
+          "run-your-first-ai-bot-safely-on-vps": "Agent & Integrasi"
+        }
       },
       "faq": {
         "en": [
@@ -151,6 +153,7 @@
     },
     "page": {
       "langScript": "v1",
+      "fromLocGap": true,
       "dateModified": "2026-12-09",
       "pmKey": "a1-pm",
       "styles": [
@@ -173,6 +176,26 @@
           "ld": {
             "style": "graph",
             "image": "2026-12-07-vps-hero-a-v1.png",
+            "bp": [
+              "mainEntityOfPage",
+              "headline",
+              "description",
+              "inLanguage",
+              "author",
+              "publisher",
+              "datePublished",
+              "dateModified",
+              "alternativeHeadline",
+              "url",
+              "image"
+            ],
+            "crumb": "item",
+            "cfgFaq": [
+              "@type",
+              "mainEntity",
+              "inLanguage",
+              "url"
+            ],
             "desc": "Secure your first VPS before production: SSH keys, firewall, automatic updates, protected secrets, and tested backups for apps, APIs, bots, and AI agents.",
             "faqLang": "en",
             "personUrl": true,
@@ -190,6 +213,26 @@
           "ld": {
             "style": "graph",
             "image": "2026-12-07-vps-hero-a-v1.png",
+            "bp": [
+              "mainEntityOfPage",
+              "headline",
+              "description",
+              "inLanguage",
+              "author",
+              "publisher",
+              "datePublished",
+              "dateModified",
+              "alternativeHeadline",
+              "url",
+              "image"
+            ],
+            "crumb": "item",
+            "cfgFaq": [
+              "@type",
+              "mainEntity",
+              "inLanguage",
+              "url"
+            ],
             "desc": "Amankan VPS pertama sebelum dipakai untuk produksi: SSH key, firewall, pembaruan otomatis, perlindungan secret, dan backup teruji untuk aplikasi, API, atau web.",
             "faqLang": "en",
             "personUrl": true,
@@ -212,20 +255,11 @@
           "href": "#en-s13",
           "btn": "Open the checklist"
         },
-        "_cards": [
-          [
-            "store-secrets-and-api-keys-safely-vps",
-            "Security & Infrastructure"
-          ],
-          [
-            "monitor-vps-apps-and-security-updates",
-            "Security & Infrastructure"
-          ],
-          [
-            "run-your-first-ai-bot-safely-on-vps",
-            "Agents & Integrations"
-          ]
-        ]
+        "cardCats": {
+          "store-secrets-and-api-keys-safely-vps": "Security & Infrastructure",
+          "monitor-vps-apps-and-security-updates": "Security & Infrastructure",
+          "run-your-first-ai-bot-safely-on-vps": "Agents & Integrations"
+        }
       },
       "id": {
         "cat": "Keamanan & Infrastruktur",
@@ -242,20 +276,11 @@
           "href": "#id-s13",
           "btn": "Buka checklist"
         },
-        "_cards": [
-          [
-            "store-secrets-and-api-keys-safely-vps",
-            "Keamanan & Infrastruktur"
-          ],
-          [
-            "monitor-vps-apps-and-security-updates",
-            "Keamanan & Infrastruktur"
-          ],
-          [
-            "run-your-first-ai-bot-safely-on-vps",
-            "Agent & Integrasi"
-          ]
-        ]
+        "cardCats": {
+          "store-secrets-and-api-keys-safely-vps": "Keamanan & Infrastruktur",
+          "monitor-vps-apps-and-security-updates": "Keamanan & Infrastruktur",
+          "run-your-first-ai-bot-safely-on-vps": "Agent & Integrasi"
+        }
       },
       "faq": {
         "en": [

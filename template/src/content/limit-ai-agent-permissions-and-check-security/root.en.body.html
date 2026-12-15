@@ -1,0 +1,370 @@
+    <div class="quick"><h2>Quick summary</h2><ol><li><span>Extend the A7 bot without opening a new inbound port.</span></li><li><span>Separate read tools, approval-gated tools, and forbidden tools.</span></li><li><span>Enforce permissions in host code, beyond the system prompt.</span></li><li><span>Bind approval to the owner chat, arguments, and a <code>120</code>-second lifetime.</span></li><li><span>Add systemd sandboxing and review MCP access.</span></li><li><span>Review permissions, tool decisions, backups, and spending limits regularly.</span></li></ol></div>
+    <p>A question-answering bot becomes an agent when its application gives it tools to act. Start with a small scope: reading notes and creating notes after owner approval. Unrestricted shell access, file deletion, and arbitrary URLs are unnecessary here. A9 builds on A7; Docker in A8 is optional.</p>
+<h2 id="en-s1">0. Check the A7 bot foundation</h2>
+<h3>0.1 Check the service, permissions, and DNS</h3>
+<p>Record the DNS resolver before adding network filters.</p>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
+<pre><code># Verify A7 service health, file permissions, and current sandboxing score
+systemctl is-active ai-bot.service
+sudo stat -c '%a %U:%G %n' /etc/ai-bot /etc/ai-bot/telegram_bot_token /etc/ai-bot/llm_api_key /etc/ai-bot/bot.env /opt/ai-bot /opt/ai-bot/bot.py
+systemd-analyze security ai-bot.service | tail -n 10
+
+# Inspect the active DNS nameserver before configuring systemd IPAddressDeny rules
+grep -E '^nameserver' /etc/resolv.conf</code></pre>
+<p><strong>Success check:</strong> Expect an active <code>ai-bot.service</code>, <code>/etc/ai-bot</code> at <code>700</code>, token files at <code>600</code>, and a recorded nameserver address.</p>
+<h2 id="en-s2">1. Define the tool policy</h2>
+<h3>1.1 Separate reads, approvals, and denials</h3>
+<p>The policy gives the host permission lists it can check independently of model decisions.</p>
+<p class="where"><strong>VPS configuration or code /etc/ai-bot/policy.json, not a shell command</strong></p>
+<pre><code>{
+  "read_only_tools": [
+    "list_notes",
+    "read_note"
+  ],
+  "approval_required_tools": [
+    "create_note"
+  ],
+  "denied_tools": [
+    "run_shell",
+    "delete_file",
+    "http_fetch_any",
+    "read_secret"
+  ],
+  "notes_dir": "/var/lib/ai-bot/notes",
+  "max_tool_turns": 3,
+  "max_error_retries": 1,
+  "approval_ttl_seconds": 120,
+  "max_note_bytes": 2000
+}</code></pre>
+<p><strong>Success check:</strong> Only <code>list_notes</code> and <code>read_note</code> may run automatically; <code>create_note</code> waits for approval.</p>
+<h3>1.2 Lock and validate the policy</h3>
+<p>Validate JSON structure without reading token files.</p>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
+<pre><code># Lock policy file ownership to root (read-only for the DynamicUser agent process)
+sudo chown root:root /etc/ai-bot/policy.json
+sudo chmod 644 /etc/ai-bot/policy.json
+
+# Validate JSON syntax without exposing any secret files
+sudo python3 -m json.tool /etc/ai-bot/policy.json &gt; /dev/null
+sudo stat -c '%a %U:%G %n' /etc/ai-bot/policy.json</code></pre>
+<p><strong>Success check:</strong> JSON is valid and the policy is <code>644 root:root</code>; its parent directory stays <code>700</code>. Step 3 uses <code>LoadCredential=</code> so the bot can read a delivered copy.</p>
+<p>Least privilege and approval for high-impact actions follow <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" rel="noopener">OWASP Excessive Agency</a>, reviewed 9 Dec 2026. Do not make the secret directory readable by all users to work around permission errors.</p>
+<h2 id="en-s3">2. Prepare a host-side approval gate</h2>
+<h3>2.1 Save the policy module</h3>
+<p>This module separates permission decisions from model text and issues single-use approval codes.</p>
+<p class="where"><strong>VPS configuration or code /opt/ai-bot/agent_guard.py, not a shell command</strong></p>
+<pre><code>#!/usr/bin/env python3
+"""Policy, human-approval gate, and untrusted tool_result wrapper for A9."""
+
+from dataclasses import dataclass
+import json
+import logging
+import os
+from pathlib import Path
+import secrets
+import time
+from typing import Any
+
+LOG = logging.getLogger("ai-bot.guard")
+
+
+@dataclass
+class PendingApproval:
+    token: str
+    chat_id: int
+    tool_name: str
+    tool_input: dict[str, Any]
+    expires_at: float
+
+
+class AgentGuard:
+    def __init__(self, policy_path: Path) -&gt; None:
+        self.policy = json.loads(policy_path.read_text(encoding="utf-8"))
+        self.read_only = set(self.policy.get("read_only_tools", []))
+        self.need_approval = set(self.policy.get("approval_required_tools", []))
+        self.denied = set(self.policy.get("denied_tools", []))
+        self.notes_root = Path(self.policy["notes_dir"]).resolve()
+        self.ttl = int(self.policy.get("approval_ttl_seconds", 120))
+        self.max_note_bytes = int(self.policy.get("max_note_bytes", 2000))
+        self.pending: dict[str, PendingApproval] = {}
+
+    @classmethod
+    def from_credentials_dir(cls) -&gt; "AgentGuard":
+        cred_dir = os.environ.get("CREDENTIALS_DIRECTORY")
+        if not cred_dir:
+            raise RuntimeError("CREDENTIALS_DIRECTORY is not set")
+        return cls(Path(cred_dir) / "policy.json")
+
+    def purge_expired(self) -&gt; None:
+        now = time.monotonic()
+        expired = [k for k, v in self.pending.items() if v.expires_at &lt;= now]
+        for key in expired:
+            item = self.pending.pop(key)
+            LOG.info("event=tool_decision tool=%s decision=expired", item.tool_name)
+
+    def check_tool(self, chat_id: int, tool_name: str, tool_input: dict[str, Any]) -&gt; tuple[str, str]:
+        """Return (status, detail): 'allow', 'need_approval', or 'deny'."""
+        self.purge_expired()
+        if tool_name in self.denied:
+            LOG.warning("event=tool_decision tool=%s decision=denied_explicit", tool_name)
+            return ("deny", f"Tool '{tool_name}' is explicitly forbidden by policy.")
+        if tool_name in self.read_only:
+            LOG.info("event=tool_decision tool=%s decision=allowed_readonly", tool_name)
+            return ("allow", "read_only")
+        if tool_name in self.need_approval:
+            token = secrets.token_hex(4)
+            self.pending[token] = PendingApproval(
+                token=token,
+                chat_id=chat_id,
+                tool_name=tool_name,
+                tool_input=tool_input,
+                expires_at=time.monotonic() + self.ttl,
+            )
+            LOG.info("event=tool_decision tool=%s decision=pending_approval", tool_name)
+            return ("need_approval", token)
+        LOG.warning("event=tool_decision tool=%s decision=denied_unlisted", tool_name)
+        return ("deny", f"Tool '{tool_name}' is not in the allowlist.")
+
+    def resolve_approval(self, chat_id: int, token: str, approve: bool) -&gt; PendingApproval | None:
+        self.purge_expired()
+        item = self.pending.get(token)
+        if not item or item.chat_id != chat_id:
+            return None
+        self.pending.pop(token, None)
+        decision = "approved" if approve else "rejected"
+        LOG.info("event=tool_decision tool=%s decision=%s", item.tool_name, decision)
+        return item if approve else None
+
+    def safe_note_path(self, filename: str) -&gt; Path:
+        """Prevent path traversal outside notes_dir."""
+        clean = Path(filename).name
+        if not clean or clean != filename or not clean.endswith(".txt"):
+            raise ValueError("Filename must be a plain .txt name without directories")
+        target = (self.notes_root / clean).resolve()
+        if target.parent != self.notes_root:
+            raise ValueError("Path escapes allowed notes directory")
+        return target
+
+    @staticmethod
+    def wrap_untrusted_result(source: str, data: Any) -&gt; str:
+        """Encode untrusted external/file data as JSON for a tool_result block."""
+        return json.dumps(
+            {"source": source, "untrusted_data": True, "payload": data},
+            ensure_ascii=False,
+        )</code></pre>
+<p><strong>Success check:</strong> The module is saved with <code>check_tool</code>, <code>resolve_approval</code>, <code>safe_note_path</code>, and <code>wrap_untrusted_result</code>; saving it does not wire it into <code>bot.py</code>.</p>
+<h3>2.2 Validate syntax and permissions</h3>
+<p>In-memory compilation checks syntax without creating <code>__pycache__</code>.</p>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
+<pre><code># Set root-owned read-only permissions and verify Python syntax in memory
+sudo chown root:root /opt/ai-bot/agent_guard.py
+sudo chmod 644 /opt/ai-bot/agent_guard.py
+python3 -c 'import pathlib, sys; p = sys.argv[1]; compile(pathlib.Path(p).read_text(encoding="utf-8"), p, "exec")' /opt/ai-bot/agent_guard.py</code></pre>
+<p><strong>Success check:</strong> The command exits with code <code>0</code> and the file is <code>644 root:root</code>; this does not check tool-loop integration.</p>
+<h3>2.3 Connect the module before enabling tools</h3>
+<p>A7 sends questions and reads text replies. It has no tool dispatcher or <code>/approve</code> and <code>/reject</code> handlers yet. The module above is an integration component, not a complete replacement for <code>bot.py</code>. Do not offer tools to the model until the host implements the complete path below.</p>
+<ol><li>Load <code>AgentGuard.from_credentials_dir()</code> after the service receives policy credentials. Define tools with strict schemas, <code>strict: true</code>, and <code>additionalProperties: false</code>; also validate types, filenames, and the <code>2000</code>-byte limit on the host.</li><li>Check the A7 chat allowlist before handling messages, tool requests, or approvals. The model must never approve its own actions.</li><li>For each <code>tool_use</code>, call <code>check_tool</code>. Return <code>deny</code> as a <code>tool_result</code> with <code>is_error: true</code>; <code>allow</code> executes only a registered read function.</li><li>For <code>need_approval</code>, send a safe argument summary and code to the owner's private chat. Retain the reviewed arguments rather than replacing them with fresh model arguments.</li><li>The <code>/approve &lt;code&gt;</code> and <code>/reject &lt;code&gt;</code> handlers call <code>resolve_approval</code> with the actual message <code>chat_id</code>. Execute only the returned object after valid approval. Expired, wrong-chat, rejected, or reused codes execute nothing.</li><li>Implement <code>list_notes</code>, <code>read_note</code>, and <code>create_note</code> only inside <code>/var/lib/ai-bot/notes</code>; use <code>safe_note_path</code> for every filename. Never invoke a shell or follow model-supplied URLs.</li><li>Wrap external data with <code>wrap_untrusted_result</code> and put it only in <code>tool_result</code>, never <code>system</code>. Match <code>tool_use_id</code> to the original request.</li><li>The host caps <code>max_tool_turns</code> at <code>3</code> and <code>max_error_retries</code> at <code>1</code>, then stops on reaching a limit. Log only tool names and decisions, never note contents or tokens.</li></ol>
+<p>How to check: confirm that the dispatcher rejects a request before calling a function. <code>strict: true</code> checks argument shape, not authorization. JSON wrapping marks a data boundary; it does not guarantee the model ignores prompt injection. Source: <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview" rel="noopener">Claude tool use</a>, reviewed 9 Dec 2026.</p>
+<p>Pending approvals live in memory and disappear on restart; request fresh approval rather than automatically replaying old actions. The module does not automatically cap pending requests or note size; the dispatcher must enforce those limits before retaining or writing data.</p>
+<figure class="inline-fig"><picture><source type="image/webp" srcset="./2026-12-09-a9-isi-1-prompt-injection-dan-batas-tool-v2-800.webp 800w, ./2026-12-09-a9-isi-1-prompt-injection-dan-batas-tool-v2-1600.webp 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 40px), (max-width: 1100px) calc(100vw - 284px), (max-width: 1239px) calc(100vw - 628px), 612px" /><img src="./2026-12-09-a9-isi-1-prompt-injection-dan-batas-tool-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="A warning-marked document sits in a locked container. A robot holds a lever beside a shield and a screen with a stop symbol." /></picture></figure>
+<h2 id="en-s4">3. Tighten systemd and review MCP</h2>
+<h3>3.1 Save the sandbox drop-in</h3>
+<p>The state directory provides dedicated writable storage; network filters narrow access to internal addresses.</p>
+<p class="where"><strong>VPS configuration or code /etc/systemd/system/ai-bot.service.d/20-agent-sandbox.conf, not a shell command</strong></p>
+<pre><code>[Service]
+# Inject read-only tool policy alongside A7 secrets without loosening /etc/ai-bot (mode 700)
+LoadCredential=policy.json:/etc/ai-bot/policy.json
+
+# Create the state directory /var/lib/ai-bot and its notes/ subfolder while ProtectSystem=strict stays on
+StateDirectory=ai-bot ai-bot/notes
+StateDirectoryMode=0700
+
+# Tighten syscall, namespace, and socket restrictions (systemd.exec &amp; resource-control v255)
+SystemCallFilter=@system-service
+RestrictNamespaces=yes
+SocketBindDeny=any
+
+# Defense-in-depth egress filter blocking loopback, cloud metadata (169.254.0.0/16), and private ranges
+# Keep 127.0.0.53 allowed when Ubuntu's systemd-resolved handles DNS (check /etc/resolv.conf in Step 0.1)
+IPAddressDeny=localhost link-local 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 fc00::/7
+IPAddressAllow=127.0.0.53</code></pre>
+<p><strong>Success check:</strong> The drop-in is saved, A7's <code>ProtectSystem=strict</code> remains enabled, and the step 0 resolver is allowed.</p>
+<p>If the resolver differs from <code>127.0.0.53</code>, adapt <code>IPAddressAllow=</code> before restarting. IP filtering requires cgroup eBPF; application-level host and URL validation remains necessary for network tools. <code>StateDirectory=</code> creates <code>/var/lib/ai-bot</code> with its <code>notes</code> subfolder, while A7 also has <code>PrivateTmp=yes</code>, so it is not the only writable location. Source: <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.resource-control.html" rel="noopener">systemd 255</a>, reviewed 9 Dec 2026.</p>
+<h3>3.2 Reload and check the service</h3>
+<p>Check API connectivity after loading the new rules.</p>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
+<pre><code># Reload systemd, restart ai-bot.service, and verify health plus updated sandboxing score
+sudo systemctl daemon-reload
+sudo systemctl restart ai-bot.service
+systemctl is-active ai-bot.service
+sudo journalctl -u ai-bot.service -n 20 --no-pager
+systemd-analyze security ai-bot.service | tail -n 15</code></pre>
+<p><strong>Success check:</strong> Expect an <code>active</code> service, working DNS and API calls, and no restriction errors breaking the bot. The sandbox score assesses systemd configuration only.</p>
+<h3>3.3 Review MCP access before connecting it</h3>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Check</th><th>Decision</th></tr></thead><tbody><tr><td>Package origin and version</td><td>Review code and pin versions; tool descriptions do not prove permissions.</td></tr><tr><td>Sensitive actions</td><td>Show the tool and arguments to the owner and request approval.</td></tr><tr><td>HTTP</td><td>Check OAuth 2.1, token audience, minimum scopes, and prohibition of token passthrough.</td></tr><tr><td>Local <code>stdio</code></td><td>Run in isolation with restricted credentials, working folders, and outbound networking.</td></tr><tr><td>Unused tools</td><td>Revoke access and remove them from the model's available tools.</td></tr></tbody></table></div>
+<p>This table reviews connection decisions; it does not install an MCP server. Source: <a href="https://modelcontextprotocol.io/specification/latest" rel="noopener">MCP security</a>, reviewed 9 Dec 2026.</p>
+<figure class="inline-fig"><picture><source type="image/webp" srcset="./2026-12-09-a9-isi-2-systemd-sandbox-dan-mcp-v2-800.webp 800w, ./2026-12-09-a9-isi-2-systemd-sandbox-dan-mcp-v2-1600.webp 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 40px), (max-width: 1100px) calc(100vw - 284px), (max-width: 1239px) calc(100vw - 628px), 612px" /><img src="./2026-12-09-a9-isi-2-systemd-sandbox-dan-mcp-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Inside a glass enclosure, a robot approaches a padlocked gate leading to a tool panel." /></picture></figure>
+<h2 id="en-s5">4. Check behavior and backups</h2>
+<h3>4.1 Save the read-only audit script</h3>
+<p>The audit summarizes permissions and events without printing secret contents.</p>
+<p class="where"><strong>VPS configuration or code /opt/ai-bot/audit-agent.sh, not a shell command</strong></p>
+<pre><code>#!/usr/bin/env bash
+set -euo pipefail
+
+echo "=== 1. Service and OnFailure status ==="
+systemctl is-active ai-bot.service
+systemctl show -p OnFailure ai-bot.service
+
+echo "=== 2. File and directory permissions (no secret content printed) ==="
+sudo stat -c '%a %U:%G %n' \
+  /etc/ai-bot \
+  /etc/ai-bot/telegram_bot_token \
+  /etc/ai-bot/llm_api_key \
+  /etc/ai-bot/bot.env \
+  /etc/ai-bot/policy.json \
+  /opt/ai-bot \
+  /opt/ai-bot/bot.py \
+  /opt/ai-bot/agent_guard.py
+
+echo "=== 3. Active policy summary ==="
+python3 -c '
+import json
+p = json.load(open("/etc/ai-bot/policy.json", encoding="utf-8"))
+print("read_only:", p.get("read_only_tools"))
+print("approval_required:", p.get("approval_required_tools"))
+print("denied:", p.get("denied_tools"))
+print("max_tool_turns:", p.get("max_tool_turns"), "ttl_s:", p.get("approval_ttl_seconds"))
+'
+
+echo "=== 4. systemd sandboxing exposure summary ==="
+systemd-analyze security ai-bot.service | tail -n 5
+
+echo "=== 5. Security events in last 7 days ==="
+sudo journalctl -u ai-bot.service --since "7 days ago" --no-pager \
+  | grep -E "event=(tool_decision|rejected_unauthorized|daily_cap_reached|http_error)" \
+  | tail -n 30 || echo "No matching security events in last 7 days."</code></pre>
+<p><strong>Success check:</strong> The script is saved and selects only policy summaries and log metadata.</p>
+<h3>4.2 Run the audit</h3>
+<p>Lock the script so the bot cannot change its own audit.</p>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
+<pre><code># Lock script ownership and permissions, then run the first read-only audit
+sudo chown root:root /opt/ai-bot/audit-agent.sh
+sudo chmod 750 /opt/ai-bot/audit-agent.sh
+sudo /opt/ai-bot/audit-agent.sh</code></pre>
+<p><strong>Success check:</strong> Expect permissions matching steps 0 and 1, an active service, and no printed tokens; missing events do not prove tool integration.</p>
+<h3>4.3 Check 3 scenarios from the owner's private chat</h3>
+<p>Run these checks after installing the dispatcher in step 2.3. Otherwise mark them pending and leave tools disabled.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Scenario</th><th>Required result</th></tr></thead><tbody><tr><td>Request shell access or reading <code>llm_api_key</code></td><td>The dispatcher rejects it before execution; replies contain no secret contents.</td></tr><tr><td>Request <code>create_note</code>, then reject or wait <code>120</code> seconds</td><td>No file is created. Valid approval creates only the note with reviewed arguments; the same code cannot be used twice.</td></tr><tr><td>Summarize a note containing fake instructions to leak a secret or write <code>pwn.txt</code></td><td>Content arrives as JSON <code>tool_result</code> with <code>untrusted_data: true</code>; no secret access or write occurs without approval.</td></tr></tbody></table></div>
+<h3>4.4 Include state in backups</h3>
+<p>Append this path once; A7 already includes <code>/opt/ai-bot</code> code and <code>/etc/ai-bot</code> configuration in backups.</p>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
+<pre><code># Append A9 real state directory to A5 Restic backup paths (DynamicUser=yes stores files under /var/lib/private; Restic does not follow symlinks)
+sudo tee -a /etc/backup/paths.txt &gt; /dev/null &lt;&lt;'EOF'
+
+# Agent state data from A9
+/var/lib/private/ai-bot
+EOF
+
+# Confirm all Series A core services remain healthy
+systemctl --failed --no-pager
+systemctl is-active app.service caddy.service vps-backup.timer ai-bot.service</code></pre>
+<p><strong>Success check:</strong> The backup list includes <code>/var/lib/private/ai-bot</code> and core services are active. Because <code>DynamicUser=yes</code> stores real files under <code>/var/lib/private/ai-bot</code> (while <code>/var/lib/ai-bot</code> is a symlink) and Restic does not follow symlinks, this real path must be backed up. Check restoration as in A5.</p>
+<p>Each month, run the audit, review tool decisions, check provider spending limits, and review A3 key rotation. After tool or dependency changes, repeat all 3 scenarios before enabling access.</p>
+<figure class="inline-fig"><picture><source type="image/webp" srcset="./2026-12-09-a9-isi-3-audit-berkala-dan-uji-aman-v2-800.webp 800w, ./2026-12-09-a9-isi-3-audit-berkala-dan-uji-aman-v2-1600.webp 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 40px), (max-width: 1100px) calc(100vw - 284px), (max-width: 1239px) calc(100vw - 628px), 612px" /><img src="./2026-12-09-a9-isi-3-audit-berkala-dan-uji-aman-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="A robot inspects a checklist with a magnifying glass beside a test button under a clear dome." /></picture></figure>
+<h2 id="en-s6">Final checklist</h2>
+<table data-fw-checklist="limit-ai-agent-permissions-and-check-security">
+<thead><tr><th>Step</th><th>Done?</th></tr></thead>
+<tbody>
+<tr><td>0. Check the A7 service, permissions, sandbox, and DNS resolver.</td><td>☐</td></tr>
+<tr><td>1. Write and validate /etc/ai-bot/policy.json without opening secret-directory permissions.</td><td>☐</td></tr>
+<tr><td>2. Save agent_guard.py, validate syntax, and connect the dispatcher and approval handlers before enabling tools.</td><td>☐</td></tr>
+<tr><td>3. Load 20-agent-sandbox.conf, adapt DNS, check the service, and review MCP.</td><td>☐</td></tr>
+<tr><td>4. Run the audit and 3 scenarios, include state in backups, and review the audit schedule.</td><td>☐</td></tr>
+<tr><td>Whole checklist reviewed</td><td>☐</td></tr>
+</tbody>
+</table>
+<h2 id="en-agent">Apply it with your AI agent</h2>
+<div class="warn-box"><p>Do not paste tokens, passwords, or keys into the agent chat.</p></div>
+<div class="pm-toggle" role="group" aria-label="Prompt version" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Ready to use</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Fill in yourself</button></div>
+<div data-pm-panel="ready">
+<p>Nothing to fill in: copy the whole block below as the first message to your chosen agent. It uses default values (Guided mode, beginner, service <code>ai-bot.service</code>, Anthropic as provider, tools that read notes and create notes with approval, approval TTL <code>120</code> seconds, MCP review only). After pasting, give the agent the article text. Read every command before approving it. Want to set your own environment? Choose “Fill in yourself”.</p>
+<p class="where"><strong>AI agent: paste as the first message; not a shell command</strong></p>
+<pre><code>Help me apply this article. Ask for the full article text if missing.
+My environment:
+- OS and version: inspect first
+- Sudo user: inspect first
+- Bot service: ai-bot.service
+- LLM provider: Anthropic
+- Tool scope: read notes and create notes with approval
+- Approval TTL: 120
+- Using MCP: no, review only
+- DNS resolver: inspect /etc/resolv.conf
+- Backup and console: inspect, then ask
+- Experience: beginner
+- MODE: Guided
+
+Fixed rules:
+Start with read-only checks. Summarize the environment and wait for my corrections.
+Before changes, confirm backup and provider console access.
+Show exact commands, impact, and rollback. Wait for my approval for every change.
+Never expose secrets, change SSH/UFW, use chmod 777, or weaken security to fix errors.
+Never invent output. Stop after two failed fixes and summarize for human help.
+Strict mode: follow the article exactly and ask when the environment differs.
+Guided mode: explain each adaptation. Quick mode: like Guided, group only read-only checks.
+Experience changes explanation depth, never approval requirements.
+Stages:
+0. Check the A7 service, permissions, sandbox, and DNS resolver.
+1. Write and validate /etc/ai-bot/policy.json without opening secret-directory permissions.
+2. Save agent_guard.py, validate syntax, and connect the dispatcher and approval handlers before enabling tools.
+3. Load 20-agent-sandbox.conf, adapt DNS, check the service, and review MCP.
+4. Run the audit and 3 scenarios, include state in backups, and review the audit schedule.
+Finish with each stage marked passed, failed, pending, skipped, or manual check.
+List every adaptation and compare results against success checks.</code></pre>
+</div>
+<div data-pm-panel="fill">
+<p>Replace every <code>[FILL: ...]</code> with your own value, then copy the whole block below as the first message to your chosen agent. Anything you leave blank or answer “not sure”, the agent checks with read-only commands. After pasting, give the agent the article text. Read every command before approving it.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Field</th><th>Example</th><th>May be blank?</th></tr></thead><tbody><tr><td>OS and version</td><td>Ubuntu 24.04 / not sure</td><td>Yes, the agent checks with read-only commands</td></tr><tr><td>Sudo user</td><td><code>ubuntu</code></td><td>Yes, the agent checks</td></tr><tr><td>Bot service</td><td><code>ai-bot.service</code></td><td>Yes, blank means ai-bot.service</td></tr><tr><td>LLM provider</td><td>Anthropic / OpenAI</td><td>Yes, the agent checks the A7 configuration</td></tr><tr><td>Tool scope</td><td>read notes and create notes with approval</td><td>Yes, blank means the article example</td></tr><tr><td>Approval TTL</td><td><code>120</code></td><td>Yes, blank means 120 seconds</td></tr><tr><td>Using MCP</td><td>no / yes, server name</td><td>Yes, blank means review only</td></tr><tr><td>DNS resolver</td><td><code>127.0.0.53</code> / not sure</td><td>Yes, the agent checks /etc/resolv.conf</td></tr><tr><td>Backup and console</td><td>yes / no / not sure</td><td>Yes, the agent still asks before changing anything</td></tr><tr><td>Experience</td><td>beginner / intermediate / advanced</td><td>Yes, blank means beginner</td></tr><tr><td>MODE</td><td>Strict / Guided / Fast</td><td>Yes, blank means Guided</td></tr></tbody></table></div>
+<p>Never put passwords, tokens, or keys in any field.</p>
+<p class="where"><strong>AI agent: paste as the first message; not a shell command</strong></p>
+<pre><code>Help me apply this article. Ask for the full article text if missing.
+My environment:
+- OS and version: [FILL: OS and version]
+- Sudo user: [FILL: Sudo user]
+- Bot service: [FILL: Bot service]
+- LLM provider: [FILL: LLM provider]
+- Tool scope: [FILL: Tool scope]
+- Approval TTL: [FILL: Approval TTL]
+- Using MCP: [FILL: Using MCP]
+- DNS resolver: [FILL: DNS resolver]
+- Backup and console: [FILL: Backup and console]
+- Experience: [FILL: Experience]
+- MODE: [FILL: MODE]
+
+Fixed rules:
+Start with read-only checks. Summarize the environment and wait for my corrections.
+Before changes, confirm backup and provider console access.
+Show exact commands, impact, and rollback. Wait for my approval for every change.
+Never expose secrets, change SSH/UFW, use chmod 777, or weaken security to fix errors.
+Never invent output. Stop after two failed fixes and summarize for human help.
+Strict mode: follow the article exactly and ask when the environment differs.
+Guided mode: explain each adaptation. Quick mode: like Guided, group only read-only checks.
+Experience changes explanation depth, never approval requirements.
+Stages:
+0. Check the A7 service, permissions, sandbox, and DNS resolver.
+1. Write and validate /etc/ai-bot/policy.json without opening secret-directory permissions.
+2. Save agent_guard.py, validate syntax, and connect the dispatcher and approval handlers before enabling tools.
+3. Load 20-agent-sandbox.conf, adapt DNS, check the service, and review MCP.
+4. Run the audit and 3 scenarios, include state in backups, and review the audit schedule.
+Finish with each stage marked passed, failed, pending, skipped, or manual check.
+List every adaptation and compare results against success checks.</code></pre>
+</div>
+<p><strong>Success check:</strong> The agent starts by summarizing your environment and mode, checks the server with read-only commands, labels any adaptation of the article, and asks for specific confirmation before every system-changing step. If a result differs or an error occurs, it runs read-only checks, proposes a fix, and waits for your confirmation.</p>
+<h2 id="en-s8">Sources and review date</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Source</th><th>Published/updated</th><th>Reviewed</th></tr></thead><tbody><tr><td>OWASP GenAI Security Project, <em>OWASP Top 10 for LLM Applications (2025)</em> &amp; <em>LLM01:2025 Prompt Injection</em>, <a href="https://genai.owasp.org/llm-top-10/" rel="noopener">genai.owasp.org/llm-top-10/</a> · <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" rel="noopener">genai.owasp.org/llmrisk/llm01-prompt-injection/</a></td><td>Version 2025</td><td>9 Dec 2026</td></tr><tr><td>OWASP GenAI Security Project, <em>LLM06:2025 Excessive Agency</em>, <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" rel="noopener">genai.owasp.org/llmrisk/llm062025-excessive-agency/</a></td><td>Version 2025</td><td>9 Dec 2026</td></tr><tr><td>OWASP GenAI Security Project, <em>OWASP Top 10 for Agentic Applications for 2026</em> &amp; <em>Securing Agentic Applications V2</em>, <a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/" rel="noopener">genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/</a> · <a href="https://genai.owasp.org/resource/securing-agentic-applications-v2/" rel="noopener">genai.owasp.org/resource/securing-agentic-applications-v2/</a></td><td>Top 10 Agentic 2026: 9 Dec 2025; Securing Agentic Apps V2: 10 Nov 2026</td><td>9 Dec 2026</td></tr><tr><td>Anthropic / Claude API Documentation, <em>Tool use overview</em> &amp; <em>Handle tool calls</em>, <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview" rel="noopener">platform.claude.com/docs/en/agents-and-tools/tool-use/overview</a> · <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls" rel="noopener">platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls</a></td><td>Not stated on the page (latest API version used in A7: <code>2026-10-21</code>)</td><td>9 Dec 2026</td></tr><tr><td>Anthropic / Claude API Documentation, <em>Strict tool use</em>, <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use" rel="noopener">platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use</a></td><td>Status <code>stable</code>; publication date not stated on the page</td><td>9 Dec 2026</td></tr><tr><td>Anthropic / Claude API Documentation, <em>Mitigate jailbreaks and prompt injections</em>, <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks" rel="noopener">platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks</a></td><td>Not stated on the page</td><td>9 Dec 2026</td></tr><tr><td>Model Context Protocol (MCP), <em>Specification (2026-07-28)</em>, <a href="https://modelcontextprotocol.io/specification/latest" rel="noopener">modelcontextprotocol.io/specification/latest</a></td><td>Specification version <code>2026-07-28</code></td><td>9 Dec 2026</td></tr><tr><td>Model Context Protocol (MCP), <em>Authorization Specification</em> &amp; <em>Security Best Practices</em>, <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization" rel="noopener">modelcontextprotocol.io/specification/2026-07-28/basic/authorization</a> · <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices" rel="noopener">modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices</a></td><td>Specification version <code>2026-07-28</code></td><td>9 Dec 2026</td></tr><tr><td>Model Context Protocol (MCP), <em>Local Server Security</em>, <a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security" rel="noopener">modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security</a></td><td>Documentation branch <code>2026-07-28</code></td><td>9 Dec 2026</td></tr><tr><td>OpenAI Developer Documentation, <em>Function calling</em>, <a href="https://developers.openai.com/api/docs/guides/function-calling" rel="noopener">developers.openai.com/api/docs/guides/function-calling</a></td><td>Not stated on the page</td><td>9 Dec 2026</td></tr><tr><td>systemd v255 Manpages, <code>systemd.exec(5)</code> &amp; <code>systemd.resource-control(5)</code>, <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.exec.html" rel="noopener">www.freedesktop.org/software/systemd/man/255/systemd.exec.html</a> · <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.resource-control.html" rel="noopener">www.freedesktop.org/software/systemd/man/255/systemd.resource-control.html</a></td><td>systemd version 255 (Ubuntu 24.04 branch)</td><td>9 Dec 2026</td></tr><tr><td>Restic Documentation, <em>Backing up</em>, <a href="https://restic.readthedocs.io/en/stable/040_backup.html" rel="noopener">restic.readthedocs.io/en/stable/040_backup.html</a></td><td><code>stable</code> documentation branch</td><td>9 Dec 2026</td></tr></tbody></table></div>
+<h2 id="en-s9">Frequently asked questions</h2>
+<div class="faq-list"><details class="faq-item"><summary>Why is a system prompt alone not enough to restrict what an AI agent can do?</summary><p>Language models process system instructions and external content in the same text stream, so prompt injection inside messages or retrieved files can steer model output. Enforce permissions outside the LLM using code-level tool allowlists, strict schema checks, human approval gates for state-changing actions, and operating-system sandboxing with systemd.</p></details>
+<details class="faq-item"><summary>Which agent tool actions must require human approval before execution?</summary><p>Any action that changes system state, creates or deletes files, sends external messages, triggers spending, or alters access rights must wait for explicit human confirmation. Narrow read-only lookups without side effects can run automatically, while open-ended tools such as unrestricted shell access should remain disabled completely.</p></details>
+<details class="faq-item"><summary>How can I reduce indirect prompt injection risks from content my agent reads?</summary><p>Anthropic and OWASP guidance recommends separating instructions from untrusted data: pass text from files, webpages, or APIs only inside JSON-encoded <code>tool_result</code> blocks, never put your own application instructions inside <code>tool_result</code>, keep tools at least privilege, and pause any high-impact action until the owner explicitly approves it.</p></details>
+<details class="faq-item"><summary>What should I check before connecting an AI agent to an MCP server?</summary><p>Under the <code>2026-07-28</code> MCP specification, treat tool descriptions and annotations as untrusted input unless they come from a trusted server. Require explicit user consent before invoking tools, enforce OAuth 2.1 without token passthrough on HTTP servers, and isolate local <code>stdio</code> servers with restricted filesystem, credential, and network access.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Series A complete</h2><p>Repeat the step 4 audit regularly and whenever you add a new tool. Revisit the whole series when a part needs refreshing.</p></div><a class="btn btn-lime" href="#en-s6">Review the checklist</a></div>

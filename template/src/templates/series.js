@@ -13,9 +13,10 @@ function renderSeries(S, edition, ctx) {
   const url = SITE + 'blog/' + S.slug + '/' + (sub ? edition + '/' : '');
   const L = S.lang;
   const sh = (u) => (sub ? deeper(u) : u); // alamat relatif bentuk root -> bentuk halaman
-  const eps = ctx.series.articles; // urutan dari series.json
+  const ser = ctx.seriesList.find((x) => x.slug === S.slug);
+  const eps = ser.articles; // urutan dari series.json
   const total = eps.length + 1;
-  const code = (slug) => 'A' + (eps.indexOf(slug) + 1);
+  const code = (slug) => ser.codes[eps.indexOf(slug)];
   const trackId = (l) => (sub ? 'sa-s' + edition + '-' : 'sa-sr-') + l;
   const title = (slug, l) => ctx.articles[slug].editions.page[l].title;
 

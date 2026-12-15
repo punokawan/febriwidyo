@@ -1,0 +1,394 @@
+    <div class="quick"><h2>Quick summary</h2><ol><li><span>Keep secrets out of code and Git; commit only placeholder examples.</span></li><li><span>Do not write secret values directly into a unit’s <code>Environment=</code> setting.</span></li><li><span>Choose mode-<code>600</code> <code>EnvironmentFile=</code> if the app only reads environment variables.</span></li><li><span>Choose <code>LoadCredentialEncrypted=</code> if the app can read credential files.</span></li><li><span>Revoke a leaked key first, then replace it and clean up its traces.</span></li><li><span>Configure least privilege, separate environments, alerts, and available spending controls.</span></li></ol></div><div class="prereq"><h2>Before you start</h2><ul><li>Completed: A1 and A2.</li><li>Access as the sudo user username and an active app.service.</li><li>The project Git repository on your laptop.</li><li>An API key or secret to store outside the code.</li></ul></div>
+    <p>Before you expose your A2 app through a public domain in A4, decide where API keys, webhook tokens, and database passwords belong. You will choose one storage method, then prepare rotation, revocation, and usage controls.</p>
+<h2 id="en-s1">0. Confirm your A2 service and check your systemd version</h2>
+<p>Continue with <code>app.service</code>, service account <code>app</code>, and sudo user <code>username</code> from A2. Ubuntu 24.04 LTS ships with systemd 255.4. The <code>systemd-creds</code> tool arrived in version 250 and <code>has-tpm2</code> in version 251. Check your server before choosing a storage method.</p>
+
+<h3>0.1 Check the service, version, and TPM2</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
+<pre><code>systemctl is-active app.service
+systemctl --version | head -n 1
+sudo systemd-creds has-tpm2 || true</code></pre>
+<p><strong>Success check:</strong> Expect <code>active</code>, <code>systemd 255 (255.4-...)</code>, then a TPM2 status such as <code>yes</code>, <code>partial</code>, or <code>no</code>. A <code>no</code> result does not prevent encryption using a host key. Because <code>|| true</code> masks the final exit status, read the output rather than treating a successful exit as proof of TPM2 support. If the service is inactive, resolve A2 first.</p>
+<h2 id="en-s2">1. Keep secrets out of source code and Git</h2>
+<p>An <code>.env</code> file or a hardcoded key can end up in a commit by accident. Separate secrets from code and check what Git tracks before committing. Ignore rules help with untracked files; they do not erase history.</p>
+<h3>1.1 Add secret patterns to <code>.gitignore</code></h3>
+<p class="where"><strong>Repository configuration (.gitignore), not a shell command</strong></p>
+<pre><code># Local secrets and credentials: never commit
+.env
+.env.*
+!.env.example
+*.cred
+*.key
+*.pem</code></pre>
+<p><strong>Success check:</strong> Save these patterns in <code>.gitignore</code>. The exception allows a placeholder-only <code>.env.example</code> to be tracked. Check the result in the next step.</p>
+<h3>1.2 Create the example and check Git</h3>
+<p class="where"><strong>Laptop: your own terminal, regular user account, inside your project’s Git folder</strong></p>
+<pre><code>printf 'API_KEY=REPLACE_WITH_YOUR_KEY\n' &gt; .env.example
+git check-ignore -v .env
+git status --short</code></pre>
+<p><strong>Success check:</strong> <code>git check-ignore -v .env</code> should show the matching rule. In a clean project, this tutorial adds only <code>.gitignore</code> and <code>.env.example</code>; inspect any other changes. If <code>.env</code> is tracked or contained a committed key, revoke the key first, then address tracking and history through the incident procedure.</p>
+<h2 id="en-s3">2. Option 1: <code>EnvironmentFile=</code> with <code>600</code> permissions</h2>
+<p>Choose this option if your app only accepts environment variables. Keep values outside the code in a <code>root:root</code> file with mode <code>600</code>. The service manager reads the file before starting the <code>User=app</code> process, so <code>app</code> does not need direct access to the source file. Do not put secret values directly in a unit’s <code>Environment=</code> setting. If you already stored the key in A1’s <code>/opt/app/.env</code>, move the value to <code>/etc/app/app.env</code> and delete the old file so no second copy remains.</p>
+<h3>2.1 Create the directory and open the secret file</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
+<pre><code>sudo install -d -m 700 -o root -g root /etc/app
+sudo install -m 600 -o root -g root /dev/null /etc/app/app.env
+sudo nano /etc/app/app.env</code></pre>
+<p><strong>Success check:</strong> The <code>/etc/app</code> directory should have mode <code>700</code> and <code>/etc/app/app.env</code> mode <code>600</code>, both owned by <code>root:root</code>. Enter the real value in the editor rather than a command argument. These <code>install</code> commands are for initial setup; do not repeat them during rotation because they replace the destination file.</p>
+<h3>2.2 Content of <code>/etc/app/app.env</code></h3>
+<p class="where"><strong>Secret file configuration (/etc/app/app.env), not a shell command</strong></p>
+<pre><code>API_KEY=REPLACE_WITH_YOUR_KEY</code></pre>
+<p><strong>Success check:</strong> Replace <code>REPLACE_WITH_YOUR_KEY</code> in the editor on the VPS. This placeholder is not a working key. Save without printing the file contents to the terminal or logs.</p>
+<h3>2.3 Connect the file through a drop-in</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
+<pre><code>sudo mkdir -p /etc/systemd/system/app.service.d
+sudo tee /etc/systemd/system/app.service.d/10-env.conf &gt; /dev/null &lt;&lt;'EOF'
+[Service]
+EnvironmentFile=/etc/app/app.env
+EOF
+sudo systemctl daemon-reload
+sudo systemctl restart app.service</code></pre>
+<p><strong>Success check:</strong> The service should return to active, with <code>EnvironmentFiles</code> pointing to <code>/etc/app/app.env</code>. If restart fails, inspect service errors without sharing secret values. Environment values can still reach child processes, be read by processes with the same UID, or leak through crash dumps and debug logs. Mode <code>600</code> is not encryption.</p>
+<p>Never print secrets to check the setup.</p>
+<h2 id="en-s4">3. Option 2: encrypted credentials with systemd</h2>
+<p>Choose this option if your app can read secrets from files. systemd credentials encrypts data on disk with AES256-GCM and makes it available through <code>$CREDENTIALS_DIRECTORY</code> while the service runs. Runtime files are read-only; non-swappable memory is used where supported. The secret value does not need to become an environment variable.</p>
+<h3>3.1 Encrypt without putting the key in shell history</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
+<pre><code>sudo install -d -m 700 -o root -g root /etc/credstore.encrypted
+sudo bash -c 'systemd-ask-password -n | systemd-creds encrypt --name=api-key - /etc/credstore.encrypted/api-key'</code></pre>
+<p><strong>Success check:</strong> The prompt accepts the key without displaying it. An encrypted file should appear at <code>/etc/credstore.encrypted/api-key</code>, owned by <code>root:root</code>; do not display its contents to prove the value. Without TPM2, protection depends on <code>/var/lib/systemd/credential.secret</code>. Protect host-key backups separately from copies of the credentials.</p>
+<p>Without TPM2, encryption depends on the host key, so root access or a full disk copy containing <code>/var/lib/systemd/credential.secret</code> can allow decryption; encryption at rest also does not fix compromised application code.</p>
+<h3>3.2 Attach the credential to the service</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
+<pre><code>sudo mkdir -p /etc/systemd/system/app.service.d
+sudo tee /etc/systemd/system/app.service.d/20-credentials.conf &gt; /dev/null &lt;&lt;'EOF'
+[Service]
+LoadCredentialEncrypted=api-key:/etc/credstore.encrypted/api-key
+EOF
+sudo systemctl daemon-reload
+sudo systemctl restart app.service</code></pre>
+<p><strong>Success check:</strong> The service should be active without <code>EXIT_CREDENTIALS</code> or code 243 in the journal. If it fails, check the <code>api-key</code> ID, file path, and decryption key availability. When switching fully from option 1, remove <code>10-env.conf</code> and <code>app.env</code> after confirming application support for option 2, then reload the configuration and restart.</p>
+<h3>3.3 Read the file in your application</h3>
+<p class="where"><strong>Application code snippet (Python 3), not a shell command</strong></p>
+<pre><code>import os
+from pathlib import Path
+
+def read_secret(name: str) -&gt; str:
+    cred_dir = os.environ.get("CREDENTIALS_DIRECTORY")
+    if not cred_dir:
+        raise RuntimeError("CREDENTIALS_DIRECTORY is not set")
+    return (Path(cred_dir) / name).read_text(encoding="utf-8").strip()
+
+# Example usage in the application:
+# api_key = read_secret("api-key")  # Never print(api_key) to logs!</code></pre>
+<p><strong>Success check:</strong> This snippet defines a secret reader without printing the value. Connect it to the application code that needs the API. The A2 web example does not use an API, so adding the drop-in alone does not prove authentication works. Test an operation that actually uses the key without logging it.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Aspect</th><th><code>EnvironmentFile=</code> (<code>600</code>)</th><th><code>LoadCredentialEncrypted=</code></th></tr></thead><tbody><tr><td>At rest</td><td>Plaintext, protected by permissions</td><td>AES256-GCM encrypted and authenticated</td></tr><tr><td>App access</td><td>Environment variable</td><td>Read-only file in <code>$CREDENTIALS_DIRECTORY</code></td></tr><tr><td>Value inherited by child processes</td><td>Yes</td><td>Not through an environment variable</td></tr><tr><td>Suitable for</td><td>Apps limited to env vars</td><td>Apps able to read secret files</td></tr></tbody></table></div>
+<figure class="inline-fig"><picture><source type="image/webp" srcset="./2026-12-08-a3-isi-1-env-vs-creds-v1-800.webp 800w, ./2026-12-08-a3-isi-1-env-vs-creds-v1-1600.webp 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 40px), (max-width: 1100px) calc(100vw - 284px), (max-width: 1239px) calc(100vw - 628px), 612px" /><img src="./2026-12-08-a3-isi-1-env-vs-creds-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A padlocked envelope sits beside a glass-layered vault that holds a green key and connects to an app cube." /></picture></figure>
+<h2 id="en-s5">4. Regular rotation, leaked-key response, and spending caps</h2>
+<p>Distinguish routine rotation of a trusted key from emergency revocation after exposure.</p>
+<h3>4.1 Routine rotation</h3>
+<ol><li><strong>API provider dashboard, your account that owns the key:</strong> create a new least-privilege key; keep the old key active during the transition.</li><li><strong>VPS, as sudo user (username):</strong> update the secret file or encrypt the replacement using your chosen option.</li><li><strong>VPS, as sudo user (username):</strong> restart the service so the process reads the new value.</li><li><strong>VPS, as sudo user (username):</strong> test an application operation that uses the replacement key.</li><li><strong>API provider dashboard, your account that owns the key:</strong> revoke the old key after confirming success.</li></ol>
+<p><strong>Success check:</strong> the app uses the new key and the old one is revoked. Phased rotation reduces authentication disruption; restarting a single process does not guarantee zero downtime.</p>
+<h3>4.2 If a key leaks</h3>
+<ol><li><strong>API provider dashboard, your account that owns the key:</strong> revoke the exposed key immediately, before cleaning files or commits.</li><li><strong>API provider dashboard, your account that owns the key:</strong> create a least-privilege replacement.</li><li><strong>VPS, as sudo user (username):</strong> install the replacement and restart the service.</li><li><strong>VPS, as sudo user (username):</strong> remove values from configuration and logs.</li><li><strong>Git repository, your account with write access:</strong> remove values from Git. If history must be rewritten, coordinate changed commit links and collaborator synchronization.</li><li><strong>API provider dashboard, your account that owns the key:</strong> audit provider usage logs for the exposure window.</li></ol>
+<p><strong>Success check:</strong> the old key is invalid, the replacement works, and suspicious usage has been reviewed. Deleting the key in a new commit leaves earlier values in history.</p>
+<h3>4.3 Limit usage impact</h3>
+<p class="where"><strong>API provider dashboard: your own account that owns the key</strong></p>
+<p>Enable spending controls that the provider actually supports, usage alerts, and least-privilege scopes. Separate production keys from laptop experiments and test environments. Check whether a setting is a hard limit or only a notification; a notification alone does not stop usage.</p>
+<p><strong>Success check:</strong> you understand the available controls and have a documented revocation procedure. Check provider availability and rules; this guide does not promise every provider offers a hard cap.</p>
+<figure class="inline-fig"><picture><source type="image/webp" srcset="./2026-12-08-a3-isi-2-rotasi-cabut-v1-800.webp 800w, ./2026-12-08-a3-isi-2-rotasi-cabut-v1-1600.webp 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 40px), (max-width: 1100px) calc(100vw - 284px), (max-width: 1239px) calc(100vw - 628px), 612px" /><img src="./2026-12-08-a3-isi-2-rotasi-cabut-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="A green key points into an open vault, while the old amber key sits in a separate tray beside a usage-limit gauge." /></picture></figure>
+<p>This guide targets one VPS or an early project; the next section explains when to move to an outside service. Provider rules and spending caps change quickly, so check official sources.</p>
+<h2 id="en-s5b">Beyond one VPS: when a third-party secrets service is worth it</h2>
+<p>For one small VPS, Option 1 or Option 2 is the default. Move up only when one of the triggers below is real; otherwise you add a service, a cost, and a dependency for no gain.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Trigger</th><th>Stay with systemd</th><th>Move up to an outside service</th></tr></thead><tbody><tr><td>Several people or servers need the same secret</td><td>Copy the file to each server by hand</td><td>One shared place with role-based access</td></tr><tr><td>You need automatic rotation</td><td>Routine rotation by hand (step 4.1)</td><td>Some services rotate on a schedule</td></tr><tr><td>You need to know who read a secret</td><td>Provider usage logs and <code>journalctl</code></td><td>A service with an audit log</td></tr><tr><td>You need to revoke from one place</td><td>Revoke at the provider, then edit each server</td><td>Revoke or rotate one token or secret centrally</td></tr></tbody></table></div>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Option</th><th>Type</th><th>What its official docs say (checked 9 Dec 2026)</th></tr></thead><tbody><tr><td>Infisical</td><td>Managed service, or self-hosted</td><td>A workload logs in with a machine identity and gets a short-lived access token (<a href="https://infisical.com/docs/documentation/platform/identities/machine-identities" rel="noopener">S16</a>). Secret rotation is supported (<a href="https://infisical.com/docs/documentation/platform/secret-rotation/overview" rel="noopener">S16</a>). Audit logs are on the Pro, Advanced, and Enterprise plans (<a href="https://infisical.com/docs/documentation/platform/audit-logs" rel="noopener">S16</a>); self-hosting is documented (<a href="https://infisical.com/docs/self-hosting/overview" rel="noopener">S16</a>).</td></tr><tr><td>Doppler</td><td>Managed service</td><td>A service token gives read-only access to one config and can be revoked (<a href="https://docs.doppler.com/docs/service-tokens" rel="noopener">S17</a>). Rotated secrets need the Team or Enterprise plan (<a href="https://docs.doppler.com/docs/secrets-rotation" rel="noopener">S17</a>).</td></tr><tr><td>1Password service accounts</td><td>Managed service (needs a 1Password account)</td><td>A token scoped to chosen vaults, with no extra server to run; you can see what it accessed in a usage report and rotate the token (<a href="https://developer.1password.com/docs/service-accounts/" rel="noopener">S18</a>).</td></tr><tr><td>OpenBao or HashiCorp Vault</td><td>Self-hosted</td><td>Clients get tokens tied to path-based policies, and audit devices log every request (<a href="https://openbao.org/docs/what-is-openbao/" rel="noopener">S19</a>, <a href="https://openbao.org/docs/audit/" rel="noopener">S19</a>, <a href="https://developer.hashicorp.com/vault/docs/audit" rel="noopener">S20</a>). OpenBao is under the Mozilla Public License 2.0 (<a href="https://github.com/openbao/openbao/blob/main/LICENSE" rel="noopener">S19</a>). You run and secure this server yourself.</td></tr><tr><td>Cloud secrets manager (AWS shown)</td><td>Managed service of a cloud provider</td><td>Retrieves secrets at runtime and can rotate them on a schedule; you pay for what you use, so check the pricing page (<a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html" rel="noopener">S21</a>). Google Cloud and Azure offer similar services; check their own docs.</td></tr><tr><td>SOPS + age</td><td>No service: encrypted files</td><td>SOPS edits encrypted files and can encrypt with age, cloud KMS, or PGP (<a href="https://github.com/getsops/sops" rel="noopener">S22</a>); age is a file-encryption tool (<a href="https://github.com/FiloSottile/age" rel="noopener">S23</a>). It is not a service, so central revocation and access logs are not part of it.</td></tr></tbody></table></div>
+<h3>The honest trade-offs</h3>
+<ul><li><strong>One first secret stays on the VPS.</strong> Every option above still needs a token or key on the server to start with (an identity login, service token, service account token, Vault/OpenBao token, or the age private key). Keep it like Option 1 or 2: a file only root can read, loaded with <code>LoadCredential=</code> (systemd advises against environment variables for secrets, <a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html" rel="noopener">S3</a>). Give it the smallest rights, read-only on one project or vault, and know where to revoke it. Doppler's docs say not to use a personal or CLI token in live environments (<a href="https://docs.doppler.com/docs/service-tokens" rel="noopener">S17</a>).</li><li><strong>A new dependency.</strong> Your app now relies on that service or server being reachable and on its login still working. Decide what should happen at start-up if it is not.</li><li><strong>Cost and upkeep.</strong> Managed services have plans and limits that change; read each pricing page instead of trusting a number in an article. Self-hosting is free to download but you maintain, back up, and secure another server.</li></ul>
+<p><strong>Default recommendation (author’s opinion):</strong> when a trigger above is true, start with a managed service you already use or your cloud provider offers. Avoid self-hosting Vault or OpenBao on a single small VPS because it adds another server to protect.</p>
+<h2 id="en-s6">5. How to verify your secrets setup</h2>
+<p>Check permissions, effective configuration, logs, and Git tracking without displaying secret values. Apply the checks for the option you chose. An <code>active</code> service alone does not prove the app can use its key.</p>
+<h3>5.1 Check permissions and effective configuration</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
+<pre><code>sudo stat -c '%a %U:%G %n' /etc/app /etc/app/app.env /etc/credstore.encrypted /etc/credstore.encrypted/api-key 2&gt;/dev/null || true
+systemctl show -p EnvironmentFiles -p LoadCredentialEncrypted app.service</code></pre>
+<p><strong>Success check:</strong> Used directories should be mode <code>700</code>, owned by <code>root:root</code>; the <code>.env</code> file should be mode <code>600</code>. Encrypted credentials sit in a root-only directory. systemd properties show paths or IDs, not secret values. This command suppresses missing-path errors: empty output is not proof of success. Check the paths for the option you actually installed.</p>
+<h3>5.2 Check direct access and logs</h3>
+<p class="where"><strong>VPS: as sudo user (username)</strong></p>
+<pre><code>sudo -u app test -r /etc/app/app.env &amp;&amp; echo "NEEDS FIX: app can read .env" || echo "SAFE: direct read denied"
+sudo journalctl -u app.service -n 30 --no-pager</code></pre>
+<p><strong>Success check:</strong> For option 1, expect <code>SAFE: direct read denied</code> after confirming the file exists in step 5.1. The same message can appear if the file is missing. Review logs locally before sharing them. If a key appears, follow the incident response in step 4.</p>
+<h3>5.3 Check tracked filenames in Git</h3>
+<p class="where"><strong>Laptop: your own terminal, regular user account, inside your project’s Git folder</strong></p>
+<pre><code>git ls-files | grep -E '(^|/)\.env($|\.)|\.cred$|\.key$|\.pem$' | grep -v '\.env\.example$' || echo "SAFE: no secret files tracked by Git"</code></pre>
+<p><strong>Success check:</strong> Expect <code>SAFE: no secret files tracked by Git</code>. Investigate any listed files and revoke exposed keys before cleaning Git. This check only matches filenames; a clean result does not prove source contents or history contain no secrets. Secret scanning adds another layer.</p>
+<figure class="inline-fig"><picture><source type="image/webp" srcset="./2026-12-08-a3-isi-3-cek-kebersihan-v1-800.webp 800w, ./2026-12-08-a3-isi-3-cek-kebersihan-v1-1600.webp 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 40px), (max-width: 1100px) calc(100vw - 284px), (max-width: 1239px) calc(100vw - 628px), 612px" /><img src="./2026-12-08-a3-isi-3-cek-kebersihan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Three green check badges mark a repository branch icon, a padlocked file, and a log scroll." /></picture></figure>
+<h2 id="en-s7">Final checklist</h2>
+<table data-fw-checklist="store-secrets-and-api-keys-safely-vps">
+<thead><tr><th>Step</th><th>Done?</th></tr></thead>
+<tbody>
+<tr><td>0. <code>app.service</code> from A2 is active and the systemd version is checked</td><td>☐</td></tr>
+<tr><td>1. <code>.gitignore</code> includes secret patterns and the <code>.env.example</code> exception; tracked files have been reviewed</td><td>☐</td></tr>
+<tr><td>2. Option 1 (if chosen): mode-<code>600</code> <code>EnvironmentFile=</code>, and no secret value in the unit’s <code>Environment=</code></td><td>☐</td></tr>
+<tr><td>3. Option 2 (if chosen): <code>LoadCredentialEncrypted=</code>; only one option is configured for the key</td><td>☐</td></tr>
+<tr><td>4. Rotation and emergency revocation procedures are documented; least privilege, separate environments, alerts, and available limits have been checked</td><td>☐</td></tr>
+<tr><td>5. <code>app.service</code> is active, reviewed logs do not display secrets, and you have tested an application operation that uses the key</td><td>☐</td></tr>
+<tr><td>Entire checklist reviewed before continuing to A4</td><td>☐</td></tr>
+</tbody>
+</table>
+<h2 id="en-agent">Apply it with your AI agent</h2>
+<div class="warn-box"><p>Do not paste tokens, passwords, or keys into the agent chat.</p></div>
+<div class="pm-toggle" role="group" aria-label="Prompt version" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Ready to use</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Fill in yourself</button></div>
+<div data-pm-panel="ready">
+<p>Nothing to fill in: copy the whole block below as the first message to your chosen agent. It uses default values (Guided mode, beginner, service app.service from A2; the agent explains both storage options and you choose). After pasting, give the agent the article text. Read every command before approving it. Want to set your own environment? Choose “Fill in yourself”.</p>
+<p class="where"><strong>AI agent: paste as the first message; not a shell command</strong></p>
+<pre><code>Hi! Please help me apply this article on my own server:
+"Store Secrets and API Keys Safely on a VPS".
+The article uses Ubuntu 24.04 LTS as its example. My setup may differ,
+so help me adapt it, and be clear about what you changed.
+
+MY ENVIRONMENT (ready-to-use values; nothing to fill in. "Check it
+yourself" means: check with read-only commands, and ask me when in
+doubt.)
+- OS and version: check it yourself
+- Sudo user: check it yourself
+- App service name (from A2): app.service
+- Storage option: explain both, then I choose
+- How my app reads the key: check it yourself, then ask me
+- Key provider (name only): ask me
+- Project uses Git: ask me
+- Snapshot or backup exists: check it yourself, then ask me
+- Provider web console access: check it yourself, then ask me
+- My experience: beginner
+- MODE: Guided
+
+FIXED RULES (apply in every mode; no mode, experience level,
+adaptation, or error fix can relax them)
+- Every system-changing command (useradd, chown/chmod, writing or
+  overwriting files, symlinks, apt install, systemd, firewall,
+  restarts, reboots, restores, deletions) needs my confirmation per
+  step. Show the exact command, what it changes, and how to undo it.
+  "Continue" only means move to the next step, not permission to run it.
+- Never, unless I ask in writing after you explain the risk: put a
+  secret value in a unit's Environment= setting, a command
+  argument, or shell history; bind to 0.0.0.0; change or disable
+  the firewall; run the service as root or the sudo user; use
+  chmod 777; change SSH config; or run downloaded scripts
+  (curl | sh).
+- If a fix weakens security, label it "WEAKENS SECURITY" and offer a
+  safer alternative.
+- Never print, display, or store passwords, tokens, API keys,
+  private keys, or secret contents in chat, logs, or notes. I enter
+  secrets locally myself. Read-only checks must not display secrets
+  either (no cat .env, printenv, or systemctl show -p Environment;
+  filter logs if needed).
+- Read-only results outrank the values above. If they differ, say so
+  and ask me.
+- If you cannot run commands yourself, give me the commands and I
+  will paste the output (without secrets). Never invent output.
+- I type secret values myself, in the editor or the password
+  prompt. Use one storage option for the same key, not both. If a
+  key may have leaked, tell me to revoke it first at the provider.
+- My experience level changes how much you explain, not how many
+  confirmations you ask for.
+
+MODES (use the one I chose; if blank, use Guided). Modes only control
+adaptation and how read-only checks are grouped; the fixed rules
+always apply.
+- Strict: use the article's commands as written, one stage per turn.
+  If something does not fit my server, stop, explain the difference,
+  and ask whether I want to switch to Guided. Do not adapt on your own.
+- Guided: you may adapt commands to my environment; label each one
+  "from the article" or "my adaptation" and explain why.
+- Fast: like Guided, but you may group several read-only checks in
+  one turn.
+
+How to work:
+1. Start by summarizing my environment and mode, then wait for me to
+   confirm. Ask for the full article if you do not have it; it is the
+   main reference. Check my server with read-only commands (for example systemctl is-active app.service, systemctl --version) and compare with my environment above.
+2. Explain each stage briefly in plain language, matched to my
+   experience level.
+3. Before changes, check that I have a snapshot or backup, and that
+   I know how to reach my provider's web console. If I choose to
+   continue without a snapshot, ask me to write that I accept the
+   risk, then continue. Keep the current SSH session open; if a step
+   could affect SSH or the firewall, test access from a second
+   session before closing the old one.
+4. Compare each result with the article's success check. If it
+   differs or an error appears, do not change anything yet: run
+   read-only checks (status, logs, versions), explain the likely
+   cause, propose a fix, and wait for my confirmation. If two fixes
+   in a row fail, stop, summarize what was tried, and suggest a
+   rollback or human help.
+5. Be honest about uncertainty. Do not promise results or complete
+   security.
+
+Stages, in the article's order. Stages 2 and 3 change the system, so
+the confirmation rule applies at every step.
+0. Check A2 app.service, the systemd version, and TPM2 support.
+1. Use the article's exact .gitignore and .env.example patterns.
+   REPLACE_WITH_YOUR_KEY stays a marker, never a key in chat.
+   Check Git tracking; revoke an exposed key first.
+2. EnvironmentFile= option: choose it if the app needs env vars.
+   Use /etc/app/app.env as 600 root:root in a mode-700 directory,
+   and /etc/systemd/system/app.service.d/10-env.conf.
+   I enter secrets locally myself without you seeing them.
+   Ask approval for daemon-reload and restarting app.service.
+3. LoadCredentialEncrypted= option: choose it if the app can read
+   files. Use systemd-creds encrypt --name=api-key exactly as
+   documented and /etc/credstore.encrypted/api-key.
+   Write /etc/systemd/system/app.service.d/20-credentials.conf.
+   Use the exact CREDENTIALS_DIRECTORY reader in the article;
+   ask approval for daemon-reload and restarting app.service.
+   Select one option for the same key, not both.
+4. Explain routine rotation, leak revocation, and spend controls.
+   I perform provider-console steps myself; do not alter provider
+   accounts or create keys without my approval.
+   Routine rotation: install the new key, restart after approval,
+   test, then revoke the old key. For a leak, revoke first.
+5. Check permission metadata, effective settings, logs, and Git.
+   Never read secret values. Clean tracked filenames do not prove
+   that all contents or history are free of secrets.
+
+Optional section "Beyond one VPS" (not numbered): explain it only if
+I ask. Do not sign up for, install, or connect any outside secrets
+service; for one small VPS, stay with Option 1 or 2.
+
+Finish with each stage marked passed, failed, pending, skipped, or
+manual check, plus a short list of every place where you adapted
+the article.</code></pre>
+</div>
+<div data-pm-panel="fill">
+<p>Replace every <code>[FILL: ...]</code> with your own value, then copy the whole block below as the first message to your chosen agent. Anything you leave blank or answer “not sure”, the agent checks with read-only commands. After pasting, give the agent the article text. Read every command before approving it.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Field</th><th>Example</th><th>May be blank?</th></tr></thead><tbody><tr><td>OS and version</td><td>Ubuntu 24.04 / Debian 12 / not sure</td><td>Yes, the agent checks with read-only commands</td></tr><tr><td>Sudo user</td><td><code>ubuntu</code></td><td>Yes, the agent checks</td></tr><tr><td>App service name (from A2)</td><td><code>app.service</code></td><td>Yes, blank means app.service</td></tr><tr><td>Storage option</td><td>1 / 2 / not sure</td><td>Yes, blank means explain both first</td></tr><tr><td>How my app reads the key</td><td>environment variable / secret file / not sure</td><td>Yes</td></tr><tr><td>Key provider (name only)</td><td>OpenAI / Anthropic / other</td><td>Yes</td></tr><tr><td>Project uses Git</td><td>yes / no</td><td>Yes, then the agent asks before stage 1</td></tr><tr><td>Snapshot or backup exists</td><td>yes / no / not sure</td><td>Yes, the agent still asks before changing anything</td></tr><tr><td>Provider web console access</td><td>yes / no / not sure</td><td>Yes</td></tr><tr><td>My experience</td><td>beginner / intermediate / advanced</td><td>Yes, blank means beginner</td></tr><tr><td>MODE</td><td>Strict / Guided / Fast</td><td>Yes, blank means Guided</td></tr></tbody></table></div>
+<p>Never put passwords, tokens, or keys in any field.</p>
+<p class="where"><strong>AI agent: paste as the first message; not a shell command</strong></p>
+<pre><code>Hi! Please help me apply this article on my own server:
+"Store Secrets and API Keys Safely on a VPS".
+The article uses Ubuntu 24.04 LTS as its example. My setup may differ,
+so help me adapt it, and be clear about what you changed.
+
+MY ENVIRONMENT (I replaced each [FILL: ...] with my own value; never
+put passwords, tokens, or keys in these fields. A field left blank,
+left as [FILL: ...], or answered "not sure" means: check it yourself
+with read-only commands, and ask me when in doubt.)
+- OS and version: [FILL: Ubuntu 24.04 / Debian 12 / not sure]
+- Sudo user: [FILL: your sudo username, e.g. ubuntu]
+- App service name (from A2): [FILL: service name; blank = app.service]
+- Storage option: [FILL: 1 = EnvironmentFile / 2 = encrypted credentials / not sure]
+- How my app reads the key: [FILL: environment variable / secret file / not sure]
+- Key provider (name only): [FILL: e.g. OpenAI / Anthropic / other; never the key itself]
+- Project uses Git: [FILL: yes / no]
+- Snapshot or backup exists: [FILL: yes / no / not sure]
+- Provider web console access: [FILL: yes / no / not sure]
+- My experience: [FILL: beginner / intermediate / advanced; blank = beginner]
+- MODE: [FILL: Strict / Guided / Fast; blank = Guided]
+
+FIXED RULES (apply in every mode; no mode, experience level,
+adaptation, or error fix can relax them)
+- Every system-changing command (useradd, chown/chmod, writing or
+  overwriting files, symlinks, apt install, systemd, firewall,
+  restarts, reboots, restores, deletions) needs my confirmation per
+  step. Show the exact command, what it changes, and how to undo it.
+  "Continue" only means move to the next step, not permission to run it.
+- Never, unless I ask in writing after you explain the risk: put a
+  secret value in a unit's Environment= setting, a command
+  argument, or shell history; bind to 0.0.0.0; change or disable
+  the firewall; run the service as root or the sudo user; use
+  chmod 777; change SSH config; or run downloaded scripts
+  (curl | sh).
+- If a fix weakens security, label it "WEAKENS SECURITY" and offer a
+  safer alternative.
+- Never print, display, or store passwords, tokens, API keys,
+  private keys, or secret contents in chat, logs, or notes. I enter
+  secrets locally myself. Read-only checks must not display secrets
+  either (no cat .env, printenv, or systemctl show -p Environment;
+  filter logs if needed).
+- Read-only results outrank the values above. If they differ, say so
+  and ask me.
+- If you cannot run commands yourself, give me the commands and I
+  will paste the output (without secrets). Never invent output.
+- I type secret values myself, in the editor or the password
+  prompt. Use one storage option for the same key, not both. If a
+  key may have leaked, tell me to revoke it first at the provider.
+- My experience level changes how much you explain, not how many
+  confirmations you ask for.
+
+MODES (use the one I chose; if blank, use Guided). Modes only control
+adaptation and how read-only checks are grouped; the fixed rules
+always apply.
+- Strict: use the article's commands as written, one stage per turn.
+  If something does not fit my server, stop, explain the difference,
+  and ask whether I want to switch to Guided. Do not adapt on your own.
+- Guided: you may adapt commands to my environment; label each one
+  "from the article" or "my adaptation" and explain why.
+- Fast: like Guided, but you may group several read-only checks in
+  one turn.
+
+How to work:
+1. Start by summarizing my environment and mode, then wait for me to
+   confirm. Ask for the full article if you do not have it; it is the
+   main reference. Check my server with read-only commands (for example systemctl is-active app.service, systemctl --version) and compare with my environment above.
+2. Explain each stage briefly in plain language, matched to my
+   experience level.
+3. Before changes, check that I have a snapshot or backup, and that
+   I know how to reach my provider's web console. If I choose to
+   continue without a snapshot, ask me to write that I accept the
+   risk, then continue. Keep the current SSH session open; if a step
+   could affect SSH or the firewall, test access from a second
+   session before closing the old one.
+4. Compare each result with the article's success check. If it
+   differs or an error appears, do not change anything yet: run
+   read-only checks (status, logs, versions), explain the likely
+   cause, propose a fix, and wait for my confirmation. If two fixes
+   in a row fail, stop, summarize what was tried, and suggest a
+   rollback or human help.
+5. Be honest about uncertainty. Do not promise results or complete
+   security.
+
+Stages, in the article's order. Stages 2 and 3 change the system, so
+the confirmation rule applies at every step.
+0. Check A2 app.service, the systemd version, and TPM2 support.
+1. Use the article's exact .gitignore and .env.example patterns.
+   REPLACE_WITH_YOUR_KEY stays a marker, never a key in chat.
+   Check Git tracking; revoke an exposed key first.
+2. EnvironmentFile= option: choose it if the app needs env vars.
+   Use /etc/app/app.env as 600 root:root in a mode-700 directory,
+   and /etc/systemd/system/app.service.d/10-env.conf.
+   I enter secrets locally myself without you seeing them.
+   Ask approval for daemon-reload and restarting app.service.
+3. LoadCredentialEncrypted= option: choose it if the app can read
+   files. Use systemd-creds encrypt --name=api-key exactly as
+   documented and /etc/credstore.encrypted/api-key.
+   Write /etc/systemd/system/app.service.d/20-credentials.conf.
+   Use the exact CREDENTIALS_DIRECTORY reader in the article;
+   ask approval for daemon-reload and restarting app.service.
+   Select one option for the same key, not both.
+4. Explain routine rotation, leak revocation, and spend controls.
+   I perform provider-console steps myself; do not alter provider
+   accounts or create keys without my approval.
+   Routine rotation: install the new key, restart after approval,
+   test, then revoke the old key. For a leak, revoke first.
+5. Check permission metadata, effective settings, logs, and Git.
+   Never read secret values. Clean tracked filenames do not prove
+   that all contents or history are free of secrets.
+
+Optional section "Beyond one VPS" (not numbered): explain it only if
+I ask. Do not sign up for, install, or connect any outside secrets
+service; for one small VPS, stay with Option 1 or 2.
+
+Finish with each stage marked passed, failed, pending, skipped, or
+manual check, plus a short list of every place where you adapted
+the article.</code></pre>
+</div>
+<p><strong>Success check:</strong> The agent starts by summarizing your environment and mode, checks the server with read-only commands, labels any adaptation of the article, and asks for specific confirmation before every system-changing step. If a result differs or an error occurs, it runs read-only checks, proposes a fix, and waits for your confirmation. Results are checked without exposing secrets.</p>
+<h2 id="en-s9">Sources and review date</h2>
+
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Source</th><th>Publication/update date</th><th>Review date</th></tr></thead><tbody><tr><td>S1: System and Service Credentials, systemd.io, <a href="https://systemd.io/CREDENTIALS/" rel="noopener">S1</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S2: systemd.exec(5), freedesktop.org, systemd 255, <a href="https://www.freedesktop.org/software/systemd/man/255/systemd.exec.html" rel="noopener">S2</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S3: systemd.exec(5), freedesktop.org, systemd 262, <a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html" rel="noopener">S3</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S4: systemd-creds(1), freedesktop.org, systemd 255, <a href="https://www.freedesktop.org/software/systemd/man/255/systemd-creds.html" rel="noopener">S4</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S5: systemd-creds(1), freedesktop.org, systemd 262, <a href="https://www.freedesktop.org/software/systemd/man/latest/systemd-creds.html" rel="noopener">S5</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S6: systemd.unit(5), freedesktop.org, systemd 262, <a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html" rel="noopener">S6</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S7: systemctl(1), journalctl(1), freedesktop.org, systemd 262, <a href="https://www.freedesktop.org/software/systemd/man/latest/systemctl.html" rel="noopener">S7.1</a> · <a href="https://www.freedesktop.org/software/systemd/man/latest/journalctl.html" rel="noopener">S7.2</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S8: OWASP Secrets Management Cheat Sheet, <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" rel="noopener">S8</a></td><td>Copyright 2026; no edit date stated</td><td>8 Dec 2026</td></tr><tr><td>S9: Ubuntu 24.04 LTS (Noble Numbat) Release Notes, Ubuntu Discourse, <a href="https://discourse.ubuntu.com/t/ubuntu-24-04-lts-noble-numbat-release-notes/39890" rel="noopener">S9</a></td><td>11 Apr 2024</td><td>8 Dec 2026</td></tr><tr><td>S10: Ubuntu Changelogs, systemd, <a href="https://changelogs.ubuntu.com/changelogs/pool/main/s/systemd/" rel="noopener">S10</a></td><td>Package 255.4-1ubuntu8.19 update: 6 Nov 2026</td><td>8 Dec 2026</td></tr><tr><td>S11: Ubuntu Server Documentation, Security suggestions; User management, <a href="https://documentation.ubuntu.com/server/explanation/security/security_suggestions/" rel="noopener">S11.1</a> · <a href="https://documentation.ubuntu.com/server/how-to/security/user-management/" rel="noopener">S11.2</a></td><td>Copyright 2026; no edit date stated</td><td>8 Dec 2026</td></tr><tr><td>S12: gitignore(5), Git Official Documentation, <a href="https://git-scm.com/docs/gitignore" rel="noopener">S12</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S13: chmod(1), Linux man-pages, man7.org, <a href="https://man7.org/linux/man-pages/man1/chmod.1.html" rel="noopener">S13</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S14: About secret scanning, GitHub Docs, <a href="https://docs.github.com/en/code-security/secret-scanning/about-secret-scanning" rel="noopener">S14</a></td><td>Not stated on the page</td><td>8 Dec 2026</td></tr><tr><td>S15: systemd-creds(1), systemd.exec(5), Ubuntu Manpages, Noble, <a href="https://manpages.ubuntu.com/manpages/noble/man1/systemd-creds.1.html" rel="noopener">S15.1</a> · <a href="https://manpages.ubuntu.com/manpages/noble/man5/systemd.exec.5.html" rel="noopener">S15.2</a></td><td>Unavailable; page timed out</td><td>8 Dec 2026: additional reference; unreadable; not a sole basis for claims</td></tr><tr><td>S16: Infisical docs: machine identities; audit logs; secret rotation; self-hosting, <a href="https://infisical.com/docs/documentation/platform/identities/machine-identities" rel="noopener">S16.1</a> · <a href="https://infisical.com/docs/documentation/platform/audit-logs" rel="noopener">S16.2</a> · <a href="https://infisical.com/docs/documentation/platform/secret-rotation/overview" rel="noopener">S16.3</a> · <a href="https://infisical.com/docs/self-hosting/overview" rel="noopener">S16.4</a></td><td>Not stated on the pages</td><td>9 Dec 2026</td></tr><tr><td>S17: Doppler docs: service tokens; rotated secrets, <a href="https://docs.doppler.com/docs/service-tokens" rel="noopener">S17.1</a> · <a href="https://docs.doppler.com/docs/secrets-rotation" rel="noopener">S17.2</a></td><td>29 May 2025; 22 Oct 2025 (page metadata)</td><td>9 Dec 2026</td></tr><tr><td>S18: 1Password docs: service accounts, <a href="https://developer.1password.com/docs/service-accounts/" rel="noopener">S18</a></td><td>Not stated on the page</td><td>9 Dec 2026</td></tr><tr><td>S19: OpenBao docs and license, <a href="https://openbao.org/docs/what-is-openbao/" rel="noopener">S19.1</a> · <a href="https://openbao.org/docs/audit/" rel="noopener">S19.2</a> · <a href="https://github.com/openbao/openbao/blob/main/LICENSE" rel="noopener">S19.3</a></td><td>Not stated on the pages</td><td>9 Dec 2026</td></tr><tr><td>S20: HashiCorp Vault docs: audit logging, <a href="https://developer.hashicorp.com/vault/docs/audit" rel="noopener">S20</a></td><td>Not stated on the page</td><td>9 Dec 2026</td></tr><tr><td>S21: AWS Secrets Manager User Guide: What is Secrets Manager?, <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html" rel="noopener">S21</a></td><td>Not stated on the page</td><td>9 Dec 2026</td></tr><tr><td>S22: SOPS, GitHub (getsops), <a href="https://github.com/getsops/sops" rel="noopener">S22</a></td><td>Not stated on the page</td><td>9 Dec 2026</td></tr><tr><td>S23: age, GitHub (FiloSottile), <a href="https://github.com/FiloSottile/age" rel="noopener">S23</a></td><td>Not stated on the page</td><td>9 Dec 2026</td></tr></tbody></table></div>
+<h2 id="en-s10">Frequently asked questions</h2>
+<div class="faq-list"><details class="faq-item"><summary>When should I use a chmod-600 <code>EnvironmentFile=</code> instead of <code>LoadCredentialEncrypted=</code>?</summary><p>EnvironmentFile with 600 permissions is simple and works with almost any app that reads environment variables, but those variables can still leak to child processes or crash dumps. LoadCredentialEncrypted stores secrets encrypted at rest and exposes them only as read-only files in service memory while the unit runs.</p></details>
+<details class="faq-item"><summary>Does Ubuntu 24.04 LTS support <code>systemd-creds</code> and <code>LoadCredentialEncrypted=</code> out of the box?</summary><p>Yes. Ubuntu 24.04 LTS Noble Numbat ships with systemd 255.4, so systemd-creds (added in version 250) along with LoadCredential and LoadCredentialEncrypted are built in. You can confirm this on your server by running systemctl --version. When a cloud VPS lacks virtual TPM2, systemd automatically uses the root-only host key in /var/lib/systemd/credential.secret.</p></details>
+<details class="faq-item"><summary>What is the very first thing to do if an API key is accidentally pushed to GitHub?</summary><p>Your first step should be revoking the exposed key immediately in your provider dashboard, rather than trying to scrub Git history first. Any secret committed to a repository should be treated as compromised. Once revoked, generate a replacement key, deploy it to your VPS, and inspect provider logs for unauthorized usage.</p></details>
+<details class="faq-item"><summary>Is deleting the secret from the file and making a new commit enough to fix a leak?</summary><p>Deleting a key from a file and making a new commit does not erase the secret because earlier versions stay visible in Git history. That is why any committed credential must be revoked immediately at the provider, even after you add the file pattern to .gitignore to prevent future accidental commits.</p></details></div>
+<p>This changes quickly; check official sources for your installed version.</p>
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Continue to A4</h2><p>Once your chosen setup passes its checks and the application test succeeds, continue to A4 to connect a domain and enable HTTPS through a reverse proxy. Keep secrets on the server rather than in public configuration or browser code.</p></div><a class="btn btn-lime" href="#en-s7">Review the checklist</a></div>
