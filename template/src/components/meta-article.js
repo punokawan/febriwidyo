@@ -8,7 +8,7 @@ const other = (l) => (l === 'en' ? 'id' : 'en');
 function buildJsonLd(ctx, htmlLang) {
   const { page: art, ed, url, rootUrl } = ctx;
   const L = ed.head[htmlLang].ld, T = ed[htmlLang];
-  const image = rootUrl + L.image;
+  const image = (ed.pv && ed.pv.noOgImage) ? undefined : rootUrl + L.image;
   const f = faq.jsonld(ctx, htmlLang, L.faqLang, rootUrl);
   const alt = ed[other(htmlLang)].title;
   if (L.style === 'inline') { // penulis ditulis langsung, tanpa node Person/publisher; urutan kunci dari live
@@ -39,8 +39,10 @@ module.exports = {
     const { page: art, ed, sub, url, rootUrl, htmlLang, headKey, HOME_REL } = ctx;
     const H = ed.head[headKey]; // nilai meta diambil dari halaman itu sendiri
     const jsonld = H.ld.raw ? rawLd(ctx, H.ld) : buildJsonLd(ctx, htmlLang);
+    const pv = ed.pv || {};
     const ogImage = rootUrl + art.ogImage + '.' + (art.ogExt || 'png');
-    return [
+    const asset = pv.assets === 'local' ? (sub ? '../' : './') : null;
+    const lines = [
       '<meta name="color-scheme" content="light" />',
       '<title>' + H.title + '</title>',
       '<meta name="description" content="' + H.desc + '" />',
@@ -48,8 +50,8 @@ module.exports = {
       '<link rel="alternate" hreflang="en" href="' + rootUrl + 'en/" />',
       '<link rel="alternate" hreflang="id" href="' + rootUrl + 'id/" />',
       '<link rel="alternate" hreflang="x-default" href="' + rootUrl + '" />',
-      '<link rel="icon" href="' + HOME_REL + 'favicon-green.svg" type="image/svg+xml" />',
-      '<link rel="stylesheet" href="' + (sub ? '../../' : '../') + 'blog-v3.css" />',
+      '<link rel="icon" href="' + (asset || HOME_REL) + 'favicon-green.svg" type="image/svg+xml" />',
+      '<link rel="stylesheet" href="' + (asset || (sub ? '../../' : '../')) + 'blog-v3.css" />',
       '<meta property="og:type" content="article" />',
       '<meta property="og:url" content="' + url + '" />',
       '<meta property="og:title" content="' + H.ogTitle + '" />',
@@ -64,5 +66,10 @@ module.exports = {
       '<meta name="twitter:image" content="' + ogImage + '" />',
       '<script id="structured-data" type="application/ld+json">' + JSON.stringify(jsonld, null, 2) + '</script>',
     ];
+    // pratinjau: tanpa alamat absolut (canonical, hreflang, og:url, og:image, twitter:image); diisi saat terbit
+    const drop = [pv.noCanon && /rel="canonical"|rel="alternate"/, pv.noOgUrl && /og:url/, pv.noOgImage && /og:image"|twitter:image/].filter(Boolean);
+    const out = lines.filter((x) => !drop.some((r) => r.test(x)));
+    if (pv.comment) out.push('<!-- Saat terbit: canonical, hreflang, og:url, og:image (absolut) diisi dengan alamat final. Pratinjau sengaja tanpa alamat absolut. -->');
+    return out;
   },
 };

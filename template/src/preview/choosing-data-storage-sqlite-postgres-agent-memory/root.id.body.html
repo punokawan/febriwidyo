@@ -1,0 +1,293 @@
+    <div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Jangan memasang banyak database sekaligus di awal: cocokkan jenis penyimpanan dengan pola baca, tulis, dan ukuran berkas.</span></li><li><span>Untuk satu VPS dengan pembaca dominan dan penulis ringan, SQLite mode WAL (<code>PRAGMA journal_mode=WAL;</code>) cukup sederhana dan cepat selama seluruh proses berada di host yang sama.</span></li><li><span>Pindah ke PostgreSQL (versi terkini 19.0 per 9 Des 2026) ketika banyak worker/server perlu menulis bersamaan atau ketika kamu butuh <code>JSONB</code> terindeks dan isolasi data lebih kuat.</span></li><li><span>Pisahkan tabel state percakapan agent dari tabel data bisnis, tambahkan <code>pgvector</code> hanya bila butuh pencarian makna dokumen, dan taruh file PDF/gambar di object storage.</span></li><li><span>Sebelum Restic (A5) berjalan, buat snapshot konsisten lewat <code>VACUUM INTO</code> (SQLite) atau <code>pg_dump -Fc</code> (PostgreSQL), bukan menyalin berkas database aktif mentah.</span></li></ol></div>
+    <p>Serial A menyiapkan mesin. Serial B membahas perilaku aplikasi saat beban, data, dan panggilan AI bertambah. Mulai dari rancangan lokal, lalu pilih perubahan yang dibutuhkan proyekmu.</p>
+<h2 id="id-s1">0. Cocokkan empat jenis data dengan penyimpanannya</h2>
+<h3>0.1 Pakai matriks keputusan cepat sebelum memilih database</h3>
+<p>Menentukan penyimpanan dari pola akses nyata mencegah arsitektur berlebihan sekaligus mencegah jebakan seperti menjalankan SQLite di atas network filesystem.</p>
+<p>Data bisnis dan kunci idempotency masuk tabel relasional. Riwayat percakapan adalah state berurutan; pencarian dokumen berdasarkan makna merupakan kebutuhan berbeda. Berkas unggahan besar dapat disimpan di object storage privat.</p>
+<p class="where"><strong>Laptop lokal, akun pemilik proyek, berkas rancangan, bukan perintah shell</strong></p>
+<pre><code># Storage decision matrix (verify against your actual read/write profile)
+1. SQLite (WAL mode)
+   - Best for: 1 VPS, local disk only, low-to-medium traffic, single writer queue
+   - Watch out: Only 1 active writer at a time; never run WAL over network storage
+
+2. PostgreSQL 19.0
+   - Best for: Many concurrent writers, multiple workers/nodes, indexed JSONB, strict schemas
+   - Watch out: Needs service management, tuning, and regular logical/physical backups
+
+3. PostgreSQL + pgvector
+   - Best for: Semantic search over document chunks alongside relational filters &amp; ACID JOINs
+   - Watch out: HNSW indexes consume extra RAM; only add when keyword/SQL filters are not enough
+
+4. Object Storage (Amazon S3 or S3-compatible bucket)
+   - Best for: PDFs, images, audio, exports, and large agent artifacts
+   - Watch out: Store only object keys and metadata in SQL; keep buckets private by default</code></pre>
+<p><strong>Tanda berhasil:</strong> Setiap jenis data di proyekmu (data bisnis, kunci idempotency SD2, riwayat percakapan agent, dokumen pengetahuan, dan file unggahan) sudah memiliki tepat satu rumah penyimpanan yang jelas alasannya.</p>
+<figure class="inline-fig"><img src="./2026-12-09-sd3-isi-1-empat-wadah-penyimpanan-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Ilustrasi empat jenis penyimpanan data berdampingan: kotak lokal ringkas, lemari relasional bertingkat, kisi titik vektor di sampingnya, dan peti arsip besar untuk berkas objek." /></figure>
+<h2 id="id-s2">1. Mulai ringan dengan SQLite mode WAL di satu VPS</h2>
+<h3>1.1 Aktifkan WAL, atur <code>busy_timeout</code>, dan simpan kunci idempotency SD2</h3>
+<p>Rujukan: <a href="https://www.sqlite.org/wal.html" rel="noopener">SQLite WAL</a>, dicek 9 Desember 2026.</p>
+<p>Merujuk dokumentasi SQLite, mengaktifkan <code>WAL</code> dan <code>busy_timeout</code> membuat pembaca tetap lancar saat ada penulisan dan mencegah error <code>database is locked</code> seketika pada satu VPS lokal.</p>
+<p>Buka database latihan lokal melalui sqlite3 sebagai pemiliknya. WAL tetap hanya mengizinkan 1 penulis aktif; busy_timeout = 5000 tidak menghapus kemungkinan error lock. Semua koneksi harus berada di host dan filesystem lokal yang sama. Tabel kunci saja belum mengimplementasikan idempotency atomik.</p>
+<p class="where"><strong>Laptop lokal atau VPS, role pemilik database, database latihan sqlite3</strong></p>
+<pre><code>-- Run once to switch database file to Write-Ahead Logging mode (SQLite WAL Docs)
+PRAGMA journal_mode = WAL;
+
+-- Run per connection: wait up to 5000 ms on write locks and enforce foreign keys
+PRAGMA busy_timeout = 5000;
+PRAGMA foreign_keys = ON;
+
+-- Persist SD2 idempotency keys cleanly on a single VPS
+CREATE TABLE IF NOT EXISTS idempotency_keys (
+  idem_key TEXT PRIMARY KEY,
+  payload_hash TEXT NOT NULL,
+  status_code INTEGER NOT NULL,
+  response_json TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  expires_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_idempotency_expires_at
+  ON idempotency_keys (expires_at);</code></pre>
+<p><strong>Tanda berhasil:</strong> <code>PRAGMA journal_mode = WAL;</code> mengembalikan string <code>wal</code>, berkas <code>-wal</code> dan <code>-shm</code> muncul di folder yang sama saat koneksi aktif, dan tabel <code>idempotency_keys</code> siap menggantikan penyimpanan sementara dari SD2.</p>
+<h2 id="id-s3">2. Rancang skema PostgreSQL 19.0 saat butuh banyak penulis dan memori terpisah</h2>
+<h3>2.1 Pisahkan tabel state agent (<code>agent_sessions</code> dan <code>agent_messages</code>) dari data bisnis</h3>
+<p>Rujukan: <a href="https://www.postgresql.org/docs/current/datatype-json.html" rel="noopener">PostgreSQL</a>, dicek 9 Desember 2026.</p>
+<p>Merujuk PostgreSQL 19.0 Documentation (dirilis 19 Nov 2026, dicek 9 Des 2026), memisahkan state percakapan agent memakai <code>TIMESTAMPTZ</code> dan <code>JSONB</code> terindeks menjaga tabel bisnis utama tetap bersih, memudahkan batas retensi (TTL), dan mendukung banyak worker menulis bersamaan.</p>
+<p>Gunakan layanan PostgreSQL yang sudah terpasang dan role database dengan izin membuat tabel latihan. Skema ini tidak memasang PostgreSQL atau menjadwalkan retensi. Tetapkan retensi dan perbarui updated_at lewat aplikasi. Tambahkan GIN hanya bila kueri metadata memerlukannya.</p>
+<p class="where"><strong>Laptop lokal atau VPS, role pemilik database, database latihan psql</strong></p>
+<pre><code>-- Separate AI agent conversation state from core business tables (PostgreSQL 19.0)
+CREATE TABLE IF NOT EXISTS agent_sessions (
+  session_id TEXT PRIMARY KEY,
+  user_ref TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'active',
+  summary TEXT,
+  metadata JSONB NOT NULL DEFAULT '{}'::jsonb,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS agent_messages (
+  message_id BIGSERIAL PRIMARY KEY,
+  session_id TEXT NOT NULL REFERENCES agent_sessions (session_id) ON DELETE CASCADE,
+  role TEXT NOT NULL CHECK (role IN ('system', 'user', 'assistant', 'tool')),
+  content TEXT NOT NULL,
+  tool_meta JSONB NOT NULL DEFAULT '{}'::jsonb,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- B-tree index for fast ordered conversation history per session
+CREATE INDEX IF NOT EXISTS idx_agent_messages_session_created
+  ON agent_messages (session_id, created_at);
+
+-- GIN index only if you query inside JSONB metadata keys frequently
+CREATE INDEX IF NOT EXISTS idx_agent_sessions_metadata_gin
+  ON agent_sessions USING GIN (metadata);</code></pre>
+<p><strong>Tanda berhasil:</strong> Kedua tabel dan indeks sesi/waktu tersedia; penghapusan sesi membersihkan pesan terkait melalui ON DELETE CASCADE.</p>
+<figure class="inline-fig"><img src="./2026-12-09-sd3-isi-2-pemisahan-state-agent-dan-objek-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Ilustrasi pemisahan data: laci data bisnis dan laci riwayat percakapan agent terpisah rapi di kiri, dengan kartu referensi tipis yang menunjuk ke berkas besar di peti object storage di kanan." /></figure>
+<h2 id="id-s4">3. Tambahkan <code>pgvector</code> untuk pencarian makna dan Object Storage untuk file besar</h2>
+<h3>3.1 Pasang ekstensi <code>pgvector</code> dan indeks HNSW bila butuh pencarian semantik</h3>
+<p>Rujukan: <a href="https://github.com/pgvector/pgvector" rel="noopener">pgvector</a>, dicek 9 Desember 2026.</p>
+<p>Merujuk repositori resmi <code>pgvector</code> (<code>v1.0.0</code>, dicek 9 Des 2026), menyimpan embedding di PostgreSQL memungkinkan filter relasional (mis. <code>source_ref</code> atau kategori) digabung dengan pencarian kemiripan kosinus (<code>&lt;=&gt;</code>) dalam satu database ber-ACID.</p>
+<p>Pasang pgvector untuk lingkungan PostgreSQL-mu sebelum CREATE EXTENSION memakai role berwenang. Dimensi 1536 adalah placeholder. HNSW memerlukan RAM tambahan; tambahkan bila kebutuhan pencarian membenarkannya. Literal vektor dalam komentar adalah sketsa, bukan kueri siap jalan.</p>
+<p class="where"><strong>Laptop lokal atau VPS, role pemilik database, database latihan psql</strong></p>
+<pre><code>-- Enable pgvector extension once per database (pgvector official repo)
+CREATE EXTENSION IF NOT EXISTS vector;
+
+-- Example table for semantic chunks (1536 is a placeholder; match your embedding model)
+CREATE TABLE IF NOT EXISTS knowledge_chunks (
+  chunk_id BIGSERIAL PRIMARY KEY,
+  doc_ref TEXT NOT NULL,
+  chunk_text TEXT NOT NULL,
+  embedding vector(1536) NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- HNSW index for cosine distance (&lt;=&gt;); can be created even before loading rows
+CREATE INDEX IF NOT EXISTS idx_knowledge_chunks_embedding_hnsw
+  ON knowledge_chunks USING hnsw (embedding vector_cosine_ops);
+
+-- Example top-5 cosine similarity query (replace vector literal with real embedding)
+-- SELECT chunk_id, doc_ref, 1 - (embedding &lt;=&gt; '[0.01, ...]'::vector) AS similarity
+-- FROM knowledge_chunks
+-- ORDER BY embedding &lt;=&gt; '[0.01, ...]'::vector
+-- LIMIT 5;</code></pre>
+<p><strong>Tanda berhasil:</strong> Ekstensi <code>vector</code> aktif, tabel <code>knowledge_chunks</code> memakai dimensi yang sesuai dengan model embedding pilihanmu (ganti placeholder <code>1536</code>), dan indeks <code>hnsw</code> siap melayani kueri <code>&lt;=&gt;</code>.</p>
+<h3>3.2 Simpan referensi kunci Object Storage di SQL, bukan file biner mentah</h3>
+<p>Rujukan: <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html" rel="noopener">Amazon S3</a>, dicek 9 Desember 2026.</p>
+<p>Merujuk dokumentasi Amazon S3 (dicek 9 Des 2026), menaruh berkas asli di bucket privat dan hanya menyimpan kunci objek, tipe MIME, serta checksum di SQL menjaga database tetap ramping dan cepat di-backup.</p>
+<p>Buat bucket privat dan aktifkan versioning secara terpisah bila diperlukan untuk pemulihan; SQL ini tidak melakukan keduanya. Periksa izin akses objek di aplikasi dan jangan masukkan secret ke kunci objek.</p>
+<p class="where"><strong>Laptop lokal atau VPS, role pemilik database, database latihan psql</strong></p>
+<pre><code>-- Store lightweight object references in SQL while binary files live in private object storage
+CREATE TABLE IF NOT EXISTS uploaded_objects (
+  object_id TEXT PRIMARY KEY,
+  bucket_name TEXT NOT NULL,
+  object_key TEXT NOT NULL UNIQUE,
+  mime_type TEXT NOT NULL,
+  size_bytes BIGINT NOT NULL CHECK (size_bytes &gt;= 0),
+  sha256_hex TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- Example placeholder row (never store public secrets inside bucket object keys)
+-- bucket_name: 'example-bucket'
+-- object_key:  'uploads/2026/12/doc-0001.pdf'</code></pre>
+<p><strong>Tanda berhasil:</strong> SQL menyimpan kunci objek dan metadata, sedangkan berkas disimpan secara privat di object storage.</p>
+<figure class="inline-fig"><img src="./2026-12-09-sd3-isi-3-snapshot-konsisten-vs-salinan-mentah-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Perbandingan dua cara backup database: jalur amber di kiri menunjukkan salinan mentah yang terpotong saat database aktif, sedangkan jalur hijau di kanan menunjukkan snapshot utuh tersegel masuk ke brankas backup." /></figure>
+<h2 id="id-s5">4. Sambungkan ke strategi backup A5 dengan snapshot konsisten</h2>
+<h3>4.1 Buat dump konsisten sebelum Restic (A5) menyalin ke luar server</h3>
+<p>Rujukan: <a href="https://www.postgresql.org/docs/current/app-pgdump.html" rel="noopener">PostgreSQL pg_dump</a>, dicek 9 Desember 2026.</p>
+<p>Merujuk SQLite Backup Docs dan PostgreSQL 19.0 <code>pg_dump</code> Docs, menyalin berkas database aktif mentah berisiko menghasilkan cadangan korup; membuat snapshot konsisten dulu ke folder dump memastikan backup Restic dari A5 selalu bisa dipulihkan utuh.</p>
+<p>Pilih perintah sesuai database. Siapkan direktori terlindungi yang bisa ditulis pemilik database, periksa ruang disk, dan gunakan nama tujuan baru untuk setiap snapshot SQLite karena VACUUM INTO memerlukan berkas baru atau kosong. pg_dump mencakup satu database, bukan role cluster atau isi object storage; cadangkan keduanya terpisah. Jalankan Restic setelah snapshot sukses, lalu periksa restore seperti A5.</p>
+<p class="where"><strong>Laptop lokal atau VPS, akun pemilik aplikasi, terminal</strong></p>
+<pre><code># 1. SQLite safe online snapshot before Restic backup (SQLite Backup Docs)
+sqlite3 /var/lib/app/app.db "VACUUM INTO '/var/backups/app-sqlite-snapshot.db';"
+
+# 2. PostgreSQL 19.0 consistent custom-format dump without blocking readers/writers
+# Replace app_db with your database name; restore later using pg_restore
+pg_dump -Fc -f /var/backups/app-pg-snapshot.dump app_db
+
+# Ensure /var/backups is included in A5 Restic backup paths (/etc/backup/paths.txt)
+# and test restore periodically as covered in A5.</code></pre>
+<p><strong>Tanda berhasil:</strong> Snapshot baru masuk daftar backup A5 dan restore dapat diperiksa secara terpisah.</p>
+<h2 id="id-s6">Checklist akhir</h2>
+<table data-fw-checklist="choosing-data-storage-sqlite-postgres-agent-memory">
+<thead><tr><th>Langkah</th><th>Sudah?</th></tr></thead>
+<tbody>
+<tr><td>0. Cocokkan empat jenis data dengan penyimpanannya</td><td>☐</td></tr>
+<tr><td>1. Mulai ringan dengan SQLite mode WAL di satu VPS</td><td>☐</td></tr>
+<tr><td>2. Rancang skema PostgreSQL 19.0 saat butuh banyak penulis dan memori terpisah</td><td>☐</td></tr>
+<tr><td>3. Tambahkan <code>pgvector</code> untuk pencarian makna dan Object Storage untuk file besar</td><td>☐</td></tr>
+<tr><td>4. Sambungkan ke strategi backup A5 dengan snapshot konsisten</td><td>☐</td></tr>
+<tr><td>Seluruh checklist ditinjau</td><td>☐</td></tr>
+</tbody>
+</table>
+<h2 id="id-agent">Terapkan lewat agent-mu</h2>
+<div class="warn-box"><p>Pilih satu prompt lengkap. Mulai dari rancangan lokal dan jangan masukkan kredensial ke chat.</p></div>
+<div class="pm-toggle" role="group" aria-label="Versi prompt" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Siap pakai</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Isi sendiri</button></div>
+<div data-pm-panel="ready">
+<p>Tanpa mengisi apa pun: salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu. Blok memakai contoh berlabel simulasi yang bisa kamu ubah. Setelah menempel, berikan teks artikelnya ke agent. Baca setiap usulan sebelum menyetujuinya. Ingin memakai datamu sendiri? Pilih “Isi sendiri”.</p>
+<p class="where"><strong>Agent AI: tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<pre><code>Halo! Tolong bantu saya memilih penyimpanan data dan menyusun skema
+awal mengikuti artikel: "Pilih Penyimpanan Data: SQLite, Postgres,
+dan Memori Agent". Kita bekerja pada rancangan dan skrip SQL lokal
+dulu, bukan langsung mengubah database produksi.
+
+KONTEKS SAYA (siap pakai; sesuaikan dengan proyekmu)
+- Jumlah server aplikasi: 1 VPS lokal
+- Pola tulis data: ringan (bisa mengantre)
+- Perkiraan ukuran data 1 tahun: &lt; 10 GB
+- Butuh pencarian semantik: belum sekarang
+- Dimensi embedding: belum dipakai
+- Menyimpan file biner besar: ya (PDF dan gambar)
+- Backup A5 Restic aktif: ya
+- Pengalaman saya: pemula
+- MODE: Pandu
+
+ATURAN TETAP (berlaku di semua mode)
+- Jangan menjalankan perintah DROP TABLE, migrasi, atau perintah
+  tulis di database produksi. Tunjukkan setiap berkas SQL atau
+  perintah snapshot dan tunggu konfirmasi saya sebelum menulis.
+- Jangan meminta atau mencetak password database, connection string
+  nyata, atau kunci akses S3. Pakai placeholder seperti app_db dan
+  example-bucket.
+- Jangan menyarankan SQLite mode WAL di atas network filesystem.
+- Jangan menyarankan vector database terpisah bila pencarian
+  semantik belum dibutuhkan atau cukup ditangani PostgreSQL +
+  pgvector.
+- Wajib menyertakan cara backup konsisten (VACUUM INTO untuk SQLite
+  atau pg_dump -Fc untuk PostgreSQL) dan larangan menyalin file
+  database aktif mentah.
+- Kerjakan satu tahap per giliran dan tunggu "lanjut".
+
+MODE (bila kosong, pakai Pandu)
+- Ketat: ikuti urutan artikel dan contoh SQL apa adanya.
+- Pandu: pilih antara SQLite WAL atau PostgreSQL 19.0 sesuai
+  konteks saya dan jelaskan alasannya.
+- Cepat: gabungkan tahap 0 dan 1 dalam satu giliran, lalu lanjut
+  satu tahap per giliran.
+
+Tahap (sesuai urutan artikel):
+0. Petakan seluruh jenis data saya ke matriks 4 penyimpanan dan
+   rekomendasikan pilihan paling sederhana yang tepat.
+1. Jika SQLite WAL cocok, siapkan PRAGMA (WAL, busy_timeout,
+   foreign_keys) dan skema tabel awal termasuk idempotency_keys.
+2. Jika butuh PostgreSQL 19.0 (atau sebagai rencana migrasi),
+   susun skema terpisah untuk agent_sessions, agent_messages, dan
+   indeks B-tree/GIN.
+3. Evaluasi kebutuhan pgvector (dimensi sesuai model saya bila ya)
+   dan rancang tabel metadata referensi untuk Object Storage.
+4. Susun perintah snapshot konsisten (VACUUM INTO / pg_dump -Fc)
+   dan checklist integrasi dengan backup Restic A5.
+
+Akhiri dengan status tiap tahap (selesai, dilewati sesuai pilihan
+DB, atau cek manual) dan daftar pemicu kapan saya perlu migrasi DB.</code></pre>
+</div>
+<div data-pm-panel="fill">
+<p>Ganti setiap <code>[ISI: ...]</code> dengan nilaimu sendiri, lalu salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu. Isian yang kamu kosongkan atau jawab “tidak tahu” akan ditanyakan agent. Setelah menempel, berikan teks artikelnya ke agent. Baca setiap usulan sebelum menyetujuinya.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Isian</th><th>Contoh</th><th>Boleh kosong?</th></tr></thead><tbody><tr><td>Jumlah server aplikasi</td><td>1 VPS lokal</td><td>Tidak</td></tr><tr><td>Pola tulis data</td><td>ringan (bisa mengantre)</td><td>Tidak</td></tr><tr><td>Perkiraan ukuran data 1 tahun</td><td>&lt; 10 GB</td><td>Tidak</td></tr><tr><td>Butuh pencarian semantik</td><td>belum sekarang</td><td>Tidak</td></tr><tr><td>Dimensi embedding</td><td>belum dipakai</td><td>Tidak</td></tr><tr><td>Menyimpan file biner besar</td><td>ya (PDF dan gambar)</td><td>Tidak</td></tr><tr><td>Backup A5 Restic aktif</td><td>ya</td><td>Tidak</td></tr><tr><td>Pengalaman saya</td><td>pemula</td><td>Tidak</td></tr><tr><td>MODE</td><td>Pandu</td><td>Tidak</td></tr></tbody></table></div>
+<p>Jangan isi password, token, atau key di isian mana pun.</p>
+<p class="where"><strong>Agent AI: tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<pre><code>Halo! Tolong bantu saya memilih penyimpanan data dan menyusun skema
+awal mengikuti artikel: "Pilih Penyimpanan Data: SQLite, Postgres,
+dan Memori Agent". Kita bekerja pada rancangan dan skrip SQL lokal
+dulu, bukan langsung mengubah database produksi.
+
+KONTEKS SAYA (ganti setiap [ISI: ...] sesuai proyekmu; jangan isi
+password DB, connection string nyata, atau kunci akses bucket)
+- Jumlah server aplikasi: [ISI: 1 VPS / multi-server]
+- Pola tulis data: [ISI: ringan / sedang / banyak penulis serentak]
+- Perkiraan ukuran data 1 tahun: [ISI: perkiraan ukuran DB, mis. 5 GB]
+- Butuh pencarian semantik: [ISI: ya / belum sekarang]
+- Dimensi embedding: [ISI: angka dimensi model, mis. 1536, atau tidak]
+- Menyimpan file biner besar: [ISI: ya (sebut jenis) / tidak]
+- Backup A5 Restic aktif: [ISI: ya / belum / tidak tahu]
+- Pengalaman saya: [ISI: pemula / menengah / mahir]
+- MODE: [ISI: Ketat / Pandu / Cepat]
+
+ATURAN TETAP (berlaku di semua mode)
+- Jangan menjalankan perintah DROP TABLE, migrasi, atau perintah
+  tulis di database produksi. Tunjukkan setiap berkas SQL atau
+  perintah snapshot dan tunggu konfirmasi saya sebelum menulis.
+- Jangan meminta atau mencetak password database, connection string
+  nyata, atau kunci akses S3. Pakai placeholder seperti app_db dan
+  example-bucket.
+- Jangan menyarankan SQLite mode WAL di atas network filesystem.
+- Jangan menyarankan vector database terpisah bila pencarian
+  semantik belum dibutuhkan atau cukup ditangani PostgreSQL +
+  pgvector.
+- Wajib menyertakan cara backup konsisten (VACUUM INTO untuk SQLite
+  atau pg_dump -Fc untuk PostgreSQL) dan larangan menyalin file
+  database aktif mentah.
+- Kerjakan satu tahap per giliran dan tunggu "lanjut".
+
+MODE (bila kosong, pakai Pandu)
+- Ketat: ikuti urutan artikel dan contoh SQL apa adanya.
+- Pandu: pilih antara SQLite WAL atau PostgreSQL 19.0 sesuai
+  konteks saya dan jelaskan alasannya.
+- Cepat: gabungkan tahap 0 dan 1 dalam satu giliran, lalu lanjut
+  satu tahap per giliran.
+
+Tahap (sesuai urutan artikel):
+0. Petakan seluruh jenis data saya ke matriks 4 penyimpanan dan
+   rekomendasikan pilihan paling sederhana yang tepat.
+1. Jika SQLite WAL cocok, siapkan PRAGMA (WAL, busy_timeout,
+   foreign_keys) dan skema tabel awal termasuk idempotency_keys.
+2. Jika butuh PostgreSQL 19.0 (atau sebagai rencana migrasi),
+   susun skema terpisah untuk agent_sessions, agent_messages, dan
+   indeks B-tree/GIN.
+3. Evaluasi kebutuhan pgvector (dimensi sesuai model saya bila ya)
+   dan rancang tabel metadata referensi untuk Object Storage.
+4. Susun perintah snapshot konsisten (VACUUM INTO / pg_dump -Fc)
+   dan checklist integrasi dengan backup Restic A5.
+
+Akhiri dengan status tiap tahap (selesai, dilewati sesuai pilihan
+DB, atau cek manual) dan daftar pemicu kapan saya perlu migrasi DB.</code></pre>
+</div>
+<p><strong>Tanda berhasil:</strong> agent memulai tahap rancangan pertama dan mematuhi aturan dalam prompt.</p>
+<h2 id="id-s8">Sumber dan tanggal tinjauan</h2>
+<p>Sumber resmi yang dirujuk, dicek 9 Desember 2026.</p>
+<ul><li>SQLite Docs: <a href="https://www.sqlite.org/whentouse.html" rel="noopener">dokumentasi</a>.</li><li>SQLite Docs: <a href="https://www.sqlite.org/wal.html" rel="noopener">dokumentasi</a>, <a href="https://www.sqlite.org/pragma.html" rel="noopener">dokumentasi</a>.</li><li>SQLite Docs: <a href="https://www.sqlite.org/backup.html" rel="noopener">dokumentasi</a>, <a href="https://www.sqlite.org/lang_vacuum.html" rel="noopener">dokumentasi VACUUM</a>.</li><li>PostgreSQL Global Development Group: <a href="https://www.postgresql.org/docs/current/index.html" rel="noopener">dokumentasi</a>, <a href="https://www.postgresql.org/docs/current/datatype-json.html" rel="noopener">dokumentasi</a>, <a href="https://www.postgresql.org/docs/current/indexes-types.html" rel="noopener">dokumentasi</a>, <a href="https://www.postgresql.org/docs/current/app-pgdump.html" rel="noopener">dokumentasi</a>.</li><li>pgvector Official Repository: <a href="https://github.com/pgvector/pgvector" rel="noopener">dokumentasi</a>.</li><li>AWS Documentation: <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html" rel="noopener">dokumentasi</a>.</li><li>RFC Editor: <a href="https://www.rfc-editor.org/rfc/rfc2606" rel="noopener">RFC</a>, <a href="https://www.rfc-editor.org/rfc/rfc5737" rel="noopener">RFC</a>.</li></ul>
+<h2 id="id-s9">Tanya jawab</h2>
+{{faq}}
+
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke SD4</h2><p>Setelah checklist lengkap, lanjut ke SD4: Caching dan Rate Limiting untuk Aplikasi AI.</p></div><a class="btn btn-lime" href="#id-s6">Cek daftar periksa</a></div>

@@ -42,9 +42,10 @@ function renderPage(page, edition, global) {
 
   const hooks = (h) => used.map((n) => need(n)[h]).map((f, i) => (f ? f(ctx) : null)).filter((x) => x !== null);
   const headLines = used.flatMap((n) => (need(n).head ? need(n).head(ctx) : []));
-  const styles = (ed.styles || []).map((s) => (s.startsWith('@') ? P(s.slice(1)) : s)).map((s) => (s.endsWith('\n') ? s : s + '\n')).join('');
-  const head = '<!doctype html>\n<html lang="' + ctx.htmlLang + '"><head>\n<meta charset="utf-8" />\n<meta name="viewport" content="width=device-width, initial-scale=1" />\n<meta name="theme-color" content="#f7f4ec" />\n' +
-    headLines.join('\n') + '\n' + styles + '</head><body>\n' + used.map((n) => (need(n).bodyStart ? need(n).bodyStart(ctx) : '')).join('');
+  // awalan '+' pada ed.styles: gaya ditempel tanpa baris baru setelah baris sebelumnya (dipakai di beberapa halaman pratinjau)
+  const styles = (ed.styles || []).reduce((acc, s0) => { const j = s0.startsWith('+'), s = j ? s0.slice(1) : s0; const t = (s.startsWith('@') ? P(s.slice(1)) : s); return (j ? acc.replace(/\n$/, '') : acc) + (t.endsWith('\n') ? t : t + '\n'); }, '\n' + headLines.join('\n') + '\n');
+  const head = '<!doctype html>\n<html lang="' + ctx.htmlLang + '"><head>\n<meta charset="utf-8" />\n<meta name="viewport" content="width=device-width, initial-scale=1" />\n<meta name="theme-color" content="#f7f4ec" />' +
+    styles + '</head><body>\n' + used.map((n) => (need(n).bodyStart ? need(n).bodyStart(ctx) : '')).join('');
 
   function render(list, d, l) {
     return list.map((it) => {

@@ -1,0 +1,399 @@
+    <div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Pertahankan backend di <code>127.0.0.1:3000</code>; jangan buka port <code>3000</code>.</span></li><li><span>Arahkan DNS A ke IPv4 VPS; pasang AAAA hanya jika IPv6 berfungsi.</span></li><li><span>Buka TCP <code>80</code> dan <code>443</code> di UFW serta firewall penyedia.</span></li><li><span>Pasang Caddy dari repositori stabil resminya.</span></li><li><span>Tulis domain dan reverse proxy, lalu validasi sebelum reload.</span></li><li><span>Periksa redirect, GET aplikasi, sertifikat tepercaya, dan kesiapan pembaruan.</span></li></ol></div><div class="prereq"><h2>Sebelum mulai</h2><ul><li>Sudah selesai: A1, A2, dan A3.</li><li>Domain yang kamu kelola beserta akses pengaturan DNS.</li><li>Alamat IP publik VPS dan email untuk kontak ACME.</li><li>Akses user sudo username, app.service aktif di 127.0.0.1:3000, serta pengaturan UFW dan firewall penyedia.</li></ul></div>
+    <p>Aplikasi A2 sudah berjalan di <code>127.0.0.1:3000</code>, dan secret sudah dipisahkan lewat A3. Sekarang kamu menambahkan domain dan Caddy sebagai pintu masuk HTTPS publik, sambil mempertahankan port aplikasi hanya untuk akses lokal.</p>
+<h2 id="id-s1">0. Pastikan aplikasi A2 siap menerima proxy</h2>
+<p>Periksa layanan A2 sebelum menambahkan proxy ke <code>127.0.0.1:3000</code>; port aplikasi tetap lokal.</p>
+
+<h3>0.1 Cek backend dan jaringan</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
+<pre><code># Confirm the A2 app service is active and listening only on loopback 127.0.0.1:3000
+systemctl is-active app.service
+curl -fsS http://127.0.0.1:3000 | head -n 5
+ss -tlnp | grep 3000 || true
+
+# List server network interfaces to confirm your public IPv4 (and IPv6 if present)
+ip -br addr</code></pre>
+<p><strong>Tanda berhasil:</strong> Harapkan <code>active</code>, respons aplikasi, dan listener <code>127.0.0.1:3000</code>. Baris kosong dari <code>ss</code> bukan hasil lolos meskipun <code>|| true</code> membuat perintah berhasil. Jika backend gagal, kembali ke pemeriksaan A2. <code>ip -br addr</code> membantu memeriksa antarmuka; cocokkan IP publik dengan panel penyedia.</p>
+<h2 id="id-s2">1. Arahkan catatan DNS domain ke IP VPS</h2>
+<p>Otoritas sertifikat perlu menemukan server yang benar lewat DNS publik. Gunakan domain yang kamu kelola dan alamat publik VPS dari panel penyedia.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tipe</th><th>Nama</th><th>Nilai contoh</th><th>Syarat</th></tr></thead><tbody><tr><td>A</td><td><code>example.com</code></td><td><code>203.0.113.10</code></td><td>Ganti dengan IPv4 VPS</td></tr><tr><td>AAAA</td><td><code>example.com</code></td><td><code>2001:db8::10</code></td><td>Opsional; IPv6 dan port publik harus bekerja</td></tr><tr><td>CNAME</td><td><code>www.example.com</code></td><td><code>example.com</code></td><td>Opsional; untuk redirect www</td></tr></tbody></table></div>
+<h3>1.1 Periksa resolusi DNS</h3>
+<p class="where"><strong>Komputer lokal: terminal di komputermu, akun user biasa (bukan di VPS)</strong></p>
+<pre><code># Check DNS resolution for example.com (replace with your real domain)
+getent ahosts example.com
+
+# Optional: query A and AAAA records explicitly if dig is installed
+dig +short A example.com
+dig +short AAAA example.com</code></pre>
+<p><strong>Tanda berhasil:</strong> Hasil A harus cocok dengan IPv4 VPS. AAAA kosong normal jika IPv6 tidak dipasang. Jika alamat masih lama, tunggu sesuai TTL lalu periksa lagi. <code>dig</code> bersifat opsional dan memerlukan pemasangan tersendiri jika belum tersedia.</p>
+<p>Sertifikat wildcard memerlukan DNS-01 dan konfigurasi tambahan; jalur ini memakai nama domain spesifik.</p>
+<h2 id="id-s3">2. Buka port 80 dan 443 di firewall UFW</h2>
+<p>HTTP-01 memakai port <code>80</code>; HTTPS dan TLS-ALPN-01 memakai port <code>443</code>. Pertahankan akses SSH dari A1 dan buka kedua port ini, termasuk di firewall jaringan penyedia jika ada. Port <code>3000</code> tetap tertutup.</p>
+<h3>2.1 Izinkan HTTP dan HTTPS</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
+<pre><code># Allow HTTP (port 80) for ACME HTTP-01 validation and HTTP-to-HTTPS redirects
+sudo ufw allow 80/tcp
+
+# Allow HTTPS (port 443) for encrypted traffic and ACME TLS-ALPN-01
+sudo ufw allow 443/tcp
+
+# Verify active firewall rules (SSH, 80/tcp, and 443/tcp only; port 3000 stays closed)
+sudo ufw status verbose</code></pre>
+<p><strong>Tanda berhasil:</strong> Harapkan UFW <code>active</code>, izin SSH, <code>80/tcp</code>, dan <code>443/tcp</code>, tanpa aturan yang membuka <code>3000</code>. Jika akses publik gagal, periksa pula firewall penyedia dan alamat IPv6 yang dipublikasikan.</p>
+<figure class="inline-fig"><img src="./2026-12-08-a4-isi-1-dns-ufw-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Papan panah mengarahkan jalur dari bola dunia ke dua gerbang perisai hijau yang terbuka, sementara pintu kecil berwarna amber tetap terkunci." /></figure>
+<p>UFW bukan satu-satunya lapisan jaringan: firewall penyedia, IPv6 yang salah, atau CDN dapat memengaruhi keterjangkauan dan validasi ACME, dan panduan ini untuk satu VPS, bukan desain multi-server atau load balancer.</p>
+<h2 id="id-s4">3. Pasang Caddy dari repositori stabil resmi</h2>
+<p>Caddy dipilih karena konfigurasi proxy ringkas dan pengelolaan HTTPS tersedia di dalam layanan. Panduan memakai repositori stabil resmi Caddy. Catatan paket Ubuntu 24.04 masih menunjukkan seri <code>2.6.2</code> per 21 Jul 2025 (S13); jangan menganggap paket bawaan sama dengan rilis stabil di repositori Caddy.</p>
+<h3>3.1 Pasang paket dan cek layanan</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
+<pre><code># Install prerequisites for adding Caddy's official apt repository
+sudo apt update
+sudo apt install --yes debian-keyring debian-archive-keyring apt-transport-https curl
+
+# Add Caddy's official GPG key and stable Debian/Ubuntu repository
+curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | sudo gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' | sudo tee /etc/apt/sources.list.d/caddy-stable.list
+sudo chmod o+r /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+sudo chmod o+r /etc/apt/sources.list.d/caddy-stable.list
+
+# Install Caddy and verify its version and systemd service
+sudo apt update
+sudo apt install --yes caddy
+caddy version
+systemctl is-active caddy</code></pre>
+<p><strong>Tanda berhasil:</strong> Harapkan versi Caddy yang terpasang dan status <code>active</code>. Paket resmi menyiapkan akun <code>caddy</code> serta layanan systemd. Jika pemasangan atau startup gagal, baca error repositori atau layanan sebelum lanjut.</p>
+<h3>3.2 Alternatif singkat: Nginx + Certbot</h3>
+<p>Jika tim sudah memakai Nginx, pertahankan jalur itu dengan konfigurasi proxy dan Certbot terpisah. Dokumentasi EFF serta Ubuntu menjelaskan pemasangan Certbot melalui snap, penerbitan untuk Nginx, timer pembaruan, dan pengujian dry-run (S8, S16). Pilih satu server untuk port publik; bagian ini bukan instruksi menjalankan keduanya sekaligus.</p>
+<h2 id="id-s5">4. Konfigurasi reverse proxy dan HTTPS otomatis</h2>
+<p>Tulis nama domain di Caddyfile agar HTTPS otomatis aktif. Caddy meneruskan header proxy standar ke aplikasi. Selesaikan DNS dan firewall sebelum meminta sertifikat.</p>
+<h3>4.1 Cadangkan dan edit Caddyfile</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
+<pre><code># Back up the default Caddyfile before replacing its contents
+sudo cp /etc/caddy/Caddyfile /etc/caddy/Caddyfile.bak
+sudo nano /etc/caddy/Caddyfile</code></pre>
+<p><strong>Tanda berhasil:</strong> Salinan <code>.bak</code> tersedia sebelum pengeditan. Jika berkas sudah berisi konfigurasi situs lain, tinjau terlebih dahulu agar tidak menimpanya tanpa sengaja.</p>
+<h3>4.2 Isi konfigurasi utama</h3>
+<p class="where"><strong>Konfigurasi /etc/caddy/Caddyfile di VPS, bukan perintah shell</strong></p>
+<pre><code># Global ACME contact email for certificate notices
+{
+	email you@example.com
+}
+
+# Reverse proxy public HTTPS traffic to the A2 app on 127.0.0.1:3000
+example.com {
+	reverse_proxy 127.0.0.1:3000
+}</code></pre>
+<p><strong>Tanda berhasil:</strong> Ganti <code>example.com</code> dan <code>you@example.com</code> dengan domain serta email milikmu. Jangan memberi awalan <code>http://</code> pada nama situs karena itu mematikan HTTPS otomatis. Validasi konfigurasi dan uji HTTPS di bawah.</p>
+<h3>4.3 Tambahkan redirect www jika diperlukan</h3>
+<p class="where"><strong>Konfigurasi /etc/caddy/Caddyfile di VPS, bukan perintah shell</strong></p>
+<pre><code># Optional: redirect www to the apex domain (enable only if www DNS record exists)
+www.example.com {
+	redir https://example.com{uri} permanent
+}</code></pre>
+<p><strong>Tanda berhasil:</strong> Tambahkan blok ini hanya jika DNS <code>www.example.com</code> sudah mengarah dengan benar. Ini redirect www ke domain utama; jangan menyamakan kode redirect eksplisit ini dengan redirect otomatis HTTP ke HTTPS.</p>
+<h3>4.4 Validasi lalu muat ulang</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
+<pre><code># Format and validate the Caddyfile before reloading the live service
+sudo caddy fmt --overwrite /etc/caddy/Caddyfile
+sudo caddy validate --config /etc/caddy/Caddyfile
+
+# Reload Caddy gracefully without dropping active connections
+sudo systemctl reload caddy
+sudo systemctl status caddy --no-pager</code></pre>
+<p><strong>Tanda berhasil:</strong> Harapkan <code>Valid configuration</code> dan layanan <code>active (running)</code>. Jika validasi gagal, perbaiki error sebelum reload. Caddy mempertahankan konfigurasi berjalan ketika reload konfigurasi baru gagal.</p>
+<p>Untuk percobaan berulang, dokumentasi menyarankan endpoint staging ACME agar tidak menghabiskan batas produksi (S11). Sertifikat staging tidak dipercaya browser. Gunakan opsi global <code>acme_ca</code> sesuai dokumentasi, kemudian hapus pengaturan staging dan reload sebelum pemeriksaan produksi.</p>
+<figure class="inline-fig"><img src="./2026-12-08-a4-isi-2-caddy-proxy-https-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Jalur bercahaya menghubungkan kapsul bergembok ke kubus aplikasi krem melalui gerbang hijau-krem." /></figure>
+<h2 id="id-s6">5. Verifikasi HTTPS dan kesiapan pembaruan otomatis</h2>
+<p>Uji dari komputer lokal melalui DNS dan jalur publik. Periksa redirect, aplikasi, kepercayaan sertifikat, dan kesiapan pembaruan secara terpisah.</p>
+<h3>5.1 Uji redirect dan respons aplikasi</h3>
+<p class="where"><strong>Komputer lokal: terminal di komputermu, akun user biasa (bukan di VPS)</strong></p>
+<pre><code># Confirm HTTP (port 80) redirects automatically to HTTPS (308 Permanent Redirect)
+curl -I http://example.com
+
+# Confirm HTTPS (port 443) returns a valid response from the app
+curl -I https://example.com
+
+# Follow the redirect end-to-end and inspect the first lines of the app response
+curl -fsSL http://example.com | head -n 5</code></pre>
+<p><strong>Tanda berhasil:</strong> HTTP harus beralih ke HTTPS dengan <code>308</code> dan header <code>Location</code>. GET terakhir harus mengembalikan JSON aplikasi. Catatan kesinambungan A2: contoh Python hanya mengimplementasikan GET; pemeriksaan HEAD lewat <code>curl -I</code> pada HTTPS dapat membalas <code>501</code>, bukan <code>200</code>, meskipun proxy bekerja. Gunakan hasil GET untuk memeriksa aplikasi. Jika muncul <code>502</code>, periksa backend lokal dan portnya.</p>
+<p>HTTPS tidak mengubah contoh <code>http.server</code> dari A2 menjadi server aplikasi produksi, dan kesiapan perpanjangan tidak membuktikan perpanjangan sudah terjadi; profil sertifikat, jadwal, dan batas laju cepat berubah, jadi cek sumber resmi.</p>
+<h3>5.2 Periksa sertifikat TLS</h3>
+<p class="where"><strong>Komputer lokal: terminal di komputermu, akun user biasa (bukan di VPS)</strong></p>
+<pre><code># Inspect TLS version, certificate issuer, validity window, and trust verification
+curl -Iv https://example.com 2&gt;&amp;1 | grep -E "SSL connection using|subject:|start date:|expire date:|issuer:|SSL certificate verify"</code></pre>
+<p><strong>Tanda berhasil:</strong> Periksa versi TLS, penerbit publik, masa berlaku, dan verifikasi kepercayaan tanpa <code>-k</code>. Bentuk keluaran bergantung pada build curl/TLS; baris grep kosong bukan bukti sertifikat gagal atau berhasil. Profil sertifikat dapat berbeda, jadi baca tanggal sebenarnya.</p>
+<h3>5.3 Periksa log dan penyimpanan persisten</h3>
+<p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
+<pre><code># Confirm Caddy starts automatically on reboot and review recent ACME logs
+systemctl is-enabled caddy
+sudo journalctl -u caddy -n 40 --no-pager
+
+# Confirm managed certificates are stored in Caddy's persistent data directory
+sudo ls -la /var/lib/caddy/.local/share/caddy/certificates/</code></pre>
+<p><strong>Tanda berhasil:</strong> Harapkan <code>enabled</code>, log penerbitan berhasil tanpa galat ACME berulang, serta sertifikat pada direktori persisten. Caddy mengelola pembaruan di dalam daemon, tanpa timer Certbot terpisah. Ini memeriksa kesiapan; belum membuktikan satu siklus pembaruan nyata sudah terjadi.</p>
+<figure class="inline-fig"><img src="./2026-12-08-a4-isi-3-cek-tls-renew-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Segel sertifikat bertanda centang hijau dikelilingi dua panah melingkar, dengan lampu indikator hijau di atasnya." /></figure>
+<h2 id="id-s7">Checklist akhir</h2>
+<table data-fw-checklist="connect-domain-and-https-on-vps">
+<thead><tr><th>Langkah</th><th>Sudah?</th></tr></thead>
+<tbody>
+<tr><td>0. Backend A2 aktif di <code>127.0.0.1:3000</code></td><td>☐</td></tr>
+<tr><td>1. DNS A cocok dengan IPv4 VPS; AAAA hanya dipasang jika IPv6 bekerja</td><td>☐</td></tr>
+<tr><td>2. UFW dan firewall penyedia mengizinkan SSH, TCP <code>80</code>, dan TCP <code>443</code>; port <code>3000</code> tidak dibuka</td><td>☐</td></tr>
+<tr><td>3. Caddy terpasang dari repositori resmi; layanan aktif dan <code>enabled</code></td><td>☐</td></tr>
+<tr><td>4. <code>caddy validate</code> lolos pada Caddyfile yang meneruskan ke <code>127.0.0.1:3000</code>; backend tetap di <code>127.0.0.1:3000</code></td><td>☐</td></tr>
+<tr><td>5. HTTP beralih ke HTTPS dengan <code>308</code>; GET aplikasi berhasil dan kepercayaan sertifikat lulus tanpa <code>-k</code>; data sertifikat persisten tersedia dan log bebas galat ACME berulang</td><td>☐</td></tr>
+<tr><td>Seluruh checklist ditinjau sebelum lanjut ke A5</td><td>☐</td></tr>
+</tbody>
+</table>
+<h2 id="id-agent">Terapkan lewat agent-mu</h2>
+<div class="warn-box"><p>Jangan tempel token, password, atau key ke chat agent.</p></div>
+<div class="pm-toggle" role="group" aria-label="Versi prompt" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Siap pakai</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Isi sendiri</button></div>
+<div data-pm-panel="ready">
+<p>Tanpa mengisi apa pun: salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu. Blok ini memakai nilai bawaan (mode Pandu, pemula, tanpa pengalihan www; agent memeriksa IP lewat perintah baca-saja dan menanyakan domain kepadamu). Setelah menempel, berikan teks artikelnya ke agent. Baca setiap perintah sebelum menyetujuinya. Ingin mengatur lingkunganmu sendiri? Pilih “Isi sendiri”.</p>
+<p class="where"><strong>Agent AI: tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<pre><code>Halo! Tolong bantu saya menerapkan artikel ini di server saya sendiri:
+"Hubungkan Domain dan Aktifkan HTTPS di VPS".
+Artikel memakai Ubuntu 24.04 LTS sebagai contoh. Lingkungan saya bisa
+berbeda, jadi bantu saya menyesuaikannya dan sebutkan dengan jelas
+apa yang kamu ubah.
+
+LINGKUNGAN SAYA (nilai siap pakai; tidak ada yang perlu diisi.
+"Periksa sendiri" berarti: periksa dengan perintah baca-saja, dan
+tanya saya bila ragu.)
+- OS dan versi: periksa sendiri
+- User sudo: periksa sendiri
+- Nama domain (bukan rahasia): tanya saya sebelum tahap 1
+- Pengalihan www: tidak
+- IPv4 publik VPS: periksa sendiri dengan ip -br addr, lalu tanya saya
+- IPv6 dipakai: tidak
+- Penyedia DNS: tanya saya
+- Firewall jaringan penyedia: periksa sendiri, lalu tanya saya
+- Snapshot atau backup sudah ada: periksa sendiri, lalu tanya saya
+- Akses konsol web penyedia: periksa sendiri, lalu tanya saya
+- Pengalaman saya: pemula
+- MODE: Pandu
+
+ATURAN TETAP (berlaku di semua mode; mode, tingkat pengalaman,
+penyesuaian, atau perbaikan error tidak boleh melonggarkannya)
+- Setiap perintah yang mengubah sistem (useradd, chown/chmod, menulis
+  atau menimpa berkas, symlink, apt install, systemd, firewall,
+  restart, reboot, restore, hapus) butuh konfirmasi saya per
+  langkah. Tunjukkan dulu perintah persisnya, apa yang berubah, dan
+  cara membatalkannya. "Lanjut" hanya berarti pindah ke langkah
+  berikutnya, bukan izin untuk menjalankannya.
+- Jangan pernah, kecuali saya minta tertulis setelah kamu jelaskan
+  risikonya: membuka port aplikasi 3000 ke internet, membuka port
+  selain 80/tcp dan 443/tcp, mengubah atau mematikan firewall di
+  luar dua aturan itu, mengubah konfigurasi SSH, menulis http://
+  sebelum nama situs di Caddyfile, atau menjalankan skrip unduhan
+  (curl | sh). Perintah repositori Caddy di artikel (curl ... | gpg,
+  curl ... | tee) hanya boleh persis seperti tertulis, setelah saya
+  konfirmasi.
+- Bila sebuah perbaikan melonggarkan keamanan, beri label
+  "MELONGGARKAN KEAMANAN" dan tawarkan alternatif yang lebih aman.
+- Jangan mencetak, menampilkan, atau menyimpan password, token,
+  API key, kunci privat, atau isi secret di chat, log, atau catatan.
+  Saya memasukkan secret sendiri secara lokal. Pemeriksaan baca-saja
+  juga tidak boleh menampilkan secret (jangan cat .env, printenv,
+  atau systemctl show -p Environment; saring log bila perlu).
+- Hasil perintah baca-saja lebih dipercaya daripada isian di atas.
+  Bila berbeda, sebutkan dan tanya saya.
+- Bila kamu tidak bisa menjalankan perintah sendiri, berikan
+  perintahnya dan saya tempel hasilnya (tanpa secret). Jangan pernah
+  mengarang output.
+- Catatan DNS saya ubah sendiri di panel penyedia DNS saya. Biarkan
+  aplikasi A2 hanya di 127.0.0.1:3000.
+- Tingkat pengalaman saya hanya mengubah kedalaman penjelasan, bukan
+  jumlah konfirmasi.
+
+MODE (pakai yang saya pilih; bila kosong, pakai Pandu). Mode hanya
+mengatur penyesuaian dan cara pemeriksaan baca-saja dikelompokkan;
+aturan tetap selalu berlaku.
+- Ketat: pakai perintah artikel apa adanya, satu tahap per giliran.
+  Bila ada yang tidak cocok dengan server saya, berhenti, jelaskan
+  bedanya, dan tanya apakah saya mau pindah ke Pandu. Jangan
+  menyesuaikan sendiri.
+- Pandu: kamu boleh menyesuaikan perintah ke lingkungan saya; beri
+  label tiap perintah "dari artikel" atau "penyesuaianku" dan
+  jelaskan alasannya.
+- Cepat: seperti Pandu, tetapi beberapa pemeriksaan baca-saja boleh
+  digabung dalam satu giliran.
+
+Cara bekerja:
+1. Mulailah dengan meringkas lingkungan dan mode saya, lalu tunggu
+   saya membenarkannya. Minta teks artikel lengkap bila belum ada;
+   itu acuan utama. Periksa server saya dengan perintah baca-saja
+   (mis. systemctl is-active app.service, ip -br addr, ss -tlnp)
+   dan cocokkan dengan lingkungan saya di atas.
+2. Jelaskan tiap tahap singkat dengan bahasa sederhana, sesuai
+   tingkat pengalaman saya.
+3. Sebelum perubahan, pastikan saya punya snapshot atau backup dan
+   tahu cara membuka konsol web penyedia. Bila saya memilih lanjut
+   tanpa snapshot, minta saya menulis bahwa saya menerima risikonya,
+   lalu lanjutkan. Pertahankan sesi SSH yang sedang terbuka; bila
+   sebuah langkah bisa memengaruhi SSH atau firewall, uji akses dari
+   sesi kedua sebelum menutup sesi lama.
+4. Cocokkan tiap hasil dengan tanda berhasil di artikel. Jika berbeda
+   atau muncul error, jangan mengubah apa pun dulu: jalankan
+   pemeriksaan baca-saja (status, log, versi), jelaskan dugaan
+   penyebabnya, usulkan perbaikan, lalu tunggu konfirmasi saya. Bila
+   dua usulan perbaikan berturut-turut gagal, berhenti, ringkas yang
+   sudah dicoba, dan sarankan rollback atau bantuan manusia.
+5. Jujur soal ketidakpastian. Jangan menjanjikan hasil atau keamanan
+   penuh.
+
+Tahap, sesuai urutan artikel. Tahap 2 sampai 4 mengubah sistem,
+jadi aturan konfirmasi berlaku di setiap langkahnya.
+0. Periksa app.service di 127.0.0.1:3000 dan jaringan dari A2.
+1. Saya sendiri mengatur record DNS A (serta AAAA atau CNAME www bila
+   dipakai) di penyedia DNS saya. Periksa resolusi dengan getent
+   ahosts dan, bila terpasang, dig, seperti di artikel. Perhitungkan
+   TTL.
+2. Pertahankan SSH; setelah konfirmasi, izinkan 80/tcp dan 443/tcp
+   di UFW sesuai artikel. Jangan buka 3000. Saya memeriksa firewall
+   penyedia; AAAA hanya dipakai bila IPv6 bekerja.
+3. Pasang Caddy dari repositori stabil resmi memakai blok artikel.
+   Jangan beralih ke alternatif Nginx + Certbot secara otomatis.
+4. Cadangkan /etc/caddy/Caddyfile ke /etc/caddy/Caddyfile.bak.
+   Minta izin sebelum menimpa. Gunakan konfigurasi persis artikel,
+   opsional www hanya bila DNS-nya siap. Jalankan caddy fmt
+   --overwrite /etc/caddy/Caddyfile dan validasi sesuai artikel.
+   Minta izin sebelum systemctl reload caddy.
+5. Uji redirect HTTP 308, GET aplikasi, sertifikat tepercaya, log,
+   dan /var/lib/caddy/.local/share/caddy/certificates/.
+   Bedakan HEAD dari GET pada contoh Python A2 sesuai artikel.
+   Jangan menganggap kesiapan renewal sebagai renewal yang teruji.
+
+Akhiri dengan status tiap tahap: lolos, gagal, belum, dilewati, atau
+cek manual, plus daftar singkat semua tempat kamu menyesuaikan artikel.</code></pre>
+</div>
+<div data-pm-panel="fill">
+<p>Ganti setiap <code>[ISI: ...]</code> dengan nilaimu sendiri, lalu salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu. Isian yang kamu kosongkan atau jawab “tidak tahu” akan diperiksa agent lewat perintah baca-saja. Setelah menempel, berikan teks artikelnya ke agent. Baca setiap perintah sebelum menyetujuinya.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Isian</th><th>Contoh</th><th>Boleh kosong?</th></tr></thead><tbody><tr><td>OS dan versi</td><td>Ubuntu 24.04 / Debian 12 / tidak tahu</td><td>Boleh, agent memeriksa lewat perintah baca-saja</td></tr><tr><td>User sudo</td><td><code>ubuntu</code></td><td>Boleh, agent memeriksa</td></tr><tr><td>Nama domain (bukan rahasia)</td><td><code>example.com</code></td><td>Tidak, agent membutuhkannya di tahap 1, 4, dan 5</td></tr><tr><td>Pengalihan www</td><td>ya / tidak</td><td>Boleh, kosong berarti tidak</td></tr><tr><td>IPv4 publik VPS</td><td><code>203.0.113.10</code> (contoh)</td><td>Boleh, agent memeriksa</td></tr><tr><td>IPv6 dipakai</td><td>ya / tidak / tidak tahu</td><td>Boleh, kosong berarti tidak</td></tr><tr><td>Penyedia DNS</td><td>Cloudflare / panel registrar / lainnya</td><td>Boleh</td></tr><tr><td>Firewall jaringan penyedia</td><td>ada / tidak ada / tidak tahu</td><td>Boleh</td></tr><tr><td>Snapshot atau backup sudah ada</td><td>ya / tidak / tidak tahu</td><td>Boleh, agent tetap bertanya sebelum mengubah apa pun</td></tr><tr><td>Akses konsol web penyedia</td><td>ya / tidak / tidak tahu</td><td>Boleh</td></tr><tr><td>Pengalaman saya</td><td>pemula / menengah / mahir</td><td>Boleh, kosong berarti pemula</td></tr><tr><td>MODE</td><td>Ketat / Pandu / Cepat</td><td>Boleh, kosong berarti Pandu</td></tr></tbody></table></div>
+<p>Jangan isi password, token, atau key di isian mana pun.</p>
+<p class="where"><strong>Agent AI: tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<pre><code>Halo! Tolong bantu saya menerapkan artikel ini di server saya sendiri:
+"Hubungkan Domain dan Aktifkan HTTPS di VPS".
+Artikel memakai Ubuntu 24.04 LTS sebagai contoh. Lingkungan saya bisa
+berbeda, jadi bantu saya menyesuaikannya dan sebutkan dengan jelas
+apa yang kamu ubah.
+
+LINGKUNGAN SAYA (setiap [ISI: ...] sudah saya ganti dengan nilai saya;
+jangan pernah isi password, token, atau key di isian ini. Isian yang
+dikosongkan, tetap berupa [ISI: ...], atau dijawab "tidak tahu"
+berarti: periksa sendiri dengan perintah baca-saja, dan tanya saya
+bila ragu.)
+- OS dan versi: [ISI: Ubuntu 24.04 / Debian 12 / tidak tahu]
+- User sudo: [ISI: nama user sudo-mu, mis. ubuntu]
+- Nama domain (bukan rahasia): [ISI: mis. example.com]
+- Pengalihan www: [ISI: ya / tidak; kosong = tidak]
+- IPv4 publik VPS: [ISI: dari panel penyedia]
+- IPv6 dipakai: [ISI: ya / tidak / tidak tahu; kosong = tidak]
+- Penyedia DNS: [ISI: mis. Cloudflare / panel registrar / lainnya]
+- Firewall jaringan penyedia: [ISI: ada / tidak ada / tidak tahu]
+- Snapshot atau backup sudah ada: [ISI: ya / tidak / tidak tahu]
+- Akses konsol web penyedia: [ISI: ya / tidak / tidak tahu]
+- Pengalaman saya: [ISI: pemula / menengah / mahir; kosong = pemula]
+- MODE: [ISI: Ketat / Pandu / Cepat; kosong = Pandu]
+
+ATURAN TETAP (berlaku di semua mode; mode, tingkat pengalaman,
+penyesuaian, atau perbaikan error tidak boleh melonggarkannya)
+- Setiap perintah yang mengubah sistem (useradd, chown/chmod, menulis
+  atau menimpa berkas, symlink, apt install, systemd, firewall,
+  restart, reboot, restore, hapus) butuh konfirmasi saya per
+  langkah. Tunjukkan dulu perintah persisnya, apa yang berubah, dan
+  cara membatalkannya. "Lanjut" hanya berarti pindah ke langkah
+  berikutnya, bukan izin untuk menjalankannya.
+- Jangan pernah, kecuali saya minta tertulis setelah kamu jelaskan
+  risikonya: membuka port aplikasi 3000 ke internet, membuka port
+  selain 80/tcp dan 443/tcp, mengubah atau mematikan firewall di
+  luar dua aturan itu, mengubah konfigurasi SSH, menulis http://
+  sebelum nama situs di Caddyfile, atau menjalankan skrip unduhan
+  (curl | sh). Perintah repositori Caddy di artikel (curl ... | gpg,
+  curl ... | tee) hanya boleh persis seperti tertulis, setelah saya
+  konfirmasi.
+- Bila sebuah perbaikan melonggarkan keamanan, beri label
+  "MELONGGARKAN KEAMANAN" dan tawarkan alternatif yang lebih aman.
+- Jangan mencetak, menampilkan, atau menyimpan password, token,
+  API key, kunci privat, atau isi secret di chat, log, atau catatan.
+  Saya memasukkan secret sendiri secara lokal. Pemeriksaan baca-saja
+  juga tidak boleh menampilkan secret (jangan cat .env, printenv,
+  atau systemctl show -p Environment; saring log bila perlu).
+- Hasil perintah baca-saja lebih dipercaya daripada isian di atas.
+  Bila berbeda, sebutkan dan tanya saya.
+- Bila kamu tidak bisa menjalankan perintah sendiri, berikan
+  perintahnya dan saya tempel hasilnya (tanpa secret). Jangan pernah
+  mengarang output.
+- Catatan DNS saya ubah sendiri di panel penyedia DNS saya. Biarkan
+  aplikasi A2 hanya di 127.0.0.1:3000.
+- Tingkat pengalaman saya hanya mengubah kedalaman penjelasan, bukan
+  jumlah konfirmasi.
+
+MODE (pakai yang saya pilih; bila kosong, pakai Pandu). Mode hanya
+mengatur penyesuaian dan cara pemeriksaan baca-saja dikelompokkan;
+aturan tetap selalu berlaku.
+- Ketat: pakai perintah artikel apa adanya, satu tahap per giliran.
+  Bila ada yang tidak cocok dengan server saya, berhenti, jelaskan
+  bedanya, dan tanya apakah saya mau pindah ke Pandu. Jangan
+  menyesuaikan sendiri.
+- Pandu: kamu boleh menyesuaikan perintah ke lingkungan saya; beri
+  label tiap perintah "dari artikel" atau "penyesuaianku" dan
+  jelaskan alasannya.
+- Cepat: seperti Pandu, tetapi beberapa pemeriksaan baca-saja boleh
+  digabung dalam satu giliran.
+
+Cara bekerja:
+1. Mulailah dengan meringkas lingkungan dan mode saya, lalu tunggu
+   saya membenarkannya. Minta teks artikel lengkap bila belum ada;
+   itu acuan utama. Periksa server saya dengan perintah baca-saja
+   (mis. systemctl is-active app.service, ip -br addr, ss -tlnp)
+   dan cocokkan dengan lingkungan saya di atas.
+2. Jelaskan tiap tahap singkat dengan bahasa sederhana, sesuai
+   tingkat pengalaman saya.
+3. Sebelum perubahan, pastikan saya punya snapshot atau backup dan
+   tahu cara membuka konsol web penyedia. Bila saya memilih lanjut
+   tanpa snapshot, minta saya menulis bahwa saya menerima risikonya,
+   lalu lanjutkan. Pertahankan sesi SSH yang sedang terbuka; bila
+   sebuah langkah bisa memengaruhi SSH atau firewall, uji akses dari
+   sesi kedua sebelum menutup sesi lama.
+4. Cocokkan tiap hasil dengan tanda berhasil di artikel. Jika berbeda
+   atau muncul error, jangan mengubah apa pun dulu: jalankan
+   pemeriksaan baca-saja (status, log, versi), jelaskan dugaan
+   penyebabnya, usulkan perbaikan, lalu tunggu konfirmasi saya. Bila
+   dua usulan perbaikan berturut-turut gagal, berhenti, ringkas yang
+   sudah dicoba, dan sarankan rollback atau bantuan manusia.
+5. Jujur soal ketidakpastian. Jangan menjanjikan hasil atau keamanan
+   penuh.
+
+Tahap, sesuai urutan artikel. Tahap 2 sampai 4 mengubah sistem,
+jadi aturan konfirmasi berlaku di setiap langkahnya.
+0. Periksa app.service di 127.0.0.1:3000 dan jaringan dari A2.
+1. Saya sendiri mengatur record DNS A (serta AAAA atau CNAME www bila
+   dipakai) di penyedia DNS saya. Periksa resolusi dengan getent
+   ahosts dan, bila terpasang, dig, seperti di artikel. Perhitungkan
+   TTL.
+2. Pertahankan SSH; setelah konfirmasi, izinkan 80/tcp dan 443/tcp
+   di UFW sesuai artikel. Jangan buka 3000. Saya memeriksa firewall
+   penyedia; AAAA hanya dipakai bila IPv6 bekerja.
+3. Pasang Caddy dari repositori stabil resmi memakai blok artikel.
+   Jangan beralih ke alternatif Nginx + Certbot secara otomatis.
+4. Cadangkan /etc/caddy/Caddyfile ke /etc/caddy/Caddyfile.bak.
+   Minta izin sebelum menimpa. Gunakan konfigurasi persis artikel,
+   opsional www hanya bila DNS-nya siap. Jalankan caddy fmt
+   --overwrite /etc/caddy/Caddyfile dan validasi sesuai artikel.
+   Minta izin sebelum systemctl reload caddy.
+5. Uji redirect HTTP 308, GET aplikasi, sertifikat tepercaya, log,
+   dan /var/lib/caddy/.local/share/caddy/certificates/.
+   Bedakan HEAD dari GET pada contoh Python A2 sesuai artikel.
+   Jangan menganggap kesiapan renewal sebagai renewal yang teruji.
+
+Akhiri dengan status tiap tahap: lolos, gagal, belum, dilewati, atau
+cek manual, plus daftar singkat semua tempat kamu menyesuaikan artikel.</code></pre>
+</div>
+<p><strong>Tanda berhasil:</strong> Agent memulai dengan meringkas lingkungan dan mode kamu, memeriksa server lewat perintah baca-saja, memberi label pada setiap penyesuaian dari artikel, dan meminta konfirmasi khusus sebelum setiap langkah yang mengubah sistem. Jika hasil berbeda atau ada error, agent menjalankan pemeriksaan baca-saja, mengusulkan perbaikan, dan menunggu konfirmasi kamu. Hasil diperiksa tanpa menampilkan secret.</p>
+<h2 id="id-s9">Sumber dan tanggal tinjauan</h2>
+
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Sumber</th><th>Tanggal terbit/pembaruan</th><th>Tanggal pemeriksaan</th></tr></thead><tbody><tr><td>S1: Caddy Documentation, Install (Debian, Ubuntu, Raspbian), <a href="https://caddyserver.com/docs/install" rel="noopener">S1</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S2: Caddy Documentation, Automatic HTTPS, <a href="https://caddyserver.com/docs/automatic-https" rel="noopener">S2</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S3: Caddy Documentation, Reverse proxy quick-start, <a href="https://caddyserver.com/docs/quick-starts/reverse-proxy" rel="noopener">S3</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S4: Caddy Documentation, Keep Caddy Running (Linux Service), <a href="https://caddyserver.com/docs/running" rel="noopener">S4</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S5: Caddy Documentation, Global options (<code>email</code>, <code>acme_ca</code>, <code>renewal_window_ratio</code>), <a href="https://caddyserver.com/docs/caddyfile/options" rel="noopener">S5</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S6: Caddy Documentation, <code>reverse_proxy</code> directive &amp; Command Line (<code>caddy validate</code>, <code>caddy fmt</code>), <a href="https://caddyserver.com/docs/caddyfile/directives/reverse_proxy" rel="noopener">S6.1</a> · <a href="https://caddyserver.com/docs/command-line" rel="noopener">S6.2</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S7: Caddy Documentation, <code>redir</code> directive &amp; Caddyfile Concepts, <a href="https://caddyserver.com/docs/caddyfile/directives/redir" rel="noopener">S7.1</a> · <a href="https://caddyserver.com/docs/caddyfile/concepts" rel="noopener">S7.2</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S8: Ubuntu Server Documentation, Firewall (UFW) &amp; Obtain TLS certificates, <a href="https://documentation.ubuntu.com/server/how-to/security/firewalls/" rel="noopener">S8.1</a> · <a href="https://documentation.ubuntu.com/server/how-to/security/obtain-tls-certificates/" rel="noopener">S8.2</a></td><td>Tidak dicantumkan pada halaman (copyright 2026)</td><td>8 Des 2026</td></tr><tr><td>S9: Let's Encrypt Documentation, How It Works &amp; Challenge Types, <a href="https://letsencrypt.org/how-it-works/" rel="noopener">S9.1</a> · <a href="https://letsencrypt.org/docs/challenge-types/" rel="noopener">S9.2</a></td><td>How It Works: 2 Agt 2025; Challenge Types: 12 Feb 2026</td><td>8 Des 2026</td></tr><tr><td>S10: Let's Encrypt Documentation, Profiles &amp; FAQ, <a href="https://letsencrypt.org/docs/profiles/" rel="noopener">S10.1</a> · <a href="https://letsencrypt.org/docs/faq/" rel="noopener">S10.2</a></td><td>Profiles: 4 Okt 2026; FAQ: 28 Apr 2025</td><td>8 Des 2026</td></tr><tr><td>S11: Let's Encrypt Documentation, Rate Limits &amp; Staging Environment, <a href="https://letsencrypt.org/docs/rate-limits/" rel="noopener">S11.1</a> · <a href="https://letsencrypt.org/docs/staging-environment/" rel="noopener">S11.2</a></td><td>Rate Limits: 5 Agt 2026; Staging: 10 Apr 2026</td><td>8 Des 2026</td></tr><tr><td>S12: RFC Editor, RFC 2606, RFC 5737, RFC 3849, <a href="https://www.rfc-editor.org/rfc/rfc2606" rel="noopener">S12.1</a> · <a href="https://www.rfc-editor.org/rfc/rfc5737" rel="noopener">S12.2</a> · <a href="https://www.rfc-editor.org/rfc/rfc3849" rel="noopener">S12.3</a></td><td>RFC 2606: Jun 1999; RFC 5737: Jan 2010; RFC 3849: Jul 2004</td><td>8 Des 2026</td></tr><tr><td>S13: Ubuntu Changelogs (resmi), Daftar paket <code>caddy</code> (<code>universe</code>), <a href="https://changelogs.ubuntu.com/changelogs/pool/universe/c/caddy/" rel="noopener">S13</a></td><td>Cabang 24.04 terakhir <code>caddy_2.6.2-6ubuntu0.24.04.3/</code> bertanggal 21 Jul 2025</td><td>8 Des 2026</td></tr><tr><td>S14: Ubuntu Changelogs (resmi), Daftar paket <code>nginx</code> (<code>main</code>), <a href="https://changelogs.ubuntu.com/changelogs/pool/main/n/nginx/" rel="noopener">S14</a></td><td>Cabang 24.04 terakhir <code>nginx_1.24.0-2ubuntu7.21/</code> bertanggal 20 Nov 2026</td><td>8 Des 2026</td></tr><tr><td>S15: Ubuntu Changelogs (resmi), Daftar paket <code>python-certbot</code> (<code>universe</code>), <a href="https://changelogs.ubuntu.com/changelogs/pool/universe/p/python-certbot/" rel="noopener">S15</a></td><td>Cabang 24.04 <code>python-certbot_2.9.0-1/</code> (15 Feb 2024) &amp; <code>2.9.0-1.1/</code> (24 Jul 2024)</td><td>8 Des 2026</td></tr><tr><td>S16: EFF Certbot Instructions (Nginx on Linux/snap), <a href="https://certbot.eff.org/instructions?ws=nginx&amp;os=snap" rel="noopener">S16</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr><tr><td>S17: Nginx Official Docs (<code>ngx_http_proxy_module</code>), <code>curl</code> Manpage, <code>getent(1)</code>, <a href="https://nginx.org/en/docs/http/ngx_http_proxy_module.html" rel="noopener">S17.1</a> · <a href="https://curl.se/docs/manpage.html" rel="noopener">S17.2</a> · <a href="https://man7.org/linux/man-pages/man1/getent.1.html" rel="noopener">S17.3</a></td><td>Tidak dicantumkan pada halaman</td><td>8 Des 2026</td></tr></tbody></table></div>
+<h2 id="id-s10">Tanya jawab</h2>
+{{faq}}
+<p>Informasi ini cepat berubah; cek sumber resmi untuk versi yang terpasang.</p>
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke A5</h2><p>Setelah DNS, HTTPS, dan respons aplikasi lolos pemeriksaan, lanjutkan ke A5 untuk mencadangkan aplikasi serta konfigurasi VPS dan menguji pemulihannya.</p></div><a class="btn btn-lime" href="#id-s7">Cek daftar periksa</a></div>

@@ -1,0 +1,370 @@
+{
+  "slug": "connect-domain-and-https-on-vps",
+  "kind": "article",
+  "date": "2026-12-08",
+  "hero": "2026-12-08-a4-hero-a-v1",
+  "ogImage": "2026-12-08-a4-hero-b-v1",
+  "ogAlt": "A miniature globe and a cream server are linked by a green bridge with a padlock beneath a glass arch.",
+  "moreRead": [
+    {
+      "slug": "secure-your-first-vps",
+      "flat": true
+    },
+    {
+      "slug": "monitor-vps-apps-and-security-updates",
+      "flat": true
+    },
+    {
+      "slug": "deploy-app-on-vps-with-systemd",
+      "flat": true
+    }
+  ],
+  "editions": {
+    "root": {
+      "langScript": "v1",
+      "components": [
+        "preview",
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm"
+      ],
+      "dateModified": "2026-12-08",
+      "absHome": true,
+      "pmKey": "a4-pm",
+      "styles": [
+        "@style-u866b24.html",
+        "@style-u458368.html",
+        "@series-style-pv.html",
+        "@style-dr-css-cb3f63.html",
+        "@style-fw-checklist-css.html",
+        "@style-sp-css.html"
+      ],
+      "head": {
+        "en": {
+          "title": "Connect Your Domain and Enable HTTPS on a VPS",
+          "desc": "Connect a domain to your Ubuntu 24.04 VPS with Caddy automatic HTTPS: point DNS A/AAAA records, open UFW ports 80/443, proxy 127.0.0.1:3000, verify TLS.",
+          "ogTitle": "Connect Your Domain and Enable HTTPS on a VPS",
+          "ogDesc": "Connect a domain to your Ubuntu 24.04 VPS with Caddy automatic HTTPS: point DNS A/AAAA records, open UFW ports 80/443, proxy 127.0.0.1:3000, verify TLS.",
+          "ogAlt": "A miniature globe and a cream server are linked by a green bridge with a padlock beneath a glass arch.",
+          "twTitle": "Connect Your Domain and Enable HTTPS on a VPS",
+          "twDesc": "Connect a domain to your Ubuntu 24.04 VPS with Caddy automatic HTTPS: point DNS A/AAAA records, open UFW ports 80/443, proxy 127.0.0.1:3000, verify TLS.",
+          "ld": {
+            "style": "inline",
+            "image": "2026-12-08-a4-hero-a-v1.png",
+            "bp": [
+              "headline",
+              "alternativeHeadline",
+              "description",
+              "inLanguage",
+              "author",
+              "datePublished",
+              "dateModified",
+              "mainEntityOfPage",
+              "url",
+              "image"
+            ],
+            "crumb": false,
+            "cfgFaq": [
+              "@type",
+              "inLanguage",
+              "mainEntity"
+            ],
+            "desc": "Connect a domain to your Ubuntu 24.04 VPS with Caddy automatic HTTPS: point DNS A/AAAA records, open UFW ports 80/443, proxy 127.0.0.1:3000, verify TLS.",
+            "faqLang": "en",
+            "authorUrl": false
+          }
+        }
+      },
+      "en": {
+        "cat": "Security & Infrastructure",
+        "title": "Connect Your Domain and Enable HTTPS on a VPS",
+        "desc": "Connect a domain to your Ubuntu 24.04 VPS with Caddy automatic HTTPS: point DNS A/AAAA records, open UFW ports 80/443, proxy 127.0.0.1:3000, verify TLS.",
+        "readMin": 13,
+        "bylineExtra": "",
+        "heroAlt": "A glowing green bridge with a glass padlock at its center connects a miniature globe to a cream server tower.",
+        "toc": "<li><a href=\"#en-s1\">0. Confirm your A2 app is ready for a proxy</a></li><li><a href=\"#en-s2\">1. Point your domain DNS records to the VPS IP</a></li><li><a href=\"#en-s3\">2. Open ports 80 and 443 in the UFW firewall</a></li><li><a href=\"#en-s4\">3. Install Caddy from the official stable repository</a></li><li><a href=\"#en-s5\">4. Configure the reverse proxy and automatic HTTPS</a></li><li><a href=\"#en-s6\">5. Verify HTTPS and automatic renewal readiness</a></li><li><a href=\"#en-s7\">Final checklist</a></li><li><a href=\"#en-agent\">Apply it with your AI agent</a></li><li><a href=\"#en-s9\">Sources and review date</a></li><li><a href=\"#en-s10\">Frequently asked questions</a></li>",
+        "body": "connect-domain-and-https-on-vps/root.en.body.html",
+        "cta": {
+          "title": "HTTPS up and running?",
+          "text": "Match your result against the 7-item final checklist before moving on to A5.",
+          "href": "#en-s7",
+          "btn": "Open the checklist"
+        },
+        "cardCats": {
+          "monitor-vps-apps-and-security-updates": "Security & Infrastructure"
+        }
+      },
+      "id": {
+        "cat": "Keamanan & Infrastruktur",
+        "title": "Hubungkan Domain dan Aktifkan HTTPS di VPS",
+        "desc": "Hubungkan domain ke VPS Ubuntu 24.04 dan aktifkan HTTPS otomatis lewat Caddy reverse proxy: atur DNS A/AAAA, buka UFW 80/443, redirect 308, dan cek TLS.",
+        "readMin": 12,
+        "bylineExtra": "",
+        "heroAlt": "Jembatan hijau bercahaya dengan gembok kaca di tengah menghubungkan bola dunia mini ke menara server krem.",
+        "toc": "<li><a href=\"#id-s1\">0. Pastikan aplikasi A2 siap menerima proxy</a></li><li><a href=\"#id-s2\">1. Arahkan catatan DNS domain ke IP VPS</a></li><li><a href=\"#id-s3\">2. Buka port 80 dan 443 di firewall UFW</a></li><li><a href=\"#id-s4\">3. Pasang Caddy dari repositori stabil resmi</a></li><li><a href=\"#id-s5\">4. Konfigurasi reverse proxy dan HTTPS otomatis</a></li><li><a href=\"#id-s6\">5. Verifikasi HTTPS dan kesiapan pembaruan otomatis</a></li><li><a href=\"#id-s7\">Checklist akhir</a></li><li><a href=\"#id-agent\">Terapkan lewat agent-mu</a></li><li><a href=\"#id-s9\">Sumber dan tanggal tinjauan</a></li><li><a href=\"#id-s10\">Tanya jawab</a></li>",
+        "body": "connect-domain-and-https-on-vps/root.id.body.html",
+        "cta": {
+          "title": "HTTPS sudah aktif?",
+          "text": "Cocokkan hasilmu dengan checklist akhir 7 butir sebelum lanjut ke A5.",
+          "href": "#id-s7",
+          "btn": "Buka checklist"
+        },
+        "cardCats": {
+          "monitor-vps-apps-and-security-updates": "Keamanan & Infrastruktur"
+        }
+      },
+      "faq": {
+        "en": [
+          {
+            "q": "Why does this guide choose Caddy over Nginx and Certbot as the primary path?",
+            "a": "Caddy is friendlier for beginners on Ubuntu 24.04 because a reverse proxy takes just a few lines in the Caddyfile. It automatically obtains ACME certificates, redirects HTTP to HTTPS with status 308, and renews certificates in the background without installing Certbot or a separate timer. Nginx with Certbot remains a solid alternative."
+          },
+          {
+            "q": "Why must port 80 stay open in UFW when the site already uses HTTPS on port 443?",
+            "a": "Port 80 remains necessary for two practical reasons. First, the Let's Encrypt HTTP-01 domain validation challenge only runs over port 80 during both issuance and renewal. Second, visitors who type a bare domain arrive on port 80 first, allowing Caddy to automatically redirect their request to HTTPS on port 443."
+          },
+          {
+            "q": "How does Caddy renew TLS certificates automatically and when does renewal start?",
+            "a": "Caddy manages certificate renewal inside the caddy.service daemon without a separate cron job or Certbot timer. Using its default renewal_window_ratio of 0.3333, Caddy begins renewing a 90-day certificate when 30 days or less remain, or follows the issuer's ACME Renewal Information window, without dropping active user connections."
+          },
+          {
+            "q": "How do I avoid hitting Let's Encrypt rate limits while testing or troubleshooting?",
+            "a": "Let's Encrypt enforces production limits, including 5 certificates per exact set of identifiers every 7 days and 5 authorization failures per identifier per hour as of August 5, 2026. During repeated tests, point Caddy's global acme_ca option to the Let's Encrypt staging endpoint first, then remove it before going live."
+          }
+        ],
+        "id": [
+          {
+            "q": "Mengapa panduan ini memilih Caddy sebagai jalur utama dibanding Nginx dan Certbot?",
+            "a": "Caddy lebih ramah pemula di Ubuntu 24.04 karena konfigurasi reverse proxy cukup beberapa baris di Caddyfile. Caddy otomatis menerbitkan sertifikat ACME, mengalihkan HTTP ke HTTPS dengan kode 308, dan memperbarui sertifikat di latar belakang tanpa memasang Certbot atau timer terpisah. Nginx dan Certbot tetap cocok sebagai alternatif jika tim sudah terbiasa."
+          },
+          {
+            "q": "Mengapa port 80 harus tetap dibuka di UFW jika situs sudah memakai HTTPS di port 443?",
+            "a": "Port 80 tetap diperlukan untuk dua hal penting. Pertama, tantangan validasi domain HTTP-01 dari Let's Encrypt hanya berjalan melalui port 80 saat penerbitan maupun pembaruan sertifikat. Kedua, pengunjung yang mengetik alamat tanpa https tetap mendarat di port 80 terlebih dahulu agar Caddy dapat mengalihkan mereka otomatis ke HTTPS di port 443."
+          },
+          {
+            "q": "Bagaimana Caddy memperbarui sertifikat TLS secara otomatis dan kapan pembaruan dimulai?",
+            "a": "Caddy mengelola pembaruan sertifikat langsung di dalam layanan caddy.service tanpa cron atau timer Certbot terpisah. Dengan rasio bawaan renewal_window_ratio 0.3333, Caddy mulai memperbarui sertifikat 90 hari saat sisa masa berlaku 30 hari atau kurang, atau mengikuti jadwal ACME Renewal Information dari otoritas sertifikat, tanpa memutus koneksi aktif."
+          },
+          {
+            "q": "Bagaimana cara menghindari batas permintaan (rate limit) Let's Encrypt saat belajar atau uji coba?",
+            "a": "Let's Encrypt menerapkan batas permintaan produksi, seperti 5 sertifikat per set identifier persis sama per 7 hari dan 5 kegagalan otorisasi per identifier per jam per 5 Agt 2026. Saat uji coba berulang, arahkan opsi global acme_ca ke endpoint staging Let's Encrypt dulu, lalu hapus baris tersebut setelah konfigurasi siap."
+          }
+        ]
+      },
+      "pv": {
+        "noCanon": true,
+        "banner": "plain"
+      }
+    },
+    "page": {
+      "langScript": "v1",
+      "components": [
+        "preview",
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm",
+        "sec"
+      ],
+      "dateModified": "2026-12-08",
+      "absHome": true,
+      "pmKey": "a4-pm",
+      "styles": [
+        "@style-u866b24.html",
+        "@style-u458368.html",
+        "@series-style-pv.html",
+        "@style-dr-css-cb3f63.html",
+        "@style-fw-checklist-css.html",
+        "@style-sp-css.html",
+        "@series-style-fx.html",
+        "@style-pre-css.html"
+      ],
+      "head": {
+        "en": {
+          "title": "Connect Your Domain and Enable HTTPS on a VPS",
+          "desc": "Connect a domain to your Ubuntu 24.04 VPS with Caddy automatic HTTPS: point DNS A/AAAA records, open UFW ports 80/443, proxy 127.0.0.1:3000, verify TLS.",
+          "ogTitle": "Connect Your Domain and Enable HTTPS on a VPS",
+          "ogDesc": "Connect a domain to your Ubuntu 24.04 VPS with Caddy automatic HTTPS: point DNS A/AAAA records, open UFW ports 80/443, proxy 127.0.0.1:3000, verify TLS.",
+          "ogAlt": "A miniature globe and a cream server are linked by a green bridge with a padlock beneath a glass arch.",
+          "twTitle": "Connect Your Domain and Enable HTTPS on a VPS",
+          "twDesc": "Connect a domain to your Ubuntu 24.04 VPS with Caddy automatic HTTPS: point DNS A/AAAA records, open UFW ports 80/443, proxy 127.0.0.1:3000, verify TLS.",
+          "ld": {
+            "style": "inline",
+            "image": "2026-12-08-a4-hero-a-v1.png",
+            "bp": [
+              "headline",
+              "alternativeHeadline",
+              "description",
+              "inLanguage",
+              "author",
+              "datePublished",
+              "dateModified",
+              "mainEntityOfPage",
+              "url",
+              "image"
+            ],
+            "crumb": "itemPage",
+            "cfgFaq": [
+              "@type",
+              "inLanguage",
+              "mainEntity"
+            ],
+            "desc": "Connect a domain to your Ubuntu 24.04 VPS with Caddy automatic HTTPS: point DNS A/AAAA records, open UFW ports 80/443, proxy 127.0.0.1:3000, verify TLS.",
+            "faqLang": "en",
+            "authorUrl": true
+          }
+        },
+        "id": {
+          "title": "Hubungkan Domain dan Aktifkan HTTPS di VPS",
+          "desc": "Hubungkan domain ke VPS Ubuntu 24.04 dan aktifkan HTTPS otomatis lewat Caddy reverse proxy: atur DNS A/AAAA, buka UFW 80/443, redirect 308, dan cek TLS.",
+          "ogTitle": "Hubungkan Domain dan Aktifkan HTTPS di VPS",
+          "ogDesc": "Hubungkan domain ke VPS Ubuntu 24.04 dan aktifkan HTTPS otomatis lewat Caddy reverse proxy: atur DNS A/AAAA, buka UFW 80/443, redirect 308, dan cek TLS.",
+          "ogAlt": "Bola dunia mini dan server krem dihubungkan oleh jembatan hijau bergembok di bawah lengkungan kaca.",
+          "twTitle": "Hubungkan Domain dan Aktifkan HTTPS di VPS",
+          "twDesc": "Hubungkan domain ke VPS Ubuntu 24.04 dan aktifkan HTTPS otomatis lewat Caddy reverse proxy: atur DNS A/AAAA, buka UFW 80/443, redirect 308, dan cek TLS.",
+          "ld": {
+            "style": "inline",
+            "image": "2026-12-08-a4-hero-a-v1.png",
+            "bp": [
+              "headline",
+              "alternativeHeadline",
+              "description",
+              "inLanguage",
+              "author",
+              "datePublished",
+              "dateModified",
+              "mainEntityOfPage",
+              "url",
+              "image"
+            ],
+            "crumb": "itemPage",
+            "cfgFaq": [
+              "@type",
+              "inLanguage",
+              "mainEntity"
+            ],
+            "desc": "Hubungkan domain ke VPS Ubuntu 24.04 dan aktifkan HTTPS otomatis lewat Caddy reverse proxy: atur DNS A/AAAA, buka UFW 80/443, redirect 308, dan cek TLS.",
+            "faqLang": "id",
+            "authorUrl": true
+          }
+        }
+      },
+      "en": {
+        "cat": "Security & Infrastructure",
+        "title": "Connect Your Domain and Enable HTTPS on a VPS",
+        "desc": "Connect a domain to your Ubuntu 24.04 VPS with Caddy automatic HTTPS: point DNS A/AAAA records, open UFW ports 80/443, proxy 127.0.0.1:3000, verify TLS.",
+        "readMin": 13,
+        "bylineExtra": "<span class=\"dot\">·</span><span class=\"checked\">Last checked <time datetime=\"2026-12-08\">Dec 8, 2026</time></span>",
+        "heroAlt": "A glowing green bridge with a glass padlock at its center connects a miniature globe to a cream server tower.",
+        "toc": "<li><a href=\"#en-s1\">0. Confirm your A2 app is ready for a proxy</a></li><li><a href=\"#en-s2\">1. Point your domain DNS records to the VPS IP</a></li><li><a href=\"#en-s3\">2. Open ports 80 and 443 in the UFW firewall</a></li><li><a href=\"#en-s4\">3. Install Caddy from the official stable repository</a></li><li><a href=\"#en-s5\">4. Configure the reverse proxy and automatic HTTPS</a></li><li><a href=\"#en-s6\">5. Verify HTTPS and automatic renewal readiness</a></li><li><a href=\"#en-s7\">Final checklist</a></li><li><a href=\"#en-agent\">Apply it with your AI agent</a></li><li><a href=\"#en-s9\">Sources and review date</a></li><li><a href=\"#en-s10\">Frequently asked questions</a></li>",
+        "body": "connect-domain-and-https-on-vps/page.en.body.html",
+        "cta": {
+          "title": "HTTPS up and running?",
+          "text": "Match your result against the 7-item final checklist before moving on to A5.",
+          "href": "#en-s7",
+          "btn": "Open the checklist"
+        },
+        "cardCats": {
+          "monitor-vps-apps-and-security-updates": "Security & Infrastructure"
+        }
+      },
+      "id": {
+        "cat": "Keamanan & Infrastruktur",
+        "title": "Hubungkan Domain dan Aktifkan HTTPS di VPS",
+        "desc": "Hubungkan domain ke VPS Ubuntu 24.04 dan aktifkan HTTPS otomatis lewat Caddy reverse proxy: atur DNS A/AAAA, buka UFW 80/443, redirect 308, dan cek TLS.",
+        "readMin": 12,
+        "bylineExtra": "<span class=\"dot\">·</span><span class=\"checked\">Terakhir dicek <time datetime=\"2026-12-08\">8 Des 2026</time></span>",
+        "heroAlt": "Jembatan hijau bercahaya dengan gembok kaca di tengah menghubungkan bola dunia mini ke menara server krem.",
+        "toc": "<li><a href=\"#id-s1\">0. Pastikan aplikasi A2 siap menerima proxy</a></li><li><a href=\"#id-s2\">1. Arahkan catatan DNS domain ke IP VPS</a></li><li><a href=\"#id-s3\">2. Buka port 80 dan 443 di firewall UFW</a></li><li><a href=\"#id-s4\">3. Pasang Caddy dari repositori stabil resmi</a></li><li><a href=\"#id-s5\">4. Konfigurasi reverse proxy dan HTTPS otomatis</a></li><li><a href=\"#id-s6\">5. Verifikasi HTTPS dan kesiapan pembaruan otomatis</a></li><li><a href=\"#id-s7\">Checklist akhir</a></li><li><a href=\"#id-agent\">Terapkan lewat agent-mu</a></li><li><a href=\"#id-s9\">Sumber dan tanggal tinjauan</a></li><li><a href=\"#id-s10\">Tanya jawab</a></li>",
+        "body": "connect-domain-and-https-on-vps/page.id.body.html",
+        "cta": {
+          "title": "HTTPS sudah aktif?",
+          "text": "Cocokkan hasilmu dengan checklist akhir 7 butir sebelum lanjut ke A5.",
+          "href": "#id-s7",
+          "btn": "Buka checklist"
+        },
+        "cardCats": {
+          "monitor-vps-apps-and-security-updates": "Keamanan & Infrastruktur"
+        }
+      },
+      "faq": {
+        "en": [
+          {
+            "q": "Why does this guide choose Caddy over Nginx and Certbot as the primary path?",
+            "a": "Caddy is friendlier for beginners on Ubuntu 24.04 because a reverse proxy takes just a few lines in the Caddyfile. It automatically obtains ACME certificates, redirects HTTP to HTTPS with status 308, and renews certificates in the background without installing Certbot or a separate timer. Nginx with Certbot remains a solid alternative."
+          },
+          {
+            "q": "Why must port 80 stay open in UFW when the site already uses HTTPS on port 443?",
+            "a": "Port 80 remains necessary for two practical reasons. First, the Let's Encrypt HTTP-01 domain validation challenge only runs over port 80 during both issuance and renewal. Second, visitors who type a bare domain arrive on port 80 first, allowing Caddy to automatically redirect their request to HTTPS on port 443."
+          },
+          {
+            "q": "How does Caddy renew TLS certificates automatically and when does renewal start?",
+            "a": "Caddy manages certificate renewal inside the caddy.service daemon without a separate cron job or Certbot timer. Using its default renewal_window_ratio of 0.3333, Caddy begins renewing a 90-day certificate when 30 days or less remain, or follows the issuer's ACME Renewal Information window, without dropping active user connections."
+          },
+          {
+            "q": "How do I avoid hitting Let's Encrypt rate limits while testing or troubleshooting?",
+            "a": "Let's Encrypt enforces production limits, including 5 certificates per exact set of identifiers every 7 days and 5 authorization failures per identifier per hour as of August 5, 2026. During repeated tests, point Caddy's global acme_ca option to the Let's Encrypt staging endpoint first, then remove it before going live."
+          }
+        ],
+        "id": [
+          {
+            "q": "Mengapa panduan ini memilih Caddy sebagai jalur utama dibanding Nginx dan Certbot?",
+            "a": "Caddy lebih ramah pemula di Ubuntu 24.04 karena konfigurasi reverse proxy cukup beberapa baris di Caddyfile. Caddy otomatis menerbitkan sertifikat ACME, mengalihkan HTTP ke HTTPS dengan kode 308, dan memperbarui sertifikat di latar belakang tanpa memasang Certbot atau timer terpisah. Nginx dan Certbot tetap cocok sebagai alternatif jika tim sudah terbiasa."
+          },
+          {
+            "q": "Mengapa port 80 harus tetap dibuka di UFW jika situs sudah memakai HTTPS di port 443?",
+            "a": "Port 80 tetap diperlukan untuk dua hal penting. Pertama, tantangan validasi domain HTTP-01 dari Let's Encrypt hanya berjalan melalui port 80 saat penerbitan maupun pembaruan sertifikat. Kedua, pengunjung yang mengetik alamat tanpa https tetap mendarat di port 80 terlebih dahulu agar Caddy dapat mengalihkan mereka otomatis ke HTTPS di port 443."
+          },
+          {
+            "q": "Bagaimana Caddy memperbarui sertifikat TLS secara otomatis dan kapan pembaruan dimulai?",
+            "a": "Caddy mengelola pembaruan sertifikat langsung di dalam layanan caddy.service tanpa cron atau timer Certbot terpisah. Dengan rasio bawaan renewal_window_ratio 0.3333, Caddy mulai memperbarui sertifikat 90 hari saat sisa masa berlaku 30 hari atau kurang, atau mengikuti jadwal ACME Renewal Information dari otoritas sertifikat, tanpa memutus koneksi aktif."
+          },
+          {
+            "q": "Bagaimana cara menghindari batas permintaan (rate limit) Let's Encrypt saat belajar atau uji coba?",
+            "a": "Let's Encrypt menerapkan batas permintaan produksi, seperti 5 sertifikat per set identifier persis sama per 7 hari dan 5 kegagalan otorisasi per identifier per jam per 5 Agt 2026. Saat uji coba berulang, arahkan opsi global acme_ca ke endpoint staging Let's Encrypt dulu, lalu hapus baris tersebut setelah konfigurasi siap."
+          }
+        ]
+      },
+      "pv": {
+        "noCanon": true,
+        "banner": "plain"
+      },
+      "cardSfx": "l",
+      "idBody": {
+        "en": "connect-domain-and-https-on-vps/page.en.id-ed.body.html",
+        "id": "connect-domain-and-https-on-vps/page.id.id-ed.body.html"
+      },
+      "metaBlk": true
+    }
+  },
+  "heroFmt": "png"
+}

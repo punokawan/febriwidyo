@@ -1,0 +1,334 @@
+    <div class="quick"><h2>Ringkasan cepat</h2><p>Siapkan akses dan perlindungan dasar VPS sebelum dipakai untuk produksi.</p><ol><li><span>Perbarui sistem dan gunakan akun harian selain root.</span></li><li><span>Pasang SSH key, lalu uji login sebelum menonaktifkan password.</span></li><li><span>Aktifkan firewall setelah akses SSH diizinkan.</span></li><li><span>Batasi akses database, gateway AI, dan file berisi secret.</span></li><li><span>Siapkan pembaruan otomatis, pemeriksaan log, dan backup.</span></li></ol></div>
+    <p>Sedang menyiapkan VPS pertamamu untuk produksi? Beban kerjanya bisa berupa aplikasi web, API, atau layanan lain yang menyala terus. Berikutnya, bisa juga bot Telegram, AI agent, atau API gateway seperti LiteLLM.</p>
+          <p>Di sinilah VPS berguna. VPS (<em>Virtual Private Server</em>) adalah server virtual yang bisa kamu akses lewat internet dan dibiarkan menyala untuk menjalankan aplikasi.</p>
+          <p>Namun, server yang terhubung ke internet juga bisa ditemukan pemindai otomatis. Mulai amankan sebelum VPS dipakai untuk produksi.</p>
+          <p>Riset Wiz terbit 9 September 2026 melaporkan pemindaian Februari 2026: 294 dari 3.074 instalasi LiteLLM publik (9,6%) menerima master key bawaan atau tanpa autentikasi. Ini temuan pada sampel itu, bukan persentase seluruh VPS. <a href="https://www.wiz.io/blog/off-guard-breaking-litellm-from-authentication-bypass-to-cloud-compromise">Wiz</a>. CVE-2026-59821 tercatat di Wiz dan NVD (8 Juli 2026); angka pemindaian bukan jumlah korban CVE. <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-59821">NVD</a>.</p>
+          <p>Jadi, sebelum VPS dipakai untuk produksi, rapikan dulu pintu masuk servermu.</p>
+
+          
+
+          <p>Sasaran: VPS baru Ubuntu 24.04 LTS, SSH port 22, laptop dengan OpenSSH. username adalah nama akun pilihanmu; your_vps_ip adalah IP VPS; you@example.com adalah email label key. Ganti ketiganya sebelum menjalankan perintah.</p><p>Mengamankan SSH dan firewall belum otomatis mengamankan aplikasi. Panduan ini mencakup akses VPS serta pengamanan dasar sebelum VPS dipakai untuk produksi; konfigurasi aplikasi lebih lanjut dibahas terpisah.</p><h2 id="id-s1">0. Siapkan jalan pemulihan</h2><figure class="inline-fig"><img src="./2026-12-07-vps-isi-2-jalur-pemulihan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Laptop terhubung ke server hijau melalui tumpukan lapisan kaca, satu lapisan berwarna kuning." /></figure><p>Sebelum mengubah SSH atau firewall, siapkan dua jalan kembali: snapshot dan akses konsol. Pertahankan sesi SSH lama. Mulai sebagai root melalui akses awal penyedia; jika akun awal sudah punya sudo, gunakan sudo untuk perintah root di bagian 1-2.</p><h3>Siapkan snapshot</h3><p>Snapshot adalah salinan seluruh disk server pada satu waktu. Jika salah mengatur SSH atau firewall membuatmu terkunci, memulihkannya membawamu kembali ke titik awal. Buat di panel penyedia dan pastikan sudah selesai. Harga di bawah berasal dari halaman tiap penyedia, dicek 9 Desember 2026; harga bisa berubah, jadi cek harga di konsol saat membuatnya.</p><div class="snap-wrap"><table class="snap-t"><thead><tr><th>Penyedia</th><th>Tempat membuat</th><th>Matikan dulu?</th><th>Biaya (menurut halaman penyedia)</th></tr></thead><tbody><tr><td>DigitalOcean</td><td>Droplet → Backups &amp; Snapshots → Take a Snapshot (<a href="https://docs.digitalocean.com/products/snapshots/how-to/snapshot-droplets/">dokumentasi</a>)</td><td>Disarankan</td><td>$0,06/GB/bulan, ditagih sampai dihapus (<a href="https://docs.digitalocean.com/products/snapshots/details/pricing/">harga</a>)</td></tr><tr><td>Hetzner Cloud</td><td>Console → Snapshots → Take Snapshot (<a href="https://docs.hetzner.com/cloud/servers/getting-started/taking-snapshots/">dokumentasi</a>)</td><td>Disarankan agar data konsisten</td><td>Ditagih per GB; cek harga di Hetzner Console saat membuat</td></tr><tr><td>Vultr Cloud Compute</td><td>Instance → Snapshots → Create Snapshot (<a href="https://docs.vultr.com/products/storage/snapshots/">dokumentasi</a>)</td><td>Tidak wajib, disarankan agar filesystem bersih</td><td>$0,05/GB/bulan</td></tr><tr><td>AWS Lightsail</td><td>Instance → Snapshots → Create snapshot (<a href="https://docs.aws.amazon.com/lightsail/latest/userguide/lightsail-how-to-create-a-snapshot-of-your-instance.html">dokumentasi</a>)</td><td>Tidak wajib untuk Linux/Unix</td><td>$0,05/GB/bulan</td></tr><tr><td>Akamai / Linode</td><td>Linode → Backups → Take Snapshot (<a href="https://techdocs.akamai.com/cloud-computing/docs/take-a-manual-snapshot">dokumentasi</a>)</td><td>Tidak wajib</td><td>Perlu add-on Backups berbayar; satu slot snapshot, ditimpa snapshot berikutnya</td></tr><tr><td>Hostinger / Niagahoster</td><td>VPS → Backups &amp; Monitoring → Create Snapshot (<a href="https://www.hostinger.com/support/1583232-how-to-back-up-a-vps-at-hostinger/">dokumentasi</a>)</td><td>Tidak disebut</td><td>Termasuk paket, tetapi hanya 1 snapshot yang kedaluwarsa setelah 1 hari</td></tr><tr><td>Biznet Gio (NEO Lite)</td><td>NEO Lite → Snapshots → Create New (<a href="https://kb.biznetgio.com/id_ID/neo-lite/cara-membuat-snapshot-pada-layanan-neo-lite-dan-neo-lite-pro">dokumentasi</a>)</td><td>Tidak disebut</td><td>Rp1.500/GB/bulan (NEO Lite), Rp2.000/GB/bulan (Pro) (<a href="https://www.biznetgio.com/pricelist">daftar harga</a>)</td></tr></tbody></table></div><p><strong>Tidak ada snapshot?</strong> Vultr Bare Metal tidak menyediakan snapshot (<a href="https://docs.vultr.com/products/storage/snapshots/faq">FAQ Vultr</a>, dicek 9 Desember 2026). Cloud VPS unmanaged DomaiNesia tidak mencantumkan snapshot mandiri di halaman produknya (dicek 9 Desember 2026). Untuk IDCloudHost dan penyedia lain yang tidak tercantum, cek sendiri di konsolmu.</p><h3>Jika penyedia tidak punya snapshot</h3><p>Buat salinan sendiri dari berkas yang akan kamu butuhkan, lalu simpan di luar server. Di server, sebagai root:</p><pre><code>tar czf /root/vps-config.tgz /etc/ssh /etc/ufw</code></pre><p>Lalu di laptop, salin keluar (ganti your_vps_ip):</p><pre><code>scp root@your_vps_ip:/root/vps-config.tgz .</code></pre><p>Bila ada jalur yang belum ada, <code>tar</code> memberi peringatan dan tetap mengarsipkan sisanya. Tambahkan <code>/opt/app</code> setelah ada aplikasi di sana. Lalu pastikan dua hal di panel penyedia: konsol web bisa dibuka, dan kamu tahu letak tombol instal ulang OS (contoh: <a href="https://docs.digitalocean.com/products/droplets/how-to/connect-with-console/">konsol DigitalOcean</a>, <a href="https://docs.hetzner.com/cloud/servers/getting-started/vnc-console/">konsol Hetzner</a>). Instal ulang menghapus disk, jadi itu pilihan terakhir. Simpan juga catatan lokal berisi IP VPS, username, port SSH, dan aturan firewall.</p><p><strong>Snapshot vs backup:</strong> snapshot adalah seluruh disk pada satu waktu, dibuat manual sebelum perubahan berisiko, untuk kembali ke titik awal. Backup, seperti backup Restic di A5, menyalin berkas secara berkala dan menyimpannya jauh dari server, jadi satu berkas pun bisa dipulihkan nanti. Keduanya dibutuhkan untuk tugas yang berbeda. Sumber: <a href="https://docs.hetzner.com/cloud/servers/backups-snapshots/overview/">Hetzner</a> dan <a href="https://docs.digitalocean.com/products/backups/">DigitalOcean</a>, dicek 9 Desember 2026.</p><p>Tanda berhasil: snapshot (atau arsip buatan sendiri) tersedia dan konsol benar-benar dapat digunakan.</p><h2 id="id-s2">1. Perbarui sistem</h2><p class="why">Paket lama bisa membawa celah keamanan yang sudah ditambal; memperbarui menutupnya sebelum VPS dipakai bekerja.</p><p class="where"><strong>VPS: sebagai root</strong></p><pre><code>apt update &amp;&amp; apt upgrade</code></pre><p><strong>Tanda berhasil:</strong> Daftar paket dan pembaruan selesai tanpa error; tinjau prompt sebelum menyetujui. Ini memperbarui paket, bukan mengganti rilis Ubuntu. Jika reboot diminta, jadwalkan dan uji akses lagi.</p><h2 id="id-s3">2. Buat akun selain root</h2><p class="why">Bekerja sebagai root berarti satu salah ketik atau sesi yang dibajak punya kuasa penuh; akun sudo terpisah membatasinya dan memungkinkan login root langsung dimatikan nanti.</p><p class="where"><strong>VPS: sebagai root</strong></p><pre><code>adduser username
+usermod -aG sudo username</code></pre><p><strong>Tanda berhasil:</strong> Akun dibuat dengan password unik dan masuk grup sudo. Password ini tetap dipakai untuk sudo.</p><h2 id="id-s4">3. Buat dan uji SSH key</h2><figure class="inline-fig"><img src="./2026-12-07-vps-isi-3-kunci-ssh-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Kunci kuning yang disimpan dalam kapsul kaca dan kunci hijau, keduanya terhubung ke server hijau." /></figure><p class="why">Key SSH jauh lebih sulit ditebak daripada password, dan mengujinya sekarang memastikan kamu tidak terkunci saat login password dimatikan.</p><p class="where"><strong>Laptop: terminal di laptopmu, akun user biasa (bukan di VPS)</strong></p><pre><code>ssh-keygen -t ed25519 -C &quot;you@example.com&quot;</code></pre><p><strong>Tanda berhasil:</strong> Key publik dan privat dibuat; gunakan passphrase dan jangan timpa key lama. Jangan bagikan key privat.</p><p class="where"><strong>Laptop: terminal di laptopmu, akun user biasa (bukan di VPS)</strong></p><pre><code>ssh-copy-id username@your_vps_ip</code></pre><p><strong>Tanda berhasil:</strong> Key publik terpasang. Jika login password awal tidak tersedia atau ssh-copy-id tidak ada, pasang key publik melalui sesi root/konsol sesuai dokumentasi OS. Jangan lanjut sebelum berhasil.</p><p class="where"><strong>Laptop: terminal di laptopmu, akun user biasa (bukan di VPS)</strong></p><pre><code>ssh -o PreferredAuthentications=publickey -o PasswordAuthentication=no username@your_vps_ip</code></pre><p><strong>Tanda berhasil:</strong> Terminal kedua masuk dengan key; passphrase key berbeda dari password VPS.</p><p class="where"><strong>VPS: sebagai user sudo (username)</strong></p><pre><code>sudo whoami</code></pre><p><strong>Tanda berhasil:</strong> Keluaran root. Mulai bagian berikutnya, gunakan sesi username ini; sesi lama tetap terbuka.</p><h2 id="id-s5">4. Batasi autentikasi SSH</h2><p>Edit snippet berikut. Ubuntu membaca konfigurasi pertama untuk banyak opsi; file bernama lebih awal dapat mengalahkan 50-cloud-init.conf, tetapi tetap periksa Include dan Match yang sudah ada. Jangan mengganti port: Ubuntu 24.04 memakai aktivasi ssh.socket (<a href="https://discourse.ubuntu.com/t/ubuntu-24-04-lts-noble-numbat-release-notes/39890#p-99950-openssh-76">catatan rilis</a>, dicek 8 Desember 2026).</p><p class="where"><strong>VPS: sebagai user sudo (username)</strong></p><pre><code>sudo nano /etc/ssh/sshd_config.d/00-hardening.conf</code></pre><p><strong>Tanda berhasil:</strong> File tersimpan dengan isi di bawah; gabungkan hati-hati jika file sudah ada.</p><p class="where"><strong>VPS: isi yang disimpan ke berkas dari langkah di atas, sebagai user sudo (username); bukan perintah shell</strong></p><pre><code>PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin prohibit-password</code></pre><p><strong>Tanda berhasil:</strong> Tiga opsi tersimpan. Root masih bisa login dengan key; ini bukan penonaktifan seluruh akses root.</p><p class="where"><strong>VPS: sebagai user sudo (username)</strong></p><pre><code>sudo sshd -t</code></pre><p><strong>Tanda berhasil:</strong> Tidak ada keluaran dan exit status 0. Jika error, perbaiki dahulu; jangan restart.</p><p class="where"><strong>VPS: sebagai user sudo (username)</strong></p><pre><code>sudo sshd -T | grep -Ei &quot;passwordauthentication|permitrootlogin|kbdinteractiveauthentication&quot;</code></pre><p><strong>Tanda berhasil:</strong> Password dan keyboard-interactive no; root prohibit-password atau alias without-password. Jika berbeda, berhenti dan telusuri override; Match dapat memberi hasil per koneksi berbeda.</p><p class="where"><strong>VPS: sebagai user sudo (username)</strong></p><pre><code>sudo systemctl restart ssh</code></pre><p><strong>Tanda berhasil:</strong> Restart tanpa error; wajib uji ulang login key dari laptop memakai perintah bagian 3 dan sudo whoami. Pertahankan sesi lama sampai lolos.</p><p>Di VPS uji, <code>/etc/ssh/sshd_config.d/50-cloud-init.conf</code> berisi <code>PasswordAuthentication yes</code> dan <code>00-hardening.conf</code> tetap menang karena dibaca lebih dulu, jadi selalu periksa nilai efektif dengan <code>sshd -T</code> (cloud-init yang menulis berkas itu: <a href="https://cloudinit.readthedocs.io/en/latest/reference/modules.html#set-passwords">dokumentasi cloud-init</a> dan <a href="https://github.com/canonical/cloud-init/blob/main/cloudinit/ssh_util.py">kode sumber</a>, dicek 8 Desember 2026).</p><h2 id="id-s6">5. Izinkan SSH sebelum mengaktifkan UFW</h2><figure class="inline-fig"><img src="./2026-12-07-vps-isi-4-firewall-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Tembok bata berlambang perisai: dua lengkungan dilewati jalur bercahaya, dua lengkungan lain tertutup pintu." /></figure><p class="why">Firewall menutup semua port yang tidak kamu buka; mengizinkan SSH lebih dulu mencegah koneksimu sendiri terputus saat firewall diaktifkan.</p><p class="where"><strong>VPS: sebagai user sudo (username)</strong></p><pre><code>sudo apt install ufw -y
+sudo ufw allow OpenSSH
+sudo ufw show added</code></pre><p><strong>Tanda berhasil:</strong> Aturan OpenSSH/22 TCP tercantum. Pastikan port nyata 22 dan firewall penyedia juga mengizinkan aksesmu.</p><p class="where"><strong>VPS: sebagai user sudo (username)</strong></p><pre><code>sudo ufw enable
+sudo ufw status verbose</code></pre><p><strong>Tanda berhasil:</strong> Jawab y pada prompt (y|n) hanya setelah aturan SSH benar; status active dan SSH diizinkan. Uji login baru. Periksa IPv6 di /etc/default/ufw (IPV6=yes bila IPv6 digunakan) serta aturan (v6); firewall panel penyedia menjadi lapisan kedua.</p><h2 id="id-s7">6. Pasang Fail2ban</h2><p class="why">Fail2ban memblokir sementara alamat yang terus gagal login, sehingga tebakan otomatis berkurang.</p><p class="where"><strong>VPS: sebagai user sudo (username)</strong></p><pre><code>sudo apt install fail2ban -y
+sudo nano /etc/fail2ban/jail.local</code></pre><p><strong>Tanda berhasil:</strong> Paket terpasang; simpan konfigurasi minimal berikut, gabungkan bagian yang ada tanpa duplikasi. Jangan salin jail.conf.</p><p class="where"><strong>VPS: isi yang disimpan ke jail.local, sebagai user sudo (username); bukan perintah shell</strong></p><pre><code>[DEFAULT]
+banaction = ufw
+
+[sshd]
+enabled = true
+backend = systemd</code></pre><p><strong>Tanda berhasil:</strong> Jail sshd aktif dengan backend journal systemd.</p><p class="where"><strong>VPS: sebagai user sudo (username)</strong></p><pre><code>sudo systemctl restart fail2ban
+sudo fail2ban-client status sshd</code></pre><p><strong>Tanda berhasil:</strong> Status jail sshd tampil tanpa error, dengan informasi filter/journal dan aksi ban. Ini belum menguji pemblokiran nyata; jangan sengaja memicu ban dari satu-satunya IP aksesmu.</p><p>Di VPS uji, setelah ban sungguhan dari IP kedua, aksi UFW menambah aturan <code>REJECT</code> (bawaan <code>blocktype = reject</code> di <a href="https://github.com/fail2ban/fail2ban/blob/master/config/action.d/ufw.conf">action.d/ufw.conf</a>, dicek 8 Desember 2026): koneksi baru dari IP itu ditolak, sesi yang sudah terbuka tetap hidup, dan <code>fail2ban-client unban</code> membuat IP itu bisa masuk lagi.</p><h2 id="id-s8">7. Aktifkan pembaruan otomatis</h2><p class="why">Perbaikan keamanan terus muncul setelah hari ini; pembaruan otomatis memasangnya tanpa harus kamu ingat.</p><p class="where"><strong>VPS: sebagai user sudo (username)</strong></p><pre><code>sudo apt install unattended-upgrades -y
+sudo dpkg-reconfigure --priority=low unattended-upgrades</code></pre><p><strong>Tanda berhasil:</strong> Pilih Yes; periksa /etc/apt/apt.conf.d/20auto-upgrades dan 50unattended-upgrades serta log /var/log/unattended-upgrades. Tidak semua repositori/aplikasi tercakup. Patch kernel dapat memerlukan reboot; atur kebijakan reboot dan jadwal agar aplikasi tidak berhenti mendadak.</p><h2 id="id-s9">8. Batasi port aplikasi</h2><p class="why">Database atau gateway AI yang mendengarkan di semua antarmuka bisa dijangkau siapa saja di internet; memeriksa listener menunjukkan apa yang benar-benar terbuka.</p><p class="where"><strong>VPS: sebagai user sudo (username)</strong></p><pre><code>sudo ss -tulpn</code></pre><p><strong>Tanda berhasil:</strong> Tinjau tiap listener: 127.0.0.1 adalah loopback IPv4; 0.0.0.0 semua antarmuka IPv4; [::] semua antarmuka IPv6. Binding luas belum membuktikan akses publik; uji juga dari luar.</p><p>Docker dapat melewati aturan UFW untuk port yang dipublikasikan. Jika aplikasi container mendengarkan di port 4000, contoh fragmen pemetaan berikut membatasi port host ke loopback; ini opsi pada perintah Docker, bukan perintah mandiri.</p><p class="where"><strong>VPS: bagian dari perintah Docker, diketik sebagai user sudo (username); bukan perintah mandiri</strong></p><pre><code>-p 127.0.0.1:4000:4000</code></pre><p><strong>Tanda berhasil:</strong> Pemetaan host loopback terpasang dan akses luar diuji; konfigurasi aplikasi di dalam container terpisah.</p><p class="where"><strong>Laptop: terminal di laptopmu, akun user biasa (bukan di VPS)</strong></p><pre><code>ssh -N -L 127.0.0.1:4000:127.0.0.1:4000 username@your_vps_ip</code></pre><p><strong>Tanda berhasil:</strong> Tunnel berjalan tanpa error; aplikasi dapat diakses lewat 127.0.0.1:4000 di laptop. Ctrl+C menutup tunnel. Gateway tetap memerlukan autentikasi kuat.</p><h2 id="id-s10">9. Batasi akun layanan aplikasi dan lindungi secret</h2><figure class="inline-fig"><img src="./2026-12-07-vps-isi-5-rahasia-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Brankas hijau terbuka berisi label kuning di atas bantalan beludru." /></figure><p class="why">Bila aplikasi berjalan dengan hak besar lalu dibobol, penyerang mewarisi hak itu; akun terbatas dan file rahasia yang tertutup memperkecil kerusakannya.</p><p class="where"><strong>VPS: sebagai user sudo (username)</strong></p><pre><code>sudo adduser --system --group --home /opt/app app</code></pre><p><strong>Tanda berhasil:</strong> Akun layanan aplikasi bernama app dibuat tanpa sudo. Atur layanan aplikasi agar berjalan sebagai app; jangan berikan grup docker atau akses socket Docker.</p><p class="where"><strong>VPS: sebagai user sudo (username)</strong></p><pre><code>openssl rand -hex 32</code></pre><p><strong>Tanda berhasil:</strong> Menghasilkan secret acak 64 karakter heksadesimal untuk aplikasi yang menerima format ini. Jangan bagikan hasil; simpan aman, bukan di kode. Ini tidak mengganti API key yang diterbitkan penyedia.</p><p class="where"><strong>VPS: sebagai user sudo (username)</strong></p><pre><code>sudo chown app:app /opt/app/.env
+sudo chmod 600 /opt/app/.env</code></pre><p><strong>Tanda berhasil:</strong> Jalankan setelah file dibuat dengan aman: pemilik app, izin 600. Aplikasi harus dikonfigurasi membaca file itu; .env bukan enkripsi. Masukkan .env ke .gitignore; cabut key yang sudah bocor karena Git menyimpan riwayat. Atur batas biaya API jika tersedia dan peringatan anggaran; alert bukan hard limit.</p><p>Di VPS uji, <code>/opt/app</code> terbentuk dengan izin <code>750</code>, bukan <code>755</code>, jadi periksa izin folder setelah akun dibuat.</p><h2 id="id-s11">10. Periksa log</h2><p class="why">Log menunjukkan siapa yang mencoba login, sehingga akses asing bisa terlihat lebih awal.</p><p class="where"><strong>VPS: sebagai user sudo (username)</strong></p><pre><code>sudo journalctl -u ssh -f</code></pre><p><strong>Tanda berhasil:</strong> Log SSH tampil saat ada kejadian; Ctrl+C berhenti. /var/log/auth.log bisa tidak tersedia. Tinjau login sukses tak dikenal; gagal login saja bukan bukti kompromi.</p><h2 id="id-s12">11. Jadwalkan backup dan uji pemulihan</h2><figure class="inline-fig"><img src="./2026-12-07-vps-isi-6-cadangan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Panah kuning menyalin data dari server hijau ke drive cadangan bertanda centang." /></figure><p>Di panel penyedia dan pengaturan backup aplikasi, tentukan isi, jadwal, retensi, biaya, dan salinan terpisah yang dilindungi. Snapshot tidak selalu otomatis. Gunakan backup konsisten untuk database aktif. Tanda berhasil: lakukan pemulihan ke lingkungan terpisah dan periksa data serta aplikasi; jangan menganggap file backup saja cukup.</p><h2 id="id-s13">12. Checklist akhir</h2><figure class="inline-fig"><img src="./2026-12-07-vps-isi-7-daftar-periksa-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Papan klip dengan empat tanda centang hijau di atas alas bundar." /></figure>
+          <table data-fw-checklist="secure-your-first-vps">
+            <thead><tr><th>Langkah</th><th>Sudah?</th></tr></thead>
+            <tbody>
+              <tr><td>0. Snapshot dan jalur pemulihan konsol penyedia siap</td><td>☐</td></tr>
+<tr><td>1. Sistem diperbarui</td><td>☐</td></tr>
+              <tr><td>2. User selain root dibuat dan sudo diuji</td><td>☐</td></tr>
+              <tr><td>3. Login SSH key berhasil dari sesi baru</td><td>☐</td></tr>
+              <tr><td>4. Password SSH dinonaktifkan dan akses root dibatasi</td><td>☐</td></tr>
+              <tr><td>5. UFW aktif setelah akses SSH diizinkan</td><td>☐</td></tr>
+              <tr><td>6. Fail2ban dan jail SSH bekerja</td><td>☐</td></tr>
+              <tr><td>7. Pembaruan otomatis aktif</td><td>☐</td></tr>
+              <tr><td>8. Database dan gateway AI dibatasi aksesnya</td><td>☐</td></tr>
+              <tr><td>9. Secret dipisahkan dari kode dan izin file dibatasi</td><td>☐</td></tr>
+              <tr><td>10. Log autentikasi diperiksa</td><td>☐</td></tr>
+              <tr><td>11. Backup tersedia dan pemulihan diuji</td><td>☐</td></tr>
+              <tr><td>12. Seluruh checklist ditinjau sebelum VPS dipakai untuk produksi</td><td>☐</td></tr>
+            </tbody>
+          </table>
+
+          <h2 id="id-agent">Terapkan lewat agent-mu</h2>
+<div class="warn-box"><p>Jangan tempel token, password, atau key ke chat agent.</p></div>
+<div class="pm-toggle" role="group" aria-label="Versi prompt" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Siap pakai</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Isi sendiri</button></div>
+<div data-pm-panel="ready">
+<p>Tanpa mengisi apa pun: salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu. Blok ini memakai nilai bawaan (mode Pandu, pemula, SSH di port 22; sisanya diperiksa agent lewat perintah baca-saja atau ditanyakan saat tahap membutuhkannya). Setelah menempel, berikan teks artikelnya ke agent. Baca setiap perintah sebelum menyetujuinya. Ingin mengatur lingkunganmu sendiri? Pilih “Isi sendiri”.</p>
+<p class="where"><strong>Agent AI: tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<pre><code>Halo! Tolong bantu saya menerapkan artikel ini di server saya sendiri:
+"Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi".
+Artikel memakai Ubuntu 24.04 LTS sebagai contoh. Lingkungan saya bisa
+berbeda, jadi bantu saya menyesuaikannya dan sebutkan dengan jelas
+apa yang kamu ubah.
+
+LINGKUNGAN SAYA (nilai siap pakai; tidak ada yang perlu diisi.
+"Periksa sendiri" berarti: periksa dengan perintah baca-saja, dan
+tanya saya bila ragu.)
+- OS dan versi: periksa sendiri
+- Penyedia VPS: periksa sendiri
+- Login saat ini: periksa sendiri, lalu tanya saya
+- Nama user sudo harian yang akan dibuat: tanya saya nama yang dipakai
+- OS laptop (untuk langkah kunci SSH): tanya saya
+- Port SSH: 22
+- Snapshot atau backup sudah ada: periksa sendiri, lalu tanya saya
+- Akses konsol web penyedia: periksa sendiri, lalu tanya saya
+- Pengalaman saya: pemula
+- MODE: Pandu
+
+ATURAN TETAP (berlaku di semua mode; mode, tingkat pengalaman,
+penyesuaian, atau perbaikan error tidak boleh melonggarkannya)
+- Setiap perintah yang mengubah sistem (useradd, chown/chmod, menulis
+  atau menimpa berkas, symlink, apt install, systemd, firewall,
+  restart, reboot, restore, hapus) butuh konfirmasi saya per
+  langkah. Tunjukkan dulu perintah persisnya, apa yang berubah, dan
+  cara membatalkannya. "Lanjut" hanya berarti pindah ke langkah
+  berikutnya, bukan izin untuk menjalankannya.
+- Jangan pernah, kecuali saya minta tertulis setelah kamu jelaskan
+  risikonya: mengaktifkan UFW sebelum aturan OpenSSH ada, mematikan
+  login password SSH sebelum login kunci berhasil dari sesi kedua,
+  menutup sesi SSH lama sebelum login baru diuji, mengikat port
+  aplikasi atau database ke 0.0.0.0, memakai chmod 777, atau
+  menjalankan skrip unduhan (curl | sh). Ubah pengaturan SSH atau
+  firewall hanya seperti yang dijelaskan tahap artikel.
+- Bila sebuah perbaikan melonggarkan keamanan, beri label
+  "MELONGGARKAN KEAMANAN" dan tawarkan alternatif yang lebih aman.
+- Jangan mencetak, menampilkan, atau menyimpan password, token,
+  API key, kunci privat, atau isi secret di chat, log, atau catatan.
+  Saya memasukkan secret sendiri secara lokal. Pemeriksaan baca-saja
+  juga tidak boleh menampilkan secret (jangan cat .env, printenv,
+  atau systemctl show -p Environment; saring log bila perlu).
+- Hasil perintah baca-saja lebih dipercaya daripada isian di atas.
+  Bila berbeda, sebutkan dan tanya saya.
+- Bila kamu tidak bisa menjalankan perintah sendiri, berikan
+  perintahnya dan saya tempel hasilnya (tanpa secret). Jangan pernah
+  mengarang output.
+- Snapshot dan uji konsol penyedia saya lakukan sendiri di panel
+  penyedia; kamu hanya meminta saya mengonfirmasi.
+- Perintah yang menampilkan nilai secret (seperti openssl rand di
+  tahap 9) saya jalankan sendiri di terminal saya; kamu tidak
+  pernah melihat hasilnya.
+- Tingkat pengalaman saya hanya mengubah kedalaman penjelasan, bukan
+  jumlah konfirmasi.
+
+MODE (pakai yang saya pilih; bila kosong, pakai Pandu). Mode hanya
+mengatur penyesuaian dan cara pemeriksaan baca-saja dikelompokkan;
+aturan tetap selalu berlaku.
+- Ketat: pakai perintah artikel apa adanya, satu tahap per giliran.
+  Bila ada yang tidak cocok dengan server saya, berhenti, jelaskan
+  bedanya, dan tanya apakah saya mau pindah ke Pandu. Jangan
+  menyesuaikan sendiri.
+- Pandu: kamu boleh menyesuaikan perintah ke lingkungan saya; beri
+  label tiap perintah "dari artikel" atau "penyesuaianku" dan
+  jelaskan alasannya.
+- Cepat: seperti Pandu, tetapi beberapa pemeriksaan baca-saja boleh
+  digabung dalam satu giliran.
+
+Cara bekerja:
+1. Mulailah dengan meringkas lingkungan dan mode saya, lalu tunggu
+   saya membenarkannya. Minta teks artikel lengkap bila belum ada;
+   itu acuan utama. Periksa server saya dengan perintah baca-saja
+   (mis. cat /etc/os-release, whoami, ss -tlnp)
+   dan cocokkan dengan lingkungan saya di atas.
+2. Jelaskan tiap tahap singkat dengan bahasa sederhana, sesuai
+   tingkat pengalaman saya.
+3. Sebelum perubahan, pastikan saya punya snapshot atau backup dan
+   tahu cara membuka konsol web penyedia. Bila saya memilih lanjut
+   tanpa snapshot, minta saya menulis bahwa saya menerima risikonya,
+   lalu lanjutkan. Pertahankan sesi SSH yang sedang terbuka; bila
+   sebuah langkah bisa memengaruhi SSH atau firewall, uji akses dari
+   sesi kedua sebelum menutup sesi lama.
+4. Cocokkan tiap hasil dengan tanda berhasil di artikel. Jika berbeda
+   atau muncul error, jangan mengubah apa pun dulu: jalankan
+   pemeriksaan baca-saja (status, log, versi), jelaskan dugaan
+   penyebabnya, usulkan perbaikan, lalu tunggu konfirmasi saya. Bila
+   dua usulan perbaikan berturut-turut gagal, berhenti, ringkas yang
+   sudah dicoba, dan sarankan rollback atau bantuan manusia.
+5. Jujur soal ketidakpastian. Jangan menjanjikan hasil atau keamanan
+   penuh.
+
+Tahap, sesuai urutan artikel. Tahap 1 sampai 9 mengubah akses atau sistem,
+jadi aturan konfirmasi berlaku di setiap langkahnya.
+0. Tanyakan apakah snapshot sudah selesai dan konsol/recovery
+   penyedia sudah diuji (saya kerjakan sendiri di panel).
+1. Perbarui paket: apt update &amp;&amp; apt upgrade (bukan upgrade rilis).
+2. Buat akun sudo harian saya (nama yang saya berikan) dengan adduser dan masukkan ke grup sudo.
+3. Di laptop: buat SSH key ed25519 berpassphrase tanpa menimpa
+   key lama, pasang ke akun harian saya di IP VPS saya (tanyakan keduanya), uji login key dari
+   terminal kedua, lalu uji sudo whoami = root di sesi itu.
+4. Tulis /etc/ssh/sshd_config.d/00-hardening.conf berisi
+   PasswordAuthentication no, KbdInteractiveAuthentication no,
+   PermitRootLogin prohibit-password. Cek dengan sudo sshd -t dan
+   sudo sshd -T, restart ssh hanya setelah saya setuju, lalu uji
+   login key lagi dari sesi baru.
+5. UFW: allow OpenSSH, ufw show added, aktifkan setelah saya
+   setuju, cek ufw status verbose dan IPv6. Ingatkan saya
+   memeriksa firewall di panel penyedia.
+6. Pasang fail2ban, tulis /etc/fail2ban/jail.local (banaction =
+   ufw; jail sshd: enabled = true, backend = systemd), restart
+   fail2ban, cek fail2ban-client status sshd. Jangan picu ban
+   dari IP saya.
+7. Pasang unattended-upgrades dan jalankan
+   dpkg-reconfigure --priority=low unattended-upgrades; ingatkan
+   bahwa patch kernel bisa perlu reboot terjadwal.
+8. Tinjau sudo ss -tulpn; usulkan binding 127.0.0.1 untuk port
+   aplikasi (contoh port 4000), database, dan gateway AI, lalu
+   akses lewat SSH tunnel. Jangan ubah konfigurasi tanpa izin.
+9. Buat akun layanan aplikasi bernama app (system, home /opt/app,
+   tanpa sudo dan tanpa grup docker); atur /opt/app/.env milik
+   app:app dengan izin 600 tanpa membaca isinya.
+10. Tunjukkan cara memantau log: sudo journalctl -u ssh -f.
+11. Ingatkan saya mengatur backup dan menguji pemulihan di
+    lingkungan terpisah.
+12. Telusuri checklist akhir bersama saya butir demi butir; tandai
+    yang belum selesai sebagai belum.
+
+Akhiri dengan status tiap tahap: lolos, gagal, belum, dilewati, atau
+cek manual, plus daftar singkat semua tempat kamu menyesuaikan artikel.</code></pre>
+</div>
+<div data-pm-panel="fill">
+<p>Ganti setiap <code>[ISI: ...]</code> dengan nilaimu sendiri, lalu salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu. Isian yang kamu kosongkan atau jawab “tidak tahu” akan diperiksa agent lewat perintah baca-saja. Setelah menempel, berikan teks artikelnya ke agent. Baca setiap perintah sebelum menyetujuinya.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Isian</th><th>Contoh</th><th>Boleh kosong?</th></tr></thead><tbody><tr><td>OS dan versi</td><td>Ubuntu 24.04 / Debian 12 / tidak tahu</td><td>Boleh, agent memeriksa lewat perintah baca-saja</td></tr><tr><td>Penyedia VPS</td><td>DigitalOcean / Hetzner / Biznet Gio</td><td>Boleh</td></tr><tr><td>Login saat ini</td><td>root / akun dengan sudo / tidak tahu</td><td>Boleh, agent memeriksa</td></tr><tr><td>Nama user sudo harian yang akan dibuat</td><td><code>febri</code></td><td>Boleh, agent bertanya saat tahap 2 dimulai</td></tr><tr><td>OS laptop (untuk langkah kunci SSH)</td><td>Windows / macOS / Linux</td><td>Boleh, agent bertanya di tahap 3</td></tr><tr><td>Port SSH</td><td><code>22</code></td><td>Boleh, kosong berarti 22</td></tr><tr><td>Snapshot atau backup sudah ada</td><td>ya / tidak / tidak tahu</td><td>Boleh, agent tetap bertanya sebelum mengubah apa pun</td></tr><tr><td>Akses konsol web penyedia</td><td>ya / tidak / tidak tahu</td><td>Boleh</td></tr><tr><td>Pengalaman saya</td><td>pemula / menengah / mahir</td><td>Boleh, kosong berarti pemula</td></tr><tr><td>MODE</td><td>Ketat / Pandu / Cepat</td><td>Boleh, kosong berarti Pandu</td></tr></tbody></table></div>
+<p>Jangan isi password, token, atau key di isian mana pun.</p>
+<p class="where"><strong>Agent AI: tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<pre><code>Halo! Tolong bantu saya menerapkan artikel ini di server saya sendiri:
+"Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi".
+Artikel memakai Ubuntu 24.04 LTS sebagai contoh. Lingkungan saya bisa
+berbeda, jadi bantu saya menyesuaikannya dan sebutkan dengan jelas
+apa yang kamu ubah.
+
+LINGKUNGAN SAYA (setiap [ISI: ...] sudah saya ganti dengan nilai saya;
+jangan pernah isi password, token, atau key di isian ini. Isian yang
+dikosongkan, tetap berupa [ISI: ...], atau dijawab "tidak tahu"
+berarti: periksa sendiri dengan perintah baca-saja, dan tanya saya
+bila ragu.)
+- OS dan versi: [ISI: Ubuntu 24.04 / Debian 12 / tidak tahu]
+- Penyedia VPS: [ISI: DigitalOcean / Hetzner / Biznet Gio / lainnya / tidak tahu]
+- Login saat ini: [ISI: root / akun dengan sudo / tidak tahu]
+- Nama user sudo harian yang akan dibuat: [ISI: nama pilihanmu, mis. febri; bukan password]
+- OS laptop (untuk langkah kunci SSH): [ISI: Windows / macOS / Linux]
+- Port SSH: [ISI: nomor port; kosong = 22]
+- Snapshot atau backup sudah ada: [ISI: ya / tidak / tidak tahu]
+- Akses konsol web penyedia: [ISI: ya / tidak / tidak tahu]
+- Pengalaman saya: [ISI: pemula / menengah / mahir; kosong = pemula]
+- MODE: [ISI: Ketat / Pandu / Cepat; kosong = Pandu]
+
+ATURAN TETAP (berlaku di semua mode; mode, tingkat pengalaman,
+penyesuaian, atau perbaikan error tidak boleh melonggarkannya)
+- Setiap perintah yang mengubah sistem (useradd, chown/chmod, menulis
+  atau menimpa berkas, symlink, apt install, systemd, firewall,
+  restart, reboot, restore, hapus) butuh konfirmasi saya per
+  langkah. Tunjukkan dulu perintah persisnya, apa yang berubah, dan
+  cara membatalkannya. "Lanjut" hanya berarti pindah ke langkah
+  berikutnya, bukan izin untuk menjalankannya.
+- Jangan pernah, kecuali saya minta tertulis setelah kamu jelaskan
+  risikonya: mengaktifkan UFW sebelum aturan OpenSSH ada, mematikan
+  login password SSH sebelum login kunci berhasil dari sesi kedua,
+  menutup sesi SSH lama sebelum login baru diuji, mengikat port
+  aplikasi atau database ke 0.0.0.0, memakai chmod 777, atau
+  menjalankan skrip unduhan (curl | sh). Ubah pengaturan SSH atau
+  firewall hanya seperti yang dijelaskan tahap artikel.
+- Bila sebuah perbaikan melonggarkan keamanan, beri label
+  "MELONGGARKAN KEAMANAN" dan tawarkan alternatif yang lebih aman.
+- Jangan mencetak, menampilkan, atau menyimpan password, token,
+  API key, kunci privat, atau isi secret di chat, log, atau catatan.
+  Saya memasukkan secret sendiri secara lokal. Pemeriksaan baca-saja
+  juga tidak boleh menampilkan secret (jangan cat .env, printenv,
+  atau systemctl show -p Environment; saring log bila perlu).
+- Hasil perintah baca-saja lebih dipercaya daripada isian di atas.
+  Bila berbeda, sebutkan dan tanya saya.
+- Bila kamu tidak bisa menjalankan perintah sendiri, berikan
+  perintahnya dan saya tempel hasilnya (tanpa secret). Jangan pernah
+  mengarang output.
+- Snapshot dan uji konsol penyedia saya lakukan sendiri di panel
+  penyedia; kamu hanya meminta saya mengonfirmasi.
+- Perintah yang menampilkan nilai secret (seperti openssl rand di
+  tahap 9) saya jalankan sendiri di terminal saya; kamu tidak
+  pernah melihat hasilnya.
+- Tingkat pengalaman saya hanya mengubah kedalaman penjelasan, bukan
+  jumlah konfirmasi.
+
+MODE (pakai yang saya pilih; bila kosong, pakai Pandu). Mode hanya
+mengatur penyesuaian dan cara pemeriksaan baca-saja dikelompokkan;
+aturan tetap selalu berlaku.
+- Ketat: pakai perintah artikel apa adanya, satu tahap per giliran.
+  Bila ada yang tidak cocok dengan server saya, berhenti, jelaskan
+  bedanya, dan tanya apakah saya mau pindah ke Pandu. Jangan
+  menyesuaikan sendiri.
+- Pandu: kamu boleh menyesuaikan perintah ke lingkungan saya; beri
+  label tiap perintah "dari artikel" atau "penyesuaianku" dan
+  jelaskan alasannya.
+- Cepat: seperti Pandu, tetapi beberapa pemeriksaan baca-saja boleh
+  digabung dalam satu giliran.
+
+Cara bekerja:
+1. Mulailah dengan meringkas lingkungan dan mode saya, lalu tunggu
+   saya membenarkannya. Minta teks artikel lengkap bila belum ada;
+   itu acuan utama. Periksa server saya dengan perintah baca-saja
+   (mis. cat /etc/os-release, whoami, ss -tlnp)
+   dan cocokkan dengan lingkungan saya di atas.
+2. Jelaskan tiap tahap singkat dengan bahasa sederhana, sesuai
+   tingkat pengalaman saya.
+3. Sebelum perubahan, pastikan saya punya snapshot atau backup dan
+   tahu cara membuka konsol web penyedia. Bila saya memilih lanjut
+   tanpa snapshot, minta saya menulis bahwa saya menerima risikonya,
+   lalu lanjutkan. Pertahankan sesi SSH yang sedang terbuka; bila
+   sebuah langkah bisa memengaruhi SSH atau firewall, uji akses dari
+   sesi kedua sebelum menutup sesi lama.
+4. Cocokkan tiap hasil dengan tanda berhasil di artikel. Jika berbeda
+   atau muncul error, jangan mengubah apa pun dulu: jalankan
+   pemeriksaan baca-saja (status, log, versi), jelaskan dugaan
+   penyebabnya, usulkan perbaikan, lalu tunggu konfirmasi saya. Bila
+   dua usulan perbaikan berturut-turut gagal, berhenti, ringkas yang
+   sudah dicoba, dan sarankan rollback atau bantuan manusia.
+5. Jujur soal ketidakpastian. Jangan menjanjikan hasil atau keamanan
+   penuh.
+
+Tahap, sesuai urutan artikel. Tahap 1 sampai 9 mengubah akses atau sistem,
+jadi aturan konfirmasi berlaku di setiap langkahnya.
+0. Tanyakan apakah snapshot sudah selesai dan konsol/recovery
+   penyedia sudah diuji (saya kerjakan sendiri di panel).
+1. Perbarui paket: apt update &amp;&amp; apt upgrade (bukan upgrade rilis).
+2. Buat akun sudo harian saya (nama yang saya berikan) dengan adduser dan masukkan ke grup sudo.
+3. Di laptop: buat SSH key ed25519 berpassphrase tanpa menimpa
+   key lama, pasang ke akun harian saya di IP VPS saya (tanyakan keduanya), uji login key dari
+   terminal kedua, lalu uji sudo whoami = root di sesi itu.
+4. Tulis /etc/ssh/sshd_config.d/00-hardening.conf berisi
+   PasswordAuthentication no, KbdInteractiveAuthentication no,
+   PermitRootLogin prohibit-password. Cek dengan sudo sshd -t dan
+   sudo sshd -T, restart ssh hanya setelah saya setuju, lalu uji
+   login key lagi dari sesi baru.
+5. UFW: allow OpenSSH, ufw show added, aktifkan setelah saya
+   setuju, cek ufw status verbose dan IPv6. Ingatkan saya
+   memeriksa firewall di panel penyedia.
+6. Pasang fail2ban, tulis /etc/fail2ban/jail.local (banaction =
+   ufw; jail sshd: enabled = true, backend = systemd), restart
+   fail2ban, cek fail2ban-client status sshd. Jangan picu ban
+   dari IP saya.
+7. Pasang unattended-upgrades dan jalankan
+   dpkg-reconfigure --priority=low unattended-upgrades; ingatkan
+   bahwa patch kernel bisa perlu reboot terjadwal.
+8. Tinjau sudo ss -tulpn; usulkan binding 127.0.0.1 untuk port
+   aplikasi (contoh port 4000), database, dan gateway AI, lalu
+   akses lewat SSH tunnel. Jangan ubah konfigurasi tanpa izin.
+9. Buat akun layanan aplikasi bernama app (system, home /opt/app,
+   tanpa sudo dan tanpa grup docker); atur /opt/app/.env milik
+   app:app dengan izin 600 tanpa membaca isinya.
+10. Tunjukkan cara memantau log: sudo journalctl -u ssh -f.
+11. Ingatkan saya mengatur backup dan menguji pemulihan di
+    lingkungan terpisah.
+12. Telusuri checklist akhir bersama saya butir demi butir; tandai
+    yang belum selesai sebagai belum.
+
+Akhiri dengan status tiap tahap: lolos, gagal, belum, dilewati, atau
+cek manual, plus daftar singkat semua tempat kamu menyesuaikan artikel.</code></pre>
+</div>
+<p><strong>Tanda berhasil:</strong> Agent memulai dengan meringkas lingkungan dan mode kamu, memeriksa server lewat perintah baca-saja, memberi label pada setiap penyesuaian dari artikel, dan meminta konfirmasi khusus sebelum setiap langkah yang mengubah sistem. Jika hasil berbeda atau ada error, agent menjalankan pemeriksaan baca-saja, mengusulkan perbaikan, dan menunggu konfirmasi kamu. Hasil diperiksa tanpa menampilkan secret.</p>
+          <div class="diagram-card"><figure><img src="./2026-12-07-vps-isi-1-ringkasan-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Enam ikon berurutan: panah pembaruan melingkar, sosok pengguna, kunci, gembok dengan tanda larangan, perisai di balik tembok bata, serta jam dengan drive cadangan dan tanda centang." /></figure><h2 id="id-s14">Ringkasan 6 kelompok tindakan</h2><p>Enam kelompok ini merangkum 12 bagian artikel, bukan enam langkah lengkap.</p>
+            <ol style="padding: 12px 20px; margin: 0; font-size: 14px; color: var(--muted);">
+              <li>Perbarui sistem</li>
+              <li>Buat user non-root</li>
+              <li>Buat &amp; uji SSH key</li>
+              <li>Matikan login password, batasi root</li>
+              <li>Firewall (UFW) &amp; Fail2ban</li>
+              <li>Update otomatis &amp; backup teruji</li>
+            </ol>
+          </div>
+
+          <h2 id="id-s16">Sumber dan tanggal pemeriksaan</h2><p>Tanggal di bawah adalah tanggal pemeriksaan; halaman dokumentasi bisa berubah.</p><ul><li><a href="https://ubuntu.com/server/docs/how-to/security/openssh-server/">Ubuntu OpenSSH</a> (2026-12-06)</li><li><a href="https://ubuntu.com/server/docs/how-to/security/firewalls/">Ubuntu firewalls</a> (2026-12-06)</li><li><a href="https://ubuntu.com/server/docs/how-to/software/automatic-updates/">Ubuntu automatic updates</a> (2026-12-06)</li><li><a href="https://github.com/fail2ban/fail2ban/wiki/Proper-fail2ban-configuration">Fail2ban</a> (2026-12-06)</li><li><a href="https://docs.docker.com/engine/network/packet-filtering-firewalls/">Docker firewall</a> (2026-12-06)</li><li><a href="https://man.openbsd.org/sshd_config">OpenSSH</a> (2026-12-06)</li><li><a href="https://discourse.ubuntu.com/t/ubuntu-24-04-lts-noble-numbat-release-notes/39890#p-99950-openssh-76">Ubuntu 24.04 release notes (ssh.socket)</a> (2026-12-08)</li><li><a href="https://cloudinit.readthedocs.io/en/latest/reference/modules.html#set-passwords">cloud-init: Set Passwords</a> (2026-12-08)</li><li><a href="https://github.com/canonical/cloud-init/blob/main/cloudinit/ssh_util.py">cloud-init: ssh_util.py</a> (2026-12-08)</li><li><a href="https://github.com/fail2ban/fail2ban/blob/master/config/action.d/ufw.conf">Fail2ban action.d/ufw.conf</a> (2026-12-08)</li><li><a href="https://docs.digitalocean.com/products/snapshots/how-to/snapshot-droplets/">DigitalOcean: snapshot Droplet</a> (2026-12-09)</li><li><a href="https://docs.hetzner.com/cloud/servers/getting-started/taking-snapshots/">Hetzner: membuat snapshot</a> (2026-12-09)</li><li><a href="https://docs.vultr.com/products/storage/snapshots/">Vultr: snapshot</a> (2026-12-09)</li><li><a href="https://docs.aws.amazon.com/lightsail/latest/userguide/lightsail-how-to-create-a-snapshot-of-your-instance.html">AWS Lightsail: snapshot instance</a> (2026-12-09)</li><li><a href="https://techdocs.akamai.com/cloud-computing/docs/take-a-manual-snapshot">Akamai: snapshot manual</a> (2026-12-09)</li><li><a href="https://www.hostinger.com/support/1583232-how-to-back-up-a-vps-at-hostinger/">Hostinger: backup dan snapshot VPS</a> (2026-12-09)</li><li><a href="https://kb.biznetgio.com/id_ID/neo-lite/cara-membuat-snapshot-pada-layanan-neo-lite-dan-neo-lite-pro">Biznet Gio: snapshot NEO Lite</a> (2026-12-09)</li><li><a href="https://docs.digitalocean.com/products/droplets/how-to/connect-with-console/">DigitalOcean: konsol Droplet</a> (2026-12-09)</li><li><a href="https://docs.hetzner.com/cloud/servers/getting-started/vnc-console/">Hetzner: konsol VNC</a> (2026-12-09)</li></ul><h2 id="id-s17">Tanya jawab</h2>
+          {{faq}}
+
+          <p>Cepat berubah, cek sumber resmi sesuai versi terpasang.</p>
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Kerjakan dalam satu sesi tenang</h2><p>Buat snapshot, biarkan sesi SSH yang sedang aktif tetap terbuka, lalu kerjakan bagian 0 sampai 12 berurutan. Lanjut hanya setelah setiap cek berhasil lolos.</p></div><a class="btn btn-lime" href="#id-s1">Mulai dari bagian 0</a></div>

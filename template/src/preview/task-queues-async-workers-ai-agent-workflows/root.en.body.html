@@ -1,0 +1,224 @@
+    <div class="quick"><h2>Quick summary</h2><ol><li><span>Never block an HTTP request for multi-step AI tasks; respond quickly with <code>202 Accepted</code> and a <code>job_id</code>, then run the work via a background queue.</span></li><li><span>On a single VPS, start with a PostgreSQL queue table using <code>FOR UPDATE SKIP LOCKED</code> before introducing a separate message broker.</span></li><li><span>Adopt Redis Streams (<code>XADD</code>, <code>XREADGROUP</code>, <code>XACK</code>, <code>XAUTOCLAIM</code>) when message volume grows or multiple consumer groups must read the same stream.</span></li><li><span>Stream long agent progress updates over Server-Sent Events (<code>text/event-stream</code>) using <code>id:</code> and <code>Last-Event-ID</code> for resilient reconnects.</span></li><li><span>Decouple the append-only <strong>session</strong> log, model <strong>harness</strong>, and tool <strong>sandbox</strong> (running workers via <code>systemd</code> or isolated containers) so a worker crash never destroys session state.</span></li></ol></div>
+    <p>Build one layer at a time. Each step below gives a local template and a concrete completion check.</p>
+<h2 id="en-s1">0. Separate acceptance from execution</h2>
+<h3>0.1 Define an asynchronous job contract</h3>
+<p>Persist the job before returning <code>202 Accepted</code>. This response means accepted, not completed. Use a <code>job_id</code>, status link, and the SD2 <code>idempotency_key</code> to recognize repeated submissions. Define <code>queued</code>, <code>running</code>, <code>completed</code>, <code>failed</code>, and <code>dead_letter</code> states.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc9110.html" rel="noopener">RFC 9110</a>, checked 9 December 2026.</p>
+<p class="where"><strong>Local project, project owner account, template to adapt.</strong></p>
+<pre><code>HTTP/1.1 202 Accepted
+Content-Type: application/json
+Cache-Control: no-store
+Location: https://api.example.com/v1/jobs/job_01J9EXAMPLE
+
+{
+  "job_id": "job_01J9EXAMPLE",
+  "status": "queued",
+  "status_url": "https://api.example.com/v1/jobs/job_01J9EXAMPLE",
+  "events_url": "https://api.example.com/v1/jobs/job_01J9EXAMPLE/events"
+}</code></pre>
+<p><strong>Success check:</strong> The job is persisted before the response and clients can read their own job status.</p>
+<h2 id="en-s2">1. Start with a PostgreSQL queue</h2>
+<h3>1.1 Claim briefly, execute outside the transaction</h3>
+<p>If SD3 already introduced PostgreSQL, start with a job table. <code>FOR UPDATE SKIP LOCKED</code> skips locked rows. Commit immediately after claiming, then call the model outside the transaction. Use leases and attempt limits. An expired worker must not overwrite its replacement’s result; match <code>locked_by</code> and the attempt number when committing output.</p>
+<p><a href="https://www.postgresql.org/docs/current/sql-select.html" rel="noopener">PostgreSQL SELECT</a>, checked 9 December 2026.</p>
+<p class="where"><strong>Local project, project owner account, template to adapt.</strong></p>
+<pre><code>-- Create a minimal durable queue table for AI agent jobs
+CREATE TABLE IF NOT EXISTS agent_jobs (
+  id TEXT PRIMARY KEY,
+  idempotency_key TEXT UNIQUE,
+  status TEXT NOT NULL DEFAULT 'queued',
+  payload JSONB NOT NULL,
+  attempts INTEGER NOT NULL DEFAULT 0,
+  max_attempts INTEGER NOT NULL DEFAULT 3,
+  run_after TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  locked_by TEXT,
+  lease_expires_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_agent_jobs_claimable
+  ON agent_jobs (run_after, created_at)
+  WHERE status = 'queued';
+
+-- Claim one ready job atomically and commit immediately before calling any AI API
+WITH next_job AS (
+  SELECT id
+  FROM agent_jobs
+  WHERE attempts &lt; max_attempts
+    AND ((status = 'queued' AND run_after &lt;= NOW())
+      OR (status = 'running' AND lease_expires_at &lt; NOW()))
+  ORDER BY run_after ASC, created_at ASC
+  LIMIT 1
+  FOR UPDATE SKIP LOCKED
+)
+UPDATE agent_jobs j
+SET status = 'running',
+    attempts = j.attempts + 1,
+    locked_by = 'worker-01',
+    lease_expires_at = NOW() + INTERVAL '120 seconds',
+    updated_at = NOW()
+FROM next_job
+WHERE j.id = next_job.id
+RETURNING j.id, j.payload, j.attempts;</code></pre>
+<p><strong>Success check:</strong> Concurrent claims select different rows; queue maintenance moves exhausted jobs to dead_letter.</p>
+<figure class="inline-fig"><img src="./2026-12-09-sd5-isi-1-skip-locked-multi-worker-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Illustration of a four-drawer queue rack: the left worker pulls the locked top drawer while the right worker smoothly skips it to claim the next free drawer." /></figure>
+<h2 id="en-s3">2. Decide when to adopt Redis Streams</h2>
+<h3>2.1 Identify consumer group requirements</h3>
+<p>Keep PostgreSQL when transactions with business data matter more than introducing a broker. Consider Redis Streams when multiple consumer groups need the same events or polling interferes with primary queries. Call <code>XACK</code> after persisting results; <code>XPENDING</code> inspects pending work and <code>XAUTOCLAIM</code> transfers idle messages.</p>
+<p><a href="https://redis.io/docs/latest/develop/data-types/streams/" rel="noopener">Redis Streams</a>, checked 9 December 2026.</p>
+<p>Local project, project owner account, template to adapt.</p>
+<p>Enter these commands in redis-cli, not a shell. Replace the sample acknowledgement ID with the ID returned by your stream.</p>
+<pre><code># 1. Producer appends a new AI task event to the stream
+XADD stream:agent_jobs * job_id "job_01J9EXAMPLE" task "summarize_doc"
+
+# 2. Create a consumer group once (MKSTREAM creates the stream if missing)
+XGROUP CREATE stream:agent_jobs workers_group 0 MKSTREAM
+
+# 3. Worker reads up to 1 new undelivered message, blocking up to 5000 ms
+XREADGROUP GROUP workers_group worker-01 COUNT 1 BLOCK 5000 STREAMS stream:agent_jobs &gt;
+
+# 4. Acknowledge the message only after the worker persists its output
+XACK stream:agent_jobs workers_group 1733760000000-0
+
+XPENDING stream:agent_jobs workers_group
+
+# 5. Recover pending messages stuck idle for more than 60000 ms on a crashed worker
+XAUTOCLAIM stream:agent_jobs workers_group worker-02 60000 0-0 COUNT 10</code></pre>
+<p><strong>Success check:</strong> Successful messages are acknowledged and abandoned messages have a recovery path.</p>
+<h2 id="en-s4">3. Stream progress through SSE</h2>
+<h3>3.1 Resume from the last event</h3>
+<p>SSE sends one-way progress using <code>text/event-stream</code>. Persist ordered events and send <code>id:</code> so the browser includes <code>Last-Event-ID</code> when reconnecting. The server must read that ID and replay later events. Reconnection alone does not provide persistence or automatic replay. Authorize the progress endpoint just like the status endpoint.</p>
+<p><a href="https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events" rel="noopener">MDN Server-Sent Events</a>, checked 9 December 2026. <a href="https://html.spec.whatwg.org/multipage/server-sent-events.html#the-last-event-id-header" rel="noopener">WHATWG HTML Server-Sent Events</a>, checked 9 December 2026.</p>
+<p class="where"><strong>Local project, project owner account, template to adapt.</strong></p>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: text/event-stream
+Cache-Control: no-cache
+Connection: keep-alive
+
+retry: 3000
+
+id: 1
+event: step
+data: {"job_id":"job_01J9EXAMPLE","stage":"queued","message":"Task accepted"}
+
+id: 2
+event: step
+data: {"job_id":"job_01J9EXAMPLE","stage":"tool_call","message":"Fetching policy document"}
+
+id: 3
+event: completed
+data: {"job_id":"job_01J9EXAMPLE","stage":"completed","result_url":"/v1/jobs/job_01J9EXAMPLE"}
+</code></pre>
+<p><strong>Success check:</strong> Reconnection resumes progress without creating another job.</p>
+<figure class="inline-fig"><img src="./2026-12-09-sd5-isi-2-sse-aliran-progres-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Illustration of one-way glowing progress beads flowing from a server on the right to a client screen on the left through a clear tube with a mid-line reconnect seam resuming smoothly." /></figure>
+<h2 id="en-s5">4. Separate session, harness, and sandbox</h2>
+<h3>4.1 Run the worker as a separate service</h3>
+<p>The session stores events, the harness runs the model loop, and the sandbox constrains tools. Use the A2 systemd service pattern and A8 container isolation. Bound concurrency by RAM and SD4 quotas. After <code>max_attempts</code>, move jobs to <code>dead_letter</code> for review instead of retrying forever.</p>
+<p><a href="https://www.anthropic.com/engineering/managed-agents" rel="noopener">Anthropic Managed Agents</a>, checked 9 December 2026.</p>
+<p class="where"><strong>Local project, project owner account, template to adapt.</strong></p>
+<pre><code># Example systemd unit for a dedicated stateless AI worker process
+# Adapt paths and non-root service user before deploying on your VPS
+[Unit]
+Description=AI Agent Async Worker
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=appworker
+WorkingDirectory=/opt/ai-app
+ExecStart=/usr/bin/node /opt/ai-app/worker.js
+Restart=on-failure
+RestartSec=5
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target</code></pre>
+<p><strong>Success check:</strong> Worker restarts preserve session logs and failed work reaches a defined terminal state.</p>
+<figure class="inline-fig"><img src="./2026-12-09-sd5-isi-3-session-harness-sandbox-v1.png" width="1672" height="941" loading="lazy" decoding="async" alt="Illustration of three decoupled components linked by thin bridges: a sturdy session logbook on the left, a worker gear hub in the center, and an amber-framed glass sandbox on the right keeping faults contained." /></figure>
+<h2 id="en-s6">Final checklist</h2>
+<table data-fw-checklist="task-queues-async-workers-ai-agent-workflows">
+<thead><tr><th>Step</th><th>Done?</th></tr></thead>
+<tbody>
+<tr><td>0. Separate acceptance from execution</td><td>☐</td></tr>
+<tr><td>1. Start with a PostgreSQL queue</td><td>☐</td></tr>
+<tr><td>2. Decide when to adopt Redis Streams</td><td>☐</td></tr>
+<tr><td>3. Stream progress through SSE</td><td>☐</td></tr>
+<tr><td>4. Separate session, harness, and sandbox</td><td>☐</td></tr>
+</tbody>
+</table>
+<h2 id="en-agent">Apply with your agent</h2>
+<div class="warn-box"><p>Choose either complete prompt below and paste it into your AI agent chat.</p></div>
+<div class="pm-toggle" role="group" aria-label="Prompt version" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Ready to use</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Fill in yourself</button></div>
+<div data-pm-panel="ready">
+<p>Nothing to fill in: copy the whole block below as the first message to your chosen agent. It uses simulation-labelled examples you can change. After pasting, give the agent the article text. Read every proposal before approving it. Want to use your own data? Choose “Fill in yourself”.</p>
+<p class="where"><strong>AI agent: paste as the first message; not a shell command</strong></p>
+<pre><code>Act as my system design assistant for "Task Queues and Async Workers for AI Agent Workflows".
+Create local design files and explain the choices for a beginner.
+
+CONTEXT
+- Task type: document summarization with multiple model/tool calls
+- Duration: 45 seconds/job (simulation)
+- Worker count: 2 workers (simulation)
+- Queue database: PostgreSQL, agent_jobs table
+- Progress needs: SSE with durable event logs
+
+FIXED RULES
+- Treat example traffic, duration, limits, and cost figures as simulations, not measurements.
+- Never request or record real API keys, passwords, tokens, or production IPs. Use example.com.
+- Do not run commands on production, change live gateways, or deploy services. Produce local templates only.
+- Check dated official documentation before choosing provider-specific settings. Do not claim tests were run.
+- Complete exactly one step per turn. Explain its output, then wait for "continue".
+- If a required value is missing, ask before using it. Custom context overrides example parameters; recalculate dependent values.
+
+STEPS
+0. Design durable acceptance before 202 Accepted, job_id, idempotency_key, status_url, and events_url. Define queued, running, completed, failed, dead_letter, and job-owner authorization.
+1. Draft queue-postgres.sql using FOR UPDATE SKIP LOCKED, max_attempts 3, and a 120-second example lease. Commit claims before calling models. Match locked_by and attempts when persisting output; design dead_letter maintenance and leases so old workers cannot overwrite new results.
+2. Compare PostgreSQL with Redis Streams for the workload. Draft XADD, XGROUP CREATE, XREADGROUP, XACK, XPENDING, and XAUTOCLAIM only if Redis is needed. Acknowledge after saving output and use actual message IDs.
+3. Design a text/event-stream SSE endpoint with id, Last-Event-ID, event storage, and server replay. Reconnection must not create another job.
+4. Separate session, harness, and sandbox. Draft agent-worker.service with example MemoryMax=512M, a non-root user, bounded concurrency, and dead_letter handling after max_attempts. Adapt memory to real capacity before deployment.
+
+FINAL OUTPUT
+Return a checklist for steps 0 through 4 with file names, design status, completion checks, unresolved inputs, and the first metrics to monitor. Distinguish planned checks from checks actually performed.</code></pre>
+</div>
+<div data-pm-panel="fill">
+<p>Replace every <code>[FILL: ...]</code> with your own value, then copy the whole block below as the first message to your chosen agent. Anything you leave blank or answer “not sure”, the agent asks about. After pasting, give the agent the article text. Read every proposal before approving it.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Field</th><th>Example</th><th>Can be blank?</th></tr></thead><tbody><tr><td>Task type</td><td>document summarization with multiple model/tool calls</td><td>No</td></tr><tr><td>Duration</td><td>45 seconds/job (simulation)</td><td>No</td></tr><tr><td>Worker count</td><td>2 workers (simulation)</td><td>No</td></tr><tr><td>Queue database</td><td>PostgreSQL, agent_jobs table</td><td>No</td></tr><tr><td>Progress needs</td><td>SSE with durable event logs</td><td>No</td></tr></tbody></table></div>
+<p>Never put passwords, tokens, or keys in any field.</p>
+<p class="where"><strong>AI agent: paste as the first message; not a shell command</strong></p>
+<pre><code>Act as my system design assistant for "Task Queues and Async Workers for AI Agent Workflows".
+Create local design files and explain the choices for a beginner.
+
+CONTEXT
+- Task type: [FILL: AI task type]
+- Duration: [FILL: estimated job duration]
+- Worker count: [FILL: worker count and concurrency limit]
+- Queue database: [FILL: queue database in use]
+- Progress needs: [FILL: polling or SSE and replay needs]
+
+FIXED RULES
+- Treat example traffic, duration, limits, and cost figures as simulations, not measurements.
+- Never request or record real API keys, passwords, tokens, or production IPs. Use example.com.
+- Do not run commands on production, change live gateways, or deploy services. Produce local templates only.
+- Check dated official documentation before choosing provider-specific settings. Do not claim tests were run.
+- Complete exactly one step per turn. Explain its output, then wait for "continue".
+- If a required value is missing, ask before using it. Custom context overrides example parameters; recalculate dependent values.
+
+STEPS
+0. Design durable acceptance before 202 Accepted, job_id, idempotency_key, status_url, and events_url. Define queued, running, completed, failed, dead_letter, and job-owner authorization.
+1. Draft queue-postgres.sql using FOR UPDATE SKIP LOCKED, max_attempts 3, and a 120-second example lease. Commit claims before calling models. Match locked_by and attempts when persisting output; design dead_letter maintenance and leases so old workers cannot overwrite new results.
+2. Compare PostgreSQL with Redis Streams for the workload. Draft XADD, XGROUP CREATE, XREADGROUP, XACK, XPENDING, and XAUTOCLAIM only if Redis is needed. Acknowledge after saving output and use actual message IDs.
+3. Design a text/event-stream SSE endpoint with id, Last-Event-ID, event storage, and server replay. Reconnection must not create another job.
+4. Separate session, harness, and sandbox. Draft agent-worker.service with example MemoryMax=512M, a non-root user, bounded concurrency, and dead_letter handling after max_attempts. Adapt memory to real capacity before deployment.
+
+FINAL OUTPUT
+Return a checklist for steps 0 through 4 with file names, design status, completion checks, unresolved inputs, and the first metrics to monitor. Distinguish planned checks from checks actually performed.</code></pre>
+</div>
+<p><strong>Success check:</strong> the agent starts with the first design stage and respects the stated boundaries.</p>
+<h2 id="en-s8">Sources and review date</h2>
+<ul><li><a href="https://www.rfc-editor.org/rfc/rfc9110.html" rel="noopener">RFC 9110</a>, checked 9 December 2026.</li><li><a href="https://www.postgresql.org/docs/current/sql-select.html" rel="noopener">PostgreSQL SELECT</a>, checked 9 December 2026.</li><li><a href="https://redis.io/docs/latest/develop/data-types/streams/" rel="noopener">Redis Streams</a>, checked 9 December 2026.</li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events" rel="noopener">MDN Server-Sent Events</a>, checked 9 December 2026.</li><li><a href="https://html.spec.whatwg.org/multipage/server-sent-events.html#the-last-event-id-header" rel="noopener">WHATWG HTML Server-Sent Events</a>, checked 9 December 2026.</li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html" rel="noopener">systemd.resource-control</a> and <a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.special.html" rel="noopener">systemd.special</a>, checked 9 December 2026.</li><li><a href="https://www.anthropic.com/engineering/managed-agents" rel="noopener">Anthropic Managed Agents</a>, checked 9 December 2026.</li></ul>
+<h2 id="en-s9">Questions and answers</h2>
+{{faq}}
+
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Continue to SD6</h2><p>Once the checklist is complete, continue to SD6: Resilient Design: Timeouts, Retries, and AI Fallbacks.</p></div><a class="btn btn-lime" href="#en-s6">Review the checklist</a></div>

@@ -1,0 +1,45 @@
+    <div class="quick"><h2>Quick summary</h2><ol><li><span>Keep API keys in the backend environment, separate from code and Git.</span></li><li><span>Grant only required permissions and separate experiment keys from production.</span></li><li><span>Revoke a leaked key first. Deleting a line of code is insufficient.</span></li></ol></div>
+<p>An API key is a credential for using a service under your account. Treat it like a password, including when asking AI for help.</p>
+<h2 id="en-s1">4 practical habits for API keys</h2>
+<h3>1. Separate secrets from code</h3>
+<p><strong>Location and account: Linux/macOS laptop, your developer account in the Git project directory.</strong> Exclude local files and restrict access so keys do not enter commits. These commands append rules to the existing .gitignore.</p>
+<pre><code>printf "\n.env\n.env.*\n!.env.example\n" &gt;&gt; .gitignore
+touch .env
+chmod 600 .env</code></pre>
+<p>Fill .env using a local editor without recording or sharing its values. Avoid putting real keys in commands saved to shell history.</p>
+<p><strong>Location and account: Linux/macOS laptop, your developer account in the Git project directory.</strong> Save variable names without values so others know what configuration is required. This overwrites .env.example; preserve any other variable names if a template already exists.</p>
+<pre><code>cat &lt;&lt;'EOF' &gt; .env.example
+OPENAI_API_KEY=
+ANTHROPIC_API_KEY=
+GEMINI_API_KEY=
+EOF</code></pre>
+<p>An .env file does not automatically become environment variables. The application must load it through its configuration mechanism. Do not execute configuration files you do not trust. Keep keys out of frontend code; route requests through a backend. <a href="https://ai.google.dev/gemini-api/docs/api-key" rel="noopener">Gemini API key guidance</a> and <a href="https://developers.openai.com/api/docs/quickstart" rel="noopener">OpenAI Quickstart</a> (checked Dec 10, 2026).</p>
+<p>For production, .env and file permissions alone are insufficient: restrict process access and use secret storage appropriate to your deployment environment.</p>
+<h3>2. Restrict permissions and separate environments</h3>
+<p>Create a project-specific key in the provider console and separate local use from production. Restrict APIs, repositories, request origins, and expiration where supported. Providers offer different controls.</p>
+<p>For GitHub, prefer fine-grained personal access tokens when suitable, choosing specific repositories and minimum permissions. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" rel="noopener">OWASP</a> provides least-privilege and rotation guidance (checked Dec 10, 2026).</p>
+<p><a href="https://ai.google.dev/gemini-api/docs/api-key" rel="noopener">Gemini API key documentation</a> (checked Dec 10, 2026) describes the transition toward auth keys and restrictions on unrestricted standard keys. Check current console instructions and official guidance before creating a key.</p>
+<h3>3. Enable secret scanning and push protection</h3>
+<p><strong>Location and account: GitHub web, your repository owner or administrator account.</strong> Review repository and account security settings to enable available secret scanning and push protection. Scanning finds credentials; push protection can stop supported secret patterns before changes reach the remote. It cannot be assumed to detect every secret. Source: <a href="https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection" rel="noopener">GitHub Push Protection</a> (checked Dec 10, 2026).</p>
+<h3>4. Follow the emergency sequence if a key leaks</h3>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Step</th><th>Action</th><th>Complete when</th></tr></thead><tbody><tr><td>1. Revoke</td><td>Disable or delete the key in the provider console</td><td>Old key is invalid</td></tr><tr><td>2. Rotate</td><td>Issue a replacement with minimal scope and update affected services</td><td>App uses the replacement</td></tr><tr><td>3. Audit</td><td>Review usage, charges, and exposure locations</td><td>Impact is understood and cause fixed</td></tr></tbody></table></div>
+<p><a href="https://docs.github.com/en/code-security/secret-scanning/about-secret-scanning" rel="noopener">GitHub Secret Scanning</a> (checked Dec 10, 2026), emphasizes credential revocation. Old commits can retain the key after a new commit deletes it.</p>
+<figure class="inline-fig"><img src="./t10-2.webp" width="1664" height="936" loading="lazy" decoding="async" alt="Comparison diagram showing exposed hardcoded API keys versus safe storage in a .env file and backend environment." /></figure>
+<h2 id="en-s2">How to check your project right now</h2>
+<p><strong>Location and account: Linux/macOS laptop, your developer account in the Git project directory.</strong> These checks inspect file status without printing secret contents.</p>
+<pre><code>git check-ignore -v .env
+git ls-files .env
+ls -la .env</code></pre>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Step</th><th>Expected result</th></tr></thead><tbody><tr><td>git check-ignore</td><td>Shows the .gitignore rule matching .env</td></tr><tr><td>git ls-files</td><td>Empty, .env is untracked</td></tr><tr><td>ls -la</td><td>.env permissions are -rw-------</td></tr><tr><td>Review frontend</td><td>No secret key in code shipped to users</td></tr></tbody></table></div>
+<p><strong>Location and account: Linux/macOS laptop, your developer account in the Git project directory, after revoking an exposed key.</strong> If .env is already tracked, remove it from the index while preserving the local file.</p>
+<pre><code>git rm --cached .env
+git commit -m "chore: stop tracking local env file"</code></pre>
+<p>This does not clean old history. <a href="https://git-scm.com/docs/gitignore" rel="noopener">Git gitignore</a> (checked Dec 10, 2026), explains that ignore rules do not stop tracking files already in Git.</p>
+<figure class="inline-fig"><img src="./t10-3.webp" width="1664" height="936" loading="lazy" decoding="async" alt="Three-step leak response flow: revoke the compromised key first, rotate to a new key, then audit usage logs." /></figure>
+<h2 id="en-s3">Sources and attribution</h2>
+<p>Official documentation (checked Dec 10, 2026).</p>
+<ul><li><a href="https://docs.github.com/en/code-security/secret-scanning/about-secret-scanning" rel="noopener">docs.github.com: about-secret-scanning</a></li><li><a href="https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection" rel="noopener">docs.github.com: about-push-protection</a></li><li><a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" rel="noopener">docs.github.com: managing-your-personal-access-tokens</a></li><li><a href="https://ai.google.dev/gemini-api/docs/api-key" rel="noopener">ai.google.dev: api-key</a></li><li><a href="https://developers.openai.com/api/docs/quickstart" rel="noopener">developers.openai.com: quickstart</a></li><li><a href="https://git-scm.com/docs/gitignore" rel="noopener">git-scm.com: gitignore</a></li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" rel="noopener">cheatsheetseries.owasp.org: Secrets_Management_Cheat_Sheet.html</a></li></ul>
+<h2 id="en-faq">Frequently asked questions</h2>
+{{faq}}
+
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Continue to F8</h2><p>When you are done, continue to F8: Save Tokens: Trim Your Context Before Sending.</p></div><a class="btn btn-lime" href="#en-s1">Back to the first step</a></div>

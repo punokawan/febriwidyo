@@ -17,8 +17,10 @@ module.exports = {
     const pt = D.pagerTitles || {};
     if (prev) pager += '<a class="sp-prev" href="' + href(prev) + '" rel="prev"><span class="sp-dir">' + fmt(I.prev, { p: label(prev) }) + '</span><span class="sp-title">' + (pt.prev || target(prev).editions.page[l].title) + '</span></a>';
     else if (!D.noEmpty) pager += '<span class="sp-card sp-empty">' + I.pagerEmpty + '</span>';
-    if (next) pager += '<a class="sp-next" href="' + href(next) + '" rel="next"><span class="sp-dir">' + fmt(I.next, { p: label(next) }) + '</span><span class="sp-title">' + (pt.next || target(next).editions.page[l].title) + '</span></a>';
-    else if (D.tail) { const t = D.tail; pager += t.soon ? '<span class="sp-card sp-next sp-soon"><span class="sp-dir">' + t.dir + '</span><span class="sp-title">' + t.title + '</span></span>' : '<a class="sp-next" href="' + link(series.slug, LL) + '"><span class="sp-dir">' + t.dir + '</span><span class="sp-title">' + t.title + '</span></a>'; }
+    const no = D.nextOverride;
+    if (no) pager += '<a class="sp-next" href="' + href(no.slug) + '" rel="next"><span class="sp-dir">' + no.dir + '</span><span class="sp-title">' + no.title + '</span></a>';
+    else if (next && !D.nextSoon) pager += '<a class="sp-next" href="' + href(next) + '" rel="next"><span class="sp-dir">' + fmt(I.next, { p: label(next) }) + '</span><span class="sp-title">' + (pt.next || target(next).editions.page[l].title) + '</span></a>';
+    else if (D.tail && !no) { const t = D.tail; pager += t.soon ? '<span class="sp-card sp-next sp-soon"><span class="sp-dir">' + t.dir + '</span><span class="sp-title">' + t.title + '</span></span>' : '<a class="sp-next" href="' + link(series.slug, LL) + '"><span class="sp-dir">' + t.dir + '</span><span class="sp-title">' + t.title + '</span></a>'; }
     pager += '</nav><p class="sp-meta">' + (D.spMeta || fmt(I.spMeta, { s: series.letter, n: part, t: total })) + '<a href="' + serLink(ed.metaBlk ? l : LL) + '">' + I.seriesAll + '</a></p>';
     return '      ' + pager + '\n';
   },

@@ -105,3 +105,23 @@ JSON-LD ai-recap-2026 masih ditulis tangan (`ld.raw`); hanya daftar FAQ-nya yang
 ## Dilewati (bukan artikel atau serial)
 
 Indeks blog, glosarium, start-here, feed.xml, series-covers, tab Posts dan Serial. Halaman `preview/blog/` belum dikonversi.
+
+## Mode pratinjau (preview/blog)
+
+Halaman pratinjau dibangun dari data terpisah supaya penyuntingan pratinjau tidak mengganggu halaman live.
+
+- Data: `src/preview/<slug>.json` dan isi per bahasa di `src/preview/<slug>/*.body.html` (bentuknya sama dengan `src/content/`).
+- Build: `node tools/build.js --preview` menulis ke `out/preview/blog/<slug>/{,id/,en/}index.html`. Tanpa `--preview`, hanya halaman live yang dibangun (`out/blog/`).
+- Komponen `preview` (taruh di `components` paling depan): meta `robots noindex`, tautan font Google, banner "Pratinjau, belum tayang". Gaya banner ikut di `ed.styles`.
+- Pilihan per edisi di `ed.pv`:
+  - `robots`: jumlah baris meta robots (bawaan 1).
+  - `banner`: `"plain"`, `"draft"`, atau daftar keduanya (ada halaman yang memang memuat dua banner).
+  - `assets: "local"`: aset (css, gambar) diambil dari folder halaman sendiri, bukan `../../`.
+  - `noCanon`, `noOgUrl`, `noOgImage`: tanpa canonical/hreflang, og:url, og:image/twitter:image (alamat absolut diisi saat terbit).
+  - `comment`: baris komentar "Saat terbit: ...".
+  - `footerFlag`: tanda "Draf · pratinjau · tidak diindeks" di footer.
+- Pilihan lain yang dipakai halaman pratinjau: `art.heroFmt: "png"`, `art.bylineDate`, per bahasa `kicker` (termasuk lencana Draf), `dateText` (mis. "Perkiraan terbit ..."), `cardBadges`, `cardImgs`, `cardTitles`, `cardCats`, `pagerTitles`, `nextSoon`, `nextOverride`; per edisi `cardSfx: "l"`, `sideEd`, `sideLineBlk`, `glosEd`, `serLinkUp`, `sideSep`. Awalan `+` pada entri `ed.styles` menempelkan gaya ke baris sebelumnya tanpa baris baru.
+- `tools/extract-preview.js <repo> <slug...>`: alat sekali pakai untuk mengisi data pratinjau dari HTML yang sudah ada. Setelah data ada, sunting data dan isi, bukan HTML hasil build. `tools/pvdiff.js <repo> [filter]` meringkas beda hasil build dan berkas di repo.
+- Cek: `node tools/eqcheck.js <repo> preview/` (SAMA, URUTAN-HEAD, atau BEDA terhadap berkas pratinjau di repo).
+
+Status: 20 artikel pratinjau yang juga ada di live sudah lewat template. Artikel config lain, halaman serial draf, artikel stub, `review-konten`, dan `series-roadmap` belum.

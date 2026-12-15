@@ -1,0 +1,105 @@
+    <div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Ukur hambatan sebelum memilih VPS lebih besar atau node tambahan.</span></li><li><span>Pindahkan state permanen dari proses API sebelum menambah replika.</span></li><li><span>Siapkan pemeriksaan kesiapan dan rencana migrasi yang dapat dibatalkan.</span></li><li><span>Bawa konteks tenant yang sah ke database, antrean, cache, dan tool.</span></li></ol></div>
+<p>Asisten bantuanmu kini melayani beberapa organisasi pelanggan. Satu pelanggan mengirim batch besar ketika pelanggan lain membutuhkan jawaban segera. Saya akan memisahkan pertanyaan kapasitas dari isolasi: bagaimana permintaan dilayani, dan data siapa yang boleh dijangkau setiap permintaan? Nama, port, dan interval berikut adalah contoh fiktif.</p>
+<h2 id="id-s1">0. Pilih pemicu pertumbuhan</h2>
+<p>Saya menyarankan pencatatan latensi endpoint, umur antrean, CPU, memori, dan perebutan akses database pada beban yang mewakili pemakaian. Sepakati target layanan sebelum mengganti infrastruktur. Tabel berikut membantu keputusan, bukan jaminan kapasitas atau perbandingan harga.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Pengamatan</th><th>Pemeriksaan berikutnya</th></tr></thead><tbody><tr><td>Satu kueri tidak efisien mendominasi</td><td>Rencana kueri dan indeks</td></tr><tr><td>Memori tertekan, CPU masih longgar</td><td>Alokasi memori lebih besar</td></tr><tr><td>Batch menunda tugas interaktif</td><td>Kapasitas worker terpisah</td></tr><tr><td>Kapasitas API habis</td><td>Kesiapan replika dan state bersama</td></tr></tbody></table></div>
+<p>Jangan menjanjikan jumlah tenant hanya dari RAM. Bandingkan kapasitas terukur dengan penawaran aktual penyedia, termasuk penyimpanan, backup, dan pekerjaan operasional.</p>
+<h2 id="id-s2">1. Siapkan proses untuk direplikasi</h2>
+<p>Pendekatan Twelve-Factor menyimpan state permanen pada layanan pendukung, bukan mengandalkan memori proses atau berkas lokal lintas permintaan. <a href="https://12factor.net/processes" rel="noopener">The Twelve-Factor App: Processes</a>, dicek 10 Desember 2026.</p>
+<p>Untuk contoh ini, inventarisasi state percakapan, unggahan, rekaman idempotency, dan tugas antrean. Tetapkan pemilik penyimpanan masing-masing. Urutan yang saya usulkan: optimasi, VPS lebih besar bila beralasan, pemisahan database atau worker, lalu beberapa node API. Nilai ulang setiap perubahan, jangan menganggapnya tangga migrasi wajib.</p>
+<h2 id="id-s3">2. Periksa routing secara lokal</h2>
+<p>Caddy mendukung beberapa upstream, kebijakan pembagian beban, dan pemeriksaan kesehatan aktif. <a href="https://caddyserver.com/docs/caddyfile/directives/reverse_proxy" rel="noopener">Caddy reverse_proxy</a>, dicek 10 Desember 2026.</p>
+<p>Di sini <code>/healthz</code> berarti proses merespons; <code>/readyz</code> berarti instance boleh menerima trafik. Ini kontrak aplikasi kita. Demo mengembalikan sukses untuk keduanya tanpa memeriksa database. Ganti readiness dengan pemeriksaan berbatas waktu untuk dependensi yang memang diperlukan saat melayani permintaan.</p>
+<p>Tempat: berkas proyek lokal <code>health_demo.py</code>, akun pemilik proyek, Python tersedia. Buat backend kecil untuk memeriksa routing.</p>
+<pre><code>from http.server import BaseHTTPRequestHandler, HTTPServer
+import os
+
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        # Demo readiness only. Replace with bounded dependency checks.
+        status = 200 if self.path in ("/healthz", "/readyz") else 404
+        self.send_response(status)
+        self.end_headers()
+        self.wfile.write(b"ok" if status == 200 else b"not found")
+
+HTTPServer(("127.0.0.1", int(os.environ["PORT"])), Handler).serve_forever()</code></pre>
+<p>Perintah <code>PORT=...</code> memakai shell Linux/macOS. Bila <code>python</code> tidak tersedia di luar virtual environment, gunakan <code>python3</code> pada kedua backend.</p>
+<p>Tempat: terminal lokal A, akun pemilik proyek. Mulai backend contoh pertama.</p>
+<pre><code>PORT=9001 python health_demo.py</code></pre>
+<p>Tempat: terminal lokal B, akun pemilik proyek. Mulai backend contoh kedua.</p>
+<pre><code>PORT=9002 python health_demo.py</code></pre>
+<p>Tempat: berkas proyek lokal <code>Caddyfile</code>, akun pemilik proyek, Caddy terpasang. Atur proxy lokal dengan interval kesehatan sebagai contoh.</p>
+<pre><code>http://localhost:8080 {
+    reverse_proxy 127.0.0.1:9001 127.0.0.1:9002 {
+        lb_policy round_robin
+        health_uri /readyz
+        health_status 200
+        health_interval 10s
+        health_timeout 2s
+    }
+}</code></pre>
+<p>Tempat: terminal lokal C, akun pemilik proyek. Jalankan proxy contoh di latar depan.</p>
+<pre><code>caddy run --config ./Caddyfile --adapter caddyfile</code></pre>
+<p>Tempat: terminal lokal D, akun pemilik proyek. Minta rute kesiapan melalui proxy.</p>
+<pre><code>curl --fail --show-error http://localhost:8080/readyz</code></pre>
+<p>Lalu hentikan satu backend, beri waktu deteksi kesehatan, dan ulangi permintaan. Periksa catatan konsol backend untuk melihat proses penerima trafik. Ini hanya memeriksa routing lokal, bukan membuktikan ketersediaan lintas mesin. Hentikan seluruh proses contoh setelah selesai.</p>
+<figure class="inline-fig"><img src="./sd8-3.webp" width="1664" height="936" loading="lazy" decoding="async" alt="Proxy meneruskan lalu lintas ke backend yang siap dan menghindari backend yang belum siap." /></figure>
+<h2 id="id-s4">3. Letakkan otorisasi tenant sebelum akses data</h2>
+<p>Isolasi tenant harus mencegah satu tenant mengakses sumber daya tenant lain. Implementasinya bergantung pada arsitektur. <a href="https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/tenant-isolation.html" rel="noopener">AWS SaaS Lens: Tenant Isolation</a>, dicek 10 Desember 2026.</p>
+<p>Alur permintaan yang saya usulkan: autentikasi, pemeriksaan keanggotaan, konteks tenant yang sah, lalu akses sumber daya. Jangan menganggap tenant ID dari prompt sebagai otorisasi. Terapkan batas yang sama pada filter retrieval, kunci objek, kunci cache, tugas antrean, dan kredensial tool. Tetapkan batas konkurensi serta biaya per tenant secara terpisah dari batas tersebut.</p>
+<p>RLS PostgreSQL menyaring akses baris melalui kebijakan. Superuser dan role BYPASSRLS melewatinya; pemilik tabel biasanya juga demikian, kecuali dipaksa tunduk. <a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html" rel="noopener">PostgreSQL Row Security Policies</a>, dicek 10 Desember 2026.</p>
+<p>Tempat: database PostgreSQL lokal sekali pakai, akun superuser lokal (<code>postgres</code>). Buat tabel pembelajaran dan role runtime terbatas.</p>
+<pre><code>CREATE ROLE app_runtime NOLOGIN NOSUPERUSER NOBYPASSRLS;
+CREATE TABLE notes (
+    tenant_id text NOT NULL,
+    note_id text NOT NULL,
+    body text NOT NULL,
+    PRIMARY KEY (tenant_id, note_id)
+);
+INSERT INTO notes VALUES
+    ('tenant-a', 'note-1', 'A private note'),
+    ('tenant-b', 'note-1', 'B private note');
+ALTER TABLE notes ENABLE ROW LEVEL SECURITY;
+ALTER TABLE notes FORCE ROW LEVEL SECURITY;
+CREATE POLICY tenant_scope ON notes TO app_runtime
+    USING (tenant_id = current_setting('app.tenant_id', true))
+    WITH CHECK (tenant_id = current_setting('app.tenant_id', true));
+GRANT SELECT, INSERT, UPDATE, DELETE ON notes TO app_runtime;</code></pre>
+<p>Role PostgreSQL berlaku di tingkat cluster; hapus <code>app_runtime</code> saat membersihkan latihan setelah menghapus tabel dan pemberian izinnya. Administrator mengisi data awal; aplikasi harus terhubung lewat login khusus dengan keanggotaan runtime yang diperlukan saja. Jangan berikan kepemilikan tabel atau BYPASSRLS pada login tersebut. Pengaturan khusus berikut adalah konteks dari aplikasi, bukan bukti identitas mandiri. Hanya kode aplikasi tepercaya yang boleh memilihnya setelah memeriksa keanggotaan; jangan membuka SQL bebas untuk tenant.</p>
+<p>Tempat: database sekali pakai yang sama, akun superuser lokal (<code>postgres</code>), diperlukan di sini untuk <code>SET LOCAL ROLE app_runtime</code>. Gunakan role runtime sementara untuk membandingkan visibilitas tenant, lalu batalkan konteks.</p>
+<pre><code>BEGIN;
+SET LOCAL ROLE app_runtime;
+SELECT set_config('app.tenant_id', 'tenant-a', true);
+SELECT tenant_id, note_id FROM notes;
+ROLLBACK;
+BEGIN;
+SET LOCAL ROLE app_runtime;
+SELECT set_config('app.tenant_id', 'tenant-b', true);
+SELECT tenant_id, note_id FROM notes;
+ROLLBACK;</code></pre>
+<p>Harapannya, setiap transaksi hanya menampilkan tenant yang dipilih. Periksa juga konteks kosong dan penolakan penulisan lintas tenant dalam transaksi terpisah yang dibatalkan. Contoh ini mengajarkan kebijakan, bukan integrasi autentikasi atau connection pool lengkap.</p>
+<figure class="inline-fig"><img src="./sd8-2.webp" width="1664" height="936" loading="lazy" decoding="async" alt="Dua jalur tenant melewati pemeriksaan autentikasi dan keanggotaan sebelum mencapai database masing-masing." /></figure>
+<h2 id="id-s5">4. Rencanakan migrasi dan pemulihan</h2>
+<p>Sebelum memindahkan trafik, saya akan mensyaratkan latihan restore, perubahan skema kompatibel, perbandingan kapasitas, dan penanggung jawab rollback. Pindahkan trafik bertahap sambil membandingkan sinyal observability dan hasil evaluasi sebelum serta sesudah perpindahan. Pertahankan deduplikasi antrean dan otorisasi tenant yang sama pada worker lama serta baru. Tentukan kapan migrasi harus dihentikan sebelum dimulai.</p>
+<h2 id="id-s6">Checklist akhir</h2>
+<div class="tbl-wrap"><table class="tbl" data-fw-checklist="scaling-from-one-vps-to-multi-service-multi-tenant"><thead><tr><th>Langkah</th><th>Cara memeriksa</th><th>Sudah?</th></tr></thead><tbody><tr><td>0</td><td>Hambatan dan target layanan tercatat.</td><td>☐</td></tr><tr><td>1</td><td>State permanen punya pemilik penyimpanan bersama yang jelas.</td><td>☐</td></tr><tr><td>2</td><td>Permintaan lokal tetap dilayani setelah satu backend dihentikan.</td><td>☐</td></tr><tr><td>3</td><td>Visibilitas tenant, konteks kosong, dan penulisan terlarang diperiksa.</td><td>☐</td></tr><tr><td>4</td><td>Restore, perpindahan trafik, dan rollback punya penanggung jawab.</td><td>☐</td></tr></tbody></table></div>
+<h2 id="id-agent">Terapkan lewat agent-mu</h2>
+<div class="pm-toggle" role="group" aria-label="Versi prompt" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Siap pakai</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Isi sendiri</button></div>
+<div data-pm-panel="ready">
+<p>Salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu, lalu berikan teks artikelnya. Baca setiap usulan sebelum menyetujuinya. Ingin memakai datamu sendiri? Pilih “Isi sendiri”.</p>
+<p class="where"><strong>Agent AI: tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<pre class="pre-wrap"><code>Bantu saya menerapkan langkah 0 sampai 4 dari “Skala dan Isolasi Multi-Tenant” secara lokal untuk asisten bantuan. Mulai dari inventaris hambatan, demonstrasikan dua backend lokal melalui Caddy, dan tinjau kebijakan tenant PostgreSQL dalam database sekali pakai. Gunakan tenant fiktif dan pisahkan otorisasi dari label tenant. Berhenti setelah setiap langkah untuk tinjauan saya. Jangan meminta rahasia atau mengubah produksi. Akhiri dengan checklist migrasi dan keputusan rollback.</code></pre>
+</div>
+<div data-pm-panel="fill">
+<p>Ganti setiap isian dalam kurung siku dengan nilaimu sendiri, lalu salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu. Jangan isi password, token, atau key.</p>
+<p class="where"><strong>Agent AI: tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<pre class="pre-wrap"><code>Bantu saya menerapkan langkah 0 sampai 4 dari “Skala dan Isolasi Multi-Tenant” secara lokal. Aplikasi saya [aplikasi], database [database], model tenant [model], target layanan [target], dan anggaran [anggaran]. Wajibkan isian tersebut sebelum implementasi. Tinjau hambatan, state permanen, readiness, dan otorisasi tenant. Gunakan database sekali pakai serta tenant fiktif. Berhenti setelah setiap langkah untuk tinjauan saya. Jangan meminta rahasia atau mengubah produksi. Akhiri dengan checklist migrasi dan rollback.</code></pre>
+</div>
+<h2 id="id-s8">Ringkasan poin</h2>
+<ul><li>Tambah kapasitas berdasarkan bukti.</li><li>Siapkan state dan readiness sebelum replika.</li><li>Tinjau otorisasi tenant dari awal sampai akhir.</li></ul>
+<h2 id="id-s9">Sumber</h2>
+<ul><li><a href="https://caddyserver.com/docs/caddyfile/directives/reverse_proxy" rel="noopener">Caddy reverse_proxy</a>, dicek 10 Desember 2026.</li><li><a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html" rel="noopener">PostgreSQL Row Security Policies</a>, dicek 10 Desember 2026.</li><li><a href="https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/tenant-isolation.html" rel="noopener">AWS SaaS Lens: Tenant Isolation</a>, dicek 10 Desember 2026.</li><li><a href="https://12factor.net/processes" rel="noopener">The Twelve-Factor App: Processes</a>, dicek 10 Desember 2026.</li></ul>
+<h2 id="id-faq">FAQ</h2>
+{{faq}}
+
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lihat seluruh serial</h2><p></p></div><a class="btn btn-lime" href="#id-s1">Kembali ke langkah pertama</a></div>

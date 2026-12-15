@@ -1,0 +1,395 @@
+{
+  "slug": "secure-your-first-vps",
+  "kind": "article",
+  "date": "2026-12-06",
+  "hero": "2026-12-07-vps-hero-a-v1",
+  "ogImage": "2026-12-07-vps-hero-b-v1",
+  "ogAlt": "Stacked green servers under a glass shield, with a key in the lock.",
+  "moreRead": [
+    {
+      "slug": "store-secrets-and-api-keys-safely-vps",
+      "flat": true
+    },
+    {
+      "slug": "monitor-vps-apps-and-security-updates",
+      "flat": true
+    },
+    {
+      "slug": "run-your-first-ai-bot-safely-on-vps",
+      "plain": true
+    }
+  ],
+  "editions": {
+    "root": {
+      "langScript": "v1",
+      "components": [
+        "preview",
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm"
+      ],
+      "dateModified": "2026-12-09",
+      "pmKey": "a1-pm",
+      "styles": [
+        "+@style-fw-checklist-css.html",
+        "@style-u866b24.html",
+        "@style-ufabba9.html",
+        "@style-sp-css.html",
+        "@series-style-pv.html"
+      ],
+      "head": {
+        "en": {
+          "title": "Secure Your First VPS Before Using It for Production",
+          "desc": "Secure your first VPS before production: SSH keys, firewall, automatic updates, protected secrets, and tested backups for apps, APIs, bots, and AI agents.",
+          "ogTitle": "Secure Your First VPS Before Using It for Production",
+          "ogDesc": "Secure your first VPS before production: SSH keys, firewall, automatic updates, protected secrets, and tested backups for apps, APIs, bots, and AI agents.",
+          "ogAlt": "Stacked green servers under a glass shield, with a key in the lock.",
+          "twTitle": "Secure Your First VPS Before Using It for Production",
+          "twDesc": "Secure your first VPS before production: SSH keys, firewall, automatic updates, protected secrets, and tested backups for apps, APIs, bots, and AI agents.",
+          "ld": {
+            "style": "graph",
+            "image": "2026-12-07-vps-hero-a-v1.png",
+            "bp": [
+              "mainEntityOfPage",
+              "headline",
+              "description",
+              "inLanguage",
+              "author",
+              "publisher",
+              "datePublished",
+              "dateModified",
+              "alternativeHeadline",
+              "url",
+              "image"
+            ],
+            "crumb": "item",
+            "cfgFaq": [
+              "@type",
+              "mainEntity",
+              "inLanguage",
+              "url"
+            ],
+            "desc": "Secure your first VPS before production: SSH keys, firewall, automatic updates, protected secrets, and tested backups for apps, APIs, bots, and AI agents.",
+            "faqLang": "en",
+            "personUrl": true,
+            "authorUrl": false
+          }
+        }
+      },
+      "en": {
+        "cat": "Security & Infrastructure",
+        "title": "Secure Your First VPS Before Using It for Production",
+        "desc": "Secure your first VPS before production: SSH keys, firewall, automatic updates, protected secrets, and tested backups for apps, APIs, bots, and AI agents.",
+        "readMin": 9,
+        "bylineExtra": "",
+        "heroAlt": "Green server cabinet locked with an amber padlock, inside a glass shield.",
+        "toc": "<li><a href=\"#en-s1\">0. Prepare a recovery path</a></li><li><a href=\"#en-s2\">1. Update the system</a></li><li><a href=\"#en-s3\">2. Create a non-root account</a></li><li><a href=\"#en-s4\">3. Create and test an SSH key</a></li><li><a href=\"#en-s5\">4. Restrict SSH authentication</a></li><li><a href=\"#en-s6\">5. Allow SSH before enabling UFW</a></li><li><a href=\"#en-s7\">6. Install Fail2ban</a></li><li><a href=\"#en-s8\">7. Enable automatic updates</a></li><li><a href=\"#en-s9\">8. Restrict application ports</a></li><li><a href=\"#en-s10\">9. Restrict the app service account and protect secrets</a></li><li><a href=\"#en-s11\">10. Check logs</a></li><li><a href=\"#en-s12\">11. Schedule backups and test recovery</a></li><li><a href=\"#en-s13\">12. Final checklist</a></li><li><a href=\"#en-agent\">Apply it with your AI agent</a></li><li><a href=\"#en-s14\">Summary of 6 action groups</a></li><li><a href=\"#en-s16\">Sources and review date</a></li><li><a href=\"#en-s17\">FAQ</a></li>",
+        "body": "secure-your-first-vps/root.en.body.html",
+        "cta": {
+          "title": "Going to production soon?",
+          "text": "Work through the 13-point checklist and tick every box before real users arrive.",
+          "href": "#en-s13",
+          "btn": "Open the checklist"
+        },
+        "cardCats": {
+          "monitor-vps-apps-and-security-updates": "Security & Infrastructure"
+        }
+      },
+      "id": {
+        "cat": "Keamanan & Infrastruktur",
+        "title": "Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi",
+        "desc": "Amankan VPS pertama sebelum dipakai untuk produksi: SSH key, firewall, pembaruan otomatis, perlindungan secret, dan backup teruji untuk aplikasi, API, bot, atau AI agent.",
+        "readMin": 8,
+        "bylineExtra": "",
+        "heroAlt": "Lemari server hijau terkunci gembok kuning, di dalam pelindung kaca.",
+        "toc": "<li><a href=\"#id-s1\">0. Siapkan jalan pemulihan</a></li><li><a href=\"#id-s2\">1. Perbarui sistem</a></li><li><a href=\"#id-s3\">2. Buat akun selain root</a></li><li><a href=\"#id-s4\">3. Buat dan uji SSH key</a></li><li><a href=\"#id-s5\">4. Batasi autentikasi SSH</a></li><li><a href=\"#id-s6\">5. Izinkan SSH sebelum mengaktifkan UFW</a></li><li><a href=\"#id-s7\">6. Pasang Fail2ban</a></li><li><a href=\"#id-s8\">7. Aktifkan pembaruan otomatis</a></li><li><a href=\"#id-s9\">8. Batasi port aplikasi</a></li><li><a href=\"#id-s10\">9. Batasi akun layanan aplikasi dan lindungi secret</a></li><li><a href=\"#id-s11\">10. Periksa log</a></li><li><a href=\"#id-s12\">11. Jadwalkan backup dan uji pemulihan</a></li><li><a href=\"#id-s13\">12. Checklist akhir</a></li><li><a href=\"#id-agent\">Terapkan lewat agent-mu</a></li><li><a href=\"#id-s14\">Ringkasan 6 kelompok tindakan</a></li><li><a href=\"#id-s16\">Sumber dan tanggal pemeriksaan</a></li><li><a href=\"#id-s17\">Tanya jawab</a></li>",
+        "body": "secure-your-first-vps/root.id.body.html",
+        "cta": {
+          "title": "Sebentar lagi masuk produksi?",
+          "text": "Kerjakan checklist 13 butir dan centang semuanya sebelum pengguna sungguhan datang.",
+          "href": "#id-s13",
+          "btn": "Buka checklist"
+        },
+        "cardCats": {
+          "monitor-vps-apps-and-security-updates": "Keamanan & Infrastruktur"
+        }
+      },
+      "faq": {
+        "en": [
+          {
+            "q": "Locked out of your VPS?",
+            "a": "Keep the old SSH session open if it still works. Use the provider console or recovery access you tested to inspect firewall rules and SSH configuration. Revert the last change, validate configuration, then test login from a second terminal. If console access is unavailable, contact the provider. Restoring a snapshot is a last resort because newer data may be lost."
+          },
+          {
+            "q": "What's the first step to securing a new VPS?",
+            "a": "First prepare a snapshot and test recovery console access. Keep the old SSH session open, update the system, create a sudo user, then test key login from a second terminal before restricting SSH and enabling the firewall."
+          },
+          {
+            "q": "Why disable SSH password login?",
+            "a": "Disabling SSH password login reduces the chance of an attacker getting in through password guessing or a leaked, reused password. Use an SSH key with a passphrase and protect your private key. Before disabling passwords, confirm key-based login works from a new session, including sudo access, while keeping the old session open as a fallback."
+          },
+          {
+            "q": "Is it safe to run an app on a cheap VPS?",
+            "a": "A cheap VPS can work for a web app, API, or small service if its capacity fits your needs and it's secured properly. Price does not guarantee security. Check updates, SSH access, public ports, app permissions, secrets, and backups. If you later run an AI agent that runs commands, also limit its authority and reachable data."
+          },
+          {
+            "q": "Which ports should not be exposed to the public?",
+            "a": "Database ports, admin panels, and internal AI gateway endpoints shouldn't be exposed publicly without a clear reason, for example PostgreSQL, MySQL, Redis, or AI gateway management endpoints. Restrict them to localhost or a private network, and use an SSH tunnel when remote access is needed. Public web ports still need proper authentication and hardening."
+          }
+        ],
+        "id": [
+          {
+            "q": "Terkunci dari VPS?",
+            "a": "Jangan tutup sesi SSH lama jika masih tersambung. Gunakan konsol atau recovery penyedia yang sudah diuji untuk memeriksa aturan firewall dan konfigurasi SSH. Pulihkan perubahan terakhir, validasi konfigurasi, lalu uji login dari terminal kedua. Jika konsol tidak tersedia, hubungi penyedia. Pemulihan snapshot adalah pilihan terakhir karena perubahan data setelah snapshot dapat hilang."
+          },
+          {
+            "q": "Apa langkah pertama mengamankan VPS baru?",
+            "a": "Siapkan snapshot dan uji konsol pemulihan terlebih dahulu. Pertahankan sesi SSH lama, perbarui sistem, buat user sudo, lalu uji login key dari terminal kedua sebelum membatasi SSH dan mengaktifkan firewall."
+          },
+          {
+            "q": "Kenapa harus matikan login password SSH?",
+            "a": "Menonaktifkan login password SSH mengurangi peluang penyerang masuk lewat tebakan password atau penggunaan ulang password yang bocor. Gunakan SSH key dengan passphrase dan lindungi kunci privatmu. Sebelum mematikan password, buktikan login menggunakan key berhasil dari sesi baru, termasuk akses sudo, sambil mempertahankan sesi lama untuk pemulihan."
+          },
+          {
+            "q": "Apakah aman menjalankan aplikasi di VPS murah?",
+            "a": "VPS murah bisa dipakai untuk aplikasi web, API, atau layanan kecil jika kapasitasnya sesuai kebutuhan dan pengamanannya dikelola dengan benar. Harga bukan jaminan keamanan. Periksa pembaruan sistem, akses SSH, port publik, izin aplikasi, secret, dan backup. Bila nanti kamu menjalankan AI agent yang bisa menjalankan perintah, batasi juga wewenang serta data yang dapat diaksesnya."
+          },
+          {
+            "q": "Port apa saja sebaiknya tidak dibuka ke publik?",
+            "a": "Port database, panel administrasi, dan API gateway internal sebaiknya tidak dibuka ke publik tanpa kebutuhan yang jelas. Contohnya PostgreSQL, MySQL, Redis, serta endpoint pengelolaan gateway AI. Batasi layanan ke localhost atau jaringan privat, lalu gunakan SSH tunnel bila perlu. Port web publik tetap membutuhkan autentikasi dan pengamanan yang sesuai."
+          }
+        ]
+      },
+      "faqIndent": 12,
+      "pv": {
+        "noCanon": true,
+        "banner": "plain"
+      }
+    },
+    "page": {
+      "langScript": "v1",
+      "components": [
+        "preview",
+        "meta-article",
+        "hero",
+        {
+          "post-layout": [
+            "toc",
+            {
+              "prose": [
+                "body",
+                "faq",
+                "pager"
+              ]
+            },
+            "aside"
+          ]
+        },
+        "related",
+        "checklist",
+        "pm",
+        "sec"
+      ],
+      "fromLocGap": true,
+      "dateModified": "2026-12-09",
+      "pmKey": "a1-pm",
+      "styles": [
+        "+@style-fw-checklist-css.html",
+        "@style-u866b24.html",
+        "@style-ufabba9.html",
+        "@style-sp-css.html",
+        "@series-style-pv.html",
+        "@series-style-fx.html",
+        "@style-pre-css.html",
+        "@pv-a99f5d.html"
+      ],
+      "head": {
+        "en": {
+          "title": "Secure Your First VPS Before Using It for Production",
+          "desc": "Secure your first VPS before production: SSH keys, firewall, automatic updates, protected secrets, and tested backups for apps, APIs, bots, and AI agents.",
+          "ogTitle": "Secure Your First VPS Before Using It for Production",
+          "ogDesc": "Secure your first VPS before production: SSH keys, firewall, automatic updates, protected secrets, and tested backups for apps, APIs, bots, and AI agents.",
+          "ogAlt": "Stacked green servers under a glass shield, with a key in the lock.",
+          "twTitle": "Secure Your First VPS Before Using It for Production",
+          "twDesc": "Secure your first VPS before production: SSH keys, firewall, automatic updates, protected secrets, and tested backups for apps, APIs, bots, and AI agents.",
+          "ld": {
+            "style": "graph",
+            "image": "2026-12-07-vps-hero-a-v1.png",
+            "bp": [
+              "mainEntityOfPage",
+              "headline",
+              "description",
+              "inLanguage",
+              "author",
+              "publisher",
+              "datePublished",
+              "dateModified",
+              "alternativeHeadline",
+              "url",
+              "image"
+            ],
+            "crumb": "item",
+            "cfgFaq": [
+              "@type",
+              "mainEntity",
+              "inLanguage",
+              "url"
+            ],
+            "desc": "Secure your first VPS before production: SSH keys, firewall, automatic updates, protected secrets, and tested backups for apps, APIs, bots, and AI agents.",
+            "faqLang": "en",
+            "personUrl": true,
+            "authorUrl": true
+          }
+        },
+        "id": {
+          "title": "Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi",
+          "desc": "Amankan VPS pertama sebelum dipakai untuk produksi: SSH key, firewall, pembaruan otomatis, perlindungan secret, dan backup teruji untuk aplikasi, API, atau web.",
+          "ogTitle": "Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi",
+          "ogDesc": "Amankan VPS pertama sebelum dipakai untuk produksi: SSH key, firewall, pembaruan otomatis, perlindungan secret, dan backup teruji untuk aplikasi, API, atau web.",
+          "ogAlt": "Stacked green servers under a glass shield, with a key in the lock.",
+          "twTitle": "Secure Your First VPS Before Using It for Production",
+          "twDesc": "Secure your first VPS before production: SSH keys, firewall, automatic updates, protected secrets, and tested backups for apps, APIs, bots, and AI agents.",
+          "ld": {
+            "style": "graph",
+            "image": "2026-12-07-vps-hero-a-v1.png",
+            "bp": [
+              "mainEntityOfPage",
+              "headline",
+              "description",
+              "inLanguage",
+              "author",
+              "publisher",
+              "datePublished",
+              "dateModified",
+              "alternativeHeadline",
+              "url",
+              "image"
+            ],
+            "crumb": "item",
+            "cfgFaq": [
+              "@type",
+              "mainEntity",
+              "inLanguage",
+              "url"
+            ],
+            "desc": "Amankan VPS pertama sebelum dipakai untuk produksi: SSH key, firewall, pembaruan otomatis, perlindungan secret, dan backup teruji untuk aplikasi, API, atau web.",
+            "faqLang": "en",
+            "personUrl": true,
+            "authorUrl": true
+          }
+        }
+      },
+      "en": {
+        "cat": "Security & Infrastructure",
+        "title": "Secure Your First VPS Before Using It for Production",
+        "desc": "Secure your first VPS before production: SSH keys, firewall, automatic updates, protected secrets, and tested backups for apps, APIs, bots, and AI agents.",
+        "readMin": 9,
+        "bylineExtra": "<span class=\"dot\">·</span><span class=\"checked\">Last checked <time datetime=\"2026-12-09\">Dec 9, 2026</time></span>",
+        "heroAlt": "Green server cabinet locked with an amber padlock, inside a glass shield.",
+        "toc": "<li><a href=\"#en-s1\">0. Prepare a recovery path</a></li><li><a href=\"#en-s2\">1. Update the system</a></li><li><a href=\"#en-s3\">2. Create a non-root account</a></li><li><a href=\"#en-s4\">3. Create and test an SSH key</a></li><li><a href=\"#en-s5\">4. Restrict SSH authentication</a></li><li><a href=\"#en-s6\">5. Allow SSH before enabling UFW</a></li><li><a href=\"#en-s7\">6. Install Fail2ban</a></li><li><a href=\"#en-s8\">7. Enable automatic updates</a></li><li><a href=\"#en-s9\">8. Restrict application ports</a></li><li><a href=\"#en-s10\">9. Restrict the app service account and protect secrets</a></li><li><a href=\"#en-s11\">10. Check logs</a></li><li><a href=\"#en-s12\">11. Schedule backups and test recovery</a></li><li><a href=\"#en-s13\">12. Final checklist</a></li><li><a href=\"#en-agent\">Apply it with your AI agent</a></li><li><a href=\"#en-s14\">Summary of 6 action groups</a></li><li><a href=\"#en-s16\">Sources and review date</a></li><li><a href=\"#en-s17\">FAQ</a></li>",
+        "body": "secure-your-first-vps/page.en.body.html",
+        "cta": {
+          "title": "Going to production soon?",
+          "text": "Work through the 13-point checklist and tick every box before real users arrive.",
+          "href": "#en-s13",
+          "btn": "Open the checklist"
+        },
+        "cardCats": {
+          "monitor-vps-apps-and-security-updates": "Security & Infrastructure"
+        }
+      },
+      "id": {
+        "cat": "Keamanan & Infrastruktur",
+        "title": "Mengamankan VPS Pertamamu Sebelum Dipakai untuk Produksi",
+        "desc": "Amankan VPS pertama sebelum dipakai untuk produksi: SSH key, firewall, pembaruan otomatis, perlindungan secret, dan backup teruji untuk aplikasi, API, bot, atau AI agent.",
+        "readMin": 8,
+        "bylineExtra": "<span class=\"dot\">·</span><span class=\"checked\">Terakhir dicek <time datetime=\"2026-12-09\">9 Des 2026</time></span>",
+        "heroAlt": "Lemari server hijau terkunci gembok kuning, di dalam pelindung kaca.",
+        "toc": "<li><a href=\"#id-s1\">0. Siapkan jalan pemulihan</a></li><li><a href=\"#id-s2\">1. Perbarui sistem</a></li><li><a href=\"#id-s3\">2. Buat akun selain root</a></li><li><a href=\"#id-s4\">3. Buat dan uji SSH key</a></li><li><a href=\"#id-s5\">4. Batasi autentikasi SSH</a></li><li><a href=\"#id-s6\">5. Izinkan SSH sebelum mengaktifkan UFW</a></li><li><a href=\"#id-s7\">6. Pasang Fail2ban</a></li><li><a href=\"#id-s8\">7. Aktifkan pembaruan otomatis</a></li><li><a href=\"#id-s9\">8. Batasi port aplikasi</a></li><li><a href=\"#id-s10\">9. Batasi akun layanan aplikasi dan lindungi secret</a></li><li><a href=\"#id-s11\">10. Periksa log</a></li><li><a href=\"#id-s12\">11. Jadwalkan backup dan uji pemulihan</a></li><li><a href=\"#id-s13\">12. Checklist akhir</a></li><li><a href=\"#id-agent\">Terapkan lewat agent-mu</a></li><li><a href=\"#id-s14\">Ringkasan 6 kelompok tindakan</a></li><li><a href=\"#id-s16\">Sumber dan tanggal pemeriksaan</a></li><li><a href=\"#id-s17\">Tanya jawab</a></li>",
+        "body": "secure-your-first-vps/page.id.body.html",
+        "cta": {
+          "title": "Sebentar lagi masuk produksi?",
+          "text": "Kerjakan checklist 13 butir dan centang semuanya sebelum pengguna sungguhan datang.",
+          "href": "#id-s13",
+          "btn": "Buka checklist"
+        },
+        "cardCats": {
+          "monitor-vps-apps-and-security-updates": "Keamanan & Infrastruktur"
+        }
+      },
+      "faq": {
+        "en": [
+          {
+            "q": "Locked out of your VPS?",
+            "a": "Keep the old SSH session open if it still works. Use the provider console or recovery access you tested to inspect firewall rules and SSH configuration. Revert the last change, validate configuration, then test login from a second terminal. If console access is unavailable, contact the provider. Restoring a snapshot is a last resort because newer data may be lost."
+          },
+          {
+            "q": "What's the first step to securing a new VPS?",
+            "a": "First prepare a snapshot and test recovery console access. Keep the old SSH session open, update the system, create a sudo user, then test key login from a second terminal before restricting SSH and enabling the firewall."
+          },
+          {
+            "q": "Why disable SSH password login?",
+            "a": "Disabling SSH password login reduces the chance of an attacker getting in through password guessing or a leaked, reused password. Use an SSH key with a passphrase and protect your private key. Before disabling passwords, confirm key-based login works from a new session, including sudo access, while keeping the old session open as a fallback."
+          },
+          {
+            "q": "Is it safe to run an app on a cheap VPS?",
+            "a": "A cheap VPS can work for a web app, API, or small service if its capacity fits your needs and it's secured properly. Price does not guarantee security. Check updates, SSH access, public ports, app permissions, secrets, and backups. If you later run an AI agent that runs commands, also limit its authority and reachable data."
+          },
+          {
+            "q": "Which ports should not be exposed to the public?",
+            "a": "Database ports, admin panels, and internal AI gateway endpoints shouldn't be exposed publicly without a clear reason, for example PostgreSQL, MySQL, Redis, or AI gateway management endpoints. Restrict them to localhost or a private network, and use an SSH tunnel when remote access is needed. Public web ports still need proper authentication and hardening."
+          }
+        ],
+        "id": [
+          {
+            "q": "Terkunci dari VPS?",
+            "a": "Jangan tutup sesi SSH lama jika masih tersambung. Gunakan konsol atau recovery penyedia yang sudah diuji untuk memeriksa aturan firewall dan konfigurasi SSH. Pulihkan perubahan terakhir, validasi konfigurasi, lalu uji login dari terminal kedua. Jika konsol tidak tersedia, hubungi penyedia. Pemulihan snapshot adalah pilihan terakhir karena perubahan data setelah snapshot dapat hilang."
+          },
+          {
+            "q": "Apa langkah pertama mengamankan VPS baru?",
+            "a": "Siapkan snapshot dan uji konsol pemulihan terlebih dahulu. Pertahankan sesi SSH lama, perbarui sistem, buat user sudo, lalu uji login key dari terminal kedua sebelum membatasi SSH dan mengaktifkan firewall."
+          },
+          {
+            "q": "Kenapa harus matikan login password SSH?",
+            "a": "Menonaktifkan login password SSH mengurangi peluang penyerang masuk lewat tebakan password atau penggunaan ulang password yang bocor. Gunakan SSH key dengan passphrase dan lindungi kunci privatmu. Sebelum mematikan password, buktikan login menggunakan key berhasil dari sesi baru, termasuk akses sudo, sambil mempertahankan sesi lama untuk pemulihan."
+          },
+          {
+            "q": "Apakah aman menjalankan aplikasi di VPS murah?",
+            "a": "VPS murah bisa dipakai untuk aplikasi web, API, atau layanan kecil jika kapasitasnya sesuai kebutuhan dan pengamanannya dikelola dengan benar. Harga bukan jaminan keamanan. Periksa pembaruan sistem, akses SSH, port publik, izin aplikasi, secret, dan backup. Bila nanti kamu menjalankan AI agent yang bisa menjalankan perintah, batasi juga wewenang serta data yang dapat diaksesnya."
+          },
+          {
+            "q": "Port apa saja sebaiknya tidak dibuka ke publik?",
+            "a": "Port database, panel administrasi, dan API gateway internal sebaiknya tidak dibuka ke publik tanpa kebutuhan yang jelas. Contohnya PostgreSQL, MySQL, Redis, serta endpoint pengelolaan gateway AI. Batasi layanan ke localhost atau jaringan privat, lalu gunakan SSH tunnel bila perlu. Port web publik tetap membutuhkan autentikasi dan pengamanan yang sesuai."
+          }
+        ]
+      },
+      "faqIndent": 12,
+      "pv": {
+        "noCanon": true,
+        "banner": "plain"
+      },
+      "cardSfx": "l",
+      "idBody": {
+        "en": "secure-your-first-vps/page.en.id-ed.body.html",
+        "id": "secure-your-first-vps/page.id.id-ed.body.html"
+      },
+      "metaBlk": true
+    }
+  },
+  "heroFmt": "png"
+}

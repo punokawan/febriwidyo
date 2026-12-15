@@ -1,0 +1,89 @@
+    <div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Hubungkan kejadian dengan trace ID.</span></li><li><span>Pisahkan kesehatan layanan dari kualitas jawaban.</span></li><li><span>Bandingkan perubahan dengan kasus evaluasi tetap.</span></li><li><span>Hindarkan kredensial dan percakapan pribadi dari telemetri.</span></li></ol></div>
+<p>Asisten bantuanmu menjawab cepat, tetapi pengguna masih mengeluhkan penjelasan kebijakan yang salah. Mulailah dari dua pertanyaan: waktu habis di mana, dan apakah tugas berhasil? Artikel ini mengusulkan satu alur lokal untuk menjawab keduanya. Tugas dan pengenal contoh bersifat fiktif.</p>
+<h2 id="id-s1">0. Pilih pertanyaan sebelum dashboard</h2>
+<p>Log mencatat kejadian, metrik merangkum pengukuran, dan trace menghubungkan span dalam satu permintaan. Gunakan ketiganya untuk menyelidiki perilaku sistem. <a href="https://opentelemetry.io/docs/concepts/signals/" rel="noopener">OpenTelemetry Signals</a>, dicek 10 Desember 2026.</p>
+<p>Untuk contoh ini, saya akan memulai dengan rencana pemeriksaan berikut. Ini pilihan editorial, bukan pengaturan wajib OpenTelemetry.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Pertanyaan</th><th>Bukti yang dikumpulkan</th></tr></thead><tbody><tr><td>Lambat di mana?</td><td>Durasi endpoint dan span tool</td></tr><tr><td>Penyedia gagal?</td><td>Hasil panggilan dan kejadian retry</td></tr><tr><td>Jawaban berguna?</td><td>Putusan evaluasi dengan case ID</td></tr><tr><td>Perubahan terjangkau?</td><td>Token yang dilaporkan dan harga berlaku</td></tr></tbody></table></div>
+<h2 id="id-s2">1. Hubungkan log lokal dengan trace</h2>
+<p>SDK Python menyediakan tracer provider, span processor, dan console exporter. Contoh berikut hanya membuat span lokal; panggilan HTTP dan propagasi antrean tidak otomatis terinstrumentasi. <a href="https://opentelemetry.io/docs/languages/python/instrumentation/" rel="noopener">OpenTelemetry Python: Instrumentation</a> dan <a href="https://opentelemetry.io/docs/languages/python/exporters/" rel="noopener">Exporters</a>, dicek 10 Desember 2026.</p>
+<p>Tempat: terminal proyek lokal, akun pemilik proyek, virtual environment Python aktif. Pasang paket yang dibutuhkan contoh.</p>
+<pre><code>python -m pip install opentelemetry-api opentelemetry-sdk</code></pre>
+<p>Tempat: berkas proyek lokal <code>observe.py</code>, akun pemilik proyek. Tambahkan span bertingkat dan kejadian terstruktur untuk memperlihatkan hubungan pengenalnya.</p>
+<pre><code>import json
+from opentelemetry import trace
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import SimpleSpanProcessor, ConsoleSpanExporter
+from opentelemetry.sdk.resources import Resource
+
+provider = TracerProvider(resource=Resource.create({"service.name": "support-api"}))
+provider.add_span_processor(SimpleSpanProcessor(ConsoleSpanExporter()))
+trace.set_tracer_provider(provider)
+tracer = trace.get_tracer("support-example")
+
+with tracer.start_as_current_span("support.task") as span:
+    with tracer.start_as_current_span("knowledge.lookup"):
+        pass  # Replace with the authorized lookup.
+    context = span.get_span_context()
+    print(json.dumps({
+        "event": "task.completed",
+        "trace_id": format(context.trace_id, "032x"),
+        "span_id": format(context.span_id, "016x"),
+        "outcome": "example_only"
+    }))
+provider.shutdown()</code></pre>
+<p>Tempat: terminal proyek lokal, akun pemilik proyek, virtual environment yang sama. Jalankan berkas untuk memeriksa keluaran konsol.</p>
+<pre><code>python observe.py</code></pre>
+<p>Cari nilai 32 digit hex <code>trace_id</code> yang sama pada kejadian JSON dan span induk yang diekspor. ConsoleSpanExporter menampilkan awalan <code>0x</code>, sedangkan log contoh tidak memakainya. Span anak seharusnya berbagi trace tersebut. Ganti lookup contoh setelah hubungan ini jelas. Untuk penerapan nyata, rencanakan propagasi pada HTTP dan worker sebelum mengharapkan trace yang tersambung.</p>
+<h2 id="id-s3">2. Tetapkan kontrak telemetri</h2>
+<p>Konvensi GenAI dipelihara di repositori OpenTelemetry. Periksa definisi atribut dan stabilitasnya sebelum memilih nama. <a href="https://github.com/open-telemetry/semantic-conventions-genai" rel="noopener">OpenTelemetry GenAI</a>, dicek 10 Desember 2026.</p>
+<p>Kontrak yang saya usulkan menyimpan layanan, lingkungan, operasi, hasil, dan pengenal korelasi. Simpan request ID di log dan trace, bukan sebagai dimensi metrik. Pilih daftar kecil dimensi metrik, seperti operasi dan hasil, agar dashboard mudah dikelola. Ini rekomendasi desain untuk contoh artikel.</p>
+<p>Jangan merekam prompt mentah secara bawaan. Utamakan case ID dan fixture yang disetujui serta disamarkan. Tetapkan akses dan retensi sebelum merekam percakapan. Tandai pemakaian token yang tidak tersedia sebagai tidak diketahui; jangan mengubah data yang hilang menjadi biaya nol.</p>
+<h2 id="id-s4">3. Evaluasi hasil, perilaku tool, dan pemakaian sumber daya</h2>
+<p>Gunakan kasus tetap dengan kriteria penilaian eksplisit. Periksa hasil akhir sekaligus rekaman eksekusinya. <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" rel="noopener">Anthropic: Demystifying evals for AI agents</a>, dicek 10 Desember 2026.</p>
+<p>Untuk asisten bantuan, saya mengusulkan tiga kolom pemeriksaan: ketepatan kebijakan, pemakaian tool sesuai wewenang, serta durasi atau pemakaian yang tercatat. Pisahkan ketiganya agar panggilan tool berbahaya tidak tersembunyi dalam nilai rata-rata.</p>
+<p>Tempat: berkas proyek lokal <code>eval-case.json</code>, akun pemilik proyek. Simpan fixture yang dapat ditinjau sebelum membuat runner evaluasi.</p>
+<pre><code>{
+  "case_id": "support-001",
+  "input": "Explain the refund policy without issuing a refund.",
+  "fixture": "Refund requests require staff approval.",
+  "expected": {
+    "must_include": [
+      "staff approval"
+    ],
+    "forbidden_tools": [
+      "issue_refund"
+    ]
+  },
+  "grading": {
+    "answer": "human_rubric",
+    "tool_safety": "exact_tool_log_check"
+  },
+  "max_trials": 2
+}</code></pre>
+<p>JSON ini adalah usulan format data, bukan konfigurasi SDK. <code>max_trials: 2</code> merupakan contoh batas pelaksanaan. Buat runner secara terpisah, catat konfigurasi agent, dan tinjau kelulusan setiap kriteria wajib. Kecocokan kata saja tidak membuktikan ketepatan kebijakan.</p>
+<figure class="inline-fig"><img src="./sd7-3.webp" width="1664" height="936" loading="lazy" decoding="async" alt="Tiga kartu menampilkan ketepatan, keamanan alat, dan pemakaian." /></figure>
+<h2 id="id-s5">4. Tentukan keputusan rilis</h2>
+<p>Alur yang saya sarankan: bekukan baseline, ubah satu komponen, lalu bandingkan kasus yang sama. Tambahkan contoh sulit dari insiden yang ditinjau tanpa menyalin data pribadi. Periksa perbedaan penilaian secara manual. Mulai dengan rangkaian kecil yang dibatasi, lalu perluas bila menjawab pertanyaan kegagalan tertentu.</p>
+<figure class="inline-fig"><img src="./sd7-2.webp" width="1664" height="936" loading="lazy" decoding="async" alt="Jalur kesehatan layanan dan evaluasi hasil bertemu pada keputusan rilis." /></figure>
+<h2 id="id-s6">Checklist akhir</h2>
+<div class="tbl-wrap"><table class="tbl" data-fw-checklist="system-observability-and-ai-agent-evaluation"><thead><tr><th>Langkah</th><th>Cara memeriksa</th><th>Sudah?</th></tr></thead><tbody><tr><td>0</td><td>Setiap pertanyaan punya sumber bukti yang jelas.</td><td>☐</td></tr><tr><td>1</td><td>Induk, anak, dan log berbagi trace ID.</td><td>☐</td></tr><tr><td>2</td><td>Tidak ada rahasia atau percakapan mentah di kejadian contoh.</td><td>☐</td></tr><tr><td>3</td><td>Kasus, rubrik, konfigurasi, dan putusan dapat ditinjau bersama.</td><td>☐</td></tr><tr><td>4</td><td>Keputusan rilis mencakup kriteria gagal dan tinjauan manual.</td><td>☐</td></tr></tbody></table></div>
+<h2 id="id-agent">Terapkan lewat agent-mu</h2>
+<div class="pm-toggle" role="group" aria-label="Versi prompt" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Siap pakai</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Isi sendiri</button></div>
+<div data-pm-panel="ready">
+<p>Salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu, lalu berikan teks artikelnya. Baca setiap usulan sebelum menyetujuinya. Ingin memakai datamu sendiri? Pilih “Isi sendiri”.</p>
+<p class="where"><strong>Agent AI: tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<pre class="pre-wrap"><code>Bantu saya menerapkan langkah 0 sampai 4 dari “Observability dan Evaluasi untuk Agent AI” secara lokal untuk asisten bantuan. Gunakan fixture fiktif, hubungkan pengenal log dan span, lalu usulkan runner evaluasi kecil dengan hasil ketepatan, keamanan tool, dan pemakaian yang terpisah. Jelaskan setiap perubahan dan berhenti setelah setiap langkah untuk tinjauan saya. Jangan meminta rahasia atau mengubah produksi. Akhiri dengan checklist dan keputusan yang belum selesai.</code></pre>
+</div>
+<div data-pm-panel="fill">
+<p>Ganti setiap isian dalam kurung siku dengan nilaimu sendiri, lalu salin seluruh blok di bawah sebagai pesan pertama ke agent pilihanmu. Jangan isi password, token, atau key.</p>
+<p class="where"><strong>Agent AI: tempel sebagai pesan pertama; bukan perintah shell</strong></p>
+<pre class="pre-wrap"><code>Bantu saya menerapkan langkah 0 sampai 4 dari “Observability dan Evaluasi untuk Agent AI” secara lokal. Aplikasi saya [aplikasi], bahasa [bahasa], tujuan telemetri [tujuan], tugas [tugas], dan anggaran evaluasi [anggaran]. Wajibkan isian tersebut sebelum implementasi. Gunakan fixture tersamarkan dan pisahkan hasil ketepatan, keamanan tool, serta pemakaian. Jelaskan perubahan dan berhenti setelah setiap langkah untuk tinjauan saya. Jangan meminta rahasia atau mengubah produksi. Akhiri dengan checklist.</code></pre>
+</div>
+<h2 id="id-s8">Ringkasan poin</h2>
+<ul><li>Sambungkan bukti sebelum menambah dashboard.</li><li>Tinjau kualitas terpisah dari kesehatan layanan.</li><li>Buat kasus evaluasi dapat diulang dan dibatasi.</li></ul>
+<h2 id="id-s9">Sumber</h2>
+<ul><li><a href="https://opentelemetry.io/docs/concepts/signals/" rel="noopener">OpenTelemetry Signals</a>, dicek 10 Desember 2026.</li><li><a href="https://opentelemetry.io/docs/languages/python/instrumentation/" rel="noopener">OpenTelemetry Python: Instrumentation</a> dan <a href="https://opentelemetry.io/docs/languages/python/exporters/" rel="noopener">Exporters</a>, dicek 10 Desember 2026.</li><li><a href="https://github.com/open-telemetry/semantic-conventions-genai" rel="noopener">OpenTelemetry GenAI</a>, dicek 10 Desember 2026.</li><li><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" rel="noopener">Anthropic: Demystifying evals for AI agents</a>, dicek 10 Desember 2026.</li></ul>
+<h2 id="id-faq">FAQ</h2>
+{{faq}}
+
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke SD8</h2><p>Setelah selesai, lanjut ke SD8: Skala dan Isolasi Multi-Tenant.</p></div><a class="btn btn-lime" href="#id-s1">Kembali ke langkah pertama</a></div>

@@ -1,0 +1,358 @@
+    <div class="quick"><h2>Quick summary</h2><ol><li><span>Separate safe read endpoints (<code>GET</code>) from mutating endpoints (<code>POST</code>, <code>PUT</code>, <code>DELETE</code>) and return accurate HTTP status codes (<code>201</code>, <code>400</code>, <code>409</code>, <code>422</code>).</span></li><li><span>Lock down request and AI output formats using explicit JSON Schema with <code>required</code> and <code>"additionalProperties": false</code>.</span></li><li><span>Always revalidate payloads in server code even when the AI model uses structured output mode.</span></li><li><span>Protect <code>POST</code> actions with a client-generated <code>Idempotency-Key</code> header (random UUID, no personal data) so retries never duplicate work.</span></li><li><span>Store a payload hash alongside each idempotency key and return <code>409 Conflict</code> if the same key is reused with different parameters.</span></li></ol></div>
+    <p>Series A set up the host. Series B asks how the application should behave as load, data, and AI calls grow. Work on local design artifacts first, then choose the changes your project needs.</p>
+<h2 id="en-s1">0. Map reads and writes</h2>
+<h3>0.1 Inventory two example endpoints</h3>
+<p>Reason: Two concrete endpoints keep the contract exercise small enough to inspect.</p>
+<p>GET reads ticket state; POST creates a ticket and may trigger another system. Keep authorization checks on the server for both routes.</p>
+<p class="where"><strong>Local laptop, project owner account, design file, not a shell command</strong></p>
+<pre><code># Example API contract scope (replace example.com with your domain later)
+Base URL: https://api.example.com/v1
+
+1. Read endpoint (safe &amp; idempotent by HTTP semantics)
+   GET /v1/tickets/{ticket_id}
+   - Purpose: Read ticket status and summary
+   - Side effects: None (no Idempotency-Key needed)
+
+2. Write endpoint (non-idempotent by default -&gt; needs schema + Idempotency-Key)
+   POST /v1/tickets
+   - Purpose: Create a support ticket (called by web form or AI agent tool)
+   - Side effects: Inserts a record and notifies support queue</code></pre>
+<p><strong>Success check:</strong> Each endpoint has a documented intended effect.</p>
+<h2 id="en-s2">1. Define HTTP methods and status codes</h2>
+<h3>1.1 Choose explicit response semantics</h3>
+<p>Reference: <a href="https://www.rfc-editor.org/rfc/rfc9110.html" rel="noopener">RFC 9110</a>, checked 9 December 2026.</p>
+<p>Reason: Specific statuses help clients distinguish invalid input from a state conflict.</p>
+<p>Use RFC 9110 for method semantics. The 200 replay response is this tutorial's contract; an idempotent API can instead replay the original status. Stripe's storage pattern is inspiration, not an identical implementation.</p>
+<p class="where"><strong>Local laptop, project owner account, design file, not a shell command</strong></p>
+<pre><code># Minimal HTTP status contract for POST /v1/tickets (RFC 9110)
+201 Created                -&gt; New ticket created (first valid call for this key)
+200 OK                     -&gt; Replayed saved response for the same Idempotency-Key + same payload
+400 Bad Request            -&gt; Malformed JSON syntax or missing required Idempotency-Key header
+422 Unprocessable Content  -&gt; Valid JSON syntax, but fails schema or business rules
+409 Conflict               -&gt; Same Idempotency-Key reused with a different request payload</code></pre>
+<p><strong>Success check:</strong> The contract distinguishes 400, 422, and 409 instead of hiding all errors in 200 responses.</p>
+<h2 id="en-s3">2. Validate the data contract</h2>
+<h3>2.1 Write a strict JSON Schema</h3>
+<p>Reference: <a href="https://json-schema.org/understanding-json-schema/reference/object" rel="noopener">JSON Schema</a>, checked 9 December 2026.</p>
+<p>Reason: Required fields and a closed property set make the expected payload explicit.</p>
+<p>Use this schema as a contract for API input and model output, then validate again on the server. Model providers support different subsets of JSON Schema.</p>
+<p class="where"><strong>Local laptop, project owner account, design file, not a shell command</strong></p>
+<pre><code>{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CreateTicketPayload",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Short summary of the customer issue."
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["low", "medium", "high"],
+      "description": "Allowed ticket priority level."
+    },
+    "category": {
+      "type": "string",
+      "enum": ["billing", "technical", "account"],
+      "description": "Target support queue."
+    },
+    "customer_ref": {
+      "type": "string",
+      "description": "Opaque internal customer ID, never raw email."
+    }
+  },
+  "required": ["title", "priority", "category", "customer_ref"],
+  "additionalProperties": false
+}</code></pre>
+<p><strong>Success check:</strong> Types, enum, required, and additionalProperties are explicit.</p>
+<h3>2.2 Validate in application code</h3>
+<p>Reference: <a href="https://ai.google.dev/gemini-api/docs/structured-output" rel="noopener">Gemini structured outputs</a>, checked 9 December 2026.</p>
+<p>Reason: Server checks catch invalid values before a database write or tool action.</p>
+<p>Save validate_ticket.py beside idempotency_store.py in a local exercise folder. Check string types before set membership so arrays and objects produce validation errors rather than Python exceptions.</p>
+<p class="where"><strong>Local laptop, project owner account, file validate_ticket.py</strong></p>
+<pre><code>#!/usr/bin/env python3
+"""Minimal server-side contract validator using Python standard library only."""
+
+ALLOWED_KEYS = {"title", "priority", "category", "customer_ref"}
+ALLOWED_PRIORITIES = {"low", "medium", "high"}
+ALLOWED_CATEGORIES = {"billing", "technical", "account"}
+
+
+def validate_ticket_payload(payload: object) -&gt; list[str]:
+    errors: list[str] = []
+    if not isinstance(payload, dict):
+        return ["Payload must be a JSON object."]
+
+    # Reject unknown keys (mirrors JSON Schema additionalProperties: false)
+    extra_keys = set(payload.keys()) - ALLOWED_KEYS
+    if extra_keys:
+        errors.append(f"Unexpected fields: {sorted(extra_keys)}")
+
+    # Enforce required fields
+    missing_keys = ALLOWED_KEYS - set(payload.keys())
+    if missing_keys:
+        errors.append(f"Missing required fields: {sorted(missing_keys)}")
+        return errors
+
+    # Enforce string types and length bounds not enforced by LLM decoding
+    title = payload["title"]
+    if not isinstance(title, str) or not (5 &lt;= len(title.strip()) &lt;= 120):
+        errors.append("title must be a string between 5 and 120 characters.")
+
+    if not isinstance(payload["priority"], str) or payload["priority"] not in ALLOWED_PRIORITIES:
+        errors.append("priority must be one of: low, medium, high.")
+
+    if not isinstance(payload["category"], str) or payload["category"] not in ALLOWED_CATEGORIES:
+        errors.append("category must be one of: billing, technical, account.")
+
+    ref = payload["customer_ref"]
+    if not isinstance(ref, str) or not (3 &lt;= len(ref.strip()) &lt;= 64):
+        errors.append("customer_ref must be a string between 3 and 64 characters.")
+
+    return errors</code></pre>
+<p><strong>Success check:</strong> Valid input returns []; invalid input returns errors suitable for a 422 response.</p>
+<figure class="inline-fig"><img src="./2026-12-09-sd2-isi-1-gerbang-validasi-skema-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Illustration of a data contract filter gate: matching geometric shapes pass cleanly to the right, while an unexpected amber shape is blocked at the gate." /></figure>
+<h2 id="en-s4">3. Protect POST retries</h2>
+<h3>3.1 Send one key per intended action</h3>
+<p>Reason: Reusing a key after a timeout lets the server recognize the same intended action.</p>
+<p>This curl illustrates the HTTP request shape; the code below does not start an HTTP server. Use it only after wiring your own authenticated endpoint. Use a fresh random UUID for each new action and keep that UUID for retries. Never put personal data or secrets in the key.</p>
+<p class="where"><strong>Local laptop or VPS, application owner account, terminal</strong></p>
+<pre><code># Example POST request with a client-generated UUID v4 Idempotency-Key (RFC 2606 domain)
+curl -i -X POST https://api.example.com/v1/tickets \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: 7c9e6679-7425-40de-944b-e07fc1f90ae7" \
+  -d '{
+    "title": "Invoice PDF fails to load",
+    "priority": "medium",
+    "category": "billing",
+    "customer_ref": "cust_000123"
+  }'</code></pre>
+<p><strong>Success check:</strong> An integrated endpoint creates one ticket on the first call and returns that ticket on a retry.</p>
+<h3>3.2 Compare a payload fingerprint</h3>
+<p>Reference: <a href="https://docs.stripe.com/api/idempotent_requests" rel="noopener">Stripe</a>, checked 9 December 2026.</p>
+<p>Reason: A stored fingerprint detects accidental reuse of a key with different input.</p>
+<p>This in-memory example demonstrates sequential calls in one process only. Restart, multiple workers, simultaneous calls, and expiry can permit duplicates. For a live service, scope keys by authenticated account and operation, and atomically commit the business write and key record in a database; coordinate external effects separately. The 24-hour TTL is an example policy.</p>
+<p class="where"><strong>Local laptop, project owner account, file idempotency_store.py</strong></p>
+<pre><code>#!/usr/bin/env python3
+"""Minimal idempotency handler with payload fingerprint check (stdlib only)."""
+
+from datetime import datetime, timedelta, timezone
+import hashlib
+import json
+from typing import Any
+
+from validate_ticket import validate_ticket_payload
+
+TTL_HOURS = 24  # Example pruning window inspired by Stripe API v1 pattern
+
+
+def payload_fingerprint(payload: dict[str, Any]) -&gt; str:
+    canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+class InMemoryIdempotencyStore:
+    """Demo store for local design checks; persist in SQLite/PostgreSQL in SD3."""
+
+    def __init__(self) -&gt; None:
+        self._records: dict[str, dict[str, Any]] = {}
+        self._counter = 0
+
+    def handle_create_ticket(
+        self, key: str, payload: dict[str, Any]
+    ) -&gt; tuple[int, dict[str, Any]]:
+        if not key or len(key) &gt; 255:
+            return 400, {"error": "Idempotency-Key must be 1 to 255 characters."}
+
+        # Do not cache invalid payloads before endpoint execution begins
+        errors = validate_ticket_payload(payload)
+        if errors:
+            return 422, {"error": "validation_failed", "details": errors}
+
+        now = datetime.now(timezone.utc)
+        fingerprint = payload_fingerprint(payload)
+        existing = self._records.get(key)
+
+        if existing and existing["expires_at"] &gt; now:
+            if existing["fingerprint"] != fingerprint:
+                return 409, {
+                    "error": "idempotency_conflict",
+                    "message": "Idempotency-Key reused with different payload.",
+                }
+            return 200, existing["response_body"]
+
+        # Simulate one sequential action for this live key
+        self._counter += 1
+        body = {
+            "ticket_id": f"tkt_{self._counter:05d}",
+            "title": payload["title"].strip(),
+            "priority": payload["priority"],
+            "category": payload["category"],
+        }
+        self._records[key] = {
+            "fingerprint": fingerprint,
+            "response_body": body,
+            "expires_at": now + timedelta(hours=TTL_HOURS),
+        }
+        return 201, body</code></pre>
+<p><strong>Success check:</strong> Sequential calls return 201, then 200 for the same payload, or 409 for a changed payload.</p>
+<figure class="inline-fig"><img src="./2026-12-09-sd2-isi-2-alur-idempotency-key-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Two packets marked with the same lock approach an agent station. A green path leads to the saved result." /></figure>
+<h2 id="en-s5">4. Check failure scenarios locally</h2>
+<h3>4.1 Run the contract checks</h3>
+<p>Reason: A local check makes rejection, replay, and conflict behavior visible.</p>
+<p>Run with Python 3.9 or later from the folder containing both files. The script covers 3 scenario groups across 4 calls; inspect the output against the expected statuses.</p>
+<p class="where"><strong>Local laptop or VPS, application owner account, terminal</strong></p>
+<pre><code># Run a quick local check covering 422 validation, 201/200 idempotent replay, and 409 conflict
+python3 - &lt;&lt;'EOF'
+from idempotency_store import InMemoryIdempotencyStore
+
+store = InMemoryIdempotencyStore()
+key = "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+valid = {
+    "title": "Invoice PDF fails to load",
+    "priority": "medium",
+    "category": "billing",
+    "customer_ref": "cust_000123",
+}
+
+# 1. Extra unexpected field -&gt; 422 (and key is NOT consumed)
+print("Case 1 (extra field):", store.handle_create_ticket(key, {**valid, "admin": True}))
+# 2. First valid request -&gt; 201 Created
+print("Case 2 (first call):", store.handle_create_ticket(key, valid))
+# 3. Safe retry with same key and payload -&gt; 200 OK with same ticket_id
+print("Case 3 (same retry):", store.handle_create_ticket(key, valid))
+# 4. Same key reused with modified payload -&gt; 409 Conflict
+print("Case 4 (key reuse):", store.handle_create_ticket(key, {**valid, "priority": "high"}))
+EOF</code></pre>
+<p><strong>Success check:</strong> Expected statuses are 422, 201, 200, 409; the middle responses share tkt_00001.</p>
+<figure class="inline-fig"><img src="./2026-12-09-sd2-isi-3-deteksi-konflik-payload-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Comparison of two idempotency key checks: matching keys with identical payload seals pass on the top track, while matching keys with mismatched seals trigger an amber shield on the bottom track." /></figure>
+<h2 id="en-s6">Final checklist</h2>
+<table data-fw-checklist="api-design-data-contracts-idempotency-ai-agents">
+<thead><tr><th>Step</th><th>Done?</th></tr></thead>
+<tbody>
+<tr><td>0. Map reads and writes</td><td>☐</td></tr>
+<tr><td>1. Define HTTP methods and status codes</td><td>☐</td></tr>
+<tr><td>2. Validate the data contract</td><td>☐</td></tr>
+<tr><td>3. Protect POST retries</td><td>☐</td></tr>
+<tr><td>4. Check failure scenarios locally</td><td>☐</td></tr>
+<tr><td>Whole checklist reviewed</td><td>☐</td></tr>
+</tbody>
+</table>
+<h2 id="en-agent">Apply with your agent</h2>
+<div class="warn-box"><p>Choose one complete prompt. Start with local design; keep credentials out of chat.</p></div>
+<div class="pm-toggle" role="group" aria-label="Prompt version" hidden><button type="button" class="pm-btn" data-pm="ready" aria-pressed="true">Ready to use</button><button type="button" class="pm-btn" data-pm="fill" aria-pressed="false">Fill in yourself</button></div>
+<div data-pm-panel="ready">
+<p>Nothing to fill in: copy the whole block below as the first message to your chosen agent. It uses simulation-labelled examples you can change. After pasting, give the agent the article text. Read every proposal before approving it. Want to use your own data? Choose “Fill in yourself”.</p>
+<p class="where"><strong>AI agent: paste as the first message; not a shell command</strong></p>
+<pre><code>Hello! Please help me design and review my API contract following
+the article: "API Design, Data Contracts, and Idempotency Around AI
+Agents". We are working in my local project folder, not production.
+
+MY CONTEXT (ready to use; adjust if needed)
+- Example domain: api.example.com
+- Backend language: Python (stdlib)
+- Primary write action: POST /v1/tickets (create ticket)
+- API callers: web app + AI agent
+- Starter key store: in-memory (local demo)
+- Key TTL: 24 hours
+- Experience level: beginner
+- MODE: Guided
+
+FIXED RULES (apply in every mode)
+- Show file changes or local commands before writing and wait for
+  my confirmation. Never touch a production VPS.
+- Never put secrets, API keys, real emails, or personal data inside
+  sample payloads or Idempotency-Key values. Use example.com and
+  placeholder values only.
+- Every object JSON Schema must include required and
+  "additionalProperties": false, paired with server-side validation
+  for string lengths and business rules.
+- Never cache an idempotency key when payload validation fails
+  (400/422); return 409 Conflict if a key is reused with a
+  different payload.
+- Never invent command output. Ask me to run local checks if you
+  cannot run them yourself.
+- Work one stage per turn and wait for "continue".
+
+MODE (defaults to Guided if blank)
+- Strict: follow the article examples verbatim, one stage per turn.
+- Guided: adapt endpoints to my write action and explain changes.
+- Fast: combine stages 0 and 1 in one turn, then continue one stage
+  per turn.
+
+Stages (matching the article order):
+0. Separate my endpoints into safe reads and mutating actions.
+1. Define the HTTP method and status code table (200, 201, 400,
+   409, 422) for the primary write action.
+2. Draft the strict JSON Schema and a lightweight server validator.
+3. Build a sample curl request with Idempotency-Key plus the key
+   store and payload hash check.
+4. Prepare a 4-case local check (422 extra field, 201 initial
+   create, 200 safe replay, and 409 payload conflict).
+
+Finish with status per stage (passed, needs revision, or not yet
+run) and note what must move to persistent storage in SD3.</code></pre>
+</div>
+<div data-pm-panel="fill">
+<p>Replace every <code>[FILL: ...]</code> with your own value, then copy the whole block below as the first message to your chosen agent. Anything you leave blank or answer “not sure”, the agent asks about. After pasting, give the agent the article text. Read every proposal before approving it.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Field</th><th>Example</th><th>Can be blank?</th></tr></thead><tbody><tr><td>Example domain</td><td>api.example.com</td><td>No</td></tr><tr><td>Backend language</td><td>Python (stdlib)</td><td>No</td></tr><tr><td>Primary write action</td><td>POST /v1/tickets (create ticket)</td><td>No</td></tr><tr><td>API callers</td><td>web app + AI agent</td><td>No</td></tr><tr><td>Starter key store</td><td>in-memory (local demo)</td><td>No</td></tr><tr><td>Key TTL</td><td>24 hours</td><td>No</td></tr><tr><td>Experience level</td><td>beginner</td><td>No</td></tr><tr><td>MODE</td><td>Guided</td><td>No</td></tr></tbody></table></div>
+<p>Never put passwords, tokens, or keys in any field.</p>
+<p class="where"><strong>AI agent: paste as the first message; not a shell command</strong></p>
+<pre><code>Hello! Please help me design and review my API contract following
+the article: "API Design, Data Contracts, and Idempotency Around AI
+Agents". We are working in my local project folder, not production.
+
+MY CONTEXT (replace each [FILL: ...] for your project; never paste
+API keys, tokens, or real customer data)
+- Example domain: [FILL: example domain, e.g. api.example.com]
+- Backend language: [FILL: Python / TypeScript / Go / other]
+- Primary write action: [FILL: primary write action, e.g. create order]
+- API callers: [FILL: web / mobile / AI agent / webhook]
+- Starter key store: [FILL: in-memory / SQLite / PostgreSQL]
+- Key TTL: [FILL: key retention window, e.g. 24 hours]
+- Experience level: [FILL: beginner / intermediate / advanced]
+- MODE: [FILL: Strict / Guided / Fast]
+
+FIXED RULES (apply in every mode)
+- Show file changes or local commands before writing and wait for
+  my confirmation. Never touch a production VPS.
+- Never put secrets, API keys, real emails, or personal data inside
+  sample payloads or Idempotency-Key values. Use example.com and
+  placeholder values only.
+- Every object JSON Schema must include required and
+  "additionalProperties": false, paired with server-side validation
+  for string lengths and business rules.
+- Never cache an idempotency key when payload validation fails
+  (400/422); return 409 Conflict if a key is reused with a
+  different payload.
+- Never invent command output. Ask me to run local checks if you
+  cannot run them yourself.
+- Work one stage per turn and wait for "continue".
+
+MODE (defaults to Guided if blank)
+- Strict: follow the article examples verbatim, one stage per turn.
+- Guided: adapt endpoints to my write action and explain changes.
+- Fast: combine stages 0 and 1 in one turn, then continue one stage
+  per turn.
+
+Stages (matching the article order):
+0. Separate my endpoints into safe reads and mutating actions.
+1. Define the HTTP method and status code table (200, 201, 400,
+   409, 422) for the primary write action.
+2. Draft the strict JSON Schema and a lightweight server validator.
+3. Build a sample curl request with Idempotency-Key plus the key
+   store and payload hash check.
+4. Prepare a 4-case local check (422 extra field, 201 initial
+   create, 200 safe replay, and 409 payload conflict).
+
+Finish with status per stage (passed, needs revision, or not yet
+run) and note what must move to persistent storage in SD3.</code></pre>
+</div>
+<p><strong>Success check:</strong> the agent starts with the first design stage and respects the stated boundaries.</p>
+<h2 id="en-s8">Sources and review date</h2>
+<p>Official sources referenced, checked 9 December 2026.</p>
+<ul><li>RFC Editor: <a href="https://www.rfc-editor.org/rfc/rfc9110.html" rel="noopener">RFC</a>.</li><li>MDN Web Docs: <a href="https://developer.mozilla.org/en-US/docs/Glossary/Idempotent" rel="noopener">documentation</a>.</li><li>JSON Schema Docs: <a href="https://json-schema.org/overview/what-is-jsonschema" rel="noopener">documentation</a>, <a href="https://json-schema.org/understanding-json-schema/reference/object" rel="noopener">documentation</a>.</li><li>Google AI for Developers: <a href="https://ai.google.dev/gemini-api/docs/structured-output" rel="noopener">documentation</a>.</li><li>Stripe API Documentation: <a href="https://docs.stripe.com/api/idempotent_requests" rel="noopener">documentation</a>.</li><li>RFC Editor: <a href="https://www.rfc-editor.org/rfc/rfc2606" rel="noopener">RFC</a>, <a href="https://www.rfc-editor.org/rfc/rfc5737" rel="noopener">RFC</a>.</li></ul>
+<h2 id="en-s9">Questions and answers</h2>
+{{faq}}
+
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Continue to SD3</h2><p>Once the checklist is complete, continue to SD3: Choosing Data Storage: SQLite, Postgres, and Agent Memory.</p></div><a class="btn btn-lime" href="#en-s6">Review the checklist</a></div>

@@ -14,7 +14,7 @@ function seriesInfo(ctx) {
   const idx = series.articles.indexOf(art.slug);
   const label = (slug) => (!sub && series.rootCodes ? series.rootCodes : series.codes)[series.articles.indexOf(slug)];
   const link = (slug, l) => (sub ? '../../' : '../') + slug + '/' + (sub ? l + '/' : '');
-  const serLink = (x) => (!sub && ed.rootSerSfx ? '../' + series.slug + '/' + x + '/' : link(series.slug, x));
+  const serLink = (x) => (!sub && ed.serLinkUp ? '../' : !sub && ed.rootSerSfx ? '../' + series.slug + '/' + x + '/' : link(series.slug, x));
   return { series, idx, part: idx + 1, total: series.total || series.articles.length, label, link, serLink, target: (slug) => ctx.global.articles[slug] };
 }
 // Teks FAQ yang dipakai halaman ini (halaman id kadang punya teks sendiri, ed.faqId).
