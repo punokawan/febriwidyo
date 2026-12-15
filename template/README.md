@@ -150,3 +150,20 @@ Opsi ini mencatat drift apa adanya. Penyeragaman dilakukan di paket terpisah.
 8 artikel stub (satu bahasa per berkas, tanpa halaman root) memakai jenis `stub` (`src/templates/stub.js`, data `src/preview/<slug>.json` dengan `kind: "stub"`). Per bahasa data memuat judul, deskripsi, kicker, tanggal, hero, daftar isi, pager, kartu seri, dan FAQ (satu sumber: FAQ yang tampil dan FAQ JSON-LD). Isi artikel ada di `src/preview/<slug>/<bahasa>.body.html` dengan penanda `{{faq}}`. Bagian yang tetap ada di `src/partials/stub-*.html`. Alat sekali pakai: `tools/extract-stub.js <repo> <slug...>`.
 
 Status: 20 artikel pratinjau yang juga live, 19 artikel pratinjau lain (keluarga b), 11 serial draf dan 8 artikel stub sudah lewat template. Belum: pratinjau Serial A dan D (salinan lama dari halaman live dengan banyak beda struktur), `review-konten`, `series-roadmap` (halaman daftar yang ditulis tangan).
+
+### Serial pratinjau turunan dari data live (derive)
+
+Pratinjau Serial A dan Serial D tidak punya data sendiri. `src/preview/<slug>.json` cukup berisi
+`{"slug":"...","kind":"series","derive":{"banner":"plain","noCanon":true,"png":true}}`. Build menyalin data serial live
+dengan slug yang sama, menyisipkan komponen `preview` (banner, noindex, footer Draf), dan `png:true` memakai gambar png
+(folder pratinjau belum punya webp). Status dan urutan kartu mengikuti data live.
+
+### review-konten dan series-roadmap (halaman daftar dari data)
+
+- `src/preview/review-konten.json` (jenis `review`) dan `src/preview/series-roadmap.json` (jenis `roadmap`).
+- Kolom yang bisa diturunkan dari data artikel dan serial (judul ID/EN, kode serial, tanggal terbit, tautan pratinjau dan live,
+  judul kartu roadmap, tautan kartu, label status) tidak perlu ditulis. Bila kolom ditulis di JSON, nilai itu menang
+  (override), dipakai untuk teks yang memang sengaja berbeda dari data.
+- Teks editorial (ringkasan, fakta, skor, level, jadwal, deskripsi kelompok) ditulis di JSON.
+- Merapikan override: `node tools/build.js --preview --fit-review` atau `--fit-roadmap` (membuang nilai yang sama dengan turunan dan mencetak yang berbeda).
+- Berkas ekstraksi sekali pakai: `tools/extract-review.js`, `tools/extract-roadmap.js`. Cek aset dan tautan: `node tools/assetcheck.js <repo> <filter>`.

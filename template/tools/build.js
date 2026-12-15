@@ -4,6 +4,8 @@
 const fs = require('fs'); const path = require('path');
 const { renderPage } = require('../src/templates/page');
 const { renderStub } = require('../src/templates/stub');
+const { renderRoadmap } = require('../src/templates/roadmap');
+const { renderReview } = require('../src/templates/review');
 const PV = process.argv.includes('--preview');
 const SRC = path.join(__dirname, '..', 'src'), OUT = path.join(__dirname, '..', 'out');
 const rd = (...p) => fs.readFileSync(path.join(SRC, ...p), 'utf8');
@@ -33,12 +35,28 @@ for (const f of fs.readdirSync(path.join(SRC, 'content', 'series')).filter((x) =
 }
 const pv = PV ? loadArticles('preview') : {};
 const articles = { ...Object.fromEntries(Object.values(pages).filter((p) => p.kind === 'article').map((p) => [p.slug, p])), ...pv };
+// Pratinjau turunan: src/preview/<slug>.json berisi {slug, kind:"series", derive:{banner, noCanon, png}}. Halaman dibangun dari data serial live
+// dengan slug sama, ditambah komponen preview (noindex, font, banner). png: kartu memakai gambar png (berkas webp belum ada di folder pratinjau).
+for (const p of Object.values(pv)) {
+  if (!p.derive) continue;
+  const base = JSON.parse(JSON.stringify(pages[p.slug])); const dv = p.derive;
+  for (const ed of Object.values(base.editions)) {
+    ed.components.splice(ed.components.indexOf('meta-collection') + 1, 0, 'preview');
+    ed.pv = { banner: dv.banner, ...(dv.png ? { png: true } : {}) };
+    if (dv.noCanon) ed.head.noCanon = true;
+  }
+  pv[p.slug] = base;
+}
 const global = { seriesList, seriesOf, articles };
 
+if (process.argv.includes('--fit-roadmap')) { const f = path.join(SRC, 'preview', 'series-roadmap.json'); const p = JSON.parse(fs.readFileSync(f, 'utf8')); const d = require('../src/templates/roadmap').fit(p, global); fs.writeFileSync(f, JSON.stringify(p, null, 1)); console.log(d.map((x) => x.join(' | ')).join('\n')); console.log('selisih: ' + d.length); process.exit(0); }
+if (process.argv.includes('--fit-review')) { const f = path.join(SRC, 'preview', 'review-konten.json'); const p = JSON.parse(fs.readFileSync(f, 'utf8')); const d = require('../src/templates/review').fit(p, global); fs.writeFileSync(f, JSON.stringify(p, null, 1)); console.log(d.map((x) => x.join(' | ')).join('\n')); console.log('selisih: ' + d.length); process.exit(0); }
 const write = (p, s) => { fs.mkdirSync(path.dirname(path.join(OUT, p)), { recursive: true }); fs.writeFileSync(path.join(OUT, p), s); };
 const todo = PV ? Object.values(pv) : Object.values(pages);
 let n = 0;
 for (const p of todo) {
+  if (p.kind === 'roadmap') { write('preview/blog/' + p.slug + '/index.html', renderRoadmap(p, global)); n++; continue; }
+    if (p.kind === 'review') { write('preview/blog/' + p.slug + '/index.html', renderReview(p, global)); n++; continue; }
   if (p.kind === 'stub') { for (const l of ['id', 'en']) { write('preview/blog/' + p.slug + '/' + l + '/index.html', renderStub(p, l)); n++; } continue; }
   for (const [ed, sub] of [['root', ''], ['id', 'id/'], ['en', 'en/']]) { if (ed === 'root' && p.skipRoot) continue; write((PV ? 'preview/' : '') + 'blog/' + p.slug + '/' + sub + 'index.html', renderPage(p, ed, global)); n++; }
 }

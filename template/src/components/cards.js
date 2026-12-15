@@ -6,7 +6,7 @@ module.exports = {
     const A = (a) => sh('../' + a.s + '/' + a.l + '/');
     const card = (c) => {
       const u = A(c.a), d = (f) => sh('../' + c.a.s + '/' + f);
-      const im = c.img.srcset
+      const im = c.img.srcset && !(ctx.ed.pv || {}).png
         ? '<picture><source type="image/webp" srcset="' + c.img.srcset.split(', ').map((p) => d(p.split(' ')[0]) + ' ' + p.split(' ')[1]).join(', ') + '" sizes="' + c.img.sizes + '" /><img src="' + d(c.img.src) + '" width="' + c.img.w + '" height="' + c.img.h + '" alt="" loading="lazy" /></picture>'
         : '<img src="' + d(c.img.src) + '" width="' + c.img.w + '" height="' + c.img.h + '" alt="" loading="lazy" />';
       const title = c.title || ctx.global.articles[c.a.s].editions.page[l].title;
