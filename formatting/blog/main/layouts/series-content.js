@@ -10,13 +10,20 @@ const { seriesCard } = require('../components/card.js');
 const { seriesHead } = require('../components/head.js');
 const { fmtDate, esc, themeCss } = require('../lib/util.js');
 
+// sampul besar di atas halaman seri (opsional): sd-cover, dua ukuran webp di folder bersama
+function pageCover(ser) {
+  if (!ser.pageCover) return '';
+  const b = '../../' + ser.pageCover.dir + '/' + ser.pageCover.base;
+  return '<figure class="sd-cover"><img src="' + b + '-960.webp" srcset="' + b + '-640.webp 640w, ' + b + '-960.webp 960w" sizes="(max-width:600px) 92vw, 760px" width="960" height="540" alt="" fetchpriority="high" decoding="async"></figure>\n  ';
+}
+
 function block(ctx, ser, L) {
   const x = ser.text[L];
   const cards = ser.articles.map((s, i) => seriesCard(ctx, ser, s, i, L)).join('');
-  return '<div lang="' + L + '" data-language="' + L + '"' + (L === ctx.page ? '' : ' hidden') + '>\n' + header(ctx, L) + '\n<main>\n' + hero(ctx, ser, L) + '\n<div class="shell">\n  ' + cover(ctx, ser, L) + '\n  ' + start(ctx, ser, L) + '\n' +
-    '  <h2 id="' + L + '-order">' + esc(x.orderTitle) + '</h2>\n  ' + route(ctx, ser, L) + '\n  <div class="warn-box"><p>' + esc(x.warn) + '</p></div>\n' +
+  return '<div lang="' + L + '" data-language="' + L + '"' + (L === ctx.page ? '' : ' hidden') + '>\n' + header(ctx, L) + '\n<main>\n' + hero(ctx, ser, L) + '\n<div class="shell">\n  ' + pageCover(ser) + cover(ctx, ser, L) + '\n  ' + start(ctx, ser, L) + '\n' +
+    '  <h2 id="' + L + '-order">' + esc(x.orderTitle) + '</h2>\n  ' + route(ctx, ser, L) + '\n  ' + (x.warn ? '<div class="warn-box"><p>' + esc(x.warn) + '</p></div>' : '') + '\n' +
     '  <h2 id="' + L + '-list" style="margin-top:32px">' + esc(x.listTitle) + '</h2>\n  <div class="card-grid">' + cards + '</div>\n' +
-    '  <p class="sub" style="margin:28px 0 48px"><time datetime="' + ser.dateModified + '">' + fmtDate(ser.dateModified, L, ctx.site) + '</time></p>\n</div>\n</main>\n' + footer(ctx) + '\n</div>';
+    '  <p class="sub" style="margin:28px 0 48px"><time datetime="' + ser.dateModified + '">' + fmtDate(ser.dateModified, L, ctx.site) + '</time></p>\n</div>\n</main>\n' + footer(ctx, L, ctx.preview) + '\n</div>';
 }
 
 module.exports = function seriesContent(ctx, ser, page) {

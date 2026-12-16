@@ -1,0 +1,37 @@
+{
+  "slug": "usulan-e4",
+  "status": "proposal",
+  "series": "E",
+  "code": "E4",
+  "title": {
+    "id": "List, Dict, Set, Stack, Queue: Pilih yang Tepat",
+    "en": "List, Dict, Set, Stack, Queue: Choose Wisely"
+  },
+  "sc": {
+    "cat": {
+      "id": "Developer",
+      "en": "Developer"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa memilih struktur data sesuai kebutuhan kode.",
+      "en": "After reading, you can choose a data structure for your code's needs."
+    },
+    "lvl": "mid",
+    "date": {
+      "id": "Perkiraan terbit: 25 Feb 2027",
+      "en": "Est. publish: 25 Feb 2027"
+    }
+  },
+  "hero": "e4-1",
+  "imgAlt": {
+    "id": "",
+    "en": ""
+  },
+  "route": {
+    "lane": "L1",
+    "title": {
+      "id": "List, Dict, Set, Stack, Queue: Pilih…",
+      "en": "List, Dict, Set, Stack, Queue: Choose…"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "understand-mcp-and-limit-tool-permissions",
+  "status": "draft",
+  "series": "D",
+  "date": "2026-12-14",
+  "dateLabel": {
+    "id": "Draf",
+    "en": "Draft"
+  },
+  "catLabel": {
+    "id": "Integrasi & Operasi Agent",
+    "en": "Agent Integration & Operations"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 5,
+    "en": 6
+  },
+  "hero": "c1-1",
+  "seo": {
+    "ogImage": "c1-1.webp",
+    "twitterImage": "c1-1.webp",
+    "ldImage": "c1-1.webp",
+    "dateModified": "2026-12-14"
+  },
+  "related": [
+    "build-your-first-ai-voice-assistant",
+    "practical-mcp-with-least-privilege",
+    "skills-plugins-mcp-projects-what-differs"
+  ],
+  "sc": {
+    "cat": {
+      "id": "Developer",
+      "en": "Developer"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa membatasi izin tool MCP.",
+      "en": "After reading, you can restrict MCP tool permissions."
+    },
+    "lvl": "mid",
+    "date": {
+      "id": "Belum dijadwalkan",
+      "en": "Not scheduled yet"
+    }
+  },
+  "code": "D1",
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Kenali MCP dan Batasi Izin Tools",
+      "en": "Understand MCP and Limit Tool Permissions"
+    }
+  }
+}

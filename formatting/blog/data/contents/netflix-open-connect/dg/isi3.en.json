@@ -1,0 +1,56 @@
+{
+  "sc": "{\"norm\":[\"a1\",\"a2\",\"a3\",\"a4\",\"a4b\",\"CLI3\",\"EDG3\",\"SVC4\",\"SVC5\",\"EDG4\"],\"shed\":[\"a1\",\"a2\",\"a5\",\"CLI3\",\"EDG3\",\"SVC4\"],\"chaos\":[\"a6\",\"EXT3\",\"SVC5\"]}",
+  "h": "Cloud Resilience Zoom: Zuul Gate, Queue Limiter (90/10), and Chaos Monkey",
+  "bar": "Choose scenario",
+  "buttons": [
+    {
+      "s": "norm",
+      "label": "Normal traffic (1-4)",
+      "reset": false
+    },
+    {
+      "s": "shed",
+      "label": "Load spike: reject the extra (1-2-5)",
+      "reset": false
+    },
+    {
+      "s": "chaos",
+      "label": "Chaos Monkey drill (6)",
+      "reset": false
+    },
+    {
+      "s": "all",
+      "label": "Reset",
+      "reset": true
+    }
+  ],
+  "note": "Tap a box to see its source.",
+  "comment": "",
+  "steps": [
+    {
+      "n": "1",
+      "text": "Two kinds of requests arrive together: urgent Play taps and non-urgent background jobs. Zuul accepts them all without making anyone wait in line."
+    },
+    {
+      "n": "2",
+      "text": "Zuul checks each request (login, destination) and forwards it without stopping other work."
+    },
+    {
+      "n": "3",
+      "text": "In front of the service, a queue limiter (Vegas or Gradient2) checks how many requests may run at once and splits capacity by priority (Netflix docs example: 90% live traffic such as Play taps, 10% background jobs)."
+    },
+    {
+      "n": "4",
+      "text": "Requests that pass are handled by the main service. The queue limiter measures reply speed to raise or lower the limit, while Zuul logs metrics and returns the reply."
+    },
+    {
+      "n": "5",
+      "text": "If the service slows down and capacity is full, the extra requests (mainly background jobs) are rejected right away with code 429 or gRPC UNAVAILABLE, so Play taps stay smooth."
+    },
+    {
+      "n": "6",
+      "text": "Separately, Chaos Monkey deliberately shuts down one random server through Spinnaker to test whether the system holds up. It stops if the outage checker flags a real outage."
+    }
+  ],
+  "cap": "Diagram redrawn by us based on GitHub Netflix/zuul (checked Dec 11, 2026), GitHub Netflix/concurrency-limits (checked Dec 11, 2026), and Netflix Chaos Monkey Docs (checked Dec 11, 2026). Not an official Netflix diagram."
+}

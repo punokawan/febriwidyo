@@ -1,0 +1,58 @@
+{
+  "slug": "structured-output-and-simple-evals",
+  "status": "draft",
+  "series": "H",
+  "date": "2026-12-13",
+  "dateLabel": {
+    "id": "Draf",
+    "en": "Draft"
+  },
+  "catLabel": {
+    "id": "Fondasi AI & ML Praktis",
+    "en": "Practical AI & ML Foundations"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 4,
+    "en": 4
+  },
+  "hero": "fondasi4-1",
+  "seo": {
+    "ogImage": "fondasi4-1.webp",
+    "twitterImage": "fondasi4-1.webp",
+    "ldImage": "fondasi4-1.webp",
+    "dateModified": "2026-12-13"
+  },
+  "related": [
+    "from-prompt-engineering-to-context-engineering",
+    "system-observability-and-ai-agent-evaluation",
+    "choosing-an-ai-model-differences-and-benchmarks"
+  ],
+  "sc": {
+    "cat": {
+      "id": "AI tools",
+      "en": "AI tools"
+    },
+    "out": {
+      "id": "Gunakan skema JSON untuk keluaran LLM, tangani penolakan dan respons tidak lengkap, lalu ukur mutu dengan evaluasi sederhana yang bisa diulang.",
+      "en": "Use a JSON schema for LLM output, handle refusals and incomplete responses, and measure quality with simple evaluations you can repeat."
+    },
+    "lvl": {
+      "n": 1,
+      "id": "Pemula ke Menengah",
+      "en": "Beginner to Intermediate"
+    },
+    "date": {
+      "id": "Belum dijadwalkan",
+      "en": "Not scheduled yet"
+    }
+  },
+  "code": "H4",
+  "route": {
+    "lane": "L1",
+    "title": {
+      "id": "Structured Output dan Evaluasi Sederhana",
+      "en": "Structured Output and Simple Evals"
+    }
+  }
+}

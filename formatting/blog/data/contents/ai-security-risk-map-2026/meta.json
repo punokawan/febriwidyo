@@ -1,0 +1,54 @@
+{
+  "slug": "ai-security-risk-map-2026",
+  "status": "draft",
+  "series": "J",
+  "date": "2026-12-14",
+  "dateLabel": {
+    "id": "Draf",
+    "en": "Draft"
+  },
+  "catLabel": {
+    "id": "Keamanan AI & Uji Ketahanan",
+    "en": "AI Security & Resilience Testing"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 4,
+    "en": 5
+  },
+  "hero": "keamanan1-1",
+  "seo": {
+    "ogImage": "keamanan1-1.webp",
+    "twitterImage": "keamanan1-1.webp",
+    "ldImage": "keamanan1-1.webp",
+    "dateModified": "2026-12-14"
+  },
+  "related": [
+    "diy-ai-red-teaming-for-small-apps",
+    "understand-mcp-and-limit-tool-permissions",
+    "limit-ai-agent-permissions-and-check-security"
+  ],
+  "sc": {
+    "cat": {
+      "id": "Keamanan & Infrastruktur",
+      "en": "Security & Infrastructure"
+    },
+    "out": {
+      "id": "Peta risiko LLM dan agen AI untuk builder, titik awal serial ini.",
+      "en": "A risk map of LLMs and AI agents for builders, the starting point of the series."
+    },
+    "lvl": "mid",
+    "date": {
+      "id": "Belum dijadwalkan",
+      "en": "Not scheduled yet"
+    }
+  },
+  "code": "J1",
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Peta Risiko Keamanan AI 2026",
+      "en": "2026 AI Security Risk Map"
+    }
+  }
+}

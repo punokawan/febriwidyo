@@ -1,0 +1,50 @@
+{
+  "slug": "compare-5-cloud-ai-agents-2026-dots-duet-muse-grok-gemini",
+  "status": "draft",
+  "standalone": true,
+  "date": "2026-12-13",
+  "catLabel": {
+    "id": "AI Agent",
+    "en": "AI Agent"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 10,
+    "en": 11
+  },
+  "hero": "2026-12-13-5-ai-agent-cloud-hero-v2",
+  "seo": {
+    "ogImage": "2026-12-13-5-ai-agent-cloud-hero-v2.webp",
+    "twitterImage": "2026-12-13-5-ai-agent-cloud-hero-v2.webp",
+    "ldImage": "2026-12-13-5-ai-agent-cloud-hero-v2.webp",
+    "dateModified": "2026-12-13"
+  },
+  "related": [
+    "run-your-first-ai-bot-safely-on-vps",
+    "docker-for-beginners-run-apps-on-vps",
+    "glossary:A"
+  ],
+  "checked": "2026-12-11",
+  "checkedLabel": {
+    "id": "Dicek",
+    "en": "Checked"
+  },
+  "kicker": {
+    "id": "AI Agent · Menengah",
+    "en": "AI Agent · Intermediate"
+  },
+  "sideCard": {
+    "kicker": {
+      "id": "// Topik",
+      "en": "// Topic"
+    },
+    "title": {
+      "id": "AI Agent",
+      "en": "AI Agent"
+    },
+    "note": {
+      "id": "Perbandingan agen cloud. Status: draf pratinjau, belum terbit.",
+      "en": "Cloud agent comparison. Status: draft preview, not published."
+    }
+  }
+}

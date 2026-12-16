@@ -1,0 +1,58 @@
+{
+  "slug": "from-prompt-engineering-to-context-engineering",
+  "status": "draft",
+  "series": "H",
+  "date": "2026-12-13",
+  "dateLabel": {
+    "id": "Draf",
+    "en": "Draft"
+  },
+  "catLabel": {
+    "id": "Fondasi AI & ML Praktis",
+    "en": "Practical AI & ML Foundations"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 4,
+    "en": 4
+  },
+  "hero": "fondasi3-1",
+  "seo": {
+    "ogImage": "fondasi3-1.webp",
+    "twitterImage": "fondasi3-1.webp",
+    "ldImage": "fondasi3-1.webp",
+    "dateModified": "2026-12-13"
+  },
+  "related": [
+    "your-first-ml-project-without-a-gpu",
+    "structured-output-and-simple-evals",
+    "better-ai-prompts-context-task-criteria-examples"
+  ],
+  "sc": {
+    "cat": {
+      "id": "AI tools",
+      "en": "AI tools"
+    },
+    "out": {
+      "id": "Cara mengatur konteks, memori, token, dan prompt caching agar jawaban AI lebih akurat dan tagihan lebih hemat.",
+      "en": "How to manage context, memory, tokens, and prompt caching so AI answers get more accurate and cheaper."
+    },
+    "lvl": {
+      "n": 1,
+      "id": "Pemula ke Menengah",
+      "en": "Beginner to Intermediate"
+    },
+    "date": {
+      "id": "Belum dijadwalkan",
+      "en": "Not scheduled yet"
+    }
+  },
+  "code": "H3",
+  "route": {
+    "lane": "L1",
+    "title": {
+      "id": "Dari Prompt ke Context Engineering",
+      "en": "From Prompt to Context Engineering"
+    }
+  }
+}

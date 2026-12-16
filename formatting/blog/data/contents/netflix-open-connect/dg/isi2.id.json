@@ -1,0 +1,61 @@
+{
+  "sc": "{\"norm\":[\"a1\",\"a2\",\"a3\",\"CLI2\",\"SVC3\",\"DAT3\"],\"f1\":[\"a2\",\"a4\",\"CLI2\",\"SVC3\",\"DAT3\",\"DAT4\"],\"f2\":[\"a2\",\"a5\",\"a5b\",\"CLI2\",\"SVC3\",\"EDG2\",\"DAT5\"],\"fill\":[\"a6\",\"a6b\",\"DAT5\",\"EXT2\",\"DAT3\"]}",
+  "h": "Zoom Open Connect: Memilih Server Terdekat, Isi Film Baru Saat Sepi, dan Cadangan Berlapis",
+  "bar": "Pilih skenario",
+  "buttons": [
+    {
+      "s": "norm",
+      "label": "Normal (Lokasi 1)",
+      "reset": false
+    },
+    {
+      "s": "f1",
+      "label": "Cadangan 1 (Lokasi 2)",
+      "reset": false
+    },
+    {
+      "s": "f2",
+      "label": "Cadangan 2 (IXP)",
+      "reset": false
+    },
+    {
+      "s": "fill",
+      "label": "Isi Film Baru (02.00-14.00)",
+      "reset": false
+    },
+    {
+      "s": "all",
+      "label": "Reset",
+      "reset": true
+    }
+  ],
+  "note": "Ketuk kotak untuk melihat sumbernya.",
+  "comment": "",
+  "steps": [
+    {
+      "n": "1",
+      "text": "Router milik ISP memberi tahu server Netflix lewat BGP (sistem tukar rute internet) alamat mana saja yang dilayaninya. Open Connect memberi \"bobot prioritas\" (MED): +0 untuk server di dalam ISP, +50 untuk sambungan langsung, +100 untuk IXP umum. Makin kecil, makin diutamakan."
+    },
+    {
+      "n": "2",
+      "text": "Penentu pilihan mengurutkan server berdasarkan rute paling spesifik, rute terpendek, nilai jarak terendah, lalu lokasi terdekat, dan mengirim umumnya 3 pilihan atau lebih ke penonton."
+    },
+    {
+      "n": "3",
+      "text": "Saat normal, penonton menonton dari server di ISP Lokasi 1, tanpa melewati jalur internet jarak jauh yang mahal."
+    },
+    {
+      "n": "4",
+      "text": "Jika Lokasi 1 bermasalah, aplikasi otomatis pindah ke server di Lokasi 2 milik ISP yang sama."
+    },
+    {
+      "n": "5",
+      "text": "Jika kedua lokasi di ISP mati, video tetap mengalir dari server cadangan Netflix di IXP."
+    },
+    {
+      "n": "6",
+      "text": "Di luar jam ramai (bawaan 02.00-14.00 waktu setempat), server mengunduh film baru lewat jalur khusus. Batasnya: tipe besar maks 1,2 Gbps (6,5 TB), tipe kecil maks 0,4 Gbps (2,1 TB)."
+    }
+  ],
+  "cap": "Diagram digambar ulang oleh kami berdasarkan Netflix Open Connect Docs (2026) dan Open Connect Partner Help Center: BGP Steering & Fill Patterns (2026). Bukan diagram resmi Netflix."
+}

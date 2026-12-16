@@ -1,0 +1,161 @@
+{
+  "letter": "K",
+  "slug": "series-practical-ai-playbooks",
+  "codePrefix": "K",
+  "title": {
+    "id": "Resep AI Praktis",
+    "en": "Practical AI Playbooks"
+  },
+  "theme": {
+    "accent": "#c0442b"
+  },
+  "articles": [
+    "usulan-k1",
+    "usulan-k2",
+    "usulan-k3",
+    "usulan-k4",
+    "usulan-k5",
+    "usulan-k6",
+    "usulan-k7",
+    "usulan-k8",
+    "usulan-k9",
+    "usulan-k10"
+  ],
+  "total": 10,
+  "dateModified": "2026-12-13",
+  "ogImage": "series-covers/resep-960.webp",
+  "head": {
+    "id": {
+      "title": "Serial K: Resep AI Praktis | Febrianto Widyoutomo",
+      "desc": "Usulan serial baru: sepuluh kasus pakai AI yang bisa selesai sekali duduk, dari catatan rapat dan bot FAQ sampai server MCP hanya-baca, hemat biaya dan aman sejak awal."
+    },
+    "en": {
+      "title": "Series K: Practical AI Playbooks | Febrianto Widyoutomo",
+      "desc": "A new series proposal: ten hands-on AI use cases you can finish in one sitting, from meeting notes and FAQ bots to a read-only MCP server, with low cost and safety built in."
+    }
+  },
+  "pageCover": {
+    "dir": "series-covers",
+    "base": "resep"
+  },
+  "text": {
+    "id": {
+      "accent": "Resep AI Praktis",
+      "sub": "Usulan serial baru: sepuluh kasus pakai AI yang bisa selesai sekali duduk, dari catatan rapat dan bot FAQ sampai server MCP hanya-baca, hemat biaya dan aman sejak awal.",
+      "facts": [
+        "10 bagian, usulan, menunggu persetujuan",
+        "Pemula ke developer · usulan, belum dijadwalkan",
+        "**Tanggal terbit:** belum dijadwalkan"
+      ],
+      "start": {
+        "title": "Mulai dari mana?",
+        "intro": "Serial K berisi sepuluh resep yang bisa selesai sekali duduk dan berdiri sendiri. Semuanya masih usulan, jadi belum ada artikel yang bisa dibaca.",
+        "note": "Urutan prioritas tulis: K1, K3, K2, lalu K4.",
+        "items": [
+          {
+            "slug": null,
+            "text": "Baru mulai dan ingin hasil cepat? Mulai di K1 (usulan)",
+            "detail": "Catatan rapat dan rekaman suara jadi daftar tugas."
+          },
+          {
+            "slug": null,
+            "text": "Punya usaha kecil? Mulai di K3 (usulan)",
+            "detail": "Asisten FAQ di Telegram dengan batas biaya ketat."
+          },
+          {
+            "slug": null,
+            "text": "Developer yang ingin otomatisasi di repo atau data? Mulai di K7 (usulan)",
+            "detail": "Peninjau pull request di GitHub Actions, pencarian catatan, dan server MCP hanya-baca."
+          }
+        ]
+      },
+      "orderTitle": "Urutan baca",
+      "route": {
+        "main": {
+          "cls": "rm-main",
+          "tag": "Pemula",
+          "title": "Resep untuk mulai",
+          "text": "Tingkat pemula sampai pemula ke menengah.",
+          "key": "main"
+        },
+        "fork": "",
+        "next": [
+          {
+            "cls": "rm-opt",
+            "tag": "Menengah",
+            "title": "Otomatisasi harian",
+            "text": "Pemantauan server dan pengolahan ulasan dalam jumlah banyak.",
+            "key": "L1"
+          },
+          {
+            "cls": "rm-opt",
+            "tag": "Developer",
+            "title": "Untuk tim dan data",
+            "text": "Repo, pencarian catatan, dan data penjualan lokal.",
+            "key": "L2"
+          }
+        ]
+      },
+      "listTitle": "Daftar artikel"
+    },
+    "en": {
+      "accent": "Practical AI Playbooks",
+      "sub": "A new series proposal: ten hands-on AI use cases you can finish in one sitting, from meeting notes and FAQ bots to a read-only MCP server, with low cost and safety built in.",
+      "facts": [
+        "10 parts, proposal, awaiting approval",
+        "Beginner to developer · proposal, not scheduled",
+        "**Publish date:** not scheduled yet"
+      ],
+      "start": {
+        "title": "Where to start?",
+        "intro": "Series K is ten standalone playbooks you can finish in one sitting. All are still proposals, so there are no articles to read yet.",
+        "note": "Writing priority: K1, K3, K2, then K4.",
+        "items": [
+          {
+            "slug": null,
+            "text": "Just starting and want quick results? Start at K1 (proposal)",
+            "detail": "Meeting notes and voice recordings turned into task lists."
+          },
+          {
+            "slug": null,
+            "text": "Run a small business? Start at K3 (proposal)",
+            "detail": "A Telegram FAQ assistant with strict cost caps."
+          },
+          {
+            "slug": null,
+            "text": "A developer automating a repo or data? Start at K7 (proposal)",
+            "detail": "A pull request reviewer in GitHub Actions, notes search, and a read-only MCP server."
+          }
+        ]
+      },
+      "orderTitle": "Reading order",
+      "route": {
+        "main": {
+          "cls": "rm-main",
+          "tag": "Beginner",
+          "title": "Playbooks to start with",
+          "text": "Beginner to beginner-to-intermediate level.",
+          "key": "main"
+        },
+        "fork": "",
+        "next": [
+          {
+            "cls": "rm-opt",
+            "tag": "Intermediate",
+            "title": "Everyday automation",
+            "text": "Server monitoring and handling many reviews at once.",
+            "key": "L1"
+          },
+          {
+            "cls": "rm-opt",
+            "tag": "Developer",
+            "title": "For teams and data",
+            "text": "Repos, notes search, and local sales data.",
+            "key": "L2"
+          }
+        ]
+      },
+      "listTitle": "Article list"
+    }
+  }
+}

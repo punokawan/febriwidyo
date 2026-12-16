@@ -1,0 +1,47 @@
+{
+  "sc": "{\"main\":[\"a1\",\"a2\",\"a3\",\"a4\",\"CLI1\",\"EDG1\",\"SVC1\",\"DAT1\"],\"alt\":[\"sa\",\"CLI1\",\"DAT2\"]}",
+  "h": "From the Play Button to Audio Chunks",
+  "bar": "Choose scenario",
+  "buttons": [
+    {
+      "s": "main",
+      "label": "Play path (1-4)",
+      "reset": false
+    },
+    {
+      "s": "alt",
+      "label": "Alternative CDN (A)",
+      "reset": false
+    },
+    {
+      "s": "all",
+      "label": "Reset",
+      "reset": true
+    }
+  ],
+  "note": "Tap a box to see its source.",
+  "comment": "",
+  "steps": [
+    {
+      "n": "1",
+      "text": "The listener presses Play. A request reaches the network front gate, Envoy."
+    },
+    {
+      "n": "2",
+      "text": "Backend services check playback access and prepare a CDN address."
+    },
+    {
+      "n": "3",
+      "text": "The application requests part of a file from a content delivery network, or CDN."
+    },
+    {
+      "n": "4",
+      "text": "Audio chunks reach the device. The 2018 publication describes typical 512 kB chunks and a TCP BBR experiment."
+    },
+    {
+      "n": "A",
+      "text": "Alternative path: another CDN provider offers a delivery option. Akamai, AWS, and Fastly appear in the 2020 publication, not a confirmed 2026 vendor list."
+    }
+  ],
+  "cap": "Diagram redrawn by us based on Spotify Engineering (31 August 2018; 24 February 2020; 9 May 2025). Not an official Spotify diagram."
+}

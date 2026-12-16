@@ -1,0 +1,140 @@
+{
+  "letter": "D",
+  "slug": "series-agent-integration-and-operations",
+  "codePrefix": "D",
+  "title": {
+    "id": "Integrasi & Operasi Agent",
+    "en": "Agent Integration & Operations"
+  },
+  "theme": {
+    "accent": "#6b3fc4"
+  },
+  "articles": [
+    "understand-mcp-and-limit-tool-permissions",
+    "build-your-first-ai-voice-assistant",
+    "check-ai-agent-production-readiness"
+  ],
+  "total": 3,
+  "dateModified": "2026-12-14",
+  "ogImage": "series-covers/serial-c-960.webp",
+  "head": {
+    "id": {
+      "title": "Serial D: Integrasi & Operasi Agent | Febrianto Widyoutomo",
+      "desc": "Menghubungkan tools ke agent AI dan menjalankannya dengan aman: izin MCP, asisten suara, dan kesiapan produksi. Sebagian isinya beririsan dengan A9, C7, dan SD7."
+    },
+    "en": {
+      "title": "Series D: Agent Integration & Operations | Febrianto Widyoutomo",
+      "desc": "Connecting tools to AI agents and running them safely: MCP permissions, voice assistants, and production readiness. Parts overlap with A9, C7, and SD7."
+    }
+  },
+  "pageCover": {
+    "dir": "series-covers",
+    "base": "serial-c"
+  },
+  "text": {
+    "id": {
+      "accent": "Integrasi & Operasi Agent",
+      "sub": "Menghubungkan tools ke agent AI dan menjalankannya dengan aman: izin MCP, asisten suara, dan kesiapan produksi. Sebagian isinya beririsan dengan A9, C7, dan SD7.",
+      "facts": [
+        "3 bagian, 3 draf pratinjau",
+        "Menengah ke lanjutan · draf pratinjau menunggu review, belum dijadwalkan",
+        "**Tanggal terbit:** belum dijadwalkan"
+      ],
+      "start": {
+        "title": "Mulai dari mana?",
+        "intro": "Ketiga bagian Serial D sudah bisa dibaca sebagai draf pratinjau.",
+        "note": "Sebagian isi serial ini beririsan dengan A9, C7, dan SD7.",
+        "items": [
+          {
+            "slug": "understand-mcp-and-limit-tool-permissions",
+            "text": "Ingin agent memakai tools dengan izin terbatas? Mulai di D1",
+            "detail": "Mengenal MCP dan membatasi izin tools yang dipakai agent."
+          },
+          {
+            "slug": "build-your-first-ai-voice-assistant",
+            "text": "Ingin mencoba asisten suara? Mulai di D2",
+            "detail": "Membangun asisten suara AI pertama."
+          },
+          {
+            "slug": "check-ai-agent-production-readiness",
+            "text": "Agent akan dipakai sungguhan? Mulai di D3",
+            "detail": "Memeriksa kesiapan agent AI sebelum masuk produksi."
+          }
+        ]
+      },
+      "orderTitle": "Urutan baca",
+      "route": {
+        "main": {
+          "cls": "rm-main",
+          "tag": "Jalur utama",
+          "title": "Integrasi: tools dan suara",
+          "text": "Mulai dari D1, lalu D2.",
+          "key": "main"
+        },
+        "fork": "",
+        "next": [
+          {
+            "cls": "rm-opt",
+            "tag": "Lanjutan · setelah D2",
+            "title": "Operasi: siap produksi",
+            "text": "Pemeriksaan sebelum agent dipakai sungguhan.",
+            "key": "L1"
+          }
+        ]
+      },
+      "listTitle": "Daftar artikel"
+    },
+    "en": {
+      "accent": "Agent Integration & Operations",
+      "sub": "Connecting tools to AI agents and running them safely: MCP permissions, voice assistants, and production readiness. Parts overlap with A9, C7, and SD7.",
+      "facts": [
+        "3 parts, 3 preview drafts",
+        "Intermediate to advanced · preview drafts awaiting review, not scheduled",
+        "**Publish date:** not scheduled yet"
+      ],
+      "start": {
+        "title": "Where to start?",
+        "intro": "All three parts of Series D can be read as preview drafts.",
+        "note": "Parts of this series overlap with A9, C7, and SD7.",
+        "items": [
+          {
+            "slug": "understand-mcp-and-limit-tool-permissions",
+            "text": "Want your agent to use tools with limited permissions? Start at D1",
+            "detail": "Understand MCP and limit the tools an agent can use."
+          },
+          {
+            "slug": "build-your-first-ai-voice-assistant",
+            "text": "Want to try a voice assistant? Start at D2",
+            "detail": "Build your first AI voice assistant."
+          },
+          {
+            "slug": "check-ai-agent-production-readiness",
+            "text": "About to use an agent for real? Start at D3",
+            "detail": "Check whether an AI agent is ready for production."
+          }
+        ]
+      },
+      "orderTitle": "Reading order",
+      "route": {
+        "main": {
+          "cls": "rm-main",
+          "tag": "Main track",
+          "title": "Integration: tools and voice",
+          "text": "Start with D1, then D2.",
+          "key": "main"
+        },
+        "fork": "",
+        "next": [
+          {
+            "cls": "rm-opt",
+            "tag": "Next · after D2",
+            "title": "Operations: production readiness",
+            "text": "Checks before the agent is used for real.",
+            "key": "L1"
+          }
+        ]
+      },
+      "listTitle": "Article list"
+    }
+  }
+}

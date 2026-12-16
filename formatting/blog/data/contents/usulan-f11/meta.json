@@ -1,0 +1,37 @@
+{
+  "slug": "usulan-f11",
+  "status": "proposal",
+  "series": "F",
+  "code": "F11",
+  "title": {
+    "id": "Trik Terminal: Cari File, Baca Log, Ulangi Perintah",
+    "en": "Terminal Tricks: Find Files, Read Logs, Repeat Commands"
+  },
+  "sc": {
+    "cat": {
+      "id": "Produktivitas",
+      "en": "Productivity"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa mencari file melalui terminal.",
+      "en": "After reading, you can find files using the terminal."
+    },
+    "lvl": "beg",
+    "date": {
+      "id": "Perkiraan terbit: 13 Jan 2027",
+      "en": "Est. publish: 13 Jan 2027"
+    }
+  },
+  "hero": "t11-1",
+  "imgAlt": {
+    "id": "",
+    "en": ""
+  },
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Trik Terminal: Cari File, Baca Log,…",
+      "en": "Terminal Tricks: Find Files, Read Logs,…"
+    }
+  }
+}

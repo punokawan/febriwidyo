@@ -1,0 +1,41 @@
+{
+  "slug": "usulan-k5",
+  "status": "proposal",
+  "series": "K",
+  "code": "K5",
+  "title": {
+    "id": "Ekstraktor Struk Belanja, Nota, dan Faktur PDF Langsung ke CSV dan Spreadsheet",
+    "en": "Receipt and PDF Invoice Extractor Directly to CSV and Spreadsheets"
+  },
+  "sc": {
+    "cat": {
+      "id": "Produktivitas",
+      "en": "Productivity"
+    },
+    "out": {
+      "id": "Ubah foto struk, nota, dan faktur PDF menjadi baris CSV atau spreadsheet dengan skema ketat dan kolom penanda untuk dicek manusia.",
+      "en": "Turn receipt photos, notes, and PDF invoices into CSV or spreadsheet rows using a strict schema and a flag column for human review."
+    },
+    "lvl": {
+      "n": 1,
+      "id": "Pemula ke Menengah",
+      "en": "Beginner to Intermediate"
+    },
+    "date": {
+      "id": "Belum dijadwalkan",
+      "en": "Not scheduled yet"
+    }
+  },
+  "hero": "resep5-1",
+  "imgAlt": {
+    "id": "Tumpukan struk masuk ke pemindai koral, lalu pipa kaca koral bercahaya membawa kepingan data ke kisi tabel krem berpetak koral.",
+    "en": "A stack of receipts feeds a coral scanner, and a glowing coral glass tube carries data tiles into a cream table grid with coral cells."
+  },
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Ekstraktor Struk Belanja, Nota, dan Faktur PDF Langsung ke CSV dan Spreadsheet",
+      "en": "Receipt and PDF Invoice Extractor Directly to CSV and Spreadsheets"
+    }
+  }
+}

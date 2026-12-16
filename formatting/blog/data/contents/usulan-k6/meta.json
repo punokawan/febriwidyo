@@ -1,0 +1,37 @@
+{
+  "slug": "usulan-k6",
+  "status": "proposal",
+  "series": "K",
+  "code": "K6",
+  "title": {
+    "id": "Pemeriksa Risiko Kontrak Kerja dan Perjanjian Sewa dengan Kutipan Halaman",
+    "en": "Contract and Lease Risk Checker with Page-Level Citations"
+  },
+  "sc": {
+    "cat": {
+      "id": "AI tools",
+      "en": "AI tools"
+    },
+    "out": {
+      "id": "Periksa risiko kontrak kerja atau perjanjian sewa dengan kutipan halaman, dan sembunyikan data pribadi sebelum dokumen dikirim.",
+      "en": "Check an employment contract or lease for risky clauses with page-level citations, redacting personal data before the document is sent."
+    },
+    "lvl": "beg",
+    "date": {
+      "id": "Belum dijadwalkan",
+      "en": "Not scheduled yet"
+    }
+  },
+  "hero": "resep6-1",
+  "imgAlt": {
+    "id": "Buku kontrak terbuka di papan klip koral, kaca pembesar emas memperlihatkan dua bendera peringatan, dengan miniatur rumah beratap koral dan robot kecil memegang pena emas.",
+    "en": "An open contract booklet on a coral clipboard, a gold magnifier revealing two warning flags, with a coral-roofed miniature house and a small robot holding a gold pen."
+  },
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Pemeriksa Risiko Kontrak Kerja dan Perjanjian Sewa dengan Kutipan Halaman",
+      "en": "Contract and Lease Risk Checker with Page-Level Citations"
+    }
+  }
+}

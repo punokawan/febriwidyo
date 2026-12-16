@@ -1,0 +1,59 @@
+{
+  "slug": "safe-controlled-vibe-coding",
+  "status": "draft",
+  "series": "I",
+  "date": "2026-12-13",
+  "dateLabel": {
+    "id": "Draf",
+    "en": "Draft"
+  },
+  "catLabel": {
+    "id": "Aplikasi & Agen AI Hemat dan Terkendali",
+    "en": "Low-Cost, Controlled AI Apps & Agents"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 3,
+    "en": 4
+  },
+  "hero": "aplikasi1-hero",
+  "seo": {
+    "ogImage": "aplikasi1-hero.webp",
+    "twitterImage": "aplikasi1-hero.webp",
+    "ldImage": "aplikasi1-hero.webp",
+    "dateModified": "2026-12-13"
+  },
+  "related": [
+    "low-cost-rag-on-a-small-vps",
+    "vibe-coding-first-app-prototype",
+    "limit-ai-agent-permissions-and-check-security"
+  ],
+  "sc": {
+    "cat": {
+      "id": "Developer",
+      "en": "Developer"
+    },
+    "out": {
+      "id": "Alur vibe coding dengan berkas spesifikasi, commit Git per fitur, tes otomatis, dan cek rahasia sebelum push.",
+      "en": "A vibe coding workflow with a spec file, Git commits per feature, automated tests, and a secret check before every push."
+    },
+    "lvl": {
+      "n": 1,
+      "id": "Pemula ke Menengah",
+      "en": "Beginner to Intermediate"
+    },
+    "date": {
+      "id": "Belum dijadwalkan",
+      "en": "Not scheduled yet"
+    }
+  },
+  "cardImage": "aplikasi1-1",
+  "code": "I1",
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Vibe Coding yang Aman dan Terkendali",
+      "en": "Safe and Controlled Vibe Coding"
+    }
+  }
+}

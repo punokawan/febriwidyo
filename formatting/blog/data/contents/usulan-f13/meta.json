@@ -1,0 +1,37 @@
+{
+  "slug": "usulan-f13",
+  "status": "proposal",
+  "series": "F",
+  "code": "F13",
+  "title": {
+    "id": "Atur Batas Biaya dan Alarm Penggunaan API",
+    "en": "Set API Spending Caps and Usage Alerts"
+  },
+  "sc": {
+    "cat": {
+      "id": "AI tools",
+      "en": "AI tools"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa mengatur alarm untuk memantau penggunaan API.",
+      "en": "After reading, you can configure alerts to monitor API usage."
+    },
+    "lvl": "beg",
+    "date": {
+      "id": "Perkiraan terbit: 6 Jan 2027",
+      "en": "Est. publish: 6 Jan 2027"
+    }
+  },
+  "hero": "t13-1",
+  "imgAlt": {
+    "id": "",
+    "en": ""
+  },
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Atur Batas Biaya dan Alarm Penggunaan API",
+      "en": "Set API Spending Caps and Usage Alerts"
+    }
+  }
+}

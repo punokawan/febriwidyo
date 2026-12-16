@@ -74,13 +74,14 @@ function tabs(ctx, L) {
 // kartu serial dengan slider ringkas: sampul seri lalu satu lembar per artikel terbit
 function seriesCard(ctx, ser, L) {
   const I = ctx.index, x = I.text[L], ui = ctx.site.ui[L], c = ser.indexCover, sid = 'sa-s' + ser.letter.toLowerCase() + '-' + L;
-  const published = ser.articles.length, total = ctx.total(ser);
+  const shown = ser.articles.filter((s) => ctx.article(s).meta.slide); // artikel tanpa lembar (draft, usulan) tidak masuk slider
+  const published = ser.articles.filter((s) => ctx.article(s).meta.status === 'published').length, total = ctx.total(ser);
   const sizes = '(max-width:600px) 92vw, 380px';
   const imgSet = (dir, base) => '<img src="' + ctx.up + dir + '/' + base + '-960.webp?v=' + c.v + '" srcset="' + ctx.up + dir + '/' + base + '-640.webp?v=' + c.v + ' 640w, ' + ctx.up + dir + '/' + base + '-960.webp?v=' + c.v + ' 960w" sizes="' + sizes + '" width="960" height="540" alt="" loading="lazy" decoding="async">';
-  const aria = (i, t) => escAttr(fill(ui.slideOf, { i, n: published + 1 }) + ': ' + t);
+  const aria = (i, t) => escAttr(fill(ui.slideOf, { i, n: shown.length + 1 }) + ': ' + t);
   const slideEl = (i, label, href, media, code, badge, live, title) => '<div class="sa-slide" role="group" aria-roledescription="' + x.carousel.slideRole + '" aria-label="' + aria(i, label) + '"><a class="sa-card" href="' + href + '"><span class="sa-media">' + media + '</span><span class="sa-cap"><span class="sa-row"><span class="sa-code">' + code + '</span><span class="sa-badge ' + (live ? 'is-live' : 'is-draft') + '">' + esc(badge) + '</span></span><span class="sa-title">' + esc(title) + '</span></span></a></div>';
   const slides = [slideEl(1, ui.series + ' ' + ser.letter + ': ' + ser.title[L], ctx.seriesHref(ser, ctx.page), imgSet(c.dir, c.base), ser.letter, ser.text[L].coverBadge, true, ser.title[L])]
-    .concat(ser.articles.map((slug, i) => {
+    .concat(shown.map((slug, i) => {
       const a = ctx.article(slug), s = a.meta.slide, code = ctx.code(slug);
       const media = s.img ? imgSet(ser.slug + '/slides', s.img) : picture(ctx, a, a.meta.cardImage || a.meta.hero, '', 'card', ctx.imageDir(slug));
       return slideEl(i + 2, code + ' ' + s[L] + ', ' + ctx.badge(slug, L), ctx.pageHref(slug, ctx.page), media, code, ctx.badge(slug, L), !ctx.isDraft(slug), s[L]);

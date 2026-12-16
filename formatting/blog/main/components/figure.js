@@ -15,11 +15,14 @@ function picture(ctx, art, name, alt, kind, dir) {
     const [sw, sh] = ctx.imageSize(art.slug, base + '.webp');
     return '<img src="' + dir + base + '.webp" width="' + sw + '" height="' + sh + '" alt="' + escAttr(alt) + '"' + (kind === 'hero' ? ' fetchpriority="high"' : ' loading="lazy"' + (kind === 'inline' ? ' decoding="async"' : '')) + ' />';
   }
-  const [w, h] = ctx.imageSize(art.slug, base + (kind === 'card' ? '-800.webp' : '-1600.webp'));
-  const set = kind === 'card' ? dir + base + '-800.webp 800w' : dir + base + '-800.webp 800w, ' + dir + base + '-1600.webp 1600w';
+  // varian 800 dan 1600 (bawaan), atau 640 dan 960 (gambar kartu seri)
+  const small = ctx.hasVariants(art.slug, base) === 640 ? 640 : 800;
+  const big = small === 640 ? 960 : 1600;
+  const [w, h] = ctx.imageSize(art.slug, base + '-' + (kind === 'card' ? small === 640 ? big : small : big) + '.webp');
+  const set = kind === 'card' ? dir + base + '-' + (small === 640 ? big : small) + '.webp ' + (small === 640 ? big : small) + 'w' : dir + base + '-' + small + '.webp ' + small + 'w, ' + dir + base + '-' + big + '.webp ' + big + 'w';
   const extra = kind === 'hero' ? ' fetchpriority="high"' : ' loading="lazy"' + (kind === 'inline' ? ' decoding="async"' : '');
   return '<picture><source type="image/webp" srcset="' + set + '" sizes="' + SIZES[kind] + '" />' +
-    '<img src="' + dir + base + (kind === 'card' ? '-800.webp' : '-1600.webp') + '" width="' + w + '" height="' + h + '" alt="' + escAttr(alt) + '"' + extra + ' /></picture>';
+    '<img src="' + dir + base + '-' + (kind === 'card' ? (small === 640 ? big : small) : big) + '.webp" width="' + w + '" height="' + h + '" alt="' + escAttr(alt) + '"' + extra + ' /></picture>';
 }
 const inlineFigure = (ctx, art, name, alt) => '<figure class="inline-fig">' + picture(ctx, art, name, alt, 'inline', '../') + '</figure>';
 module.exports = { picture, inlineFigure };

@@ -1,0 +1,67 @@
+{
+  "slug": "spotify-streaming-llm-data",
+  "status": "draft",
+  "series": "L",
+  "date": null,
+  "dateText": {
+    "id": "Terbit: belum dijadwalkan",
+    "en": "Publish date: not scheduled"
+  },
+  "catLabel": {
+    "id": "Developer",
+    "en": "Developer"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 10,
+    "en": 10
+  },
+  "hero": "2026-12-11-spotify-cover-pagi-v1",
+  "assets": [
+    "dg"
+  ],
+  "seo": {
+    "ogImage": "2026-12-11-spotify-cover-pagi-v1.webp",
+    "twitterImage": "2026-12-11-spotify-cover-pagi-v1.webp",
+    "ldImage": "2026-12-11-spotify-cover-pagi-v1.webp",
+    "dateModified": null
+  },
+  "related": [
+    "run-your-first-ai-bot-safely-on-vps",
+    "docker-for-beginners-run-apps-on-vps",
+    "glossary:A"
+  ],
+  "checked": "2026-12-11",
+  "checkedLabel": {
+    "id": "Dicek",
+    "en": "Checked"
+  },
+  "card": {
+    "id": "Cara Spotify memutar audio, merilis perubahan di hampir 3.000 layanan, dan memakai LLM di platform datanya, plus 3 diagram SVG berlapis.",
+    "en": "How Spotify streams audio, ships changes across nearly 3,000 services, and uses LLMs on its data platform, with 3 layered SVG diagrams."
+  },
+  "sc": {
+    "cat": {
+      "id": "Developer",
+      "en": "Developer"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu tahu bagian mana dari platform audio yang memutuskan dan bagian mana yang mengirim, serta pola yang cocok untuk aplikasi kecil.",
+      "en": "After reading, you can tell which part of an audio platform decides and which part delivers, and which patterns suit a small app."
+    },
+    "lvl": "mid",
+    "read": true,
+    "date": {
+      "id": "Terbit: belum dijadwalkan",
+      "en": "Publish date: not scheduled"
+    }
+  },
+  "code": "L2",
+  "route": {
+    "lane": "L1",
+    "title": {
+      "id": "Bedah Spotify: Audio, LLM, dan Hampir 3.000 Layanan",
+      "en": "Inside Spotify: Audio, LLMs, and Nearly 3,000 Services"
+    }
+  }
+}

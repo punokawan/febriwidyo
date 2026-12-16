@@ -1,0 +1,47 @@
+{
+  "sc": "{\"main\":[\"a1\",\"a2\",\"a3\",\"a4\",\"CLI1\",\"EDG1\",\"SVC1\",\"DAT1\"],\"alt\":[\"sa\",\"CLI1\",\"DAT2\"]}",
+  "h": "Dari Tombol Play ke Potongan Audio",
+  "bar": "Pilih skenario",
+  "buttons": [
+    {
+      "s": "main",
+      "label": "Jalur Tekan Play (1-4)",
+      "reset": false
+    },
+    {
+      "s": "alt",
+      "label": "CDN Alternatif (A)",
+      "reset": false
+    },
+    {
+      "s": "all",
+      "label": "Reset",
+      "reset": true
+    }
+  ],
+  "note": "Ketuk kotak untuk melihat sumbernya.",
+  "comment": "",
+  "steps": [
+    {
+      "n": "1",
+      "text": "Pendengar menekan Play. Permintaan masuk ke gerbang depan jaringan, Envoy."
+    },
+    {
+      "n": "2",
+      "text": "Layanan backend memeriksa akses pemutaran dan menyiapkan alamat CDN."
+    },
+    {
+      "n": "3",
+      "text": "Aplikasi meminta sebagian file dari jaringan pengiriman audio atau CDN."
+    },
+    {
+      "n": "4",
+      "text": "Potongan audio dikirim ke perangkat. Publikasi 2018 menyebut ukuran umum 512 kB dan eksperimen TCP BBR."
+    },
+    {
+      "n": "A",
+      "text": "Jalur alternatif: penyedia CDN lain menjadi pilihan pengiriman. Daftar Akamai, AWS, dan Fastly berasal dari publikasi 2020, bukan konfirmasi kontrak vendor 2026."
+    }
+  ],
+  "cap": "Diagram digambar ulang oleh kami berdasarkan Spotify Engineering (31 Agustus 2018; 24 Februari 2020; 9 Mei 2025). Bukan diagram resmi Spotify."
+}

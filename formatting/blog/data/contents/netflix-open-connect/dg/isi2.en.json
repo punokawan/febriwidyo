@@ -1,0 +1,61 @@
+{
+  "sc": "{\"norm\":[\"a1\",\"a2\",\"a3\",\"CLI2\",\"SVC3\",\"DAT3\"],\"f1\":[\"a2\",\"a4\",\"CLI2\",\"SVC3\",\"DAT3\",\"DAT4\"],\"f2\":[\"a2\",\"a5\",\"a5b\",\"CLI2\",\"SVC3\",\"EDG2\",\"DAT5\"],\"fill\":[\"a6\",\"a6b\",\"DAT5\",\"EXT2\",\"DAT3\"]}",
+  "h": "Open Connect Zoom: Picking the Nearest Server, Off-Peak Fill, and Layered Backups",
+  "bar": "Choose scenario",
+  "buttons": [
+    {
+      "s": "norm",
+      "label": "Normal (Site 1)",
+      "reset": false
+    },
+    {
+      "s": "f1",
+      "label": "Backup 1 (Site 2)",
+      "reset": false
+    },
+    {
+      "s": "f2",
+      "label": "Backup 2 (IXP)",
+      "reset": false
+    },
+    {
+      "s": "fill",
+      "label": "New-title fill (02:00-14:00)",
+      "reset": false
+    },
+    {
+      "s": "all",
+      "label": "Reset",
+      "reset": true
+    }
+  ],
+  "note": "Tap a box to see its source.",
+  "comment": "",
+  "steps": [
+    {
+      "n": "1",
+      "text": "The ISP's router tells Netflix's servers, via BGP (the way networks exchange routes), which addresses it serves. Open Connect adds a \"distance score\" (MED): +0 for servers inside the ISP, +50 for a direct link, +100 for a public IXP. Lower is preferred."
+    },
+    {
+      "n": "2",
+      "text": "The decider ranks servers by the most specific route, shortest route, lowest distance score, then nearest location, and sends typically 3 or more choices to the viewer."
+    },
+    {
+      "n": "3",
+      "text": "Normally, the viewer watches from the ISP server at Site 1, without crossing costly long-distance internet routes."
+    },
+    {
+      "n": "4",
+      "text": "If Site 1 has a problem, the app automatically switches to the server at Site 2 in the same ISP."
+    },
+    {
+      "n": "5",
+      "text": "If both ISP sites are down, video keeps flowing from Netflix's backup servers at the IXP."
+    },
+    {
+      "n": "6",
+      "text": "Outside busy hours (default 02:00-14:00 local time), servers download new titles through a dedicated path. Limits: the large type up to 1.2 Gbps (6.5 TB), the small type up to 0.4 Gbps (2.1 TB)."
+    }
+  ],
+  "cap": "Diagram redrawn by us based on Netflix Open Connect Docs (2026) and Open Connect Partner Help Center: BGP Steering & Fill Patterns (2026). Not an official Netflix diagram."
+}

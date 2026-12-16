@@ -1,0 +1,54 @@
+{
+  "slug": "vibe-coding-first-app-prototype",
+  "status": "draft",
+  "series": "C",
+  "date": "2027-02-16",
+  "dateLabel": {
+    "id": "Perkiraan terbit",
+    "en": "Planned"
+  },
+  "catLabel": {
+    "id": "Belajar AI",
+    "en": "Learning AI"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 4,
+    "en": 5
+  },
+  "hero": "d9-1-v2",
+  "seo": {
+    "ogImage": "d9-1-v2.webp",
+    "twitterImage": "d9-1-v2.webp",
+    "ldImage": "d9-1-v2.webp",
+    "dateModified": "2027-02-16"
+  },
+  "related": [
+    "better-ai-prompts-context-task-criteria-examples",
+    "ai-can-be-wrong-check-facts-protect-your-data",
+    "workflows-loops-ai-agents-when-and-how-far"
+  ],
+  "sc": {
+    "cat": {
+      "id": "Developer",
+      "en": "Developer"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa membuat prototipe aplikasi melalui vibe coding.",
+      "en": "After reading, you can build an application prototype through vibe coding."
+    },
+    "lvl": "beg",
+    "date": {
+      "id": "Perkiraan terbit: 16 Feb 2027",
+      "en": "Est. publish: 16 Feb 2027"
+    }
+  },
+  "code": "C9",
+  "route": {
+    "lane": "L2",
+    "title": {
+      "id": "Vibe coding: membuat prototipe aplika…",
+      "en": "Vibe coding: building your first app…"
+    }
+  }
+}

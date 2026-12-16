@@ -15,7 +15,11 @@ function inline(src, hooks) {
     if (c === '\\' && i + 1 < src.length) { out += esc(src[i + 1]); i += 2; continue; }
     if (c === '^' && src[i + 1] === '[') {
       const e = src.indexOf(']', i + 2);
-      if (e > 0) { const r = src.slice(i + 2, e); out += '<sup class="cite"><a href="' + link('#' + r) + '">' + esc(r) + '</a></sup>'; i = e + 1; continue; }
+      if (e > 0) { const r = src.slice(i + 2, e); const bar = r.indexOf('|'); const txt = bar < 0 ? r : r.slice(0, bar); const ref = bar < 0 ? r : r.slice(bar + 1); out += '<sup class="cite"><a href="' + link('#' + ref) + '">' + esc(txt) + '</a></sup>'; i = e + 1; continue; }
+    }
+    if (c === '~' && src[i + 1] === '[') {
+      const e = src.indexOf(']', i + 2);
+      if (e > 0) { const t = src.slice(i + 2, e); out += '<a class="src-ref" href="' + link('#src-' + t) + '">[' + esc(t) + ']</a>'; i = e + 1; continue; }
     }
     if (c === '`') {
       const e = src.indexOf('`', i + 1);
@@ -103,7 +107,7 @@ function parseBlocks(lines) {
       take({ type: 'code', mod: m[1], text: lines.slice(i + 1, j).join('\n') });
       i = j + 1; continue;
     }
-    if ((m = /^(#{2,3}) (.*?)(?: \{#([\w-]+)( notoc)?\})?$/.exec(line))) {
+    if ((m = /^(#{2,4}) (.*?)(?: \{#([\w-]+)( notoc)?\})?$/.exec(line))) {
       take({ type: 'h' + m[1].length, text: m[2], id: m[3] || '', notoc: !!m[4] });
       i++; continue;
     }
@@ -138,7 +142,7 @@ function parseBlocks(lines) {
       continue;
     }
     const buf = [];
-    while (i < lines.length && lines[i].trim() && !/^(:::|```|#{2,3} |!\[|\||- |\d+\. |\? |\{\.)/.test(lines[i])) { buf.push(lines[i]); i++; }
+    while (i < lines.length && lines[i].trim() && !/^(:::|```|#{2,4} |!\[|\||- |\d+\. |\? |\{\.)/.test(lines[i])) { buf.push(lines[i]); i++; }
     if (!buf.length) throw new Error('baris tidak dikenali: ' + line);
     take({ type: 'p', text: buf.join(' ') });
   }

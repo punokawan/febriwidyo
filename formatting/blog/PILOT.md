@@ -201,3 +201,45 @@ Baris per berkas tools/: build 126, check 66, compare 114, htmltree 83.
 - Gambar SD7 dan SD8 (sd7-1.webp dll.) hanya satu ukuran (1664 px), tanpa varian 800/1600; tidak ada alat resize di server ini.
 - Tampilan tidak dibandingkan piksel dengan live. Browser Chrome di server tidak bisa membuka localhost (proxy SOCKS), jadi tidak ada tangkapan layar. CSS dibawa dari blog-v3.css (salinan di preview/blog/, 17 salinan md5 sama) ditambah blok gaya inline live, dengan --green diganti --accent (empat variabel). Disarankan Baginda atau IT Wisanggeni melihat 2 atau 3 halaman di browser sebelum lanjut.
 - CSS live yang diambil dari preview/blog/blog-v3.css: salinan CSS di root blog/ live tidak ada di paket dasar, jadi dianggap sama dengan salinan pratinjau.
+
+## Fase 2 (16 Des 2026): draf dan usulan di pratinjau
+
+Dasar: master f4a39ff. Build tanpa `--preview` tetap 281 berkas, md5 gabungan `26c0d7bbffa0118cba701d693350173f` (sama dengan fase 1). `node tools/build.js --preview` menghasilkan 192 halaman (check.js lolos: tautan, gambar, noindex, tanpa tanda pisah panjang atau pendek). Dua build pratinjau berturut-turut sama persis.
+
+### Keputusan
+
+1. **Status.** `meta.status` kini `published`, `draft`, atau `proposal`. Pratinjau lama membedakan keduanya: setiap halaman artikel yang ada berlabel "Draf", sedangkan "Usulan" hanya untuk kartu seri dan simpul rute yang belum punya halaman (35 usulan: E 9, F 11, G 4, H 1, K 10). Maka usulan adalah folder `data/contents/usulan-<kode>/meta.json` tanpa isi (judul id/en, kartu `sc`, simpul `route`, satu gambar webp), tidak punya halaman, dan hanya muncul di kartu seri, rute, dan pager "segera". Tanpa `--preview`, draf dan usulan tidak dibangun sama sekali dan tidak ikut hitungan, kartu, rute, slide, atau JSON-LD.
+2. **27 artikel draf** dipindah ke `data/contents/<slug>/` (`id.md`, `en.md`, `meta.json`, webp). Slug yang tadinya di `soon` seri F dan M kini masuk `articles` (live lebih dulu, lalu draf dan usulan sesuai urutan kartu pratinjau lama). Seri C, D, E, G, H, I, J, K, L punya `data/series/<huruf>/series.json` baru. Seri F dan M memakai `pv` (teks, sampul, head khusus pratinjau) yang digabung hanya saat `--preview`.
+3. **Artikel tanpa seri** (`agentic-ai-map...`, `compare-5...`): `meta.standalone`, kicker dan kartu samping dari `meta.kicker` dan `meta.sideCard`.
+4. **Folder keluaran (usulan).** Tetap `preview/formatting/blog/` diisi hasil `--preview`, karena seluruh isinya noindex dan tidak boleh bercampur dengan `blog/` live. Halaman live fase 1 tidak disentuh. Saat format lama dihapus (`preview/blog/` dan `template/`), isi `preview/formatting/blog/` dipindah menjadi `preview/blog/` dalam satu langkah, dan `out/` hasil build tanpa `--preview` menggantikan `blog/`.
+5. **Komponen baru:** `:::dg id="..."` (diagram interaktif: data per bahasa di `contents/<slug>/dg/<id>.<bahasa>.json` dan `.svg`; gaya dan skrip hanya ditulis ke `assets/dg.css` dan `assets/dg.js` bila artikel memuat `meta.assets: ["dg"]`), `:::fold title="..."` (lipatan di dalam isi), sitasi `~[S1]` (tautan sumber) dan `^[teks|ref]`, judul `####`, `{.src-list}`, `heroNote` (teks di bawah sampul), `nextKicker`, `related` bentuk objek `{slug, desc}` hanya pada draf, `sc` (kartu seri) dengan `read`. Semuanya opsional, jadi halaman live tidak berubah.
+6. **review-konten dan series-roadmap** dibangun dari data (`data/preview/review-konten.json`, `data/preview/series-roadmap.json`) lewat `main/layouts/review.js` dan `roadmap.js`. Judul id/en, label serial, tanggal, tautan, dan status diturunkan dari data artikel dan seri; yang masih tertulis di JSON hanya baris yang tidak punya artikel (baris tabel B usulan, kartu roadmap usulan) dan nilai yang memang berbeda dari data (di bawah). Header, hero, legenda, dan keterangan kelompok roadmap masih teks di JSON (bukan HTML penuh halaman). Kedua halaman tanpa banner dan footer (alat internal), tetap noindex.
+
+### Hasil compare terhadap pratinjau lama (teks terlihat per bahasa, urutan heading dan gambar)
+
+- **Artikel draf (27):** 17 sama persis di teks id dan en. 10 selisih hanya di kartu "Baca lagi": label kategori kartu dan lencana "Draf · Pratinjau" (lihat selisih 1 dan 2).
+- **Halaman seri pratinjau (13):** 9 sama persis. Selisih: seri F, M, C (selisih 3 sampai 5), dan seri B (selisih 6).
+- **review-konten dan series-roadmap:** sama persis di teks.
+
+### Selisih yang diputuskan Baginda atau dicatat
+
+| No | Halaman | Lama | Baru |
+|---|---|---|---|
+| 1 | Kartu "Baca lagi" di draf yang menaut ke draf lain | Label kategori ditulis tangan per halaman (mis. "AI tools", "Infrastruktur") | Label hero artikel tujuan (`catLabel`), satu set |
+| 2 | Kartu "Baca lagi" yang menaut ke artikel live atau draf | Lencana "Draf · Pratinjau" ada atau tidak sesuka halaman | Lencana ada hanya bila tujuan berstatus draf |
+| 3 | Seri F dan M (pratinjau) | F12, F10, M0 berlabel Draf | Terbit (sudah live); hitungan "x terbit" ikut live; catatan "Nama model, harga..." dari seri live ikut tampil |
+| 4 | Seri C: judul kartu artikel | Judul lama ("Cara menulis prompt AI yang lebih baik...") | Judul H1 artikel (satu sumber) |
+| 5 | Seri C: kartu | "Pemula · 6 menit baca" | Hanya yang punya `sc.read` yang menampilkan waktu baca |
+| 6 | Seri B pratinjau | Teks judul kartu "...dan Agent" tidak ada | Mengikuti judul artikel live |
+| 7 | Semua pratinjau | og:image dan twitter:image ke `preview/blog/proposal-img/...`, x-default ke en/ | `blog/<slug>/<hero>.webp`, x-default ke root; og:image:alt; JSON-LD tanpa isPartOf lama tapi dengan datePublished dan alternativeHeadline |
+| 8 | Semua pratinjau | Banner ganda di sebagian halaman | Satu banner |
+| 9 | Seri G | Halaman "Serial G: biaya dan pilihan model" (4 usulan) dan G1 `agentic-ai-map...` sebagai artikel mandiri | Keduanya dipertahankan: seri G bersama 4 usulan, G1 mandiri (kemungkinan konflik penomoran, keputusan Baginda) |
+| 10 | Seri C | Memakai sampul Serial D | Sama (dibawa apa adanya) |
+
+Nilai tersimpan di data review-konten yang berbeda dari data artikel (temuan untuk Kresna): `compare-5` label serial "Tanpa serial"; `skills-plugins...` judul EN lama; `ai-recap-2026` label "Serial M · Edisi Tahunan 2026" (turunan: 1/1); 11 baris tabel C bertanggal "14 Des 2026" padahal tanggal artikel berbeda (override dipertahankan sesuai keputusan Kresna). 37 baris tabel B dan 66 nilai kartu roadmap tidak punya artikel, jadi tetap tertulis.
+
+### Belum diverifikasi
+
+- Tampilan tidak dibandingkan piksel dan tidak dibuka di browser (server tidak bisa membuka localhost). Gaya pratinjau (`badge-draft`, `sd-cover`, `card-prop`, `is-prop`, banner) ada di `main/styles/preview.css`, diambil dari gaya sebaris halaman pratinjau lama dan hanya ditulis ke `assets/preview.css` dengan `--preview`; tidak dicek di browser, jadi bagian yang lolos saringan selektor bisa kurang.
+- review-konten dan series-roadmap memakai `assets/site.css` plus gaya inline lama; tidak dibandingkan dengan `blog-v3.css`.
+- Halaman di luar lingkup: `index`, glosarium, start-here, feed, `llms.txt`, `series-covers`, `proposal-img` (gambar usulan kini di `usulan-*`), dan tab Posts/Serial pratinjau (indeks pratinjau lama menampilkan draf; yang baru hanya yang live).

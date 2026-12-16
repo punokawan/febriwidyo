@@ -1,0 +1,47 @@
+{
+  "sc": "{\"main\":[\"a1\",\"a2\",\"a3\",\"a4\",\"CLI1\",\"SVC1\",\"SVC2\",\"SVC3\",\"CLI2\"],\"batch\":[\"sb\",\"DAT1\",\"SVC4\",\"EXT2\",\"EXT1\"]}",
+  "h": "Rekomendasi Online dan Pekerjaan Batch",
+  "bar": "Pilih skenario",
+  "buttons": [
+    {
+      "s": "main",
+      "label": "Rekomendasi Online (1-4)",
+      "reset": false
+    },
+    {
+      "s": "batch",
+      "label": "Batch Wrapped (B)",
+      "reset": false
+    },
+    {
+      "s": "all",
+      "label": "Reset",
+      "reset": true
+    }
+  ],
+  "note": "Ketuk kotak untuk melihat sumbernya.",
+  "comment": "",
+  "steps": [
+    {
+      "n": "1",
+      "text": "Profil pendengar diterjemahkan menjadi masukan yang dapat dibaca model, misalnya soft tokens."
+    },
+    {
+      "n": "2",
+      "text": "Semantic IDs mewakili hubungan makna item katalog."
+    },
+    {
+      "n": "3",
+      "text": "Model mengusulkan kandidat. GLIDE dilaporkan sebagai tambahan generator kandidat podcast, bukan seluruh sistem rekomendasi."
+    },
+    {
+      "n": "4",
+      "text": "Kandidat diteruskan ke penyusunan hasil yang ditampilkan di Beranda."
+    },
+    {
+      "n": "B",
+      "text": "Batch terpisah: snapshot riwayat dengar pengguna dikirim melalui Pub/Sub, kemudian model hasil distilasi dan penyempurnaan DPO menghasilkan laporan Wrapped Archive 2025. RAP adalah indeks untuk pembacaan riwayat terarah."
+    }
+  ],
+  "cap": "Diagram digambar ulang oleh kami berdasarkan Spotify Research (25 November 2025; 3 Agustus 2026) dan Spotify Engineering (12 Maret; 27 Juli; 16 Oktober 2026). Bukan diagram resmi Spotify."
+}

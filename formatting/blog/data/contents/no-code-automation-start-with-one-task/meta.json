@@ -1,0 +1,77 @@
+{
+  "slug": "no-code-automation-start-with-one-task",
+  "status": "draft",
+  "series": "C",
+  "date": "2026-12-14",
+  "dateLabel": {
+    "id": "Draf",
+    "en": "Draft"
+  },
+  "catLabel": {
+    "id": "Belajar AI dari Nol",
+    "en": "Learning AI from Zero"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 6,
+    "en": 6
+  },
+  "hero": "d6-1-v2",
+  "seo": {
+    "ogImage": "d6-1-v2.webp",
+    "twitterImage": "d6-1-v2.webp",
+    "ldImage": "d6-1-v2.webp",
+    "dateModified": "2026-12-14"
+  },
+  "related": [
+    {
+      "slug": "choosing-an-ai-model-differences-and-benchmarks",
+      "desc": {
+        "id": "Pelajari cara kerja benchmark AI, cara membacanya, situs pembanding model (OpenRouter, Arena, Artificial Analysis), dan cara menguji dengan tugasmu sendiri.",
+        "en": "Learn how AI benchmarks work, how to read them, which sites compare models (OpenRouter, Arena, Artificial Analysis), and how to test with your own tasks."
+      }
+    },
+    {
+      "slug": "skills-plugins-mcp-projects-what-differs",
+      "desc": {
+        "id": "Project menyimpan konteks, skill mengemas cara kerja, MCP menyambung ke alat dan data, plugin membungkus semuanya. Kenali beda empat istilah AI ini dan pilih satu.",
+        "en": "Projects hold context, skills package a method, MCP connects tools and data, plugins bundle them. Learn how these four AI terms differ and pick just one to start."
+      }
+    },
+    {
+      "slug": "deterministic-workflows-vs-ai-agents",
+      "desc": {
+        "id": "Pilih workflow tetap atau agen sesuai tugas. Pasang batas langkah, biaya, dan alat, lalu periksa tindakan yang sudah terjadi sebelum mengulang.",
+        "en": "Choose a fixed workflow or an agent for the task. Set step, cost, and tool limits, then inspect completed actions before retrying."
+      }
+    }
+  ],
+  "card": {
+    "id": "Pahami trigger, action, dan run, lalu bangun otomatisasi tanpa coding pertamamu di Zapier, n8n, atau Make: satu tugas kecil, diuji sebelum diaktifkan.",
+    "en": "Learn triggers, actions, and runs, then build your first no-code automation in Zapier, n8n, or Make: one small task, tested before you turn it on."
+  },
+  "sc": {
+    "cat": {
+      "id": "Produktivitas",
+      "en": "Productivity"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa mengotomatiskan satu tugas tanpa coding.",
+      "en": "After reading, you can automate one task without coding."
+    },
+    "lvl": "beg",
+    "read": true,
+    "date": {
+      "id": "Perkiraan terbit: 26 Jan 2027",
+      "en": "Est. publish: 26 Jan 2027"
+    }
+  },
+  "code": "C6",
+  "route": {
+    "lane": "L2",
+    "title": {
+      "id": "Otomatisasi Tanpa Coding: Mulai dari…",
+      "en": "Automation Without Coding: Start with…"
+    }
+  }
+}

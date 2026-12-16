@@ -43,10 +43,10 @@ for (const f of pages) {
     if (kind === 'img' || kind === 'srcset') imgs++; else links++;
     if (!fs.existsSync(file)) err(rel + ': ' + kind + ' tidak ada: ' + u);
   }
-  // anchor internal: href="#id" harus punya tujuan di halaman yang sama
+  // anchor internal: href="#id" harus punya tujuan di halaman yang sama (tombol bahasa data-l pada halaman alat dilewati: diurus skrip halaman)
   const ids = new Set();
   H.walk(t, (n) => { if (H.isEl(n) && n.a.id) ids.add(n.a.id); });
-  H.walk(t, (n) => { if (H.isEl(n) && n.t === 'a' && /^#[\w-]+$/.test(n.a.href || '') && !ids.has(n.a.href.slice(1))) err(rel + ': anchor tanpa tujuan ' + n.a.href); });
+  H.walk(t, (n) => { if (H.isEl(n) && n.t === 'a' && n.a['data-l'] === undefined && /^#[\w-]+$/.test(n.a.href || '') && !ids.has(n.a.href.slice(1))) err(rel + ': anchor tanpa tujuan ' + n.a.href); });
 }
 
 // 2. tanda pisah panjang atau pendek di sumber baru dan hasil

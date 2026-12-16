@@ -1,0 +1,37 @@
+{
+  "slug": "usulan-e6",
+  "status": "proposal",
+  "series": "E",
+  "code": "E6",
+  "title": {
+    "id": "Sorting: Dari Bubble Sort ke sorted() Python",
+    "en": "Sorting: From Bubble Sort to Python sorted()"
+  },
+  "sc": {
+    "cat": {
+      "id": "Developer",
+      "en": "Developer"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa mengurutkan data menggunakan sorted() Python.",
+      "en": "After reading, you can sort data using Python's sorted()."
+    },
+    "lvl": "mid",
+    "date": {
+      "id": "Perkiraan terbit: 25 Mar 2027",
+      "en": "Est. publish: 25 Mar 2027"
+    }
+  },
+  "hero": "e6-1",
+  "imgAlt": {
+    "id": "",
+    "en": ""
+  },
+  "route": {
+    "lane": "L1",
+    "title": {
+      "id": "Sorting: Dari Bubble Sort ke sorted()…",
+      "en": "Sorting: From Bubble Sort to Python…"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "sc": "{\"main\":[\"a1\",\"a2\",\"a3\",\"a4\",\"a5\",\"a6\",\"CLI1\",\"EDG1\",\"SVC1\",\"SVC2\",\"DAT1\"],\"fail\":[\"sa\",\"sb\",\"sb2\",\"CLI1\",\"DAT2\",\"DAT1\",\"EXT1\",\"SVC2\"]}",
+  "h": "Peta Besar: Perjalanan Satu Klik \"Play\" dari Pusat Kendali (AWS) ke Server Video (Open Connect)",
+  "bar": "Pilih skenario",
+  "buttons": [
+    {
+      "s": "main",
+      "label": "Jalur Klik Play (1-6)",
+      "reset": false
+    },
+    {
+      "s": "fail",
+      "label": "Jalur Cadangan & Pemantauan",
+      "reset": false
+    },
+    {
+      "s": "all",
+      "label": "Reset",
+      "reset": true
+    }
+  ],
+  "note": "Ketuk kotak untuk melihat sumbernya.",
+  "comment": "",
+  "steps": [
+    {
+      "n": "1",
+      "text": "Penonton menekan Play. Permintaan kecil langsung dikirim ke \"gerbang depan\" Netflix bernama Zuul, yang berjalan di cloud AWS."
+    },
+    {
+      "n": "2",
+      "text": "Zuul memeriksa permintaan itu (siapa yang meminta, ke mana tujuannya), lalu meneruskannya ke layanan pengatur tanpa membuat antrean menunggu."
+    },
+    {
+      "n": "3",
+      "text": "Layanan pengatur memastikan akun penonton sah, lalu meminta \"pusat kendali\" Open Connect memilih server video terbaik untuk lokasi penonton."
+    },
+    {
+      "n": "4",
+      "text": "Pusat kendali mengirim balik daftar umumnya 3 atau lebih server video yang sehat dan menyimpan film yang diminta, diurutkan dari yang terbaik."
+    },
+    {
+      "n": "5",
+      "text": "Aplikasi langsung memutar video dari server terdekat, yaitu server Netflix yang dipasang di dalam jaringan penyedia internet (ISP) penonton."
+    },
+    {
+      "n": "6",
+      "text": "Video mengalir cepat karena jaraknya dekat. Jika server di ISP mati, aplikasi pindah ke server cadangan di lokasi lain atau di IXP (titik tukar jaringan) lewat jalur A."
+    },
+    {
+      "n": "A",
+      "text": "Jalur A (oranye): pindah ke server cadangan Netflix di IXP. Jalur B: server melaporkan kondisinya ke ruang pantau Netflix, yang lalu mengatur ulang rute."
+    }
+  ],
+  "cap": "Diagram digambar ulang oleh kami berdasarkan Netflix Open Connect Docs (2026), Open Connect Partner Help Center (2026), dan GitHub Netflix/zuul (dicek 11 Des 2026). Bukan diagram resmi Netflix."
+}

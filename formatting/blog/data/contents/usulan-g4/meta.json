@@ -1,0 +1,37 @@
+{
+  "slug": "usulan-g4",
+  "status": "proposal",
+  "series": "G",
+  "code": "G4",
+  "title": {
+    "id": "Pilih dan Amankan Gateway AI",
+    "en": "Choose and Secure an AI Gateway"
+  },
+  "sc": {
+    "cat": {
+      "id": "AI tools",
+      "en": "AI tools"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa memilih gateway AI dan mengatur keamanannya.",
+      "en": "After reading, you can choose an AI gateway and configure its security."
+    },
+    "lvl": "adv",
+    "date": {
+      "id": "Perkiraan terbit: Belum dijadwalkan",
+      "en": "Est. publish: Not scheduled yet"
+    }
+  },
+  "hero": "biaya4-1",
+  "imgAlt": {
+    "id": "",
+    "en": ""
+  },
+  "route": {
+    "lane": "L1",
+    "title": {
+      "id": "Pilih dan Amankan Gateway AI",
+      "en": "Choose and Secure an AI Gateway"
+    }
+  }
+}

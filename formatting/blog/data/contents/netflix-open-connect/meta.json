@@ -1,0 +1,63 @@
+{
+  "slug": "netflix-open-connect",
+  "status": "draft",
+  "series": "L",
+  "date": "2026-12-11",
+  "catLabel": {
+    "id": "Developer",
+    "en": "Developer"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 10,
+    "en": 10
+  },
+  "hero": "2026-12-11-netflix-cover-pagi-v4",
+  "assets": [
+    "dg"
+  ],
+  "seo": {
+    "ogImage": "2026-12-11-netflix-cover-pagi-v4.webp",
+    "twitterImage": "2026-12-11-netflix-cover-pagi-v4.webp",
+    "ldImage": "2026-12-11-netflix-cover-pagi-v4.webp",
+    "dateModified": "2026-12-11"
+  },
+  "related": [
+    "run-your-first-ai-bot-safely-on-vps",
+    "docker-for-beginners-run-apps-on-vps",
+    "glossary:A"
+  ],
+  "checked": "2026-12-11",
+  "checkedLabel": {
+    "id": "Dicek",
+    "en": "Checked"
+  },
+  "card": {
+    "id": "Cara Netflix mengirim video lewat Open Connect CDN, gateway Zuul, adaptive concurrency limits, dan Chaos Monkey, plus 3 diagram SVG berlapis.",
+    "en": "How Netflix delivers video through Open Connect CDN, the Zuul gateway, adaptive concurrency limits, and Chaos Monkey, with 3 layered SVG diagrams."
+  },
+  "sc": {
+    "cat": {
+      "id": "Developer",
+      "en": "Developer"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu tahu bagian mana yang memutuskan dan bagian mana yang mengirim, serta pola yang cocok untuk aplikasi kecil.",
+      "en": "After reading, you can tell which part of a streaming stack decides and which part delivers, and which patterns suit a small app."
+    },
+    "lvl": "mid",
+    "read": true,
+    "date": {
+      "id": "Terbit: belum dijadwalkan",
+      "en": "Publish date: not scheduled"
+    }
+  },
+  "code": "L1",
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Bedah Netflix: Open Connect CDN, Zuul, dan Chaos Monkey",
+      "en": "Inside Netflix: Open Connect CDN, Zuul, and Chaos Monkey"
+    }
+  }
+}

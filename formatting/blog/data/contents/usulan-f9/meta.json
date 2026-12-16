@@ -1,0 +1,37 @@
+{
+  "slug": "usulan-f9",
+  "status": "proposal",
+  "series": "F",
+  "code": "F9",
+  "title": {
+    "id": "Prompt Caching: Kapan Menghemat dan Kapan Tidak",
+    "en": "Prompt Caching: When It Saves Money and When It Does Not"
+  },
+  "sc": {
+    "cat": {
+      "id": "Developer",
+      "en": "Developer"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa menilai kapan prompt caching menghemat biaya.",
+      "en": "After reading, you can assess when prompt caching saves money."
+    },
+    "lvl": "mid",
+    "date": {
+      "id": "Perkiraan terbit: 27 Jan 2027",
+      "en": "Est. publish: 27 Jan 2027"
+    }
+  },
+  "hero": "t9-1",
+  "imgAlt": {
+    "id": "",
+    "en": ""
+  },
+  "route": {
+    "lane": "L1",
+    "title": {
+      "id": "Prompt Caching: Kapan Menghemat dan…",
+      "en": "Prompt Caching: When It Saves Money and…"
+    }
+  }
+}

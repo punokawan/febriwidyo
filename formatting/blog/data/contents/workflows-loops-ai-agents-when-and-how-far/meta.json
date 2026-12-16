@@ -1,0 +1,54 @@
+{
+  "slug": "workflows-loops-ai-agents-when-and-how-far",
+  "status": "draft",
+  "series": "C",
+  "date": "2027-02-09",
+  "dateLabel": {
+    "id": "Perkiraan terbit",
+    "en": "Planned"
+  },
+  "catLabel": {
+    "id": "Belajar AI",
+    "en": "Learning AI"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 4,
+    "en": 5
+  },
+  "hero": "d8-1-v2",
+  "seo": {
+    "ogImage": "d8-1-v2.webp",
+    "twitterImage": "d8-1-v2.webp",
+    "ldImage": "d8-1-v2.webp",
+    "dateModified": "2027-02-09"
+  },
+  "related": [
+    "no-code-automation-start-with-one-task",
+    "skills-plugins-mcp-projects-what-differs",
+    "vibe-coding-first-app-prototype"
+  ],
+  "sc": {
+    "cat": {
+      "id": "Developer",
+      "en": "Developer"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa memilih kapan memakai workflow, loop, atau agent AI.",
+      "en": "After reading, you can choose when to use workflows, loops, or AI agents."
+    },
+    "lvl": "beg",
+    "date": {
+      "id": "Perkiraan terbit: 9 Feb 2027",
+      "en": "Est. publish: 9 Feb 2027"
+    }
+  },
+  "code": "C8",
+  "route": {
+    "lane": "L2",
+    "title": {
+      "id": "Workflow, loop, dan agent AI: kapan d…",
+      "en": "Workflows, loops, and AI agents: when…"
+    }
+  }
+}

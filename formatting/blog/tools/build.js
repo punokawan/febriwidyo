@@ -33,34 +33,54 @@ function load() {
   const series = fs.readdirSync(path.join(DATA, 'series')).sort().map((l) => {
     const s = readJson(path.join(DATA, 'series', l, 'series.json'));
     s.dir = path.join(DATA, 'series', l);
+    // pv: teks dan sampul khusus pratinjau (hanya dipakai dengan --preview), mis. seri yang sebagian sudah terbit
+    if (PREVIEW && s.pv) { for (const l of LANGS) s.text[l] = Object.assign({}, s.text[l], s.pv.text[l]); s.pageCover = s.pv.pageCover; if (s.pv.head) s.head = s.pv.head; }
+    delete s.pv;
     return s;
   });
   const articles = {};
   const drafts = new Set();
-  for (const ser of series) {
-    const kept = [];
-    for (const slug of ser.articles) {
-      const dir = path.join(DATA, 'contents', slug);
-      const meta = readJson(path.join(dir, 'meta.json'));
-      // satu-satunya tempat status disaring: draft tidak masuk ser.articles, jadi tidak ada di kartu, rute, slide, pager, penomoran, dan JSON-LD
-      if (meta.status !== 'published' && meta.status !== 'draft') throw new Error(slug + ': status harus draft atau published');
-      if (meta.status === 'draft' && !PREVIEW) { drafts.add(slug); continue; }
-      kept.push(slug);
-      const art = { slug, dir, meta, text: {}, ast: {}, head: {}, faqLd: {} };
-      for (const l of LANGS) {
-        const parsed = md.parse(fs.readFileSync(path.join(dir, l + '.md'), 'utf8'));
-        art.text[l] = parsed.front;
-        art.ast[l] = parsed;
-        const f = parsed.front;
-        art.head[l] = { title: f.headTitle || f.title, desc: f.headDesc || f.lead, ogAlt: f.ogAlt || f.heroAlt };
-        const faqBox = parsed.blocks.find((b) => b.type === 'box' && b.name === 'faq');
-        const nested = faqBox || findFaq(parsed.blocks);
-        art.faqLd[l] = { '@type': 'FAQPage', inLanguage: l, mainEntity: faqEntities(nested.blocks[0].items) };
-      }
+  const addArticle = (slug, ser) => {
+    const dir = path.join(DATA, 'contents', slug);
+    const meta = readJson(path.join(dir, 'meta.json'));
+    // satu-satunya tempat status disaring: draft dan usulan tidak masuk ser.articles, jadi tidak ada di kartu, rute, slide, pager, penomoran, dan JSON-LD
+    if (!['published', 'draft', 'proposal'].includes(meta.status)) throw new Error(slug + ': status harus published, draft, atau proposal');
+    if (meta.status !== 'published' && !PREVIEW) { drafts.add(slug); return false; }
+    const art = { slug, dir, meta, text: {}, ast: {}, head: {}, faqLd: {}, proposal: meta.status === 'proposal' };
+    if (art.proposal) {
+      // usulan: hanya kartu dan rute, tanpa halaman
+      for (const l of LANGS) art.text[l] = { title: meta.title[l] };
       articles[slug] = art;
+      return true;
     }
-    ser.articles = kept;
+    for (const l of LANGS) {
+      const parsed = md.parse(fs.readFileSync(path.join(dir, l + '.md'), 'utf8'));
+      art.text[l] = parsed.front;
+      art.ast[l] = parsed;
+      const f = parsed.front;
+      art.head[l] = { title: f.headTitle || f.title, desc: f.headDesc || f.lead, ogAlt: f.ogAlt || f.heroAlt };
+      const faqBox = parsed.blocks.find((b) => b.type === 'box' && b.name === 'faq');
+      const nested = faqBox || findFaq(parsed.blocks);
+      art.faqLd[l] = { '@type': 'FAQPage', inLanguage: l, mainEntity: faqEntities(nested.blocks[0].items) };
+    }
+    articles[slug] = art;
+    return true;
+  };
+  for (const ser of series) {
+    ser.articles = ser.articles.filter((slug) => addArticle(slug, ser));
+    // usulan atau draft yang sudah jadi artikel tidak lagi dobel sebagai "segera"
+    if (PREVIEW && ser.soon) ser.soon = ser.soon.filter((x) => !ser.articles.some((s) => articles[s].meta.code === x.code));
   }
+  // artikel tanpa seri
+  for (const slug of fs.readdirSync(path.join(DATA, 'contents')).sort()) {
+    if (articles[slug] || drafts.has(slug)) continue;
+    const meta = readJson(path.join(DATA, 'contents', slug, 'meta.json'));
+    if (meta.standalone) addArticle(slug, null);
+  }
+  // seri tanpa satu pun artikel yang dibangun tidak ikut (mis. seri baru yang masih draft di build tanpa --preview)
+  const keep = series.filter((s) => s.articles.length);
+  series.length = 0;
+  keep.forEach((s) => series.push(s));
   const index = readJson(path.join(DATA, 'index.json'));
   index.order = index.order.filter((s) => articles[s]);
   return { site, series, articles, drafts, index, glossary: readJson(path.join(DATA, 'glosarium.json')), start: readJson(path.join(DATA, 'start-here.json')) };
@@ -78,18 +98,20 @@ function makeCtx({ site, series, articles, drafts, index, glossary, start }) {
     site, series, articles, index, glossary, start, page: 'id', up: '../../',
     article: (slug) => { if (!articles[slug]) throw new Error('artikel di luar pilot atau draft: ' + slug); return articles[slug]; },
     // daftar rekomendasi boleh memuat draft: dilewati. Tautan langsung di isi artikel ke draft tidak boleh (tautan mati): galat
-    visible: (slug) => !drafts.has(slug),
-    isDraft: (slug) => articles[slug].meta.status === 'draft',
-    badge: (slug, L) => site.ui[L][articles[slug].meta.status === 'draft' ? 'draft' : 'published'],
+    visible: (slug) => !drafts.has(slug) && !(articles[slug] && articles[slug].proposal),
+    isDraft: (slug) => articles[slug].meta.status !== 'published',
+    preview: PREVIEW,
+    badge: (slug, L) => site.ui[L][articles[slug].meta.status === 'published' ? 'published' : articles[slug].meta.status],
     seriesOf: (slug) => series.find((s) => s.articles.includes(slug)),
     seriesByLetter: (l) => series.find((s) => s.letter === l),
-    code: (slug) => { const s = ctx.seriesOf(slug); return articles[slug].meta.code || s.codePrefix + (s.articles.indexOf(slug) + 1); },
+    code: (slug) => { const s = ctx.seriesOf(slug); return articles[slug].meta.code || (s ? s.codePrefix + (s.articles.indexOf(slug) + 1) : ''); },
     total: (ser) => ser.total || ser.articles.length,
     // artikel di pilot: tautan ke halaman pilot; di luar pilot: halaman live
     pageHref: (slug, lang) => (drafts.has(slug) ? ctx.article(slug) : articles[slug] || series.some((s) => s.slug === slug) ? ctx.up + slug + '/' + lang + '/' : site.blogUrl + slug + '/' + lang + '/'),
     seriesHref: (ser, lang) => ctx.up + ser.slug + '/' + lang + '/',
     imageDir: (slug) => ctx.up + slug + '/',
-    hasVariants: (slug, base) => fs.existsSync(path.join(articles[slug].dir, base + '-800.webp')),
+    // 800 (bawaan) atau 640 (kartu seri); false bila gambar tunggal
+    hasVariants: (slug, base) => (fs.existsSync(path.join(articles[slug].dir, base + '-800.webp')) ? 800 : fs.existsSync(path.join(articles[slug].dir, base + '-640.webp')) ? 640 : false),
     imageSize: (slug, file) => webpSize(path.join(articles[slug].dir, file)),
   };
   ctx.mdHooks = {
@@ -114,8 +136,10 @@ function build() {
   for (const slug of Object.keys(d.articles).sort()) {
     if (only && slug !== only) continue;
     const art = d.articles[slug];
-    for (const l of LANGS) write(path.join(OUT, slug, l, 'index.html'), blogContent(ctx, art, l));
+    if (!art.proposal) for (const l of LANGS) write(path.join(OUT, slug, l, 'index.html'), blogContent(ctx, art, l));
+    fs.mkdirSync(path.join(OUT, slug), { recursive: true });
     for (const f of fs.readdirSync(art.dir).sort()) if (f.endsWith('.webp')) fs.copyFileSync(path.join(art.dir, f), path.join(OUT, slug, f));
+    if (art.proposal) continue;
     // edisi akar: hanya pengalihan ke id/
     const h = art.head.en;
     write(path.join(OUT, slug, 'index.html'), redirect(ctx, { title: h.title, desc: h.desc, rootUrl: S.blogUrl + slug + '/', idUrl: S.blogUrl + slug + '/id/', ogType: 'article', image: S.blogUrl + slug + '/' + art.meta.seo.ogImage, imageAlt: h.ogAlt, twImage: S.blogUrl + slug + '/' + art.meta.seo.twitterImage }));
@@ -132,6 +156,11 @@ function build() {
       const to = shared ? path.join(OUT, ser.indexCover.dir) : path.join(OUT, ser.slug, 'slides');
       fs.mkdirSync(to, { recursive: true });
       fs.copyFileSync(path.join(img, f), path.join(to, f));
+    }
+    if (ser.pageCover) {
+      const to = path.join(OUT, ser.pageCover.dir);
+      fs.mkdirSync(to, { recursive: true });
+      for (const f of fs.readdirSync(path.join(ser.dir, 'img')).sort()) if (f.startsWith(ser.pageCover.base + '-')) fs.copyFileSync(path.join(ser.dir, 'img', f), path.join(to, f));
     }
     // glosarium Serial A pindah ke glosarium bersama: halaman pengalih
     if (ser.glossary) {
@@ -157,6 +186,17 @@ function build() {
   write(path.join(OUT, 'assets', 'site.js'), js);
   fs.copyFileSync(path.join(MAIN, 'styles', 'site.css'), path.join(OUT, 'assets', 'site.css'));
   fs.copyFileSync(path.join(MAIN, 'styles', 'favicon-green.svg'), path.join(OUT, 'assets', 'favicon-green.svg'));
+  // halaman alat pratinjau: review-konten dan series-roadmap dirakit dari data (hanya dengan --preview)
+  if (PREVIEW) {
+    write(path.join(OUT, 'review-konten', 'index.html'), require('../main/layouts/review.js')(ctx, readJson(path.join(DATA, 'preview', 'review-konten.json'))));
+    write(path.join(OUT, 'series-roadmap', 'index.html'), require('../main/layouts/roadmap.js')(ctx, readJson(path.join(DATA, 'preview', 'series-roadmap.json'))));
+  }
+  if (PREVIEW) fs.copyFileSync(path.join(MAIN, 'styles', 'preview.css'), path.join(OUT, 'assets', 'preview.css'));
+  // aset opsional per artikel (meta.assets), hanya yang dipakai
+  for (const x of new Set(Object.values(d.articles).flatMap((a) => a.meta.assets || []))) {
+    fs.copyFileSync(path.join(MAIN, 'styles', x + '.css'), path.join(OUT, 'assets', x + '.css'));
+    fs.copyFileSync(path.join(sc, x + '.js'), path.join(OUT, 'assets', x + '.js'));
+  }
   console.log('build selesai:', OUT);
 }
 build();

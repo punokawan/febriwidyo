@@ -29,7 +29,7 @@
       "nextSoon": "Berikutnya \u00b7 {c} \u00b7 {s}", "notPublished": "Belum terbit",
       "first": "Ini bagian pertama serial.", "complete": "Serial {l} selesai →", "seeSeries": "Lihat seluruh serial",
       "keepReading": "Lanjut membaca", "readArticle": "Baca artikel →",
-      "alsoRead": "Baca juga:", "published": "Terbit", "draft": "Draf", "parts": "{n} bagian", "partCat": "Bagian {p} \u00b7 {c}", "readShort": "Baca \u2192", "slideOf": "{i} dari {n}", "seriesKickerFull": "// Serial {l} \u00b7 {n} bagian \u00b7 {m} terbit", "checklistCount": "{x} dari {n} selesai", "checklistReset": "Reset centang", "checklistNote": "Centangmu hanya tersimpan di browser ini.",
+      "alsoRead": "Baca juga:", "published": "Terbit", "draft": "Draf", "proposal": "Usulan", "draftBadge": "Draf · Pratinjau", "pvFooter": "Draf · pratinjau · tidak diindeks", "partOf": "Bagian {p} dari {n}, Serial {l}", "kickerLive": "{n} terbit", "kickerDraft": "{n} draf pratinjau", "kickerProposal": "{n} usulan", "parts": "{n} bagian", "partCat": "Bagian {p} \u00b7 {c}", "readShort": "Baca \u2192", "slideOf": "{i} dari {n}", "seriesKickerFull": "// Serial {l} \u00b7 {n} bagian \u00b7 {m} terbit", "checklistCount": "{x} dari {n} selesai", "checklistReset": "Reset centang", "checklistNote": "Centangmu hanya tersimpan di browser ini.",
       "redirect": { "text": "Buka halaman", "link": "Bahasa Indonesia" },
       "glossaryMoved": { "title": "Glosarium sudah pindah", "text": "Glosarium Serial A kini menjadi glosarium bersama.", "link": "Buka glosarium bersama" },
       "copy": "Salin", "copied": "Tersalin", "copyFail": "Gagal menyalin", "copyAria": "Salin perintah"
@@ -47,7 +47,7 @@
       "nextSoon": "Next \u00b7 {c} \u00b7 {s}", "notPublished": "Not yet published",
       "first": "This is the first part of the series.", "complete": "Series {l} complete →", "seeSeries": "See the whole series",
       "keepReading": "Keep reading", "readArticle": "Read article →",
-      "alsoRead": "Also read:", "published": "Published", "draft": "Draft", "parts": "{n} parts", "partCat": "Part {p} \u00b7 {c}", "readShort": "Read \u2192", "slideOf": "{i} of {n}", "seriesKickerFull": "// Series {l} \u00b7 {n} parts \u00b7 {m} published", "seriesKickerOne": "// Series {l} \u00b7 1 part \u00b7 {m} published", "checklistCount": "{x} of {n} done", "checklistReset": "Reset checks", "checklistNote": "Your checks are saved only in this browser.",
+      "alsoRead": "Also read:", "published": "Published", "draft": "Draft", "proposal": "Proposal", "draftBadge": "Draft · Preview", "pvFooter": "Draft · preview · not indexed", "partOf": "Part {p} of {n}, Series {l}", "kickerLive": "{n} published", "kickerDraft": "{n} preview drafts", "kickerProposal": "{n} proposals", "parts": "{n} parts", "partCat": "Part {p} \u00b7 {c}", "readShort": "Read \u2192", "slideOf": "{i} of {n}", "seriesKickerFull": "// Series {l} \u00b7 {n} parts \u00b7 {m} published", "seriesKickerOne": "// Series {l} \u00b7 1 part \u00b7 {m} published", "checklistCount": "{x} of {n} done", "checklistReset": "Reset checks", "checklistNote": "Your checks are saved only in this browser.",
       "redirect": { "text": "Open the page in", "link": "English" },
       "glossaryMoved": { "title": "The glossary has moved", "text": "The Series A glossary is now the shared glossary.", "link": "Open the shared glossary" },
       "copy": "Copy", "copied": "Copied!", "copyFail": "Copy failed", "copyAria": "Copy command"

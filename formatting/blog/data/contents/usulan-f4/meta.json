@@ -1,0 +1,37 @@
+{
+  "slug": "usulan-f4",
+  "status": "proposal",
+  "series": "F",
+  "code": "F4",
+  "title": {
+    "id": "Kredit Gratis dan Promo AI: Cek Syarat Sebelum Daftar",
+    "en": "Free Credits and AI Promos: Read the Terms First"
+  },
+  "sc": {
+    "cat": {
+      "id": "AI tools",
+      "en": "AI tools"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa memeriksa syarat promo AI sebelum mendaftar.",
+      "en": "After reading, you can check AI promotion terms before signing up."
+    },
+    "lvl": "beg",
+    "date": {
+      "id": "Perkiraan terbit: 17 Mar 2027",
+      "en": "Est. publish: 17 Mar 2027"
+    }
+  },
+  "hero": "t4-1",
+  "imgAlt": {
+    "id": "",
+    "en": ""
+  },
+  "route": {
+    "lane": "L2",
+    "title": {
+      "id": "Kredit Gratis dan Promo AI: Cek Syarat…",
+      "en": "Free Credits and AI Promos: Read the…"
+    }
+  }
+}

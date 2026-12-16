@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Agent Memory and Light Observability</title>
+<meta name="description" content="Separate conversation state from reusable notes. Record status, tools, tokens, and cost so agent runs can be inspected without logging secrets." />
+<link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/agent-memory-and-light-observability/en/" />
+<link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/agent-memory-and-light-observability/en/" />
+<link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/agent-memory-and-light-observability/id/" />
+<link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/agent-memory-and-light-observability/" />
+<link rel="icon" href="../../assets/favicon-green.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../assets/site.css" />
+<link rel="stylesheet" href="../../assets/preview.css" />
+<style id="theme">:root{--accent:#0f7d86;}</style>
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/agent-memory-and-light-observability/en/" />
+<meta property="og:title" content="Agent Memory and Light Observability" />
+<meta property="og:description" content="Separate conversation state from reusable notes. Record status, tools, tokens, and cost so agent runs can be inspected without logging secrets." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/agent-memory-and-light-observability/aplikasi5-hero.webp" />
+<meta property="og:image:alt" content="A small robot in front of a green drawer cabinet of memory cards, linked by a glass tube to a monitor showing a line chart, with a gold magnifier." />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Agent Memory and Light Observability" />
+<meta name="twitter:description" content="Separate conversation state from reusable notes. Record status, tools, tokens, and cost so agent runs can be inspected without logging secrets." />
+<meta name="twitter:image" content="https://punokawan.github.io/febriwidyo/blog/agent-memory-and-light-observability/aplikasi5-hero.webp" />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Agent Memory and Light Observability",
+      "alternativeHeadline": "Memori Agen dan Observabilitas Ringan",
+      "description": "Separate conversation state from reusable notes. Record status, tools, tokens, and cost so agent runs can be inspected without logging secrets.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo",
+        "url": "https://punokawan.github.io/febriwidyo/"
+      },
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "url": "https://punokawan.github.io/febriwidyo/blog/agent-memory-and-light-observability/en/",
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/agent-memory-and-light-observability/en/",
+      "image": "https://punokawan.github.io/febriwidyo/blog/agent-memory-and-light-observability/aplikasi5-hero.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does agent memory differ from chat history?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chat history records conversational exchanges, while application memory selects information needed for later tasks. Not every conversation belongs in memory. Decide what information is useful, where it came from, who may retrieve it, and when it should be removed. Revisit stored notes when decisions or user needs change."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I log every prompt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Start with task metadata, status, tools, tokens, and available cost information. Prompt content can contain secrets or personal information, so recording it needs a clear purpose plus access and retention restrictions. Add content only when investigation requires it and the application's rules permit that information to be stored."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a trace?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In this guide, a trace is the record of one task that connects its steps and outcomes for inspection. Start with task identity and the sequence of tool calls. The goal is to locate failures and explain stopping reasons without storing every conversation or document used by the agent."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the smallest useful run record?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keep task identity, steps, called tools, final status, and relevant errors. Add times, tokens, and estimated cost when available. Distinguish unreported information from zero values. Try investigating one failure with these records before adding many unused fields, so the format grows around actual troubleshooting needs rather than assumptions."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://punokawan.github.io/febriwidyo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://punokawan.github.io/febriwidyo/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Agent Memory and Light Observability",
+          "item": "https://punokawan.github.io/febriwidyo/blog/agent-memory-and-light-observability/en/"
+        }
+      ]
+    }
+  ]
+}</script>
+<script id="fw-config" type="application/json">{"page":"en","titles":{"id":"Memori Agen dan Observabilitas Ringan","en":"Agent Memory and Light Observability"},"descriptions":{"id":"Pisahkan memori percakapan dari catatan lintas pekerjaan. Catat status, alat, token, dan biaya agar proses agen dapat diperiksa tanpa merekam rahasia.","en":"Separate conversation state from reusable notes. Record status, tools, tokens, and cost so agent runs can be inspected without logging secrets."},"faq":{"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Apa beda memori agen dan riwayat chat?","acceptedAnswer":{"@type":"Answer","text":"Riwayat chat merekam pertukaran percakapan, sedangkan memori aplikasi memilih informasi yang diperlukan untuk pekerjaan berikutnya. Tidak semua percakapan layak disimpan sebagai memori. Tentukan informasi yang berguna, asalnya, siapa yang boleh mengambilnya, dan kapan harus dihapus. Periksa kembali catatan saat keputusan atau kebutuhan pengguna berubah."}},{"@type":"Question","name":"Apakah semua prompt perlu dicatat?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Mulailah dari metadata pekerjaan, status, alat, token, dan biaya yang tersedia. Isi prompt dapat memuat rahasia atau data pribadi, sehingga perekamannya perlu tujuan yang jelas serta pembatasan akses dan retensi. Tambahkan isi hanya ketika pemeriksaan masalah membutuhkannya dan aturan aplikasi memang mengizinkan penyimpanan tersebut."}},{"@type":"Question","name":"Apa itu trace?","acceptedAnswer":{"@type":"Answer","text":"Dalam panduan ini, trace adalah jejak satu pekerjaan yang menghubungkan langkah dan hasilnya agar dapat diperiksa bersama. Mulailah dengan identitas pekerjaan serta urutan panggilan alat. Tujuannya mengetahui tempat kegagalan dan alasan berhenti, tanpa harus menyimpan seluruh isi percakapan atau dokumen yang dipakai oleh agen."}},{"@type":"Question","name":"Apa catatan minimum yang berguna?","acceptedAnswer":{"@type":"Answer","text":"Simpan identitas pekerjaan, langkah, alat yang dipanggil, status akhir, dan galat yang relevan. Tambahkan waktu, token, serta perkiraan biaya jika datanya tersedia. Bedakan nilai yang belum dilaporkan dari angka nol. Coba telusuri satu kegagalan dari catatan tersebut sebelum menambah banyak field yang tidak dipakai."}}]},"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How does agent memory differ from chat history?","acceptedAnswer":{"@type":"Answer","text":"Chat history records conversational exchanges, while application memory selects information needed for later tasks. Not every conversation belongs in memory. Decide what information is useful, where it came from, who may retrieve it, and when it should be removed. Revisit stored notes when decisions or user needs change."}},{"@type":"Question","name":"Should I log every prompt?","acceptedAnswer":{"@type":"Answer","text":"No. Start with task metadata, status, tools, tokens, and available cost information. Prompt content can contain secrets or personal information, so recording it needs a clear purpose plus access and retention restrictions. Add content only when investigation requires it and the application's rules permit that information to be stored."}},{"@type":"Question","name":"What is a trace?","acceptedAnswer":{"@type":"Answer","text":"In this guide, a trace is the record of one task that connects its steps and outcomes for inspection. Start with task identity and the sequence of tool calls. The goal is to locate failures and explain stopping reasons without storing every conversation or document used by the agent."}},{"@type":"Question","name":"What is the smallest useful run record?","acceptedAnswer":{"@type":"Answer","text":"Keep task identity, steps, called tools, final status, and relevant errors. Add times, tokens, and estimated cost when available. Distinguish unreported information from zero values. Try investigating one failure with these records before adding many unused fields, so the format grows around actual troubleshooting needs rather than assumptions."}}]}},"copy":{"id":{"copy":"Salin","done":"Tersalin","fail":"Gagal menyalin","aria":"Salin perintah"},"en":{"copy":"Copy","done":"Copied!","fail":"Copy failed","aria":"Copy command"}},"checklist":{"id":{"count":"{x} dari {n} selesai","reset":"Reset centang","note":"Centangmu hanya tersimpan di browser ini."},"en":{"count":"{x} of {n} done","reset":"Reset checks","note":"Your checks are saved only in this browser."}}}</script>
+</head><body data-pm-key="agent-memory-and-light-observability-pm">
+<div lang="en" data-language="en">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="https://punokawan.github.io/febriwidyo/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="false">ID</a><a href="./" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/blog/">Blog</a><span aria-hidden="true">/</span><span>Low-Cost, Controlled AI Apps & Agents</span></nav>
+      <p class="kicker">Series I · Low-Cost, Controlled AI Apps & Agents · I5 <span class="badge-draft">Draft · Preview</span></p>
+      <h1>Agent Memory and Light Observability</h1>
+      <p class="lead">Separate conversation state from reusable notes. Record status, tools, tokens, and cost so agent runs can be inspected without logging secrets.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-13">Draft Dec 13, 2026</time><span class="dot">·</span><span>4 min read</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../aplikasi5-hero.webp" width="1600" height="900" alt="A small robot in front of a green drawer cabinet of memory cards, linked by a glass tube to a monitor showing a line chart, with a gold magnifier." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">Distinguish memory from run records</a></li><li><a href="#en-s2">Choose storage for the requirement</a></li><li><a href="#en-s3">Minimum records for a task</a></li><li><a href="#en-s4">Limit recorded content</a></li><li><a href="#en-s5">How to check</a></li><li><a href="#en-faq">Frequently asked questions</a></li><li><a href="#en-s6">GEO summary</a></li><li><a href="#en-s7">Related articles</a></li><li><a href="#en-s8">Sources</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Quick summary</h2>
+<p>Separate information needed for the active conversation from notes reused across other tasks. Keep useful information, set retention rules, and check access. Start run logging with task identity, status, tools, tokens, and cost. You do not need to record every prompt to understand which steps occurred or why execution stopped.</p></div>
+<h2 id="en-s1">Distinguish memory from run records</h2>
+<p>Memory helps later tasks use information that remains relevant. Run records explain what happened during a particular task. In a sample design, a preferred report format could be memory, while a failed tool call belongs in a run record.</p>
+<p>In LangGraph, the <a href="https://docs.langchain.com/oss/python/langgraph/persistence" rel="noopener">persistence documentation</a>, checked December 13, 2026, distinguishes a checkpointer for per-thread state from a store for information shared across threads. These are framework-specific terms rather than universal application standards.</p>
+<h2 id="en-s2">Choose storage for the requirement</h2>
+<p>The same documentation explains that in-memory storage does not survive a process restart. SQLite options suit development, while Postgres-backed persistence is available for production use. Choose for durability and application operations rather than the shortest example.</p>
+<p>As a design rule, store notes with their origin, update time, user scope, and retention period. Do not combine different users' notes in one retrieval space without access checks.</p>
+<p>Checkpoints can accumulate. Set pruning rules appropriate to recovery and storage needs, then check that important information can still be recovered.</p>
+<h2 id="en-s3">Minimum records for a task</h2>
+<p>Begin with the following simple metadata format. This is an author-designed record rather than a set of required SDK field names.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Record</th><th>Question answered</th></tr></thead><tbody><tr><td>Task identity</td><td>Which run is being inspected?</td></tr><tr><td>Step and tool</td><td>Which capability was used?</td></tr><tr><td>Status and error</td><td>Completed, stopped, or failed?</td></tr><tr><td>Tokens and estimated cost</td><td>What usage was reported?</td></tr><tr><td>Start and end times</td><td>Which part needs investigation?</td></tr></tbody></table></div>
+<p>Record whether usage data is available. Do not turn an unreported value into zero as though it had been measured.</p>
+<h2 id="en-s4">Limit recorded content</h2>
+<p>Do not make API keys or entire prompts part of default logging. Choose metadata first and add content only when necessary and consistent with application access and retention rules.</p>
+<p>The GenAI conventions in <a href="https://github.com/open-telemetry/semantic-conventions-genai" rel="noopener">OpenTelemetry</a> (Development status) were checked December 13, 2026. Messages and instructions can contain personal information, so check convention versions and recording rules before adding instrumentation.</p>
+<h2 id="en-s5">How to check</h2>
+<p>Create one sample task that completes and another that stops after a tool failure. Verify that both can be investigated without exposing credentials or sensitive document content.</p>
+<p>Restart the practice environment to check that memory intended to persist remains available. Also verify that expired notes are no longer retrieved and that another user cannot access memory belonging to someone else.</p>
+<h2 id="en-faq">Frequently asked questions</h2>
+<div class="faq-list"><details class="faq-item"><summary>How does agent memory differ from chat history?</summary><p>Chat history records conversational exchanges, while application memory selects information needed for later tasks. Not every conversation belongs in memory. Decide what information is useful, where it came from, who may retrieve it, and when it should be removed. Revisit stored notes when decisions or user needs change.</p></details>
+<details class="faq-item"><summary>Should I log every prompt?</summary><p>No. Start with task metadata, status, tools, tokens, and available cost information. Prompt content can contain secrets or personal information, so recording it needs a clear purpose plus access and retention restrictions. Add content only when investigation requires it and the application's rules permit that information to be stored.</p></details>
+<details class="faq-item"><summary>What is a trace?</summary><p>In this guide, a trace is the record of one task that connects its steps and outcomes for inspection. Start with task identity and the sequence of tool calls. The goal is to locate failures and explain stopping reasons without storing every conversation or document used by the agent.</p></details>
+<details class="faq-item"><summary>What is the smallest useful run record?</summary><p>Keep task identity, steps, called tools, final status, and relevant errors. Add times, tokens, and estimated cost when available. Distinguish unreported information from zero values. Try investigating one failure with these records before adding many unused fields, so the format grows around actual troubleshooting needs rather than assumptions.</p></details></div>
+<h2 id="en-s6">GEO summary</h2>
+<p>Agent memory retains relevant information; run records explain completed work. Begin with metadata, isolate user access, set retention rules, and test recovery after restart. Prompt content can contain sensitive information and does not need to be recorded in full.</p>
+<h2 id="en-s7">Related articles</h2>
+<p>Part 1: <a href="../../safe-controlled-vibe-coding/en/">Safe and Controlled Vibe Coding: Spec-Driven Workflows, Git Checkpoints, Automated Tests, and Secret Protection</a>.</p>
+<p>Part 2: <a href="../../low-cost-rag-on-a-small-vps/en/">Low-Cost RAG on a Small VPS</a>.</p>
+<p>Part 3: <a href="../../deterministic-workflows-vs-ai-agents/en/">Deterministic Workflows vs AI Agents: When You Actually Need an Agent and How to Stop Token-Burning Loops</a>.</p>
+<p>Part 4: <a href="../../practical-mcp-with-least-privilege/en/">Practical MCP with Least Privilege</a>.</p>
+<h2 id="en-s8">Sources</h2>
+<p>Sources checked December 13, 2026.</p>
+<ul><li><a href="https://docs.langchain.com/oss/python/langgraph/persistence" rel="noopener">LangGraph persistence</a></li><li><a href="https://github.com/open-telemetry/semantic-conventions-genai" rel="noopener">OpenTelemetry GenAI semantic conventions</a></li></ul>
+
+    <nav class="series-pager" aria-label="Series I navigation"><a class="sp-prev" href="../../practical-mcp-with-least-privilege/en/" rel="prev"><span class="sp-dir">← Previous · I4</span><span class="sp-title">Practical MCP with Least Privilege</span></a><a class="sp-next" href="../../series-low-cost-controlled-ai-apps-and-agents/en/"><span class="sp-dir">Series I complete →</span><span class="sp-title">See the whole series</span></a></nav><p class="sp-meta">Series I · Part 5 of 5 · <a href="../../series-low-cost-controlled-ai-apps-and-agents/en/">See the whole series →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and FAQ on this page.</p><a class="btn btn-lime btn-block" href="#en-faq">Open the FAQ</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>Low-Cost, Controlled AI Apps & Agents</h3><p>Series I, part 5 of 5.</p><a class="more" href="../../series-low-cost-controlled-ai-apps-and-agents/en/">See the whole series →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/blog/">See all articles →</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../practical-mcp-with-least-privilege/en/" tabindex="-1" aria-hidden="true"><img src="../../practical-mcp-with-least-privilege/aplikasi4-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Low-Cost, Controlled AI Apps & Agents</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../practical-mcp-with-least-privilege/en/">Practical MCP with Least Privilege</a></h3><p><a class="more" href="../../practical-mcp-with-least-privilege/en/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../choosing-data-storage-sqlite-postgres-agent-memory/en/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../choosing-data-storage-sqlite-postgres-agent-memory/2026-12-09-sd3-hero-a-v2-800.webp 800w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../choosing-data-storage-sqlite-postgres-agent-memory/2026-12-09-sd3-hero-a-v2-800.webp" width="800" height="450" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span></div><h3><a href="../../choosing-data-storage-sqlite-postgres-agent-memory/en/">Choosing Data Storage: SQLite, Postgres, and Agent Memory</a></h3><p><a class="more" href="../../choosing-data-storage-sqlite-postgres-agent-memory/en/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../check-ai-agent-production-readiness/en/" tabindex="-1" aria-hidden="true"><img src="../../check-ai-agent-production-readiness/c3-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Agent Integration & Operations</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../check-ai-agent-production-readiness/en/">Check If Your AI Agent Is Ready for Production</a></h3><p><a class="more" href="../../check-ai-agent-production-readiness/en/">Read article →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
+</div>
+<div lang="id" data-language="id" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="https://punokawan.github.io/febriwidyo/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="true">ID</a><a href="./" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/blog/">Blog</a><span aria-hidden="true">/</span><span>Aplikasi & Agen AI Hemat dan Terkendali</span></nav>
+      <p class="kicker">Serial I · Aplikasi & Agen AI Hemat dan Terkendali · I5 <span class="badge-draft">Draf · Pratinjau</span></p>
+      <h1>Memori Agen dan Observabilitas Ringan</h1>
+      <p class="lead">Pisahkan memori percakapan dari catatan lintas pekerjaan. Catat status, alat, token, dan biaya agar proses agen dapat diperiksa tanpa merekam rahasia.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-13">Draf 13 Des 2026</time><span class="dot">·</span><span>4 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../aplikasi5-hero.webp" width="1600" height="900" alt="Robot kecil di depan lemari laci hijau berisi kartu memori, tersambung pipa kaca ke monitor yang menampilkan grafik garis, dengan kaca pembesar emas." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">Bedakan memori dari catatan proses</a></li><li><a href="#id-s2">Pilih penyimpanan sesuai kebutuhan</a></li><li><a href="#id-s3">Catatan minimum per pekerjaan</a></li><li><a href="#id-s4">Batasi isi yang direkam</a></li><li><a href="#id-s5">Cara memeriksa</a></li><li><a href="#id-faq">Tanya jawab</a></li><li><a href="#id-s6">Ringkasan GEO</a></li><li><a href="#id-s7">Artikel terkait</a></li><li><a href="#id-s8">Daftar sumber</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Ringkasan cepat</h2>
+<p>Pisahkan informasi untuk percakapan aktif dari catatan yang perlu dipakai kembali pada pekerjaan lain. Simpan hanya yang berguna, tetapkan masa simpan, dan periksa aksesnya. Mulai pencatatan proses dari identitas pekerjaan, status, alat, token, serta biaya. Isi prompt tidak perlu direkam seluruhnya untuk mengetahui langkah yang dilakukan dan alasan berhenti.</p></div>
+<h2 id="id-s1">Bedakan memori dari catatan proses</h2>
+<p>Memori membantu pekerjaan berikutnya menggunakan informasi yang masih relevan. Catatan proses membantu menjawab apa yang terjadi pada suatu pekerjaan. Sebagai contoh rancangan, preferensi format laporan dapat menjadi memori, sedangkan kegagalan panggilan alat menjadi catatan proses.</p>
+<p>Pada LangGraph, <a href="https://docs.langchain.com/oss/python/langgraph/persistence" rel="noopener">dokumentasi persistence</a>, dicek 13 Desember 2026, membedakan checkpointer untuk keadaan per thread dan store untuk informasi lintas thread. Itu istilah kerangka kerja tersebut, bukan standar semua aplikasi.</p>
+<h2 id="id-s2">Pilih penyimpanan sesuai kebutuhan</h2>
+<p>Menurut dokumentasi yang sama, penyimpanan dalam memori tidak bertahan setelah proses dimulai ulang. Pilihan SQLite cocok untuk pengembangan, sedangkan penyimpanan berbasis Postgres tersedia untuk penggunaan produksi. Pilih berdasarkan kebutuhan ketahanan serta operasi aplikasi, bukan hanya contoh yang paling pendek.</p>
+<p>Sebagai aturan rancangan, simpan catatan dengan asal, waktu pembaruan, cakupan pengguna, dan masa simpan. Jangan campurkan catatan pengguna berbeda dalam satu ruang pengambilan tanpa pemeriksaan akses.</p>
+<p>Checkpoint dapat menumpuk. Tetapkan pemangkasan yang sesuai kebutuhan pemulihan dan penyimpanan, lalu periksa apakah informasi penting masih dapat dipulihkan.</p>
+<h2 id="id-s3">Catatan minimum per pekerjaan</h2>
+<p>Mulailah dari format metadata sederhana berikut. Ini rancangan penulis, bukan nama field wajib dari suatu SDK.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Catatan</th><th>Pertanyaan yang dijawab</th></tr></thead><tbody><tr><td>Identitas pekerjaan</td><td>Proses mana yang sedang diperiksa?</td></tr><tr><td>Langkah dan alat</td><td>Kemampuan apa yang dipakai?</td></tr><tr><td>Status dan galat</td><td>Selesai, berhenti, atau gagal?</td></tr><tr><td>Token dan perkiraan biaya</td><td>Berapa penggunaan yang tercatat?</td></tr><tr><td>Waktu mulai dan selesai</td><td>Bagian mana perlu ditelusuri?</td></tr></tbody></table></div>
+<p>Catat ketersediaan data penggunaan. Nilai yang tidak dilaporkan penyedia jangan diisi nol seolah sudah diukur.</p>
+<h2 id="id-s4">Batasi isi yang direkam</h2>
+<p>Jangan merekam kunci API atau seluruh prompt sebagai kebiasaan awal. Pilih metadata terlebih dahulu dan tambahkan isi hanya jika diperlukan serta sesuai aturan akses dan retensi aplikasi.</p>
+<p>Konvensi GenAI <a href="https://github.com/open-telemetry/semantic-conventions-genai" rel="noopener">OpenTelemetry</a> (berstatus Development) dicek 13 Desember 2026. Isi pesan serta instruksi dapat memuat data pribadi, sehingga periksa versi konvensi dan aturan perekaman sebelum menghubungkan instrumentasi.</p>
+<h2 id="id-s5">Cara memeriksa</h2>
+<p>Buat satu pekerjaan contoh yang selesai dan satu yang berhenti karena alat gagal. Pastikan keduanya bisa ditelusuri tanpa membuka kredensial atau isi dokumen sensitif.</p>
+<p>Mulai ulang lingkungan latihan untuk memeriksa apakah memori yang memang perlu bertahan masih tersedia. Periksa juga bahwa catatan kedaluwarsa tidak lagi diambil dan pengguna lain tidak dapat membaca memori yang bukan miliknya.</p>
+<h2 id="id-faq">Tanya jawab</h2>
+<div class="faq-list"><details class="faq-item"><summary>Apa beda memori agen dan riwayat chat?</summary><p>Riwayat chat merekam pertukaran percakapan, sedangkan memori aplikasi memilih informasi yang diperlukan untuk pekerjaan berikutnya. Tidak semua percakapan layak disimpan sebagai memori. Tentukan informasi yang berguna, asalnya, siapa yang boleh mengambilnya, dan kapan harus dihapus. Periksa kembali catatan saat keputusan atau kebutuhan pengguna berubah.</p></details>
+<details class="faq-item"><summary>Apakah semua prompt perlu dicatat?</summary><p>Tidak. Mulailah dari metadata pekerjaan, status, alat, token, dan biaya yang tersedia. Isi prompt dapat memuat rahasia atau data pribadi, sehingga perekamannya perlu tujuan yang jelas serta pembatasan akses dan retensi. Tambahkan isi hanya ketika pemeriksaan masalah membutuhkannya dan aturan aplikasi memang mengizinkan penyimpanan tersebut.</p></details>
+<details class="faq-item"><summary>Apa itu trace?</summary><p>Dalam panduan ini, trace adalah jejak satu pekerjaan yang menghubungkan langkah dan hasilnya agar dapat diperiksa bersama. Mulailah dengan identitas pekerjaan serta urutan panggilan alat. Tujuannya mengetahui tempat kegagalan dan alasan berhenti, tanpa harus menyimpan seluruh isi percakapan atau dokumen yang dipakai oleh agen.</p></details>
+<details class="faq-item"><summary>Apa catatan minimum yang berguna?</summary><p>Simpan identitas pekerjaan, langkah, alat yang dipanggil, status akhir, dan galat yang relevan. Tambahkan waktu, token, serta perkiraan biaya jika datanya tersedia. Bedakan nilai yang belum dilaporkan dari angka nol. Coba telusuri satu kegagalan dari catatan tersebut sebelum menambah banyak field yang tidak dipakai.</p></details></div>
+<h2 id="id-s6">Ringkasan GEO</h2>
+<p>Memori agen menyimpan informasi yang masih relevan; catatan proses menjelaskan pekerjaan yang terjadi. Mulai dari metadata, pisahkan akses pengguna, tetapkan masa simpan, dan uji pemulihan setelah restart. Isi prompt dapat mengandung data sensitif dan tidak perlu direkam secara menyeluruh.</p>
+<h2 id="id-s7">Artikel terkait</h2>
+<p>Bagian 1: <a href="../../safe-controlled-vibe-coding/en/">Vibe Coding yang Aman dan Terkendali: Alur Kerja Spec, Git, Tes Otomatis, dan Anti Bocor Rahasia</a>.</p>
+<p>Bagian 2: <a href="../../low-cost-rag-on-a-small-vps/en/">RAG Hemat di VPS Kecil</a>.</p>
+<p>Bagian 3: <a href="../../deterministic-workflows-vs-ai-agents/en/">Workflow Deterministik vs AI Agent: Kapan Agen Benar-Benar Dibutuhkan dan Cara Mencegah Loop Boros Token</a>.</p>
+<p>Bagian 4: <a href="../../practical-mcp-with-least-privilege/en/">MCP Praktis dengan Izin Minimal</a>.</p>
+<h2 id="id-s8">Daftar sumber</h2>
+<p>Sumber dicek 13 Desember 2026.</p>
+<ul><li><a href="https://docs.langchain.com/oss/python/langgraph/persistence" rel="noopener">LangGraph persistence</a></li><li><a href="https://github.com/open-telemetry/semantic-conventions-genai" rel="noopener">OpenTelemetry GenAI semantic conventions</a></li></ul>
+
+    <nav class="series-pager" aria-label="Navigasi Serial I"><a class="sp-prev" href="../../practical-mcp-with-least-privilege/en/" rel="prev"><span class="sp-dir">← Sebelumnya · I4</span><span class="sp-title">MCP Praktis dengan Izin Minimal</span></a><a class="sp-next" href="../../series-low-cost-controlled-ai-apps-and-agents/en/"><span class="sp-dir">Serial I selesai →</span><span class="sp-title">Lihat seluruh serial</span></a></nav><p class="sp-meta">Serial I · Bagian 5 dari 5 · <a href="../../series-low-cost-controlled-ai-apps-and-agents/en/">Lihat seluruh serial →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Ringkas</p><h3>Mau versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class="btn btn-lime btn-block" href="#id-faq">Buka tanya jawab</a></div>
+    <div class="side-card"><p class="kicker">// Serial</p><h3>Aplikasi & Agen AI Hemat dan Terkendali</h3><p>Serial I, bagian 5 dari 5.</p><a class="more" href="../../series-low-cost-controlled-ai-apps-and-agents/en/">Lihat seluruh serial →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/blog/">Lihat semua artikel →</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../practical-mcp-with-least-privilege/en/" tabindex="-1" aria-hidden="true"><img src="../../practical-mcp-with-least-privilege/aplikasi4-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Aplikasi & Agen AI Hemat dan Terkendali</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../practical-mcp-with-least-privilege/en/">MCP Praktis dengan Izin Minimal</a></h3><p><a class="more" href="../../practical-mcp-with-least-privilege/en/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../choosing-data-storage-sqlite-postgres-agent-memory/en/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../choosing-data-storage-sqlite-postgres-agent-memory/2026-12-09-sd3-hero-a-v2-800.webp 800w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../choosing-data-storage-sqlite-postgres-agent-memory/2026-12-09-sd3-hero-a-v2-800.webp" width="800" height="450" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span></div><h3><a href="../../choosing-data-storage-sqlite-postgres-agent-memory/en/">Pilih Penyimpanan Data: SQLite, Postgres, dan Memori Agent</a></h3><p><a class="more" href="../../choosing-data-storage-sqlite-postgres-agent-memory/en/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../check-ai-agent-production-readiness/en/" tabindex="-1" aria-hidden="true"><img src="../../check-ai-agent-production-readiness/c3-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Integrasi & Operasi Agent</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../check-ai-agent-production-readiness/en/">Periksa Kesiapan Agent AI untuk Produksi</a></h3><p><a class="more" href="../../check-ai-agent-production-readiness/en/">Baca artikel →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body></html>

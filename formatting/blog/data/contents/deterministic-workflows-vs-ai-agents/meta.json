@@ -1,0 +1,59 @@
+{
+  "slug": "deterministic-workflows-vs-ai-agents",
+  "status": "draft",
+  "series": "I",
+  "date": "2026-12-13",
+  "dateLabel": {
+    "id": "Draf",
+    "en": "Draft"
+  },
+  "catLabel": {
+    "id": "Aplikasi & Agen AI Hemat dan Terkendali",
+    "en": "Low-Cost, Controlled AI Apps & Agents"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 4,
+    "en": 4
+  },
+  "hero": "aplikasi3-hero",
+  "seo": {
+    "ogImage": "aplikasi3-hero.webp",
+    "twitterImage": "aplikasi3-hero.webp",
+    "ldImage": "aplikasi3-hero.webp",
+    "dateModified": "2026-12-13"
+  },
+  "related": [
+    "low-cost-rag-on-a-small-vps",
+    "practical-mcp-with-least-privilege",
+    "workflows-loops-ai-agents-when-and-how-far"
+  ],
+  "sc": {
+    "cat": {
+      "id": "Developer",
+      "en": "Developer"
+    },
+    "out": {
+      "id": "Kapan alur deterministik sudah cukup, kapan agen benar-benar perlu, dan cara memberi batas langkah dan biaya.",
+      "en": "When a deterministic flow is enough, when you truly need an agent, and how to set step and cost limits."
+    },
+    "lvl": {
+      "n": 2,
+      "id": "Menengah ke Developer",
+      "en": "Intermediate to Developer"
+    },
+    "date": {
+      "id": "Belum dijadwalkan",
+      "en": "Not scheduled yet"
+    }
+  },
+  "cardImage": "aplikasi3-1",
+  "code": "I3",
+  "route": {
+    "lane": "L1",
+    "title": {
+      "id": "Workflow Deterministik vs AI Agent",
+      "en": "Deterministic Workflows vs AI Agents"
+    }
+  }
+}

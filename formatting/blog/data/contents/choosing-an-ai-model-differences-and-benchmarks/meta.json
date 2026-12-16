@@ -1,0 +1,77 @@
+{
+  "slug": "choosing-an-ai-model-differences-and-benchmarks",
+  "status": "draft",
+  "series": "C",
+  "date": "2026-12-14",
+  "dateLabel": {
+    "id": "Draf",
+    "en": "Draft"
+  },
+  "catLabel": {
+    "id": "Belajar AI dari Nol",
+    "en": "Learning AI from Zero"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 10,
+    "en": 11
+  },
+  "hero": "d5-1-v2",
+  "seo": {
+    "ogImage": "d5-1-v2.webp",
+    "twitterImage": "d5-1-v2.webp",
+    "ldImage": "d5-1-v2.webp",
+    "dateModified": "2026-12-14"
+  },
+  "related": [
+    {
+      "slug": "ai-can-be-wrong-check-facts-protect-your-data",
+      "desc": {
+        "id": "AI bisa menjawab dengan yakin tetapi keliru. Pelajari cara mengecek fakta dalam empat langkah dan menjaga data pribadi lewat pengaturan obrolan.",
+        "en": "AI can sound sure and still be wrong. Learn a four-step way to check facts and how to protect your personal data through your chat settings."
+      }
+    },
+    {
+      "slug": "no-code-automation-start-with-one-task",
+      "desc": {
+        "id": "Pahami trigger, action, dan run, lalu bangun otomatisasi tanpa coding pertamamu di Zapier, n8n, atau Make: satu tugas kecil, diuji sebelum diaktifkan.",
+        "en": "Learn triggers, actions, and runs, then build your first no-code automation in Zapier, n8n, or Make: one small task, tested before you turn it on."
+      }
+    },
+    {
+      "slug": "structured-output-and-simple-evals",
+      "desc": {
+        "id": "Gunakan skema JSON untuk keluaran LLM, tangani penolakan dan respons tidak lengkap, lalu ukur mutu dengan evaluasi sederhana yang bisa diulang.",
+        "en": "Use a JSON schema for LLM output, handle refusals and incomplete responses, and measure quality with simple evaluations you can repeat."
+      }
+    }
+  ],
+  "card": {
+    "id": "Pelajari cara kerja benchmark AI, cara membacanya, situs pembanding model (OpenRouter, Arena, Artificial Analysis), dan cara menguji dengan tugasmu sendiri.",
+    "en": "Learn how AI benchmarks work, how to read them, which sites compare models (OpenRouter, Arena, Artificial Analysis), and how to test with your own tasks."
+  },
+  "sc": {
+    "cat": {
+      "id": "AI tools",
+      "en": "AI tools"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa membandingkan model AI berdasarkan benchmark.",
+      "en": "After reading, you can compare AI models using benchmarks."
+    },
+    "lvl": "beg",
+    "read": true,
+    "date": {
+      "id": "Perkiraan terbit: 19 Jan 2027",
+      "en": "Est. publish: 19 Jan 2027"
+    }
+  },
+  "code": "C5",
+  "route": {
+    "lane": "L1",
+    "title": {
+      "id": "Memilih Model AI: Pahami Perbedaan da…",
+      "en": "Choosing an AI Model: Differences and…"
+    }
+  }
+}

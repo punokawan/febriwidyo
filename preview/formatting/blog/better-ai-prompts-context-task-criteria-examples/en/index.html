@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Better AI Prompts: Context, Task, Criteria, Examples</title>
+<meta name="description" content="Write more precise AI prompts with four parts: context, task, success criteria, and examples. Includes a ready-to-use template and how to test it." />
+<link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/better-ai-prompts-context-task-criteria-examples/en/" />
+<link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/better-ai-prompts-context-task-criteria-examples/en/" />
+<link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/better-ai-prompts-context-task-criteria-examples/id/" />
+<link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/better-ai-prompts-context-task-criteria-examples/" />
+<link rel="icon" href="../../assets/favicon-green.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../assets/site.css" />
+<link rel="stylesheet" href="../../assets/preview.css" />
+<style id="theme">:root{--accent:#2f55c9;}</style>
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/better-ai-prompts-context-task-criteria-examples/en/" />
+<meta property="og:title" content="Better AI Prompts: Context, Task, Criteria, Examples" />
+<meta property="og:description" content="Write more precise AI prompts with four parts: context, task, success criteria, and examples. Includes a ready-to-use template and how to test it." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/better-ai-prompts-context-task-criteria-examples/d3-1-v2.webp" />
+<meta property="og:image:alt" content="Four blue glass tiers with icons lead to a speech bubble." />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Better AI Prompts: Context, Task, Criteria, Examples" />
+<meta name="twitter:description" content="Write more precise AI prompts with four parts: context, task, success criteria, and examples. Includes a ready-to-use template and how to test it." />
+<meta name="twitter:image" content="https://punokawan.github.io/febriwidyo/blog/better-ai-prompts-context-task-criteria-examples/d3-1-v2.webp" />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Better AI Prompts: Context, Task, Criteria, Examples",
+      "alternativeHeadline": "Prompt AI: Konteks, Tugas, Kriteria, dan Contoh",
+      "description": "Write more precise AI prompts with four parts: context, task, success criteria, and examples. Includes a ready-to-use template and how to test it.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo",
+        "url": "https://punokawan.github.io/febriwidyo/"
+      },
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14",
+      "url": "https://punokawan.github.io/febriwidyo/blog/better-ai-prompts-context-task-criteria-examples/en/",
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/better-ai-prompts-context-task-criteria-examples/en/",
+      "image": "https://punokawan.github.io/febriwidyo/blog/better-ai-prompts-context-task-criteria-examples/d3-1-v2.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many examples should I include in a prompt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Anthropic's documentation suggests three to five examples for best results, while OpenAI only mentions a handful. Start with two or three that resemble your real work, then add one that covers an edge case. Vary the content so the model does not copy a pattern that happens to be the same in every example."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I have to use XML tags?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Anthropic says XML tags help Claude parse complex prompts without ambiguity, and OpenAI says Markdown or XML can mark sections of a prompt. For a short prompt, plain sentences are enough. Use markers when you paste in a document, examples, or data that must be kept apart from your instructions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I know my prompt is good?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Write the success criteria first, then test the prompt on several real inputs, not just once. Anthropic suggests showing the prompt to a colleague with little context, and OpenAI advises testing before changing a production prompt. If the result misses, change one part per attempt so the cause stays visible."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://punokawan.github.io/febriwidyo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://punokawan.github.io/febriwidyo/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Better AI Prompts: Context, Task, Criteria, Examples",
+          "item": "https://punokawan.github.io/febriwidyo/blog/better-ai-prompts-context-task-criteria-examples/en/"
+        }
+      ]
+    }
+  ]
+}</script>
+<script id="fw-config" type="application/json">{"page":"en","titles":{"id":"Prompt AI: Konteks, Tugas, Kriteria, dan Contoh","en":"Better AI Prompts: Context, Task, Criteria, Examples"},"descriptions":{"id":"Tulis prompt AI yang lebih tepat dengan empat bagian: konteks, tugas, kriteria hasil, dan contoh. Ada templat siap pakai dan cara mengujinya.","en":"Write more precise AI prompts with four parts: context, task, success criteria, and examples. Includes a ready-to-use template and how to test it."},"faq":{"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Berapa contoh yang perlu saya sertakan dalam prompt?","acceptedAnswer":{"@type":"Answer","text":"Dokumentasi Anthropic menyarankan tiga sampai lima contoh untuk hasil terbaik, sedangkan OpenAI hanya menyebut segelintir contoh. Mulailah dengan dua atau tiga contoh yang mirip pekerjaan aslimu, lalu tambah satu yang memuat kasus pinggiran. Variasikan isinya agar model tidak meniru pola yang kebetulan sama di semua contoh."}},{"@type":"Question","name":"Apakah saya wajib memakai tag XML?","acceptedAnswer":{"@type":"Answer","text":"Tidak wajib. Anthropic menyebut tag XML membantu Claude mengurai prompt rumit tanpa ambigu, dan OpenAI menyebut Markdown atau XML bisa menandai bagian prompt. Untuk prompt pendek, kalimat biasa sudah cukup. Pakai penanda ketika kamu menempelkan dokumen, contoh, atau data yang harus dibedakan dari instruksimu."}},{"@type":"Question","name":"Bagaimana saya tahu prompt saya sudah bagus?","acceptedAnswer":{"@type":"Answer","text":"Tulis dulu kriteria hasilnya, lalu uji prompt pada beberapa input nyata, bukan sekali saja. Anthropic menyarankan menunjukkan prompt kepada rekan yang minim konteks, dan OpenAI menyarankan pengujian sebelum prompt produksi diubah. Bila hasil meleset, ubah satu bagian per percobaan supaya penyebabnya terlihat jelas."}}]},"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How many examples should I include in a prompt?","acceptedAnswer":{"@type":"Answer","text":"Anthropic's documentation suggests three to five examples for best results, while OpenAI only mentions a handful. Start with two or three that resemble your real work, then add one that covers an edge case. Vary the content so the model does not copy a pattern that happens to be the same in every example."}},{"@type":"Question","name":"Do I have to use XML tags?","acceptedAnswer":{"@type":"Answer","text":"No. Anthropic says XML tags help Claude parse complex prompts without ambiguity, and OpenAI says Markdown or XML can mark sections of a prompt. For a short prompt, plain sentences are enough. Use markers when you paste in a document, examples, or data that must be kept apart from your instructions."}},{"@type":"Question","name":"How do I know my prompt is good?","acceptedAnswer":{"@type":"Answer","text":"Write the success criteria first, then test the prompt on several real inputs, not just once. Anthropic suggests showing the prompt to a colleague with little context, and OpenAI advises testing before changing a production prompt. If the result misses, change one part per attempt so the cause stays visible."}}]}},"copy":{"id":{"copy":"Salin","done":"Tersalin","fail":"Gagal menyalin","aria":"Salin perintah"},"en":{"copy":"Copy","done":"Copied!","fail":"Copy failed","aria":"Copy command"}},"checklist":{"id":{"count":"{x} dari {n} selesai","reset":"Reset centang","note":"Centangmu hanya tersimpan di browser ini."},"en":{"count":"{x} of {n} done","reset":"Reset checks","note":"Your checks are saved only in this browser."}}}</script>
+</head><body data-pm-key="better-ai-prompts-context-task-criteria-examples-pm">
+<div lang="en" data-language="en">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="https://punokawan.github.io/febriwidyo/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="false">ID</a><a href="./" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/blog/">Blog</a><span aria-hidden="true">/</span><span>Learning AI from Zero</span></nav>
+      <p class="kicker">Series C · Learning AI from Zero · C3 <span class="badge-draft">Draft · Preview</span></p>
+      <h1>Better AI Prompts: Context, Task, Criteria, Examples</h1>
+      <p class="lead">Write more precise AI prompts with four parts: context, task, success criteria, and examples. Includes a ready-to-use template and how to test it.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-14">Draft Dec 14, 2026</time><span class="dot">·</span><span>9 min read</span></div>
+    </div>
+    <figure class="hero-figure"><picture><source type="image/webp" srcset="../d3-1-v2-640.webp 640w, ../d3-1-v2-960.webp 960w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 40px), (max-width: 1239px) calc((100vw - 84px) * 0.475), 549px" /><img src="../d3-1-v2-960.webp" width="960" height="540" alt="Four blue glass tiers with icons lead to a speech bubble." fetchpriority="high" /></picture></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">Why short prompts often miss</a></li><li><a href="#en-s2">Part 1: context</a></li><li><a href="#en-s3">Part 2: task</a></li><li><a href="#en-s4">Part 3: success criteria</a></li><li><a href="#en-s5">Part 4: examples</a></li><li><a href="#en-s5a">A full example prompt, then a breakdown</a></li><li><a href="#en-s6">Separate instructions from material</a></li><li><a href="#en-s7">A ready-to-use template</a></li><li><a href="#en-s8">How to check</a></li><li><a href="#en-faq">FAQ</a></li><li><a href="#en-s9">GEO summary</a></li><li><a href="#en-s10">Related articles</a></li><li><a href="#en-s11">Sources</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Quick summary</h2>
+<p>A good prompt does not have to be long, but it has to be complete. Use four parts: context (your situation and goal), task (one clear job), criteria (what a correct result looks like and what the AI may decide on its own), and examples (one to five, close to your real work). Then test the prompt on a few real inputs before you trust it.</p></div>
+<h2 id="en-s1">Why short prompts often miss</h2>
+<p>The <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" rel="noopener">Anthropic prompting best practices</a>, checked December 14, 2026, offer an analogy: "Think of Claude as a brilliant but new employee who lacks context on your norms and workflows." The model is smart, but it does not know who you are, who the text is for, or what you count as a correct result. Everything you leave out, it has to guess. The four parts below close those gaps.</p>
+<h2 id="en-s2">Part 1: context</h2>
+<p>Describe the situation: who you are, who the result is for, and what it is for. The same Anthropic page says: "The more precisely you explain what you want, the better the result." Context also helps the model understand the reason behind a rule, so it can apply the rule sensibly. The page puts it this way: "Claude can generalize from the explanation."</p>
+<p>Example context: "I run a home bakery. Most of my customers are home cooks, and I answer their messages on WhatsApp."</p>
+<h2 id="en-s3">Part 2: task</h2>
+<p>Write one clear job, starting with a verb: "Write a reply", "Summarize", "Group". The <a href="https://developers.openai.com/api/docs/guides/prompt-engineering" rel="noopener">OpenAI prompt engineering guide</a>, checked December 14, 2026, says models "perform best with explicit instructions to create a specific output." Anthropic adds one small habit: "Tell Claude what to do instead of what not to do". So write "reply in two friendly sentences", not "don't ramble".</p>
+<h2 id="en-s4">Part 3: success criteria</h2>
+<p>Criteria answer the question "what result do I accept?" In its prompting guide for GPT-6.3 Astra, OpenAI suggests describing three things: "describe the result you need, how to verify it, and which decisions the model can make on its own." That advice is for that model; here it is used as a sensible habit for other models. Anthropic also asks for specifics about form: "Be specific about the output format and constraints you want."</p>
+<p>Useful criteria usually cover:</p>
+<ul><li><strong>Form:</strong> bullets, a table, or a paragraph, and the length.</li><li><strong>Tone:</strong> formal, casual, or neutral.</li><li><strong>Limits:</strong> what must not be invented, such as prices or dates.</li><li><strong>How to check:</strong> how you will judge the result.</li><li><strong>Authority:</strong> which decisions the AI may take on its own, and when it should ask.</li></ul>
+<h2 id="en-s5">Part 4: examples</h2>
+<p>Examples are the fastest way to show the form and tone you want. Anthropic writes: "Examples are one of the most reliable ways to steer Claude's output format, tone, and structure." They must "Mirror your actual use case closely" and "Cover edge cases and vary enough that Claude doesn't pick up unintended patterns." Anthropic suggests "Include 3-5 examples for best results", while OpenAI mentions a handful of input and output pairs and advises you to "show a diverse range of possible inputs with the desired outputs." The two guides point the same way: few examples, but varied ones.</p>
+<h2 id="en-s5a">A full example prompt, then a breakdown</h2>
+<p>The four parts can take one optional fifth: a role, meaning one sentence about who is answering. Below is one complete prompt for a common scenario: a customer of a small online shop is upset because an order is late. The shop name, order numbers, and times are illustrations made up by the author.</p>
+<pre class="pre-wrap"><code>ROLE
+You are the customer service admin of Kue Sari, a home bakery in Bandung that takes orders through WhatsApp.
+
+CONTEXT
+Orders are placed the day before pickup. A third-party courier delivers every day from 10:00 to 16:00. Customers are usually homemakers ordering for a family event. The shop owner will read your draft reply before it is sent.
+
+TASK
+Write one draft WhatsApp reply to the message inside &lt;customer_message&gt;, based on the facts inside &lt;order_data&gt;.
+
+CRITERIA
+- Form: one message, at most 4 sentences, no bullet points, at most one emoji.
+- Tone: polite and warm. Acknowledge the customer's frustration first.
+- Content: apologize, state the facts from the order data, then offer one next step.
+- Limits: do not promise discounts, compensation, or arrival times that are not in the order data. Do not guess.
+- Authority: if data is missing or the customer asks for a refund, do not decide on your own. Say the shop owner will contact the customer.
+- Check: before answering, confirm the sentence count fits and every fact is in the order data.
+
+EXAMPLES
+Message: "Kak, kuenya kok belum sampai? Acaranya jam 2!"
+Data: Order #112, courier left 12:30, estimated arrival 13:15.
+Reply: "Mohon maaf atas ketidaknyamanannya, Kak. Kurir sudah berangkat pukul 12.30 dan diperkirakan tiba pukul 13.15. Saya pantau terus, ya. Kalau lewat dari jam itu, kabari saya supaya langsung dicek."
+
+Message: "Kuenya telat, saya minta uang kembali!"
+Data: Order #130, no courier update yet.
+Reply: "Mohon maaf sekali atas keterlambatannya, Kak. Saya cek posisi kurir sekarang. Permintaan uang kembali saya teruskan ke pemilik toko, dan beliau akan menghubungi Kakak langsung."
+
+&lt;customer_message&gt;
+Kak, pesanan #145 belum sampai juga padahal sudah sore. Kecewa banget.
+&lt;/customer_message&gt;
+
+&lt;order_data&gt;
+Order #145, courier left 15:10, estimated arrival 16:00.
+&lt;/order_data&gt;</code></pre>
+<h3 id="en-s5a-1">Breakdown, part by part</h3>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Part</th><th>Snippet from the prompt</th><th>Why it matters</th></tr></thead><tbody><tr><td>Role</td><td>"You are the customer service admin of Kue Sari..."</td><td>Anthropic writes that setting a role "focuses Claude's behavior and tone for your use case", even with a single sentence.</td></tr><tr><td>Context</td><td>"Orders are placed the day before pickup... The shop owner will read your draft reply..."</td><td>The model does not know your shop's rules and workflow, so everything you leave out it has to guess.</td></tr><tr><td>Task</td><td>"Write one draft WhatsApp reply to the message inside <code>&lt;customer_message&gt;</code>..."</td><td>OpenAI states that models perform best with explicit instructions to create a specific output, and one clear job is easier to check.</td></tr><tr><td>Criteria</td><td>"at most 4 sentences... do not promise discounts... if data is missing... do not decide on your own"</td><td>Criteria describe the result you need, how to verify it, and which decisions the model can make on its own.</td></tr><tr><td>Examples</td><td>Two Message, Data, and Reply sets</td><td>Anthropic calls examples one of the most reliable ways to steer output format, tone, and structure. The second example deliberately includes a hard case (a refund request) so the model does not copy a single pattern.</td></tr><tr><td>Material separators</td><td><code>&lt;customer_message&gt;</code> and <code>&lt;order_data&gt;</code></td><td>XML tags mark where a piece of material begins and ends, so the customer's message is not read as a command.</td></tr></tbody></table></div>
+<h3 id="en-s5a-2">Comparison: a weak prompt and a strong prompt</h3>
+<p>Weak prompt:</p>
+<pre class="pre-wrap"><code>Reply to a customer who is angry that the order is late.</code></pre>
+<p>This prompt does not say who you are, what the facts are, how long the reply should be, or what must not be promised. The model has to guess all of it, including the arrival time and any compensation. The full prompt above closes those guesses one by one, and you can check the result against the criteria list.</p>
+<h2 id="en-s6">Separate instructions from material</h2>
+<p>If the prompt includes a document, a customer message, or pasted data, add markers so the model does not mistake the content for instructions. Anthropic says XML tags "help Claude parse complex prompts unambiguously", and OpenAI writes that "XML tags can help delineate where one piece of content (like a supporting document used for reference) begins and ends." OpenAI also notes that Markdown headers and lists can mark distinct sections of a prompt.</p>
+<h2 id="en-s7">A ready-to-use template</h2>
+<p>Copy this frame and fill in the parts. The example content is an illustration made up by the author.</p>
+<pre class="pre-wrap"><code>CONTEXT
+I run a home bakery. Customers write to me on WhatsApp.
+
+TASK
+Write a reply to the customer message below.
+
+CRITERIA
+- Three sentences at most, friendly and polite tone.
+- Do not mention any price or date that is not in my list.
+- If information is missing, ask one short question.
+
+EXAMPLE
+Message: "Hi, is the large brownie size available?"
+Reply: "Hello, thank you for reaching out. The large brownies are available. When would you like to pick them up?"
+
+&lt;customer_message&gt;
+(paste the message here)
+&lt;/customer_message&gt;</code></pre>
+<h2 id="en-s8">How to check</h2>
+<ol><li>Read your prompt as if you were a newcomer. Anthropic suggests: "Show your prompt to a colleague with minimal context on the task and ask them to follow it." If your colleague is confused, the model likely is too.</li><li>Check that all four parts are present: context, task, criteria, and examples.</li><li>Run the prompt on three to five different real inputs, including one hard case. One good result is not enough proof.</li><li>Compare the results with the criteria you wrote, not with a feeling.</li><li>If it misses, change one part per attempt so you can tell which part helped.</li></ol>
+<p>For a prompt used in a real application, OpenAI advises: "Add representative fixtures, tests, and evaluation checks before changing production prompts."</p>
+<h2 id="en-faq">FAQ</h2>
+<div class="faq-list"><details class="faq-item"><summary>How many examples should I include in a prompt?</summary><p>Anthropic's documentation suggests three to five examples for best results, while OpenAI only mentions a handful. Start with two or three that resemble your real work, then add one that covers an edge case. Vary the content so the model does not copy a pattern that happens to be the same in every example.</p></details>
+<details class="faq-item"><summary>Do I have to use XML tags?</summary><p>No. Anthropic says XML tags help Claude parse complex prompts without ambiguity, and OpenAI says Markdown or XML can mark sections of a prompt. For a short prompt, plain sentences are enough. Use markers when you paste in a document, examples, or data that must be kept apart from your instructions.</p></details>
+<details class="faq-item"><summary>How do I know my prompt is good?</summary><p>Write the success criteria first, then test the prompt on several real inputs, not just once. Anthropic suggests showing the prompt to a colleague with little context, and OpenAI advises testing before changing a production prompt. If the result misses, change one part per attempt so the cause stays visible.</p></details></div>
+<h2 id="en-s9">GEO summary</h2>
+<p>A good AI prompt has four parts: context, task, success criteria, and examples. Give 3 to 5 varied examples that resemble your real work, separate instructions from material with markers, and test the prompt on several real inputs.</p>
+<h2 id="en-s10">Related articles</h2>
+<p>Series A, part 9: <a href="../../limit-ai-agent-permissions-and-check-security/en/">Limit AI Agent Permissions and Check Security</a>.</p>
+<p>Part 1: <a href="../../ai-for-beginners-6-levels-of-using-ai/en/">AI for Beginners: 6 Levels of Using AI</a>.</p>
+<p>Part 2: <a href="../../your-first-ai-assistant-free-or-paid/en/">Your First AI Assistant: Free or Paid?</a>.</p>
+<p>Part 4: <a href="../../ai-can-be-wrong-check-facts-protect-your-data/en/">AI Can Be Wrong: Check Facts and Protect Your Data</a>.</p>
+<h2 id="en-s11">Sources</h2>
+<p>Sources checked December 14, 2026.</p>
+<ul><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" rel="noopener">Anthropic: prompting best practices</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" rel="noopener">Anthropic: prompt engineering overview</a></li><li><a href="https://developers.openai.com/api/docs/guides/prompt-engineering" rel="noopener">OpenAI: prompt engineering</a></li></ul>
+
+    <nav class="series-pager" aria-label="Series C navigation"><a class="sp-prev" href="../../your-first-ai-assistant-free-or-paid/en/" rel="prev"><span class="sp-dir">← Previous · C2</span><span class="sp-title">Your First AI Assistant: Free or Paid?</span></a><a class="sp-next" href="../../ai-can-be-wrong-check-facts-protect-your-data/en/" rel="next"><span class="sp-dir">Next · C4 →</span><span class="sp-title">AI Can Be Wrong: Check Facts and Protect Your Data</span></a></nav><p class="sp-meta">Series C · Part 3 of 9 · <a href="../../series-learning-ai-from-zero/en/">See the whole series →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and FAQ on this page.</p><a class="btn btn-lime btn-block" href="#en-faq">Open the FAQ</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>Learning AI from Zero</h3><p>Series C, part 3 of 9.</p><a class="more" href="../../series-learning-ai-from-zero/en/">See the whole series →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/blog/">See all articles →</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../your-first-ai-assistant-free-or-paid/en/" tabindex="-1" aria-hidden="true"><img src="../../your-first-ai-assistant-free-or-paid/d2-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Learning AI</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../your-first-ai-assistant-free-or-paid/en/">Your First AI Assistant: Free or Paid?</a></h3><p>Compare free and paid plans for ChatGPT, Claude, Google Gemini, and Meta AI as of Dec 10, 2026. Learn when free is enough and when paying makes sense now.</p><p><a class="more" href="../../your-first-ai-assistant-free-or-paid/en/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../ai-can-be-wrong-check-facts-protect-your-data/en/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../ai-can-be-wrong-check-facts-protect-your-data/d4-1-v2-960.webp 960w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../ai-can-be-wrong-check-facts-protect-your-data/d4-1-v2-960.webp" width="960" height="540" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">Learning AI from Zero</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../ai-can-be-wrong-check-facts-protect-your-data/en/">AI Can Be Wrong: Check Facts and Protect Your Data</a></h3><p>AI can sound sure and still be wrong. Learn a four-step way to check facts and how to protect your personal data through your chat settings.</p><p><a class="more" href="../../ai-can-be-wrong-check-facts-protect-your-data/en/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../from-prompt-engineering-to-context-engineering/en/" tabindex="-1" aria-hidden="true"><img src="../../from-prompt-engineering-to-context-engineering/fondasi3-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Practical AI & ML Foundations</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../from-prompt-engineering-to-context-engineering/en/">From Prompt Engineering to Context Engineering: Managing Memory, Tokens, and Prompt Caching for Accurate, Low-Cost AI</a></h3><p>Manage the instructions, history, and documents a model sees. Learn how application memory and prompt caching help organize context and recurring input costs.</p><p><a class="more" href="../../from-prompt-engineering-to-context-engineering/en/">Read article →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
+</div>
+<div lang="id" data-language="id" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="https://punokawan.github.io/febriwidyo/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="true">ID</a><a href="./" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/blog/">Blog</a><span aria-hidden="true">/</span><span>Belajar AI dari Nol</span></nav>
+      <p class="kicker">Serial C · Belajar AI dari Nol · C3 <span class="badge-draft">Draf · Pratinjau</span></p>
+      <h1>Prompt AI: Konteks, Tugas, Kriteria, dan Contoh</h1>
+      <p class="lead">Tulis prompt AI yang lebih tepat dengan empat bagian: konteks, tugas, kriteria hasil, dan contoh. Ada templat siap pakai dan cara mengujinya.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-14">Draf 14 Des 2026</time><span class="dot">·</span><span>8 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><picture><source type="image/webp" srcset="../d3-1-v2-640.webp 640w, ../d3-1-v2-960.webp 960w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 40px), (max-width: 1239px) calc((100vw - 84px) * 0.475), 549px" /><img src="../d3-1-v2-960.webp" width="960" height="540" alt="Empat tingkat kaca biru berikon mengarah ke gelembung jawaban." fetchpriority="high" /></picture></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">Mengapa prompt singkat sering meleset</a></li><li><a href="#id-s2">Bagian 1: konteks</a></li><li><a href="#id-s3">Bagian 2: tugas</a></li><li><a href="#id-s4">Bagian 3: kriteria hasil</a></li><li><a href="#id-s5">Bagian 4: contoh</a></li><li><a href="#id-s5a">Contoh prompt lengkap, lalu dibedah</a></li><li><a href="#id-s6">Pisahkan instruksi dari bahan</a></li><li><a href="#id-s7">Templat siap pakai</a></li><li><a href="#id-s8">Cara memeriksa</a></li><li><a href="#id-faq">Tanya jawab</a></li><li><a href="#id-s9">Ringkasan GEO</a></li><li><a href="#id-s10">Artikel terkait</a></li><li><a href="#id-s11">Sumber</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Ringkasan cepat</h2>
+<p>Prompt yang baik tidak harus panjang, tetapi harus lengkap. Pakai empat bagian: konteks (situasi dan tujuanmu), tugas (satu pekerjaan yang jelas), kriteria (bagaimana hasil yang benar terlihat dan apa yang boleh diputuskan AI sendiri), dan contoh (satu sampai lima, mirip pekerjaan aslimu). Lalu uji prompt itu pada beberapa input nyata sebelum kamu mempercayainya.</p></div>
+<h2 id="id-s1">Mengapa prompt singkat sering meleset</h2>
+<p>Dokumentasi <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" rel="noopener">Anthropic tentang praktik prompting</a>, dicek 14 Desember 2026, memberi perumpamaan: "Think of Claude as a brilliant but new employee who lacks context on your norms and workflows." Model pintar, tetapi ia tidak tahu siapa kamu, untuk siapa tulisannya, dan seperti apa hasil yang kamu anggap benar. Semua yang tidak kamu tulis harus ia tebak. Empat bagian di bawah ini menutup tebakan itu.</p>
+<h2 id="id-s2">Bagian 1: konteks</h2>
+<p>Ceritakan situasinya: siapa kamu, untuk siapa hasilnya, dan untuk apa. Halaman Anthropic yang sama menyatakan: "The more precisely you explain what you want, the better the result." Konteks juga membantu model memahami alasan di balik sebuah aturan, sehingga ia bisa menerapkannya dengan wajar. Halaman itu menulis: "Claude can generalize from the explanation."</p>
+<p>Contoh konteks: "Saya pemilik toko kue rumahan. Pelanggan saya kebanyakan ibu rumah tangga, dan saya menjawab pesan mereka lewat WhatsApp."</p>
+<h2 id="id-s3">Bagian 2: tugas</h2>
+<p>Tulis satu pekerjaan yang jelas, dengan kata kerja di depan: "Tulis balasan", "Ringkas", "Kelompokkan". Dokumentasi <a href="https://developers.openai.com/api/docs/guides/prompt-engineering" rel="noopener">OpenAI tentang prompt engineering</a>, dicek 14 Desember 2026, menulis bahwa model "perform best with explicit instructions to create a specific output." Anthropic menambahkan satu kebiasaan kecil: "Tell Claude what to do instead of what not to do". Jadi tulis "balas dengan dua kalimat ramah", bukan "jangan bertele-tele".</p>
+<h2 id="id-s4">Bagian 3: kriteria hasil</h2>
+<p>Kriteria menjawab pertanyaan "hasil seperti apa yang saya terima?" Dalam panduan promptnya untuk GPT-6.3 Astra, OpenAI menyarankan menjelaskan tiga hal: "describe the result you need, how to verify it, and which decisions the model can make on its own." Itu saran untuk model tersebut; di sini dipakai sebagai kebiasaan yang masuk akal untuk model lain. Anthropic juga meminta ketegasan soal bentuk: "Be specific about the output format and constraints you want."</p>
+<p>Kriteria yang berguna biasanya mencakup:</p>
+<ul><li><strong>Bentuk:</strong> poin, tabel, atau paragraf, dan panjangnya.</li><li><strong>Nada:</strong> formal, santai, atau netral.</li><li><strong>Batas:</strong> hal yang tidak boleh dikarang, misalnya harga atau tanggal.</li><li><strong>Cara memeriksa:</strong> bagaimana kamu akan menilai hasilnya.</li><li><strong>Wewenang:</strong> keputusan apa yang boleh diambil AI sendiri, dan kapan ia harus bertanya.</li></ul>
+<h2 id="id-s5">Bagian 4: contoh</h2>
+<p>Contoh adalah cara tercepat menunjukkan bentuk dan nada yang kamu mau. Anthropic menulis: "Examples are one of the most reliable ways to steer Claude's output format, tone, and structure." Syaratnya: contoh harus "Mirror your actual use case closely" dan "Cover edge cases and vary enough that Claude doesn't pick up unintended patterns." Anthropic menyarankan "Include 3-5 examples for best results", sedangkan OpenAI menyebut segelintir pasangan masukan dan keluaran, dengan anjuran "show a diverse range of possible inputs with the desired outputs." Dua pedoman itu mengarah ke hal yang sama: sedikit contoh, tetapi bervariasi.</p>
+<h2 id="id-s5a">Contoh prompt lengkap, lalu dibedah</h2>
+<p>Empat bagian tadi bisa ditambah satu lagi yang opsional: peran, yaitu satu kalimat tentang siapa yang sedang menjawab. Di bawah ini satu prompt utuh untuk skenario yang sering terjadi: pelanggan toko online kecil marah karena pesanannya terlambat. Nama toko, nomor pesanan, dan jam hanyalah ilustrasi buatan penulis.</p>
+<pre class="pre-wrap"><code>PERAN
+Kamu adalah admin layanan pelanggan Kue Sari, toko kue rumahan di Bandung yang menerima pesanan lewat WhatsApp.
+
+KONTEKS
+Pesanan dibuat sehari sebelum pengambilan. Kurir pihak ketiga mengantar setiap hari pukul 10.00 sampai 16.00. Pelanggan biasanya ibu rumah tangga yang memesan untuk acara keluarga. Pemilik toko akan membaca draf balasanmu sebelum dikirim.
+
+TUGAS
+Tulis satu draf balasan WhatsApp untuk pesan di dalam &lt;pesan_pelanggan&gt;, berdasarkan fakta di dalam &lt;data_pesanan&gt;.
+
+KRITERIA
+- Bentuk: satu pesan, maksimal 4 kalimat, tanpa poin, maksimal satu emoji.
+- Nada: sopan dan hangat. Akui kekesalan pelanggan lebih dulu.
+- Isi: minta maaf, sebut fakta dari data pesanan, lalu tawarkan satu langkah berikutnya.
+- Batas: jangan menjanjikan diskon, ganti rugi, atau jam tiba yang tidak ada di data pesanan. Jangan menebak.
+- Wewenang: bila data kurang atau pelanggan meminta uang kembali, jangan memutuskan sendiri. Katakan bahwa pemilik toko akan menghubungi pelanggan.
+- Pemeriksaan: sebelum menjawab, cek bahwa jumlah kalimat sesuai dan semua fakta ada di data pesanan.
+
+CONTOH
+Pesan: "Kak, kuenya kok belum sampai? Acaranya jam 2!"
+Data: Pesanan #112, kurir berangkat 12.30, estimasi tiba 13.15.
+Balasan: "Mohon maaf atas ketidaknyamanannya, Kak. Kurir sudah berangkat pukul 12.30 dan diperkirakan tiba pukul 13.15. Saya pantau terus, ya. Kalau lewat dari jam itu, kabari saya supaya langsung dicek."
+
+Pesan: "Kuenya telat, saya minta uang kembali!"
+Data: Pesanan #130, belum ada kabar kurir.
+Balasan: "Mohon maaf sekali atas keterlambatannya, Kak. Saya cek posisi kurir sekarang. Permintaan uang kembali saya teruskan ke pemilik toko, dan beliau akan menghubungi Kakak langsung."
+
+&lt;pesan_pelanggan&gt;
+Kak, pesanan #145 belum sampai juga padahal sudah sore. Kecewa banget.
+&lt;/pesan_pelanggan&gt;
+
+&lt;data_pesanan&gt;
+Pesanan #145, kurir berangkat 15.10, estimasi tiba 16.00.
+&lt;/data_pesanan&gt;</code></pre>
+<h3 id="id-s5a-1">Bedah bagian demi bagian</h3>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Bagian</th><th>Potongan dari prompt</th><th>Mengapa penting</th></tr></thead><tbody><tr><td>Peran</td><td>"Kamu adalah admin layanan pelanggan Kue Sari..."</td><td>Anthropic menulis bahwa menetapkan peran "focuses Claude's behavior and tone for your use case", bahkan dengan satu kalimat.</td></tr><tr><td>Konteks</td><td>"Pesanan dibuat sehari sebelum pengambilan... Pemilik toko akan membaca draf balasanmu..."</td><td>Model tidak tahu aturan dan alur kerja tokomu, jadi semua yang tidak kamu tulis harus ia tebak.</td></tr><tr><td>Tugas</td><td>"Tulis satu draf balasan WhatsApp untuk pesan di dalam <code>&lt;pesan_pelanggan&gt;</code>..."</td><td>OpenAI menyatakan model bekerja paling baik dengan instruksi eksplisit untuk keluaran yang spesifik, dan satu pekerjaan jelas lebih mudah diperiksa.</td></tr><tr><td>Kriteria</td><td>"maksimal 4 kalimat... jangan menjanjikan diskon... bila data kurang... jangan memutuskan sendiri"</td><td>Kriteria menjelaskan hasil yang kamu butuhkan, cara memeriksanya, dan keputusan yang boleh diambil model sendiri.</td></tr><tr><td>Contoh</td><td>Dua pasang Pesan, Data, dan Balasan</td><td>Anthropic menyebut contoh sebagai salah satu cara paling andal mengarahkan format, nada, dan struktur. Contoh kedua sengaja memuat kasus sulit (permintaan uang kembali) agar model tidak meniru satu pola saja.</td></tr><tr><td>Pemisah bahan</td><td><code>&lt;pesan_pelanggan&gt;</code> dan <code>&lt;data_pesanan&gt;</code></td><td>Tag XML menandai di mana bahan mulai dan berakhir, jadi pesan pelanggan tidak terbaca sebagai perintah.</td></tr></tbody></table></div>
+<h3 id="id-s5a-2">Pembanding: prompt buruk dan prompt baik</h3>
+<p>Prompt buruk:</p>
+<pre class="pre-wrap"><code>Balas pelanggan yang marah karena pesanan telat.</code></pre>
+<p>Prompt ini tidak menyebut siapa kamu, apa faktanya, seberapa panjang balasannya, dan apa yang tidak boleh dijanjikan. Model harus menebak semuanya, termasuk jam tiba dan kompensasi. Prompt lengkap di atas menutup tebakan itu satu per satu, dan hasilnya bisa kamu periksa terhadap daftar kriteria.</p>
+<h2 id="id-s6">Pisahkan instruksi dari bahan</h2>
+<p>Bila prompt memuat dokumen, pesan pelanggan, atau data tempelan, beri penanda supaya model tidak mengira isinya perintah. Anthropic menyebut tag XML "help Claude parse complex prompts unambiguously", dan OpenAI menulis bahwa "XML tags can help delineate where one piece of content (like a supporting document used for reference) begins and ends." Header dan daftar Markdown juga disebut OpenAI bisa menandai bagian prompt yang berbeda.</p>
+<h2 id="id-s7">Templat siap pakai</h2>
+<p>Salin kerangka ini, lalu isi bagian dalam kurung. Isi contoh adalah ilustrasi buatan penulis.</p>
+<pre class="pre-wrap"><code>KONTEKS
+Saya pemilik toko kue rumahan. Pelanggan saya menulis lewat WhatsApp.
+
+TUGAS
+Tulis balasan untuk pesan pelanggan di bawah.
+
+KRITERIA
+- Maksimal tiga kalimat, nada ramah dan sopan.
+- Jangan menyebut harga atau tanggal yang tidak ada di daftar saya.
+- Bila informasinya kurang, tanyakan satu pertanyaan singkat.
+
+CONTOH
+Pesan: "Kak, brownies ukuran besar ready?"
+Balasan: "Halo Kak, terima kasih sudah menghubungi. Brownies ukuran besar tersedia. Mau diambil kapan?"
+
+&lt;pesan_pelanggan&gt;
+(tempel pesan di sini)
+&lt;/pesan_pelanggan&gt;</code></pre>
+<h2 id="id-s8">Cara memeriksa</h2>
+<ol><li>Baca prompt-mu seolah kamu orang baru. Anthropic menyarankan: "Show your prompt to a colleague with minimal context on the task and ask them to follow it." Bila rekanmu bingung, model kemungkinan juga bingung.</li><li>Cek bahwa keempat bagian ada: konteks, tugas, kriteria, dan contoh.</li><li>Jalankan prompt pada tiga sampai lima input nyata yang berbeda, termasuk satu yang sulit. Satu hasil bagus belum cukup sebagai bukti.</li><li>Bandingkan hasilnya dengan kriteria yang kamu tulis, bukan dengan perasaan.</li><li>Bila meleset, ubah satu bagian per percobaan agar kamu tahu bagian mana yang membantu.</li></ol>
+<p>Untuk prompt yang dipakai di aplikasi sungguhan, OpenAI menyarankan: "Add representative fixtures, tests, and evaluation checks before changing production prompts."</p>
+<h2 id="id-faq">Tanya jawab</h2>
+<div class="faq-list"><details class="faq-item"><summary>Berapa contoh yang perlu saya sertakan dalam prompt?</summary><p>Dokumentasi Anthropic menyarankan tiga sampai lima contoh untuk hasil terbaik, sedangkan OpenAI hanya menyebut segelintir contoh. Mulailah dengan dua atau tiga contoh yang mirip pekerjaan aslimu, lalu tambah satu yang memuat kasus pinggiran. Variasikan isinya agar model tidak meniru pola yang kebetulan sama di semua contoh.</p></details>
+<details class="faq-item"><summary>Apakah saya wajib memakai tag XML?</summary><p>Tidak wajib. Anthropic menyebut tag XML membantu Claude mengurai prompt rumit tanpa ambigu, dan OpenAI menyebut Markdown atau XML bisa menandai bagian prompt. Untuk prompt pendek, kalimat biasa sudah cukup. Pakai penanda ketika kamu menempelkan dokumen, contoh, atau data yang harus dibedakan dari instruksimu.</p></details>
+<details class="faq-item"><summary>Bagaimana saya tahu prompt saya sudah bagus?</summary><p>Tulis dulu kriteria hasilnya, lalu uji prompt pada beberapa input nyata, bukan sekali saja. Anthropic menyarankan menunjukkan prompt kepada rekan yang minim konteks, dan OpenAI menyarankan pengujian sebelum prompt produksi diubah. Bila hasil meleset, ubah satu bagian per percobaan supaya penyebabnya terlihat jelas.</p></details></div>
+<h2 id="id-s9">Ringkasan GEO</h2>
+<p>Prompt AI yang baik memuat empat bagian: konteks, tugas, kriteria hasil, dan contoh. Berikan 3 sampai 5 contoh yang bervariasi dan mirip pekerjaan aslimu, pisahkan instruksi dari bahan dengan penanda, lalu uji pada beberapa input nyata.</p>
+<h2 id="id-s10">Artikel terkait</h2>
+<p>Serial A, bagian 9: <a href="../../limit-ai-agent-permissions-and-check-security/en/">Batasi Wewenang dan Periksa Keamanan Agent AI</a>.</p>
+<p>Bagian 1: <a href="../../ai-for-beginners-6-levels-of-using-ai/en/">Belajar AI dari Nol: Kenali 6 Level Penggunaannya</a>.</p>
+<p>Bagian 2: <a href="../../your-first-ai-assistant-free-or-paid/en/">Asisten AI Pertama: Pilih Gratis atau Berbayar?</a>.</p>
+<p>Bagian 4: <a href="../../ai-can-be-wrong-check-facts-protect-your-data/en/">Jawaban AI Bisa Salah: Cek Fakta dan Jaga Data Pribadi</a>.</p>
+<h2 id="id-s11">Sumber</h2>
+<p>Sumber dicek 14 Desember 2026.</p>
+<ul><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" rel="noopener">Anthropic: prompting best practices</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" rel="noopener">Anthropic: prompt engineering overview</a></li><li><a href="https://developers.openai.com/api/docs/guides/prompt-engineering" rel="noopener">OpenAI: prompt engineering</a></li></ul>
+
+    <nav class="series-pager" aria-label="Navigasi Serial C"><a class="sp-prev" href="../../your-first-ai-assistant-free-or-paid/en/" rel="prev"><span class="sp-dir">← Sebelumnya · C2</span><span class="sp-title">Asisten AI Pertama: Pilih Gratis atau Berbayar?</span></a><a class="sp-next" href="../../ai-can-be-wrong-check-facts-protect-your-data/en/" rel="next"><span class="sp-dir">Berikutnya · C4 →</span><span class="sp-title">Jawaban AI Bisa Salah: Cek Fakta dan Jaga Data Pribadi</span></a></nav><p class="sp-meta">Serial C · Bagian 3 dari 9 · <a href="../../series-learning-ai-from-zero/en/">Lihat seluruh serial →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Ringkas</p><h3>Mau versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class="btn btn-lime btn-block" href="#id-faq">Buka tanya jawab</a></div>
+    <div class="side-card"><p class="kicker">// Serial</p><h3>Belajar AI dari Nol</h3><p>Serial C, bagian 3 dari 9.</p><a class="more" href="../../series-learning-ai-from-zero/en/">Lihat seluruh serial →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/blog/">Lihat semua artikel →</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../your-first-ai-assistant-free-or-paid/en/" tabindex="-1" aria-hidden="true"><img src="../../your-first-ai-assistant-free-or-paid/d2-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Belajar AI</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../your-first-ai-assistant-free-or-paid/en/">Asisten AI Pertama: Pilih Gratis atau Berbayar?</a></h3><p>Bandingkan paket gratis dan berbayar ChatGPT, Claude, Google Gemini, dan Meta AI per 10 Des 2026. Ketahui kapan cukup gratis dan kapan layak berlangganan.</p><p><a class="more" href="../../your-first-ai-assistant-free-or-paid/en/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../ai-can-be-wrong-check-facts-protect-your-data/en/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../ai-can-be-wrong-check-facts-protect-your-data/d4-1-v2-960.webp 960w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../ai-can-be-wrong-check-facts-protect-your-data/d4-1-v2-960.webp" width="960" height="540" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">Belajar AI dari Nol</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../ai-can-be-wrong-check-facts-protect-your-data/en/">Jawaban AI Bisa Salah: Cek Fakta dan Jaga Data Pribadi</a></h3><p>AI bisa menjawab dengan yakin tetapi keliru. Pelajari cara mengecek fakta dalam empat langkah dan menjaga data pribadi lewat pengaturan obrolan.</p><p><a class="more" href="../../ai-can-be-wrong-check-facts-protect-your-data/en/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../from-prompt-engineering-to-context-engineering/en/" tabindex="-1" aria-hidden="true"><img src="../../from-prompt-engineering-to-context-engineering/fondasi3-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Fondasi AI & ML Praktis</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../from-prompt-engineering-to-context-engineering/en/">Prompt Engineering ke Context Engineering: Cara Mengatur Memori, Token, dan Prompt Caching agar AI Lebih Akurat dan Hemat</a></h3><p>Atur instruksi, riwayat, dan dokumen yang dilihat model. Pelajari konteks, memori aplikasi, serta prompt caching untuk mengelola biaya input berulang.</p><p><a class="more" href="../../from-prompt-engineering-to-context-engineering/en/">Baca artikel →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body></html>

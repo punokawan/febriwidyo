@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Structured Output and Simple Evals</title>
+<meta name="description" content="Use a JSON schema for LLM output, handle refusals and incomplete responses, and measure quality with simple evaluations you can repeat." />
+<link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/structured-output-and-simple-evals/en/" />
+<link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/structured-output-and-simple-evals/en/" />
+<link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/structured-output-and-simple-evals/id/" />
+<link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/structured-output-and-simple-evals/" />
+<link rel="icon" href="../../assets/favicon-green.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../assets/site.css" />
+<link rel="stylesheet" href="../../assets/preview.css" />
+<style id="theme">:root{--accent:#9a6300;}</style>
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/structured-output-and-simple-evals/en/" />
+<meta property="og:title" content="Structured Output and Simple Evals" />
+<meta property="og:description" content="Use a JSON schema for LLM output, handle refusals and incomplete responses, and measure quality with simple evaluations you can repeat." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/structured-output-and-simple-evals/fondasi4-1.webp" />
+<meta property="og:image:alt" content="Rows of blue cubes pass through a gate with a gold checkmark." />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Structured Output and Simple Evals" />
+<meta name="twitter:description" content="Use a JSON schema for LLM output, handle refusals and incomplete responses, and measure quality with simple evaluations you can repeat." />
+<meta name="twitter:image" content="https://punokawan.github.io/febriwidyo/blog/structured-output-and-simple-evals/fondasi4-1.webp" />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Structured Output and Simple Evals",
+      "alternativeHeadline": "Structured Output dan Evaluasi Sederhana",
+      "description": "Use a JSON schema for LLM output, handle refusals and incomplete responses, and measure quality with simple evaluations you can repeat.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo",
+        "url": "https://punokawan.github.io/febriwidyo/"
+      },
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "url": "https://punokawan.github.io/febriwidyo/blog/structured-output-and-simple-evals/en/",
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/structured-output-and-simple-evals/en/",
+      "image": "https://punokawan.github.io/febriwidyo/blog/structured-output-and-simple-evals/fondasi4-1.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does JSON mode differ from structured output?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "JSON mode ensures valid JSON but does not by itself ensure that fields and values follow your application contract. Structured output adds schema constraints under supported conditions. Still check response status, model support, and business rules before allowing the returned data to drive the next step in your application."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a schema guarantee a correct answer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A schema helps ensure data structure, such as required fields and allowed categories, but a model can still choose the wrong category for a message. Use examples with reference answers to evaluate meaning. Add business rule validation before using results to make decisions or take actions in the application."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should happen after a refusal or truncated response?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check response status before treating content as complete data. Keep refusals, truncated responses, and API failures separate from the normal success path. Use the indicators documented by your provider. Do not fill missing fields with plausible guesses, because subsequent actions could then depend on a result that was never completed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is an eval, and why use one?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An eval is a planned check of whether results meet defined success criteria. For classification, compare output categories with reference categories across the same message set. Repeat the evaluation after changing a prompt or model so improvement decisions do not depend solely on a few answers that happen to look convincing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many test examples are enough to start?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As an author recommendation, start with 20 to 50 examples covering clear, ambiguous, and unexpected messages. This count is not a sufficiency standard. Add cases from real failures, check reference answer quality, and expand evaluation according to the diversity of inputs and the consequences of mistakes in your application."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://punokawan.github.io/febriwidyo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://punokawan.github.io/febriwidyo/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Structured Output and Simple Evals",
+          "item": "https://punokawan.github.io/febriwidyo/blog/structured-output-and-simple-evals/en/"
+        }
+      ]
+    }
+  ]
+}</script>
+<script id="fw-config" type="application/json">{"page":"en","titles":{"id":"Structured Output dan Evaluasi Sederhana","en":"Structured Output and Simple Evals"},"descriptions":{"id":"Gunakan skema JSON untuk keluaran LLM, tangani penolakan dan respons tidak lengkap, lalu ukur mutu dengan evaluasi sederhana yang bisa diulang.","en":"Use a JSON schema for LLM output, handle refusals and incomplete responses, and measure quality with simple evaluations you can repeat."},"faq":{"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Apa bedanya JSON mode dan structured output?","acceptedAnswer":{"@type":"Answer","text":"JSON mode memastikan keluaran berbentuk JSON yang valid, tetapi tidak dengan sendirinya memastikan field dan nilainya mengikuti kontrak aplikasi. Structured output menambahkan pembatasan skema pada kondisi yang didukung. Tetap periksa status respons, dukungan model, dan aturan bisnis sebelum memakai data untuk langkah berikutnya dalam aplikasi."}},{"@type":"Question","name":"Apakah skema menjamin jawaban benar?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Skema membantu memastikan bentuk data, misalnya field wajib dan kategori yang diizinkan, tetapi model masih bisa memilih kategori yang salah untuk isi pesan. Gunakan contoh berjawaban acuan untuk menilai makna. Tambahkan validasi aturan bisnis sebelum hasil dipakai untuk keputusan atau tindakan di aplikasi."}},{"@type":"Question","name":"Apa yang dilakukan jika model menolak atau respons terpotong?","acceptedAnswer":{"@type":"Answer","text":"Periksa status respons sebelum membaca hasil sebagai data lengkap. Pisahkan penolakan, respons terpotong, dan kegagalan API dari jalur hasil normal. Gunakan penanda yang didokumentasikan penyedia. Jangan mengisi field hilang dengan tebakan yang terlihat sah, karena tindakan berikutnya dapat memakai hasil yang sebenarnya belum selesai."}},{"@type":"Question","name":"Apa itu eval dan mengapa perlu?","acceptedAnswer":{"@type":"Answer","text":"Eval adalah pemeriksaan terencana untuk melihat apakah hasil memenuhi kriteria sukses. Dalam contoh klasifikasi, bandingkan kategori keluaran dengan kategori acuan pada kumpulan pesan yang sama. Ulangi setelah prompt atau model berubah agar keputusan perbaikan tidak hanya bergantung pada beberapa jawaban yang kebetulan terlihat meyakinkan."}},{"@type":"Question","name":"Berapa contoh uji yang cukup untuk mulai?","acceptedAnswer":{"@type":"Answer","text":"Sebagai saran penulis, mulai dengan 20 sampai 50 contoh yang mencakup pesan jelas, ambigu, dan di luar kategori. Jumlah itu bukan standar kecukupan. Tambahkan kasus dari kegagalan nyata, periksa kualitas jawaban acuan, dan perluas evaluasi mengikuti keragaman serta dampak kesalahan dalam aplikasi yang dibangun."}}]},"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How does JSON mode differ from structured output?","acceptedAnswer":{"@type":"Answer","text":"JSON mode ensures valid JSON but does not by itself ensure that fields and values follow your application contract. Structured output adds schema constraints under supported conditions. Still check response status, model support, and business rules before allowing the returned data to drive the next step in your application."}},{"@type":"Question","name":"Does a schema guarantee a correct answer?","acceptedAnswer":{"@type":"Answer","text":"No. A schema helps ensure data structure, such as required fields and allowed categories, but a model can still choose the wrong category for a message. Use examples with reference answers to evaluate meaning. Add business rule validation before using results to make decisions or take actions in the application."}},{"@type":"Question","name":"What should happen after a refusal or truncated response?","acceptedAnswer":{"@type":"Answer","text":"Check response status before treating content as complete data. Keep refusals, truncated responses, and API failures separate from the normal success path. Use the indicators documented by your provider. Do not fill missing fields with plausible guesses, because subsequent actions could then depend on a result that was never completed."}},{"@type":"Question","name":"What is an eval, and why use one?","acceptedAnswer":{"@type":"Answer","text":"An eval is a planned check of whether results meet defined success criteria. For classification, compare output categories with reference categories across the same message set. Repeat the evaluation after changing a prompt or model so improvement decisions do not depend solely on a few answers that happen to look convincing."}},{"@type":"Question","name":"How many test examples are enough to start?","acceptedAnswer":{"@type":"Answer","text":"As an author recommendation, start with 20 to 50 examples covering clear, ambiguous, and unexpected messages. This count is not a sufficiency standard. Add cases from real failures, check reference answer quality, and expand evaluation according to the diversity of inputs and the consequences of mistakes in your application."}}]}},"copy":{"id":{"copy":"Salin","done":"Tersalin","fail":"Gagal menyalin","aria":"Salin perintah"},"en":{"copy":"Copy","done":"Copied!","fail":"Copy failed","aria":"Copy command"}},"checklist":{"id":{"count":"{x} dari {n} selesai","reset":"Reset centang","note":"Centangmu hanya tersimpan di browser ini."},"en":{"count":"{x} of {n} done","reset":"Reset checks","note":"Your checks are saved only in this browser."}}}</script>
+</head><body data-pm-key="structured-output-and-simple-evals-pm">
+<div lang="en" data-language="en">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="https://punokawan.github.io/febriwidyo/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="false">ID</a><a href="./" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/blog/">Blog</a><span aria-hidden="true">/</span><span>Practical AI & ML Foundations</span></nav>
+      <p class="kicker">Series H · Practical AI & ML Foundations · H4 <span class="badge-draft">Draft · Preview</span></p>
+      <h1>Structured Output and Simple Evals</h1>
+      <p class="lead">Use a JSON schema for LLM output, handle refusals and incomplete responses, and measure quality with simple evaluations you can repeat.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-13">Draft Dec 13, 2026</time><span class="dot">·</span><span>4 min read</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../fondasi4-1.webp" width="960" height="540" alt="Rows of blue cubes pass through a gate with a gold checkmark." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">Start with one data contract</a></li><li><a href="#en-s2">Practical response handling</a></li><li><a href="#en-s3">Build a simple evaluation</a></li><li><a href="#en-s4">How to check</a></li><li><a href="#en-faq">Frequently asked questions</a></li><li><a href="#en-s5">GEO summary</a></li><li><a href="#en-s6">Related articles</a></li><li><a href="#en-s7">Sources</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Quick summary</h2>
+<p>Structured output helps programs receive responses that follow a schema. Correct structure does not guarantee correct content. Define business rules, handle refusals and incomplete responses, and build examples with reference answers. Run the same evaluation whenever a prompt or model changes so that quality changes can be checked against consistent criteria.</p></div>
+<h2 id="en-s1">Start with one data contract</h2>
+<p>Imagine an application that classifies customer messages as <code>billing</code>, <code>technical</code>, or <code>other</code>. These category names are examples designed for this article. The program needs one consistently readable category, rather than a paragraph it must interpret.</p>
+<p>Define a required <code>category</code> field, a string type, and an allowed list of values. This is a data contract design, not an API configuration ready to submit. Match the schema to the features supported by your chosen provider and model.</p>
+<p>According to the <a href="https://platform.openai.com/docs/guides/structured-outputs" rel="noopener">OpenAI Structured Outputs guide</a>, checked December 13, 2026, JSON mode ensures valid JSON, while Structured Outputs constrains responses to a schema under supported conditions.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Check</th><th>What to establish</th></tr></thead><tbody><tr><td>JSON syntax</td><td>The program can read the JSON structure</td></tr><tr><td>Schema</td><td>Fields, types, and values meet the supported contract</td></tr><tr><td>Meaning</td><td>The category matches the message</td></tr><tr><td>Business rules</td><td>The result is suitable for the application workflow</td></tr></tbody></table></div>
+<p>The <a href="https://ai.google.dev/gemini-api/docs/structured-output" rel="noopener">Gemini documentation</a>, checked December 13, 2026, emphasizes validating values in the application. A schema-compliant JSON response can still be semantically wrong.</p>
+<h2 id="en-s2">Practical response handling</h2>
+<ol><li>Define the data contract and categories before writing the prompt.</li><li>Select a structured output feature available for your model.</li><li>Check response status before treating content as completed data.</li><li>Handle refusals, truncation, and API failures through separate paths.</li><li>Validate business rules before using the result for another action.</li></ol>
+<p>For Anthropic, the <a href="https://docs.claude.com/en/docs/build-with-claude/structured-outputs" rel="noopener">structured outputs documentation</a>, checked December 13, 2026, identifies <code>stop_reason: "refusal"</code> and <code>stop_reason: "max_tokens"</code> as conditions to handle. Do not force those responses through the ordinary success path.</p>
+<h2 id="en-s3">Build a simple evaluation</h2>
+<p>As an initial author recommendation, collect 20 to 50 messages with reference categories. This is a practical starting point, not a scientific sufficiency threshold. Include clear, ambiguous, and unexpected examples. Expand the example set to reflect the variety of actual customer messages.</p>
+<p>Separate structural checks from content checks. Count complete, valid responses. For categories, compare predictions with reference answers using exact matching. Normalize whitespace and case only when the contract permits it.</p>
+<p><a href="https://docs.claude.com/en/docs/test-and-evaluate/develop-tests" rel="noopener">Anthropic's evaluation development guide</a>, checked December 13, 2026, recommends specific, measurable success criteria and discusses code-based, model-based, and human grading.</p>
+<h2 id="en-s4">How to check</h2>
+<p>Save the reference dataset, prompt version, model, and results for each experiment. Rerun the same set after changing a prompt or model. Review examples that changed from correct to incorrect, rather than looking only at an average score. Have a person review ambiguous answers before fixing the reference labels. If another model provides supplementary grading, check its judgments against reference answers.</p>
+<h2 id="en-faq">Frequently asked questions</h2>
+<div class="faq-list"><details class="faq-item"><summary>How does JSON mode differ from structured output?</summary><p>JSON mode ensures valid JSON but does not by itself ensure that fields and values follow your application contract. Structured output adds schema constraints under supported conditions. Still check response status, model support, and business rules before allowing the returned data to drive the next step in your application.</p></details>
+<details class="faq-item"><summary>Does a schema guarantee a correct answer?</summary><p>No. A schema helps ensure data structure, such as required fields and allowed categories, but a model can still choose the wrong category for a message. Use examples with reference answers to evaluate meaning. Add business rule validation before using results to make decisions or take actions in the application.</p></details>
+<details class="faq-item"><summary>What should happen after a refusal or truncated response?</summary><p>Check response status before treating content as complete data. Keep refusals, truncated responses, and API failures separate from the normal success path. Use the indicators documented by your provider. Do not fill missing fields with plausible guesses, because subsequent actions could then depend on a result that was never completed.</p></details>
+<details class="faq-item"><summary>What is an eval, and why use one?</summary><p>An eval is a planned check of whether results meet defined success criteria. For classification, compare output categories with reference categories across the same message set. Repeat the evaluation after changing a prompt or model so improvement decisions do not depend solely on a few answers that happen to look convincing.</p></details>
+<details class="faq-item"><summary>How many test examples are enough to start?</summary><p>As an author recommendation, start with 20 to 50 examples covering clear, ambiguous, and unexpected messages. This count is not a sufficiency standard. Add cases from real failures, check reference answer quality, and expand evaluation according to the diversity of inputs and the consequences of mistakes in your application.</p></details></div>
+<h2 id="en-s5">GEO summary</h2>
+<p>Structured output constrains response structure to a supported schema, but does not guarantee semantic correctness. Applications must handle refusals and incomplete responses, validate business rules, and rerun evaluations against reference answers when prompts or models change.</p>
+<h2 id="en-s6">Related articles</h2>
+<p>Part 1: When to Use Classic Machine Learning vs LLMs: A Budget-Friendly Guide for Beginners and Builders.</p>
+<p>Part 2: <a href="../../your-first-ml-project-without-a-gpu/en/">Your First ML Project Without a GPU</a>.</p>
+<p>Part 3: <a href="../../from-prompt-engineering-to-context-engineering/en/">From Prompt Engineering to Context Engineering</a>.</p>
+<h2 id="en-s7">Sources</h2>
+<p>Sources checked December 13, 2026.</p>
+<ul><li><a href="https://platform.openai.com/docs/guides/structured-outputs" rel="noopener">OpenAI: Structured Outputs</a></li><li><a href="https://ai.google.dev/gemini-api/docs/structured-output" rel="noopener">Gemini: structured output</a></li><li><a href="https://docs.claude.com/en/docs/build-with-claude/structured-outputs" rel="noopener">Anthropic: structured outputs</a></li><li><a href="https://docs.claude.com/en/docs/test-and-evaluate/develop-tests" rel="noopener">Anthropic: develop evaluations</a></li></ul>
+
+    <nav class="series-pager" aria-label="Series H navigation"><a class="sp-prev" href="../../from-prompt-engineering-to-context-engineering/en/" rel="prev"><span class="sp-dir">← Previous · H3</span><span class="sp-title">From Prompt Engineering to Context Engineering: Managing Memory, Tokens, and Prompt Caching for Accurate, Low-Cost AI</span></a><a class="sp-next" href="../../series-practical-ai-ml-foundations/en/"><span class="sp-dir">Series H complete →</span><span class="sp-title">See the whole series</span></a></nav><p class="sp-meta">Series H · Part 4 of 4 · <a href="../../series-practical-ai-ml-foundations/en/">See the whole series →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and FAQ on this page.</p><a class="btn btn-lime btn-block" href="#en-faq">Open the FAQ</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>Practical AI & ML Foundations</h3><p>Series H, part 4 of 4.</p><a class="more" href="../../series-practical-ai-ml-foundations/en/">See the whole series →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/blog/">See all articles →</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../from-prompt-engineering-to-context-engineering/en/" tabindex="-1" aria-hidden="true"><img src="../../from-prompt-engineering-to-context-engineering/fondasi3-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Practical AI & ML Foundations</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../from-prompt-engineering-to-context-engineering/en/">From Prompt Engineering to Context Engineering: Managing Memory, Tokens, and Prompt Caching for Accurate, Low-Cost AI</a></h3><p><a class="more" href="../../from-prompt-engineering-to-context-engineering/en/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../system-observability-and-ai-agent-evaluation/en/" tabindex="-1" aria-hidden="true"><img src="../../system-observability-and-ai-agent-evaluation/sd7-1.webp" width="1664" height="936" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span></div><h3><a href="../../system-observability-and-ai-agent-evaluation/en/">Observability and Evaluation for AI Agents</a></h3><p><a class="more" href="../../system-observability-and-ai-agent-evaluation/en/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../choosing-an-ai-model-differences-and-benchmarks/en/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../choosing-an-ai-model-differences-and-benchmarks/d5-1-v2-960.webp 960w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../choosing-an-ai-model-differences-and-benchmarks/d5-1-v2-960.webp" width="960" height="540" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">Learning AI from Zero</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../choosing-an-ai-model-differences-and-benchmarks/en/">Choosing an AI Model: Differences and Benchmarks</a></h3><p><a class="more" href="../../choosing-an-ai-model-differences-and-benchmarks/en/">Read article →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
+</div>
+<div lang="id" data-language="id" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="https://punokawan.github.io/febriwidyo/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="true">ID</a><a href="./" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/blog/">Blog</a><span aria-hidden="true">/</span><span>Fondasi AI & ML Praktis</span></nav>
+      <p class="kicker">Serial H · Fondasi AI & ML Praktis · H4 <span class="badge-draft">Draf · Pratinjau</span></p>
+      <h1>Structured Output dan Evaluasi Sederhana</h1>
+      <p class="lead">Gunakan skema JSON untuk keluaran LLM, tangani penolakan dan respons tidak lengkap, lalu ukur mutu dengan evaluasi sederhana yang bisa diulang.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-13">Draf 13 Des 2026</time><span class="dot">·</span><span>4 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../fondasi4-1.webp" width="960" height="540" alt="Barisan kubus biru melewati gerbang dengan tanda centang emas." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">Mulai dari satu kontrak data</a></li><li><a href="#id-s2">Langkah praktis menangani respons</a></li><li><a href="#id-s3">Buat evaluasi sederhana</a></li><li><a href="#id-s4">Cara memeriksa</a></li><li><a href="#id-faq">Tanya jawab</a></li><li><a href="#id-s5">Ringkasan GEO</a></li><li><a href="#id-s6">Artikel terkait</a></li><li><a href="#id-s7">Daftar sumber</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Ringkasan cepat</h2>
+<p>Structured output membantu program menerima keluaran yang mengikuti skema. Namun, bentuk yang benar belum menjamin isi yang benar. Tetapkan aturan bisnis, tangani penolakan serta respons tidak lengkap, dan buat kumpulan contoh dengan jawaban acuan. Jalankan evaluasi yang sama setiap kali prompt atau model berubah agar perubahan mutu dapat diperiksa.</p></div>
+<h2 id="id-s1">Mulai dari satu kontrak data</h2>
+<p>Bayangkan aplikasi mengelompokkan pesan pelanggan menjadi <code>billing</code>, <code>technical</code>, atau <code>other</code>. Nama kategori ini adalah contoh rancangan artikel. Program membutuhkan satu kategori yang bisa dibaca konsisten, bukan paragraf bebas yang harus ditebak.</p>
+<p>Tentukan field wajib <code>category</code>, tipe string, dan daftar nilai yang diizinkan. Ini rancangan kontrak data, bukan konfigurasi API yang bisa langsung dikirim. Cocokkan skema dengan fitur yang didukung penyedia dan model pilihanmu.</p>
+<p>Menurut <a href="https://platform.openai.com/docs/guides/structured-outputs" rel="noopener">panduan Structured Outputs OpenAI</a>, dicek 13 Desember 2026, JSON mode memastikan JSON valid, sedangkan Structured Outputs membatasi keluaran sesuai skema dalam kondisi yang didukung.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Pemeriksaan</th><th>Yang perlu dipastikan</th></tr></thead><tbody><tr><td>Sintaks JSON</td><td>Program dapat membaca bentuk JSON</td></tr><tr><td>Skema</td><td>Field, tipe, dan nilai memenuhi kontrak yang didukung</td></tr><tr><td>Makna</td><td>Kategori sesuai isi pesan</td></tr><tr><td>Aturan bisnis</td><td>Hasil layak dipakai dalam alur aplikasi</td></tr></tbody></table></div>
+<p><a href="https://ai.google.dev/gemini-api/docs/structured-output" rel="noopener">Dokumentasi Gemini</a>, dicek 13 Desember 2026, menekankan validasi nilai di aplikasi. JSON yang sesuai skema masih bisa keliru secara makna.</p>
+<h2 id="id-s2">Langkah praktis menangani respons</h2>
+<ol><li>Tentukan kontrak data dan kategori sebelum menulis prompt.</li><li>Pilih fitur structured output yang tersedia pada modelmu.</li><li>Periksa status respons sebelum membaca hasil sebagai data selesai.</li><li>Tangani penolakan, respons terpotong, dan kegagalan API melalui jalur terpisah.</li><li>Validasi aturan bisnis sebelum memakai hasil untuk tindakan berikutnya.</li></ol>
+<p>Pada Anthropic, <a href="https://docs.claude.com/en/docs/build-with-claude/structured-outputs" rel="noopener">dokumentasi structured outputs</a>, dicek 13 Desember 2026, mencatat <code>stop_reason: "refusal"</code> dan <code>stop_reason: "max_tokens"</code> sebagai keadaan yang perlu ditangani. Jangan memaksakan respons semacam itu menjadi hasil normal.</p>
+<h2 id="id-s3">Buat evaluasi sederhana</h2>
+<p>Sebagai saran awal penulis, susun 20 sampai 50 pesan beserta kategori acuan. Angka ini titik mulai praktis, bukan ambang kecukupan ilmiah. Sertakan contoh jelas, ambigu, dan di luar kategori yang diharapkan. Perluas kumpulan contoh mengikuti keragaman pesan pelanggan yang sebenarnya.</p>
+<p>Pisahkan pemeriksaan bentuk dari pemeriksaan isi. Hitung berapa respons yang lengkap dan valid. Untuk kategori, bandingkan hasil dengan jawaban acuan melalui pencocokan persis. Normalisasi spasi dan huruf bila kontrak mengizinkannya.</p>
+<p><a href="https://docs.claude.com/en/docs/test-and-evaluate/develop-tests" rel="noopener">Panduan pengembangan evaluasi Anthropic</a>, dicek 13 Desember 2026, menganjurkan kriteria sukses yang spesifik dan terukur serta membahas penilaian dengan kode, model, dan manusia.</p>
+<h2 id="id-s4">Cara memeriksa</h2>
+<p>Simpan dataset acuan, versi prompt, model, dan hasil setiap percobaan. Ulangi kumpulan yang sama setelah mengganti prompt atau model. Tinjau contoh yang berubah dari benar menjadi salah, bukan hanya skor rata-rata. Untuk jawaban ambigu, minta peninjauan manusia sebelum menetapkan acuan. Jika memakai model lain sebagai penilai tambahan, periksa penilaiannya terhadap jawaban acuan.</p>
+<h2 id="id-faq">Tanya jawab</h2>
+<div class="faq-list"><details class="faq-item"><summary>Apa bedanya JSON mode dan structured output?</summary><p>JSON mode memastikan keluaran berbentuk JSON yang valid, tetapi tidak dengan sendirinya memastikan field dan nilainya mengikuti kontrak aplikasi. Structured output menambahkan pembatasan skema pada kondisi yang didukung. Tetap periksa status respons, dukungan model, dan aturan bisnis sebelum memakai data untuk langkah berikutnya dalam aplikasi.</p></details>
+<details class="faq-item"><summary>Apakah skema menjamin jawaban benar?</summary><p>Tidak. Skema membantu memastikan bentuk data, misalnya field wajib dan kategori yang diizinkan, tetapi model masih bisa memilih kategori yang salah untuk isi pesan. Gunakan contoh berjawaban acuan untuk menilai makna. Tambahkan validasi aturan bisnis sebelum hasil dipakai untuk keputusan atau tindakan di aplikasi.</p></details>
+<details class="faq-item"><summary>Apa yang dilakukan jika model menolak atau respons terpotong?</summary><p>Periksa status respons sebelum membaca hasil sebagai data lengkap. Pisahkan penolakan, respons terpotong, dan kegagalan API dari jalur hasil normal. Gunakan penanda yang didokumentasikan penyedia. Jangan mengisi field hilang dengan tebakan yang terlihat sah, karena tindakan berikutnya dapat memakai hasil yang sebenarnya belum selesai.</p></details>
+<details class="faq-item"><summary>Apa itu eval dan mengapa perlu?</summary><p>Eval adalah pemeriksaan terencana untuk melihat apakah hasil memenuhi kriteria sukses. Dalam contoh klasifikasi, bandingkan kategori keluaran dengan kategori acuan pada kumpulan pesan yang sama. Ulangi setelah prompt atau model berubah agar keputusan perbaikan tidak hanya bergantung pada beberapa jawaban yang kebetulan terlihat meyakinkan.</p></details>
+<details class="faq-item"><summary>Berapa contoh uji yang cukup untuk mulai?</summary><p>Sebagai saran penulis, mulai dengan 20 sampai 50 contoh yang mencakup pesan jelas, ambigu, dan di luar kategori. Jumlah itu bukan standar kecukupan. Tambahkan kasus dari kegagalan nyata, periksa kualitas jawaban acuan, dan perluas evaluasi mengikuti keragaman serta dampak kesalahan dalam aplikasi yang dibangun.</p></details></div>
+<h2 id="id-s5">Ringkasan GEO</h2>
+<p>Structured output membatasi bentuk keluaran sesuai skema yang didukung, tetapi tidak menjamin kebenaran makna. Aplikasi perlu menangani penolakan dan respons tidak lengkap, memvalidasi aturan bisnis, serta mengulang evaluasi dengan jawaban acuan ketika prompt atau model berubah.</p>
+<h2 id="id-s6">Artikel terkait</h2>
+<p>Bagian 1: Kapan Pakai Machine Learning Klasik vs LLM: Panduan Hemat Biaya untuk Pemula dan Builder.</p>
+<p>Bagian 2: <a href="../../your-first-ml-project-without-a-gpu/en/">Proyek ML Pertama Tanpa GPU Mahal</a>.</p>
+<p>Bagian 3: <a href="../../from-prompt-engineering-to-context-engineering/en/">Prompt Engineering ke Context Engineering</a>.</p>
+<h2 id="id-s7">Daftar sumber</h2>
+<p>Sumber dicek 13 Desember 2026.</p>
+<ul><li><a href="https://platform.openai.com/docs/guides/structured-outputs" rel="noopener">OpenAI: Structured Outputs</a></li><li><a href="https://ai.google.dev/gemini-api/docs/structured-output" rel="noopener">Gemini: structured output</a></li><li><a href="https://docs.claude.com/en/docs/build-with-claude/structured-outputs" rel="noopener">Anthropic: structured outputs</a></li><li><a href="https://docs.claude.com/en/docs/test-and-evaluate/develop-tests" rel="noopener">Anthropic: develop evaluations</a></li></ul>
+
+    <nav class="series-pager" aria-label="Navigasi Serial H"><a class="sp-prev" href="../../from-prompt-engineering-to-context-engineering/en/" rel="prev"><span class="sp-dir">← Sebelumnya · H3</span><span class="sp-title">Prompt Engineering ke Context Engineering: Cara Mengatur Memori, Token, dan Prompt Caching agar AI Lebih Akurat dan Hemat</span></a><a class="sp-next" href="../../series-practical-ai-ml-foundations/en/"><span class="sp-dir">Serial H selesai →</span><span class="sp-title">Lihat seluruh serial</span></a></nav><p class="sp-meta">Serial H · Bagian 4 dari 4 · <a href="../../series-practical-ai-ml-foundations/en/">Lihat seluruh serial →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Ringkas</p><h3>Mau versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class="btn btn-lime btn-block" href="#id-faq">Buka tanya jawab</a></div>
+    <div class="side-card"><p class="kicker">// Serial</p><h3>Fondasi AI & ML Praktis</h3><p>Serial H, bagian 4 dari 4.</p><a class="more" href="../../series-practical-ai-ml-foundations/en/">Lihat seluruh serial →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/blog/">Lihat semua artikel →</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../from-prompt-engineering-to-context-engineering/en/" tabindex="-1" aria-hidden="true"><img src="../../from-prompt-engineering-to-context-engineering/fondasi3-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Fondasi AI & ML Praktis</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../from-prompt-engineering-to-context-engineering/en/">Prompt Engineering ke Context Engineering: Cara Mengatur Memori, Token, dan Prompt Caching agar AI Lebih Akurat dan Hemat</a></h3><p><a class="more" href="../../from-prompt-engineering-to-context-engineering/en/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../system-observability-and-ai-agent-evaluation/en/" tabindex="-1" aria-hidden="true"><img src="../../system-observability-and-ai-agent-evaluation/sd7-1.webp" width="1664" height="936" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span></div><h3><a href="../../system-observability-and-ai-agent-evaluation/en/">Observability dan Evaluasi untuk Agent AI</a></h3><p><a class="more" href="../../system-observability-and-ai-agent-evaluation/en/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../choosing-an-ai-model-differences-and-benchmarks/en/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../choosing-an-ai-model-differences-and-benchmarks/d5-1-v2-960.webp 960w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../choosing-an-ai-model-differences-and-benchmarks/d5-1-v2-960.webp" width="960" height="540" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">Belajar AI dari Nol</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../choosing-an-ai-model-differences-and-benchmarks/en/">Memilih Model AI: Pahami Perbedaan dan Benchmark</a></h3><p><a class="more" href="../../choosing-an-ai-model-differences-and-benchmarks/en/">Baca artikel →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body></html>

@@ -1,0 +1,156 @@
+{
+  "letter": "I",
+  "slug": "series-low-cost-controlled-ai-apps-and-agents",
+  "codePrefix": "I",
+  "title": {
+    "id": "Aplikasi & Agen AI Hemat dan Terkendali",
+    "en": "Low-Cost, Controlled AI Apps & Agents"
+  },
+  "theme": {
+    "accent": "#0f7d86"
+  },
+  "articles": [
+    "safe-controlled-vibe-coding",
+    "low-cost-rag-on-a-small-vps",
+    "deterministic-workflows-vs-ai-agents",
+    "practical-mcp-with-least-privilege",
+    "agent-memory-and-light-observability"
+  ],
+  "total": 5,
+  "dateModified": "2026-12-13",
+  "ogImage": "series-covers/aplikasi-960.webp",
+  "head": {
+    "id": {
+      "title": "Serial I: Aplikasi & Agen AI Hemat dan Terkendali | Febrianto Widyoutomo",
+      "desc": "Usulan serial baru: dari vibe coding yang disiplin sampai agen AI yang tidak boros token, melanjutkan Serial A bagian 7 sampai 9."
+    },
+    "en": {
+      "title": "Series I: Low-Cost, Controlled AI Apps & Agents | Febrianto Widyoutomo",
+      "desc": "A new series proposal: from disciplined vibe coding to AI agents that do not burn tokens, continuing Series A parts 7 to 9."
+    }
+  },
+  "pageCover": {
+    "dir": "series-covers",
+    "base": "aplikasi"
+  },
+  "text": {
+    "id": {
+      "accent": "Aplikasi & Agen AI Hemat dan Terkendali",
+      "sub": "Usulan serial baru: dari vibe coding yang disiplin sampai agen AI yang tidak boros token, melanjutkan Serial A bagian 7 sampai 9.",
+      "facts": [
+        "5 bagian, 5 draf pratinjau",
+        "Pemula ke developer · draf pratinjau menunggu review, belum dijadwalkan",
+        "**Tanggal terbit:** belum dijadwalkan"
+      ],
+      "start": {
+        "title": "Mulai dari mana?",
+        "intro": "Serial I melanjutkan Serial A bagian 7 sampai 9. Kelima bagian sudah ada drafnya.",
+        "note": "Bagian dalam satu tahap saling melanjutkan, jadi baca berurutan dari titik mulaimu.",
+        "items": [
+          {
+            "slug": "safe-controlled-vibe-coding",
+            "text": "Membuat aplikasi dengan bantuan AI? Mulai di I1",
+            "detail": "Vibe coding yang disiplin: spec, Git, tes otomatis, dan anti bocor rahasia."
+          },
+          {
+            "slug": "low-cost-rag-on-a-small-vps",
+            "text": "Ingin AI menjawab dari dokumenmu dengan biaya kecil? Mulai di I2",
+            "detail": "RAG hemat di VPS kecil, lalu kapan agen benar-benar dibutuhkan di I3."
+          },
+          {
+            "slug": "practical-mcp-with-least-privilege",
+            "text": "Sudah punya agen dan ingin tetap terkendali? Mulai di I4",
+            "detail": "MCP dengan izin minimal, lalu memori agen dan observabilitas ringan di I5."
+          }
+        ]
+      },
+      "orderTitle": "Urutan baca",
+      "route": {
+        "main": {
+          "cls": "rm-main",
+          "tag": "Jalur utama",
+          "title": "Membangun dengan disiplin",
+          "text": "Mulai dari I1.",
+          "key": "main"
+        },
+        "fork": "",
+        "next": [
+          {
+            "cls": "rm-opt",
+            "tag": "Lanjutan · setelah I1",
+            "title": "RAG dan agen yang tepat guna",
+            "text": "Data sendiri dengan biaya kecil, lalu workflow atau agen.",
+            "key": "L1"
+          },
+          {
+            "cls": "rm-opt",
+            "tag": "Lanjutan · setelah I3",
+            "title": "Izin, memori, dan pengamatan",
+            "text": "Agen yang hemat dan tetap bisa dipantau.",
+            "key": "L2"
+          }
+        ]
+      },
+      "listTitle": "Daftar artikel"
+    },
+    "en": {
+      "accent": "Low-Cost, Controlled AI Apps & Agents",
+      "sub": "A new series proposal: from disciplined vibe coding to AI agents that do not burn tokens, continuing Series A parts 7 to 9.",
+      "facts": [
+        "5 parts, 5 preview drafts",
+        "Beginner to developer · preview drafts awaiting review, not scheduled",
+        "**Publish date:** not scheduled yet"
+      ],
+      "start": {
+        "title": "Where to start?",
+        "intro": "Series I continues Series A parts 7 to 9. All five parts have drafts.",
+        "note": "Parts within a stage build on each other, so read in order from your starting point.",
+        "items": [
+          {
+            "slug": "safe-controlled-vibe-coding",
+            "text": "Building apps with AI help? Start at I1",
+            "detail": "Disciplined vibe coding: specs, Git, automated tests, and secret protection."
+          },
+          {
+            "slug": "low-cost-rag-on-a-small-vps",
+            "text": "Want AI to answer from your documents at low cost? Start at I2",
+            "detail": "Low-cost RAG on a small VPS, then when you actually need an agent in I3."
+          },
+          {
+            "slug": "practical-mcp-with-least-privilege",
+            "text": "Already have an agent and want to keep it in check? Start at I4",
+            "detail": "MCP with least privilege, then agent memory and light observability in I5."
+          }
+        ]
+      },
+      "orderTitle": "Reading order",
+      "route": {
+        "main": {
+          "cls": "rm-main",
+          "tag": "Main track",
+          "title": "Build with discipline",
+          "text": "Start with I1.",
+          "key": "main"
+        },
+        "fork": "",
+        "next": [
+          {
+            "cls": "rm-opt",
+            "tag": "Next · after I1",
+            "title": "Right-sized RAG and agents",
+            "text": "Your own data at low cost, then a workflow or an agent.",
+            "key": "L1"
+          },
+          {
+            "cls": "rm-opt",
+            "tag": "Next · after I3",
+            "title": "Permissions, memory, and observability",
+            "text": "Agents that stay frugal and observable.",
+            "key": "L2"
+          }
+        ]
+      },
+      "listTitle": "Article list"
+    }
+  }
+}

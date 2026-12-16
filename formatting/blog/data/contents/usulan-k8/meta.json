@@ -1,0 +1,37 @@
+{
+  "slug": "usulan-k8",
+  "status": "proposal",
+  "series": "K",
+  "code": "K8",
+  "title": {
+    "id": "Triase Otomatis Ratusan Ulasan Pelanggan dan Draf Balasan dengan Batch API",
+    "en": "Automated Customer Review Triage and Reply Drafts Using Batch API"
+  },
+  "sc": {
+    "cat": {
+      "id": "AI tools",
+      "en": "AI tools"
+    },
+    "out": {
+      "id": "Pilah ratusan ulasan pelanggan dan buat draf balasan lewat Batch API berdiskon 50%, dengan balasan yang tetap ditinjau manusia.",
+      "en": "Triage hundreds of customer reviews and draft replies through the Batch API at a 50% discount, with every reply still reviewed by a human."
+    },
+    "lvl": "mid",
+    "date": {
+      "id": "Belum dijadwalkan",
+      "en": "Not scheduled yet"
+    }
+  },
+  "hero": "resep8-1",
+  "imgAlt": {
+    "id": "Robot kecil memilah tumpukan gelembung ulasan bergambar hati dan wajah cemberut ke tiga nampan koral bertingkat, yang tertinggi tertutup kubah kaca.",
+    "en": "A small robot sorts a pile of review bubbles marked with hearts and frowns into three tiered coral trays, the tallest one under a glass dome."
+  },
+  "route": {
+    "lane": "L1",
+    "title": {
+      "id": "Triase Otomatis Ratusan Ulasan Pelanggan dan Draf Balasan dengan Batch API",
+      "en": "Automated Customer Review Triage and Reply Drafts Using Batch API"
+    }
+  }
+}

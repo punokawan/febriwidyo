@@ -1,0 +1,50 @@
+{
+  "slug": "skills-plugins-mcp-projects-what-differs",
+  "status": "draft",
+  "series": "C",
+  "date": "2026-12-15",
+  "catLabel": {
+    "id": "Belajar AI",
+    "en": "Learning AI"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 7,
+    "en": 7
+  },
+  "hero": "d7-1-v2",
+  "seo": {
+    "ogImage": "d7-1-v2.webp",
+    "twitterImage": "d7-1-v2.webp",
+    "ldImage": "d7-1-v2.webp",
+    "dateModified": "2026-12-15"
+  },
+  "related": [
+    "no-code-automation-start-with-one-task",
+    "workflows-loops-ai-agents-when-and-how-far",
+    "understand-mcp-and-limit-tool-permissions"
+  ],
+  "sc": {
+    "cat": {
+      "id": "AI tools",
+      "en": "AI tools"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa membedakan fungsi skill, plugin, MCP, dan project.",
+      "en": "After reading, you can distinguish the roles of skills, plugins, MCP, and projects."
+    },
+    "lvl": "beg",
+    "date": {
+      "id": "Perkiraan terbit: 2 Feb 2027",
+      "en": "Est. publish: 2 Feb 2027"
+    }
+  },
+  "code": "C7",
+  "route": {
+    "lane": "L2",
+    "title": {
+      "id": "Skill, plugin, MCP, dan project: apa…",
+      "en": "Skills, plugins, MCP, and projects: w…"
+    }
+  }
+}

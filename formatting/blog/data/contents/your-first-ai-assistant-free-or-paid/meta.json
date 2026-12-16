@@ -1,0 +1,58 @@
+{
+  "slug": "your-first-ai-assistant-free-or-paid",
+  "status": "draft",
+  "series": "C",
+  "date": "2026-12-29",
+  "dateLabel": {
+    "id": "Perkiraan terbit",
+    "en": "Planned"
+  },
+  "catLabel": {
+    "id": "Belajar AI",
+    "en": "Learning AI"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 6,
+    "en": 6
+  },
+  "hero": "d2-1",
+  "seo": {
+    "ogImage": "d2-1.webp",
+    "twitterImage": "d2-1.webp",
+    "ldImage": "d2-1.webp",
+    "dateModified": "2026-12-29"
+  },
+  "related": [
+    "ai-for-beginners-6-levels-of-using-ai",
+    "save-tokens-trim-context-before-sending"
+  ],
+  "card": {
+    "id": "Bandingkan paket gratis dan berbayar ChatGPT, Claude, Google Gemini, dan Meta AI per 10 Des 2026. Ketahui kapan cukup gratis dan kapan layak berlangganan.",
+    "en": "Compare free and paid plans for ChatGPT, Claude, Google Gemini, and Meta AI as of Dec 10, 2026. Learn when free is enough and when paying makes sense now."
+  },
+  "sc": {
+    "cat": {
+      "id": "AI tools",
+      "en": "AI tools"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa memilih paket asisten AI sesuai kebutuhanmu.",
+      "en": "After reading, you can choose an AI assistant plan that fits your needs."
+    },
+    "lvl": "beg",
+    "read": true,
+    "date": {
+      "id": "Perkiraan terbit: 29 Des 2026",
+      "en": "Est. publish: 29 Dec 2026"
+    }
+  },
+  "code": "C2",
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Asisten AI Pertama: Pilih Gratis atau…",
+      "en": "Your First AI Assistant: Free or Paid?"
+    }
+  }
+}

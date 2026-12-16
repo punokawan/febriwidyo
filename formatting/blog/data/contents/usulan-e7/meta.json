@@ -1,0 +1,37 @@
+{
+  "slug": "usulan-e7",
+  "status": "proposal",
+  "series": "E",
+  "code": "E7",
+  "title": {
+    "id": "Rekursi dan Memoization: Awal Dynamic Programming",
+    "en": "Recursion and Memoization: A First Look at DP"
+  },
+  "sc": {
+    "cat": {
+      "id": "Developer",
+      "en": "Developer"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa memakai memoization pada kode rekursif.",
+      "en": "After reading, you can apply memoization to recursive code."
+    },
+    "lvl": "adv",
+    "date": {
+      "id": "Perkiraan terbit: 8 Apr 2027",
+      "en": "Est. publish: 8 Apr 2027"
+    }
+  },
+  "hero": "e7-1",
+  "imgAlt": {
+    "id": "",
+    "en": ""
+  },
+  "route": {
+    "lane": "L2",
+    "title": {
+      "id": "Rekursi dan Memoization: Awal Dynamic…",
+      "en": "Recursion and Memoization: A First Look…"
+    }
+  }
+}

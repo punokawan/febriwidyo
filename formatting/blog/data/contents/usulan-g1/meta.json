@@ -1,0 +1,37 @@
+{
+  "slug": "usulan-g1",
+  "status": "proposal",
+  "series": "G",
+  "code": "G1",
+  "title": {
+    "id": "Pahami Harga Token AI dan Perkirakan Biayanya",
+    "en": "Understand AI Token Pricing and Estimate Your Costs"
+  },
+  "sc": {
+    "cat": {
+      "id": "AI tools",
+      "en": "AI tools"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa memperkirakan biaya AI berdasarkan harga token.",
+      "en": "After reading, you can estimate AI costs from token pricing."
+    },
+    "lvl": "beg",
+    "date": {
+      "id": "Perkiraan terbit: Belum dijadwalkan",
+      "en": "Est. publish: Not scheduled yet"
+    }
+  },
+  "hero": "biaya1-1",
+  "imgAlt": {
+    "id": "",
+    "en": ""
+  },
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Pahami Harga Token AI dan Perkirakan…",
+      "en": "Understand AI Token Pricing and…"
+    }
+  }
+}

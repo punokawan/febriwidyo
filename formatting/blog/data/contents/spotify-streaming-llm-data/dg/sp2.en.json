@@ -1,0 +1,47 @@
+{
+  "sc": "{\"main\":[\"a1\",\"a2\",\"a3\",\"a4\",\"CLI1\",\"SVC1\",\"SVC2\",\"SVC3\",\"CLI2\"],\"batch\":[\"sb\",\"DAT1\",\"SVC4\",\"EXT2\",\"EXT1\"]}",
+  "h": "Online Recommendations and Batch Jobs",
+  "bar": "Choose scenario",
+  "buttons": [
+    {
+      "s": "main",
+      "label": "Online recommendations (1-4)",
+      "reset": false
+    },
+    {
+      "s": "batch",
+      "label": "Wrapped batch (B)",
+      "reset": false
+    },
+    {
+      "s": "all",
+      "label": "Reset",
+      "reset": true
+    }
+  ],
+  "note": "Tap a box to see its source.",
+  "comment": "",
+  "steps": [
+    {
+      "n": "1",
+      "text": "The listener profile becomes model-readable input, such as soft tokens."
+    },
+    {
+      "n": "2",
+      "text": "Semantic IDs represent meaningful relationships between catalog items."
+    },
+    {
+      "n": "3",
+      "text": "A model proposes candidates. GLIDE is reported as an additional podcast candidate generator, not the whole recommendation system."
+    },
+    {
+      "n": "4",
+      "text": "Candidates feed the ranking of results shown on Home."
+    },
+    {
+      "n": "B",
+      "text": "Separate batch: user listening snapshots pass through Pub/Sub, then a distilled and DPO-tuned model generates 2025 Wrapped Archive reports. RAP indexes targeted history retrieval."
+    }
+  ],
+  "cap": "Diagram redrawn by us based on Spotify Research (25 November 2025; 3 August 2026) and Spotify Engineering (12 March; 27 July; 16 October 2026). Not an official Spotify diagram."
+}

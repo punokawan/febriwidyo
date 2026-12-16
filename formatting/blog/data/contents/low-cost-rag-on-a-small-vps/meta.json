@@ -1,0 +1,59 @@
+{
+  "slug": "low-cost-rag-on-a-small-vps",
+  "status": "draft",
+  "series": "I",
+  "date": "2026-12-13",
+  "dateLabel": {
+    "id": "Draf",
+    "en": "Draft"
+  },
+  "catLabel": {
+    "id": "Aplikasi & Agen AI Hemat dan Terkendali",
+    "en": "Low-Cost, Controlled AI Apps & Agents"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 4,
+    "en": 4
+  },
+  "hero": "aplikasi2-hero",
+  "seo": {
+    "ogImage": "aplikasi2-hero.webp",
+    "twitterImage": "aplikasi2-hero.webp",
+    "ldImage": "aplikasi2-hero.webp",
+    "dateModified": "2026-12-13"
+  },
+  "related": [
+    "safe-controlled-vibe-coding",
+    "deterministic-workflows-vs-ai-agents",
+    "choosing-data-storage-sqlite-postgres-agent-memory"
+  ],
+  "sc": {
+    "cat": {
+      "id": "Developer",
+      "en": "Developer"
+    },
+    "out": {
+      "id": "Susun RAG dari dokumen, embedding, dan pencarian vektor. Bandingkan pgvector dengan sqlite-vec serta hitung biaya dari asumsi token yang jelas.",
+      "en": "Build RAG around documents, embeddings, and vector retrieval. Compare pgvector and sqlite-vec, then estimate costs from explicit token assumptions."
+    },
+    "lvl": {
+      "n": 1,
+      "id": "Pemula ke Menengah",
+      "en": "Beginner to Intermediate"
+    },
+    "date": {
+      "id": "Belum dijadwalkan",
+      "en": "Not scheduled yet"
+    }
+  },
+  "cardImage": "aplikasi2-1",
+  "code": "I2",
+  "route": {
+    "lane": "L1",
+    "title": {
+      "id": "RAG Hemat di VPS Kecil",
+      "en": "Low-Cost RAG on a Small VPS"
+    }
+  }
+}

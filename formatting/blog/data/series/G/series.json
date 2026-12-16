@@ -1,0 +1,141 @@
+{
+  "letter": "G",
+  "slug": "series-costs-and-model-choices",
+  "codePrefix": "G",
+  "title": {
+    "id": "Biaya & Pilihan Model",
+    "en": "Costs & Model Choices"
+  },
+  "theme": {
+    "accent": "#9a6300"
+  },
+  "articles": [
+    "usulan-g1",
+    "usulan-g2",
+    "usulan-g3",
+    "usulan-g4"
+  ],
+  "total": 4,
+  "dateModified": "2026-12-13",
+  "ogImage": "series-covers/biaya-960.webp",
+  "head": {
+    "id": {
+      "title": "Serial G: Biaya & Pilihan Model | Febrianto Widyoutomo",
+      "desc": "Usulan lama (8 Des 2026) yang belum diputuskan."
+    },
+    "en": {
+      "title": "Series G: Costs & Model Choices | Febrianto Widyoutomo",
+      "desc": "An older proposal (8 Dec 2026) not yet decided."
+    }
+  },
+  "pageCover": {
+    "dir": "series-covers",
+    "base": "biaya"
+  },
+  "text": {
+    "id": {
+      "accent": "Biaya & Pilihan Model",
+      "sub": "Usulan lama (8 Des 2026) yang belum diputuskan.",
+      "facts": [
+        "4 bagian, usulan, menunggu persetujuan",
+        "Pemula ke builder · usulan, belum dijadwalkan",
+        "**Tanggal terbit:** belum dijadwalkan"
+      ],
+      "start": {
+        "title": "Mulai dari mana?",
+        "intro": "Serial G masih usulan lama (8 Des 2026) yang belum diputuskan, jadi belum ada artikel yang bisa dibaca.",
+        "note": "Baca berurutan dari titik mulaimu.",
+        "items": [
+          {
+            "slug": null,
+            "text": "Baru memakai API AI berbayar? Mulai di G1 (usulan)",
+            "detail": "Memahami harga token dan memperkirakan biaya."
+          },
+          {
+            "slug": null,
+            "text": "Sudah memakai AI, ingin belanja terkendali? Mulai di G2 (usulan)",
+            "detail": "Memantau pemakaian dan mengatur batas belanja."
+          },
+          {
+            "slug": null,
+            "text": "Menimbang cloud API, model lokal, atau gateway? Mulai di G3 (usulan)",
+            "detail": "Memilih jalur model, lalu memilih dan mengamankan gateway di G4."
+          }
+        ]
+      },
+      "orderTitle": "Urutan baca",
+      "route": {
+        "main": {
+          "cls": "rm-main",
+          "tag": "Jalur utama",
+          "title": "Pahami dan kendalikan biaya",
+          "text": "Mulai dari G1, lalu G2.",
+          "key": "main"
+        },
+        "fork": "",
+        "next": [
+          {
+            "cls": "rm-opt",
+            "tag": "Lanjutan · setelah G2",
+            "title": "Pilih jalur model",
+            "text": "Cloud API atau model lokal, lalu gateway AI.",
+            "key": "L1"
+          }
+        ]
+      },
+      "listTitle": "Daftar artikel"
+    },
+    "en": {
+      "accent": "Costs & Model Choices",
+      "sub": "An older proposal (8 Dec 2026) not yet decided.",
+      "facts": [
+        "4 parts, proposal, awaiting approval",
+        "Beginner to builder · proposal, not scheduled",
+        "**Publish date:** not scheduled yet"
+      ],
+      "start": {
+        "title": "Where to start?",
+        "intro": "Series G is an older proposal (8 Dec 2026) not yet decided, so there are no articles to read yet.",
+        "note": "Read in order from your starting point.",
+        "items": [
+          {
+            "slug": null,
+            "text": "New to paid AI APIs? Start at G1 (proposal)",
+            "detail": "Understand token pricing and estimate your costs."
+          },
+          {
+            "slug": null,
+            "text": "Already using AI and want spending under control? Start at G2 (proposal)",
+            "detail": "Track usage and set spending caps."
+          },
+          {
+            "slug": null,
+            "text": "Weighing a cloud API, a local model, or a gateway? Start at G3 (proposal)",
+            "detail": "Choose a model route, then choose and secure a gateway in G4."
+          }
+        ]
+      },
+      "orderTitle": "Reading order",
+      "route": {
+        "main": {
+          "cls": "rm-main",
+          "tag": "Main track",
+          "title": "Understand and control costs",
+          "text": "Start with G1, then G2.",
+          "key": "main"
+        },
+        "fork": "",
+        "next": [
+          {
+            "cls": "rm-opt",
+            "tag": "Next · after G2",
+            "title": "Choose a model route",
+            "text": "A cloud API or a local model, then an AI gateway.",
+            "key": "L1"
+          }
+        ]
+      },
+      "listTitle": "Article list"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "usulan-k3",
+  "status": "proposal",
+  "series": "K",
+  "code": "K3",
+  "title": {
+    "id": "Asisten FAQ Usaha Kecil di Telegram dengan Batas Biaya Ketat dan Anti Halusinasi",
+    "en": "Small Business FAQ Assistant on Telegram with Strict Cost Caps and Grounded Answers"
+  },
+  "sc": {
+    "cat": {
+      "id": "AI tools",
+      "en": "AI tools"
+    },
+    "out": {
+      "id": "Bot Telegram FAQ untuk usaha kecil yang menjawab hanya dari satu berkas FAQ, meneruskan ke admin bila tidak tahu, dan berhenti otomatis saat batas biaya tercapai.",
+      "en": "A Telegram FAQ bot for small businesses that answers only from one FAQ file, hands off to an admin when unsure, and stops automatically at a spending cap."
+    },
+    "lvl": {
+      "n": 1,
+      "id": "Pemula ke Menengah",
+      "en": "Beginner to Intermediate"
+    },
+    "date": {
+      "id": "Prioritas 2 · belum dijadwalkan",
+      "en": "Priority 2 · not scheduled yet"
+    }
+  },
+  "hero": "resep3-1",
+  "imgAlt": {
+    "id": "Miniatur toko berkanopi koral, ponsel koral dengan gelembung percakapan, pesawat kertas, dan robot kecil memegang tanda tanya di dalam kubah kaca.",
+    "en": "A miniature shop with a coral awning, a coral phone with chat bubbles, a paper plane, and a small robot holding a question mark inside a glass dome."
+  },
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Asisten FAQ Usaha Kecil di Telegram dengan Batas Biaya Ketat dan Anti Halusinasi",
+      "en": "Small Business FAQ Assistant on Telegram with Strict Cost Caps and Grounded Answers"
+    }
+  }
+}

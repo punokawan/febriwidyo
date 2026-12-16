@@ -1,0 +1,37 @@
+{
+  "slug": "usulan-g2",
+  "status": "proposal",
+  "series": "G",
+  "code": "G2",
+  "title": {
+    "id": "Pantau Pemakaian AI dan Atur Batas Belanja",
+    "en": "Track AI Usage and Set Spending Caps"
+  },
+  "sc": {
+    "cat": {
+      "id": "AI tools",
+      "en": "AI tools"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa mengatur batas belanja berdasarkan pemakaian AI.",
+      "en": "After reading, you can set spending caps based on AI usage."
+    },
+    "lvl": "beg",
+    "date": {
+      "id": "Perkiraan terbit: Belum dijadwalkan",
+      "en": "Est. publish: Not scheduled yet"
+    }
+  },
+  "hero": "biaya2-1",
+  "imgAlt": {
+    "id": "",
+    "en": ""
+  },
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Pantau Pemakaian AI dan Atur Batas Belanja",
+      "en": "Track AI Usage and Set Spending Caps"
+    }
+  }
+}

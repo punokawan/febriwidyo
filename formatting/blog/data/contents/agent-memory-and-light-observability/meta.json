@@ -1,0 +1,59 @@
+{
+  "slug": "agent-memory-and-light-observability",
+  "status": "draft",
+  "series": "I",
+  "date": "2026-12-13",
+  "dateLabel": {
+    "id": "Draf",
+    "en": "Draft"
+  },
+  "catLabel": {
+    "id": "Aplikasi & Agen AI Hemat dan Terkendali",
+    "en": "Low-Cost, Controlled AI Apps & Agents"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 4,
+    "en": 4
+  },
+  "hero": "aplikasi5-hero",
+  "seo": {
+    "ogImage": "aplikasi5-hero.webp",
+    "twitterImage": "aplikasi5-hero.webp",
+    "ldImage": "aplikasi5-hero.webp",
+    "dateModified": "2026-12-13"
+  },
+  "related": [
+    "practical-mcp-with-least-privilege",
+    "choosing-data-storage-sqlite-postgres-agent-memory",
+    "check-ai-agent-production-readiness"
+  ],
+  "sc": {
+    "cat": {
+      "id": "Developer",
+      "en": "Developer"
+    },
+    "out": {
+      "id": "Pisahkan memori percakapan dari catatan lintas pekerjaan. Catat status, alat, token, dan biaya agar proses agen dapat diperiksa tanpa merekam rahasia.",
+      "en": "Separate conversation state from reusable notes. Record status, tools, tokens, and cost so agent runs can be inspected without logging secrets."
+    },
+    "lvl": {
+      "n": 1,
+      "id": "Pemula ke Menengah",
+      "en": "Beginner to Intermediate"
+    },
+    "date": {
+      "id": "Belum dijadwalkan",
+      "en": "Not scheduled yet"
+    }
+  },
+  "cardImage": "aplikasi5-1",
+  "code": "I5",
+  "route": {
+    "lane": "L2",
+    "title": {
+      "id": "Memori Agen dan Observabilitas Ringan",
+      "en": "Agent Memory and Light Observability"
+    }
+  }
+}

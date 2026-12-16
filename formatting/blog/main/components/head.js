@@ -41,6 +41,8 @@ function head(ctx, art, page, cfgJson, themeCss) {
     '<link rel="alternate" hreflang="x-default" href="' + S.blogUrl + art.slug + '/" />',
     '<link rel="icon" href="../../assets/favicon-green.svg" type="image/svg+xml" />',
     '<link rel="stylesheet" href="../../assets/site.css" />',
+    ctx.preview ? '<link rel="stylesheet" href="../../assets/preview.css" />' : '',
+    ...(art.meta.assets || []).map((x) => '<link rel="stylesheet" href="../../assets/' + x + '.css" />'),
     themeCss ? '<style id="theme">' + themeCss + '</style>' : '',
     meta('og:type', 'article', 'property'),
     meta('og:url', live(page), 'property'),
@@ -69,7 +71,7 @@ function seriesHead(ctx, ser, page, cfgJson, themeCss) {
   const ld = {
     '@context': 'https://schema.org', '@type': 'CollectionPage', name: h.title.replace(/ \| .*$/, ''), description: h.desc, url: live(page), inLanguage: page,
     author: { '@type': 'Person', name: S.author.name }, dateModified: ser.dateModified,
-    hasPart: ser.articles.map((s) => ({ '@type': 'BlogPosting', headline: ctx.article(s).text[page].title, url: live(page).replace(ser.slug, s) })),
+    hasPart: ser.articles.filter((s) => !ctx.article(s).proposal).map((s) => ({ '@type': 'BlogPosting', headline: ctx.article(s).text[page].title, url: live(page).replace(ser.slug, s) })),
   };
   return [
     '<meta charset="utf-8" />',
@@ -93,6 +95,7 @@ function seriesHead(ctx, ser, page, cfgJson, themeCss) {
     '<script type="application/ld+json">' + JSON.stringify(ld, null, 2) + '</script>',
     '<link rel="icon" href="../../assets/favicon-green.svg" type="image/svg+xml" />',
     '<link rel="stylesheet" href="../../assets/site.css" />',
+    ctx.preview ? '<link rel="stylesheet" href="../../assets/preview.css" />' : '',
     themeCss ? '<style id="theme">' + themeCss + '</style>' : '',
     '<script id="fw-config" type="application/json">' + cfgJson + '</script>',
   ].filter(Boolean).join('\n');

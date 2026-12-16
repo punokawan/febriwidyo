@@ -1,0 +1,58 @@
+{
+  "slug": "save-tokens-trim-context-before-sending",
+  "status": "draft",
+  "series": "F",
+  "date": "2026-12-30",
+  "dateLabel": {
+    "id": "Perkiraan terbit",
+    "en": "Planned"
+  },
+  "catLabel": {
+    "id": "Biaya & Efisiensi",
+    "en": "Cost & Efficiency"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 4,
+    "en": 5
+  },
+  "hero": "t8-1",
+  "seo": {
+    "ogImage": "t8-1.webp",
+    "twitterImage": "t8-1.webp",
+    "ldImage": "t8-1.webp",
+    "dateModified": "2026-12-30"
+  },
+  "related": [
+    "safe-api-key-habits-store-limit-rotate-leaked",
+    "your-first-ai-assistant-free-or-paid"
+  ],
+  "card": {
+    "id": "Cara hemat token AI sebelum kirim prompt: mulai thread baru, pangkas riwayat dan log, batasi output, dan hitung token gratis lewat API Claude atau Gemini.",
+    "en": "Save AI tokens before sending a prompt: start fresh threads, trim history and logs, cap output tokens, and count tokens for free with Claude and Gemini."
+  },
+  "sc": {
+    "cat": {
+      "id": "Produktivitas",
+      "en": "Productivity"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa memangkas riwayat percakapan sebelum mengirim prompt.",
+      "en": "After reading, you can trim conversation history before sending a prompt."
+    },
+    "lvl": "beg",
+    "read": true,
+    "date": {
+      "id": "Perkiraan terbit: 30 Des 2026",
+      "en": "Est. publish: 30 Dec 2026"
+    }
+  },
+  "code": "F8",
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Hemat Token: Rapikan Konteks Sebelum…",
+      "en": "Save Tokens: Trim Your Context Before…"
+    }
+  }
+}

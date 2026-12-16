@@ -1,0 +1,77 @@
+{
+  "slug": "better-ai-prompts-context-task-criteria-examples",
+  "status": "draft",
+  "series": "C",
+  "date": "2026-12-14",
+  "dateLabel": {
+    "id": "Draf",
+    "en": "Draft"
+  },
+  "catLabel": {
+    "id": "Belajar AI dari Nol",
+    "en": "Learning AI from Zero"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 8,
+    "en": 9
+  },
+  "hero": "d3-1-v2",
+  "seo": {
+    "ogImage": "d3-1-v2.webp",
+    "twitterImage": "d3-1-v2.webp",
+    "ldImage": "d3-1-v2.webp",
+    "dateModified": "2026-12-14"
+  },
+  "related": [
+    {
+      "slug": "your-first-ai-assistant-free-or-paid",
+      "desc": {
+        "id": "Bandingkan paket gratis dan berbayar ChatGPT, Claude, Google Gemini, dan Meta AI per 10 Des 2026. Ketahui kapan cukup gratis dan kapan layak berlangganan.",
+        "en": "Compare free and paid plans for ChatGPT, Claude, Google Gemini, and Meta AI as of Dec 10, 2026. Learn when free is enough and when paying makes sense now."
+      }
+    },
+    {
+      "slug": "ai-can-be-wrong-check-facts-protect-your-data",
+      "desc": {
+        "id": "AI bisa menjawab dengan yakin tetapi keliru. Pelajari cara mengecek fakta dalam empat langkah dan menjaga data pribadi lewat pengaturan obrolan.",
+        "en": "AI can sound sure and still be wrong. Learn a four-step way to check facts and how to protect your personal data through your chat settings."
+      }
+    },
+    {
+      "slug": "from-prompt-engineering-to-context-engineering",
+      "desc": {
+        "id": "Atur instruksi, riwayat, dan dokumen yang dilihat model. Pelajari konteks, memori aplikasi, serta prompt caching untuk mengelola biaya input berulang.",
+        "en": "Manage the instructions, history, and documents a model sees. Learn how application memory and prompt caching help organize context and recurring input costs."
+      }
+    }
+  ],
+  "card": {
+    "id": "Tulis prompt AI yang lebih tepat dengan empat bagian: konteks, tugas, kriteria hasil, dan contoh. Ada templat siap pakai dan cara mengujinya.",
+    "en": "Write more precise AI prompts with four parts: context, task, success criteria, and examples. Includes a ready-to-use template and how to test it."
+  },
+  "sc": {
+    "cat": {
+      "id": "AI tools",
+      "en": "AI tools"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa menyusun prompt dengan konteks, tugas, kriteria, dan contoh.",
+      "en": "After reading, you can write prompts with context, tasks, criteria, and examples."
+    },
+    "lvl": "beg",
+    "read": true,
+    "date": {
+      "id": "Perkiraan terbit: 5 Jan 2027",
+      "en": "Est. publish: 5 Jan 2027"
+    }
+  },
+  "code": "C3",
+  "route": {
+    "lane": "L1",
+    "title": {
+      "id": "Prompt yang lebih baik: konteks, tuga…",
+      "en": "Better prompts: context, task, criter…"
+    }
+  }
+}

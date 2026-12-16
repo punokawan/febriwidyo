@@ -1,0 +1,44 @@
+{
+  "slug": "agentic-ai-map-mcp-owasp-nist-2026",
+  "status": "draft",
+  "standalone": true,
+  "date": "2026-12-11",
+  "catLabel": {
+    "id": "Agent & Integrasi",
+    "en": "Agents & Integrations"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 8,
+    "en": 8
+  },
+  "hero": "2026-12-11-g1-hero-a-v1",
+  "seo": {
+    "ogImage": "2026-12-11-g1-hero-a-v1.webp",
+    "twitterImage": "2026-12-11-g1-hero-a-v1.webp",
+    "ldImage": "2026-12-11-g1-hero-a-v1.webp",
+    "dateModified": "2026-12-11"
+  },
+  "related": [
+    "run-your-first-ai-bot-safely-on-vps",
+    "limit-ai-agent-permissions-and-check-security"
+  ],
+  "kicker": {
+    "id": "Serial G: Agentic AI & Platform Bot · #1",
+    "en": "Series G: Agentic AI & Bot Platforms · #1"
+  },
+  "sideCard": {
+    "kicker": {
+      "id": "// Serial",
+      "en": "// Series"
+    },
+    "title": {
+      "id": "Serial G: Agentic AI & Platform Bot",
+      "en": "Series G: Agentic AI & Bot Platforms"
+    },
+    "note": {
+      "id": "Bagian 1. Artikel berikutnya segera hadir.",
+      "en": "Part 1. The next articles are coming soon."
+    }
+  }
+}

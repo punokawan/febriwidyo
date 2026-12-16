@@ -1,0 +1,37 @@
+{
+  "slug": "usulan-f2",
+  "status": "proposal",
+  "series": "F",
+  "code": "F2",
+  "title": {
+    "id": "Gateway Model (OpenRouter): Untung dan Ruginya",
+    "en": "Model Gateways (OpenRouter): Pros and Cons"
+  },
+  "sc": {
+    "cat": {
+      "id": "AI tools",
+      "en": "AI tools"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa menimbang keuntungan dan kerugian gateway OpenRouter.",
+      "en": "After reading, you can weigh the benefits and drawbacks of the OpenRouter gateway."
+    },
+    "lvl": "mid",
+    "date": {
+      "id": "Perkiraan terbit: 10 Feb 2027",
+      "en": "Est. publish: 10 Feb 2027"
+    }
+  },
+  "hero": "t2-1",
+  "imgAlt": {
+    "id": "",
+    "en": ""
+  },
+  "route": {
+    "lane": "L1",
+    "title": {
+      "id": "Gateway Model (OpenRouter): Untung dan…",
+      "en": "Model Gateways (OpenRouter): Pros and Cons"
+    }
+  }
+}

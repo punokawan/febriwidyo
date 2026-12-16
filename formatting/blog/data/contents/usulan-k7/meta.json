@@ -1,0 +1,41 @@
+{
+  "slug": "usulan-k7",
+  "status": "proposal",
+  "series": "K",
+  "code": "K7",
+  "title": {
+    "id": "Peninjau Pull Request dan Pencegah Bocor Rahasia Otomatis di GitHub Actions",
+    "en": "Automated Pull Request Bug and Secret Leak Reviewer in GitHub Actions"
+  },
+  "sc": {
+    "cat": {
+      "id": "Developer",
+      "en": "Developer"
+    },
+    "out": {
+      "id": "Pasang peninjau pull request di GitHub Actions yang menjalankan filter statis lebih dulu, memakai izin minimal, dan meminta AI hanya meninjau diff kecil serta kebocoran rahasia.",
+      "en": "Add a pull request reviewer in GitHub Actions that runs static filters first, uses minimal permissions, and asks AI to review only small diffs and secret leaks."
+    },
+    "lvl": {
+      "n": 2,
+      "id": "Menengah ke Developer",
+      "en": "Intermediate to Developer"
+    },
+    "date": {
+      "id": "Belum dijadwalkan",
+      "en": "Not scheduled yet"
+    }
+  },
+  "hero": "resep7-1",
+  "imgAlt": {
+    "id": "Laptop koral menampilkan dua kolom blok kode, robot kecil dengan kaca pembesar memeriksa kumbang koral di kartu kode, dan kunci koral aman di dalam kubah kaca.",
+    "en": "A coral laptop showing two columns of code blocks, a small robot with a magnifier inspecting a coral beetle on a code card, and a coral key held safely in a glass dome."
+  },
+  "route": {
+    "lane": "L2",
+    "title": {
+      "id": "Peninjau Pull Request dan Pencegah Bocor Rahasia Otomatis di GitHub Actions",
+      "en": "Automated Pull Request Bug and Secret Leak Reviewer in GitHub Actions"
+    }
+  }
+}

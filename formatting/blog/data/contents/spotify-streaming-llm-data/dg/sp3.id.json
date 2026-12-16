@@ -1,0 +1,43 @@
+{
+  "sc": "{\"main\":[\"a1\",\"a2\",\"a3\",\"CLI1\",\"EDG1\",\"SVC1\"],\"emerg\":[\"sa\",\"SVC1\",\"SVC2\"]}",
+  "h": "Prioritas Saat Kapasitas Terbatas",
+  "bar": "Pilih skenario",
+  "buttons": [
+    {
+      "s": "main",
+      "label": "Jalur Permintaan (1-3)",
+      "reset": false
+    },
+    {
+      "s": "emerg",
+      "label": "Jalur Darurat (A)",
+      "reset": false
+    },
+    {
+      "s": "all",
+      "label": "Reset",
+      "reset": true
+    }
+  ],
+  "note": "Ketuk kotak untuk melihat sumbernya.",
+  "comment": "",
+  "steps": [
+    {
+      "n": "1",
+      "text": "Permintaan pendengar masuk melalui gerbang jaringan Envoy."
+    },
+    {
+      "n": "2",
+      "text": "Layanan inti mendapat prioritas sesuai kebijakan layanan saat kapasitas terbatas."
+    },
+    {
+      "n": "3",
+      "text": "Balasan kembali kepada pendengar melalui gerbang jaringan."
+    },
+    {
+      "n": "A",
+      "text": "Jalur darurat: saat failover kekurangan kapasitas, pekerjaan prioritas rendah dapat dibatasi agar layanan inti mendapat sumber daya."
+    }
+  ],
+  "cap": "Diagram digambar ulang oleh kami berdasarkan Spotify Engineering (23 April; 9 Mei; 6 November 2025; 16 September; 27 November 2026). Bukan diagram resmi Spotify."
+}

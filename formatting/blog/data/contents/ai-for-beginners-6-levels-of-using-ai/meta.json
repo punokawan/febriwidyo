@@ -1,0 +1,58 @@
+{
+  "slug": "ai-for-beginners-6-levels-of-using-ai",
+  "status": "draft",
+  "series": "C",
+  "date": "2026-12-22",
+  "dateLabel": {
+    "id": "Perkiraan terbit",
+    "en": "Planned"
+  },
+  "catLabel": {
+    "id": "Belajar AI",
+    "en": "Learning AI"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 6,
+    "en": 7
+  },
+  "hero": "d1-hero",
+  "seo": {
+    "ogImage": "d1-hero.webp",
+    "twitterImage": "d1-hero.webp",
+    "ldImage": "d1-hero.webp",
+    "dateModified": "2026-12-22"
+  },
+  "related": [
+    "your-first-ai-assistant-free-or-paid",
+    "secure-new-vps-10-minutes-ssh-firewall-updates"
+  ],
+  "card": {
+    "id": "Mulai belajar AI dari nol tanpa coding: pahami cara kerja AI generatif, kenali 6 level penggunaannya, tentukan posisimu, dan terapkan 3 prinsip aman ini.",
+    "en": "Start learning AI from zero with no coding: understand generative AI basics, map the 6 levels of AI use, find your current stage, and apply 3 core rules."
+  },
+  "sc": {
+    "cat": {
+      "id": "AI tools",
+      "en": "AI tools"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa menentukan posisimu dalam level penggunaan AI.",
+      "en": "After reading, you can identify your current level of AI use."
+    },
+    "lvl": "beg",
+    "read": true,
+    "date": {
+      "id": "Perkiraan terbit: 22 Des 2026",
+      "en": "Est. publish: 22 Dec 2026"
+    }
+  },
+  "code": "C1",
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Belajar AI dari Nol: Kenali 6 Level…",
+      "en": "AI for Beginners: 6 Levels of Using AI"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "sc": "{\"norm\":[\"a1\",\"a2\",\"a3\",\"a4\",\"a4b\",\"CLI3\",\"EDG3\",\"SVC4\",\"SVC5\",\"EDG4\"],\"shed\":[\"a1\",\"a2\",\"a5\",\"CLI3\",\"EDG3\",\"SVC4\"],\"chaos\":[\"a6\",\"EXT3\",\"SVC5\"]}",
+  "h": "Zoom Ketahanan Cloud: Gerbang Zuul, Pembatas Antrean (90/10), dan Chaos Monkey",
+  "bar": "Pilih skenario",
+  "buttons": [
+    {
+      "s": "norm",
+      "label": "Trafik Normal (1-4)",
+      "reset": false
+    },
+    {
+      "s": "shed",
+      "label": "Lonjakan Beban: Tolak Kelebihan (1-2-5)",
+      "reset": false
+    },
+    {
+      "s": "chaos",
+      "label": "Latihan Chaos Monkey (6)",
+      "reset": false
+    },
+    {
+      "s": "all",
+      "label": "Reset",
+      "reset": true
+    }
+  ],
+  "note": "Ketuk kotak untuk melihat sumbernya.",
+  "comment": "",
+  "steps": [
+    {
+      "n": "1",
+      "text": "Dua jenis permintaan masuk bersamaan: klik Play yang mendesak, dan tugas latar yang tidak mendesak. Zuul menerima semuanya tanpa membuat antrean menunggu."
+    },
+    {
+      "n": "2",
+      "text": "Zuul memeriksa tiap permintaan (login, tujuan) lalu meneruskannya tanpa menghentikan pekerjaan lain."
+    },
+    {
+      "n": "3",
+      "text": "Di depan layanan, pembatas antrean (Vegas atau Gradient2) mengecek berapa permintaan yang boleh diproses bersamaan, dan membagi jatah prioritas (contoh di dokumentasi Netflix: 90% trafik langsung seperti klik Play, 10% tugas latar)."
+    },
+    {
+      "n": "4",
+      "text": "Permintaan yang lolos diproses layanan utama. Pembatas antrean mengukur kecepatan balasannya untuk menaikkan atau menurunkan batas, lalu Zuul mencatat metrik dan mengirim balasan ke penonton."
+    },
+    {
+      "n": "5",
+      "text": "Jika layanan mulai lambat dan jatah penuh, kelebihan permintaan (terutama tugas latar) langsung ditolak dengan kode 429 atau gRPC UNAVAILABLE, supaya klik Play tetap lancar."
+    },
+    {
+      "n": "6",
+      "text": "Secara terpisah, Chaos Monkey sengaja mematikan satu server acak lewat Spinnaker untuk menguji apakah sistem tetap tahan. Ia berhenti jika pengecek gangguan menandai ada gangguan sungguhan."
+    }
+  ],
+  "cap": "Diagram digambar ulang oleh kami berdasarkan GitHub Netflix/zuul (dicek 11 Des 2026), GitHub Netflix/concurrency-limits (dicek 11 Des 2026), dan Netflix Chaos Monkey Docs (dicek 11 Des 2026). Bukan diagram resmi Netflix."
+}

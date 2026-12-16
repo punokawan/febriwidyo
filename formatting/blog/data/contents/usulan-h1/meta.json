@@ -1,0 +1,37 @@
+{
+  "slug": "usulan-h1",
+  "status": "proposal",
+  "series": "H",
+  "code": "H1",
+  "title": {
+    "id": "Kapan Pakai Machine Learning Klasik vs LLM: Panduan Hemat Biaya untuk Pemula dan Builder",
+    "en": "When to Use Classic Machine Learning vs LLMs: A Budget-Friendly Guide for Beginners and Builders"
+  },
+  "sc": {
+    "cat": {
+      "id": "AI tools",
+      "en": "AI tools"
+    },
+    "out": {
+      "id": "Panduan memilih machine learning klasik atau LLM untuk tugas klasifikasi dan prediksi, dengan biaya dan privasi sebagai pertimbangan.",
+      "en": "A guide to choosing classic machine learning or an LLM for classification and prediction tasks, with cost and privacy in mind."
+    },
+    "lvl": "beg",
+    "date": {
+      "id": "Belum dijadwalkan",
+      "en": "Not scheduled yet"
+    }
+  },
+  "hero": "fondasi1-1",
+  "imgAlt": {
+    "id": "Seorang pembelajar berdiri di percabangan kaca biru antara pohon keputusan dan gelembung percakapan.",
+    "en": "A learner stands at a blue glass fork between a decision tree and a speech bubble."
+  },
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Kapan Pakai ML Klasik vs LLM",
+      "en": "When to Use Classic ML vs LLMs"
+    }
+  }
+}

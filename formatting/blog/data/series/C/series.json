@@ -1,0 +1,160 @@
+{
+  "letter": "C",
+  "slug": "series-learning-ai-from-zero",
+  "codePrefix": "C",
+  "title": {
+    "id": "Belajar AI dari Nol",
+    "en": "Learning AI from Zero"
+  },
+  "theme": {
+    "accent": "#2f55c9"
+  },
+  "articles": [
+    "ai-for-beginners-6-levels-of-using-ai",
+    "your-first-ai-assistant-free-or-paid",
+    "better-ai-prompts-context-task-criteria-examples",
+    "ai-can-be-wrong-check-facts-protect-your-data",
+    "choosing-an-ai-model-differences-and-benchmarks",
+    "no-code-automation-start-with-one-task",
+    "skills-plugins-mcp-projects-what-differs",
+    "workflows-loops-ai-agents-when-and-how-far",
+    "vibe-coding-first-app-prototype"
+  ],
+  "total": 9,
+  "dateModified": "2026-12-13",
+  "ogImage": "series-covers/serial-d-960.webp",
+  "head": {
+    "id": {
+      "title": "Serial C: Belajar AI dari Nol | Febrianto Widyoutomo",
+      "desc": "Untuk pembaca yang baru mulai: dari mengenal AI, menulis prompt, cek fakta, sampai prototipe pertama."
+    },
+    "en": {
+      "title": "Series C: Learning AI from Zero | Febrianto Widyoutomo",
+      "desc": "For readers just starting out: from meeting AI and writing prompts to fact-checking and a first prototype."
+    }
+  },
+  "pageCover": {
+    "dir": "series-covers",
+    "base": "serial-d"
+  },
+  "text": {
+    "id": {
+      "accent": "Belajar AI dari Nol",
+      "sub": "Untuk pembaca yang baru mulai: dari mengenal AI, menulis prompt, cek fakta, sampai prototipe pertama.",
+      "facts": [
+        "9 bagian, 9 draf pratinjau",
+        "Pemula total ke builder pemula · draf pratinjau · tiap Selasa",
+        "**Perkiraan terbit:** 22 Des 2026 sampai 16 Feb 2027"
+      ],
+      "start": {
+        "title": "Mulai dari mana?",
+        "intro": "Serial C untuk pembaca yang baru mulai. Kesembilan bagian kini sudah ada draf pratinjaunya. Belum dijadwalkan terbit.",
+        "note": "Bagian dalam satu tahap saling melanjutkan, jadi baca berurutan dari titik mulaimu.",
+        "items": [
+          {
+            "slug": "ai-for-beginners-6-levels-of-using-ai",
+            "text": "Benar-benar baru mengenal AI? Mulai di C1",
+            "detail": "Pahami cara kerja AI generatif, kenali 6 level penggunaannya, dan tentukan posisimu."
+          },
+          {
+            "slug": null,
+            "text": "Sudah memakai asisten AI, ingin hasil yang lebih bisa dipercaya? Mulai di C3 (draf)",
+            "detail": "Menulis prompt dengan konteks, tugas, kriteria, dan contoh, lalu cek fakta di C4."
+          },
+          {
+            "slug": null,
+            "text": "Ingin mulai membuat sesuatu? Mulai di C6 (draf)",
+            "detail": "Otomatisasi tanpa coding dari satu tugas, sampai prototipe aplikasi pertama di C9."
+          }
+        ]
+      },
+      "orderTitle": "Urutan baca",
+      "route": {
+        "main": {
+          "cls": "rm-main",
+          "tag": "Jalur utama",
+          "title": "Mengenal AI",
+          "text": "Mulai dari C1, lalu pilih asisten di C2.",
+          "key": "main"
+        },
+        "fork": "",
+        "next": [
+          {
+            "cls": "rm-opt",
+            "tag": "Lanjutan · setelah C2",
+            "title": "Memakai AI dengan benar",
+            "text": "Prompt, cek fakta dan data pribadi, lalu memilih model.",
+            "key": "L1"
+          },
+          {
+            "cls": "rm-opt",
+            "tag": "Lanjutan · setelah C5",
+            "title": "Mulai membangun",
+            "text": "Dari otomatisasi tanpa coding sampai prototipe pertama.",
+            "key": "L2"
+          }
+        ]
+      },
+      "listTitle": "Daftar artikel"
+    },
+    "en": {
+      "accent": "Learning AI from Zero",
+      "sub": "For readers just starting out: from meeting AI and writing prompts to fact-checking and a first prototype.",
+      "facts": [
+        "9 parts, 9 preview drafts",
+        "Complete beginner to beginner builder · preview drafts · every Tuesday",
+        "**Est. publish:** 22 Dec 2026 to 16 Feb 2027"
+      ],
+      "start": {
+        "title": "Where to start?",
+        "intro": "Series C is for readers just starting out. All nine parts now have preview drafts. They are not scheduled for release yet.",
+        "note": "Parts within a stage build on each other, so read in order from your starting point.",
+        "items": [
+          {
+            "slug": "ai-for-beginners-6-levels-of-using-ai",
+            "text": "Completely new to AI? Start at C1",
+            "detail": "Understand how generative AI works, learn its 6 levels of use, and find where you are."
+          },
+          {
+            "slug": null,
+            "text": "Already using an AI assistant and want answers you can trust more? Start at C3 (draft)",
+            "detail": "Write prompts with context, task, criteria, and examples, then check facts in C4."
+          },
+          {
+            "slug": null,
+            "text": "Ready to build something? Start at C6 (draft)",
+            "detail": "Automation without coding from one task, up to your first app prototype in C9."
+          }
+        ]
+      },
+      "orderTitle": "Reading order",
+      "route": {
+        "main": {
+          "cls": "rm-main",
+          "tag": "Main track",
+          "title": "Getting to know AI",
+          "text": "Start with C1, then choose an assistant in C2.",
+          "key": "main"
+        },
+        "fork": "",
+        "next": [
+          {
+            "cls": "rm-opt",
+            "tag": "Next · after C2",
+            "title": "Using AI well",
+            "text": "Prompts, fact checks and personal data, then choosing a model.",
+            "key": "L1"
+          },
+          {
+            "cls": "rm-opt",
+            "tag": "Next · after C5",
+            "title": "Start building",
+            "text": "From automation without coding to a first prototype.",
+            "key": "L2"
+          }
+        ]
+      },
+      "listTitle": "Article list"
+    }
+  }
+}

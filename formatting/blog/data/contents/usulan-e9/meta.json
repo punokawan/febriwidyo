@@ -1,0 +1,37 @@
+{
+  "slug": "usulan-e9",
+  "status": "proposal",
+  "series": "E",
+  "code": "E9",
+  "title": {
+    "id": "Audit Kode AI: Cek Kompleksitas dan Profil Python",
+    "en": "Audit AI Code: Check Complexity and Profile Python"
+  },
+  "sc": {
+    "cat": {
+      "id": "Developer",
+      "en": "Developer"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa memeriksa kompleksitas kode Python buatan AI.",
+      "en": "After reading, you can check the complexity of AI-generated Python code."
+    },
+    "lvl": "adv",
+    "date": {
+      "id": "Perkiraan terbit: 6 Mei 2027",
+      "en": "Est. publish: 6 May 2027"
+    }
+  },
+  "hero": "e9-1",
+  "imgAlt": {
+    "id": "",
+    "en": ""
+  },
+  "route": {
+    "lane": "L2",
+    "title": {
+      "id": "Audit Kode AI: Cek Kompleksitas dan…",
+      "en": "Audit AI Code: Check Complexity and…"
+    }
+  }
+}

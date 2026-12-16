@@ -1,0 +1,160 @@
+{
+  "letter": "E",
+  "slug": "series-cs-fundamentals-time-and-memory",
+  "codePrefix": "E",
+  "title": {
+    "id": "Dasar Ilmu Komputer (Bedah Kode: Waktu dan Memori)",
+    "en": "CS Fundamentals (Code Walkthroughs: Time and Memory)"
+  },
+  "theme": {
+    "accent": "#c0442b"
+  },
+  "articles": [
+    "usulan-e1",
+    "usulan-e2",
+    "usulan-e3",
+    "usulan-e4",
+    "usulan-e5",
+    "usulan-e6",
+    "usulan-e7",
+    "usulan-e8",
+    "usulan-e9"
+  ],
+  "total": 9,
+  "dateModified": "2026-12-13",
+  "ogImage": "series-covers/serial-e-960.webp",
+  "head": {
+    "id": {
+      "title": "Serial E: Dasar Ilmu Komputer (Bedah Kode: Waktu dan Memori) | Febrianto Widyoutomo",
+      "desc": "Kategori baru: Big O, kompleksitas, struktur data, dan algoritma dengan contoh Python sehari-hari."
+    },
+    "en": {
+      "title": "Series E: CS Fundamentals (Code Walkthroughs: Time and Memory) | Febrianto Widyoutomo",
+      "desc": "New category: Big O, complexity, data structures, and algorithms with everyday Python examples."
+    }
+  },
+  "pageCover": {
+    "dir": "series-covers",
+    "base": "serial-e"
+  },
+  "text": {
+    "id": {
+      "accent": "Dasar Ilmu Komputer (Bedah Kode: Waktu dan Memori)",
+      "sub": "Kategori baru: Big O, kompleksitas, struktur data, dan algoritma dengan contoh Python sehari-hari.",
+      "facts": [
+        "9 bagian, usulan, menunggu persetujuan",
+        "Pemula ke builder · usulan · Kamis, dua minggu sekali",
+        "**Perkiraan terbit:** 14 Jan 2027 sampai 6 Mei 2027"
+      ],
+      "start": {
+        "title": "Mulai dari mana?",
+        "intro": "Serial E masih usulan, jadi belum ada artikel yang bisa dibaca. Semua contohnya memakai Python.",
+        "note": "Tiap tahap memakai istilah dari tahap sebelumnya, jadi baca berurutan dari titik mulaimu.",
+        "items": [
+          {
+            "slug": null,
+            "text": "Baru mengenal kompleksitas kode? Mulai di E1 (usulan)",
+            "detail": "Big O, lalu menghitung langkah dan memori di E2 dan E3."
+          },
+          {
+            "slug": null,
+            "text": "Sudah paham Big O, ingin memilih struktur data? Mulai di E4 (usulan)",
+            "detail": "List, dict, set, stack, queue, lalu pencarian dan sorting."
+          },
+          {
+            "slug": null,
+            "text": "Sudah nyaman dengan dasarnya? Mulai di E7 (usulan)",
+            "detail": "Rekursi, memoization, graf, sampai audit kode buatan AI."
+          }
+        ]
+      },
+      "orderTitle": "Urutan baca",
+      "route": {
+        "main": {
+          "cls": "rm-main",
+          "tag": "Jalur utama",
+          "title": "Mengukur kode: waktu dan memori",
+          "text": "Mulai dari E1; E2 dan E3 membangun di atasnya.",
+          "key": "main"
+        },
+        "fork": "",
+        "next": [
+          {
+            "cls": "rm-opt",
+            "tag": "Lanjutan · setelah E3",
+            "title": "Struktur data dan algoritma dasar",
+            "text": "Memilih struktur data, mencari, dan mengurutkan.",
+            "key": "L1"
+          },
+          {
+            "cls": "rm-opt",
+            "tag": "Lanjutan · setelah E6",
+            "title": "Teknik lanjut dan audit",
+            "text": "Rekursi, graf, dan memeriksa kode buatan AI.",
+            "key": "L2"
+          }
+        ]
+      },
+      "listTitle": "Daftar artikel"
+    },
+    "en": {
+      "accent": "CS Fundamentals (Code Walkthroughs: Time and Memory)",
+      "sub": "New category: Big O, complexity, data structures, and algorithms with everyday Python examples.",
+      "facts": [
+        "9 parts, proposal, awaiting approval",
+        "Beginner to builder · proposal · every other Thursday",
+        "**Est. publish:** 14 Jan 2027 to 6 May 2027"
+      ],
+      "start": {
+        "title": "Where to start?",
+        "intro": "Series E is still a proposal, so there are no articles to read yet. All examples use Python.",
+        "note": "Each stage uses terms from the one before, so read in order from your starting point.",
+        "items": [
+          {
+            "slug": null,
+            "text": "New to code complexity? Start at E1 (proposal)",
+            "detail": "Big O, then counting steps and memory in E2 and E3."
+          },
+          {
+            "slug": null,
+            "text": "Know Big O and want to choose data structures? Start at E4 (proposal)",
+            "detail": "List, dict, set, stack, queue, then searching and sorting."
+          },
+          {
+            "slug": null,
+            "text": "Comfortable with the basics? Start at E7 (proposal)",
+            "detail": "Recursion, memoization, graphs, up to auditing AI-written code."
+          }
+        ]
+      },
+      "orderTitle": "Reading order",
+      "route": {
+        "main": {
+          "cls": "rm-main",
+          "tag": "Main track",
+          "title": "Measuring code: time and memory",
+          "text": "Start with E1; E2 and E3 build on it.",
+          "key": "main"
+        },
+        "fork": "",
+        "next": [
+          {
+            "cls": "rm-opt",
+            "tag": "Next · after E3",
+            "title": "Data structures and basic algorithms",
+            "text": "Choosing data structures, searching, and sorting.",
+            "key": "L1"
+          },
+          {
+            "cls": "rm-opt",
+            "tag": "Next · after E6",
+            "title": "Advanced techniques and audits",
+            "text": "Recursion, graphs, and checking AI-written code.",
+            "key": "L2"
+          }
+        ]
+      },
+      "listTitle": "Article list"
+    }
+  }
+}

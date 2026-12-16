@@ -1,0 +1,37 @@
+{
+  "slug": "usulan-f7",
+  "status": "proposal",
+  "series": "F",
+  "code": "F7",
+  "title": {
+    "id": "Model Terbaru dan Kapan Layak Pindah",
+    "en": "Latest Models and When to Switch"
+  },
+  "sc": {
+    "cat": {
+      "id": "AI tools",
+      "en": "AI tools"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa menilai kapan perlu beralih model AI.",
+      "en": "After reading, you can assess when to switch AI models."
+    },
+    "lvl": "beg",
+    "date": {
+      "id": "Perkiraan terbit: 10 Mar 2027",
+      "en": "Est. publish: 10 Mar 2027"
+    }
+  },
+  "hero": "t7-1",
+  "imgAlt": {
+    "id": "",
+    "en": ""
+  },
+  "route": {
+    "lane": "L2",
+    "title": {
+      "id": "Model Terbaru dan Kapan Layak Pindah",
+      "en": "Latest Models and When to Switch"
+    }
+  }
+}

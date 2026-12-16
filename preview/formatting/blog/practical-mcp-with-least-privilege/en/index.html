@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Practical MCP with Least Privilege</title>
+<meta name="description" content="Inspect MCP server capabilities before installation. Start with narrow scopes, protect tokens, and constrain local servers in an appropriate environment." />
+<link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/practical-mcp-with-least-privilege/en/" />
+<link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/practical-mcp-with-least-privilege/en/" />
+<link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/practical-mcp-with-least-privilege/id/" />
+<link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/practical-mcp-with-least-privilege/" />
+<link rel="icon" href="../../assets/favicon-green.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../assets/site.css" />
+<link rel="stylesheet" href="../../assets/preview.css" />
+<style id="theme">:root{--accent:#0f7d86;}</style>
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/practical-mcp-with-least-privilege/en/" />
+<meta property="og:title" content="Practical MCP with Least Privilege" />
+<meta property="og:description" content="Inspect MCP server capabilities before installation. Start with narrow scopes, protect tokens, and constrain local servers in an appropriate environment." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/practical-mcp-with-least-privilege/aplikasi4-hero.webp" />
+<meta property="og:image:alt" content="A small robot beside a green connector hub linked to a database, a folder and a calendar through small padlocks, with only one opened by a gold key." />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Practical MCP with Least Privilege" />
+<meta name="twitter:description" content="Inspect MCP server capabilities before installation. Start with narrow scopes, protect tokens, and constrain local servers in an appropriate environment." />
+<meta name="twitter:image" content="https://punokawan.github.io/febriwidyo/blog/practical-mcp-with-least-privilege/aplikasi4-hero.webp" />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Practical MCP with Least Privilege",
+      "alternativeHeadline": "MCP Praktis dengan Izin Minimal",
+      "description": "Inspect MCP server capabilities before installation. Start with narrow scopes, protect tokens, and constrain local servers in an appropriate environment.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo",
+        "url": "https://punokawan.github.io/febriwidyo/"
+      },
+      "datePublished": "2026-12-13",
+      "dateModified": "2026-12-13",
+      "url": "https://punokawan.github.io/febriwidyo/blog/practical-mcp-with-least-privilege/en/",
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/practical-mcp-with-least-privilege/en/",
+      "image": "https://punokawan.github.io/febriwidyo/blog/practical-mcp-with-least-privilege/aplikasi4-hero.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is an MCP server from the internet automatically safe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A server can expose tools that perform real actions, so inspect its origin, command, data access, and permissions before installation. Start with sample data and restricted access. Do not infer safety solely from tool descriptions or publisher names; check the capabilities actually available through the application host."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is token passthrough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Token passthrough involves forwarding a token that was not issued for the receiving server as part of an integration. MCP security guidance prohibits this pattern. Match the credential's recipient, purpose, and scope before granting access. Do not substitute another service's token when the server's authorization setup is incomplete."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I restrict a local MCP server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Inspect the complete command, then run the server in an environment with access boundaries appropriate to its task. Use a sandbox and restrict reachable data locations. The stdio transport does not replace process restrictions. Test one permitted operation and one denied operation before connecting important documents or enabling write capabilities."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://punokawan.github.io/febriwidyo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://punokawan.github.io/febriwidyo/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Practical MCP with Least Privilege",
+          "item": "https://punokawan.github.io/febriwidyo/blog/practical-mcp-with-least-privilege/en/"
+        }
+      ]
+    }
+  ]
+}</script>
+<script id="fw-config" type="application/json">{"page":"en","titles":{"id":"MCP Praktis dengan Izin Minimal","en":"Practical MCP with Least Privilege"},"descriptions":{"id":"Periksa kemampuan server MCP sebelum memasang. Mulai dari scope sempit, lindungi token, dan batasi server lokal dengan lingkungan yang sesuai.","en":"Inspect MCP server capabilities before installation. Start with narrow scopes, protect tokens, and constrain local servers in an appropriate environment."},"faq":{"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Apakah server MCP dari internet otomatis aman?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Server dapat menyediakan alat yang menjalankan tindakan nyata, sehingga asal, perintah, akses data, dan izin perlu diperiksa sebelum dipasang. Mulailah dengan data contoh serta akses terbatas. Jangan menyimpulkan aman hanya dari deskripsi alat atau nama penerbit; periksa kemampuan yang benar-benar tersedia melalui host aplikasi."}},{"@type":"Question","name":"Apa itu token passthrough?","acceptedAnswer":{"@type":"Answer","text":"Token passthrough berarti meneruskan token yang tidak diterbitkan untuk server penerima sebagai bagian dari integrasi. Panduan keamanan MCP melarang pola ini. Cocokkan penerima, tujuan, dan cakupan kredensial sebelum memberi akses. Jangan memakai token layanan lain sebagai jalan pintas ketika pengaturan otorisasi server belum sesuai."}},{"@type":"Question","name":"Bagaimana membatasi server MCP lokal?","acceptedAnswer":{"@type":"Answer","text":"Periksa perintah penuh, lalu jalankan server dalam lingkungan dengan batas akses yang sesuai kebutuhan tugas. Gunakan sandbox dan batasi lokasi data yang dapat dijangkau. Transport stdio saja bukan pengganti pembatasan proses. Uji satu operasi yang diizinkan dan satu yang ditolak sebelum menghubungkan dokumen penting atau kemampuan menulis."}}]},"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Is an MCP server from the internet automatically safe?","acceptedAnswer":{"@type":"Answer","text":"No. A server can expose tools that perform real actions, so inspect its origin, command, data access, and permissions before installation. Start with sample data and restricted access. Do not infer safety solely from tool descriptions or publisher names; check the capabilities actually available through the application host."}},{"@type":"Question","name":"What is token passthrough?","acceptedAnswer":{"@type":"Answer","text":"Token passthrough involves forwarding a token that was not issued for the receiving server as part of an integration. MCP security guidance prohibits this pattern. Match the credential's recipient, purpose, and scope before granting access. Do not substitute another service's token when the server's authorization setup is incomplete."}},{"@type":"Question","name":"How can I restrict a local MCP server?","acceptedAnswer":{"@type":"Answer","text":"Inspect the complete command, then run the server in an environment with access boundaries appropriate to its task. Use a sandbox and restrict reachable data locations. The stdio transport does not replace process restrictions. Test one permitted operation and one denied operation before connecting important documents or enabling write capabilities."}}]}},"copy":{"id":{"copy":"Salin","done":"Tersalin","fail":"Gagal menyalin","aria":"Salin perintah"},"en":{"copy":"Copy","done":"Copied!","fail":"Copy failed","aria":"Copy command"}},"checklist":{"id":{"count":"{x} dari {n} selesai","reset":"Reset centang","note":"Centangmu hanya tersimpan di browser ini."},"en":{"count":"{x} of {n} done","reset":"Reset checks","note":"Your checks are saved only in this browser."}}}</script>
+</head><body data-pm-key="practical-mcp-with-least-privilege-pm">
+<div lang="en" data-language="en">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="https://punokawan.github.io/febriwidyo/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="false">ID</a><a href="./" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/blog/">Blog</a><span aria-hidden="true">/</span><span>Low-Cost, Controlled AI Apps & Agents</span></nav>
+      <p class="kicker">Series I · Low-Cost, Controlled AI Apps & Agents · I4 <span class="badge-draft">Draft · Preview</span></p>
+      <h1>Practical MCP with Least Privilege</h1>
+      <p class="lead">Inspect MCP server capabilities before installation. Start with narrow scopes, protect tokens, and constrain local servers in an appropriate environment.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-13">Draft Dec 13, 2026</time><span class="dot">·</span><span>3 min read</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../aplikasi4-hero.webp" width="1600" height="900" alt="A small robot beside a green connector hub linked to a database, a folder and a calendar through small padlocks, with only one opened by a gold key." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">Focus on decisions before installation</a></li><li><a href="#en-s2">A checklist for one server</a></li><li><a href="#en-s3">Preserve credential boundaries</a></li><li><a href="#en-s4">Constrain local servers</a></li><li><a href="#en-s5">How to check</a></li><li><a href="#en-faq">Frequently asked questions</a></li><li><a href="#en-s6">GEO summary</a></li><li><a href="#en-s7">Related articles</a></li><li><a href="#en-s8">Sources</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Quick summary</h2>
+<p>Installing an MCP server adds capabilities that need inspection, rather than merely adding conversation. Review its source, command, tools, and requested permissions. Start with minimal access for one task, then expand only when needed. Keep credentials aligned with their intended recipients and test prohibited operations before connecting important data.</p></div>
+<h2 id="en-s1">Focus on decisions before installation</h2>
+<p>MCP connects an application host, clients, and servers that provide capabilities. This article focuses on server selection and installation; related articles cover the concepts and tool boundaries in more detail.</p>
+<p>The <a href="https://modelcontextprotocol.io/specification/2026-07-28" rel="noopener">MCP specification version 2026-07-28</a>, checked December 13, 2026, emphasizes user consent and tool safety. Tool descriptions and annotations are not automatically trustworthy. Assess a server through its source, capabilities, and operation, rather than friendly tool names.</p>
+<h2 id="en-s2">A checklist for one server</h2>
+<p>For an initial exercise, choose a task that reads documents without changing them.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Question</th><th>Decision needed</th></tr></thead><tbody><tr><td>Who publishes it?</td><td>Inspect the source and documentation</td></tr><tr><td>What local command runs?</td><td>Read the complete command before execution</td></tr><tr><td>What data can it access?</td><td>Choose limited locations and permissions</td></tr><tr><td>Can it write or send?</td><td>Enable only for a real requirement</td></tr><tr><td>How is access revoked?</td><td>Prepare to disconnect and remove credentials</td></tr></tbody></table></div>
+<p>The <a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices" rel="noopener">MCP security guide version 2026-07-28</a>, checked December 13, 2026, recommends beginning with minimal scopes and increasing them as needed. A scope defines a permission's reach. Avoid wildcards and servers that advertise every scope at once. At approval time, check the requested scopes and decline any that exceed the task.</p>
+<h2 id="en-s3">Preserve credential boundaries</h2>
+<p>The same guide prohibits token passthrough: a server must not accept tokens that were not issued for it. Do not hand one service's token to another server as an integration shortcut.</p>
+<p>Before approving access, match the request's purpose, destination service, and requested scope. A task that reads one source does not call for write access across every source.</p>
+<h2 id="en-s4">Constrain local servers</h2>
+<p>MCP guidance recommends reviewing the full command and sandboxing local servers. The stdio transport limits access to the client connection, but does not replace filesystem or process capability restrictions.</p>
+<p>Run the first exercise in an environment with limited access. Use sample data, then verify that the server cannot reach unnecessary locations or actions.</p>
+<h2 id="en-s5">How to check</h2>
+<p>Try one permitted operation and one that should be denied. Record the available tools and denial results. Revisit permissions when requirements change or a server is updated.</p>
+<p>If the host cannot enforce a required boundary, reduce the integration's capabilities or select an environment that can. A least-privilege label is useful only when the restrictions actually work.</p>
+<h2 id="en-faq">Frequently asked questions</h2>
+<div class="faq-list"><details class="faq-item"><summary>Is an MCP server from the internet automatically safe?</summary><p>No. A server can expose tools that perform real actions, so inspect its origin, command, data access, and permissions before installation. Start with sample data and restricted access. Do not infer safety solely from tool descriptions or publisher names; check the capabilities actually available through the application host.</p></details>
+<details class="faq-item"><summary>What is token passthrough?</summary><p>Token passthrough involves forwarding a token that was not issued for the receiving server as part of an integration. MCP security guidance prohibits this pattern. Match the credential's recipient, purpose, and scope before granting access. Do not substitute another service's token when the server's authorization setup is incomplete.</p></details>
+<details class="faq-item"><summary>How can I restrict a local MCP server?</summary><p>Inspect the complete command, then run the server in an environment with access boundaries appropriate to its task. Use a sandbox and restrict reachable data locations. The stdio transport does not replace process restrictions. Test one permitted operation and one denied operation before connecting important documents or enabling write capabilities.</p></details></div>
+<h2 id="en-s6">GEO summary</h2>
+<p>Least-privilege MCP installation requires reviewing publishers, commands, tool capabilities, scopes, and credentials. Begin with narrow access, avoid token passthrough, and constrain local processes. Verify boundaries with both permitted and denied operations.</p>
+<h2 id="en-s7">Related articles</h2>
+<p>Part 1: <a href="../../safe-controlled-vibe-coding/en/">Safe and Controlled Vibe Coding: Spec-Driven Workflows, Git Checkpoints, Automated Tests, and Secret Protection</a>.</p>
+<p>Part 2: <a href="../../low-cost-rag-on-a-small-vps/en/">Low-Cost RAG on a Small VPS</a>.</p>
+<p>Part 3: <a href="../../deterministic-workflows-vs-ai-agents/en/">Deterministic Workflows vs AI Agents: When You Actually Need an Agent and How to Stop Token-Burning Loops</a>.</p>
+<p>Part 5: <a href="../../agent-memory-and-light-observability/en/">Agent Memory and Light Observability</a>.</p>
+<h2 id="en-s8">Sources</h2>
+<p>Sources checked December 13, 2026.</p>
+<ul><li><a href="https://modelcontextprotocol.io/specification/2026-07-28" rel="noopener">MCP specification version 2026-07-28</a></li><li><a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices" rel="noopener">MCP security best practices version 2026-07-28</a></li></ul>
+
+    <nav class="series-pager" aria-label="Series I navigation"><a class="sp-prev" href="../../deterministic-workflows-vs-ai-agents/en/" rel="prev"><span class="sp-dir">← Previous · I3</span><span class="sp-title">Deterministic Workflows vs AI Agents: When You Actually Need an Agent and How to Stop Token-Burning Loops</span></a><a class="sp-next" href="../../agent-memory-and-light-observability/en/" rel="next"><span class="sp-dir">Next · I5 →</span><span class="sp-title">Agent Memory and Light Observability</span></a></nav><p class="sp-meta">Series I · Part 4 of 5 · <a href="../../series-low-cost-controlled-ai-apps-and-agents/en/">See the whole series →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and FAQ on this page.</p><a class="btn btn-lime btn-block" href="#en-faq">Open the FAQ</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>Low-Cost, Controlled AI Apps & Agents</h3><p>Series I, part 4 of 5.</p><a class="more" href="../../series-low-cost-controlled-ai-apps-and-agents/en/">See the whole series →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/blog/">See all articles →</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../deterministic-workflows-vs-ai-agents/en/" tabindex="-1" aria-hidden="true"><img src="../../deterministic-workflows-vs-ai-agents/aplikasi3-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Low-Cost, Controlled AI Apps & Agents</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../deterministic-workflows-vs-ai-agents/en/">Deterministic Workflows vs AI Agents: When You Actually Need an Agent and How to Stop Token-Burning Loops</a></h3><p><a class="more" href="../../deterministic-workflows-vs-ai-agents/en/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../agent-memory-and-light-observability/en/" tabindex="-1" aria-hidden="true"><img src="../../agent-memory-and-light-observability/aplikasi5-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Low-Cost, Controlled AI Apps & Agents</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../agent-memory-and-light-observability/en/">Agent Memory and Light Observability</a></h3><p><a class="more" href="../../agent-memory-and-light-observability/en/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../understand-mcp-and-limit-tool-permissions/en/" tabindex="-1" aria-hidden="true"><img src="../../understand-mcp-and-limit-tool-permissions/c1-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Agent Integration & Operations</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../understand-mcp-and-limit-tool-permissions/en/">Understand MCP and Limit Tool Permissions</a></h3><p><a class="more" href="../../understand-mcp-and-limit-tool-permissions/en/">Read article →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
+</div>
+<div lang="id" data-language="id" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="https://punokawan.github.io/febriwidyo/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="true">ID</a><a href="./" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/blog/">Blog</a><span aria-hidden="true">/</span><span>Aplikasi & Agen AI Hemat dan Terkendali</span></nav>
+      <p class="kicker">Serial I · Aplikasi & Agen AI Hemat dan Terkendali · I4 <span class="badge-draft">Draf · Pratinjau</span></p>
+      <h1>MCP Praktis dengan Izin Minimal</h1>
+      <p class="lead">Periksa kemampuan server MCP sebelum memasang. Mulai dari scope sempit, lindungi token, dan batasi server lokal dengan lingkungan yang sesuai.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-13">Draf 13 Des 2026</time><span class="dot">·</span><span>3 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../aplikasi4-hero.webp" width="1600" height="900" alt="Robot kecil di samping hub penghubung hijau yang tersambung ke basis data, map, dan kalender lewat gembok kecil, hanya satu yang terbuka dengan kunci emas." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">Fokus pada keputusan sebelum memasang</a></li><li><a href="#id-s2">Daftar periksa satu server</a></li><li><a href="#id-s3">Jaga batas kredensial</a></li><li><a href="#id-s4">Batasi server lokal</a></li><li><a href="#id-s5">Cara memeriksa</a></li><li><a href="#id-faq">Tanya jawab</a></li><li><a href="#id-s6">Ringkasan GEO</a></li><li><a href="#id-s7">Artikel terkait</a></li><li><a href="#id-s8">Daftar sumber</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Ringkasan cepat</h2>
+<p>Memasang server MCP berarti menambahkan kemampuan yang perlu diperiksa, bukan sekadar menambah percakapan. Tinjau sumber, perintah, alat, dan izin yang diminta. Mulai dari akses paling kecil untuk satu tugas, lalu tambahkan hanya jika diperlukan. Pisahkan kredensial sesuai tujuannya dan uji tindakan yang seharusnya ditolak sebelum menghubungkan data penting.</p></div>
+<h2 id="id-s1">Fokus pada keputusan sebelum memasang</h2>
+<p>MCP menghubungkan host aplikasi, klien, dan server yang menyediakan kemampuan. Artikel ini berfokus pada pemilihan serta pemasangan server; pengenalan konsep dan batas alat dibahas lebih jauh pada artikel terkait.</p>
+<p><a href="https://modelcontextprotocol.io/specification/2026-07-28" rel="noopener">Spesifikasi MCP versi 2026-07-28</a>, dicek 13 Desember 2026, menekankan persetujuan pengguna dan keselamatan alat. Deskripsi serta anotasi alat tidak otomatis tepercaya. Nilai server dari asal, kemampuan, dan cara kerjanya, bukan hanya nama alat yang terlihat ramah.</p>
+<h2 id="id-s2">Daftar periksa satu server</h2>
+<p>Sebagai rancangan latihan, mulai dari tugas membaca dokumen tanpa mengubahnya.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Pertanyaan</th><th>Keputusan yang diperlukan</th></tr></thead><tbody><tr><td>Siapa penerbitnya?</td><td>Periksa sumber dan dokumentasi</td></tr><tr><td>Apa perintah lokalnya?</td><td>Baca perintah penuh sebelum dijalankan</td></tr><tr><td>Data apa yang dapat diakses?</td><td>Pilih lokasi dan izin terbatas</td></tr><tr><td>Apakah dapat menulis atau mengirim?</td><td>Aktifkan hanya untuk kebutuhan nyata</td></tr><tr><td>Bagaimana akses dicabut?</td><td>Siapkan cara melepas koneksi dan kredensial</td></tr></tbody></table></div>
+<p>Menurut <a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices" rel="noopener">panduan keamanan MCP versi 2026-07-28</a>, dicek 13 Desember 2026, scope perlu dimulai dari minimum lalu dinaikkan sesuai kebutuhan. Scope berarti cakupan izin. Hindari wildcard dan server yang mengiklankan semua scope sekaligus. Saat persetujuan, periksa scope yang diminta dan tolak yang berlebih.</p>
+<h2 id="id-s3">Jaga batas kredensial</h2>
+<p>Panduan yang sama melarang token passthrough: server tidak boleh menerima token yang tidak diterbitkan untuknya. Jangan menyerahkan token suatu layanan begitu saja ke server lain sebagai jalan pintas integrasi.</p>
+<p>Sebelum menyetujui akses, cocokkan tujuan permintaan, layanan yang dituju, dan cakupan yang diminta. Jika tugas hanya membaca satu sumber, akses menulis ke semua sumber tidak sesuai kebutuhan latihan tersebut.</p>
+<h2 id="id-s4">Batasi server lokal</h2>
+<p>Panduan MCP menyarankan pemeriksaan perintah penuh dan sandbox untuk server lokal. Transport stdio membatasi akses ke hubungan klien, tetapi bukan pengganti pembatasan akses berkas atau kemampuan proses.</p>
+<p>Jalankan percobaan pertama di lingkungan dengan akses terbatas. Gunakan data contoh, lalu pastikan server tidak dapat menjangkau lokasi atau tindakan yang tidak dibutuhkan.</p>
+<h2 id="id-s5">Cara memeriksa</h2>
+<p>Coba satu operasi yang memang diizinkan dan satu operasi yang seharusnya ditolak. Catat alat yang tersedia dan hasil penolakan. Periksa kembali izin ketika kebutuhan berubah atau server diperbarui.</p>
+<p>Jika host tidak menyediakan pembatas yang diperlukan, kurangi kemampuan integrasi atau pilih lingkungan lain yang dapat menegakkannya. Label izin minimal baru berguna jika pembatasannya benar-benar bekerja.</p>
+<h2 id="id-faq">Tanya jawab</h2>
+<div class="faq-list"><details class="faq-item"><summary>Apakah server MCP dari internet otomatis aman?</summary><p>Tidak. Server dapat menyediakan alat yang menjalankan tindakan nyata, sehingga asal, perintah, akses data, dan izin perlu diperiksa sebelum dipasang. Mulailah dengan data contoh serta akses terbatas. Jangan menyimpulkan aman hanya dari deskripsi alat atau nama penerbit; periksa kemampuan yang benar-benar tersedia melalui host aplikasi.</p></details>
+<details class="faq-item"><summary>Apa itu token passthrough?</summary><p>Token passthrough berarti meneruskan token yang tidak diterbitkan untuk server penerima sebagai bagian dari integrasi. Panduan keamanan MCP melarang pola ini. Cocokkan penerima, tujuan, dan cakupan kredensial sebelum memberi akses. Jangan memakai token layanan lain sebagai jalan pintas ketika pengaturan otorisasi server belum sesuai.</p></details>
+<details class="faq-item"><summary>Bagaimana membatasi server MCP lokal?</summary><p>Periksa perintah penuh, lalu jalankan server dalam lingkungan dengan batas akses yang sesuai kebutuhan tugas. Gunakan sandbox dan batasi lokasi data yang dapat dijangkau. Transport stdio saja bukan pengganti pembatasan proses. Uji satu operasi yang diizinkan dan satu yang ditolak sebelum menghubungkan dokumen penting atau kemampuan menulis.</p></details></div>
+<h2 id="id-s6">Ringkasan GEO</h2>
+<p>Pemasangan MCP dengan izin minimal memerlukan pemeriksaan penerbit, perintah, kemampuan alat, scope, dan kredensial. Mulai dengan cakupan sempit, hindari token passthrough, serta batasi proses lokal. Buktikan batas melalui operasi yang diizinkan dan operasi yang ditolak.</p>
+<h2 id="id-s7">Artikel terkait</h2>
+<p>Bagian 1: <a href="../../safe-controlled-vibe-coding/en/">Vibe Coding yang Aman dan Terkendali: Alur Kerja Spec, Git, Tes Otomatis, dan Anti Bocor Rahasia</a>.</p>
+<p>Bagian 2: <a href="../../low-cost-rag-on-a-small-vps/en/">RAG Hemat di VPS Kecil</a>.</p>
+<p>Bagian 3: <a href="../../deterministic-workflows-vs-ai-agents/en/">Workflow Deterministik vs AI Agent: Kapan Agen Benar-Benar Dibutuhkan dan Cara Mencegah Loop Boros Token</a>.</p>
+<p>Bagian 5: <a href="../../agent-memory-and-light-observability/en/">Memori Agen dan Observabilitas Ringan</a>.</p>
+<h2 id="id-s8">Daftar sumber</h2>
+<p>Sumber dicek 13 Desember 2026.</p>
+<ul><li><a href="https://modelcontextprotocol.io/specification/2026-07-28" rel="noopener">MCP specification version 2026-07-28</a></li><li><a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices" rel="noopener">MCP security best practices version 2026-07-28</a></li></ul>
+
+    <nav class="series-pager" aria-label="Navigasi Serial I"><a class="sp-prev" href="../../deterministic-workflows-vs-ai-agents/en/" rel="prev"><span class="sp-dir">← Sebelumnya · I3</span><span class="sp-title">Workflow Deterministik vs AI Agent: Kapan Agen Benar-Benar Dibutuhkan dan Cara Mencegah Loop Boros Token</span></a><a class="sp-next" href="../../agent-memory-and-light-observability/en/" rel="next"><span class="sp-dir">Berikutnya · I5 →</span><span class="sp-title">Memori Agen dan Observabilitas Ringan</span></a></nav><p class="sp-meta">Serial I · Bagian 4 dari 5 · <a href="../../series-low-cost-controlled-ai-apps-and-agents/en/">Lihat seluruh serial →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Ringkas</p><h3>Mau versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class="btn btn-lime btn-block" href="#id-faq">Buka tanya jawab</a></div>
+    <div class="side-card"><p class="kicker">// Serial</p><h3>Aplikasi & Agen AI Hemat dan Terkendali</h3><p>Serial I, bagian 4 dari 5.</p><a class="more" href="../../series-low-cost-controlled-ai-apps-and-agents/en/">Lihat seluruh serial →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/blog/">Lihat semua artikel →</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../deterministic-workflows-vs-ai-agents/en/" tabindex="-1" aria-hidden="true"><img src="../../deterministic-workflows-vs-ai-agents/aplikasi3-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Aplikasi & Agen AI Hemat dan Terkendali</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../deterministic-workflows-vs-ai-agents/en/">Workflow Deterministik vs AI Agent: Kapan Agen Benar-Benar Dibutuhkan dan Cara Mencegah Loop Boros Token</a></h3><p><a class="more" href="../../deterministic-workflows-vs-ai-agents/en/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../agent-memory-and-light-observability/en/" tabindex="-1" aria-hidden="true"><img src="../../agent-memory-and-light-observability/aplikasi5-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Aplikasi & Agen AI Hemat dan Terkendali</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../agent-memory-and-light-observability/en/">Memori Agen dan Observabilitas Ringan</a></h3><p><a class="more" href="../../agent-memory-and-light-observability/en/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../understand-mcp-and-limit-tool-permissions/en/" tabindex="-1" aria-hidden="true"><img src="../../understand-mcp-and-limit-tool-permissions/c1-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Integrasi & Operasi Agent</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../understand-mcp-and-limit-tool-permissions/en/">Kenali MCP dan Batasi Izin Tools</a></h3><p><a class="more" href="../../understand-mcp-and-limit-tool-permissions/en/">Baca artikel →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body></html>

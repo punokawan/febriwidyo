@@ -1,0 +1,37 @@
+{
+  "slug": "usulan-f5",
+  "status": "proposal",
+  "series": "F",
+  "code": "F5",
+  "title": {
+    "id": "Kuota Paket Gratis API: Apa yang Boleh dan Tidak",
+    "en": "Free API Tiers: What You Can and Cannot Do"
+  },
+  "sc": {
+    "cat": {
+      "id": "AI tools",
+      "en": "AI tools"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa memeriksa batas penggunaan paket API gratis.",
+      "en": "After reading, you can check usage limits on free API plans."
+    },
+    "lvl": "beg",
+    "date": {
+      "id": "Perkiraan terbit: 24 Feb 2027",
+      "en": "Est. publish: 24 Feb 2027"
+    }
+  },
+  "hero": "t5-1",
+  "imgAlt": {
+    "id": "",
+    "en": ""
+  },
+  "route": {
+    "lane": "L2",
+    "title": {
+      "id": "Kuota Paket Gratis API: Apa yang Boleh…",
+      "en": "Free API Tiers: What You Can and Cannot Do"
+    }
+  }
+}

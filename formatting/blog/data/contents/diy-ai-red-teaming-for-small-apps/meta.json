@@ -1,0 +1,54 @@
+{
+  "slug": "diy-ai-red-teaming-for-small-apps",
+  "status": "draft",
+  "series": "J",
+  "date": "2026-12-14",
+  "dateLabel": {
+    "id": "Draf",
+    "en": "Draft"
+  },
+  "catLabel": {
+    "id": "Keamanan AI & Uji Ketahanan",
+    "en": "AI Security & Resilience Testing"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 3,
+    "en": 4
+  },
+  "hero": "keamanan2-1",
+  "seo": {
+    "ogImage": "keamanan2-1.webp",
+    "twitterImage": "keamanan2-1.webp",
+    "ldImage": "keamanan2-1.webp",
+    "dateModified": "2026-12-14"
+  },
+  "related": [
+    "ai-security-risk-map-2026",
+    "understand-mcp-and-limit-tool-permissions",
+    "limit-ai-agent-permissions-and-check-security"
+  ],
+  "sc": {
+    "cat": {
+      "id": "Keamanan & Infrastruktur",
+      "en": "Security & Infrastructure"
+    },
+    "out": {
+      "id": "Uji ketahanan yang bisa kamu jalankan sendiri pada aplikasi AI kecil sebelum rilis.",
+      "en": "Resilience testing you can run yourself on a small AI app before launch."
+    },
+    "lvl": "mid",
+    "date": {
+      "id": "Belum dijadwalkan",
+      "en": "Not scheduled yet"
+    }
+  },
+  "code": "J2",
+  "route": {
+    "lane": "L1",
+    "title": {
+      "id": "AI Red Teaming Mandiri untuk Aplikasi Kecil",
+      "en": "DIY AI Red Teaming for Small Apps"
+    }
+  }
+}

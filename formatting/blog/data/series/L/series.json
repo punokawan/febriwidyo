@@ -1,0 +1,129 @@
+{
+  "letter": "L",
+  "slug": "series-big-tech-architecture-teardowns",
+  "codePrefix": "L",
+  "title": {
+    "id": "Bedah Arsitektur Big Tech Company",
+    "en": "Big Tech Architecture Teardowns"
+  },
+  "theme": {
+    "accent": "#2f7d1e"
+  },
+  "articles": [
+    "netflix-open-connect",
+    "spotify-streaming-llm-data"
+  ],
+  "total": 2,
+  "dateModified": "2026-12-13",
+  "ogImage": "series-covers/bigtech-960.webp",
+  "head": {
+    "id": {
+      "title": "Serial L: Bedah Arsitektur Big Tech Company | Febrianto Widyoutomo",
+      "desc": "Serial pendamping System Design: cara produk terkenal dibangun, digambar sebagai diagram berlapis yang bisa kamu pakai di aplikasimu."
+    },
+    "en": {
+      "title": "Series L: Big Tech Architecture Teardowns | Febrianto Widyoutomo",
+      "desc": "Companion series to System Design: how well-known products are built, drawn as layered diagrams you can reuse in your own app."
+    }
+  },
+  "pageCover": {
+    "dir": "series-covers",
+    "base": "bigtech"
+  },
+  "text": {
+    "id": {
+      "accent": "Bedah Arsitektur Big Tech Company",
+      "sub": "Serial pendamping System Design: cara produk terkenal dibangun, digambar sebagai diagram berlapis yang bisa kamu pakai di aplikasimu.",
+      "facts": [
+        "2 bagian, 2 draf pratinjau",
+        "Menengah · draf pratinjau, belum dijadwalkan",
+        "**Terbit:** belum dijadwalkan"
+      ],
+      "start": {
+        "title": "Mulai dari mana?",
+        "intro": "Serial L adalah pendamping Serial B: System Design. Kedua bagian sudah ada drafnya dan bisa dibaca terpisah.",
+        "note": "Tiap bagian digambar sebagai diagram berlapis yang bisa kamu pakai di aplikasimu.",
+        "items": [
+          {
+            "slug": "netflix-open-connect",
+            "text": "Tertarik CDN, gateway, dan chaos engineering? Mulai di L1",
+            "detail": "Bedah Netflix: Open Connect CDN, Zuul, dan Chaos Monkey."
+          },
+          {
+            "slug": "spotify-streaming-llm-data",
+            "text": "Tertarik streaming audio dan LLM? Mulai di L2",
+            "detail": "Bedah Spotify: audio, LLM, dan hampir 3.000 layanan."
+          }
+        ]
+      },
+      "orderTitle": "Urutan baca",
+      "route": {
+        "main": {
+          "cls": "rm-main",
+          "tag": "Bedah 1",
+          "title": "Netflix",
+          "text": "Video, gateway, dan uji ketahanan.",
+          "key": "main"
+        },
+        "fork": "",
+        "next": [
+          {
+            "cls": "rm-opt",
+            "tag": "Bedah 2",
+            "title": "Spotify",
+            "text": "Audio, LLM, dan ribuan layanan.",
+            "key": "L1"
+          }
+        ]
+      },
+      "listTitle": "Daftar artikel"
+    },
+    "en": {
+      "accent": "Big Tech Architecture Teardowns",
+      "sub": "Companion series to System Design: how well-known products are built, drawn as layered diagrams you can reuse in your own app.",
+      "facts": [
+        "2 parts, 2 preview drafts",
+        "Intermediate · preview drafts, not scheduled",
+        "**Publish date:** not scheduled yet"
+      ],
+      "start": {
+        "title": "Where to start?",
+        "intro": "Series L is a companion to Series B: System Design. Both parts have drafts and can be read on their own.",
+        "note": "Each teardown is drawn as a layered diagram you can reuse in your own app.",
+        "items": [
+          {
+            "slug": "netflix-open-connect",
+            "text": "Curious about CDNs, gateways, and chaos engineering? Start at L1",
+            "detail": "Inside Netflix: Open Connect CDN, Zuul, and Chaos Monkey."
+          },
+          {
+            "slug": "spotify-streaming-llm-data",
+            "text": "Curious about audio streaming and LLMs? Start at L2",
+            "detail": "Inside Spotify: audio, LLMs, and nearly 3,000 services."
+          }
+        ]
+      },
+      "orderTitle": "Reading order",
+      "route": {
+        "main": {
+          "cls": "rm-main",
+          "tag": "Teardown 1",
+          "title": "Netflix",
+          "text": "Video, gateways, and resilience testing.",
+          "key": "main"
+        },
+        "fork": "",
+        "next": [
+          {
+            "cls": "rm-opt",
+            "tag": "Teardown 2",
+            "title": "Spotify",
+            "text": "Audio, LLMs, and thousands of services.",
+            "key": "L1"
+          }
+        ]
+      },
+      "listTitle": "Article list"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "slug": "practical-mcp-with-least-privilege",
+  "status": "draft",
+  "series": "I",
+  "date": "2026-12-13",
+  "dateLabel": {
+    "id": "Draf",
+    "en": "Draft"
+  },
+  "catLabel": {
+    "id": "Aplikasi & Agen AI Hemat dan Terkendali",
+    "en": "Low-Cost, Controlled AI Apps & Agents"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 3,
+    "en": 3
+  },
+  "hero": "aplikasi4-hero",
+  "seo": {
+    "ogImage": "aplikasi4-hero.webp",
+    "twitterImage": "aplikasi4-hero.webp",
+    "ldImage": "aplikasi4-hero.webp",
+    "dateModified": "2026-12-13"
+  },
+  "related": [
+    "deterministic-workflows-vs-ai-agents",
+    "agent-memory-and-light-observability",
+    "understand-mcp-and-limit-tool-permissions"
+  ],
+  "sc": {
+    "cat": {
+      "id": "Developer",
+      "en": "Developer"
+    },
+    "out": {
+      "id": "Periksa kemampuan server MCP sebelum memasang. Mulai dari scope sempit, lindungi token, dan batasi server lokal dengan lingkungan yang sesuai.",
+      "en": "Inspect MCP server capabilities before installation. Start with narrow scopes, protect tokens, and constrain local servers in an appropriate environment."
+    },
+    "lvl": {
+      "n": 1,
+      "id": "Pemula ke Menengah",
+      "en": "Beginner to Intermediate"
+    },
+    "date": {
+      "id": "Belum dijadwalkan",
+      "en": "Not scheduled yet"
+    }
+  },
+  "cardImage": "aplikasi4-1",
+  "code": "I4",
+  "route": {
+    "lane": "L2",
+    "title": {
+      "id": "MCP Praktis dengan Izin Minimal",
+      "en": "Practical MCP with Least Privilege"
+    }
+  }
+}

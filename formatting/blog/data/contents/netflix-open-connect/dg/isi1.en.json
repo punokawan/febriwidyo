@@ -1,0 +1,55 @@
+{
+  "sc": "{\"main\":[\"a1\",\"a2\",\"a3\",\"a4\",\"a5\",\"a6\",\"CLI1\",\"EDG1\",\"SVC1\",\"SVC2\",\"DAT1\"],\"fail\":[\"sa\",\"sb\",\"sb2\",\"CLI1\",\"DAT2\",\"DAT1\",\"EXT1\",\"SVC2\"]}",
+  "h": "Big Picture: One \"Play\" Tap from the Control Center (AWS) to the Video Server (Open Connect)",
+  "bar": "Choose scenario",
+  "buttons": [
+    {
+      "s": "main",
+      "label": "Play path (1-6)",
+      "reset": false
+    },
+    {
+      "s": "fail",
+      "label": "Backup & monitoring",
+      "reset": false
+    },
+    {
+      "s": "all",
+      "label": "Reset",
+      "reset": true
+    }
+  ],
+  "note": "Tap a box to see its source.",
+  "comment": "",
+  "steps": [
+    {
+      "n": "1",
+      "text": "The viewer taps Play. A small request goes to Netflix's \"front gate\", called Zuul, running in the AWS cloud."
+    },
+    {
+      "n": "2",
+      "text": "Zuul checks the request (who is asking, where it should go), then passes it to the control services without making others wait."
+    },
+    {
+      "n": "3",
+      "text": "The control services confirm the account is valid, then ask the Open Connect \"control center\" to pick the best video server for the viewer's location."
+    },
+    {
+      "n": "4",
+      "text": "The control center sends back a list of typically 3 or more healthy servers that hold the requested title, ranked best first."
+    },
+    {
+      "n": "5",
+      "text": "The app plays the video straight from the nearest server: a Netflix server installed inside the viewer's internet provider (ISP) network."
+    },
+    {
+      "n": "6",
+      "text": "Video flows fast because the server is close. If the ISP server is down, the app switches to a backup server at another site or at the IXP (a network exchange point) via path A."
+    },
+    {
+      "n": "A",
+      "text": "Path A (orange): switch to Netflix's backup servers at the IXP. Path B: servers report their health to Netflix's monitoring room, which then adjusts the routes."
+    }
+  ],
+  "cap": "Diagram redrawn by us based on Netflix Open Connect Docs (2026), Open Connect Partner Help Center (2026), and GitHub Netflix/zuul (checked Dec 11, 2026). Not an official Netflix diagram."
+}

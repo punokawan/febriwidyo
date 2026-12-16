@@ -1,0 +1,141 @@
+{
+  "letter": "H",
+  "slug": "series-practical-ai-ml-foundations",
+  "codePrefix": "H",
+  "title": {
+    "id": "Fondasi AI & ML Praktis",
+    "en": "Practical AI & ML Foundations"
+  },
+  "theme": {
+    "accent": "#9a6300"
+  },
+  "articles": [
+    "usulan-h1",
+    "your-first-ml-project-without-a-gpu",
+    "from-prompt-engineering-to-context-engineering",
+    "structured-output-and-simple-evals"
+  ],
+  "total": 4,
+  "dateModified": "2026-12-13",
+  "ogImage": "series-covers/fondasi-960.webp",
+  "head": {
+    "id": {
+      "title": "Serial H: Fondasi AI & ML Praktis | Febrianto Widyoutomo",
+      "desc": "Usulan serial baru: pintu masuk AI dan machine learning untuk pemula, dari memilih ML klasik atau LLM sampai mengatur konteks agar hemat biaya."
+    },
+    "en": {
+      "title": "Series H: Practical AI & ML Foundations | Febrianto Widyoutomo",
+      "desc": "A new series proposal: an entry point to AI and machine learning for beginners, from choosing classic ML or an LLM to managing context for lower cost."
+    }
+  },
+  "pageCover": {
+    "dir": "series-covers",
+    "base": "fondasi"
+  },
+  "text": {
+    "id": {
+      "accent": "Fondasi AI & ML Praktis",
+      "sub": "Usulan serial baru: pintu masuk AI dan machine learning untuk pemula, dari memilih ML klasik atau LLM sampai mengatur konteks agar hemat biaya.",
+      "facts": [
+        "4 bagian, 3 draf pratinjau, 1 usulan",
+        "Pemula ke menengah · draf pratinjau menunggu review, belum dijadwalkan",
+        "**Tanggal terbit:** belum dijadwalkan"
+      ],
+      "start": {
+        "title": "Mulai dari mana?",
+        "intro": "Serial H adalah pintu masuk AI dan machine learning untuk pemula. H2 sampai H4 sudah ada drafnya; H1 masih usulan.",
+        "note": "H4 melanjutkan H3.",
+        "items": [
+          {
+            "slug": null,
+            "text": "Belum yakin butuh ML klasik atau LLM? Mulai di H1 (usulan)",
+            "detail": "Memilih ML klasik atau LLM untuk masalahmu."
+          },
+          {
+            "slug": "your-first-ml-project-without-a-gpu",
+            "text": "Ingin mencoba proyek ML pertama? Mulai di H2",
+            "detail": "Proyek ML pertama tanpa GPU mahal."
+          },
+          {
+            "slug": "from-prompt-engineering-to-context-engineering",
+            "text": "Sudah memakai LLM, ingin hasil lebih akurat dan hemat? Mulai di H3",
+            "detail": "Dari prompt ke context engineering, lalu structured output dan evaluasi sederhana di H4."
+          }
+        ]
+      },
+      "orderTitle": "Urutan baca",
+      "route": {
+        "main": {
+          "cls": "rm-main",
+          "tag": "Jalur utama",
+          "title": "Pilih pendekatan",
+          "text": "Mulai dari H1, lalu praktik di H2.",
+          "key": "main"
+        },
+        "fork": "",
+        "next": [
+          {
+            "cls": "rm-opt",
+            "tag": "Lanjutan · setelah H2",
+            "title": "Kendalikan LLM",
+            "text": "Mengatur konteks, lalu structured output dan evaluasi.",
+            "key": "L1"
+          }
+        ]
+      },
+      "listTitle": "Daftar artikel"
+    },
+    "en": {
+      "accent": "Practical AI & ML Foundations",
+      "sub": "A new series proposal: an entry point to AI and machine learning for beginners, from choosing classic ML or an LLM to managing context for lower cost.",
+      "facts": [
+        "4 parts, 3 preview drafts, 1 proposal",
+        "Beginner to intermediate · preview drafts awaiting review, not scheduled",
+        "**Publish date:** not scheduled yet"
+      ],
+      "start": {
+        "title": "Where to start?",
+        "intro": "Series H is an entry point to AI and machine learning for beginners. H2 to H4 have drafts; H1 is still a proposal.",
+        "note": "H4 continues from H3.",
+        "items": [
+          {
+            "slug": null,
+            "text": "Not sure whether you need classic ML or an LLM? Start at H1 (proposal)",
+            "detail": "Choose classic ML or an LLM for your problem."
+          },
+          {
+            "slug": "your-first-ml-project-without-a-gpu",
+            "text": "Want to try a first ML project? Start at H2",
+            "detail": "Your first ML project without an expensive GPU."
+          },
+          {
+            "slug": "from-prompt-engineering-to-context-engineering",
+            "text": "Already using an LLM and want more accurate, lower-cost results? Start at H3",
+            "detail": "From prompts to context engineering, then structured output and simple evals in H4."
+          }
+        ]
+      },
+      "orderTitle": "Reading order",
+      "route": {
+        "main": {
+          "cls": "rm-main",
+          "tag": "Main track",
+          "title": "Choose an approach",
+          "text": "Start with H1, then practice in H2.",
+          "key": "main"
+        },
+        "fork": "",
+        "next": [
+          {
+            "cls": "rm-opt",
+            "tag": "Next · after H2",
+            "title": "Keep LLMs in check",
+            "text": "Manage context, then structured output and evals.",
+            "key": "L1"
+          }
+        ]
+      },
+      "listTitle": "Article list"
+    }
+  }
+}

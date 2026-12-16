@@ -1,0 +1,129 @@
+{
+  "letter": "J",
+  "slug": "series-ai-security-and-resilience-testing",
+  "codePrefix": "J",
+  "title": {
+    "id": "Keamanan AI & Uji Ketahanan",
+    "en": "AI Security & Resilience Testing"
+  },
+  "theme": {
+    "accent": "#6b3fc4"
+  },
+  "articles": [
+    "ai-security-risk-map-2026",
+    "diy-ai-red-teaming-for-small-apps"
+  ],
+  "total": 2,
+  "dateModified": "2026-12-14",
+  "ogImage": "series-covers/keamanan-960.webp",
+  "head": {
+    "id": {
+      "title": "Serial J: Keamanan AI & Uji Ketahanan | Febrianto Widyoutomo",
+      "desc": "Usulan serial baru: keamanan AI yang aplikatif untuk builder, dari peta risiko LLM dan agen sampai uji ketahanan sebelum rilis."
+    },
+    "en": {
+      "title": "Series J: AI Security & Resilience Testing | Febrianto Widyoutomo",
+      "desc": "A new series proposal: applied AI security for builders, from an LLM and agent risk map to resilience testing before launch."
+    }
+  },
+  "pageCover": {
+    "dir": "series-covers",
+    "base": "keamanan"
+  },
+  "text": {
+    "id": {
+      "accent": "Keamanan AI & Uji Ketahanan",
+      "sub": "Usulan serial baru: keamanan AI yang aplikatif untuk builder, dari peta risiko LLM dan agen sampai uji ketahanan sebelum rilis.",
+      "facts": [
+        "2 bagian, 2 draf pratinjau",
+        "Menengah ke developer · draf pratinjau menunggu review, belum dijadwalkan",
+        "**Tanggal terbit:** belum dijadwalkan"
+      ],
+      "start": {
+        "title": "Mulai dari mana?",
+        "intro": "Serial J berisi keamanan AI yang aplikatif untuk builder. Kedua bagiannya sudah bisa dibaca sebagai draf pratinjau.",
+        "note": "Baca J1 sebelum J2.",
+        "items": [
+          {
+            "slug": "ai-security-risk-map-2026",
+            "text": "Baru memikirkan keamanan aplikasi AI? Mulai di J1",
+            "detail": "Peta risiko LLM dan agen AI, titik awal serial ini."
+          },
+          {
+            "slug": "diy-ai-red-teaming-for-small-apps",
+            "text": "Aplikasi AI hampir rilis? Lanjut ke J2",
+            "detail": "Uji ketahanan mandiri untuk aplikasi kecil sebelum rilis."
+          }
+        ]
+      },
+      "orderTitle": "Urutan baca",
+      "route": {
+        "main": {
+          "cls": "rm-main",
+          "tag": "Jalur utama",
+          "title": "Kenali risikonya",
+          "text": "Mulai dari J1.",
+          "key": "main"
+        },
+        "fork": "",
+        "next": [
+          {
+            "cls": "rm-opt",
+            "tag": "Lanjutan · setelah J1",
+            "title": "Uji sebelum rilis",
+            "text": "Red teaming mandiri untuk aplikasi kecil.",
+            "key": "L1"
+          }
+        ]
+      },
+      "listTitle": "Daftar artikel"
+    },
+    "en": {
+      "accent": "AI Security & Resilience Testing",
+      "sub": "A new series proposal: applied AI security for builders, from an LLM and agent risk map to resilience testing before launch.",
+      "facts": [
+        "2 parts, 2 preview drafts",
+        "Intermediate to developer · preview drafts awaiting review, not scheduled",
+        "**Publish date:** not scheduled yet"
+      ],
+      "start": {
+        "title": "Where to start?",
+        "intro": "Series J covers applied AI security for builders. Both parts can be read as preview drafts.",
+        "note": "Read J1 before J2.",
+        "items": [
+          {
+            "slug": "ai-security-risk-map-2026",
+            "text": "Just starting to think about AI app security? Start at J1",
+            "detail": "An LLM and AI agent risk map, the starting point of this series."
+          },
+          {
+            "slug": "diy-ai-red-teaming-for-small-apps",
+            "text": "AI app close to launch? Continue to J2",
+            "detail": "DIY resilience testing for small apps before launch."
+          }
+        ]
+      },
+      "orderTitle": "Reading order",
+      "route": {
+        "main": {
+          "cls": "rm-main",
+          "tag": "Main track",
+          "title": "Know the risks",
+          "text": "Start with J1.",
+          "key": "main"
+        },
+        "fork": "",
+        "next": [
+          {
+            "cls": "rm-opt",
+            "tag": "Next · after J1",
+            "title": "Test before launch",
+            "text": "DIY red teaming for small apps.",
+            "key": "L1"
+          }
+        ]
+      },
+      "listTitle": "Article list"
+    }
+  }
+}

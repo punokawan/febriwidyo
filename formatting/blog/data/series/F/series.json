@@ -11,7 +11,19 @@
   },
   "articles": [
     "secure-new-vps-10-minutes-ssh-firewall-updates",
-    "safe-api-key-habits-store-limit-rotate-leaked"
+    "safe-api-key-habits-store-limit-rotate-leaked",
+    "save-tokens-trim-context-before-sending",
+    "usulan-f13",
+    "usulan-f11",
+    "usulan-f14",
+    "usulan-f9",
+    "usulan-f1",
+    "usulan-f2",
+    "usulan-f3",
+    "usulan-f5",
+    "usulan-f6",
+    "usulan-f7",
+    "usulan-f4"
   ],
   "total": 14,
   "soon": [
@@ -117,5 +129,141 @@
     "dir": "series-covers",
     "base": "tips",
     "v": 1
+  },
+  "pv": {
+    "pageCover": {
+      "dir": "series-covers",
+      "base": "tips"
+    },
+    "text": {
+      "id": {
+        "accent": "Hacks, Tips and Tricks",
+        "sub": "Tulisan pendek berkala. Yang cepat basi (harga, kuota, model) ditinjau ulang 7 sampai 60 hari sekali.",
+        "facts": [
+          "14 bagian, 3 draf pratinjau, 11 usulan",
+          "Semua level · usulan · satu tulisan tiap Rabu",
+          "**Perkiraan terbit:** 16 Des 2026 sampai 17 Mar 2027"
+        ],
+        "start": {
+          "title": "Mulai dari mana?",
+          "intro": "Serial F berisi tulisan pendek yang berdiri sendiri, jadi boleh dibaca dari mana saja. Tiga tulisan pertama sudah ada drafnya.",
+          "note": "Tulisan yang cepat basi (harga, kuota, model) ditinjau ulang 7 sampai 60 hari sekali.",
+          "items": [
+            {
+              "slug": "secure-new-vps-10-minutes-ssh-firewall-updates",
+              "text": "Baru menyewa VPS? Mulai di F12",
+              "detail": "Checklist singkat: SSH key, firewall, dan update otomatis."
+            },
+            {
+              "slug": "safe-api-key-habits-store-limit-rotate-leaked",
+              "text": "Sudah memakai API AI? Mulai di F10",
+              "detail": "Kebiasaan aman API key, lalu hemat token di F8 dan batas biaya di F13."
+            },
+            {
+              "slug": null,
+              "text": "Sedang memilih penyedia, VPS, atau model? Mulai di F1 (usulan)",
+              "detail": "Penyedia inference API, gateway model, VPS, kuota gratis, dan model terbaru."
+            }
+          ]
+        },
+        "orderTitle": "Urutan baca",
+        "route": {
+          "main": {
+            "cls": "rm-main",
+            "tag": "Kelompok 1",
+            "title": "Kebiasaan aman dan hemat",
+            "text": "VPS, API key, token, batas biaya, dan terminal.",
+            "key": "main"
+          },
+          "fork": "",
+          "next": [
+            {
+              "cls": "rm-opt",
+              "tag": "Kelompok 2",
+              "title": "API dan penyedia",
+              "text": "Cadangan penyedia, prompt caching, penyedia inference, dan gateway.",
+              "key": "L1"
+            },
+            {
+              "cls": "rm-opt",
+              "tag": "Kelompok 3",
+              "title": "VPS, kuota, dan model",
+              "text": "Pilihan VPS, paket gratis, model terbaru, dan promo.",
+              "key": "L2"
+            }
+          ]
+        },
+        "listTitle": "Daftar artikel"
+      },
+      "en": {
+        "accent": "Hacks, Tips and Tricks",
+        "sub": "Short recurring posts. Fast-changing ones (prices, quotas, models) are reviewed every 7 to 60 days.",
+        "facts": [
+          "14 parts, 3 preview drafts, 11 proposals",
+          "All levels · proposal · one post every Wednesday",
+          "**Est. publish:** 16 Dec 2026 to 17 Mar 2027"
+        ],
+        "start": {
+          "title": "Where to start?",
+          "intro": "Series F is a set of short, standalone posts, so you can read them in any order. The first three have drafts.",
+          "note": "Fast-changing posts (prices, quotas, models) are reviewed every 7 to 60 days.",
+          "items": [
+            {
+              "slug": "secure-new-vps-10-minutes-ssh-firewall-updates",
+              "text": "Just rented a VPS? Start at F12",
+              "detail": "A short checklist: SSH key, firewall, and automatic updates."
+            },
+            {
+              "slug": "safe-api-key-habits-store-limit-rotate-leaked",
+              "text": "Already using an AI API? Start at F10",
+              "detail": "Safe API key habits, then saving tokens in F8 and spending caps in F13."
+            },
+            {
+              "slug": null,
+              "text": "Choosing a provider, VPS, or model? Start at F1 (proposal)",
+              "detail": "Inference API providers, model gateways, VPS picks, free tiers, and the latest models."
+            }
+          ]
+        },
+        "orderTitle": "Reading order",
+        "route": {
+          "main": {
+            "cls": "rm-main",
+            "tag": "Group 1",
+            "title": "Safe and frugal habits",
+            "text": "VPS, API keys, tokens, spending caps, and the terminal.",
+            "key": "main"
+          },
+          "fork": "",
+          "next": [
+            {
+              "cls": "rm-opt",
+              "tag": "Group 2",
+              "title": "APIs and providers",
+              "text": "Backup providers, prompt caching, inference providers, and gateways.",
+              "key": "L1"
+            },
+            {
+              "cls": "rm-opt",
+              "tag": "Group 3",
+              "title": "VPS, quotas, and models",
+              "text": "VPS picks, free tiers, latest models, and promos.",
+              "key": "L2"
+            }
+          ]
+        },
+        "listTitle": "Article list"
+      }
+    },
+    "head": {
+      "id": {
+        "title": "Serial F: Hacks, Tips and Tricks | Febrianto Widyoutomo",
+        "desc": "Tulisan pendek berkala. Yang cepat basi (harga, kuota, model) ditinjau ulang 7 sampai 60 hari sekali."
+      },
+      "en": {
+        "title": "Series F: Hacks, Tips and Tricks | Febrianto Widyoutomo",
+        "desc": "Short recurring posts. Fast-changing ones (prices, quotas, models) are reviewed every 7 to 60 days."
+      }
+    }
   }
 }
