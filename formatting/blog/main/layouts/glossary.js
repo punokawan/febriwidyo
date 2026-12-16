@@ -10,9 +10,11 @@ const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
 // Seri yang tampil sebagai tag: lintas serial (x) selalu, seri lain hanya bila sudah dibangun (live: hanya yang terbit).
 const seriesOk = (ctx, k) => k === 'x' || !!ctx.seriesByLetter(k.toUpperCase());
+// Seri tanpa tag kurasi di glosarium.json (selain a, b, x): tag diturunkan dari seri artikel penjelas istilah itu.
+const derivedTags = (ctx, t, L) => [...new Set(ctx.glossaryUsed(t.k || t.id).map((s) => ctx.article(s).meta.series.toLowerCase()))].filter((k) => !(k in ctx.glossary.text[L].seri)).sort();
 function term(ctx, t, L) {
   const G = ctx.glossary, x = G.text[L];
-  const tags = (t.seri || [t.sec]).filter((k) => seriesOk(ctx, k)).join(' ');
+  const tags = (t.seri || [t.sec]).concat(derivedTags(ctx, t, L)).filter((k) => seriesOk(ctx, k)).join(' ');
   const used = ctx.glossaryUsed(t.k || t.id);
   const usedHtml = used.length ? '<p class="gl-used"><span>' + esc(x.usedLabel) + '</span> ' + used.map((s) => { const title = ctx.code(s) + ': ' + ctx.article(s).text[L].title; return '<a href="' + ctx.pageHref(s, ctx.page) + '" title="' + escAttr(title) + '" aria-label="' + escAttr(title) + '">' + ctx.code(s) + '</a>'; }).join('') + '</p>' : '';
   const ref = t.ref ? '<p class="gl-ref"><span>' + esc(x.refLabel) + '</span> ' + t.ref.map((n) => '<a href="#rujukan-' + n + '">R' + n + '</a>').join('') + '<span>' + esc(x.refNote) + '</span></p>' : '';
@@ -25,7 +27,8 @@ function block(ctx, L) {
   terms.forEach((t) => { (groups[t.t[0].toUpperCase()] = groups[t.t[0].toUpperCase()] || []).push(t); });
   const letters = Object.keys(groups);
   const labels = {};
-  Object.keys(x.seri).filter((k) => seriesOk(ctx, k)).forEach((k) => { labels[k] = x.seri[k]; });
+  const extra = [...new Set(terms.flatMap((t) => derivedTags(ctx, t, L)))].sort();
+  Object.keys(x.seri).filter((k) => k !== 'x').concat(extra, ['x']).filter((k) => seriesOk(ctx, k)).forEach((k) => { labels[k] = x.seri[k] || x.seri.a.replace(/A$/, k.toUpperCase()); });
   const cover = G.cover;
   const hero = '<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell"><div class="list-hero gl-hero"><div class="gl-intro"><nav class="breadcrumb" aria-label="' + ui.breadcrumbLabel + '"><a href="' + S.base + '">' + ui.home + '</a><span aria-hidden="true">/</span><a href="' + ctx.blogHome + '">' + ui.blog + '</a><span aria-hidden="true">/</span><span>' + esc(x.crumb) + '</span></nav><p class="kicker">' + esc(x.kicker) + '</p><h1>' + esc(x.h1[0]) + '<span class="accent">' + esc(x.h1[1]) + '</span></h1><p class="sub">' + esc(x.sub) + '</p>' +
     x.notes.map((n) => '<p class="gl-note">' + esc(n) + '</p>').join('') + '</div><figure class="gl-cover"><img src="' + ctx.up + 'glosarium/' + cover.file + '" width="' + cover.w + '" height="' + cover.h + '" alt="' + escAttr(x.coverAlt) + '" loading="lazy" decoding="async" /></figure></div></div></section>';
