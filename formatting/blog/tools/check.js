@@ -1,12 +1,15 @@
 'use strict';
-// Pemeriksa: tautan internal dan gambar ada, noindex di semua halaman, tanpa tanda pisah panjang atau pendek.
-// Pakai: node tools/check.js [folder out]
+// Pemeriksa: tautan internal dan gambar ada, tanpa tanda pisah panjang atau pendek, tanpa rujukan ke preview/formatting.
+// Pratinjau (bawaan): noindex di semua halaman. Dengan --live: tanpa noindex kecuali halaman pindah glosarium seri, dan tanpa rujukan ke /preview/.
+// Pakai: node tools/check.js [folder out] [--live]
 const fs = require('fs');
 const path = require('path');
 const H = require('./htmltree.js');
 
 const ROOT = path.join(__dirname, '..');
-const OUT = process.argv[2] ? path.resolve(process.argv[2]) : path.join(ROOT, '..', '..', 'out', 'preview', 'formatting', 'blog');
+const LIVE = process.argv.includes('--live');
+const dirArg = process.argv.slice(2).find((a) => a !== '--live');
+const OUT = dirArg ? path.resolve(dirArg) : path.join(ROOT, '..', '..', 'out', ...(LIVE ? ['blog'] : ['preview', 'blog']));
 const errors = [];
 const err = (m) => errors.push(m);
 
@@ -26,7 +29,12 @@ for (const f of pages) {
   const rel = path.relative(OUT, f);
   const txt = fs.readFileSync(f, 'utf8');
   const t = H.parse(txt);
-  if (!/<meta name="robots" content="noindex,nofollow" \/>/.test(txt)) err(rel + ': tanpa noindex');
+  if (/preview\/formatting/.test(txt)) err(rel + ': rujukan ke preview/formatting');
+  if (LIVE) {
+    const moved = /^[^/]+\/glosarium\/(?:(?:id|en)\/)?index\.html$/.test(rel);
+    if (/<meta name="robots"/.test(txt) !== moved) err(rel + (moved ? ': halaman pindah glosarium tanpa noindex' : ': noindex di halaman live'));
+    if (/\/preview\//.test(txt)) err(rel + ': rujukan ke /preview/ di halaman live');
+  } else if (!/<meta name="robots" content="noindex,nofollow" \/>/.test(txt)) err(rel + ': tanpa noindex');
   const refs = [];
   H.walk(t, (n) => {
     if (!H.isEl(n)) return;

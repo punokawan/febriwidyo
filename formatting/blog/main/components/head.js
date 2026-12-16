@@ -3,7 +3,7 @@ const { escAttr, fill } = require('../lib/util.js');
 const faqC = require('./faq.js');
 const pvAssets = require('./pv-assets.js');
 
-// Semua tag SEO sama dengan live; satu tambahan: noindex.
+// Tag SEO sama dengan live; noindex hanya dengan --preview.
 function head(ctx, art, page, cfgJson, themeCss) {
   const S = ctx.site;
   const live = (l) => S.blogUrl + art.slug + '/' + l + '/';
@@ -33,13 +33,13 @@ function head(ctx, art, page, cfgJson, themeCss) {
     '<meta name="viewport" content="width=device-width, initial-scale=1" />',
     meta('theme-color', S.themeColor),
     meta('color-scheme', 'light'),
-    meta('robots', 'noindex,nofollow'),
+    ctx.preview ? meta('robots', 'noindex,nofollow') : '',
     '<title>' + escAttr(h.title).replace(/&quot;/g, '"') + '</title>',
     meta('description', h.desc),
     '<link rel="canonical" href="' + live(page) + '" />',
     '<link rel="alternate" hreflang="en" href="' + live('en') + '" />',
     '<link rel="alternate" hreflang="id" href="' + live('id') + '" />',
-    '<link rel="alternate" hreflang="x-default" href="' + S.blogUrl + art.slug + '/" />',
+    '<link rel="alternate" hreflang="x-default" href="' + live('id') + '" />',
     '<link rel="icon" href="../../assets/favicon-green.svg" type="image/svg+xml" />',
     '<link rel="stylesheet" href="../../assets/site.css" />',
     pvAssets(ctx, '../../', true),
@@ -62,7 +62,7 @@ function head(ctx, art, page, cfgJson, themeCss) {
   ].filter(Boolean).join('\n');
 }
 
-// head halaman seri: CollectionPage; tag sama dengan live ditambah noindex
+// head halaman seri: CollectionPage; noindex hanya dengan --preview
 function seriesHead(ctx, ser, page, cfgJson, themeCss) {
   const S = ctx.site;
   const live = (l) => S.blogUrl + ser.slug + '/' + l + '/';
@@ -78,13 +78,13 @@ function seriesHead(ctx, ser, page, cfgJson, themeCss) {
     '<meta charset="utf-8" />',
     '<meta name="viewport" content="width=device-width, initial-scale=1" />',
     meta('theme-color', S.themeColor),
-    meta('robots', 'noindex,nofollow'),
+    ctx.preview ? meta('robots', 'noindex,nofollow') : '',
     '<title>' + escAttr(h.title).replace(/&quot;/g, '"') + '</title>',
     meta('description', h.desc),
     '<link rel="canonical" href="' + live(page) + '" />',
     '<link rel="alternate" hreflang="en" href="' + live('en') + '" />',
     '<link rel="alternate" hreflang="id" href="' + live('id') + '" />',
-    '<link rel="alternate" hreflang="x-default" href="' + S.blogUrl + ser.slug + '/" />',
+    '<link rel="alternate" hreflang="x-default" href="' + live('id') + '" />',
     meta('og:type', 'website', 'property'),
     meta('og:url', live(page), 'property'),
     meta('og:title', h.title, 'property'),

@@ -339,3 +339,19 @@ Jadi selisih 787 px = font (755 px, teks lebih rapat dengan font cadangan) + pit
 - Tag seri: live dan pratinjau sama, yaitu Lintas serial (x), Serial A (a), Serial B (b). Hitungan: x 35, a 34, b 40, a dan b 9. Seri C sampai L tidak punya istilah.
 - Berkas build live yang berubah dibanding md5 gabungan 26c0d7bb: `glosarium/id/index.html`, `glosarium/en/index.html`, `assets/site.css`, `assets/site.js` (sisanya 277 berkas byte sama).
 - Catatan: keluaran formatting/blog semua halaman memuat `noindex` (berlaku sejak fase 1, tempat uji); patch live terpisah dibuat dari `template/` dan tidak memuat noindex.
+
+## Fase 3 (16 Des 2026): perpindahan ke alamat asli
+
+Dasar: master d79bc16 (paket hasil-fase2e.tgz). Keluaran: `blog/` (live) dan `preview/blog/` (--preview). `preview/formatting/blog/` tidak dibangun ulang. `template/` tidak disentuh.
+
+### Perubahan
+1. `data/site.json`: `previewBlogUrl` menjadi `.../preview/blog/`. Tidak ada lagi rujukan `preview/formatting` di main/, data/ (di tools/ hanya pemeriksa yang menolaknya).
+2. Mode live tanpa noindex: `head.js`, `page-head.js`, `redirect.js` menulis `robots` hanya bila `ctx.preview`. Halaman pindah glosarium seri (`moved.js`) tetap noindex: `noindex` di live (sama dengan live lama), `noindex,nofollow` di pratinjau.
+3. Aturan (4): x-default artikel, seri, indeks blog (`head.js`, `posts.js`) dan sitemap (`feed.js`) menuju `id/`. Edisi akar sudah berupa pengalihan (canonical ke `id/`, meta refresh 0, og dan twitter tetap, tanpa noindex di live). Sitemap tidak memuat edisi akar lagi (entri `blog/` dihapus).
+4. Sitemap akar: `sitemap.xml` menjadi sitemapindex yang merujuk `sitemap-site.xml` (hanya beranda portofolio, lastmod sama dengan sebelumnya) dan `blog/sitemap-blog.xml` (dibangun dari data). Alasan: paling sederhana, entri blog tidak perlu disalin tangan dan selalu cocok dengan build. Tidak ada berkas akar lain yang berubah.
+5. Gambar SEO: 53 nilai `ogImage`, `twitterImage`, `ldImage` di data masih menunjuk PNG asli live (28 berkas PNG berbeda) yang tidak ada di keluaran (aturan 3: PNG besar tidak masuk repo). Diganti ke webp yang ada (-1600 bila ada, selain itu -800; sampul glosarium dan sosial ai-recap ke webp sampul). Tanpa ini og:image, twitter:image, dan JSON-LD image 404. Daftar di LAPORAN-fase3.md.
+6. `tools/build.js`: keluaran bawaan `out/blog` (live) dan `out/preview/blog` (--preview). `tools/check.js`: opsi `--live` (tanpa noindex kecuali halaman pindah, tanpa rujukan ke /preview/); keduanya menolak `preview/formatting`. `tools/compare.js`: opsi `--live` (robots dibandingkan apa adanya).
+7. `preview/blog/llms.txt` tidak dibangun. Berisi daftar artikel dengan tautan ke blog live (tidak ke pratinjau), duplikat `llms.txt` akar, dan pratinjau noindex. Dihapus lewat HAPUS.txt.
+
+### Hasil
+- Live: 281 berkas, md5 gabungan `767b8ccff3fa30000090efc5e7bc59d6`. Pratinjau: 517 berkas, md5 gabungan `60458c7f2c3194f7cdc9c349bf1999b0`. Masing-masing dua build berturut-turut sama. check.js lolos (live 82 halaman dengan --live, pratinjau 192 halaman).

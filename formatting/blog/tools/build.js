@@ -18,7 +18,8 @@ const { fill } = require('../main/lib/util.js');
 
 const ROOT = path.join(__dirname, '..');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? path.resolve(process.argv[i + 1]) : d; };
-const OUT = arg('--out', path.join(ROOT, '..', '..', 'out', 'preview', 'formatting', 'blog'));
+// Keluaran bawaan: out/blog (live) atau out/preview/blog (--preview)
+const OUT = arg('--out', path.join(ROOT, '..', '..', 'out', ...(process.argv.includes('--preview') ? ['preview', 'blog'] : ['blog'])));
 const DATA = arg('--data', path.join(ROOT, 'data'));
 const MAIN = path.join(ROOT, 'main');
 const LANGS = ['id', 'en'];

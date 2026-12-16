@@ -11,7 +11,7 @@ function pageHead(ctx, o) {
     '<meta charset="utf-8" />',
     '<meta name="viewport" content="width=device-width, initial-scale=1" />',
     meta('theme-color', S.themeColor),
-    meta('robots', 'noindex,nofollow'),
+    ctx.preview ? meta('robots', 'noindex,nofollow') : '',
     '<title>' + escAttr(o.title).replace(/&quot;/g, '"') + '</title>',
     meta('description', o.desc),
     '<link rel="canonical" href="' + o.canonical + '" />',

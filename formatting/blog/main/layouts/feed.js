@@ -18,12 +18,11 @@ function feed(ctx) {
   return '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n<title>' + esc(S.blogName) + '</title>\n<link>' + S.blogUrl + '</link>\n<atom:link href="' + S.blogUrl + 'feed.xml" rel="self" type="application/rss+xml" />\n<description>' + esc(F.desc) + '</description>\n<language>' + F.language + '</language>\n<lastBuildDate>' + rfc(last) + '</lastBuildDate>\n' + items.join('\n') + '\n</channel>\n</rss>\n';
 }
 
-// entri blog saja (belum menimpa sitemap.xml akar): akar blog, tiap artikel dan seri dua bahasa, glosarium, indeks, mulai dari sini
+// sitemap-blog.xml dirujuk dari sitemap.xml akar (sitemapindex). Tanpa edisi akar (pengalihan): tiap artikel dan seri dua bahasa, glosarium, indeks, mulai dari sini
 function sitemap(ctx) {
   const S = ctx.site, out = [];
   const last = published(ctx).map((s) => ctx.article(s).meta.date).sort().pop();
-  const entry = (path, lastmod, alt) => '  <url><loc>' + S.blogUrl + path + '</loc><lastmod>' + lastmod + '</lastmod>' + (alt ? '\n' + ['en', 'id'].map((l) => '    <xhtml:link rel="alternate" hreflang="' + l + '" href="' + S.blogUrl + alt + l + '/" />').join('\n') + '\n    <xhtml:link rel="alternate" hreflang="x-default" href="' + S.blogUrl + alt + '" />\n  ' : '') + '</url>';
-  out.push(entry('', last));
+  const entry = (path, lastmod, alt) => '  <url><loc>' + S.blogUrl + path + '</loc><lastmod>' + lastmod + '</lastmod>' + (alt ? '\n' + ['en', 'id'].map((l) => '    <xhtml:link rel="alternate" hreflang="' + l + '" href="' + S.blogUrl + alt + l + '/" />').join('\n') + '\n    <xhtml:link rel="alternate" hreflang="x-default" href="' + S.blogUrl + alt + 'id/" />\n  ' : '') + '</url>';
   for (const slug of published(ctx)) for (const l of ['en', 'id']) out.push(entry(slug + '/' + l + '/', ctx.article(slug).meta.seo.dateModified, slug + '/'));
   for (const ser of ctx.series) for (const l of ['en', 'id']) out.push(entry(ser.slug + '/' + l + '/', ser.dateModified, ser.slug + '/'));
   for (const l of ['en', 'id']) out.push(entry('glosarium/' + l + '/', ctx.glossary.dateModified));

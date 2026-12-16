@@ -1,5 +1,5 @@
 'use strict';
-// Edisi akar (blog/<slug>/, blog/<seri>/, blog/): hanya pengalihan ke id/. Canonical ke id/, meta refresh 0, tag og dan twitter tetap, tautan manual ke kedua bahasa.
+// Edisi akar (blog/<slug>/, blog/<seri>/, blog/): hanya pengalihan ke id/. Canonical ke id/, meta refresh 0, tag og dan twitter tetap, tautan manual ke kedua bahasa. Noindex hanya dengan --preview.
 const { escAttr, esc } = require('../lib/util.js');
 
 // o: { title, desc, rootUrl, idUrl, ogType, image, imageAlt, twImage }
@@ -11,7 +11,7 @@ module.exports = function redirect(ctx, o) {
     '<meta charset="utf-8" />',
     '<meta name="viewport" content="width=device-width, initial-scale=1" />',
     '<meta http-equiv="refresh" content="0; url=id/" />',
-    meta('robots', 'noindex,nofollow'),
+    ctx.preview ? meta('robots', 'noindex,nofollow') : '',
     '<title>' + escAttr(o.title).replace(/&quot;/g, '"') + '</title>',
     meta('description', o.desc),
     '<link rel="canonical" href="' + o.idUrl + '" />',

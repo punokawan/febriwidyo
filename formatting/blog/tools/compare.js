@@ -1,5 +1,6 @@
 'use strict';
-// Pembanding: halaman hasil build lawan halaman live. Pakai: node tools/compare.js <blog live> <out> [halaman...]
+// Pembanding: halaman hasil build lawan halaman live. Pakai: node tools/compare.js <blog live> <out> [--live] [halaman...]
+// Bawaan: robots di pratinjau harus noindex,nofollow. Dengan --live: tag robots dibandingkan apa adanya dengan live.
 // Halaman = jalur relatif ke blog (slug, seri, start-here, glosarium, atau "." untuk indeks blog id/ dan en/).
 // Memeriksa teks terlihat per blok bahasa, tag SEO (termasuk JSON-LD), urutan heading dan gambar. Pemisah panjang di live dianggap '-' (selisih disengaja).
 const fs = require('fs');
@@ -8,7 +9,8 @@ const H = require('./htmltree.js');
 
 const LIVE = process.argv[2];
 const OUT = process.argv[3];
-const pages = process.argv.slice(4);
+const MODE_LIVE = process.argv.includes('--live');
+const pages = process.argv.slice(4).filter((a) => a !== '--live');
 const norm = (s) => s.replace(new RegExp('[' + String.fromCharCode(8211, 8212) + ']', 'g'), '-');
 const words = (n) => norm(H.text({ t: 'div', a: {}, c: n.c }, { keepHidden: true })).split(/\s+/).filter(Boolean);
 const T = (n) => norm(H.text(n, { keepHidden: true }).replace(/\s+/g, ' ').trim());
@@ -134,7 +136,7 @@ for (const slug of pages) {
     const diff = [];
     for (const k of new Set([...Object.keys(lm), ...Object.keys(pm)])) {
       if (k === 'ld') continue;
-      if (k === 'robots') { if (pm[k] !== 'noindex,nofollow') diff.push('robots'); continue; }
+      if (k === 'robots' && !MODE_LIVE) { if (pm[k] !== 'noindex,nofollow') diff.push('robots'); continue; }
       if (k === 'link:alternate:' && true) continue;
       if (/^twitter:(title|description)$/.test(k) && lm[k] !== lm['og:' + k.slice(8)]) { deviations.add('live ' + r.page + ' ' + k + ' tidak sama dengan og, data baru mengikuti og'); continue; }
       if (lm[k] !== pm[k]) diff.push(k + ': live "' + lm[k] + '" | baru "' + pm[k] + '"');

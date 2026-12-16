@@ -34,7 +34,7 @@ function indexHead(ctx, page) {
   };
   return pageHead(ctx, {
     title: h.title, desc: h.desc, canonical: url(page),
-    alts: [['id', url('id')], ['en', url('en')], ['x-default', S.blogUrl]],
+    alts: [['id', url('id')], ['en', url('en')], ['x-default', url('id')]],
     og: [['og:locale', page === 'id' ? 'id_ID' : 'en_US'], ['og:type', 'website'], ['og:site_name', S.author.name], ['og:title', S.blogName], ['og:description', h.desc], ['og:url', url(page)], ['og:image', S.blogUrl + I.ogImage], ['og:image:alt', h.ogAlt]],
     twitter: [['twitter:card', 'summary_large_image']],
     ld, links: ['<link rel="alternate" type="application/rss+xml" title="' + S.blogName + '" href="' + ctx.up + 'feed.xml" />'],
