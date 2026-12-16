@@ -27,6 +27,8 @@ The [MCP introduction](https://modelcontextprotocol.io/docs/getting-started/intr
 
 Tools are capabilities a model can call. Because a model can call a tool based on text it has read, tool permissions decide how much damage follows when the model is wrong or is steered by a malicious party.
 
+![Three porcelain blocks linked by a glass cable, labeled Host, Client and Server.](d1-2.webp)
+
 ## Step 1: install only servers you trust {#s2}
 
 The [Claude Code MCP documentation](https://code.claude.com/docs/en/mcp), checked December 14, 2026, warns: "Verify you trust each server before connecting it." The same page adds that servers that fetch external content can expose you to prompt injection. The [OpenAI MCP guide](https://developers.openai.com/api/docs/guides/tools-connectors-mcp), checked December 14, 2026, is blunter: a malicious server can exfiltrate sensitive data from anything that enters the model's context. Before installing, ask who made the server, what it can read, and what it can change.
@@ -49,9 +51,13 @@ The [MCP tools specification](https://modelcontextprotocol.io/specification/2026
 
 OpenAI uses approval as the default: "By default, OpenAI will request your approval before any data is shared with a connector or remote MCP server." According to the OpenAI guide, the `require_approval` setting can be turned off (`'never'`) for a trusted server to reduce latency. As a safe rule of thumb, do this only for public queries carrying no sensitive data. For tool annotations, the specification requires clients to treat them as untrusted unless they come from a trusted server, so a label such as "read only" is not a guarantee.
 
+![A glass cable passes a small gate where a person approves or denies a sensitive action.](d1-3.webp)
+
 ## Step 4: grant the narrowest scope {#s5}
 
 When a server uses OAuth, the [MCP security best practices](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices), checked December 14, 2026, recommend a progressive, least-privilege model: "Implement a progressive, least-privilege scope model". The common mistake it lists is using wildcard or omnibus scopes such as `*`, `all`, and `full-access`. The page also states: "MCP servers MUST NOT accept any tokens that were not explicitly issued for the MCP server." If you build a server yourself, do not pass along tokens that belong to someone else.
+
+![Two unused cream keys and a small gold key labeled Read only that opens a single folder.](d1-4.webp)
 
 ## Step 5: isolate local servers {#s6}
 

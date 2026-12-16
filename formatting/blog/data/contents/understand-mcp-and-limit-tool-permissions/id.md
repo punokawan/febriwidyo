@@ -27,6 +27,8 @@ MCP (Model Context Protocol) adalah standar terbuka untuk menyambungkan aplikasi
 
 Tools adalah kemampuan yang bisa dipanggil model. Karena model bisa memanggil tool atas dasar teks yang ia baca, izin tools menentukan seberapa jauh kerusakan bila model keliru atau diarahkan pihak jahat.
 
+![Tiga balok porselen yang dihubungkan kabel kaca, berlabel Host, Client, dan Server.](d1-2.webp)
+
 ## Langkah 1: pasang hanya server yang kamu percaya {#s2}
 
 Dokumentasi [Claude Code tentang MCP](https://code.claude.com/docs/en/mcp), dicek 14 Desember 2026, memperingatkan: "Verify you trust each server before connecting it." Halaman yang sama menambahkan bahwa server yang mengambil konten eksternal dapat membuka risiko prompt injection. [Panduan MCP OpenAI](https://developers.openai.com/api/docs/guides/tools-connectors-mcp), dicek 14 Desember 2026, lebih tegas: server berbahaya dapat membocorkan data sensitif dari apa pun yang masuk ke konteks model. Sebelum memasang, tanyakan siapa pembuat server, apa yang bisa ia baca, dan apa yang bisa ia ubah.
@@ -49,9 +51,13 @@ Dokumentasi [MCP connector Anthropic](https://platform.claude.com/docs/en/agents
 
 OpenAI memakai persetujuan sebagai bawaan: "By default, OpenAI will request your approval before any data is shared with a connector or remote MCP server." Menurut panduan OpenAI, pengaturan `require_approval` dapat dimatikan (`'never'`) untuk server yang dipercaya demi mengurangi jeda. Sebagai aturan praktis yang lebih aman, lakukan ini hanya untuk kueri publik tanpa data sensitif. Untuk anotasi tool, spesifikasi mewajibkan client menganggapnya tidak tepercaya kecuali berasal dari server tepercaya, jadi label seperti "hanya baca" bukan jaminan.
 
+![Kabel kaca melewati gerbang kecil tempat seseorang menyetujui atau menolak tindakan sensitif.](d1-3.webp)
+
 ## Langkah 4: beri scope sesempit mungkin {#s5}
 
 Bila server memakai OAuth, [praktik keamanan MCP](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices), dicek 14 Desember 2026, menyarankan model scope bertahap dengan hak minimal: "Implement a progressive, least-privilege scope model". Kesalahan umum yang tercantum adalah memakai scope wildcard atau serba-bisa seperti `*`, `all`, dan `full-access`. Halaman itu juga menegaskan: "MCP servers MUST NOT accept any tokens that were not explicitly issued for the MCP server." Bila kamu membangun server sendiri, jangan meneruskan token milik pihak lain.
+
+![Dua kunci krem yang tidak dipakai dan satu kunci emas kecil berlabel Read only yang hanya membuka satu folder.](d1-4.webp)
 
 ## Langkah 5: isolasi server lokal {#s6}
 
