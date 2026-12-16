@@ -1,0 +1,52 @@
+{
+  "slug": "run-your-first-ai-bot-safely-on-vps",
+  "series": "A",
+  "status": "published",
+  "date": "2026-12-08",
+  "checked": "2026-12-08",
+  "cat": "agent",
+  "readMin": {
+    "id": 15,
+    "en": 16
+  },
+  "hero": "2026-12-08-a7-hero-a-v1",
+  "seo": {
+    "ogImage": "2026-12-08-a7-hero-b-v1.png",
+    "twitterImage": "2026-12-08-a7-hero-b-v1.png",
+    "ldImage": "2026-12-08-a7-hero-a-v1.png",
+    "dateModified": "2026-12-08"
+  },
+  "related": [
+    "store-secrets-and-api-keys-safely-vps",
+    "deploy-app-on-vps-with-systemd",
+    "backup-vps-app-and-test-restore"
+  ],
+  "pmKey": "a7-pm",
+  "cardImage": "2026-12-08-a7-hero-b-v1",
+  "card": {
+    "id": "Bot Telegram dengan long polling, allowlist chat, secret lewat LoadCredential, hardening, dan batas biaya API.",
+    "en": "A Telegram bot with long polling, a chat allowlist, LoadCredential secrets, hardening, and API spend caps."
+  },
+  "route": {
+    "lane": "ai",
+    "title": {
+      "id": "Bot AI pertama",
+      "en": "Your first AI bot"
+    }
+  },
+  "slide": {
+    "id": "Bot AI pertama",
+    "en": "Your first AI bot",
+    "img": "sa-a7"
+  },
+  "start": {
+    "id": {
+      "text": "Fondasi VPS produksi lengkap dan ingin pasang bot AI? Mulai di A7",
+      "detail": "Sudah punya VPS Ubuntu 24.04 dengan fondasi A1 sampai A6 aktif (user sudo, Python 3.12, pola secret root-only, backup terjadwal, pemantauan/OnFailure), plus token bot Telegram (@BotFather) dan kunci API LLM."
+    },
+    "en": {
+      "text": "Production VPS foundation ready and want an AI bot? Start at A7",
+      "detail": "You already have an Ubuntu 24.04 VPS with the A1 through A6 foundation active (sudo user, Python 3.12, root-only secrets pattern, scheduled backups, monitoring/OnFailure), plus a Telegram @BotFather token and an LLM API key."
+    }
+  }
+}

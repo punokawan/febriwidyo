@@ -1,0 +1,44 @@
+{
+  "slug": "caching-and-rate-limiting-for-ai-apps",
+  "series": "B",
+  "status": "published",
+  "date": "2026-12-14",
+  "cat": "design",
+  "readMin": {
+    "id": 7,
+    "en": 7
+  },
+  "hero": "2026-12-09-sd4-hero-a-v1",
+  "seo": {
+    "ogImage": "2026-12-09-sd4-hero-a-v1.png",
+    "twitterImage": "2026-12-09-sd4-hero-a-v1.png",
+    "ldImage": "2026-12-09-sd4-hero-a-v1.png",
+    "dateModified": "2026-12-14"
+  },
+  "related": [
+    "choosing-data-storage-sqlite-postgres-agent-memory",
+    "connect-domain-and-https-on-vps"
+  ],
+  "pmKey": "sd4-pm",
+  "card": {
+    "id": "Pelajari cara kerja HTTP caching, prompt caching Anthropic/Gemini/OpenAI per 9 Des 2026, serta rate limiting fixed dan sliding window agar biaya AI terkendali.",
+    "en": "Learn HTTP caching, Anthropic, Gemini, and OpenAI prompt caching rules as of Dec 9, 2026, plus fixed and sliding rate limits to control AI app costs safely."
+  },
+  "route": {
+    "lane": "opt",
+    "title": {
+      "id": "Caching dan rate limiting",
+      "en": "Caching and rate limiting"
+    }
+  },
+  "start": {
+    "id": {
+      "text": "API dan database sudah rapi, tapi biaya token dan trafik melonjak? Mulai di SD4",
+      "detail": "Sudah punya peta komponen, endpoint API dengan kontrak jelas, penyimpanan data, serta reverse proxy (setara A4 dan SD1 sampai SD3), dan perlu memangkas biaya/latensi dengan cache serta rate limit."
+    },
+    "en": {
+      "text": "API and database are solid, but token costs or traffic spike? Start at SD4",
+      "detail": "You already have a component map, clear API contracts, data storage, and a reverse proxy (comparable to A4 and SD1 through SD3), and need caching plus rate limits to curb cost and latency."
+    }
+  }
+}

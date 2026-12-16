@@ -1,0 +1,52 @@
+{
+  "slug": "secure-your-first-vps",
+  "series": "A",
+  "status": "published",
+  "date": "2026-12-06",
+  "checked": "2026-12-09",
+  "cat": "infra",
+  "readMin": {
+    "id": 8,
+    "en": 9
+  },
+  "hero": "2026-12-07-vps-hero-a-v1",
+  "seo": {
+    "ogImage": "2026-12-07-vps-hero-b-v1.png",
+    "twitterImage": "2026-12-07-vps-hero-b-v1.png",
+    "ldImage": "2026-12-07-vps-hero-a-v1.png",
+    "dateModified": "2026-12-09"
+  },
+  "related": [
+    "store-secrets-and-api-keys-safely-vps",
+    "monitor-vps-apps-and-security-updates",
+    "run-your-first-ai-bot-safely-on-vps"
+  ],
+  "pmKey": "a1-pm",
+  "cardImage": "2026-12-07-vps-hero-b-v1",
+  "card": {
+    "id": "SSH key, firewall, pembaruan otomatis, secret terlindungi, dan backup teruji sebelum VPS dipakai produksi.",
+    "en": "SSH keys, firewall, automatic updates, protected secrets, and tested backups before production use."
+  },
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Amankan VPS-mu",
+      "en": "Secure your VPS"
+    }
+  },
+  "slide": {
+    "id": "Amankan VPS-mu",
+    "en": "Secure your VPS",
+    "img": "sa-a1"
+  },
+  "start": {
+    "id": {
+      "text": "Baru menyewa VPS Ubuntu 24.04 kosong? Mulai di A1",
+      "detail": "Sudah punya VPS baru Ubuntu 24.04 LTS dengan SSH port 22, IP server, dan laptop dengan OpenSSH."
+    },
+    "en": {
+      "text": "Just rented a fresh Ubuntu 24.04 VPS? Start at A1",
+      "detail": "You already have a fresh Ubuntu 24.04 LTS VPS with SSH on port 22, its server IP, and a laptop with OpenSSH."
+    }
+  }
+}

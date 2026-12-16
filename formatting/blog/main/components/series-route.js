@@ -1,0 +1,17 @@
+'use strict';
+const { esc } = require('../lib/util.js');
+// peta "Urutan baca": jalur utama, penanda lanjutan, lalu jalur lanjutan
+module.exports = (ctx, ser, L) => {
+  const r = ser.text[L].route;
+  let k = 0;
+  // simpul tiap jalur = artikel terbit seri ini yang meta.route.lane-nya sama dengan key jalur, urut sesuai articles
+  const nodesOf = (l) => ser.articles.filter((s) => (ctx.article(s).meta.route || {}).lane === l.key).map((s) => ({ slug: s, title: ctx.article(s).meta.route.title[L] }));
+  const lane = (l) => {
+    k++;
+    const nodes = nodesOf(l);
+    return '<section class="rm-lane ' + l.cls + '" aria-labelledby="' + L + '-rm-' + k + '"><div class="rm-head"><span class="rm-tag">' + esc(l.tag) + '</span><h3 id="' + L + '-rm-' + k + '">' + esc(l.title) + '</h3><p>' + esc(l.text) + '</p></div>' +
+      '<ol class="rm-track" style="--n:' + nodes.length + '">' + nodes.map((n) => '<li class="rm-node ' + (ctx.isDraft(n.slug) ? 'is-soon' : 'is-live') + '"><span class="rm-code">' + ctx.code(n.slug) + '</span><span class="rm-text"><span class="rm-title"><a href="' + ctx.pageHref(n.slug, ctx.page) + '">' + esc(n.title) + '</a></span><span class="rm-state">' + ctx.badge(n.slug, L) + '</span></span></li>').join('') + '</ol></section>';
+  };
+  const next = r.next.filter((l) => nodesOf(l).length);
+  return '<div class="route-map">' + lane(r.main) + (next.length ? '<p class="rm-fork" aria-hidden="true"><span>' + esc(r.fork) + '</span></p><div class="rm-next">' + next.map(lane).join('') + '</div>' : '') + '</div>';
+};

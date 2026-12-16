@@ -1,0 +1,45 @@
+{
+  "slug": "system-design-basics-for-ai-builders",
+  "series": "B",
+  "status": "published",
+  "date": "2026-12-14",
+  "cat": "design",
+  "readMin": {
+    "id": 8,
+    "en": 7
+  },
+  "hero": "2026-12-09-sd1-hero-a-v2",
+  "seo": {
+    "ogImage": "2026-12-09-sd1-hero-a-v2.png",
+    "twitterImage": "2026-12-09-sd1-hero-a-v2.png",
+    "ldImage": "2026-12-09-sd1-hero-a-v2.png",
+    "dateModified": "2026-12-14"
+  },
+  "related": [
+    "run-your-first-ai-bot-safely-on-vps",
+    "monitor-vps-apps-and-security-updates"
+  ],
+  "alsoRead": "limit-ai-agent-permissions-and-check-security",
+  "pmKey": "sd1-pm",
+  "card": {
+    "id": "Pelajari peta dasar system design untuk aplikasi dan agent AI: komponen inti, simulasi kapasitas VPS, latensi p95, dan target SLO awal sebelum memecah server.",
+    "en": "Learn system design basics for AI apps and agents: map core components, simulate single-VPS capacity, track p95 latency, and set practical starter SLO targets."
+  },
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Dasar system design",
+      "en": "System design basics"
+    }
+  },
+  "start": {
+    "id": {
+      "text": "Sudah punya aplikasi atau bot di 1 VPS, belum ada peta sistem? Mulai di SD1",
+      "detail": "Sudah punya aplikasi atau bot AI yang berjalan di 1 VPS (setara hasil Serial A) dan ingin memetakan 5 komponen inti, beban puncak (RPS, p95, token), serta target SLO awal."
+    },
+    "en": {
+      "text": "Already run an app or bot on 1 VPS without a system map? Start at SD1",
+      "detail": "You already run an AI app or bot on a single VPS (comparable to Series A) and want to map 5 core components, peak load (RPS, p95, tokens), and starter SLO targets."
+    }
+  }
+}

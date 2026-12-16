@@ -1,0 +1,42 @@
+{
+  "slug": "backup-vps-app-and-test-restore",
+  "series": "A",
+  "status": "published",
+  "date": "2026-12-08",
+  "checked": "2026-12-08",
+  "cat": "infra",
+  "readMin": {
+    "id": 15,
+    "en": 16
+  },
+  "hero": "2026-12-08-a5-hero-a-v1",
+  "seo": {
+    "ogImage": "2026-12-08-a5-hero-b-v1.png",
+    "twitterImage": "2026-12-08-a5-hero-b-v1.png",
+    "ldImage": "2026-12-08-a5-hero-a-v1.png",
+    "dateModified": "2026-12-08"
+  },
+  "related": [
+    "store-secrets-and-api-keys-safely-vps",
+    "secure-your-first-vps",
+    "run-your-first-ai-bot-safely-on-vps"
+  ],
+  "pmKey": "a5-pm",
+  "cardImage": "2026-12-08-a5-hero-b-v1",
+  "card": {
+    "id": "Backup Restic terenkripsi lewat timer systemd, salinan di luar server, retensi, dan uji restore terpisah.",
+    "en": "Encrypted Restic backups on a systemd timer, off-site copies, retention, and an isolated restore test."
+  },
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Backup & uji restore",
+      "en": "Backup & restore test"
+    }
+  },
+  "slide": {
+    "id": "Backup & uji restore",
+    "en": "Backup & restore test",
+    "img": "sa-a5"
+  }
+}

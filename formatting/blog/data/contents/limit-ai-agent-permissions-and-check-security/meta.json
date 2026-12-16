@@ -1,0 +1,40 @@
+{
+  "slug": "limit-ai-agent-permissions-and-check-security",
+  "series": "A",
+  "status": "published",
+  "date": "2026-12-09",
+  "cat": "agent",
+  "readMin": {
+    "id": 10,
+    "en": 11
+  },
+  "hero": "2026-12-09-a9-hero-a-v2",
+  "seo": {
+    "ogImage": "2026-12-09-a9-hero-a-v2.png",
+    "twitterImage": "2026-12-09-a9-hero-a-v2.png",
+    "ldImage": "2026-12-09-a9-hero-a-v2.png",
+    "dateModified": "2026-12-09"
+  },
+  "related": [
+    "run-your-first-ai-bot-safely-on-vps",
+    "docker-for-beginners-run-apps-on-vps",
+    "glossary:A"
+  ],
+  "pmKey": "a9-pm",
+  "card": {
+    "id": "Batasi tool yang boleh dipakai agent, minta persetujuan tindakan, dan periksa keamanannya secara berkala.",
+    "en": "Limit which tools an agent may use, require approval for actions, and review its security regularly."
+  },
+  "route": {
+    "lane": "ai",
+    "title": {
+      "id": "Batasi agent AI",
+      "en": "Limit AI agents"
+    }
+  },
+  "slide": {
+    "id": "Batasi agent AI",
+    "en": "Limit AI agents",
+    "img": "sa-a9"
+  }
+}

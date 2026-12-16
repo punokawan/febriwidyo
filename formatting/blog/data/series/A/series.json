@@ -1,0 +1,150 @@
+{
+  "letter": "A",
+  "slug": "series-secure-vps-to-ai-agents",
+  "codePrefix": "A",
+  "title": {
+    "id": "VPS Aman, dari Aplikasi ke Agent AI",
+    "en": "A Secure VPS, from Apps to AI Agents"
+  },
+  "theme": {
+    "accent": "#2f6b14"
+  },
+  "articles": [
+    "secure-your-first-vps",
+    "deploy-app-on-vps-with-systemd",
+    "store-secrets-and-api-keys-safely-vps",
+    "connect-domain-and-https-on-vps",
+    "backup-vps-app-and-test-restore",
+    "monitor-vps-apps-and-security-updates",
+    "run-your-first-ai-bot-safely-on-vps",
+    "docker-for-beginners-run-apps-on-vps",
+    "limit-ai-agent-permissions-and-check-security"
+  ],
+  "glossary": {
+    "en": {
+      "cat": "Series A reference",
+      "title": "Glossary of Series A",
+      "desc": "Plain-language meanings of the VPS, SSH, systemd, and AI agent terms used in this series.",
+      "cta": "Open the glossary →"
+    },
+    "id": {
+      "cat": "Referensi Serial A",
+      "title": "Glosarium Serial A",
+      "desc": "Arti istilah VPS, SSH, systemd, dan agent AI yang dipakai di serial ini, dalam bahasa sederhana.",
+      "cta": "Buka glosarium →"
+    }
+  },
+  "dateModified": "2026-12-08",
+  "ogImage": "secure-your-first-vps/2026-12-07-vps-hero-b-v1.png",
+  "head": {
+    "id": {
+      "title": "Serial A: VPS Aman, dari Aplikasi ke Agent AI | Febrianto Widyoutomo",
+      "desc": "Serial A: {n} artikel bertahap untuk mengamankan VPS, menjalankan aplikasi, lalu lanjut ke bot dan agent AI. Bagian 1 sampai {n} sudah terbit."
+    },
+    "en": {
+      "title": "Series A: A Secure VPS, from Apps to AI Agents | Febrianto Widyoutomo",
+      "desc": "Series A: {n} step-by-step articles to secure a VPS, run apps, then move on to bots and AI agents. Parts 1 to {n} are published."
+    }
+  },
+  "text": {
+    "id": {
+      "accent": "VPS Aman, dari Aplikasi ke Agent AI",
+      "sub": "Panduan bertahap untuk pemula dan builder: amankan VPS, jalankan aplikasi, lalu lanjut ke bot dan agent AI.",
+      "glossText": "Glosarium bersama (118 istilah) →",
+      "carousel": {
+        "role": "korsel",
+        "slideRole": "lembar",
+        "label": "Lembar episode Serial A",
+        "dot": "Ke lembar",
+        "prev": "Lembar sebelumnya",
+        "next": "Lembar berikutnya",
+        "hint": "Geser atau pakai panah untuk melihat A1-A9.",
+        "coverTitle": "VPS Aman, dari Aplikasi ke Agent AI"
+      },
+      "start": {
+        "title": "Mulai dari mana?",
+        "intro": "Tidak harus mulai dari A1. Pilih titik mulai sesuai yang sudah kamu punya.",
+        "note": "A3, A5, dan A6 memakai hasil artikel sebelumnya, jadi baca berurutan."
+      },
+      "orderTitle": "Urutan baca",
+      "route": {
+        "main": {
+          "cls": "rm-main",
+          "tag": "Jalur utama",
+          "title": "Jalur aplikasi umum",
+          "text": "Cukup sampai A6 bila VPS-mu hanya untuk web atau aplikasi biasa.",
+          "key": "main"
+        },
+        "fork": "Setelah A6, pilih sesuai kebutuhan",
+        "next": [
+          {
+            "cls": "rm-opt",
+            "tag": "Opsional · setelah A6",
+            "title": "Opsional: container",
+            "text": "A8 setelah A6, bila ingin memakai Docker. Bukan syarat untuk A7.",
+            "key": "opt"
+          },
+          {
+            "cls": "rm-ai",
+            "tag": "Lanjutan · setelah A1-A6",
+            "title": "Jalur agent AI",
+            "text": "A7 → A9, setelah A1-A6. A7 memakai ulang layanan, secret, backup, dan pemantauan dari A2-A6.",
+            "key": "ai"
+          }
+        ]
+      },
+      "warn": "Nama model, harga, kuota, dan versi perangkat lunak cepat berubah. Setiap artikel mencantumkan sumber dan tanggal tinjauannya; perintah di A1 diuji di VPS publik Ubuntu 24.04.5 pada 8 Des 2026 (panel penyedia dan salinan off-site belum diuji, mengikuti dokumentasi resmi penyedia). A2-A9 sudah terbit dan perintahnya belum diuji di VPS nyata.",
+      "listTitle": "Daftar artikel"
+    },
+    "en": {
+      "accent": "A Secure VPS, from Apps to AI Agents",
+      "sub": "A step-by-step guide for beginners and builders: secure a VPS, run apps, then move on to bots and AI agents.",
+      "glossText": "Shared glossary (118 terms) →",
+      "carousel": {
+        "role": "carousel",
+        "slideRole": "slide",
+        "label": "Series A episode slides",
+        "dot": "Go to slide",
+        "prev": "Previous slide",
+        "next": "Next slide",
+        "hint": "Swipe or use the arrows to browse A1-A9.",
+        "coverTitle": "A Secure VPS, from Apps to AI Agents"
+      },
+      "start": {
+        "title": "Where should I start?",
+        "intro": "You do not have to start at A1. Pick the entry point that matches what you already have.",
+        "note": "A3, A5, and A6 reuse the previous articles, so read them in order."
+      },
+      "orderTitle": "Reading order",
+      "route": {
+        "main": {
+          "cls": "rm-main",
+          "tag": "Main track",
+          "title": "General app track",
+          "text": "Stopping at A6 is fine if your VPS only runs a website or regular app.",
+          "key": "main"
+        },
+        "fork": "After A6, pick what you need",
+        "next": [
+          {
+            "cls": "rm-opt",
+            "tag": "Optional · after A6",
+            "title": "Optional: containers",
+            "text": "A8 after A6 if you want Docker. It is not required for A7.",
+            "key": "opt"
+          },
+          {
+            "cls": "rm-ai",
+            "tag": "Next · after A1-A6",
+            "title": "AI agent track",
+            "text": "A7 → A9, after A1-A6. A7 reuses the services, secrets, backups, and monitoring from A2-A6.",
+            "key": "ai"
+          }
+        ]
+      },
+      "warn": "Model names, prices, quotas, and software versions change quickly. Each article lists its sources and review date; the commands in A1 were tested on a public Ubuntu 24.04.5 VPS on 8 Dec 2026 (provider-panel parts and off-site copies were not tested and follow the providers’ official documentation). A2-A9 are published and their commands have not been tested on a real VPS.",
+      "listTitle": "Articles"
+    }
+  },
+  "cover": "sa-a0"
+}

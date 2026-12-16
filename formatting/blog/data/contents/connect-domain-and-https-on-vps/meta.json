@@ -1,0 +1,52 @@
+{
+  "slug": "connect-domain-and-https-on-vps",
+  "series": "A",
+  "status": "published",
+  "date": "2026-12-08",
+  "checked": "2026-12-08",
+  "cat": "infra",
+  "readMin": {
+    "id": 12,
+    "en": 13
+  },
+  "hero": "2026-12-08-a4-hero-a-v1",
+  "seo": {
+    "ogImage": "2026-12-08-a4-hero-b-v1.png",
+    "twitterImage": "2026-12-08-a4-hero-b-v1.png",
+    "ldImage": "2026-12-08-a4-hero-a-v1.png",
+    "dateModified": "2026-12-08"
+  },
+  "related": [
+    "secure-your-first-vps",
+    "monitor-vps-apps-and-security-updates",
+    "deploy-app-on-vps-with-systemd"
+  ],
+  "pmKey": "a4-pm",
+  "cardImage": "2026-12-08-a4-hero-b-v1",
+  "card": {
+    "id": "Record DNS A/AAAA, UFW 80/443, reverse proxy Caddy dengan HTTPS otomatis, dan cek TLS.",
+    "en": "DNS A/AAAA records, UFW 80/443, Caddy reverse proxy with automatic HTTPS, and TLS checks."
+  },
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Domain & HTTPS",
+      "en": "Domain & HTTPS"
+    }
+  },
+  "slide": {
+    "id": "Domain & HTTPS",
+    "en": "Domain & HTTPS",
+    "img": "sa-a4"
+  },
+  "start": {
+    "id": {
+      "text": "Aplikasi sudah jalan di VPS dan punya domain? Mulai di A4",
+      "detail": "Sudah punya VPS aman dengan layanan systemd aktif di 127.0.0.1:3000 (secret sudah di luar kode) dan domain aktif yang catatan DNS A/AAAA-nya bisa diatur."
+    },
+    "en": {
+      "text": "App already running on VPS and have a domain? Start at A4",
+      "detail": "You already have a secured VPS with an active systemd app on 127.0.0.1:3000 (secrets kept out of code) and an active domain whose DNS A/AAAA records you control."
+    }
+  }
+}

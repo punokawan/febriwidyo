@@ -1,0 +1,34 @@
+{
+  "slug": "choosing-data-storage-sqlite-postgres-agent-memory",
+  "series": "B",
+  "status": "published",
+  "date": "2026-12-14",
+  "cat": "design",
+  "readMin": {
+    "id": 8,
+    "en": 7
+  },
+  "hero": "2026-12-09-sd3-hero-a-v2",
+  "seo": {
+    "ogImage": "2026-12-09-sd3-hero-a-v2.png",
+    "twitterImage": "2026-12-09-sd3-hero-a-v2.png",
+    "ldImage": "2026-12-09-sd3-hero-a-v2.png",
+    "dateModified": "2026-12-14"
+  },
+  "related": [
+    "api-design-data-contracts-idempotency-ai-agents",
+    "backup-vps-app-and-test-restore"
+  ],
+  "pmKey": "sd3-pm",
+  "card": {
+    "id": "Panduan memilih penyimpanan data di VPS: kapan SQLite WAL cukup, kapan pindah ke PostgreSQL 19.0 dan pgvector, pemisahan object storage, serta strategi backup.",
+    "en": "Choose the right data storage on a VPS: when SQLite WAL fits, when to adopt PostgreSQL 19.0 with pgvector, separating object storage, and clean backup patterns."
+  },
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Penyimpanan data",
+      "en": "Data storage"
+    }
+  }
+}

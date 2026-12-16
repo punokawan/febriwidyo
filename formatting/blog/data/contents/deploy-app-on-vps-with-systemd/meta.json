@@ -1,0 +1,52 @@
+{
+  "slug": "deploy-app-on-vps-with-systemd",
+  "series": "A",
+  "status": "published",
+  "date": "2026-12-08",
+  "checked": "2026-12-08",
+  "cat": "infra",
+  "readMin": {
+    "id": 12,
+    "en": 12
+  },
+  "hero": "2026-12-08-a2-hero-a-v1",
+  "seo": {
+    "ogImage": "2026-12-08-a2-hero-b-v1.png",
+    "twitterImage": "2026-12-08-a2-hero-b-v1.png",
+    "ldImage": "2026-12-08-a2-hero-a-v1.png",
+    "dateModified": "2026-12-08"
+  },
+  "related": [
+    "connect-domain-and-https-on-vps",
+    "backup-vps-app-and-test-restore",
+    "run-your-first-ai-bot-safely-on-vps"
+  ],
+  "pmKey": "a2-pm",
+  "cardImage": "2026-12-08-a2-hero-b-v1",
+  "card": {
+    "id": "User layanan tanpa sudo, hardening aman, log journalctl, pembaruan versi, dan rollback sederhana.",
+    "en": "Non-sudo service user, safe hardening, journalctl logs, version updates, and simple rollback."
+  },
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Deploy dengan systemd",
+      "en": "Deploy with systemd"
+    }
+  },
+  "slide": {
+    "id": "Deploy dengan systemd",
+    "en": "Deploy with systemd",
+    "img": "sa-a2"
+  },
+  "start": {
+    "id": {
+      "text": "Sudah punya VPS aman dan user sudo? Mulai di A2",
+      "detail": "Sudah punya VPS Ubuntu 24.04 LTS yang diamankan (SSH key, UFW, update) serta akun user sudo non-root (bukan root) dan systemd/Python 3.12."
+    },
+    "en": {
+      "text": "Already have a secured VPS and sudo user? Start at A2",
+      "detail": "You already have a hardened Ubuntu 24.04 LTS VPS (SSH key, UFW, updates), a non-root sudo user (not root), and systemd/Python 3.12."
+    }
+  }
+}

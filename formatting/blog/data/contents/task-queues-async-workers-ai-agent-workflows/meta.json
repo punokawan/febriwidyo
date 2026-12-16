@@ -1,0 +1,34 @@
+{
+  "slug": "task-queues-async-workers-ai-agent-workflows",
+  "series": "B",
+  "status": "published",
+  "date": "2026-12-14",
+  "cat": "design",
+  "readMin": {
+    "id": 6,
+    "en": 6
+  },
+  "hero": "2026-12-09-sd5-hero-a-v1",
+  "seo": {
+    "ogImage": "2026-12-09-sd5-hero-a-v1.png",
+    "twitterImage": "2026-12-09-sd5-hero-a-v1.png",
+    "ldImage": "2026-12-09-sd5-hero-a-v1.png",
+    "dateModified": "2026-12-14"
+  },
+  "related": [
+    "caching-and-rate-limiting-for-ai-apps",
+    "docker-for-beginners-run-apps-on-vps"
+  ],
+  "pmKey": "sd5-pm",
+  "card": {
+    "id": "Pelajari pola 202 Accepted, antrean PostgreSQL SKIP LOCKED, Redis Streams, SSE, dan pemisahan session-harness-sandbox agar alur agent AI panjang tetap stabil.",
+    "en": "Learn HTTP 202 Accepted, PostgreSQL SKIP LOCKED queues, Redis Streams, SSE progress updates, and session-harness-sandbox isolation for long AI agent workflows."
+  },
+  "route": {
+    "lane": "opt",
+    "title": {
+      "id": "Antrean dan worker asinkron",
+      "en": "Queues and async workers"
+    }
+  }
+}

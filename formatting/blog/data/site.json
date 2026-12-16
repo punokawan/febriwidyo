@@ -1,0 +1,47 @@
+{
+  "base": "https://punokawan.github.io/febriwidyo/",
+  "blogUrl": "https://punokawan.github.io/febriwidyo/blog/",
+  "author": { "name": "Febrianto Widyoutomo", "mark": "FW" },
+  "themeColor": "#f7f4ec",
+  "months": {
+    "id": ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"],
+    "en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+  },
+  "cats": {
+    "design": { "id": "System Design", "en": "System Design" },
+    "infra": { "id": "Keamanan & Infrastruktur", "en": "Security & Infrastructure" },
+    "agent": { "id": "Agent & Integrasi", "en": "Agents & Integrations" }
+  },
+  "ui": {
+    "id": {
+      "nav": [["#impact", "Dampak"], ["#experience", "Pengalaman"], ["#work", "Karya"], ["blog", "Blog"], ["#contact", "Kontak"]],
+      "navLabel": "Primary navigation", "langLabel": "Bahasa / Language", "breadcrumbLabel": "Breadcrumb",
+      "home": "Beranda", "blog": "Blog", "series": "Serial", "part": "Bagian", "of": "dari",
+      "minRead": "{n} menit baca", "lastChecked": "Terakhir dicek", "toc": "Di halaman ini",
+      "success": "Tanda berhasil:", "checkStep": "Langkah", "checkDone": "Sudah?", "promptLabel": "Versi prompt",
+      "ctaKicker": "// Checklist", "nextKicker": "// Langkah berikutnya", "seriesKicker": "// Serial",
+      "seriesNote": "Serial {l}, bagian {p} dari {n}.", "wholeSeries": "Lihat seluruh serial →", "allArticles": "Lihat semua artikel →",
+      "shareKicker": "// Bagikan", "shareTitle": "Bagikan artikel ini", "copyLink": "Salin tautan", "linkCopied": "Tautan disalin.",
+      "pagerLabel": "Navigasi Serial {l}", "prev": "← Sebelumnya · {c}", "next": "Berikutnya · {c} →",
+      "first": "Ini bagian pertama serial.", "complete": "Serial {l} selesai →", "seeSeries": "Lihat seluruh serial",
+      "keepReading": "Lanjut membaca", "readArticle": "Baca artikel →",
+      "alsoRead": "Baca juga:", "published": "Terbit", "draft": "Draf", "parts": "{n} bagian", "partCat": "Bagian {p} \u00b7 {c}", "readShort": "Baca \u2192", "slideOf": "{i} dari {n}", "seriesKickerFull": "// Serial {l} \u00b7 {n} bagian \u00b7 {m} terbit", "checklistCount": "{x} dari {n} selesai", "checklistReset": "Reset centang", "checklistNote": "Centangmu hanya tersimpan di browser ini.",
+      "copy": "Salin", "copied": "Tersalin", "copyFail": "Gagal menyalin", "copyAria": "Salin perintah"
+    },
+    "en": {
+      "nav": [["#impact", "Impact"], ["#experience", "Experience"], ["#work", "Work"], ["blog", "Blog"], ["#contact", "Contact"]],
+      "navLabel": "Primary navigation", "langLabel": "Bahasa / Language", "breadcrumbLabel": "Breadcrumb",
+      "home": "Home", "blog": "Blog", "series": "Series", "part": "Part", "of": "of",
+      "minRead": "{n} min read", "lastChecked": "Last checked", "toc": "On this page",
+      "success": "Success check:", "checkStep": "Step", "checkDone": "Done?", "promptLabel": "Prompt version",
+      "ctaKicker": "// Checklist", "nextKicker": "// Next step", "seriesKicker": "// Series",
+      "seriesNote": "Series {l}, part {p} of {n}.", "wholeSeries": "See the whole series →", "allArticles": "See all articles →",
+      "shareKicker": "// Share", "shareTitle": "Share this article", "copyLink": "Copy link", "linkCopied": "Link copied.",
+      "pagerLabel": "Series {l} navigation", "prev": "← Previous · {c}", "next": "Next · {c} →",
+      "first": "This is the first part of the series.", "complete": "Series {l} complete →", "seeSeries": "See the whole series",
+      "keepReading": "Keep reading", "readArticle": "Read article →",
+      "alsoRead": "Also read:", "published": "Published", "draft": "Draft", "parts": "{n} parts", "partCat": "Part {p} \u00b7 {c}", "readShort": "Read \u2192", "slideOf": "{i} of {n}", "seriesKickerFull": "// Series {l} \u00b7 {n} parts \u00b7 {m} published", "checklistCount": "{x} of {n} done", "checklistReset": "Reset checks", "checklistNote": "Your checks are saved only in this browser.",
+      "copy": "Copy", "copied": "Copied!", "copyFail": "Copy failed", "copyAria": "Copy command"
+    }
+  }
+}

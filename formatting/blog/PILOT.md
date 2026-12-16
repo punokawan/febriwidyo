@@ -1,0 +1,170 @@
+# Pilot formatting blog febriwidyo (Serial A dan B)
+
+Dikerjakan oleh: IT Gatotkaca. Tanpa push. `template/`, `blog/`, `preview/blog/` tidak diubah (dicek dengan diff -rq terhadap isi dasar-formatting-9d69309.tgz: kosong).
+
+## Hasil singkat
+
+Lanjutan (16 Des 2026): baris per artikel pindah ke meta.json, ada status draft/published (lihat Cara terbit), hasil build semua-terbit byte sama dengan sebelumnya (md5 gabungan d159dd379d797ece098b1cd8b1e0f5c4, 202 berkas).
+
+17 artikel dan 2 seri dibangun dari data. Teks terlihat (id dan en) selisih 0 dibanding live, SEO setara (plus noindex), urutan heading dan gambar sama, build ulang byte sama, check.js lolos. Ada 8 kelompok selisih yang disengaja (bagian Selisih): satu selisih teks (tanda pisah) dan sisanya data live yang tidak konsisten.
+
+## Struktur
+
+```
+formatting/blog/
+  main/layouts/      blog-content.js, series-content.js
+  main/components/   header, footer, hero, toc, body, command, success, checklist, faq, figure,
+                     nextstep, pager, aside, related, card, lang-switch, head,
+                     series-hero, series-cover, series-start, series-route
+  main/lib/          md.js (parser Markdown sendiri, subset), util.js
+  main/styles/       site.css (satu CSS global, variabel --accent*), favicon-green.svg
+  main/scripts/      lang, sec, share, copy, checklist, pm, slider (digabung jadi satu assets/site.js)
+  data/site.json     menu, teks antarmuka id/en, kategori, nama bulan
+  data/contents/<slug>/  meta.json (status, kartu, rute, slide, start), id.md, en.md, *.webp
+  data/series/A|B/series.json  urutan slug (articles), theme, judul dan teks bersama seri, cover (img/)
+  tools/             build.js, check.js, compare.js (pembanding ke live), htmltree.js
+out/preview/formatting/blog/   <slug>/{id,en}/index.html, <seri>/{id,en}/index.html, assets/ (satu salinan)
+```
+
+Alur: `node tools/build.js` lalu `node tools/check.js`. Pembanding ke live: `node tools/compare.js <blog live> <out> <slug>...`. Tanpa dependensi npm (parser Markdown dan pembaca HTML untuk alat ditulis sendiri). Satu paket npm (jsdom) dipakai hanya di luar deliverable untuk menguji skrip tombol; tidak ikut paket.
+
+## Format isi (id.md dan en.md)
+
+- Awal berkas: front matter satu baris per kolom (title, lead, heroAlt, kolom CTA, kolom langkah berikutnya; kolom opsional headTitle, headDesc, ogAlt, ctaKicker hanya bila berbeda dari bawaan).
+- Teks: paragraf, `## judul {#s1}` (id jangkar tanpa awalan bahasa, `notoc` bila tidak masuk daftar isi), `###`, daftar, tabel pipa, `![alt](nama.webp)`.
+- Sebaris: `kode`, **tebal**, *miring*, [teks](url). Tautan antarartikel: `slug:nama-slug` (dipetakan otomatis ke halaman pilot atau live).
+- Blok: `:::command title="..."` + pagar kode (perintah + tombol salin), `:::success`, `:::checklist` (daftar `- `), `:::faq` (`? pertanyaan` lalu jawaban; sekaligus sumber JSON-LD FAQ), `:::tabs` dengan `:::tab key label` (prompt siap pakai dan isi sendiri), `:::quick`, `:::prereq`, `:::warn`, `:::diagram`. Atribut baris `{.why}`, `{.where}`, `{.snap}` di atas blok.
+- Otomatis dari data: hero, byline, daftar isi, CTA samping, kartu seri, pager, sp-meta, Keep reading, JSON-LD (BlogPosting, FAQPage, BreadcrumbList, CollectionPage).
+
+## Cara menambah artikel
+
+1. Buat `data/contents/<slug>/` berisi meta.json, id.md, en.md, dan webp (`nama-800.webp`, `nama-1600.webp`). Salin meta.json artikel yang mirip dan ganti isinya. Selain kolom lama (series, date, cat, readMin, hero, seo, related, pmKey), meta.json memuat baris per artikel untuk halaman seri:
+   - `status`: `draft` atau `published`.
+   - `card`: ringkasan kartu per bahasa (`id`, `en`). Wajib.
+   - `route`: `lane` (kunci jalur di series.json: main, opt, ai) dan `title` per bahasa. Hilangkan bila artikel tidak masuk peta urutan baca.
+   - `slide` (hanya seri bergeser): `id`, `en`, dan `img` (nama dasar gambar lembar di `data/series/<huruf>/img/`).
+   - `start`: `id` dan `en`, masing-masing `text` dan `detail`. Hanya bila artikel ini titik mulai di "Mulai dari mana?".
+2. Tambahkan slug ke `articles` di `data/series/<huruf>/series.json` (urutan menentukan kode A1, SD3, pager, urutan kartu dan simpul jalur, dan "bagian x dari y"). Hanya itu yang berubah di series.json.
+3. `node tools/build.js && node tools/check.js`.
+
+Diuji: salinan data dengan satu folder artikel baru dan satu slug di `articles` dibangun dan lolos check.js (muncul sebagai SD9, bagian 9 dari 9, kartu, rute, JSON-LD seri).
+
+## Cara terbit
+
+Status ada di `meta.json` artikel dan disaring di satu tempat (`load()` di tools/build.js). Terbit = ubah `"status": "draft"` jadi `"published"`; tidak ada salinan data.
+
+- `draft`: artikel tidak dibangun (halaman dan gambarnya tidak ada) dan hilang dari kartu seri, peta urutan baca, slider, pager, "bagian x dari y", Keep reading, "Baca juga", JSON-LD seri, dan jumlah di deskripsi seri. Kode (SD1, SD2, ...) mengikuti artikel yang terbit.
+- `node tools/build.js --preview`: draft ikut dibangun dengan baris "Draf" di atas judul dan lencana Draf di kartu, rute, dan slider; hitungan terbit di kicker seri hanya menghitung yang terbit. Semua halaman pilot sudah noindex.
+- Disengaja: tautan langsung `slug:` di isi artikel ke artikel draft menghentikan build (hindari tautan mati). Daftar rekomendasi (related, alsoRead) cukup melewati draft.
+- Batas: teks bersama di series.json (sub, intro dan note "Mulai dari mana?", tag jalur seperti "setelah SD6", "Delapan bagian") dan kalimat di isi artikel yang menyebut kode (mis. "lanjut ke SD5") ditulis tangan, jadi perlu disesuaikan bila draft menggeser nomor.
+
+Bukti (salinan data, SD5 `task-queues-async-workers-ai-agent-workflows` jadi draft): 16 berkas berubah (7 artikel Serial B x 2 bahasa, dan 2 halaman seri B) dan folder SD5 hilang (192 dari 202 berkas). Serial A tidak berubah. Seri B: "7 bagian, 7 terbit", SD1 sampai SD7, "Part 6 of 7" dan "Part 7 of 7", 7 kartu, 7 simpul rute (2 jalur lanjutan tetap ada), 7 BlogPosting di JSON-LD, tidak ada tautan ke SD5. check.js lolos (36 halaman), build dua kali md5 sama.
+
+## Cara ganti tema
+
+Gaya bertingkat: `site.css` (bawaan, variabel di `:root`), lalu `theme` di series.json, lalu `theme` di meta.json artikel (opsional). Kunci: accent, accentInk, accentSoft, accentHi (menjadi --accent, --accent-ink, --accent-soft, --accent-hi). Build menaruhnya di satu blok `<style id="theme">` setelah site.css.
+
+Bukti: seri A dan B masing-masing punya theme sendiri (nilai awal sama dengan live, #2f6b14). Uji: salinan data dengan satu baris diubah (`"accent": "#2f6b14"` jadi `"#1d4ed8"` di seri B saja), build ke folder lain. Hasil: 18 berkas berubah (8 artikel x 2 bahasa + 2 halaman seri B), semuanya hanya satu baris:
+
+```
+< <style id="theme">:root{--accent:#2f6b14;}</style>
+> <style id="theme">:root{--accent:#1d4ed8;}</style>
+```
+
+Seri A dan 9 artikelnya tidak berubah. Nilai uji tidak masuk hasil (dikerjakan di salinan data di folder terpisah).
+
+## Bukti per kriteria
+
+- Teks sama: tabel di bawah (jumlah kata blok per bahasa; SAMA = urutan kata persis sama, id dan en, di halaman id/ dan en/).
+- SEO setara: title, description, og:*, twitter:*, canonical, hreflang, theme-color, color-scheme, JSON-LD dibandingkan per tag; satu tambahan: `robots noindex,nofollow`. Canonical dan hreflang ke alamat live.
+- Urutan: heading h1 sampai h3 dan gambar (alt dan nama dasar berkas) berurutan sama, termasuk hero.
+- Fungsi (diuji dengan jsdom pada halaman hasil build, 20 cek, semua lulus): halaman id dan en menampilkan blok bahasanya, setLang menukar blok, judul, deskripsi, JSON-LD FAQ; tombol EN menuju halaman en; tombol salin mengirim isi kode persis ke clipboard dan label berubah (Tersalin, Copied!); checklist membuat kotak, menghitung, menyimpan ke localStorage, reset; toggle prompt; slider seri A membuat 10 titik dan tombol berikutnya jalan. Satu bug ditemukan dan diperbaiki lewat uji ini (skrip bahasa error di halaman seri).
+- Build stabil: build dua kali ke dua folder, md5 dari daftar md5 semua berkas sama (202 berkas).
+- check.js: 38 halaman, 1362 tautan internal, 1360 gambar dan aset ada; noindex di semua halaman; tanpa tanda pisah panjang atau pendek di main/, data/, tools/, dan hasil. Lolos. (Uji ini sempat menemukan bug nyata: gambar kartu hanya punya varian 800.)
+
+| halaman | teks id | teks en | SEO | urutan id | urutan en |
+|---|---|---|---|---|---|
+| secure-your-first-vps/id | SAMA 5134 | SAMA 5692 | SAMA | SAMA 41 | SAMA 41 |
+| secure-your-first-vps/en | SAMA 5134 | SAMA 5692 | SAMA | SAMA 41 | SAMA 41 |
+| deploy-app-on-vps-with-systemd/id | SAMA 5178 | SAMA 5572 | SAMA | SAMA 49 | SAMA 49 |
+| deploy-app-on-vps-with-systemd/en | SAMA 5178 | SAMA 5572 | SAMA | SAMA 49 | SAMA 49 |
+| store-secrets-and-api-keys-safely-vps/id | SAMA 5411 | SAMA 5886 | SAMA | SAMA 45 | SAMA 45 |
+| store-secrets-and-api-keys-safely-vps/en | SAMA 5411 | SAMA 5886 | SAMA | SAMA 45 | SAMA 45 |
+| connect-domain-and-https-on-vps/id | SAMA 4535 | SAMA 4894 | SAMA | SAMA 40 | SAMA 40 |
+| connect-domain-and-https-on-vps/en | SAMA 4535 | SAMA 4894 | SAMA | SAMA 40 | SAMA 40 |
+| backup-vps-app-and-test-restore/id | SAMA 5231 | SAMA 5590 | SAMA | SAMA 46 | SAMA 46 |
+| backup-vps-app-and-test-restore/en | SAMA 5231 | SAMA 5590 | SAMA | SAMA 46 | SAMA 46 |
+| monitor-vps-apps-and-security-updates/id | SAMA 4945 | SAMA 5253 | SAMA | SAMA 47 | SAMA 47 |
+| monitor-vps-apps-and-security-updates/en | SAMA 4945 | SAMA 5253 | SAMA | SAMA 47 | SAMA 47 |
+| run-your-first-ai-bot-safely-on-vps/id | SAMA 5058 | SAMA 5359 | SAMA | SAMA 40 | SAMA 40 |
+| run-your-first-ai-bot-safely-on-vps/en | SAMA 5058 | SAMA 5359 | SAMA | SAMA 40 | SAMA 40 |
+| docker-for-beginners-run-apps-on-vps/id | SAMA 2969 | SAMA 3120 | SAMA | SAMA 40 | SAMA 40 |
+| docker-for-beginners-run-apps-on-vps/en | SAMA 2969 | SAMA 3120 | SAMA | SAMA 40 | SAMA 40 |
+| limit-ai-agent-permissions-and-check-security/id | SAMA 3553 | SAMA 3717 | SAMA | SAMA 38 | SAMA 38 |
+| limit-ai-agent-permissions-and-check-security/en | SAMA 3553 | SAMA 3717 | SAMA | SAMA 38 | SAMA 38 |
+| system-design-basics-for-ai-builders/id | SAMA 3187 | SAMA 3005 | SAMA | SAMA 32 | SAMA 32 |
+| system-design-basics-for-ai-builders/en | SAMA 3187 | SAMA 3005 | SAMA | SAMA 32 | SAMA 32 |
+| api-design-data-contracts-idempotency-ai-agents/id | SAMA 3213 | SAMA 2964 | SAMA | SAMA 31 | SAMA 31 |
+| api-design-data-contracts-idempotency-ai-agents/en | SAMA 3213 | SAMA 2964 | SAMA | SAMA 31 | SAMA 31 |
+| choosing-data-storage-sqlite-postgres-agent-memory/id | SAMA 3085 | SAMA 2995 | SAMA | SAMA 30 | SAMA 30 |
+| choosing-data-storage-sqlite-postgres-agent-memory/en | SAMA 3085 | SAMA 2995 | SAMA | SAMA 30 | SAMA 30 |
+| caching-and-rate-limiting-for-ai-apps/id | SAMA 2414 | SAMA 2533 | SAMA | SAMA 29 | SAMA 29 |
+| caching-and-rate-limiting-for-ai-apps/en | SAMA 2414 | SAMA 2533 | SAMA | SAMA 29 | SAMA 29 |
+| task-queues-async-workers-ai-agent-workflows/id | SAMA 2303 | SAMA 2377 | SAMA | SAMA 29 | SAMA 29 |
+| task-queues-async-workers-ai-agent-workflows/en | SAMA 2303 | SAMA 2377 | SAMA | SAMA 29 | SAMA 29 |
+| resilient-system-design-timeouts-retries-ai-fallbacks/id | SAMA 2478 | SAMA 2575 | SAMA | SAMA 29 | SAMA 29 |
+| resilient-system-design-timeouts-retries-ai-fallbacks/en | SAMA 2478 | SAMA 2575 | SAMA | SAMA 29 | SAMA 29 |
+| system-observability-and-ai-agent-evaluation/id | SAMA 1333 | SAMA 1456 | SAMA | SAMA 24 | SAMA 24 |
+| system-observability-and-ai-agent-evaluation/en | SAMA 1333 | SAMA 1456 | SAMA | SAMA 24 | SAMA 24 |
+| scaling-from-one-vps-to-multi-service-multi-tenant/id | SAMA 1614 | SAMA 1717 | SAMA | SAMA 24 | SAMA 24 |
+| scaling-from-one-vps-to-multi-service-multi-tenant/en | SAMA 1614 | SAMA 1717 | SAMA | SAMA 24 | SAMA 24 |
+| series-secure-vps-to-ai-agents/id | SAMA 582 | SAMA 633 | SAMA | SAMA 35 | SAMA 35 |
+| series-secure-vps-to-ai-agents/en | SAMA 582 | SAMA 633 | SAMA | SAMA 35 | SAMA 35 |
+| series-system-design-for-ai-builders/id | SAMA 542 | SAMA 568 | SAMA | SAMA 23 | SAMA 23 |
+| series-system-design-for-ai-builders/en | SAMA 542 | SAMA 568 | SAMA | SAMA 23 | SAMA 23 |
+
+## Ukuran
+
+| | Lama (template/, 17 artikel + 2 seri) | Baru (pilot) |
+|---|---|---|
+| Berkas konten per artikel | rata-rata 9 (body root/page x id/en + pv/) + 1 json = 10, total 162 body + 17 json | 3 (meta.json, id.md, en.md) |
+| Ukuran konten 17 artikel (tanpa gambar) | 5,0 MB body + 0,40 MB json | 0,97 MB (md + json, id dan en) |
+| Data seri A dan B | 33 KB + 73 KB json | series.json 6 KB + 4,5 KB (sisanya pindah ke meta.json, 22 KB untuk 17 artikel) |
+| CSS | 37 partial CSS (49 KB) ber-hash dan per halaman | 1 berkas site.css (37 KB, 497 baris) |
+| Kode bersama | src/components 516 + src/templates 441 + tools 1088 baris (+ 10 skrip extract, 795 baris; 103 partial, 3110 baris) | main/ 1392 baris (termasuk CSS 497), tools/ 389 baris |
+| Total folder data | | 8,2 MB (161 webp = 7,0 MB; md + json 1,0 MB, 54 berkas) |
+| Keluaran (out/) | | 11 MB, 202 berkas |
+
+Baris per berkas main/: aside 28, body 57, card 30, checklist 4, command 8, faq 7, figure 25, footer 2, head 101, header 17, hero 20, lang-switch 14, nextstep 8, pager 25, related 4, series-cover 28, series-hero 13, series-route 17, series-start 9, success 2, toc 10, blog-content 30, series-content 27, md.js 162, util.js 31, scripts: checklist 42, copy 44, lang 30, pm 18, sec 26, share 32, slider 18; site.css 497.
+Baris per berkas tools/: build 126, check 66, compare 114, htmltree 83.
+
+## Keputusan dan tradeoff
+
+1. Dua blok bahasa tetap ada di tiap halaman (en tersembunyi dan id, seperti live), jadi satu halaman id/ dan en/ memuat dua bahasa. Alasan: teks "terlihat" dan tombol bahasa sama dengan live, tanpa muat ulang. Tradeoff: halaman 2x ukuran teks.
+2. Baris per artikel (kartu, rute, slide, titik mulai, status) ada di meta.json artikel; series.json hanya urutan slug, theme, dan teks bersama seri. Menambah artikel cukup folder artikel dan satu slug di `articles`.
+3. Judul kartu, judul pager, dan judul JSON-LD seri selalu diambil dari H1 tujuan (satu sumber), sesuai brief. Efek samping: judul kartu live yang basi ikut dibetulkan (lihat Selisih).
+4. Tema hanya empat variabel aksen, bukan semua variabel. Cukup untuk membedakan seri; variabel lain (latar, tinta) tetap dari site.css.
+5. Skrip bahasa dibuat satu untuk artikel dan seri. Live memakai dua mekanisme (artikel: pindah halaman; seri: ganti blok lewat hash). Pilot memakai pindah halaman di keduanya.
+6. Tidak ada flag kompatibilitas atau CSS ber-hash. Satu pengecualian data: `cardImage` di meta.json (7 artikel A1 sampai A7), karena kartu live memakai gambar b yang berbeda dari hero a. Itu data gambar, bukan flag perilaku.
+7. Gambar: `<picture>` 800/1600 bila varian ada; bila hanya satu berkas webp, `<img>` biasa. `<img src>` fallback memakai webp (PNG sudah dibuang dari repo), sedangkan og:image dan twitter:image tetap alamat PNG live agar SEO setara.
+8. HTML tidak byte sama dengan live (sesuai brief): atribut width/height dari header webp, tautan antarpage dinormalkan, CSS draf dan banner pratinjau tidak dibawa.
+
+## Selisih dengan live (disengaja, semuanya tercatat oleh compare.js)
+
+| # | Selisih | Alasan |
+|---|---|---|
+| 1 | Rentang angka 100 sampai 999 di A2 (id dan en, dalam kode) ditulis live dengan tanda pisah pendek, di pilot dengan tanda hubung biasa: `100-999` | Aturan 9: tanpa tanda pisah panjang atau pendek di teks baru. Satu-satunya selisih teks |
+| 2 | Judul kartu Keep reading dan kartu seri: 5 judul live basi, pilot mengikuti H1 tujuan: "API Design, Data Contracts, and Idempotency for AI Agents" jadi "... Around AI Agents"; "Caching and Rate Limiting for AI Apps" jadi "... for AI Apps and Agents" (en) dan "Caching dan Rate Limiting untuk Aplikasi AI" jadi "... untuk Aplikasi dan Agent AI" (id); "Resilient Design: Timeouts, Retries, and AI Fallbacks" jadi "Resilient AI Design: Timeouts, Retries, and Fallbacks"; "Task Queues and Async Workers for AI Agents" jadi "... for AI Agent Workflows" | Aturan 5: judul kartu sama dengan H1 tujuan |
+| 3 | JSON-LD A1 live memakai struktur lama (node Person terpisah dengan @id, publisher, FAQPage tanpa inLanguage, crumb terakhir ke alamat akar). Pilot memakai struktur umum, isi (judul, deskripsi, tanggal, FAQ, gambar) sama | 16 artikel lain sudah memakai struktur umum |
+| 4 | BreadcrumbList crumb ke-3 pilot memuat `item` (live A2 tidak) | Valid dan lebih lengkap; tanpa flag per artikel |
+| 5 | CollectionPage Serial A: live hasPart hanya 1 artikel, pilot 9. Serial B: judul hasPart live basi, pilot mengikuti H1 | Satu sumber data |
+| 6 | A1 halaman id: live twitter:title dan twitter:description berbahasa Inggris, pilot mengikuti og (id) | Bug live |
+| 7 | Tautan kartu live bergaya lama (../../slug/ tanpa bahasa) di sebagian artikel A, pilot selalu ke halaman bahasa halaman itu; tautan Blog/Beranda ke alamat live mutlak | Aturan 6 |
+| 8 | Tombol bahasa seri: live memakai hash (#en), pilot memakai tautan ke halaman en/ | Satu skrip bahasa untuk semua |
+
+## Yang belum dicakup
+
+- Tab Posts blog/#posts, tab Serial blog/#series, seri lain, glosarium seri (kartu glosarium di A8 dan A9 menunjuk halaman live), pengalihan akar (blog/<slug>/ gabungan), halaman posts.js dan series.js opsional.
+- Gambar SD7 dan SD8 (sd7-1.webp dll.) hanya satu ukuran (1664 px), tanpa varian 800/1600; tidak ada alat resize di server ini.
+- Tampilan tidak dibandingkan piksel dengan live. Browser Chrome di server tidak bisa membuka localhost (proxy SOCKS), jadi tidak ada tangkapan layar. CSS dibawa dari blog-v3.css (salinan di preview/blog/, 17 salinan md5 sama) ditambah blok gaya inline live, dengan --green diganti --accent (empat variabel). Disarankan Baginda atau IT Wisanggeni melihat 2 atau 3 halaman di browser sebelum lanjut.
+- CSS live yang diambil dari preview/blog/blog-v3.css: salinan CSS di root blog/ live tidak ada di paket dasar, jadi dianggap sama dengan salinan pratinjau.

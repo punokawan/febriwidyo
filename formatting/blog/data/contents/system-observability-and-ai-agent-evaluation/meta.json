@@ -1,0 +1,44 @@
+{
+  "slug": "system-observability-and-ai-agent-evaluation",
+  "series": "B",
+  "status": "published",
+  "date": "2026-12-14",
+  "cat": "design",
+  "readMin": {
+    "id": 5,
+    "en": 6
+  },
+  "hero": "sd7-1",
+  "seo": {
+    "ogImage": "sd7-1.webp",
+    "twitterImage": "sd7-1.webp",
+    "ldImage": "sd7-1.webp",
+    "dateModified": "2026-12-14"
+  },
+  "related": [
+    "resilient-system-design-timeouts-retries-ai-fallbacks",
+    "scaling-from-one-vps-to-multi-service-multi-tenant"
+  ],
+  "pmKey": "sd7-pm",
+  "card": {
+    "id": "Hubungkan log, metrik, trace, dan evaluasi agent untuk memahami permintaan lambat serta menemukan penurunan kualitas sebelum rilis.",
+    "en": "Connect logs, metrics, traces, and agent evaluations to understand slow requests and catch quality regressions before release."
+  },
+  "route": {
+    "lane": "ai",
+    "title": {
+      "id": "Observability dan evaluasi",
+      "en": "Observability and evaluation"
+    }
+  },
+  "start": {
+    "id": {
+      "text": "Agent sudah jalan stabil, tapi butuh telusuri lambat dan ukur kualitas? Mulai di SD7",
+      "detail": "Sudah punya layanan aplikasi/agent AI berjalan dengan alur API, penyimpanan, serta retry dasar (setara SD1 sampai SD6) dan virtual environment Python lokal untuk menyiapkan trace, metrik, dan evaluasi sebelum rilis."
+    },
+    "en": {
+      "text": "Agent already runs steadily, but you need latency traces and quality checks? Start at SD7",
+      "detail": "You already run an AI app or agent with API contracts, storage, and basic retries (comparable to SD1 through SD6) plus a local Python virtual environment to set up traces, metrics, and pre-release evaluations."
+    }
+  }
+}

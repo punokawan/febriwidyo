@@ -1,0 +1,40 @@
+{
+  "slug": "docker-for-beginners-run-apps-on-vps",
+  "series": "A",
+  "status": "published",
+  "date": "2026-12-09",
+  "cat": "infra",
+  "readMin": {
+    "id": 7,
+    "en": 8
+  },
+  "hero": "2026-12-09-a8-hero-a-v2",
+  "seo": {
+    "ogImage": "2026-12-09-a8-hero-a-v2.png",
+    "twitterImage": "2026-12-09-a8-hero-a-v2.png",
+    "ldImage": "2026-12-09-a8-hero-a-v2.png",
+    "dateModified": "2026-12-09"
+  },
+  "related": [
+    "run-your-first-ai-bot-safely-on-vps",
+    "deploy-app-on-vps-with-systemd",
+    "glossary:A"
+  ],
+  "pmKey": "a8-pm",
+  "card": {
+    "id": "Opsional: jalankan aplikasi di container Docker dan Docker Compose tanpa membuka akses berlebih.",
+    "en": "Optional: run apps in Docker containers and Docker Compose without granting excess access."
+  },
+  "route": {
+    "lane": "opt",
+    "title": {
+      "id": "Docker untuk pemula",
+      "en": "Docker for beginners"
+    }
+  },
+  "slide": {
+    "id": "Docker untuk pemula",
+    "en": "Docker for beginners",
+    "img": "sa-a8"
+  }
+}

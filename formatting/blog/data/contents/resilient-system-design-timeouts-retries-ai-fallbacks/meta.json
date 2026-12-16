@@ -1,0 +1,34 @@
+{
+  "slug": "resilient-system-design-timeouts-retries-ai-fallbacks",
+  "series": "B",
+  "status": "published",
+  "date": "2026-12-14",
+  "cat": "design",
+  "readMin": {
+    "id": 6,
+    "en": 6
+  },
+  "hero": "2026-12-09-sd6-hero-a-v1",
+  "seo": {
+    "ogImage": "2026-12-09-sd6-hero-a-v1.png",
+    "twitterImage": "2026-12-09-sd6-hero-a-v1.png",
+    "ldImage": "2026-12-09-sd6-hero-a-v1.png",
+    "dateModified": "2026-12-14"
+  },
+  "related": [
+    "task-queues-async-workers-ai-agent-workflows",
+    "caching-and-rate-limiting-for-ai-apps"
+  ],
+  "pmKey": "sd6-pm",
+  "card": {
+    "id": "Pelajari cara memasang timeout, retry dengan backoff ber-jitter, circuit breaker, dan model fallback di AI Gateway per 9 Des 2026 agar aplikasi AI tahan gagal.",
+    "en": "Learn how to design timeouts, jittered retries, retry budgets, circuit breakers, and AI Gateway model fallbacks as of Dec 9, 2026 to stop cascading failures."
+  },
+  "route": {
+    "lane": "opt",
+    "title": {
+      "id": "Timeout, retry, fallback",
+      "en": "Timeouts, retries, fallbacks"
+    }
+  }
+}
