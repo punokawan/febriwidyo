@@ -6,7 +6,21 @@
 <atom:link href="https://punokawan.github.io/febriwidyo/blog/feed.xml" rel="self" type="application/rss+xml" />
 <description>Practical notes on AI, future tech and the systems behind them, in English and Indonesian. / Catatan praktis tentang AI, future tech, dan sistem di baliknya.</description>
 <language>en</language>
-<lastBuildDate>Mon, 14 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+<title>AI for Beginners: 6 Levels of Using AI (EN)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/ai-for-beginners-6-levels-of-using-ai/en/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/ai-for-beginners-6-levels-of-using-ai/en/</guid>
+<pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+<description>Start learning AI from zero with no coding: understand generative AI basics, map the 6 levels of AI use, find your current stage, and apply 3 core rules.</description>
+</item>
+<item>
+<title>Belajar AI dari Nol: Kenali 6 Level Penggunaannya (ID)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/ai-for-beginners-6-levels-of-using-ai/id/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/ai-for-beginners-6-levels-of-using-ai/id/</guid>
+<pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+<description>Mulai belajar AI dari nol tanpa coding: pahami cara kerja AI generatif, kenali 6 level penggunaannya, tentukan posisimu, dan terapkan 3 prinsip aman ini.</description>
+</item>
 <item>
 <title>AI Recap 2026: Models, Agents, Rules, and 2027 Roadmap (EN)</title>
 <link>https://punokawan.github.io/febriwidyo/blog/ai-recap-2026/en/</link>

@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/ai-for-beginners-6-levels-of-using-ai/en/</loc><lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/ai-for-beginners-6-levels-of-using-ai/en/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/ai-for-beginners-6-levels-of-using-ai/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/ai-for-beginners-6-levels-of-using-ai/id/" />
+  </url>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/ai-for-beginners-6-levels-of-using-ai/id/</loc><lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/ai-for-beginners-6-levels-of-using-ai/en/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/ai-for-beginners-6-levels-of-using-ai/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/ai-for-beginners-6-levels-of-using-ai/id/" />
+  </url>
   <url><loc>https://punokawan.github.io/febriwidyo/blog/ai-recap-2026/en/</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/ai-recap-2026/en/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/ai-recap-2026/id/" />
@@ -220,6 +230,16 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/series-system-design-for-ai-builders/id/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/series-system-design-for-ai-builders/id/" />
   </url>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/series-learning-ai-from-zero/en/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/series-learning-ai-from-zero/en/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/series-learning-ai-from-zero/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/series-learning-ai-from-zero/id/" />
+  </url>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/series-learning-ai-from-zero/id/</loc><lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/series-learning-ai-from-zero/en/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/series-learning-ai-from-zero/id/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/series-learning-ai-from-zero/id/" />
+  </url>
   <url><loc>https://punokawan.github.io/febriwidyo/blog/series-hacks-tips-and-tricks/en/</loc><lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/series-hacks-tips-and-tricks/en/" />
     <xhtml:link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/series-hacks-tips-and-tricks/id/" />
@@ -242,8 +262,8 @@
   </url>
   <url><loc>https://punokawan.github.io/febriwidyo/blog/glosarium/en/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://punokawan.github.io/febriwidyo/blog/glosarium/id/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://punokawan.github.io/febriwidyo/blog/id/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://punokawan.github.io/febriwidyo/blog/en/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://punokawan.github.io/febriwidyo/blog/start-here/id/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://punokawan.github.io/febriwidyo/blog/start-here/en/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/id/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/en/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/start-here/id/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://punokawan.github.io/febriwidyo/blog/start-here/en/</loc><lastmod>2026-12-16</lastmod></url>
 </urlset>

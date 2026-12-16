@@ -1,12 +1,8 @@
 {
   "slug": "ai-for-beginners-6-levels-of-using-ai",
-  "status": "draft",
+  "status": "published",
   "series": "C",
-  "date": "2026-12-22",
-  "dateLabel": {
-    "id": "Perkiraan terbit",
-    "en": "Planned"
-  },
+  "date": "2026-12-16",
   "catLabel": {
     "id": "Belajar AI",
     "en": "Learning AI"
@@ -21,7 +17,7 @@
     "ogImage": "d1-hero.webp",
     "twitterImage": "d1-hero.webp",
     "ldImage": "d1-hero.webp",
-    "dateModified": "2026-12-22"
+    "dateModified": "2026-12-16"
   },
   "related": [
     "your-first-ai-assistant-free-or-paid",
@@ -41,11 +37,7 @@
       "en": "After reading, you can identify your current level of AI use."
     },
     "lvl": "beg",
-    "read": true,
-    "date": {
-      "id": "Perkiraan terbit: 22 Des 2026",
-      "en": "Est. publish: 22 Dec 2026"
-    }
+    "read": true
   },
   "code": "C1",
   "route": {
@@ -87,5 +79,10 @@
         ]
       ]
     }
-  }
+  },
+  "glosarium": [
+    "token",
+    "agent-ai",
+    "mcp-model-context-protocol"
+  ]
 }

@@ -6,7 +6,7 @@
 <atom:link href="https://punokawan.github.io/febriwidyo/blog/feed.xml" rel="self" type="application/rss+xml" />
 <description>Practical notes on AI, future tech and the systems behind them, in English and Indonesian. / Catatan praktis tentang AI, future tech, dan sistem di baliknya.</description>
 <language>en</language>
-<lastBuildDate>Mon, 14 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 00:00:00 GMT</lastBuildDate>
 <item>
 <title>Secure a New VPS in 10 Minutes (SSH Key, Firewall, Updates) (EN)</title>
 <link>https://punokawan.github.io/febriwidyo/blog/secure-new-vps-10-minutes-ssh-firewall-updates/en/</link>
@@ -286,6 +286,20 @@
 <guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/secure-your-first-vps/id/</guid>
 <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
 <description>Amankan VPS pertama sebelum dipakai untuk produksi: SSH key, firewall, pembaruan otomatis, perlindungan secret, dan backup teruji untuk aplikasi, API, atau web.</description>
+</item>
+<item>
+<title>AI for Beginners: 6 Levels of Using AI (EN)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/ai-for-beginners-6-levels-of-using-ai/en/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/ai-for-beginners-6-levels-of-using-ai/en/</guid>
+<pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+<description>Start learning AI from zero with no coding: understand generative AI basics, map the 6 levels of AI use, find your current stage, and apply 3 core rules.</description>
+</item>
+<item>
+<title>Belajar AI dari Nol: Kenali 6 Level Penggunaannya (ID)</title>
+<link>https://punokawan.github.io/febriwidyo/blog/ai-for-beginners-6-levels-of-using-ai/id/</link>
+<guid isPermaLink="true">https://punokawan.github.io/febriwidyo/blog/ai-for-beginners-6-levels-of-using-ai/id/</guid>
+<pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+<description>Mulai belajar AI dari nol tanpa coding: pahami cara kerja AI generatif, kenali 6 level penggunaannya, tentukan posisimu, dan terapkan 3 prinsip aman ini.</description>
 </item>
 </channel>
 </rss>
