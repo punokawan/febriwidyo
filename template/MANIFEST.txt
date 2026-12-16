@@ -40,9 +40,9 @@ d662d9203b65eafe196709282f43dcdd  ./blog/limit-ai-agent-permissions-and-check-se
 1537a0cffc16b0ca12a543acd0400d00  ./blog/run-your-first-ai-bot-safely-on-vps/en/index.html
 13d826b20b08590ff2bf01effcbaf4a9  ./blog/run-your-first-ai-bot-safely-on-vps/id/index.html
 46b9d2fbf478d8cdb84537ff1f27d9ce  ./blog/run-your-first-ai-bot-safely-on-vps/index.html
-c6bb6865ebc0ba5aa2442c43893e2e8b  ./blog/safe-api-key-habits-store-limit-rotate-leaked/en/index.html
-212eb6947468cd9153e89798fa3c2849  ./blog/safe-api-key-habits-store-limit-rotate-leaked/id/index.html
-6563648cbe847013998ea06be3f27d81  ./blog/safe-api-key-habits-store-limit-rotate-leaked/index.html
+3240c90f5266443c0c95557d2660ebc5  ./blog/safe-api-key-habits-store-limit-rotate-leaked/en/index.html
+6b8444955cf53f0062127a09143e0e5a  ./blog/safe-api-key-habits-store-limit-rotate-leaked/id/index.html
+647e9bef308f0fb500a7f80736428ba3  ./blog/safe-api-key-habits-store-limit-rotate-leaked/index.html
 e85a544ad1b51d570e8db58c2c4b1fa5  ./blog/scaling-from-one-vps-to-multi-service-multi-tenant/en/index.html
 1e2572877583fac44a78842cd044cba7  ./blog/scaling-from-one-vps-to-multi-service-multi-tenant/id/index.html
 8de6bfda083e95cdb7de6d8e06dc8bd2  ./blog/scaling-from-one-vps-to-multi-service-multi-tenant/index.html
@@ -171,9 +171,9 @@ fd1d1069081e73eb3500290a4ad9996c  ./preview/blog/resilient-system-design-timeout
 8e18c9a5b6bc212bc8ec91a6f352d320  ./preview/blog/run-your-first-ai-bot-safely-on-vps/en/index.html
 fb37f6127af858cd37621fcb7ace0e0a  ./preview/blog/run-your-first-ai-bot-safely-on-vps/id/index.html
 55d01061d92f18e3aa6169a895e1f773  ./preview/blog/run-your-first-ai-bot-safely-on-vps/index.html
-05f9055d5d8858c58306af15bc696e05  ./preview/blog/safe-api-key-habits-store-limit-rotate-leaked/en/index.html
-13913b627124d5a0cdc27248b7ea3f0a  ./preview/blog/safe-api-key-habits-store-limit-rotate-leaked/id/index.html
-a70735ad69b5847cda816a06d2cc374e  ./preview/blog/safe-api-key-habits-store-limit-rotate-leaked/index.html
+3b3efcdbb2df1ff01e257c51eb1a8f15  ./preview/blog/safe-api-key-habits-store-limit-rotate-leaked/en/index.html
+109548a65dccda3733de94498705a578  ./preview/blog/safe-api-key-habits-store-limit-rotate-leaked/id/index.html
+4cf14b31d678e9ecab19189421ed9eff  ./preview/blog/safe-api-key-habits-store-limit-rotate-leaked/index.html
 e0c4a561ec786057b55bed40253aea20  ./preview/blog/safe-controlled-vibe-coding/en/index.html
 d6d5018bf090c72ab61f21f9dffd71c5  ./preview/blog/safe-controlled-vibe-coding/id/index.html
 6dcc5369134f572dc5af824d279ddb81  ./preview/blog/save-tokens-trim-context-before-sending/en/index.html

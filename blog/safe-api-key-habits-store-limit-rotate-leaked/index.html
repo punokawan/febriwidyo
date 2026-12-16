@@ -164,6 +164,7 @@ ANTHROPIC_API_KEY=
 GEMINI_API_KEY=
 EOF</code></pre>
 <p>An .env file does not automatically become environment variables. The application must load it through its configuration mechanism. Do not execute configuration files you do not trust. Keep keys out of frontend code; route requests through a backend. <a href="https://ai.google.dev/gemini-api/docs/api-key" rel="noopener">Gemini API key guidance</a> and <a href="https://developers.openai.com/api/docs/quickstart" rel="noopener">OpenAI Quickstart</a> (checked Dec 10, 2026).</p>
+<figure class="inline-fig"><img src="./t10-2.webp" width="1664" height="936" loading="lazy" decoding="async" alt="Comparison diagram showing exposed hardcoded API keys versus safe storage in a .env file and backend environment." /></figure>
 <p>For production, .env and file permissions alone are insufficient: restrict process access and use secret storage appropriate to your deployment environment.</p>
 <h3>2. Restrict permissions and separate environments</h3>
 <p>Create a project-specific key in the provider console and separate local use from production. Restrict APIs, repositories, request origins, and expiration where supported. Providers offer different controls.</p>
@@ -173,8 +174,8 @@ EOF</code></pre>
 <p><strong>Location and account: GitHub web, your repository owner or administrator account.</strong> Review repository and account security settings to enable available secret scanning and push protection. Scanning finds credentials; push protection can stop supported secret patterns before changes reach the remote. It cannot be assumed to detect every secret. Source: <a href="https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection" rel="noopener">GitHub Push Protection</a> (checked Dec 10, 2026).</p>
 <h3>4. Follow the emergency sequence if a key leaks</h3>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Step</th><th>Action</th><th>Complete when</th></tr></thead><tbody><tr><td>1. Revoke</td><td>Disable or delete the key in the provider console</td><td>Old key is invalid</td></tr><tr><td>2. Rotate</td><td>Issue a replacement with minimal scope and update affected services</td><td>App uses the replacement</td></tr><tr><td>3. Audit</td><td>Review usage, charges, and exposure locations</td><td>Impact is understood and cause fixed</td></tr></tbody></table></div>
+<figure class="inline-fig"><img src="./t10-3.webp" width="1664" height="936" loading="lazy" decoding="async" alt="Three-step leak response flow: revoke the compromised key first, rotate to a new key, then audit usage logs." /></figure>
 <p><a href="https://docs.github.com/en/code-security/secret-scanning/about-secret-scanning" rel="noopener">GitHub Secret Scanning</a> (checked Dec 10, 2026), emphasizes credential revocation. Old commits can retain the key after a new commit deletes it.</p>
-<figure class="inline-fig"><img src="./t10-2.webp" width="1664" height="936" loading="lazy" decoding="async" alt="Comparison diagram showing exposed hardcoded API keys versus safe storage in a .env file and backend environment." /></figure>
 <h2 id="en-s2">How to check your project right now</h2>
 <p><strong>Location and account: Linux/macOS laptop, your developer account in the Git project directory.</strong> These checks inspect file status without printing secret contents.</p>
 <pre><code>git check-ignore -v .env
@@ -185,7 +186,6 @@ ls -la .env</code></pre>
 <pre><code>git rm --cached .env
 git commit -m "chore: stop tracking local env file"</code></pre>
 <p>This does not clean old history. <a href="https://git-scm.com/docs/gitignore" rel="noopener">Git gitignore</a> (checked Dec 10, 2026), explains that ignore rules do not stop tracking files already in Git.</p>
-<figure class="inline-fig"><img src="./t10-3.webp" width="1664" height="936" loading="lazy" decoding="async" alt="Three-step leak response flow: revoke the compromised key first, rotate to a new key, then audit usage logs." /></figure>
 <h2 id="en-s3">Sources and attribution</h2>
 <p>Official documentation (checked Dec 10, 2026).</p>
 <ul><li><a href="https://docs.github.com/en/code-security/secret-scanning/about-secret-scanning" rel="noopener">docs.github.com: about-secret-scanning</a></li><li><a href="https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection" rel="noopener">docs.github.com: about-push-protection</a></li><li><a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" rel="noopener">docs.github.com: managing-your-personal-access-tokens</a></li><li><a href="https://ai.google.dev/gemini-api/docs/api-key" rel="noopener">ai.google.dev: api-key</a></li><li><a href="https://developers.openai.com/api/docs/quickstart" rel="noopener">developers.openai.com: quickstart</a></li><li><a href="https://git-scm.com/docs/gitignore" rel="noopener">git-scm.com: gitignore</a></li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" rel="noopener">cheatsheetseries.owasp.org: Secrets_Management_Cheat_Sheet.html</a></li></ul>
@@ -251,6 +251,7 @@ ANTHROPIC_API_KEY=
 GEMINI_API_KEY=
 EOF</code></pre>
 <p>Berkas .env tidak otomatis menjadi environment variable. Aplikasi harus memuatnya melalui mekanisme konfigurasinya. Jangan mengeksekusi berkas konfigurasi yang tidak kamu percaya. Kunci tidak boleh masuk kode frontend; gunakan backend yang meneruskan permintaan. Panduan <a href="https://ai.google.dev/gemini-api/docs/api-key" rel="noopener">Gemini API key</a> dan <a href="https://developers.openai.com/api/docs/quickstart" rel="noopener">OpenAI Quickstart</a> (dicek 10 Des 2026).</p>
+<figure class="inline-fig"><img src="./t10-2.webp" width="1664" height="936" loading="lazy" decoding="async" alt="Diagram perbandingan menyimpan API key langsung di kode yang rentan bocor versus lewat file .env dan backend." /></figure>
 <p>Untuk produksi, .env dan izin berkas saja belum cukup: batasi akses proses dan gunakan penyimpanan rahasia yang sesuai lingkungan deployment.</p>
 <h3>2. Batasi izin dan pisahkan lingkungan</h3>
 <p>Di konsol penyedia, buat kunci khusus proyek dan pisahkan lokal dari produksi. Pilih API, repositori, asal permintaan, dan masa berlaku yang tersedia sesuai kebutuhan. Tidak semua penyedia memiliki kontrol yang sama.</p>
@@ -260,8 +261,8 @@ EOF</code></pre>
 <p><strong>Tempat dan akun: GitHub web, akun pemilik atau pengelola repositori.</strong> Periksa pengaturan keamanan repositori serta akun untuk mengaktifkan secret scanning dan push protection yang tersedia. Pemindaian mencari kredensial; push protection dapat menahan perubahan yang berisi pola rahasia yang didukung sebelum masuk remote. Jangan menganggapnya mendeteksi semua jenis rahasia. Acuan: <a href="https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection" rel="noopener">GitHub Push Protection</a> (dicek 10 Des 2026).</p>
 <h3>4. Saat bocor, ikuti urutan darurat</h3>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Langkah</th><th>Tindakan</th><th>Selesai bila</th></tr></thead><tbody><tr><td>1. Cabut</td><td>Nonaktifkan atau hapus kunci di konsol penyedia</td><td>Kunci lama tidak berlaku</td></tr><tr><td>2. Ganti</td><td>Buat kunci baru dengan izin minimum dan perbarui layanan terkait</td><td>Aplikasi memakai pengganti</td></tr><tr><td>3. Audit</td><td>Tinjau pemakaian, tagihan, dan lokasi kebocoran</td><td>Dampak diketahui dan penyebab diperbaiki</td></tr></tbody></table></div>
+<figure class="inline-fig"><img src="./t10-3.webp" width="1664" height="936" loading="lazy" decoding="async" alt="Diagram tiga langkah darurat saat API key bocor: cabut kunci lama dulu, buat kunci baru, lalu audit pemakaian." /></figure>
 <p><a href="https://docs.github.com/en/code-security/secret-scanning/about-secret-scanning" rel="noopener">GitHub Secret Scanning</a> (dicek 10 Des 2026), menekankan pencabutan kredensial. Riwayat commit lama masih dapat menyimpan kunci walaupun commit terbaru menghapusnya.</p>
-<figure class="inline-fig"><img src="./t10-2.webp" width="1664" height="936" loading="lazy" decoding="async" alt="Diagram perbandingan menyimpan API key langsung di kode yang rentan bocor versus lewat file .env dan backend." /></figure>
 <h2 id="id-s2">Cara memeriksa proyekmu sekarang</h2>
 <p><strong>Tempat dan akun: laptop Linux/macOS, akun pengembangmu di folder proyek Git.</strong> Pemeriksaan berikut melihat status berkas tanpa mencetak isi rahasia.</p>
 <pre><code>git check-ignore -v .env
@@ -272,7 +273,6 @@ ls -la .env</code></pre>
 <pre><code>git rm --cached .env
 git commit -m "chore: stop tracking local env file"</code></pre>
 <p>Perintah ini tidak membersihkan riwayat lama. <a href="https://git-scm.com/docs/gitignore" rel="noopener">Git gitignore</a> (dicek 10 Des 2026), menjelaskan bahwa aturan ignore tidak menghentikan pelacakan berkas yang sudah masuk Git.</p>
-<figure class="inline-fig"><img src="./t10-3.webp" width="1664" height="936" loading="lazy" decoding="async" alt="Diagram tiga langkah darurat saat API key bocor: cabut kunci lama dulu, buat kunci baru, lalu audit pemakaian." /></figure>
 <h2 id="id-s3">Sumber dan atribusi</h2>
 <p>Dokumentasi resmi (dicek 10 Des 2026).</p>
 <ul><li><a href="https://docs.github.com/en/code-security/secret-scanning/about-secret-scanning" rel="noopener">docs.github.com: about-secret-scanning</a></li><li><a href="https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection" rel="noopener">docs.github.com: about-push-protection</a></li><li><a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" rel="noopener">docs.github.com: managing-your-personal-access-tokens</a></li><li><a href="https://ai.google.dev/gemini-api/docs/api-key" rel="noopener">ai.google.dev: api-key</a></li><li><a href="https://developers.openai.com/api/docs/quickstart" rel="noopener">developers.openai.com: quickstart</a></li><li><a href="https://git-scm.com/docs/gitignore" rel="noopener">git-scm.com: gitignore</a></li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" rel="noopener">cheatsheetseries.owasp.org: Secrets_Management_Cheat_Sheet.html</a></li></ul>
