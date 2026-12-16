@@ -617,3 +617,4 @@ a.sa-card:hover .sa-title{text-decoration:underline;text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){.gl-d>summary::after{transition:none}}
 .gl-cover{margin:22px 0 0;border-radius:18px;overflow:hidden;aspect-ratio:16/9;max-width:880px}
 .gl-cover img{display:block;width:100%;height:100%;object-fit:cover}
+@media (min-width:901px){.gl-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;align-items:center}.gl-hero .gl-cover{margin:0}}
