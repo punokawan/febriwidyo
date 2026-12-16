@@ -9,10 +9,10 @@
  "text": {
   "id": {
    "title": "Glosarium bersama: VPS, System Design, dan Agent AI | Febrianto Widyoutomo",
-   "desc": "Arti 118 istilah tentang VPS, system design, dan agent AI dalam bahasa sederhana, dengan tautan ke artikel penjelas dan daftar rujukan bertanggal.",
+   "desc": "Arti {n} istilah tentang VPS, system design, dan agent AI dalam bahasa sederhana, dengan tautan ke artikel penjelas dan daftar rujukan bertanggal.",
    "ldName": "Glosarium bersama: VPS, system design, dan agent AI",
    "crumb": "Glosarium",
-   "kicker": "// Glosarium · 118 istilah",
+   "kicker": "// Glosarium · {n} istilah",
    "h1": [
     "Glosarium ",
     "bersama."
@@ -51,10 +51,10 @@
   },
   "en": {
    "title": "Shared Glossary: VPS, System Design, and AI Agent Terms | Febrianto Widyoutomo",
-   "desc": "Plain-language meanings of 118 terms about VPS, system design, and AI agents, with links to explainer articles and a dated reference list.",
+   "desc": "Plain-language meanings of {n} terms about VPS, system design, and AI agents, with links to explainer articles and a dated reference list.",
    "ldName": "Shared glossary: VPS, system design, and AI agents",
    "crumb": "Glossary",
-   "kicker": "// Glossary · 118 terms",
+   "kicker": "// Glossary · {n} terms",
    "h1": [
     "Shared ",
     "glossary."

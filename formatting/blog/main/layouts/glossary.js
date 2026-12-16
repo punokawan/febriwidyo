@@ -30,7 +30,7 @@ function block(ctx, L) {
   const extra = [...new Set(terms.flatMap((t) => derivedTags(ctx, t, L)))].sort();
   Object.keys(x.seri).filter((k) => k !== 'x').concat(extra, ['x']).filter((k) => seriesOk(ctx, k)).forEach((k) => { labels[k] = x.seri[k] || x.seri.a.replace(/A$/, k.toUpperCase()); });
   const cover = G.cover;
-  const hero = '<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell"><div class="list-hero gl-hero"><div class="gl-intro"><nav class="breadcrumb" aria-label="' + ui.breadcrumbLabel + '"><a href="' + S.base + '">' + ui.home + '</a><span aria-hidden="true">/</span><a href="' + ctx.blogHome + '">' + ui.blog + '</a><span aria-hidden="true">/</span><span>' + esc(x.crumb) + '</span></nav><p class="kicker">' + esc(x.kicker) + '</p><h1>' + esc(x.h1[0]) + '<span class="accent">' + esc(x.h1[1]) + '</span></h1><p class="sub">' + esc(x.sub) + '</p>' +
+  const hero = '<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell"><div class="list-hero gl-hero"><div class="gl-intro"><nav class="breadcrumb" aria-label="' + ui.breadcrumbLabel + '"><a href="' + S.base + '">' + ui.home + '</a><span aria-hidden="true">/</span><a href="' + ctx.blogHome + '">' + ui.blog + '</a><span aria-hidden="true">/</span><span>' + esc(x.crumb) + '</span></nav><p class="kicker">' + esc(x.kicker.replace('{n}', total)) + '</p><h1>' + esc(x.h1[0]) + '<span class="accent">' + esc(x.h1[1]) + '</span></h1><p class="sub">' + esc(x.sub) + '</p>' +
     x.notes.map((n) => '<p class="gl-note">' + esc(n) + '</p>').join('') + '</div><figure class="gl-cover"><img src="' + ctx.up + 'glosarium/' + cover.file + '" width="' + cover.w + '" height="' + cover.h + '" alt="' + escAttr(x.coverAlt) + '" loading="lazy" decoding="async" /></figure></div></div></section>';
   const qid = 'gq-' + ctx.page + '-' + L;
   const body = '<div class="shell gl" data-gl="" data-total="' + total + '" data-tpl="' + escAttr(x.tpl) + '" data-seri-labels=\'' + escAttr(JSON.stringify(labels)) + '\' data-more="' + escAttr(x.more) + '" data-shown="' + escAttr(x.shown) + '" data-all="' + escAttr(x.all) + '" data-fl="' + escAttr(x.fl) + '">' +
@@ -51,14 +51,14 @@ function refs(ctx) {
 }
 module.exports = function glossary(ctx, page) {
   ctx.page = page; ctx.up = '../../';
-  const S = ctx.site, G = ctx.glossary, x = G.text[page];
+  const S = ctx.site, G = ctx.glossary, x = G.text[page], desc = x.desc.replace('{n}', G.terms[page].length);
   const live = (l) => S.blogUrl + 'glosarium/' + l + '/';
   const terms = G.terms[page];
   const ld = { '@context': 'https://schema.org', '@type': 'DefinedTermSet', name: x.ldName, url: live(page), inLanguage: page, dateModified: G.dateModified, author: { '@type': 'Person', name: S.author.name },
     hasDefinedTerm: terms.map((t) => ({ '@type': 'DefinedTerm', name: t.t, description: t.d, url: live(page) + '#' + page + '-t-' + t.id, inDefinedTermSet: live(page) })) };
   const head = pageHead(ctx, {
-    title: x.title, desc: x.desc, canonical: live(page), alts: [['id', live('id')], ['en', live('en')], ['x-default', live('id')]],
-    og: [['og:type', 'website'], ['og:url', live(page)], ['og:title', x.title], ['og:description', x.desc], ['og:image', S.blogUrl + G.ogImage], ['og:locale', page === 'id' ? 'id_ID' : 'en_US'], ['og:locale:alternate', page === 'id' ? 'en_US' : 'id_ID']],
+    title: x.title, desc, canonical: live(page), alts: [['id', live('id')], ['en', live('en')], ['x-default', live('id')]],
+    og: [['og:type', 'website'], ['og:url', live(page)], ['og:title', x.title], ['og:description', desc], ['og:image', S.blogUrl + G.ogImage], ['og:locale', page === 'id' ? 'id_ID' : 'en_US'], ['og:locale:alternate', page === 'id' ? 'en_US' : 'id_ID']],
     twitter: [['twitter:card', 'summary_large_image']], ld, cfg: { page, titles: { id: G.text.id.title, en: G.text.en.title } },
   });
   return '<!doctype html>\n<html lang="' + page + '"><head>\n' + head + '\n</head><body>\n' + banner(ctx) + block(ctx, 'id') + '\n' + block(ctx, 'en') + '\n' + refs(ctx) + '\n' + footer(ctx) + '\n<script src="../../assets/site.js"></script>\n</body></html>\n';
