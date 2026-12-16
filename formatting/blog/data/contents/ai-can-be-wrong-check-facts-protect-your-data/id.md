@@ -95,6 +95,6 @@ Sumber dicek 14 Desember 2026.
 
 - [OpenAI: Why language models hallucinate (5 September 2025)](https://openai.com/index/why-language-models-hallucinate/)
 - [Anthropic: reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)
-- [OpenAI: Data controls FAQ](https://help.openai.com/en/articles/7730893-data-controls-faq)
-- [OpenAI: Temporary Chat FAQ](https://help.openai.com/en/articles/8914046-temporary-chat-faq)
+- [OpenAI: Data controls in ChatGPT](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt)
+- [OpenAI: Temporary chat in ChatGPT](https://help.openai.com/en/articles/8914046-temporary-chat-in-chatgpt)
 - [Anthropic: Is my data used for model training? (16 Maret 2026)](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training)

@@ -1,16 +1,16 @@
 ---
 title: Workflows, loops, and AI agents: when to use each and how far
-lead: A workflow is a fixed sequence of steps you design. The path is set.
+lead: Understand workflows, loops, and AI agents: when fixed steps are enough, when to cap loops, and how to set permissions, logs, and human review.
 heroAlt: A circular arrow links a blue robot to a gate with a gold checkmark.
 ctaKicker: // Summary
 ctaTitle: Want the short version?
 ctaText: Read the quick summary and FAQ on this page.
 ctaBtn: Open the FAQ
 ctaHref: #faq
-nextTitle: Continue to C9
-nextText: When you are done, continue to C9: Vibe coding: building your first app prototype with AI.
-nextBtn: Back to the first step
-nextHref: #s1
+nextTitle: Continue to Part 9
+nextText: When you are done, continue to Part 9: Vibe coding, building your first app prototype with AI.
+nextBtn: Read Part 9
+nextHref: slug:vibe-coding-first-app-prototype
 ---
 
 :::quick
@@ -26,6 +26,8 @@ nextHref: #s1
 ## Three levels of autonomy {#s1}
 
 Picture three kinds of workers. The first follows a checklist and never strays. The second repeats the job until it passes quality control. The third is given a goal and decides the method alone. All three are useful, but for different tasks.
+
+Anthropic draws the same line: [workflows](https://www.anthropic.com/research/building-effective-agents) orchestrate AI and tools through code paths defined in advance, while agents let the AI direct its own process and tool use. Anthropic also advises starting with the simplest solution (checked December 16, 2026).
 
 ### Workflow: a fixed path
 
@@ -48,7 +50,9 @@ Example: "Find 5 competitors, collect their prices, and make a comparison table.
 | Cost per task | Low | Medium | High and variable |
 | Suited to | Routine tasks | Measurable quality | Open-ended tasks |
 
-## Three real examples {#s3}
+## Three practical scenarios {#s3}
+
+These three examples are illustrative scenarios written for this article, not real case studies.
 
 **Example 1: a shop's daily report.** Every night, sales data is summarized and sent to the owner. This is a pure workflow. Using an agent here only adds cost and uncertainty.
 
@@ -106,4 +110,12 @@ Read the execution log and answer: did the steps match the plan, did it stop at 
 No. An agent is more flexible, but also costlier, slower, and harder to predict. For routine tasks with set steps, a workflow is usually cheaper and more reliable. Choose an agent only when the steps truly cannot be defined in advance. Start simple, then raise autonomy only when there is a clear, measurable reason.
 ? How do I stop a loop from running forever?
 Set a maximum number of rounds and a time limit, for example 3 rounds or 10 minutes, plus a clear stop condition. Watch quota use in the first few days. When the limit is hit, make the flow stop and report to a human instead of trying on. This keeps cost and risk under control.
+? What permissions are safe to give an agent?
+Start with read-only access. Actions that cannot be undone, such as sending, paying, or deleting, should always wait for your approval. Add a step and time limit, an activity log, and a review point before results reach customers. Raise permissions only when testing shows the agent can be trusted.
 :::
+
+## Sources {#s10}
+
+Sources checked December 16, 2026.
+
+- [Anthropic: Building effective agents](https://www.anthropic.com/research/building-effective-agents) (December 19, 2024)

@@ -80,7 +80,7 @@
   },
   "imgAlt": {
     "id": "Kaca pembesar bertanda centang dan perisai bergembok mengapit kartu jawaban biru.",
-    "en": "Kaca pembesar bertanda centang dan perisai bergembok mengapit kartu jawaban biru."
+    "en": "A magnifying glass with a checkmark and a padlocked shield flank a blue response card."
   },
   "rm": {
     "sum": {
@@ -95,7 +95,7 @@
         ],
         [
           "Schedule",
-          "Preview draft, awaiting fact-check"
+          "Preview draft, fact-checked"
         ]
       ],
       "id": [

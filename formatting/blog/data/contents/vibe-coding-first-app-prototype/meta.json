@@ -2,10 +2,10 @@
   "slug": "vibe-coding-first-app-prototype",
   "status": "draft",
   "series": "C",
-  "date": "2027-02-16",
+  "date": "2026-12-16",
   "dateLabel": {
-    "id": "Perkiraan terbit",
-    "en": "Planned"
+    "id": "Draf",
+    "en": "Draft"
   },
   "catLabel": {
     "id": "Belajar AI",
@@ -21,7 +21,7 @@
     "ogImage": "d9-1-v2.webp",
     "twitterImage": "d9-1-v2.webp",
     "ldImage": "d9-1-v2.webp",
-    "dateModified": "2027-02-16"
+    "dateModified": "2026-12-16"
   },
   "related": [
     "better-ai-prompts-context-task-criteria-examples",
@@ -47,12 +47,12 @@
   "route": {
     "lane": "L2",
     "title": {
-      "id": "Vibe coding: membuat prototipe aplika…",
+      "id": "Vibe Coding: Buat Prototipe Aplikasi…",
       "en": "Vibe coding: building your first app…"
     }
   },
   "slide": {
-    "id": "Vibe coding: membuat prototipe aplikasi pertama dengan bantuan AI",
+    "id": "Vibe Coding: Buat Prototipe Aplikasi Pertama dengan AI",
     "en": "Vibe coding: building your first app prototype with AI"
   },
   "imgAlt": {
@@ -85,10 +85,6 @@
           "Perkiraan 16 Feb 2027"
         ]
       ]
-    },
-    "nolink": {
-      "en": "Not written yet: outline only",
-      "id": "Belum ditulis: baru kerangka"
     }
   }
 }

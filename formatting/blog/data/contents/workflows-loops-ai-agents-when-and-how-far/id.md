@@ -1,35 +1,37 @@
 ---
 title: Workflow, loop, dan agent AI: kapan dipakai dan sejauh apa
-lead: Workflow adalah urutan langkah tetap yang Anda rancang. Jalurnya sudah pasti.
+lead: Pahami beda workflow, loop, dan agent AI: kapan cukup langkah tetap, kapan perlu batas putaran, dan cara memasang izin serta tinjauan manusia.
 heroAlt: Panah melingkar menghubungkan robot biru dengan gerbang bertanda centang emas.
 ctaKicker: // Ringkasan
 ctaTitle: Ingin versi singkat?
 ctaText: Baca ringkasan cepat dan tanya jawab di halaman ini.
 ctaBtn: Buka tanya jawab
 ctaHref: #faq
-nextTitle: Lanjut ke C9
-nextText: Setelah selesai, lanjut ke C9: Vibe coding: membuat prototipe aplikasi pertama dengan bantuan AI.
-nextBtn: Kembali ke langkah pertama
-nextHref: #s1
+nextTitle: Lanjut ke Bagian 9
+nextText: Setelah selesai, lanjut ke Bagian 9: Vibe coding, membuat prototipe aplikasi pertama dengan bantuan AI.
+nextBtn: Baca Bagian 9
+nextHref: slug:vibe-coding-first-app-prototype
 ---
 
 :::quick
 ## Ringkasan cepat
 
-1. **Workflow** adalah urutan langkah tetap yang Anda rancang. Jalurnya sudah pasti.
+1. **Workflow** adalah urutan langkah tetap yang kamu rancang. Jalurnya sudah pasti.
 2. **Loop** adalah pengulangan: AI mencoba, memeriksa, lalu memperbaiki sampai syarat terpenuhi atau batas habis.
 3. **Agent** adalah AI yang memilih sendiri langkah dan alatnya untuk mencapai tujuan.
 4. Makin otonom, makin fleksibel, tetapi makin sulit diprediksi dan diawasi. **Mulai dari yang paling sederhana yang cukup.**
-5. Istilah dan fitur cepat berubah. Cek dokumentasi resmi produk yang Anda pakai.
+5. Istilah dan fitur cepat berubah. Cek dokumentasi resmi produk yang kamu pakai.
 :::
 
 ## Tiga tingkat otonomi {#s1}
 
 Bayangkan tiga jenis pekerja. Yang pertama mengikuti daftar centang dan tidak pernah menyimpang. Yang kedua mengulang pekerjaannya sampai lolos pemeriksaan mutu. Yang ketiga diberi tujuan dan memutuskan sendiri caranya. Ketiganya berguna, tetapi untuk tugas yang berbeda.
 
+Anthropic membedakan dua jenis sistem ini: [workflow](https://www.anthropic.com/research/building-effective-agents) mengatur AI dan alat lewat jalur kode yang ditentukan di muka, sedangkan agent membiarkan AI mengarahkan sendiri proses dan pemakaian alatnya. Anthropic juga menyarankan memulai dari solusi paling sederhana (dicek 16 Desember 2026).
+
 ### Workflow: jalur tetap
 
-Contoh: "Ambil ulasan baru, ringkas dengan AI, kirim ke email." Urutannya selalu sama, jadi mudah diuji dan murah dijalankan. Pilih workflow bila Anda bisa menuliskan langkahnya di awal.
+Contoh: "Ambil ulasan baru, ringkas dengan AI, kirim ke email." Urutannya selalu sama, jadi mudah diuji dan murah dijalankan. Pilih workflow bila kamu bisa menuliskan langkahnya di awal.
 
 ### Loop: coba, periksa, perbaiki
 
@@ -43,12 +45,14 @@ Contoh: "Cari 5 kompetitor, kumpulkan harga mereka, dan buat tabel perbandingan.
 
 | Ciri | Workflow | Loop | Agent |
 |---|---|---|---|
-| Siapa memilih langkah | Anda | Anda, dengan pengulangan | AI |
+| Siapa memilih langkah | Kamu | Kamu, dengan pengulangan | AI |
 | Kemudahan diprediksi | Tinggi | Sedang | Rendah |
 | Biaya per tugas | Rendah | Sedang | Tinggi dan bervariasi |
 | Cocok untuk | Tugas rutin | Mutu bisa diukur | Tugas terbuka |
 
-## Tiga contoh nyata {#s3}
+## Tiga contoh skenario {#s3}
+
+Ketiga contoh ini skenario ilustrasi yang disusun untuk artikel ini, bukan studi kasus nyata.
 
 **Contoh 1: laporan harian toko.** Setiap malam, data penjualan dirangkum dan dikirim ke pemilik. Ini workflow murni. Memakai agent di sini hanya menambah biaya dan ketidakpastian.
 
@@ -62,12 +66,12 @@ Gunakan empat batas pengaman:
 
 1. **Batas langkah dan waktu.** Tentukan maksimal putaran atau menit.
 2. **Izin sekecil mungkin.** Baca saja bila cukup. Tindakan yang tidak bisa dibatalkan, seperti mengirim, membayar, atau menghapus, perlu persetujuan manusia.
-3. **Catatan kegiatan.** Pastikan Anda bisa melihat apa saja yang dikerjakan AI.
+3. **Catatan kegiatan.** Pastikan kamu bisa melihat apa saja yang dikerjakan AI.
 4. **Titik tinjau.** Manusia memeriksa hasil sebelum keluar ke pelanggan atau sistem penting.
 
 ## Latihan langkah demi langkah (40 menit) {#s5}
 
-1. Pilih satu tugas yang sekarang Anda kerjakan manual, misalnya membuat ringkasan mingguan.
+1. Pilih satu tugas yang sekarang kamu kerjakan manual, misalnya membuat ringkasan mingguan.
 2. Tulis langkahnya. Bila jalurnya pasti, putuskan: **workflow**. Selesai di sini.
 3. Bila mutu perlu dijaga, tulis 5 kriteria yang bisa dicek, lalu rancang **loop**: tulis, cek, perbaiki, maksimal 3 putaran.
 4. Hanya bila langkahnya benar-benar tidak bisa ditentukan, pertimbangkan **agent**, dengan izin baca saja.
@@ -85,11 +89,11 @@ Gunakan empat batas pengaman:
 
 ## Cara menaikkan tingkat otonomi secara bertahap {#s7}
 
-Mulailah dengan workflow dan jalankan selama 2 minggu. Bila stabil dan Anda menemukan kasus yang butuh penilaian, tambahkan satu loop pemeriksaan. Bila masih ada langkah yang tidak bisa ditentukan, coba agent pada satu bagian kecil dengan izin baca saja. Dengan cara ini setiap kenaikan otonomi didukung data dari tahap sebelumnya, dan Anda selalu bisa mundur satu tingkat bila hasilnya mengecewakan.
+Mulailah dengan workflow dan jalankan selama 2 minggu. Bila stabil dan kamu menemukan kasus yang butuh penilaian, tambahkan satu loop pemeriksaan. Bila masih ada langkah yang tidak bisa ditentukan, coba agent pada satu bagian kecil dengan izin baca saja. Dengan cara ini setiap kenaikan otonomi didukung data dari tahap sebelumnya, dan kamu selalu bisa mundur satu tingkat bila hasilnya mengecewakan.
 
 ## Cara memeriksa {#s8}
 
-Lihat catatan eksekusi dan jawab: apakah langkah yang dijalankan sesuai rencana, apakah berhenti sesuai batas, dan apakah ada tindakan yang tidak Anda izinkan. Bandingkan 5 hasil dengan versi manual. Bila agen melakukan hal di luar dugaan, kurangi izinnya atau ubah menjadi workflow.
+Lihat catatan eksekusi dan jawab: apakah langkah yang dijalankan sesuai rencana, apakah berhenti sesuai batas, dan apakah ada tindakan yang tidak kamu izinkan. Bandingkan 5 hasil dengan versi manual. Bila agen melakukan hal di luar dugaan, kurangi izinnya atau ubah menjadi workflow.
 
 ## Ringkasan poin utama {#s9}
 
@@ -106,4 +110,12 @@ Lihat catatan eksekusi dan jawab: apakah langkah yang dijalankan sesuai rencana,
 Tidak. Agent lebih fleksibel, tetapi lebih mahal, lebih lambat, dan lebih sulit diprediksi. Untuk tugas rutin dengan langkah pasti, workflow biasanya lebih murah dan lebih dapat diandalkan. Pilih agent hanya ketika langkahnya benar-benar tidak bisa ditentukan di muka. Mulailah sederhana, lalu naikkan otonomi hanya bila ada alasan yang jelas dan terukur.
 ? Bagaimana mencegah loop berjalan tanpa henti?
 Pasang batas maksimal putaran dan batas waktu, misalnya 3 putaran atau 10 menit, serta syarat berhenti yang jelas. Pantau pemakaian kuota pada hari-hari awal. Bila batas tercapai, minta alur berhenti dan melapor ke manusia, bukan terus mencoba. Hal ini menjaga biaya dan risiko tetap terkendali.
+? Izin apa yang aman diberikan kepada agent?
+Mulai dari izin baca saja. Tindakan yang tidak bisa dibatalkan, seperti mengirim, membayar, atau menghapus, sebaiknya selalu menunggu persetujuanmu. Tambahkan batas langkah dan waktu, catatan kegiatan, serta titik tinjau sebelum hasil keluar ke pelanggan. Naikkan izin hanya bila hasil uji menunjukkan agent bisa dipercaya.
 :::
+
+## Sumber {#s10}
+
+Sumber dicek 16 Desember 2026.
+
+- [Anthropic: Building effective agents](https://www.anthropic.com/research/building-effective-agents) (19 Desember 2024)

@@ -1,6 +1,6 @@
 ---
 title: Vibe coding: building your first app prototype with AI
-lead: Vibe coding means building software by describing what you want in everyday language and letting AI write the code.
+lead: Vibe coding means building software by describing what you want in plain language and letting AI write the code. Learn when it fits and how to start.
 heroAlt: A blue figure atop steps faces an app wireframe on a phone screen.
 ctaKicker: // Summary
 ctaTitle: Want the short version?
@@ -25,7 +25,7 @@ nextHref: slug:series-learning-ai-from-zero
 
 ## What vibe coding is {#s1}
 
-The term was popularized by Andrej Karpathy in early 2025 for a style of making programs by steering AI through conversation, without reading every line of code. For a beginner, it means you can start from an idea, such as "an app to log daily spending", and see it running within minutes.
+The term was popularized by Andrej Karpathy in [a post on X on February 2, 2025](https://x.com/karpathy/status/1886192184808149383) for a style of making programs by steering AI through conversation, without reading every line of code. For a beginner, it means you can start from an idea, such as "an app to log daily spending", and see it running within minutes.
 
 Keep in mind: AI-written code can still contain mistakes, including security holes. That is why vibe coding is safest for prototypes that hold no important data.
 
@@ -37,7 +37,9 @@ Keep in mind: AI-written code can still contain mistakes, including security hol
 | A personal or small internal tool | Storing customer data without safeguards |
 | Learning how apps work | A system that must always be reliable |
 
-## Three real examples {#s3}
+## Three practical scenarios {#s3}
+
+These three examples are illustrative scenarios written for this article, not real case studies.
 
 **Example 1: a spending logger.** A student describes: "A web page with fields for amount and category, a list of expenses, and a monthly total." In a few rounds, they have a prototype that works on their own laptop.
 
@@ -50,7 +52,7 @@ Keep in mind: AI-written code can still contain mistakes, including security hol
 1. **Write the goal in one sentence.** Example: "A web app to log daily spending."
 2. **Pick only 3 core features.** Add an expense, view the list, view the total. Postpone the rest.
 3. **Choose a tool.** Use an AI app builder or coding assistant of your choice. Check its official page for price, free limits, and data policy.
-4. **Ask for the simplest version first.** Write the prompt with context, task, criteria, and examples as in article D3.
+4. **Ask for the simplest version first.** Write the prompt with context, task, criteria, and examples as in Part 3: [Better AI Prompts: Context, Task, Criteria, Examples](slug:better-ai-prompts-context-task-criteria-examples).
 5. **Run and test.** Try adding 3 entries, delete one, and see whether the total is correct.
 6. **Fix one thing per round.** Describe the problem in plain words: "The total does not increase when I add data."
 7. **Save the working version** before adding a new feature, so it is easy to go back if something breaks.
@@ -73,7 +75,7 @@ One more thing: once the prototype runs, write down three things you learned and
 
 ## How to check {#s7}
 
-Test in three layers. First, function: try normal cases, empty cases, and odd cases such as negative numbers. Second, calculation: match results against manual calculation on at least 5 examples. Third, security: make sure no password or access key is written in the code, and ask the AI where the data is stored. Before others use it, ask someone knowledgeable to review it.
+Test in three layers. First, function: try normal cases, empty cases, and odd cases such as negative numbers. Second, calculation: match results against manual calculation on at least 5 examples. Third, security: make sure no password or access key is written in the code, and ask the AI where the data is stored. Before others use it, ask someone knowledgeable to review it. OpenAI also [recommends](https://developers.openai.com/api/docs/guides/safety-best-practices) having a human review outputs before they are used in practice (checked December 16, 2026).
 
 ## Key takeaways {#s8}
 
@@ -90,4 +92,13 @@ Test in three layers. First, function: try normal cases, empty cases, and odd ca
 Not to begin, but basic understanding helps a lot. Knowing the data flow and how to test lets you judge AI output and describe problems precisely. Ask the AI to explain any part you do not yet understand. That way you learn while building, not just copying results.
 ? Can vibe-coded results be used for a real business?
 For low-risk internal tools, yes, after testing and review. For apps that store customer data or take payments, involve someone who understands security before launch, because AI-written code can still have holes. Treat the first version as an experiment, not a finished product.
+? When should I stop relying on a prototype and ask a developer for help?
+Stop and ask someone technical once the prototype starts storing customer data, taking payments, or serving many people. Ask for a review as well if you can no longer explain how it works or its calculations drift from your manual results. Treat a prototype as a learning stage, not a finished product.
 :::
+
+## Sources {#s9}
+
+Sources checked December 16, 2026.
+
+- [Andrej Karpathy: original "vibe coding" post on X](https://x.com/karpathy/status/1886192184808149383) (February 2, 2025)
+- [OpenAI: Safety best practices](https://developers.openai.com/api/docs/guides/safety-best-practices)

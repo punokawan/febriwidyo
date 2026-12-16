@@ -2,10 +2,10 @@
   "slug": "workflows-loops-ai-agents-when-and-how-far",
   "status": "draft",
   "series": "C",
-  "date": "2027-02-09",
+  "date": "2026-12-16",
   "dateLabel": {
-    "id": "Perkiraan terbit",
-    "en": "Planned"
+    "id": "Draf",
+    "en": "Draft"
   },
   "catLabel": {
     "id": "Belajar AI",
@@ -21,7 +21,7 @@
     "ogImage": "d8-1-v2.webp",
     "twitterImage": "d8-1-v2.webp",
     "ldImage": "d8-1-v2.webp",
-    "dateModified": "2027-02-09"
+    "dateModified": "2026-12-16"
   },
   "related": [
     "no-code-automation-start-with-one-task",
@@ -85,10 +85,6 @@
           "Perkiraan 9 Feb 2027"
         ]
       ]
-    },
-    "nolink": {
-      "en": "Not written yet: outline only",
-      "id": "Belum ditulis: baru kerangka"
     }
   }
 }
