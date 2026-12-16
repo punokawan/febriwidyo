@@ -464,7 +464,7 @@
     "pv": {
      "noCanon": true
     },
-    "cardSfx": true,
+    "cardSfx": "l",
     "idBody": {
      "en": "run-your-first-ai-bot-safely-on-vps/pv/page.en.id-ed.body.html",
      "id": "run-your-first-ai-bot-safely-on-vps/pv/page.id.id-ed.body.html"

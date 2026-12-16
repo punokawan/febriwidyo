@@ -192,7 +192,7 @@ grep PRETTY_NAME /etc/os-release</code></pre>
 <h3>1.2 Inspect the account</h3>
 <p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code>id app &amp;&amp; getent passwd app</code></pre>
-<p><strong>Success check:</strong> Expect a system UID in the <code>100–999</code> range, no <code>sudo</code> group, and <code>/usr/sbin/nologin</code> at the end of the passwd entry. If these differ, resolve the existing account configuration before continuing.</p>
+<p><strong>Success check:</strong> Expect a system UID in the <code>100</code> to <code>999</code> range, no <code>sudo</code> group, and <code>/usr/sbin/nologin</code> at the end of the passwd entry. If these differ, resolve the existing account configuration before continuing.</p>
 <h3>1.3 Create release and data folders</h3>
 <p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code>sudo mkdir -p /opt/app/releases/v1 /opt/app/data
@@ -715,7 +715,7 @@ grep PRETTY_NAME /etc/os-release</code></pre>
 <h3>1.2 Pastikan akun <code>app</code> ada, UID sistem, dan bukan anggota grup <code>sudo</code></h3>
 <p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code>id app &amp;&amp; getent passwd app</code></pre>
-<p><strong>Tanda berhasil:</strong> <code>uid</code> berada di rentang akun sistem (<code>100–999</code>), tidak ada grup <code>sudo</code> pada output <code>id app</code>, dan shell di ujung baris adalah <code>/usr/sbin/nologin</code>.</p>
+<p><strong>Tanda berhasil:</strong> <code>uid</code> berada di rentang akun sistem (<code>100</code> sampai <code>999</code>), tidak ada grup <code>sudo</code> pada output <code>id app</code>, dan shell di ujung baris adalah <code>/usr/sbin/nologin</code>.</p>
 <h3>1.3 Buat struktur folder rilis dan data di <code>/opt/app</code></h3>
 <p class="where"><strong>VPS: sebagai user sudo (username)</strong></p>
 <pre><code>sudo mkdir -p /opt/app/releases/v1 /opt/app/data

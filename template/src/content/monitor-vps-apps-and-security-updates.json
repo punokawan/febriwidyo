@@ -452,7 +452,7 @@
     "pv": {
      "noCanon": true
     },
-    "cardSfx": true,
+    "cardSfx": "l",
     "idBody": {
      "en": "monitor-vps-apps-and-security-updates/pv/page.en.id-ed.body.html",
      "id": "monitor-vps-apps-and-security-updates/pv/page.id.id-ed.body.html"

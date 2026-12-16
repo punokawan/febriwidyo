@@ -451,6 +451,7 @@
     "serLinkUp": true
    },
    "page": {
+    "cardSfx": "l",
     "components": [
      "preview",
      "meta-article",

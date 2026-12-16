@@ -414,6 +414,7 @@
     }
    },
    "page": {
+    "cardSfx": "l",
     "sideSep": null,
     "components": [
      "preview",

@@ -432,6 +432,7 @@
     }
    },
    "page": {
+    "cardSfx": "l",
     "sideEd": null,
     "components": [
      "preview",

@@ -16,7 +16,7 @@ grep PRETTY_NAME /etc/os-release</code></pre>
 <h3>1.2 Inspect the account</h3>
 <p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code>id app &amp;&amp; getent passwd app</code></pre>
-<p><strong>Success check:</strong> Expect a system UID in the <code>100–999</code> range, no <code>sudo</code> group, and <code>/usr/sbin/nologin</code> at the end of the passwd entry. If these differ, resolve the existing account configuration before continuing.</p>
+<p><strong>Success check:</strong> Expect a system UID in the <code>100</code> to <code>999</code> range, no <code>sudo</code> group, and <code>/usr/sbin/nologin</code> at the end of the passwd entry. If these differ, resolve the existing account configuration before continuing.</p>
 <h3>1.3 Create release and data folders</h3>
 <p class="where"><strong>VPS: as sudo user (username)</strong></p>
 <pre><code>sudo mkdir -p /opt/app/releases/v1 /opt/app/data

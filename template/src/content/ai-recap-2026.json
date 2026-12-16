@@ -645,6 +645,7 @@
     }
    },
    "page": {
+    "cardSfx": "l",
     "sideSep": null,
     "glosEd": null,
     "components": [

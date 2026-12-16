@@ -417,6 +417,7 @@
     }
    },
    "page": {
+    "cardSfx": "l",
     "components": [
      "preview",
      "meta-article",

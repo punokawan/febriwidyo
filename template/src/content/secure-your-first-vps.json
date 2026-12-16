@@ -495,7 +495,7 @@
     "pv": {
      "noCanon": true
     },
-    "cardSfx": true,
+    "cardSfx": "l",
     "idBody": {
      "en": "secure-your-first-vps/pv/page.en.id-ed.body.html",
      "id": "secure-your-first-vps/pv/page.id.id-ed.body.html"

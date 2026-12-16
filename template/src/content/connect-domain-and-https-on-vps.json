@@ -464,7 +464,7 @@
     "pv": {
      "noCanon": true
     },
-    "cardSfx": true,
+    "cardSfx": "l",
     "idBody": {
      "en": "connect-domain-and-https-on-vps/pv/page.en.id-ed.body.html",
      "id": "connect-domain-and-https-on-vps/pv/page.id.id-ed.body.html"

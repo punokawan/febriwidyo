@@ -452,7 +452,7 @@
     "pv": {
      "noCanon": true
     },
-    "cardSfx": true,
+    "cardSfx": "l",
     "idBody": {
      "en": "deploy-app-on-vps-with-systemd/pv/page.en.id-ed.body.html",
      "id": "deploy-app-on-vps-with-systemd/pv/page.id.id-ed.body.html"

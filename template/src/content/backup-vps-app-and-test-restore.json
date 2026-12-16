@@ -452,7 +452,7 @@
     "pv": {
      "noCanon": true
     },
-    "cardSfx": true,
+    "cardSfx": "l",
     "idBody": {
      "en": "backup-vps-app-and-test-restore/pv/page.en.id-ed.body.html",
      "id": "backup-vps-app-and-test-restore/pv/page.id.id-ed.body.html"
