@@ -24,7 +24,7 @@ Each tool uses its own words, but the structure is the same. The table shows the
 | The whole automation | Zap: "an automated workflow that connects your apps and runs on Zapier on its own." | Workflow: "a collection of nodes connected together to automate a process." | Scenario: "a series of modules that indicate how data should be transferred and transformed between apps/services." |
 | What starts it | Trigger: "an event that starts a Zap." | Trigger node: "responsible for executing the workflow in response to certain conditions." | Trigger: "tracks changes in a service and brings them to Make so you can use the data in your scenario." |
 | What it does next | Action: "an event a Zap performs after it is triggered." | Node: "an entry point for retrieving data, a function to process data, or an exit for sending data." | Module: "a building block you use to create a scenario." |
-| One run | Task: the unit Zapier uses to measure usage. | Execution: "a single run of a workflow." | Operation: "a single module run to process data or check for new data." |
+| Usage unit / one run | Task: the unit Zapier uses to measure usage. | Execution: "a single run of a workflow." | Operation: "a single module run to process data or check for new data." |
 
 ## Pick one task {#s2}
 
@@ -43,7 +43,7 @@ Zapier notes that when you test an action step, "Zapier will perform the action 
 
 ## What a run costs {#s4}
 
-All three tools count runs, so plan before you scale. Zapier counts a task as "any successful action that runs," while triggers and steps tested in the editor do not use tasks. n8n says that only production executions count towards its quota, so manual test runs do not. Make counts each module run as an operation. Plans and limits change, so read the vendor's current usage page before choosing a plan.
+All three tools count runs, so plan before you scale. Zapier counts a task as "any successful action that runs," while triggers and steps tested in the editor do not use tasks. n8n says that only production executions count towards its quota, so manual test runs do not. Make counts each module run as an operation and uses credits as its billing unit (for non-AI apps, 1 operation equals 1 credit). Plans and limits change, so read the vendor's current usage page before choosing a plan.
 
 ## Which tool to start with {#s5}
 
@@ -77,7 +77,7 @@ Yes, but plan for it. Zapier warns that testing an action performs it on your be
 
 ## GEO summary {#s7}
 
-No-code automation connects apps with a trigger (the starting event), actions (the steps that follow), and runs (each execution). Zapier calls the whole thing a Zap, n8n a workflow, and Make a scenario. Start with one low-risk task, build one trigger and one action, test with sample data, then turn it on. Testing an action in Zapier performs it for real. Usage is counted per task, execution, or operation.
+No-code automation connects apps with a trigger (the starting event), actions (the steps that follow), and runs (each execution). Zapier calls the whole thing a Zap, n8n a workflow, and Make a scenario. Start with one low-risk task, build one trigger and one action, test with sample data, then turn it on. Testing an action in Zapier performs it for real. Usage is counted per task, execution, or operation (billed as credits in Make).
 
 ## Related articles {#s8}
 
@@ -98,6 +98,7 @@ Sources checked December 14, 2026.
 - [Zapier: Test Classic Zap steps](https://help.zapier.com/hc/en-us/articles/18811411817741)
 - [n8n: Workflows](https://docs.n8n.io/workflows/)
 - [n8n: Nodes](https://docs.n8n.io/workflows/components/nodes/)
+- [n8n: Key concept glossary](https://docs.n8n.io/key-concept-glossary)
 - [n8n: Try it out](https://docs.n8n.io/try-it-out/)
 - [n8n: Hosting](https://docs.n8n.io/hosting/)
 - [n8n: Understand executions](https://docs.n8n.io/build/understand-workflows/understand-executions)
@@ -105,4 +106,5 @@ Sources checked December 14, 2026.
 - [Make: Create your first scenario](https://help.make.com/create-your-first-scenario)
 - [Make: Types of modules](https://help.make.com/types-of-modules)
 - [Make: Operations](https://help.make.com/operations)
+- [Make: Credits](https://help.make.com/credits)
 - [Make: Scenario settings](https://help.make.com/scenario-settings)

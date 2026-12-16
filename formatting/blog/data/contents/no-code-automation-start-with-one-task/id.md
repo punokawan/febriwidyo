@@ -24,7 +24,7 @@ Tiap alat punya istilahnya sendiri, tetapi strukturnya sama. Tabel ini menunjukk
 | Seluruh otomatisasi | Zap: alur kerja otomatis yang menghubungkan aplikasimu dan berjalan sendiri di Zapier. | Workflow: kumpulan node yang terhubung untuk mengotomatiskan satu proses. | Scenario: rangkaian module yang mengatur bagaimana data dipindahkan dan diubah antar aplikasi atau layanan. |
 | Apa yang memulai | Trigger: kejadian yang memulai Zap. | Trigger node: node khusus yang menjalankan workflow saat kondisi tertentu terjadi. | Trigger: memantau perubahan di sebuah layanan dan membawanya ke Make agar datanya bisa dipakai di scenario. |
 | Apa yang dilakukan berikutnya | Action: kejadian yang dilakukan Zap setelah terpicu. | Node: titik masuk untuk mengambil data, fungsi untuk mengolah data, atau pintu keluar untuk mengirim data. | Module: blok bangunan untuk menyusun scenario. |
-| Satu kali jalan | Task: satuan yang dipakai Zapier untuk mengukur pemakaian. | Execution: satu kali jalan sebuah workflow. | Operation: satu kali jalan sebuah module untuk mengolah data atau memeriksa data baru. |
+| Satuan hitung / satu kali jalan | Task: satuan yang dipakai Zapier untuk mengukur pemakaian. | Execution: satu kali jalan sebuah workflow. | Operation: satu kali jalan sebuah module untuk mengolah data atau memeriksa data baru. |
 
 ## Pilih satu tugas {#s2}
 
@@ -43,7 +43,7 @@ Zapier mencatat bahwa saat kamu menguji langkah action, "Zapier akan melakukan a
 
 ## Biaya satu kali jalan {#s4}
 
-Ketiga alat menghitung pemakaian, jadi rencanakan sebelum memperbesar. Zapier menghitung task sebagai setiap action yang berhasil berjalan, sedangkan trigger dan langkah yang diuji di editor tidak memakai task. n8n menyebut hanya eksekusi produksi yang dihitung ke kuota, jadi uji manual tidak. Make menghitung setiap jalan module sebagai satu operation. Paket dan batas bisa berubah, jadi baca halaman pemakaian resmi penyedia sebelum memilih paket.
+Ketiga alat menghitung pemakaian, jadi rencanakan sebelum memperbesar. Zapier menghitung task sebagai setiap action yang berhasil berjalan, sedangkan trigger dan langkah yang diuji di editor tidak memakai task. n8n menyebut hanya eksekusi produksi yang dihitung ke kuota, jadi uji manual tidak. Make menghitung setiap jalan module sebagai satu operation, dan memakai credits sebagai satuan tagihan (untuk aplikasi non-AI, 1 operation sama dengan 1 credit). Paket dan batas bisa berubah, jadi baca halaman pemakaian resmi penyedia sebelum memilih paket.
 
 ## Alat mana untuk mulai {#s5}
 
@@ -77,7 +77,7 @@ Bisa, tetapi perlu disiapkan. Zapier memperingatkan bahwa menguji sebuah action 
 
 ## Ringkasan GEO {#s7}
 
-Otomatisasi tanpa coding menghubungkan aplikasi lewat trigger (kejadian pemula), action (langkah sesudahnya), dan run (setiap eksekusi). Zapier menyebut keseluruhannya Zap, n8n menyebutnya workflow, dan Make menyebutnya scenario. Mulai dari satu tugas berisiko rendah, bangun satu trigger dan satu action, uji dengan data contoh, lalu aktifkan. Menguji action di Zapier menjalankannya sungguhan. Pemakaian dihitung per task, execution, atau operation.
+Otomatisasi tanpa coding menghubungkan aplikasi lewat trigger (kejadian pemula), action (langkah sesudahnya), dan run (setiap eksekusi). Zapier menyebut keseluruhannya Zap, n8n menyebutnya workflow, dan Make menyebutnya scenario. Mulai dari satu tugas berisiko rendah, bangun satu trigger dan satu action, uji dengan data contoh, lalu aktifkan. Menguji action di Zapier menjalankannya sungguhan. Pemakaian dihitung per task, execution, atau operation (ditagih sebagai credits di Make).
 
 ## Artikel terkait {#s8}
 
@@ -98,6 +98,7 @@ Sumber dicek 14 Desember 2026.
 - [Zapier: Test Classic Zap steps](https://help.zapier.com/hc/en-us/articles/18811411817741)
 - [n8n: Workflows](https://docs.n8n.io/workflows/)
 - [n8n: Nodes](https://docs.n8n.io/workflows/components/nodes/)
+- [n8n: Key concept glossary](https://docs.n8n.io/key-concept-glossary)
 - [n8n: Try it out](https://docs.n8n.io/try-it-out/)
 - [n8n: Hosting](https://docs.n8n.io/hosting/)
 - [n8n: Understand executions](https://docs.n8n.io/build/understand-workflows/understand-executions)
@@ -105,4 +106,5 @@ Sumber dicek 14 Desember 2026.
 - [Make: Create your first scenario](https://help.make.com/create-your-first-scenario)
 - [Make: Types of modules](https://help.make.com/types-of-modules)
 - [Make: Operations](https://help.make.com/operations)
+- [Make: Credits](https://help.make.com/credits)
 - [Make: Scenario settings](https://help.make.com/scenario-settings)

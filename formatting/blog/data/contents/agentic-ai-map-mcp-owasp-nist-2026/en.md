@@ -8,7 +8,7 @@ ctaText: Jump to the first-15-minutes plan.
 ctaBtn: Open the plan
 ctaHref: #s5
 nextKicker: // Next
-nextTitle: G2: Comparing 4 Cloud AI Agents in 2026
+nextTitle: Comparing 5 Cloud AI Agents in 2026
 nextText: Coming soon. Meanwhile, read the Series A guide on limiting agent permissions.
 nextBtn: See all articles
 nextHref: ../../
@@ -29,10 +29,10 @@ You want AI to read reports, find additional information, and prepare an email r
 Agentic AI connects model reasoning with actions and outcome checks in a loop. MCP defines how AI applications connect to tools and data. OWASP helps identify agentic application risks, while the NIST drafts provide terminology for attacks and risk management.
 
 :::fold title="Part 1, Series G: Agentic AI & Bot Platforms 2026-2027"
-- G1: Agentic AI Map 2026, this article.
-- G2: Comparing 4 Cloud AI Agents in 2026 (coming soon).
-- G3: Comparing 6 Local & Self-Hosted AI Agents in 2026 (coming soon).
-- G6: Build Your First AI Agent (coming soon).
+- Agentic AI Map 2026 (this article)
+- Comparing 5 Cloud AI Agents in 2026 (coming soon)
+- Comparing 6 Local & Self-Hosted AI Agents in 2026 (coming soon)
+- Build Your First AI Agent (coming soon)
 :::
 
 ## 1. From a chatbot to an agent loop {#s1}
@@ -53,7 +53,7 @@ Tools give an agent capabilities such as searching documents or calling an API. 
 
 Distinguish context within a task from memory across sessions. Ask what the platform retains and how you can correct information that turns out to be wrong.
 
-For a fixed process such as moving form responses into a spreadsheet, consider ordinary automation first. Follow Series F, No-Code Automation (coming soon), when you do not need a loop that chooses its next step.
+For a fixed process such as moving form responses into a spreadsheet, consider ordinary automation first. Follow the No-Code Automation guide in Series C (coming soon) when you do not need a loop that chooses its next step.
 
 ## 2. MCP connects applications to tools {#s2}
 
@@ -163,9 +163,9 @@ Also check licensing terms. OpenBot is described as source-available (PolyForm N
 
 ### 4.2 Choose your next article
 
-Select G2, Comparing 4 Cloud AI Agents in 2026 (coming soon), if you want to begin without managing servers. For local or self-hosted platforms, continue to G3, Comparing 6 Local & Self-Hosted AI Agents in 2026 (coming soon).
+Select Comparing 5 Cloud AI Agents in 2026 (coming soon) if you want to begin without managing servers. For local or self-hosted platforms, continue to Comparing 6 Local & Self-Hosted AI Agents in 2026 (coming soon).
 
-To build the loop yourself, follow G6, Build Your First AI Agent (coming soon). The VPS guides in Series A, especially [Run Your First AI Bot Safely on a VPS](slug:run-your-first-ai-bot-safely-on-vps) and [Limit AI Agent Permissions and Check Its Security](slug:limit-ai-agent-permissions-and-check-security), provide follow-up reading on permissions and operation.
+To build the loop yourself, follow Build Your First AI Agent (coming soon). The VPS guides in Series A, especially [Run Your First AI Bot Safely on a VPS](slug:run-your-first-ai-bot-safely-on-vps) and [Limit AI Agent Permissions and Check Its Security](slug:limit-ai-agent-permissions-and-check-security), provide follow-up reading on permissions and operation.
 
 ## 5. Plan your first 15 minutes {#s5}
 

@@ -8,7 +8,7 @@ ctaText: Lompat ke rencana 15 menit pertama.
 ctaBtn: Buka rencananya
 ctaHref: #s5
 nextKicker: // Berikutnya
-nextTitle: G2: Perbandingan 4 AI Agent Cloud 2026
+nextTitle: Perbandingan 5 AI Agent Cloud 2026
 nextText: Segera hadir. Sementara itu, baca panduan Serial A tentang membatasi wewenang agent.
 nextBtn: Lihat semua artikel
 nextHref: ../../
@@ -29,10 +29,10 @@ Kamu ingin AI membaca laporan, mencari informasi tambahan, lalu menyiapkan balas
 Agentic AI adalah pendekatan yang menghubungkan penalaran model dengan tindakan dan pemeriksaan hasil dalam loop. MCP mengatur koneksi aplikasi AI ke tool dan data. OWASP membantu mengenali risiko aplikasi agentic, sementara draf NIST memberi istilah untuk serangan dan pengelolaan risikonya.
 
 :::fold title="Bagian 1, Serial G: Agentic AI & Platform Bot 2026-2027"
-- G1: Peta Agentic AI 2026, artikel ini.
-- G2: Perbandingan 4 AI Agent Cloud 2026 (segera).
-- G3: Perbandingan 6 AI Agent Lokal & Self-Host 2026 (segera).
-- G6: Bangun Agent AI Pertama (segera).
+- Peta Agentic AI 2026 (artikel ini)
+- Perbandingan 5 AI Agent Cloud 2026 (segera)
+- Perbandingan 6 AI Agent Lokal & Self-Host 2026 (segera)
+- Bangun Agent AI Pertama (segera)
 :::
 
 ## 1. Dari chatbot ke loop kerja agent {#s1}
@@ -53,7 +53,7 @@ Tool memberi agent kemampuan seperti mencari dokumen atau memanggil API. Konteks
 
 Bedakan konteks antar-langkah dari memori lintas sesi. Tanyakan apa yang disimpan dan bagaimana kamu mengoreksi informasi yang keliru.
 
-Untuk alur tetap seperti memindahkan isian formulir ke spreadsheet, pertimbangkan otomatisasi biasa. Ikuti Serial F, Otomatisasi Tanpa Coding (segera), jika kamu tidak membutuhkan loop yang memilih langkah berikutnya.
+Untuk alur tetap seperti memindahkan isian formulir ke spreadsheet, pertimbangkan otomatisasi biasa. Ikuti panduan Otomatisasi Tanpa Coding di Serial C (segera tayang) jika kamu tidak membutuhkan loop yang memilih langkah berikutnya.
 
 ## 2. MCP menghubungkan aplikasi dengan tool {#s2}
 
@@ -163,9 +163,9 @@ Periksa juga istilah lisensi. OpenBot ditulis sebagai source-available (PolyForm
 
 ### 4.2 Artikel lanjutan sesuai pilihanmu
 
-Pilih G2, Perbandingan 4 AI Agent Cloud 2026 (segera), jika kamu ingin mulai tanpa mengurus server. Untuk platform lokal atau self-host, lanjutkan ke G3, Perbandingan 6 AI Agent Lokal & Self-Host 2026 (segera).
+Pilih Perbandingan 5 AI Agent Cloud 2026 (segera) jika kamu ingin mulai tanpa mengurus server. Untuk platform lokal atau self-host, lanjutkan ke Perbandingan 6 AI Agent Lokal & Self-Host 2026 (segera).
 
-Jika ingin membangun loop sendiri, ikuti G6, Bangun Agent AI Pertama (segera). Panduan VPS pada Serial A, khususnya [Jalankan Bot AI Pertamamu di VPS dengan Aman](slug:run-your-first-ai-bot-safely-on-vps) dan [Batasi Wewenang dan Periksa Keamanan Agent AI](slug:limit-ai-agent-permissions-and-check-security), menjadi rujukan lanjutan untuk pola izin dan pengoperasian.
+Jika ingin membangun loop sendiri, ikuti panduan Bangun Agent AI Pertama (segera). Panduan VPS pada Serial A, khususnya [Jalankan Bot AI Pertamamu di VPS dengan Aman](slug:run-your-first-ai-bot-safely-on-vps) dan [Batasi Wewenang dan Periksa Keamanan Agent AI](slug:limit-ai-agent-permissions-and-check-security), menjadi rujukan lanjutan untuk pola izin dan pengoperasian.
 
 ## 5. Rencanakan 15 menit pertama {#s5}
 
