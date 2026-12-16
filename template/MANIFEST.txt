@@ -24,8 +24,8 @@ f001edeb0d6d27fa9e8851b5408e0777  ./blog/docker-for-beginners-run-apps-on-vps/en
 bf742f3282921fd25a027037158ce558  ./blog/docker-for-beginners-run-apps-on-vps/index.html
 ee0cf0dbe3c6b96e7e73946a0addc81d  ./blog/en/index.html
 09f9147cf0d7273b26c6ca911e12b74d  ./blog/feed.xml
-124814ab9af99751cf727095aafa694c  ./blog/glosarium/en/index.html
-5970c2ce5c966692714fadff91ddc0d9  ./blog/glosarium/id/index.html
+abb6ae8c211a567a42eea7dbf22a5597  ./blog/glosarium/en/index.html
+f82a1bac54aef136358dfa13996e88bb  ./blog/glosarium/id/index.html
 7f8b4a24ef3125b4adbaecac07c6e88f  ./blog/id/index.html
 fff1b0801f320af61cee07e01604b34b  ./blog/index.html
 2c967c6d19744691aa12be81766f47e7  ./blog/limit-ai-agent-permissions-and-check-security/en/index.html

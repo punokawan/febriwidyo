@@ -17,9 +17,9 @@
     "Glosarium ",
     "bersama."
    ],
-   "sub": "Temukan arti istilah, lalu gunakan slug artikel untuk membaca penjelasan lanjut. Sebanyak 44 istilah dipakai lintas serial, 34 khusus Serial A, dan 40 khusus Serial B; setiap istilah muncul sekali dalam tiap bahasa.",
+   "sub": "Temukan arti istilah, lalu buka tiap entri untuk melihat artikel penjelas dan rujukannya. Daftar diurutkan dari A sampai Z, dan tag pada tiap istilah bisa dipakai sebagai filter; setiap istilah muncul sekali dalam tiap bahasa.",
    "notes": [
-    "Istilah diurutkan menurut nama dalam bahasa yang sedang dibaca, di dalam kelompok serialnya. Rujukan bertanggal 12 Desember 2026 mengikuti daftar sumber yang diperiksa pada tanggal tersebut; judul sumber resmi dipertahankan. Artikel Serial A berstatus terbit dan Serial B berstatus pratinjau pada tanggal itu.",
+    "Istilah diurutkan menurut nama dalam bahasa yang sedang dibaca. Rujukan bertanggal 12 Desember 2026 mengikuti daftar sumber yang diperiksa pada tanggal tersebut; judul sumber resmi dipertahankan. Artikel Serial A berstatus terbit dan Serial B berstatus pratinjau pada tanggal itu.",
     "Nama model, harga, dan kuota dapat cepat berubah; periksa dokumentasi penyedia sebelum memakainya untuk keputusan biaya atau konfigurasi."
    ],
    "coverAlt": "Buku glosarium hijau dan kaca pembesar dikelilingi ikon server, awan, dan gembok di atas panggung krem.",
@@ -29,21 +29,6 @@
     "ph": "Cari istilah, mis. firewall",
     "clear": "Hapus"
    },
-   "snavAria": "Lompat ke kelompok",
-   "snav": [
-    {
-     "k": "x",
-     "t": "Lintas serial"
-    },
-    {
-     "k": "a",
-     "t": "Serial A"
-    },
-    {
-     "k": "b",
-     "t": "Serial B"
-    }
-   ],
    "empty": "Tidak ada istilah yang cocok. Coba kata lain atau hapus pencarian.",
    "time": [
     "2026-12-12",
@@ -52,7 +37,17 @@
    "azAria": "Lompat ke huruf",
    "usedLabel": "Artikel penjelas:",
    "refLabel": "Rujukan:",
-   "refNote": "tinjauan 12 Desember 2026"
+   "refNote": "tinjauan 12 Desember 2026",
+   "seri": {
+    "a": "Serial A",
+    "b": "Serial B",
+    "x": "Lintas serial"
+   },
+   "all": "Semua",
+   "more": "Tampilkan lebih banyak",
+   "shown": "Ditampilkan {a} dari {b}",
+   "fl": "Filter serial",
+   "topLabel": "Kembali ke atas"
   },
   "en": {
    "title": "Shared Glossary: VPS, System Design, and AI Agent Terms | Febrianto Widyoutomo",
@@ -64,9 +59,9 @@
     "Shared ",
     "glossary."
    ],
-   "sub": "Find a term, then use its article slugs for further explanation. There are 44 terms shared across series, 34 specific to Series A, and 40 specific to Series B; each term appears once in each language.",
+   "sub": "Find a term, then open its entry to see the explaining articles and references. The list runs from A to Z, and the tag on each term works as a filter; each term appears once in each language.",
    "notes": [
-    "Terms are alphabetized by their name in the language being read, within each series group. References dated 12 December 2026 follow the source register checked on that date; official source titles are retained. Series A articles were published and Series B articles were previews on that date.",
+    "Terms are alphabetized by their name in the language being read. References dated 12 December 2026 follow the source register checked on that date; official source titles are retained. Series A articles were published and Series B articles were previews on that date.",
     "Model names, prices, and quotas can change quickly; check provider documentation before making cost or configuration decisions."
    ],
    "coverAlt": "A green glossary book and magnifying glass sit on a cream pedestal with server, cloud, and padlock icons.",
@@ -76,21 +71,6 @@
     "ph": "Search terms, e.g. firewall",
     "clear": "Clear"
    },
-   "snavAria": "Jump to group",
-   "snav": [
-    {
-     "k": "x",
-     "t": "Across series"
-    },
-    {
-     "k": "a",
-     "t": "Series A"
-    },
-    {
-     "k": "b",
-     "t": "Series B"
-    }
-   ],
    "empty": "No matching terms. Try another word or clear the search.",
    "time": [
     "2026-12-12",
@@ -99,7 +79,17 @@
    "azAria": "Jump to letter",
    "usedLabel": "Explainer articles:",
    "refLabel": "References:",
-   "refNote": "review date 12 December 2026"
+   "refNote": "review date 12 December 2026",
+   "seri": {
+    "a": "Series A",
+    "b": "Series B",
+    "x": "Across series"
+   },
+   "all": "All",
+   "more": "Show more",
+   "shown": "Showing {a} of {b}",
+   "fl": "Filter by series",
+   "topLabel": "Back to top"
   }
  },
  "refs": {
@@ -725,41 +715,6 @@
    }
   ]
  },
- "sections": [
-  {
-   "k": "x",
-   "h": {
-    "id": "Lintas serial: VPS dan system design",
-    "en": "Across series: VPS and system design"
-   },
-   "unit": {
-    "id": "istilah",
-    "en": "terms"
-   }
-  },
-  {
-   "k": "a",
-   "h": {
-    "id": "Serial A: VPS Aman, dari Aplikasi ke Agent AI",
-    "en": "Series A: Secure VPS, from Apps to AI Agents"
-   },
-   "unit": {
-    "id": "istilah",
-    "en": "terms"
-   }
-  },
-  {
-   "k": "b",
-   "h": {
-    "id": "Serial B: System Design untuk AI Builder",
-    "en": "Series B: System Design for AI Builders"
-   },
-   "unit": {
-    "id": "istilah",
-    "en": "terms"
-   }
-  }
- ],
  "terms": {
   "id": [
    {
@@ -978,6 +933,10 @@
     "ref": [
      40,
      34
+    ],
+    "seri": [
+     "a",
+     "b"
     ]
    },
    {
@@ -1076,6 +1035,10 @@
     ],
     "ref": [
      52
+    ],
+    "seri": [
+     "a",
+     "b"
     ]
    },
    {
@@ -1151,6 +1114,10 @@
     "ref": [
      10,
      49
+    ],
+    "seri": [
+     "a",
+     "b"
     ]
    },
    {
@@ -1179,6 +1146,10 @@
      "deploy-app-on-vps-with-systemd",
      "backup-vps-app-and-test-restore",
      "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ],
+    "seri": [
+     "a",
+     "b"
     ]
    },
    {
@@ -1206,6 +1177,10 @@
      54,
      28,
      6
+    ],
+    "seri": [
+     "a",
+     "b"
     ]
    },
    {
@@ -1239,6 +1214,10 @@
     "ref": [
      43,
      51
+    ],
+    "seri": [
+     "a",
+     "b"
     ]
    },
    {
@@ -1254,6 +1233,10 @@
     "ref": [
      10,
      11
+    ],
+    "seri": [
+     "a",
+     "b"
     ]
    },
    {
@@ -1322,6 +1305,10 @@
     "ref": [
      12,
      49
+    ],
+    "seri": [
+     "a",
+     "b"
     ]
    },
    {
@@ -1336,6 +1323,10 @@
     "ref": [
      18,
      13
+    ],
+    "seri": [
+     "a",
+     "b"
     ]
    },
    {
@@ -2557,6 +2548,10 @@
     "ref": [
      40,
      34
+    ],
+    "seri": [
+     "a",
+     "b"
     ]
    },
    {
@@ -2655,6 +2650,10 @@
     ],
     "ref": [
      52
+    ],
+    "seri": [
+     "a",
+     "b"
     ]
    },
    {
@@ -2730,6 +2729,10 @@
     "ref": [
      10,
      49
+    ],
+    "seri": [
+     "a",
+     "b"
     ]
    },
    {
@@ -2758,6 +2761,10 @@
      "deploy-app-on-vps-with-systemd",
      "backup-vps-app-and-test-restore",
      "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ],
+    "seri": [
+     "a",
+     "b"
     ]
    },
    {
@@ -2785,6 +2792,10 @@
      54,
      28,
      6
+    ],
+    "seri": [
+     "a",
+     "b"
     ]
    },
    {
@@ -2818,6 +2829,10 @@
     "ref": [
      43,
      51
+    ],
+    "seri": [
+     "a",
+     "b"
     ]
    },
    {
@@ -2833,6 +2848,10 @@
     "ref": [
      10,
      11
+    ],
+    "seri": [
+     "a",
+     "b"
     ]
    },
    {
@@ -2913,6 +2932,10 @@
     "ref": [
      12,
      49
+    ],
+    "seri": [
+     "a",
+     "b"
     ]
    },
    {
@@ -2927,6 +2950,10 @@
     "ref": [
      18,
      13
+    ],
+    "seri": [
+     "a",
+     "b"
     ]
    },
    {

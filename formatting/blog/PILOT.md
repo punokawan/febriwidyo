@@ -327,3 +327,15 @@ Jadi selisih 787 px = font (755 px, teks lebih rapat dengan font cadangan) + pit
 
 - Kartu samping "Lihat semua artikel" (`components/aside.js`) dan kartu glosarium serial (`components/card.js`: gambar A-Z, judul, "Open the glossary") sekarang memakai `ctx.blogHome`. Dengan `--preview` menuju indeks dan glosarium pratinjau, tanpa `--preview` tetap ke live.
 - Tautan ke artikel terbit (tabel review-konten, "Baca artikel") tetap ke live, sama seperti pratinjau lama. Canonical, hreflang, og, dan JSON-LD tetap ke live.
+
+## Fase 2e: glosarium terbaru (acuan: preview/blog/glosarium lama)
+
+- Glosarium lama pratinjau (c043292, 9b0cb36, c6f89c0) adalah versi terbaru: daftar datar A sampai Z, tag seri per istilah (filter), pencarian, bilah lengket, muat bertahap 30 istilah, tombol ke atas. Sekarang dibangun dari data, bukan HTML tangan, untuk build live dan `--preview`.
+- Data `data/glosarium.json`: teks `sub` dan catatan pertama mengikuti versi baru; ditambah `seri` (label tag per bahasa, urutan a, b, x), `all`, `more`, `shown`, `fl`, `topLabel`; `sections` dan `snav` dihapus (tidak dipakai lagi). Tag istilah = `sec`, kecuali 9 istilah yang punya `seri: ["a","b"]` (ditulis di data per bahasa).
+- Komponen: `layouts/glossary.js` (daftar datar, urutan `localeCompare` per bahasa, tag disaring ke seri yang dibangun), `scripts/glossary.js` (skrip lama dipindah utuh), `styles/site.css` (aturan `.gl-*` baru; `--green` menjadi `--accent`). Tautan "Artikel penjelas" hanya ke artikel yang dibangun (live: hanya terbit).
+- Hasil perbandingan dengan `preview/blog/glosarium/{id,en}`: teks id 3374 kata SAMA, teks en 3677 kata SAMA, urutan heading dan gambar SAMA, rujukan 782 SAMA. 118 istilah per bahasa: id, tag, `data-q`, dan teks tautan artikel identik per istilah; huruf lompat sama; atribut `data-*` sama (hanya tanda kutip JSON di `data-seri-labels` ditulis `&quot;`, artinya sama).
+- Selisih disengaja: (1) canonical, hreflang, og, JSON-LD ke blog live (aturan fase 2); (2) tautan "Artikel penjelas" memakai halaman artikel di keluaran yang sama (lama: A ke live, B ke pratinjau; kini semua artikel sudah terbit); (3) sampul webp, bukan png.
+- Perlu diketahui penulis konten: catatan pertama masih menulis "Serial B berstatus pratinjau pada tanggal itu" (12 Des), padahal Serial B kini terbit. Teks dipertahankan persis dari pratinjau lama.
+- Tag seri: live dan pratinjau sama, yaitu Lintas serial (x), Serial A (a), Serial B (b). Hitungan: x 35, a 34, b 40, a dan b 9. Seri C sampai L tidak punya istilah.
+- Berkas build live yang berubah dibanding md5 gabungan 26c0d7bb: `glosarium/id/index.html`, `glosarium/en/index.html`, `assets/site.css`, `assets/site.js` (sisanya 277 berkas byte sama).
+- Catatan: keluaran formatting/blog semua halaman memuat `noindex` (berlaku sejak fase 1, tempat uji); patch live terpisah dibuat dari `template/` dan tidak memuat noindex.
