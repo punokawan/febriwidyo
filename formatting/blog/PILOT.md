@@ -91,12 +91,20 @@ Diuji: salinan data dengan satu folder artikel baru dan satu slug di `articles` 
 
 ## Cara terbit
 
-Status ada di `meta.json` artikel dan disaring di satu tempat (`load()` di tools/build.js). Terbit = ubah `"status": "draft"` jadi `"published"`; tidak ada salinan data.
+Tiga langkah, dari `formatting/blog`:
+
+1. **Ubah status** di `data/contents/<slug>/meta.json`: `"status": "draft"` jadi `"published"`. Artikel terbit wajib punya `"glosarium": [...]` (atau `false` bila sengaja). Seri tampil di live otomatis bila ada minimal 1 artikel terbit.
+2. **`node tools/release.js`**: mengisi `date` dan `seo.dateModified` dengan tanggal hari ini WIB bila masih kosong atau masih perkiraan (`dateLabel`; tanggal yang sudah final tidak diubah), membangun live dan pratinjau dua kali (md5 harus sama), menjalankan `check.js`, lalu menimpa `blog/` dan `preview/blog/` di akar repo dan menulis `release-report.txt` (BARU, UBAH, HAPUS per berkas) serta ringkasan (artikel terbit per seri, jumlah istilah). Opsi `--out <akar>` mengganti tujuan, `--report <berkas>` mengganti nama laporan, `--check` menjalankan semuanya tanpa menulis apa pun.
+3. **Unggah, lalu `node tools/check-hosts.js`**: untuk setiap berkas di `release-report.txt`, cek 200 dan md5 sama di github.io dan pages.dev, ditambah tiga tempat checklist deploy (review-konten, tab Posts, tab Serial). Bila jaringan memakai proxy, jalankan dengan `NODE_USE_ENV_PROXY=1`.
+
+Yang otomatis dari status: halaman dan gambar, kartu dan hitungan di Posts dan Serial, kode bagian (SD1, A6, ...), pager, rute, JSON-LD seri, urutan Posts (artikel terbit baru masuk menurut tanggal, terbaru di atas), kartu Posts (diturunkan dari `sc` bila belum ada `idx`), tabel A ke C di review-konten (judul tabel dihitung), glosarium, dan teks seri dengan penanda: `{N}` (jumlah bagian sebagai kata, mis. Delapan atau Eight) dan `{code:<slug>}` (kode artikel itu, mis. SD3) di `series.json` (`sub`, `start`, `route`, `hint`). Seri A dan B sudah memakainya.
+
+Detail status:
 
 - `draft`: artikel tidak dibangun (halaman dan gambarnya tidak ada) dan hilang dari kartu seri, peta urutan baca, slider, pager, "bagian x dari y", Keep reading, "Baca juga", JSON-LD seri, dan jumlah di deskripsi seri. Kode (SD1, SD2, ...) mengikuti artikel yang terbit.
 - `node tools/build.js --preview`: draft ikut dibangun dengan baris "Draf" di atas judul dan lencana Draf di kartu, rute, dan slider; hitungan terbit di kicker seri hanya menghitung yang terbit. Semua halaman pilot sudah noindex.
 - Disengaja: tautan langsung `slug:` di isi artikel ke artikel draft menghentikan build (hindari tautan mati). Daftar rekomendasi (related, alsoRead) cukup melewati draft.
-- Batas: teks bersama di series.json (sub, intro dan note "Mulai dari mana?", tag jalur seperti "setelah SD6", "Delapan bagian") dan kalimat di isi artikel yang menyebut kode (mis. "lanjut ke SD5") ditulis tangan, jadi perlu disesuaikan bila draft menggeser nomor.
+- Batas (belum otomatis): kalimat di isi artikel yang menyebut kode (mis. "lanjut ke SD5", 473 sebutan A/SD di id.md dan en.md), `coverBadge` ("9 bagian") dan `warn` seri A, serta teks seri lain (C sampai M) yang menyebut kode atau angka bagian. Perlu disesuaikan bila status menggeser nomor.
 
 Bukti (salinan data, SD5 `task-queues-async-workers-ai-agent-workflows` jadi draft): 16 berkas berubah (7 artikel Serial B x 2 bahasa, dan 2 halaman seri B) dan folder SD5 hilang (192 dari 202 berkas). Serial A tidak berubah. Seri B: "7 bagian, 7 terbit", SD1 sampai SD7, "Part 6 of 7" dan "Part 7 of 7", 7 kartu, 7 simpul rute (2 jalur lanjutan tetap ada), 7 BlogPosting di JSON-LD, tidak ada tautan ke SD5. check.js lolos (36 halaman), build dua kali md5 sama.
 

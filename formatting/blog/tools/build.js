@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const md = require('../main/lib/md.js');
-const { webpSize } = require('../main/lib/util.js');
+const { webpSize, numWord } = require('../main/lib/util.js');
 const faqEntities = require('../main/components/faq.js').faqEntities;
 const blogContent = require('../main/layouts/blog-content.js');
 const seriesContent = require('../main/layouts/series-content.js');
@@ -83,6 +83,15 @@ function load() {
   const keep = series.filter((s) => s.articles.length);
   series.length = 0;
   keep.forEach((s) => series.push(s));
+  // penanda di teks seri yang ikut status: {N} = jumlah bagian sebagai kata (Delapan, Eight), {code:<slug>} = kode artikel itu (SD3, A6)
+  const codeOf = (slug) => {
+    const s = series.find((x) => x.articles.includes(slug));
+    if (!s) throw new Error('{code:' + slug + '}: artikel tidak terbit atau tidak ada di seri');
+    return articles[slug].meta.code || s.codePrefix + (s.articles.indexOf(slug) + 1);
+  };
+  const mark = (v, ser, l) => (typeof v === 'string' ? v.replace(/\{N\}/g, () => numWord(ser.total || ser.articles.length, l)).replace(/\{code:([\w-]+)\}/g, (m, slug) => codeOf(slug))
+    : Array.isArray(v) ? v.map((x) => mark(x, ser, l)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, mark(x, ser, l)])) : v);
+  for (const ser of series) for (const l of LANGS) ser.text[l] = mark(ser.text[l], ser, l);
   const index = readJson(path.join(DATA, 'index.json'));
   // pratinjau: indeks memuat juga draft dan usulan (urutan, seri, kategori, dan teks tambahan di index.pv)
   const pv = index.pv; delete index.pv;
@@ -91,6 +100,26 @@ function load() {
     for (const l of LANGS) index.text[l] = Object.assign({}, index.text[l], pv.text[l]);
   }
   index.order = index.order.filter((s) => articles[s]);
+  // artikel yang baru terbit tanpa baris idx: kartu Posts diturunkan dari sc (sama dengan kartu draf), tanpa tag pencarian
+  for (const a of Object.values(articles)) {
+    const m = a.meta;
+    if (m.status !== 'published' || m.idx || !m.sc) continue;
+    const cat = index.cats.find((c) => c.id === m.sc.cat.id);
+    if (!cat) throw new Error(a.slug + ': kategori "' + m.sc.cat.id + '" tidak ada di data/index.json (cats)');
+    m.idx = { cat: cat.key, level: typeof m.sc.lvl === 'string' ? m.sc.lvl : index.levels[m.sc.lvl.n - 1].key, tags: '', out: m.sc.out };
+  }
+  // seri yang baru punya artikel terbit: masuk ke tab Serial menurut urutan huruf, seri yang sudah terdaftar tidak berubah
+  for (const ser of series) {
+    if (index.seriesOrder.includes(ser.letter)) continue;
+    const at = index.seriesOrder.findIndex((l) => l > ser.letter);
+    index.seriesOrder.splice(at < 0 ? index.seriesOrder.length : at, 0, ser.letter);
+  }
+  // artikel terbit yang belum ada di urutan Posts: masuk menurut tanggal (terbaru di atas), daftar yang sudah ada tidak berubah
+  for (const slug of Object.keys(articles)) {
+    if (articles[slug].meta.status !== 'published' || index.order.includes(slug)) continue;
+    const at = index.order.findIndex((o) => articles[o].meta.date <= articles[slug].meta.date);
+    index.order.splice(at < 0 ? index.order.length : at, 0, slug);
+  }
   return { site, series, articles, drafts, index, glossary: readJson(path.join(DATA, 'glosarium.json')), start: readJson(path.join(DATA, 'start-here.json')) };
 }
 function findFaq(blocks) {

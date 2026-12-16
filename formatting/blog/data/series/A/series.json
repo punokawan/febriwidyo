@@ -58,13 +58,13 @@
         "dot": "Ke lembar",
         "prev": "Lembar sebelumnya",
         "next": "Lembar berikutnya",
-        "hint": "Geser atau pakai panah untuk melihat A1-A9.",
+        "hint": "Geser atau pakai panah untuk melihat {code:secure-your-first-vps}-{code:limit-ai-agent-permissions-and-check-security}.",
         "coverTitle": "VPS Aman, dari Aplikasi ke Agent AI"
       },
       "start": {
         "title": "Mulai dari mana?",
-        "intro": "Tidak harus mulai dari A1. Pilih titik mulai sesuai yang sudah kamu punya.",
-        "note": "A3, A5, dan A6 memakai hasil artikel sebelumnya, jadi baca berurutan."
+        "intro": "Tidak harus mulai dari {code:secure-your-first-vps}. Pilih titik mulai sesuai yang sudah kamu punya.",
+        "note": "{code:store-secrets-and-api-keys-safely-vps}, {code:backup-vps-app-and-test-restore}, dan {code:monitor-vps-apps-and-security-updates} memakai hasil artikel sebelumnya, jadi baca berurutan."
       },
       "orderTitle": "Urutan baca",
       "route": {
@@ -72,23 +72,23 @@
           "cls": "rm-main",
           "tag": "Jalur utama",
           "title": "Jalur aplikasi umum",
-          "text": "Cukup sampai A6 bila VPS-mu hanya untuk web atau aplikasi biasa.",
+          "text": "Cukup sampai {code:monitor-vps-apps-and-security-updates} bila VPS-mu hanya untuk web atau aplikasi biasa.",
           "key": "main"
         },
-        "fork": "Setelah A6, pilih sesuai kebutuhan",
+        "fork": "Setelah {code:monitor-vps-apps-and-security-updates}, pilih sesuai kebutuhan",
         "next": [
           {
             "cls": "rm-opt",
-            "tag": "Opsional · setelah A6",
+            "tag": "Opsional · setelah {code:monitor-vps-apps-and-security-updates}",
             "title": "Opsional: container",
-            "text": "A8 setelah A6, bila ingin memakai Docker. Bukan syarat untuk A7.",
+            "text": "{code:docker-for-beginners-run-apps-on-vps} setelah {code:monitor-vps-apps-and-security-updates}, bila ingin memakai Docker. Bukan syarat untuk {code:run-your-first-ai-bot-safely-on-vps}.",
             "key": "opt"
           },
           {
             "cls": "rm-ai",
-            "tag": "Lanjutan · setelah A1-A6",
+            "tag": "Lanjutan · setelah {code:secure-your-first-vps}-{code:monitor-vps-apps-and-security-updates}",
             "title": "Jalur agent AI",
-            "text": "A7 → A9, setelah A1-A6. A7 memakai ulang layanan, secret, backup, dan pemantauan dari A2-A6.",
+            "text": "{code:run-your-first-ai-bot-safely-on-vps} → {code:limit-ai-agent-permissions-and-check-security}, setelah {code:secure-your-first-vps}-{code:monitor-vps-apps-and-security-updates}. {code:run-your-first-ai-bot-safely-on-vps} memakai ulang layanan, secret, backup, dan pemantauan dari {code:deploy-app-on-vps-with-systemd}-{code:monitor-vps-apps-and-security-updates}.",
             "key": "ai"
           }
         ]
@@ -109,13 +109,13 @@
         "dot": "Go to slide",
         "prev": "Previous slide",
         "next": "Next slide",
-        "hint": "Swipe or use the arrows to browse A1-A9.",
+        "hint": "Swipe or use the arrows to browse {code:secure-your-first-vps}-{code:limit-ai-agent-permissions-and-check-security}.",
         "coverTitle": "A Secure VPS, from Apps to AI Agents"
       },
       "start": {
         "title": "Where should I start?",
-        "intro": "You do not have to start at A1. Pick the entry point that matches what you already have.",
-        "note": "A3, A5, and A6 reuse the previous articles, so read them in order."
+        "intro": "You do not have to start at {code:secure-your-first-vps}. Pick the entry point that matches what you already have.",
+        "note": "{code:store-secrets-and-api-keys-safely-vps}, {code:backup-vps-app-and-test-restore}, and {code:monitor-vps-apps-and-security-updates} reuse the previous articles, so read them in order."
       },
       "orderTitle": "Reading order",
       "route": {
@@ -123,23 +123,23 @@
           "cls": "rm-main",
           "tag": "Main track",
           "title": "General app track",
-          "text": "Stopping at A6 is fine if your VPS only runs a website or regular app.",
+          "text": "Stopping at {code:monitor-vps-apps-and-security-updates} is fine if your VPS only runs a website or regular app.",
           "key": "main"
         },
-        "fork": "After A6, pick what you need",
+        "fork": "After {code:monitor-vps-apps-and-security-updates}, pick what you need",
         "next": [
           {
             "cls": "rm-opt",
-            "tag": "Optional · after A6",
+            "tag": "Optional · after {code:monitor-vps-apps-and-security-updates}",
             "title": "Optional: containers",
-            "text": "A8 after A6 if you want Docker. It is not required for A7.",
+            "text": "{code:docker-for-beginners-run-apps-on-vps} after {code:monitor-vps-apps-and-security-updates} if you want Docker. It is not required for {code:run-your-first-ai-bot-safely-on-vps}.",
             "key": "opt"
           },
           {
             "cls": "rm-ai",
-            "tag": "Next · after A1-A6",
+            "tag": "Next · after {code:secure-your-first-vps}-{code:monitor-vps-apps-and-security-updates}",
             "title": "AI agent track",
-            "text": "A7 → A9, after A1-A6. A7 reuses the services, secrets, backups, and monitoring from A2-A6.",
+            "text": "{code:run-your-first-ai-bot-safely-on-vps} → {code:limit-ai-agent-permissions-and-check-security}, after {code:secure-your-first-vps}-{code:monitor-vps-apps-and-security-updates}. {code:run-your-first-ai-bot-safely-on-vps} reuses the services, secrets, backups, and monitoring from {code:deploy-app-on-vps-with-systemd}-{code:monitor-vps-apps-and-security-updates}.",
             "key": "ai"
           }
         ]

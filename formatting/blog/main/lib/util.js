@@ -4,6 +4,13 @@ const { esc, escAttr } = require('./md.js');
 
 const fill = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => (v[k] === undefined ? m : v[k]));
 
+// angka 1 sampai 12 sebagai kata berhuruf awal besar (untuk penanda {N} di teks seri); di atas itu angka biasa
+const NUM_WORDS = {
+  id: ['Satu', 'Dua', 'Tiga', 'Empat', 'Lima', 'Enam', 'Tujuh', 'Delapan', 'Sembilan', 'Sepuluh', 'Sebelas', 'Dua belas'],
+  en: ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'],
+};
+const numWord = (n, lang) => NUM_WORDS[lang][n - 1] || String(n);
+
 function fmtDate(iso, lang, site) {
   const [y, m, d] = iso.split('-').map(Number);
   const mon = site.months[lang][m - 1];
@@ -28,4 +35,4 @@ function themeCss(...themes) {
   return rows.length ? ':root{' + rows.join('') + '}' : '';
 }
 
-module.exports = { esc, escAttr, fill, fmtDate, webpSize, themeCss };
+module.exports = { esc, escAttr, fill, numWord, fmtDate, webpSize, themeCss };

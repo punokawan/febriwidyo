@@ -32,6 +32,10 @@ function derive(tk, row, ctx) {
 
 module.exports = function review(ctx, p) {
   const T = p.tables;
+  // draf yang sudah terbit pindah dari tabel A ke C (baris C diturunkan dari data artikel); jumlah di judul tabel dihitung
+  const pub = (r) => r.slug && ctx.articles[r.slug] && ctx.articles[r.slug].meta.status === 'published';
+  const moved = T.A.rows.filter(pub).map((r) => ({ slug: r.slug, ser: r.ser, lvl: r.lvl }));
+  const R = { A: T.A.rows.filter((r) => !pub(r)), B: T.B.rows, C: T.C.rows.concat(moved) };
   const cell = (tk, r) => { const d = derive(tk, r, ctx); return (f) => (r[f] !== undefined ? r[f] : d[f]); };
   const link = (u) => '<a href="' + u[0] + '">ID</a> · <a href="' + u[1] + '">EN</a>';
   const th = (cols) => '<tr>' + cols.map((c) => '<th>' + c + '</th>').join('') + '</tr>';
@@ -42,8 +46,8 @@ module.exports = function review(ctx, p) {
   const rowB = (r) => { const v = cell('B', r); return '<tr data-key="B:' + r.key + '">' + common(v) + '<td data-l="Ringkasan">' + v('sum') + '</td><td data-l="Skor">' + v('score') + '</td>' + tail('Approve dibuat', v); };
   const rowC = (r) => { const v = cell('C', r); return '<tr>' + common(v) + '<td data-l="Tanggal terbit">' + v('date') + '</td><td data-l="Pratinjau">' + link(v('prev')) + '</td><td data-l="Live">' + link(v('live')) + '</td></tr>'; };
   const flt = (id) => '<div class="flt" data-for="' + id + '"><label>Serial <select class="fs" aria-label="Filter serial"><option value="">Semua serial</option></select></label><label>Cari <input class="fq" type="search" placeholder="Judul, ringkasan, serial, catatan" aria-label="Cari di tabel"></label><label class="fo">Urut <select class="fsort" aria-label="Urutkan tabel"></select></label><span class="cnt fc" aria-live="polite"></span></div>\n';
-  const table = (k, id, row, filter) => '<h2 id="' + k.toLowerCase() + '">' + T[k].h2 + '</h2>\n<p class="lead">' + T[k].lead + '</p>\n' + (filter ? flt(id) : '') +
-    '<div class="tw"><table class="rt" id="' + id + '"><thead>' + th(T[k].cols) + '</thead><tbody>' + T[k].rows.map(row).join('') + '</tbody></table></div>\n';
+  const table = (k, id, row, filter) => '<h2 id="' + k.toLowerCase() + '">' + T[k].h2.replace(/\(\d+\)$/, '(' + R[k].length + ')') + '</h2>\n<p class="lead">' + T[k].lead + '</p>\n' + (filter ? flt(id) : '') +
+    '<div class="tw"><table class="rt" id="' + id + '"><thead>' + th(T[k].cols) + '</thead><tbody>' + R[k].map(row).join('') + '</tbody></table></div>\n';
   return '<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + p.title + '</title><meta name="robots" content="noindex,nofollow" /><link rel="icon" href="../assets/favicon-green.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css">\n<style>\n' + part('review.css') + '</style></head><body><main class="shell rv">\n' +
     '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="' + SITE + '">Beranda</a><span aria-hidden="true">/</span><a href="../">Blog</a><span aria-hidden="true">/</span><span>Review konten</span></nav>\n' +
     '<p class="kicker">' + p.kicker + '</p>\n<h1>' + p.h1 + '</h1>\n<p class="lead">' + p.lead + '</p>\n<div class="warn">' + p.warn + '</div>\n<p class="cnt" id="cpnote">' + p.cpnote + '</p>\n' +
