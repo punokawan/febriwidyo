@@ -214,12 +214,12 @@ sudo ufw allow 22/tcp
 sudo ufw enable
 sudo ufw status verbose</code></pre>
 <p>These rules target a new server without public applications. Open application ports deliberately when needed. The provider's own firewall must also allow SSH.</p>
+<figure class="inline-fig"><img src="../t12-3.webp" width="1664" height="936" loading="lazy" decoding="async" alt="UFW firewall diagram blocking unknown incoming ports while allowing only TCP port 22 for SSH." /></figure>
 <h3>5. Update packages and check automatic updates</h3>
 <p><strong>Location and account: Ubuntu 24.04 VPS, deploy with sudo.</strong> Updating installs current packages; reading the configuration checks whether automatic updates are configured.</p>
 <pre><code>sudo apt update &amp;&amp; sudo apt upgrade -y
 cat /etc/apt/apt.conf.d/20auto-upgrades</code></pre>
 <p>According to <a href="https://ubuntu.com/server/docs/how-to/software/automatic-updates" rel="noopener">Ubuntu Automatic updates</a> (checked Dec 10, 2026), Update-Package-Lists and Unattended-Upgrade should both be "1". If the file is missing or values differ, finish configuring unattended-upgrades before marking this step complete. Logs live in /var/log/unattended-upgrades.</p>
-<figure class="inline-fig"><img src="../t12-3.webp" width="1664" height="936" loading="lazy" decoding="async" alt="UFW firewall diagram blocking unknown incoming ports while allowing only TCP port 22 for SSH." /></figure>
 <h2 id="en-s3">How to verify your setup</h2>
 <p><strong>Location and account: local laptop, a second terminal under your personal account.</strong> Test fresh connections so an existing session cannot hide a configuration failure.</p>
 <pre><code>ssh -t -o PreferredAuthentications=publickey -o PasswordAuthentication=no deploy@VPS_IP "sudo whoami"
@@ -311,12 +311,12 @@ sudo ufw allow 22/tcp
 sudo ufw enable
 sudo ufw status verbose</code></pre>
 <p>Aturan ini untuk server baru yang belum melayani aplikasi publik. Buka port aplikasi secara sengaja ketika dibutuhkan. Firewall panel penyedia juga harus mengizinkan port SSH.</p>
+<figure class="inline-fig"><img src="../t12-3.webp" width="1664" height="936" loading="lazy" decoding="async" alt="Diagram firewall UFW yang memblokir port masuk tak dikenal dan hanya mengizinkan port 22 TCP untuk SSH." /></figure>
 <h3>5. Perbarui paket dan periksa pembaruan otomatis</h3>
 <p><strong>Tempat dan akun: VPS Ubuntu 24.04, sesi deploy dengan sudo.</strong> Pembaruan memasang paket terbaru, sedangkan pembacaan konfigurasi memastikan jadwal otomatis tersedia.</p>
 <pre><code>sudo apt update &amp;&amp; sudo apt upgrade -y
 cat /etc/apt/apt.conf.d/20auto-upgrades</code></pre>
 <p>Menurut <a href="https://ubuntu.com/server/docs/how-to/software/automatic-updates" rel="noopener">Ubuntu Automatic updates</a> (dicek 10 Des 2026), Update-Package-Lists dan Unattended-Upgrade seharusnya bernilai "1". Jika berkas hilang atau nilainya berbeda, selesaikan pengaturan unattended-upgrades sebelum menyatakan langkah ini selesai. Log berada di /var/log/unattended-upgrades.</p>
-<figure class="inline-fig"><img src="../t12-3.webp" width="1664" height="936" loading="lazy" decoding="async" alt="Diagram firewall UFW yang memblokir port masuk tak dikenal dan hanya mengizinkan port 22 TCP untuk SSH." /></figure>
 <h2 id="id-s3">Cara memeriksa hasil akhir</h2>
 <p><strong>Tempat dan akun: laptop lokal, terminal kedua dengan akun pribadimu.</strong> Uji koneksi baru agar sesi lama tidak menyamarkan kegagalan konfigurasi.</p>
 <pre><code>ssh -t -o PreferredAuthentications=publickey -o PasswordAuthentication=no deploy@VPS_IP "sudo whoami"

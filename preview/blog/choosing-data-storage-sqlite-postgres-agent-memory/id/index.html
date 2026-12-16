@@ -311,7 +311,6 @@ CREATE TABLE IF NOT EXISTS uploaded_objects (
 -- bucket_name: 'example-bucket'
 -- object_key:  'uploads/2026/12/doc-0001.pdf'</code></pre>
 <p><strong>Success check:</strong> SQL stores object keys and metadata while the file is held privately in object storage.</p>
-<figure class="inline-fig"><img src="../2026-12-09-sd3-isi-3-snapshot-konsisten-vs-salinan-mentah-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Comparison of two database backup methods: the amber path on the left shows an incomplete raw copy taken during active writes, while the green path on the right shows a sealed consistent snapshot entering the backup vault." /></figure>
 <h2 id="en-s5">4. Connect consistent snapshots to A5</h2>
 <h3>4.1 Create a snapshot before Restic runs</h3>
 <p>Reference: <a href="https://www.postgresql.org/docs/current/app-pgdump.html" rel="noopener">PostgreSQL pg_dump</a>, checked 9 December 2026.</p>
@@ -328,6 +327,7 @@ pg_dump -Fc -f /var/backups/app-pg-snapshot.dump app_db
 # Ensure /var/backups is included in A5 Restic backup paths (/etc/backup/paths.txt)
 # and test restore periodically as covered in A5.</code></pre>
 <p><strong>Success check:</strong> A fresh snapshot is included in A5 backup paths and a restore can be checked independently.</p>
+<figure class="inline-fig"><img src="../2026-12-09-sd3-isi-3-snapshot-konsisten-vs-salinan-mentah-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Comparison of two database backup methods: the amber path on the left shows an incomplete raw copy taken during active writes, while the green path on the right shows a sealed consistent snapshot entering the backup vault." /></figure>
 <h2 id="en-s6">Final checklist</h2>
 <table data-fw-checklist="choosing-data-storage-sqlite-postgres-agent-memory">
 <thead><tr><th>Step</th><th>Done?</th></tr></thead>
@@ -640,7 +640,6 @@ CREATE TABLE IF NOT EXISTS uploaded_objects (
 -- bucket_name: 'example-bucket'
 -- object_key:  'uploads/2026/12/doc-0001.pdf'</code></pre>
 <p><strong>Tanda berhasil:</strong> SQL menyimpan kunci objek dan metadata, sedangkan berkas disimpan secara privat di object storage.</p>
-<figure class="inline-fig"><img src="../2026-12-09-sd3-isi-3-snapshot-konsisten-vs-salinan-mentah-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Perbandingan dua cara backup database: jalur amber di kiri menunjukkan salinan mentah yang terpotong saat database aktif, sedangkan jalur hijau di kanan menunjukkan snapshot utuh tersegel masuk ke brankas backup." /></figure>
 <h2 id="id-s5">4. Sambungkan ke strategi backup A5 dengan snapshot konsisten</h2>
 <h3>4.1 Buat dump konsisten sebelum Restic (A5) menyalin ke luar server</h3>
 <p>Rujukan: <a href="https://www.postgresql.org/docs/current/app-pgdump.html" rel="noopener">PostgreSQL pg_dump</a>, dicek 9 Desember 2026.</p>
@@ -657,6 +656,7 @@ pg_dump -Fc -f /var/backups/app-pg-snapshot.dump app_db
 # Ensure /var/backups is included in A5 Restic backup paths (/etc/backup/paths.txt)
 # and test restore periodically as covered in A5.</code></pre>
 <p><strong>Tanda berhasil:</strong> Snapshot baru masuk daftar backup A5 dan restore dapat diperiksa secara terpisah.</p>
+<figure class="inline-fig"><img src="../2026-12-09-sd3-isi-3-snapshot-konsisten-vs-salinan-mentah-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Perbandingan dua cara backup database: jalur amber di kiri menunjukkan salinan mentah yang terpotong saat database aktif, sedangkan jalur hijau di kanan menunjukkan snapshot utuh tersegel masuk ke brankas backup." /></figure>
 <h2 id="id-s6">Checklist akhir</h2>
 <table data-fw-checklist="choosing-data-storage-sqlite-postgres-agent-memory">
 <thead><tr><th>Langkah</th><th>Sudah?</th></tr></thead>

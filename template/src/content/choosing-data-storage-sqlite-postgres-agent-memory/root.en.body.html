@@ -132,7 +132,6 @@ CREATE TABLE IF NOT EXISTS uploaded_objects (
 -- bucket_name: 'example-bucket'
 -- object_key:  'uploads/2026/12/doc-0001.pdf'</code></pre>
 <p><strong>Success check:</strong> SQL stores object keys and metadata while the file is held privately in object storage.</p>
-<figure class="inline-fig"><picture><source type="image/webp" srcset="./2026-12-09-sd3-isi-3-snapshot-konsisten-vs-salinan-mentah-v2-800.webp 800w, ./2026-12-09-sd3-isi-3-snapshot-konsisten-vs-salinan-mentah-v2-1600.webp 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 40px), (max-width: 1100px) calc(100vw - 284px), (max-width: 1239px) calc(100vw - 628px), 612px" /><img src="./2026-12-09-sd3-isi-3-snapshot-konsisten-vs-salinan-mentah-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Comparison of two database backup methods: the amber path on the left shows an incomplete raw copy taken during active writes, while the green path on the right shows a sealed consistent snapshot entering the backup vault." /></picture></figure>
 <h2 id="en-s5">4. Connect consistent snapshots to A5</h2>
 <h3>4.1 Create a snapshot before Restic runs</h3>
 <p>Reference: <a href="https://www.postgresql.org/docs/current/app-pgdump.html" rel="noopener">PostgreSQL pg_dump</a>, checked 9 December 2026.</p>
@@ -149,6 +148,7 @@ pg_dump -Fc -f /var/backups/app-pg-snapshot.dump app_db
 # Ensure /var/backups is included in A5 Restic backup paths (/etc/backup/paths.txt)
 # and test restore periodically as covered in A5.</code></pre>
 <p><strong>Success check:</strong> A fresh snapshot is included in A5 backup paths and a restore can be checked independently.</p>
+<figure class="inline-fig"><picture><source type="image/webp" srcset="./2026-12-09-sd3-isi-3-snapshot-konsisten-vs-salinan-mentah-v2-800.webp 800w, ./2026-12-09-sd3-isi-3-snapshot-konsisten-vs-salinan-mentah-v2-1600.webp 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 40px), (max-width: 1100px) calc(100vw - 284px), (max-width: 1239px) calc(100vw - 628px), 612px" /><img src="./2026-12-09-sd3-isi-3-snapshot-konsisten-vs-salinan-mentah-v2.png" width="1672" height="941" loading="lazy" decoding="async" alt="Comparison of two database backup methods: the amber path on the left shows an incomplete raw copy taken during active writes, while the green path on the right shows a sealed consistent snapshot entering the backup vault." /></picture></figure>
 <h2 id="en-s6">Final checklist</h2>
 <table data-fw-checklist="choosing-data-storage-sqlite-postgres-agent-memory">
 <thead><tr><th>Step</th><th>Done?</th></tr></thead>
