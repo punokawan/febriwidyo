@@ -19,6 +19,27 @@
     "choosing-data-storage-sqlite-postgres-agent-memory",
     "connect-domain-and-https-on-vps"
   ],
+  "glosarium": [
+    "ai-gateway",
+    "api-key",
+    "batas-belanja",
+    "cache-invalidation",
+    "http-caching-cache-control",
+    "https-tls",
+    "isolasi-multi-tenant",
+    "kode-status-http-202-409-422-429",
+    "latensi-p95",
+    "prompt-caching",
+    "rate-limiting",
+    "redis-streams",
+    "retensi",
+    "retry-after",
+    "reverse-proxy",
+    "secret-rahasia",
+    "sliding-window-fixed-window",
+    "token",
+    "ttl-time-to-live"
+  ],
   "pmKey": "sd4-pm",
   "card": {
     "id": "Pelajari cara kerja HTTP caching, prompt caching Anthropic/Gemini/OpenAI per 9 Des 2026, serta rate limiting fixed dan sliding window agar biaya AI terkendali.",

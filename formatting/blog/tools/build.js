@@ -13,6 +13,7 @@ const startHere = require('../main/layouts/start-here.js');
 const glossary = require('../main/layouts/glossary.js');
 const redirect = require('../main/layouts/redirect.js');
 const moved = require('../main/layouts/moved.js');
+const checkGlosarium = require('./glosarium.js');
 const { feed, sitemap } = require('../main/layouts/feed.js');
 const { fill } = require('../main/lib/util.js');
 
@@ -118,6 +119,8 @@ function makeCtx({ site, series, articles, drafts, index, glossary, start }) {
     // artikel di pilot: tautan ke halaman pilot; di luar pilot: halaman live
     pageHref: (slug, lang) => (drafts.has(slug) ? ctx.article(slug) : articles[slug] || series.some((s) => s.slug === slug) ? ctx.up + slug + '/' + lang + '/' : site.blogUrl + slug + '/' + lang + '/'),
     seriesHref: (ser, lang) => ctx.up + ser.slug + '/' + lang + '/',
+    // artikel yang memuat istilah (meta.glosarium), urutan seri lalu bagian; live hanya terbit, --preview terbit dan draf
+    glossaryUsed: (key) => Object.keys(articles).filter((s) => !articles[s].proposal && (articles[s].meta.glosarium || []).includes(key)),
     imageDir: (slug) => ctx.up + slug + '/',
     // 800 (bawaan) atau 640 (kartu seri); false bila gambar tunggal
     hasVariants: (slug, base) => (fs.existsSync(path.join(articles[slug].dir, base + '-800.webp')) ? 800 : fs.existsSync(path.join(articles[slug].dir, base + '-640.webp')) ? 640 : false),
@@ -137,6 +140,9 @@ function makeCtx({ site, series, articles, drafts, index, glossary, start }) {
 }
 
 function build() {
+  const g = checkGlosarium(DATA, PREVIEW);
+  g.warnings.forEach((w) => console.log('PERINGATAN glosarium: ' + w));
+  if (g.errors.length) { g.errors.forEach((e) => console.error('GAGAL glosarium: ' + e)); process.exit(1); }
   const d = load();
   const ctx = makeCtx(d);
   fs.rmSync(OUT, { recursive: true, force: true });

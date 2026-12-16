@@ -103,5 +103,17 @@
       "en": "Not written yet: outline only",
       "id": "Belum ditulis: baru kerangka"
     }
-  }
+  },
+  "glosarium": [
+    "api-key",
+    "secret-rahasia",
+    "environment-file",
+    "rotasi-key",
+    "hak-akses-minimum",
+    "konsol-penyedia",
+    "git",
+    "kunci-ssh",
+    "firewall",
+    "vps"
+  ]
 }

@@ -19,6 +19,23 @@
     "task-queues-async-workers-ai-agent-workflows",
     "caching-and-rate-limiting-for-ai-apps"
   ],
+  "glosarium": [
+    "ai-gateway",
+    "anggaran-waktu-deadline",
+    "circuit-breaker",
+    "degradasi-bertahap",
+    "fallback-model-routing-ai",
+    "idempotency-idempotency-key",
+    "kode-status-http-202-409-422-429",
+    "observability",
+    "rate-limiting",
+    "retry-after",
+    "retry-backoff-dengan-jitter",
+    "retry-budget-retry-storm",
+    "structured-output",
+    "timeout",
+    "token"
+  ],
   "pmKey": "sd6-pm",
   "card": {
     "id": "Pelajari cara memasang timeout, retry dengan backoff ber-jitter, circuit breaker, dan model fallback di AI Gateway per 9 Des 2026 agar aplikasi AI tahan gagal.",

@@ -103,5 +103,22 @@
       "en": "Not written yet: outline only",
       "id": "Belum ditulis: baru kerangka"
     }
-  }
+  },
+  "glosarium": [
+    "vps",
+    "ssh",
+    "kunci-ssh",
+    "passphrase",
+    "root",
+    "sudo",
+    "pengguna-non-root",
+    "firewall",
+    "ufw",
+    "port",
+    "hardening",
+    "pembaruan-otomatis",
+    "ubuntu-lts",
+    "konsol-penyedia",
+    "api-key"
+  ]
 }

@@ -20,6 +20,28 @@
     "deploy-app-on-vps-with-systemd",
     "glossary:A"
   ],
+  "glosarium": [
+    "caddy",
+    "dns",
+    "docker-compose",
+    "docker-container",
+    "dockerfile",
+    "domain",
+    "firewall",
+    "hardening",
+    "health-check-readiness-check",
+    "image-docker",
+    "localhost-127-0-0-1",
+    "pengguna-non-root",
+    "port",
+    "restic",
+    "reverse-proxy",
+    "root",
+    "secret-rahasia",
+    "ubuntu-lts",
+    "ufw",
+    "volume-docker-bind-mount"
+  ],
   "pmKey": "a8-pm",
   "card": {
     "id": "Opsional: jalankan aplikasi di container Docker dan Docker Compose tanpa membuka akses berlebih.",

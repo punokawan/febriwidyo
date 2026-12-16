@@ -19,6 +19,21 @@
     "api-design-data-contracts-idempotency-ai-agents",
     "backup-vps-app-and-test-restore"
   ],
+  "glosarium": [
+    "backup-cadangan",
+    "embedding",
+    "jsonb",
+    "kontrak-data",
+    "memori-agent",
+    "object-storage-s3",
+    "pgvector-pencarian-vektor",
+    "postgresql",
+    "restic",
+    "restore-pemulihan",
+    "snapshot",
+    "sqlite-wal",
+    "vps"
+  ],
   "pmKey": "sd3-pm",
   "card": {
     "id": "Panduan memilih penyimpanan data di VPS: kapan SQLite WAL cukup, kapan pindah ke PostgreSQL 19.0 dan pgvector, pemisahan object storage, serta strategi backup.",

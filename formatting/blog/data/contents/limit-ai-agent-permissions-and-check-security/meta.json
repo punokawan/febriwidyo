@@ -20,6 +20,23 @@
     "docker-for-beginners-run-apps-on-vps",
     "glossary:A"
   ],
+  "glosarium": [
+    "agent-ai",
+    "allowlist",
+    "audit-log",
+    "evaluasi-agent-ai-eval",
+    "gerbang-persetujuan-human-in-the-loop",
+    "hak-akses-minimum",
+    "kebijakan-tool",
+    "loadcredential",
+    "mcp-model-context-protocol",
+    "prompt-injection",
+    "rotasi-key",
+    "sandbox",
+    "systemd",
+    "systemd-timer",
+    "ufw"
+  ],
   "pmKey": "a9-pm",
   "card": {
     "id": "Batasi tool yang boleh dipakai agent, minta persetujuan tindakan, dan periksa keamanannya secara berkala.",

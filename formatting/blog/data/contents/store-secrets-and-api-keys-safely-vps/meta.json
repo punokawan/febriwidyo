@@ -21,6 +21,28 @@
     "backup-vps-app-and-test-restore",
     "secure-your-first-vps"
   ],
+  "glosarium": [
+    "access-log",
+    "akun-layanan",
+    "api-key",
+    "audit-log",
+    "batas-belanja",
+    "environment-file",
+    "git",
+    "hak-akses-minimum",
+    "konsol-penyedia",
+    "kunci-ssh",
+    "loadcredential",
+    "rest-api",
+    "root",
+    "rotasi-key",
+    "secret-rahasia",
+    "secrets-manager",
+    "systemd",
+    "timeout",
+    "token",
+    "webhook"
+  ],
   "pmKey": "a3-pm",
   "cardImage": "2026-12-08-a3-hero-b-v1",
   "card": {

@@ -19,6 +19,27 @@
     "system-observability-and-ai-agent-evaluation",
     "choosing-data-storage-sqlite-postgres-agent-memory"
   ],
+  "glosarium": [
+    "caddy",
+    "health-check-readiness-check",
+    "isolasi-multi-tenant",
+    "latensi-p95",
+    "localhost-127-0-0-1",
+    "observability",
+    "port",
+    "postgresql",
+    "proses-stateless-12-factor",
+    "restore-pemulihan",
+    "reverse-proxy",
+    "rollback",
+    "row-level-security-rls",
+    "secret-rahasia",
+    "service-layanan",
+    "skala-horizontal",
+    "sqlite-wal",
+    "vps",
+    "worker-asinkron"
+  ],
   "pmKey": "sd8-pm",
   "card": {
     "id": "Rencanakan skala dari satu VPS ke banyak layanan, periksa routing Caddy lokal, dan susun kebijakan tenant PostgreSQL dengan otorisasi jelas.",

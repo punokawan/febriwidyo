@@ -21,6 +21,26 @@
     "secure-your-first-vps",
     "run-your-first-ai-bot-safely-on-vps"
   ],
+  "glosarium": [
+    "backup-cadangan",
+    "environment-file",
+    "git",
+    "kunci-ssh",
+    "object-storage-s3",
+    "off-site",
+    "pemulihan-bencana",
+    "postgresql",
+    "restic",
+    "restore-pemulihan",
+    "retensi",
+    "rollback",
+    "snapshot",
+    "sqlite-wal",
+    "ssh",
+    "sudo",
+    "systemd-timer",
+    "vps"
+  ],
   "pmKey": "a5-pm",
   "cardImage": "2026-12-08-a5-hero-b-v1",
   "card": {

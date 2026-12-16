@@ -19,6 +19,21 @@
     "system-design-basics-for-ai-builders",
     "limit-ai-agent-permissions-and-check-security"
   ],
+  "glosarium": [
+    "api-key",
+    "domain",
+    "https-tls",
+    "idempotency-idempotency-key",
+    "json-schema",
+    "kode-status-http-202-409-422-429",
+    "kontrak-data",
+    "rest-api",
+    "retensi",
+    "sidik-jari-payload",
+    "structured-output",
+    "timeout",
+    "webhook"
+  ],
   "pmKey": "sd2-pm",
   "card": {
     "id": "Panduan desain REST API untuk aplikasi dan agent AI: kontrak data JSON Schema ketat, validasi server, kode status HTTP tepat, dan Idempotency-Key anti-ganda.",

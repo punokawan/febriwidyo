@@ -13,7 +13,7 @@ const seriesOk = (ctx, k) => k === 'x' || !!ctx.seriesByLetter(k.toUpperCase());
 function term(ctx, t, L) {
   const G = ctx.glossary, x = G.text[L];
   const tags = (t.seri || [t.sec]).filter((k) => seriesOk(ctx, k)).join(' ');
-  const used = (t.used || []).filter((s) => ctx.articles[s]);
+  const used = ctx.glossaryUsed(t.k || t.id);
   const usedHtml = used.length ? '<p class="gl-used"><span>' + esc(x.usedLabel) + '</span> ' + used.map((s) => { const title = ctx.code(s) + ': ' + ctx.article(s).text[L].title; return '<a href="' + ctx.pageHref(s, ctx.page) + '" title="' + escAttr(title) + '" aria-label="' + escAttr(title) + '">' + ctx.code(s) + '</a>'; }).join('') + '</p>' : '';
   const ref = t.ref ? '<p class="gl-ref"><span>' + esc(x.refLabel) + '</span> ' + t.ref.map((n) => '<a href="#rujukan-' + n + '">R' + n + '</a>').join('') + '<span>' + esc(x.refNote) + '</span></p>' : '';
   return '<article class="gl-item" data-seri="' + tags + '" id="' + L + '-t-' + t.id + '" data-q="' + escAttr(norm(t.t + ' ' + t.d)) + '"><details class="gl-d"><summary><span class="gl-hd"><span class="gl-term">' + esc(t.t) + '</span><span class="gl-tags"></span></span><span class="gl-def">' + esc(t.d) + '</span></summary><div class="gl-more">' + usedHtml + ref + '</div></details></article>';

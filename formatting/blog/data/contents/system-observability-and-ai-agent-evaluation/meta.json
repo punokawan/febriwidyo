@@ -19,6 +19,20 @@
     "resilient-system-design-timeouts-retries-ai-fallbacks",
     "scaling-from-one-vps-to-multi-service-multi-tenant"
   ],
+  "glosarium": [
+    "agent-ai",
+    "evaluasi-agent-ai-eval",
+    "log",
+    "metrik",
+    "observability",
+    "opentelemetry-otel",
+    "retensi",
+    "semantic-conventions-genai",
+    "timeout",
+    "token",
+    "trace-span",
+    "workflow-vs-agent"
+  ],
   "pmKey": "sd7-pm",
   "card": {
     "id": "Hubungkan log, metrik, trace, dan evaluasi agent untuk memahami permintaan lambat serta menemukan penurunan kualitas sebelum rilis.",

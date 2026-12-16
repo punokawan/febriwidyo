@@ -82,6 +82,13 @@ Alur: `node tools/build.js` lalu `node tools/check.js`. Pembanding ke live: `nod
 
 Diuji: salinan data dengan satu folder artikel baru dan satu slug di `articles` dibangun dan lolos check.js (muncul sebagai SD9, bagian 9 dari 9, kartu, rute, JSON-LD seri).
 
+## Cara menambah istilah glosarium
+
+1. Istilah baru: tambah satu entri di `data/glosarium.json` pada `terms.id` dan satu pada `terms.en` (`id`, `sec`, `t`, `d`, dan `ref` bila ada). Pasangan ID dan EN memakai `id` yang sama. Bila `id` berbeda per bahasa, beri keduanya `"k"` yang sama (kunci bersama).
+2. Hubungan ke artikel ada di artikel: di `data/contents/<slug>/meta.json` isi `"glosarium": ["id-istilah", ...]` (kunci istilah, minimal 1). Artikel sengaja tanpa istilah: `"glosarium": false`.
+3. Daftar "Artikel penjelas" tiap istilah dibuat build dari field itu (urutan seri lalu bagian). Live hanya artikel terbit, `--preview` terbit dan draf. Jangan menulis `used` di glosarium.json.
+4. `node tools/build.js && node tools/check.js` gagal bila: artikel terbit tanpa `glosarium`, kunci tidak ada di glosarium.json, atau istilah hanya ada di satu bahasa. Peringatan (tidak gagal): draf tanpa `glosarium` (hanya `--preview`) dan istilah yang tidak dipakai artikel mana pun.
+
 ## Cara terbit
 
 Status ada di `meta.json` artikel dan disaring di satu tempat (`load()` di tools/build.js). Terbit = ubah `"status": "draft"` jadi `"published"`; tidak ada salinan data.

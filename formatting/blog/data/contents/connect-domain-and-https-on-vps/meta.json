@@ -21,6 +21,21 @@
     "monitor-vps-apps-and-security-updates",
     "deploy-app-on-vps-with-systemd"
   ],
+  "glosarium": [
+    "caddy",
+    "dns",
+    "domain",
+    "firewall",
+    "https-tls",
+    "localhost-127-0-0-1",
+    "pembaruan-otomatis",
+    "port",
+    "rate-limiting",
+    "record-a-aaaa",
+    "reverse-proxy",
+    "ttl-time-to-live",
+    "ufw"
+  ],
   "pmKey": "a4-pm",
   "cardImage": "2026-12-08-a4-hero-b-v1",
   "card": {

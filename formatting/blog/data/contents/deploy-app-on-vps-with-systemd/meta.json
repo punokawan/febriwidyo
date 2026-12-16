@@ -21,6 +21,25 @@
     "backup-vps-app-and-test-restore",
     "run-your-first-ai-bot-safely-on-vps"
   ],
+  "glosarium": [
+    "akun-layanan",
+    "bot",
+    "hak-akses-minimum",
+    "hardening",
+    "https-tls",
+    "journalctl",
+    "localhost-127-0-0-1",
+    "port",
+    "rest-api",
+    "reverse-proxy",
+    "rollback",
+    "service-layanan",
+    "sqlite-wal",
+    "sudo",
+    "systemd",
+    "ubuntu-lts",
+    "unit-file"
+  ],
   "pmKey": "a2-pm",
   "cardImage": "2026-12-08-a2-hero-b-v1",
   "card": {

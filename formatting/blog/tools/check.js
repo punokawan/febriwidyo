@@ -1,10 +1,12 @@
 'use strict';
 // Pemeriksa: tautan internal dan gambar ada, tanpa tanda pisah panjang atau pendek, tanpa rujukan ke preview/formatting.
+// Glosarium: artikel terbit wajib punya "glosarium" di meta.json, kunci harus ada, istilah harus ada di dua bahasa (tools/glosarium.js).
 // Pratinjau (bawaan): noindex di semua halaman. Dengan --live: tanpa noindex kecuali halaman pindah glosarium seri, dan tanpa rujukan ke /preview/.
 // Pakai: node tools/check.js [folder out] [--live]
 const fs = require('fs');
 const path = require('path');
 const H = require('./htmltree.js');
+const checkGlosarium = require('./glosarium.js');
 
 const ROOT = path.join(__dirname, '..');
 const LIVE = process.argv.includes('--live');
@@ -68,6 +70,11 @@ for (const f of scan) {
   const lines = fs.readFileSync(f, 'utf8').split('\n');
   lines.forEach((l, i) => { if (dash.test(l)) err(path.relative(ROOT, f) + ':' + (i + 1) + ': tanda pisah'); });
 }
+
+// 3. glosarium: hubungan artikel ke istilah (meta.json) dan kelengkapan dua bahasa
+const gl = checkGlosarium(path.join(ROOT, 'data'), !LIVE);
+gl.warnings.forEach((w) => console.log('PERINGATAN glosarium: ' + w));
+gl.errors.forEach((e) => err('glosarium: ' + e));
 
 console.log('halaman: ' + pages.length + ', tautan internal: ' + links + ', gambar dan aset: ' + imgs + ', berkas dipindai tanda pisah: ' + scanned);
 if (errors.length) { errors.slice(0, 40).forEach((e) => console.log('GAGAL ' + e)); console.log(errors.length + ' masalah'); process.exit(1); }
