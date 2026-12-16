@@ -33,5 +33,9 @@
       "id": "Pemantau Kesehatan VPS Otomatis yang Merangkum Log Error dan Lapor ke Telegram",
       "en": "Automated VPS Health Monitor That Summarizes Error Logs to Telegram"
     }
+  },
+  "review": {
+    "sum": "Prioritas 4 dari 4 pembuka. Pemantau VPS yang memeriksa log secara deterministik lebih dulu, memanggil AI hanya saat ada error, lalu melaporkan ringkasannya ke Telegram dengan izin hanya-baca.",
+    "score": "19/20"
   }
 }

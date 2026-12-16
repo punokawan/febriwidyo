@@ -71,5 +71,33 @@
       "id": "Hubungkan domain ke VPS Ubuntu 24.04 dan aktifkan HTTPS otomatis lewat Caddy reverse proxy: atur DNS A/AAAA, buka UFW 80/443, redirect 308, dan cek TLS.",
       "en": "Connect a domain to your Ubuntu 24.04 VPS with Caddy automatic HTTPS: point DNS A/AAAA records, open UFW ports 80/443, proxy 127.0.0.1:3000, verify TLS."
     }
+  },
+  "rm": {
+    "sum": {
+      "en": "Point a domain to your VPS with DNS, then add a free HTTPS certificate that renews itself.",
+      "id": "Mengarahkan domain ke VPS lewat DNS, lalu memasang sertifikat HTTPS gratis yang diperbarui otomatis."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Beginner to intermediate"
+        ],
+        [
+          "Schedule",
+          "Published 8 Dec 2026"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Pemula ke menengah"
+        ],
+        [
+          "Jadwal",
+          "Terbit 8 Des 2026"
+        ]
+      ]
+    }
   }
 }

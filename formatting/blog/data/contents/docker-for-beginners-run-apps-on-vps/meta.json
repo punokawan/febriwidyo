@@ -59,5 +59,33 @@
       "id": "Panduan Docker untuk pemula di VPS Ubuntu 24.04: pasang Docker Compose v2, kunci port 127.0.0.1 di balik Caddy agar aman dari bypass UFW, dan pakai secret.",
       "en": "Beginner Docker guide for Ubuntu 24.04 VPS: install Compose v2, bind ports to 127.0.0.1 behind Caddy to avoid UFW bypass, and use non-root secrets."
     }
+  },
+  "rm": {
+    "sum": {
+      "en": "Package an app in a container so it is easy to move, update, and isolate from the host system.",
+      "id": "Mengemas aplikasi ke container agar mudah dipindah, diperbarui, dan diisolasi dari sistem utama."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Beginner to intermediate"
+        ],
+        [
+          "Schedule",
+          "Awaiting owner approval"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Pemula ke menengah"
+        ],
+        [
+          "Jadwal",
+          "Menunggu persetujuan Baginda"
+        ]
+      ]
+    }
   }
 }

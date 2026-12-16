@@ -64,5 +64,37 @@
     "id": "Observability dan evaluasi",
     "en": "Observability and evaluation",
     "img": "sa-b7"
+  },
+  "rm": {
+    "sum": {
+      "en": "See inside your system with logs, metrics, and traces, then grade agent output on a schedule.",
+      "id": "Melihat isi sistem lewat log, metrik, dan trace, lalu menilai kualitas jawaban agent secara rutin."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Intermediate to advanced"
+        ],
+        [
+          "Schedule",
+          "Estimated 12 Feb 2027"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Menengah ke lanjutan"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 12 Feb 2027"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet",
+      "id": "Belum ditulis"
+    }
   }
 }

@@ -36,7 +36,11 @@
   },
   "pageCover": {
     "dir": "series-covers",
-    "base": "resep"
+    "base": "resep",
+    "alt": {
+      "id": "Buku resep keramik krem bersampul koral di atas podium besar, dengan pipa kaca koral menaiki tangga menuju roda gigi dan gelembung percakapan di bawah kubah kaca.",
+      "en": "A cream ceramic recipe book with a coral cover on a large podium, with a coral glass pipe climbing the stairs to a gear and speech bubble under a glass dome."
+    }
   },
   "text": {
     "id": {
@@ -96,7 +100,8 @@
           }
         ]
       },
-      "listTitle": "Daftar artikel"
+      "listTitle": "Daftar artikel",
+      "blurb": "Usulan serial baru: sepuluh kasus pakai AI yang bisa selesai sekali duduk, dari catatan rapat dan bot FAQ sampai server MCP hanya-baca, hemat biaya dan aman sejak awal."
     },
     "en": {
       "accent": "Practical AI Playbooks",
@@ -155,7 +160,21 @@
           }
         ]
       },
-      "listTitle": "Article list"
+      "listTitle": "Article list",
+      "blurb": "A new series proposal: ten hands-on AI use cases you can finish in one sitting, from meeting notes and FAQ bots to a read-only MCP server, with low cost and safety built in."
     }
+  },
+  "pvCard": {
+    "cover": "soon",
+    "prop": true,
+    "meta": {
+      "id": "10 bagian, usulan, menunggu persetujuan",
+      "en": "10 parts, proposal, awaiting approval"
+    },
+    "note": {
+      "id": "Pemula ke developer · usulan, belum dijadwalkan",
+      "en": "Beginner to developer · proposal, not scheduled"
+    },
+    "th": "e"
   }
 }

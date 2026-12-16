@@ -30,7 +30,11 @@
   },
   "pageCover": {
     "dir": "series-covers",
-    "base": "biaya"
+    "base": "biaya",
+    "alt": {
+      "id": "",
+      "en": ""
+    }
   },
   "text": {
     "id": {
@@ -83,7 +87,8 @@
           }
         ]
       },
-      "listTitle": "Daftar artikel"
+      "listTitle": "Daftar artikel",
+      "blurb": "Usulan lama (8 Des 2026) yang belum diputuskan."
     },
     "en": {
       "accent": "Costs & Model Choices",
@@ -135,7 +140,21 @@
           }
         ]
       },
-      "listTitle": "Article list"
+      "listTitle": "Article list",
+      "blurb": "An older proposal (8 Dec 2026) not yet decided."
     }
+  },
+  "pvCard": {
+    "cover": "soon",
+    "prop": true,
+    "meta": {
+      "id": "4 bagian, usulan, menunggu persetujuan",
+      "en": "4 parts, proposal, awaiting approval"
+    },
+    "note": {
+      "id": "Pemula ke builder · usulan, belum dijadwalkan",
+      "en": "Beginner to builder · proposal, not scheduled"
+    },
+    "th": "u"
   }
 }

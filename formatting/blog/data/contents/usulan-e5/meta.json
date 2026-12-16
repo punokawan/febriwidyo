@@ -33,5 +33,37 @@
       "id": "Linear vs Binary Search: Kapan Memakai…",
       "en": "Linear vs Binary Search: When to Use Each"
     }
+  },
+  "rm": {
+    "sum": {
+      "en": "Binary search is fast only on sorted data, and the cost of sorting counts too.",
+      "id": "Binary search cepat hanya bila data sudah terurut, dan biaya mengurutkan ikut dihitung."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Intermediate"
+        ],
+        [
+          "Schedule",
+          "Estimated 11 Mar 2027"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Menengah"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 11 Mar 2027"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet: outline only",
+      "id": "Belum ditulis: baru kerangka"
+    }
   }
 }

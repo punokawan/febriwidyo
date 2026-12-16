@@ -33,5 +33,45 @@
       "id": "Atur Batas Biaya dan Alarm Penggunaan API",
       "en": "Set API Spending Caps and Usage Alerts"
     }
+  },
+  "rm": {
+    "sum": {
+      "en": "Set spending caps and usage alerts in your API provider console.",
+      "id": "Memasang batas belanja dan peringatan pemakaian di konsol penyedia API."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Beginner"
+        ],
+        [
+          "Schedule",
+          "Estimated 6 Jan 2027"
+        ],
+        [
+          "Type",
+          "Evergreen"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Pemula"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 6 Jan 2027"
+        ],
+        [
+          "Jenis",
+          "Evergreen"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet: outline only",
+      "id": "Belum ditulis: baru kerangka"
+    }
   }
 }

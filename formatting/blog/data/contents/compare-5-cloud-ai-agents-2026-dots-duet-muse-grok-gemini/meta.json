@@ -46,5 +46,30 @@
       "id": "Perbandingan agen cloud. Status: draf pratinjau, belum terbit.",
       "en": "Cloud agent comparison. Status: draft preview, not published."
     }
+  },
+  "card": {
+    "id": "Bandingkan Dots, Duet, Muse, Gemini minis, dan Grok Bot dari harga, izin, browser cloud, dan akses dari Indonesia.",
+    "en": "Compare Dots, Duet, Muse, Gemini minis, and Grok Bot on pricing, permissions, cloud browsers, and access from Indonesia."
+  },
+  "sc": {
+    "cat": {
+      "id": "AI Agent",
+      "en": "AI Agent"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu tahu agen mana dari kelima ini yang cocok untuk pekerjaanmu dan apa yang dicek soal izin serta akses sebelum membayar.",
+      "en": "After reading, you can tell which of the five agents fits your work and what to check about permissions and access before paying."
+    },
+    "lvl": "mid",
+    "read": true,
+    "date": {
+      "id": "Terbit: belum dijadwalkan",
+      "en": "Publish date: not scheduled"
+    }
+  },
+  "idx": {
+    "cat": "ai-tools",
+    "level": "mid",
+    "tags": "draft ai-agent"
   }
 }

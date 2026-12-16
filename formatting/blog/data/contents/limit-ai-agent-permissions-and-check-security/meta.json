@@ -59,5 +59,33 @@
       "id": "Batasi wewenang agent AI di VPS: pisahkan tool baca, persetujuan, dan larangan di kode host, tambah sandbox systemd, tinjau MCP, lalu audit secara berkala.",
       "en": "Limit AI agent permissions on a VPS: split read, approval, and forbidden tools in host code, add a systemd sandbox, review MCP, then audit regularly."
     }
+  },
+  "rm": {
+    "sum": {
+      "en": "Give an AI agent the smallest set of permissions and check its weak spots before real use.",
+      "id": "Memberi agent AI izin seminimal mungkin dan memeriksa celahnya sebelum dipakai sungguhan."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Intermediate to advanced"
+        ],
+        [
+          "Schedule",
+          "Awaiting owner approval"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Menengah ke lanjutan"
+        ],
+        [
+          "Jadwal",
+          "Menunggu persetujuan Baginda"
+        ]
+      ]
+    }
   }
 }

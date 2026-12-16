@@ -188,5 +188,30 @@
         ]
       }
     ]
+  },
+  "pv": {
+    "items": {
+      "sh-beg": [
+        "ai-for-beginners-6-levels-of-using-ai",
+        "your-first-ai-assistant-free-or-paid",
+        "better-ai-prompts-context-task-criteria-examples",
+        "save-tokens-trim-context-before-sending",
+        "ai-can-be-wrong-check-facts-protect-your-data",
+        "no-code-automation-start-with-one-task",
+        "vibe-coding-first-app-prototype"
+      ]
+    },
+    "id": {
+      "badgeDraft": "Draf, belum terbit",
+      "why": {
+        "sh-beg": "Urutan mengikuti alur di C1 dan C2: mulai dari peta 6 level tanpa coding (C1), pilih asisten pertama (C2), susun prompt dan pangkas konteks (C3, T8), jaga fakta serta privasi (C4), lalu naik ke otomatisasi (C6) dan prototipe aplikasi (C9)."
+      }
+    },
+    "en": {
+      "badgeDraft": "Draft, not yet published",
+      "why": {
+        "sh-beg": "This order follows the path in C1 and C2: start with the 6-level no-code map (C1), choose a first assistant (C2), write prompts and trim context (C3, T8), verify facts and privacy (C4), then progress to automation (C6) and a first app prototype (C9)."
+      }
+    }
   }
 }

@@ -1,6 +1,7 @@
 'use strict';
 // Layout artikel: satu kerangka untuk semua artikel. Dua blok bahasa (en tersembunyi dulu), skrip bersama di akhir.
 const header = require('../components/header.js');
+const banner = require('../components/banner.js');
 const footer = require('../components/footer.js');
 const hero = require('../components/hero.js');
 const toc = require('../components/toc.js');
@@ -25,6 +26,6 @@ module.exports = function blogContent(ctx, art, page) {
   const ser = ctx.seriesOf(art.slug);
   const css = themeCss(ser && ser.theme, art.meta.theme);
   const cfg = JSON.stringify(langConfig(ctx, art, page));
-  return '<!doctype html>\n<html lang="' + page + '"><head>\n' + head(ctx, art, page, cfg, css) + '\n</head><body data-pm-key="' + (art.meta.pmKey || art.slug + '-pm') + '">\n' +
+  return '<!doctype html>\n<html lang="' + page + '"><head>\n' + head(ctx, art, page, cfg, css) + '\n</head><body data-pm-key="' + (art.meta.pmKey || art.slug + '-pm') + '">\n' + banner(ctx) +
     block(ctx, art, 'en') + '\n' + block(ctx, art, 'id') + '\n<script src="../../assets/site.js"></script>\n' + (art.meta.assets || []).map((x) => '<script src="../../assets/' + x + '.js"></script>\n').join('') + '</body></html>\n';
 };

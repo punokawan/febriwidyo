@@ -37,5 +37,9 @@
       "id": "Server MCP Read-Only untuk Tanya Laporan Penjualan di SQLite Lokal dengan Aman",
       "en": "Safe Read-Only MCP Server to Query Local Sales Reports in SQLite"
     }
+  },
+  "review": {
+    "sum": "Buat server MCP hanya-baca untuk bertanya soal laporan penjualan di SQLite lokal, dengan mode baca saja dan tanpa SQL bebas.",
+    "score": "18/20"
   }
 }

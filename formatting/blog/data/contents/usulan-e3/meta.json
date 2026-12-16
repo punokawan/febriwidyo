@@ -33,5 +33,37 @@
       "id": "Space Complexity: Menukar Memori dengan…",
       "en": "Space Complexity: Trading Memory for Time"
     }
+  },
+  "rm": {
+    "sum": {
+      "en": "Saving old results can save time but costs memory, and that trade needs a reason.",
+      "id": "Menyimpan hasil lama bisa menghemat waktu tetapi memakan memori, dan keputusan itu perlu alasan."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Beginner to intermediate"
+        ],
+        [
+          "Schedule",
+          "Estimated 11 Feb 2027"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Pemula ke menengah"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 11 Feb 2027"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet: outline only",
+      "id": "Belum ditulis: baru kerangka"
+    }
   }
 }

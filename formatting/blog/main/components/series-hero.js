@@ -16,8 +16,8 @@ module.exports = (ctx, ser, L) => {
   const x = ser.text[L];
   const n = ctx.total(ser);
   return '<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">\n  <div class="list-hero">\n' +
-    '    <nav class="breadcrumb" aria-label="' + ui.breadcrumbLabel + '"><a href="' + ctx.site.base + '">' + ui.home + '</a><span aria-hidden="true">/</span><a href="' + ctx.site.blogUrl + '">' + ui.blog + '</a><span aria-hidden="true">/</span><span>' + ui.series + ' ' + ser.letter + '</span></nav>\n' +
+    '    <nav class="breadcrumb" aria-label="' + ui.breadcrumbLabel + '"><a href="' + ctx.site.base + '">' + ui.home + '</a><span aria-hidden="true">/</span><a href="' + ctx.blogHome + '">' + ui.blog + '</a><span aria-hidden="true">/</span><span>' + ui.series + ' ' + ser.letter + '</span></nav>\n' +
     '    <p class="kicker">' + kicker(ctx, ser, ui, n) + '</p>\n' +
     '    <h1>' + ui.series + ' ' + ser.letter + ': <span class="accent">' + esc(ser.title[L]) + '.</span></h1>\n' +
-    '    <p class="sub">' + esc(x.sub) + '</p>' + (x.facts ? '<p class="sd-facts">' + x.facts.map((f) => '<span>' + inline(f) + '</span>').join('') + '</p>' : '') + (x.glossText ? '<p class="sub" style="margin-top:10px"><a href="' + ctx.site.blogUrl + 'glosarium/' + ctx.page + '/">' + esc(x.glossText) + '</a></p>' : '') + '\n  </div>\n</div></section>';
+    '    <p class="sub">' + esc(x.sub) + '</p>' + (x.facts ? '<p class="sd-facts">' + x.facts.map((f) => '<span>' + inline(f) + '</span>').join('') + '</p>' : '') + (x.glossText ? '<p class="sub" style="margin-top:10px"><a href="' + ctx.blogHome + 'glosarium/' + ctx.page + '/">' + esc(x.glossText) + '</a></p>' : '') + '\n  </div>\n</div></section>';
 };

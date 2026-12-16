@@ -243,3 +243,87 @@ Nilai tersimpan di data review-konten yang berbeda dari data artikel (temuan unt
 - Tampilan tidak dibandingkan piksel dan tidak dibuka di browser (server tidak bisa membuka localhost). Gaya pratinjau (`badge-draft`, `sd-cover`, `card-prop`, `is-prop`, banner) ada di `main/styles/preview.css`, diambil dari gaya sebaris halaman pratinjau lama dan hanya ditulis ke `assets/preview.css` dengan `--preview`; tidak dicek di browser, jadi bagian yang lolos saringan selektor bisa kurang.
 - review-konten dan series-roadmap memakai `assets/site.css` plus gaya inline lama; tidak dibandingkan dengan `blog-v3.css`.
 - Halaman di luar lingkup: `index`, glosarium, start-here, feed, `llms.txt`, `series-covers`, `proposal-img` (gambar usulan kini di `usulan-*`), dan tab Posts/Serial pratinjau (indeks pratinjau lama menampilkan draf; yang baru hanya yang live).
+
+## Fase 2b: indeks, start-here, tabel B dan roadmap dari data
+
+Dasar: master f4a39ff plus paket fase 2. Bagian ini menggantikan butir "di luar lingkup" fase 2 untuk indeks dan start-here.
+
+### Yang dikerjakan
+
+1. **Indeks pratinjau (id dan en, tab Posts dan Serial)** ikut `--preview`. Data tambahan ada di `data/index.json` bagian `pv` (urutan 81 slug, urutan seri A sampai M, topik Produktivitas, teks). Kartu draf (lencana Draf) dan usulan (lencana Usulan) dibuat oleh `main/components/index-cards.js` dari `meta.sc` tiap artikel. Kartu seri memuat slide semua artikel non-terbit dan slide placeholder `soon`. Filter status dan "muat lagi" ada di `main/scripts/index-pv.js` (hanya dimuat di pratinjau).
+2. **start-here pratinjau:** jalur Pemula memuat 7 draf (C1, C2, C3, F8, C4, C6, C9) berlencana "Draf, belum terbit" dan bertaut; sumbernya `data/start-here.json` bagian `pv`. Menengah dan Lanjut dari data live. Glosarium pratinjau lama tidak memuat draf dan strukturnya lebih lama, jadi glosarium baru tetap dari data live.
+3. **review-konten tabel B** kini hanya `{slug, key}` di data; judul, serial, tingkat, ringkasan, skor diturunkan dari data artikel (`meta.review` untuk ringkasan dan skor). **series-roadmap:** tiap kartu hanya `{ "slug": ... }`; kode, status (terbit, draf, usulan), lencana, judul, alt diturunkan dari artikel; ringkasan, meta, dan catatan "nolink" ada di `meta.rm` tiap artikel. Teks header dan hero roadmap tetap di JSON.
+4. **Seri G** dipertahankan persis seperti pratinjau lama (halaman seri dengan 4 usulan plus G1 mandiri), sesuai keputusan Sugriwa.
+5. **Tanggal tabel C** diturunkan dari `meta.date` (satu sumber).
+
+### Hasil
+
+- Build tanpa `--preview`: 281 berkas, md5 gabungan `26c0d7bbffa0118cba701d693350173f`, sama dengan fase 1. Build `--preview`: 517 berkas, dua build md5 gabungan sama (`89d41c91458b9a0787f8213c5b0558e8`). `check.js` lolos di kedua keluaran (pratinjau 192 halaman, live 82 halaman).
+- Indeks id dan en: 95 `<article>` di lama dan baru (1 unggulan, 81 kartu post [20 terbit, 26 draf, 35 usulan], 13 kartu seri). 94 kartu dibandingkan satu per satu (kategori, tingkat, status): 0 beda; 3 kartu hanya beda judul (selisih 3 di bawah).
+- Halaman seri: urutan heading dan gambar sama di 25 dari 26 halaman. Satu yang beda: seri M (gambar hero M0 dan label rute). Teks sama kecuali seri F, M, B (en) seperti fase 2. review-konten: 0 selisih kata. series-roadmap: 258 titik selisih, semuanya dari status dan kode yang kini diturunkan (selisih 6).
+
+### Selisih disengaja fase 2b (untuk keputusan Baginda)
+
+| No | Halaman | Lama | Baru |
+|---|---|---|---|
+| 1 | Indeks, kartu unggulan | Artikel A9 (kategori Keamanan); ini snapshot usang | Mengikuti live: Rekap AI 2026 (kategori AI tools). Akibatnya hitungan chip: Keamanan 16 (lama 17), AI tools 26 (lama 25) |
+| 2 | Indeks | Susunan kartu "disebar per tema" (kelas th-* dan skrip penyebar) | Urutan dari `pv.order` di data; kelas th-* hanya di kartu seri; skrip penyebar tidak dibawa |
+| 3 | Indeks, 3 judul kartu | "Prompt yang lebih baik: ...", "AI bisa salah: ...", "Skill, plugin, MCP, dan project: ..." | Judul H1 artikel (satu sumber) |
+| 4 | Indeks, daftar tag | Tag live lama saja | Ditambah API key, System design, Rekap (sama dengan indeks live) |
+| 5 | Semua pratinjau | canonical, hreflang, og:url menuju pratinjau lama | Menuju URL live (sistemik sejak fase 1; pratinjau tetap noindex) |
+| 6 | series-roadmap, 258 titik | A8, A9, SD1 sampai SD8 (10 kartu) bertanda "segera"; C6 sampai C9 (4) usulan; T12, T10 usulan; T8 usulan | A8, A9, SD1 sampai SD8 Terbit (bertaut); C6 sampai C9 Draf; T12, T10 Terbit; T8 Draf. Kode T1 sampai T14 menjadi F1 sampai F14, $1 sampai $4 menjadi G1 sampai G4 (18 kartu). 7 kartu kehilangan teks "nolink" |
+| 7 | start-here | Snapshot usang (A8 dan SD1 sampai SD8 masih "Draf, belum terbit" padahal live) | Memakai status data terkini |
+| 8 | Seri H | Slider salah tautan (H1 usulan menaut ke halaman H2) | Slider H1 (usulan), H2, H3, H4 dari data |
+| 9 | Gambar D1 sampai D3 | Di `proposal-img/` | Di folder tiap artikel |
+| 10 | JSON-LD, feed, sitemap | | Hanya artikel terbit |
+| 11 | Kartu draf/usulan seri en | Alt dan judul berbahasa Indonesia (bug lama) | imgAlt en disalin agar sama dengan lama |
+| 12 | Draf agentic-ai-map | Tidak ada di indeks | Sama (tidak di indeks) |
+
+### Tanggal tabel C: 0 baris berubah
+
+Dugaan awal 11 baris berubah tidak terjadi: dibandingkan, ke-20 baris tabel C sudah sama dengan `meta.date` tiap artikel (0 selisih lama vs baru). Catatan untuk Baginda: 11 baris bertanggal "14 Des 2026" memang bertanggal itu di data artikelnya; yang perlu dipastikan adalah apakah 14 Des 2026 benar tanggal tulisnya (keputusan konten, bukan teknis).
+
+Catatan lain: baris `meta` bertuliskan "Perkiraan ..." pada kartu roadmap yang kini terbit tetap sebagai teks di `meta.rm`; perlu dibersihkan oleh penulis konten.
+
+### Belum diverifikasi
+
+- Tidak dibuka di browser dan tidak dibandingkan piksel.
+- `index-pv.js` (filter status, muat lagi, pesan kosong) hanya dicek sintaksnya dan strukturnya, perilakunya belum dijalankan di browser.
+- Tab Serial dan slider dibandingkan lewat teks dan struktur HTML, bukan tampilan.
+- `compare.js` tidak bisa membaca halaman satu berkas (review-konten, series-roadmap); perbandingan memakai selisih kata terpisah (alat sementara, tidak disertakan).
+
+## Fase 2c: pita Draf, tautan Blog, font pratinjau
+
+Tambahan dari pemeriksaan di browser (netflix-open-connect/id, pratinjau lama vs `preview/formatting/blog` hasil fe1790e).
+
+### Yang diubah
+
+1. **Pita "DRAF · Pratinjau, belum tayang / DRAFT · Preview, not live"** (`role="note"`, sebelum header): komponen baru `main/components/banner.js`, dipasang di artikel, seri, glosarium, start-here, roadmap, dan indeks (indeks memakai versi tanpa kata "Draf", seperti pratinjau lama). Hanya dengan `--preview`. Di keluaran pratinjau, 127 halaman bahasa memuat tepat satu pita; `review-konten` tanpa pita (sama dengan pratinjau lama dan disetujui Sugriwa). Halaman akar edisi (`<slug>/index.html`) adalah pengalihan tanpa isi, jadi tidak memuat pita.
+2. **Tautan "Blog"** di navigasi dan breadcrumb: dengan `--preview` menuju `previewBlogUrl` (`data/site.json`, sekarang `.../preview/formatting/blog/`; setelah fase 3 ganti nilainya menjadi `.../preview/blog/`). Tanpa `--preview` tetap `blogUrl`. 0 halaman pratinjau yang tautan Blog-nya masih ke live. Tag canonical, hreflang, dan og tetap menuju URL live (seperti sebelumnya).
+3. **Font dan `preview.css`**: pratinjau lama memuat Google Fonts (IBM Plex Mono, Instrument Serif, Sora) di 166 dari 173 halaman. Versi baru belum memuatnya, itu penyebab utama selisih tinggi. Komponen baru `main/components/pv-assets.js` menambahkannya (hanya `--preview`). Sekalian: indeks, glosarium, dan start-here pratinjau sebelumnya tidak memuat `preview.css`, padahal gaya pita, kartu Draf/Usulan, dan baris cari ada di sana. Sekarang dimuat.
+
+### Selisih tinggi halaman (netflix-open-connect/id, lebar yang sama)
+
+| Keadaan | Tinggi |
+|---|---|
+| Pratinjau lama | 16325 px |
+| Baru (fe1790e) | 15538 px |
+| Baru plus font Google (dipasang lewat browser pada halaman fe1790e) | 16293 px |
+| Baru plus font plus pita (33 px) | 16326 px |
+
+Jadi selisih 787 px = font (755 px, teks lebih rapat dengan font cadangan) + pita (33 px); sisa 1 px dari pembulatan. Perbandingan CSS: dari 302 aturan di inline dan `blog-v3.css` lama, 0 aturan hilang di CSS baru; 41 aturan hanya berganti nama variabel (`--green` menjadi `--accent`, nilai sama) dan dua isi `content` bertanda pisah pendek diganti koma (tanpa tanda pisah, disengaja). Diagram: 7 kotak dan tombol skenario tidak berubah.
+
+### Hasil
+
+- Tanpa `--preview`: 281 berkas, md5 gabungan `26c0d7bbffa0118cba701d693350173f` (tidak berubah).
+- Dengan `--preview`: 517 berkas, dua build md5 gabungan sama. `check.js` lolos (192 halaman).
+
+### Catatan
+
+- Di pratinjau lama, `skills-plugins-mcp-projects-what-differs` dan glosarium di bawah `series-secure-vps-to-ai-agents` tidak memuat font Google; di pratinjau baru semua halaman pratinjau memuatnya (seragam).
+- Belum diverifikasi: tinggi halaman selain netflix; tampilan setelah paket ini diunggah (pengukuran memakai halaman fe1790e ditambah font dan pita lewat browser, bukan build baru; server tidak bisa membuka localhost).
+
+## Fase 2d: tautan "Lihat semua artikel" dan glosarium serial di pratinjau
+
+- Kartu samping "Lihat semua artikel" (`components/aside.js`) dan kartu glosarium serial (`components/card.js`: gambar A-Z, judul, "Open the glossary") sekarang memakai `ctx.blogHome`. Dengan `--preview` menuju indeks dan glosarium pratinjau, tanpa `--preview` tetap ke live.
+- Tautan ke artikel terbit (tabel review-konten, "Baca artikel") tetap ke live, sama seperti pratinjau lama. Canonical, hreflang, og, dan JSON-LD tetap ke live.

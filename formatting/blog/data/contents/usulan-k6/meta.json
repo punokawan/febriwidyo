@@ -33,5 +33,9 @@
       "id": "Pemeriksa Risiko Kontrak Kerja dan Perjanjian Sewa dengan Kutipan Halaman",
       "en": "Contract and Lease Risk Checker with Page-Level Citations"
     }
+  },
+  "review": {
+    "sum": "Periksa risiko kontrak kerja atau perjanjian sewa dengan kutipan halaman, dan sembunyikan data pribadi sebelum dokumen dikirim.",
+    "score": "17/20"
   }
 }

@@ -37,5 +37,9 @@
       "id": "Ekstraktor Struk Belanja, Nota, dan Faktur PDF Langsung ke CSV dan Spreadsheet",
       "en": "Receipt and PDF Invoice Extractor Directly to CSV and Spreadsheets"
     }
+  },
+  "review": {
+    "sum": "Ubah foto struk, nota, dan faktur PDF menjadi baris CSV atau spreadsheet dengan skema ketat dan kolom penanda untuk dicek manusia.",
+    "score": "18/20"
   }
 }

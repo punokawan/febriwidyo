@@ -29,7 +29,11 @@
   },
   "pageCover": {
     "dir": "series-covers",
-    "base": "serial-c"
+    "base": "serial-c",
+    "alt": {
+      "id": "",
+      "en": ""
+    }
   },
   "text": {
     "id": {
@@ -82,7 +86,8 @@
           }
         ]
       },
-      "listTitle": "Daftar artikel"
+      "listTitle": "Daftar artikel",
+      "blurb": "Menghubungkan tools ke agent AI dan menjalankannya dengan aman: izin MCP, asisten suara, dan kesiapan produksi. Sebagian isinya beririsan dengan A9, C7, dan SD7."
     },
     "en": {
       "accent": "Agent Integration & Operations",
@@ -134,7 +139,16 @@
           }
         ]
       },
-      "listTitle": "Article list"
+      "listTitle": "Article list",
+      "blurb": "Connecting tools to AI agents and running them safely: MCP permissions, voice assistants, and production readiness. Parts overlap with A9, C7, and SD7."
     }
+  },
+  "pvCard": {
+    "cover": "draft",
+    "note": {
+      "id": "Menengah ke lanjutan · draf pratinjau menunggu review, belum dijadwalkan",
+      "en": "Intermediate to advanced · preview drafts awaiting review, not scheduled"
+    },
+    "th": "c"
   }
 }

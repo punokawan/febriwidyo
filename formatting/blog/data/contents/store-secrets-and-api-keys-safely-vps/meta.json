@@ -61,5 +61,33 @@
       "id": "Cara aman simpan kunci API di VPS Ubuntu 24.04: bandingkan EnvironmentFile 600 vs systemd credentials terenkripsi, hindari bocor di Git, rotasi, dan limit.",
       "en": "Store API keys safely on an Ubuntu 24.04 VPS: compare EnvironmentFile 600 vs encrypted systemd credentials, keep secrets out of Git, rotate keys, set caps."
     }
+  },
+  "rm": {
+    "sum": {
+      "en": "Keep API keys out of your code, restrict file permissions, and rotate a key that leaks.",
+      "id": "Cara menyimpan kunci API di luar kode, membatasi izin berkas, dan mengganti kunci yang bocor."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Beginner to intermediate"
+        ],
+        [
+          "Schedule",
+          "Published 8 Dec 2026"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Pemula ke menengah"
+        ],
+        [
+          "Jadwal",
+          "Terbit 8 Des 2026"
+        ]
+      ]
+    }
   }
 }

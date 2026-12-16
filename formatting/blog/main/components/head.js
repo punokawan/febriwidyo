@@ -1,6 +1,7 @@
 'use strict';
 const { escAttr, fill } = require('../lib/util.js');
 const faqC = require('./faq.js');
+const pvAssets = require('./pv-assets.js');
 
 // Semua tag SEO sama dengan live; satu tambahan: noindex.
 function head(ctx, art, page, cfgJson, themeCss) {
@@ -41,7 +42,7 @@ function head(ctx, art, page, cfgJson, themeCss) {
     '<link rel="alternate" hreflang="x-default" href="' + S.blogUrl + art.slug + '/" />',
     '<link rel="icon" href="../../assets/favicon-green.svg" type="image/svg+xml" />',
     '<link rel="stylesheet" href="../../assets/site.css" />',
-    ctx.preview ? '<link rel="stylesheet" href="../../assets/preview.css" />' : '',
+    pvAssets(ctx, '../../', true),
     ...(art.meta.assets || []).map((x) => '<link rel="stylesheet" href="../../assets/' + x + '.css" />'),
     themeCss ? '<style id="theme">' + themeCss + '</style>' : '',
     meta('og:type', 'article', 'property'),
@@ -95,7 +96,7 @@ function seriesHead(ctx, ser, page, cfgJson, themeCss) {
     '<script type="application/ld+json">' + JSON.stringify(ld, null, 2) + '</script>',
     '<link rel="icon" href="../../assets/favicon-green.svg" type="image/svg+xml" />',
     '<link rel="stylesheet" href="../../assets/site.css" />',
-    ctx.preview ? '<link rel="stylesheet" href="../../assets/preview.css" />' : '',
+    pvAssets(ctx, '../../', true),
     themeCss ? '<style id="theme">' + themeCss + '</style>' : '',
     '<script id="fw-config" type="application/json">' + cfgJson + '</script>',
   ].filter(Boolean).join('\n');

@@ -14,7 +14,7 @@ function card(ctx, slug, L, desc) {
 // kartu glosarium serial (halaman glosarium belum masuk pilot, tautan ke live)
 function glossaryCard(ctx, ser, L) {
   const g = ser.glossary[L];
-  const href = ctx.site.blogUrl + ser.slug + '/glosarium/' + ctx.page + '/';
+  const href = ctx.blogHome + ser.slug + '/glosarium/' + ctx.page + '/';
   return '<article class="card card-glos"><a class="card-media glos-media" href="' + href + '" tabindex="-1" aria-hidden="true">A-Z</a><div class="card-body"><div class="card-top"><span class="cat">' + esc(g.cat) + '</span></div>' +
     '<h3><a href="' + href + '">' + esc(g.title) + '</a></h3><p>' + esc(g.desc) + '</p><p><a class="more" href="' + href + '">' + esc(g.cta) + '</a></p></div></article>';
 }

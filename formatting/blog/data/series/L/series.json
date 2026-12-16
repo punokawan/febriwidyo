@@ -28,7 +28,11 @@
   },
   "pageCover": {
     "dir": "series-covers",
-    "base": "bigtech"
+    "base": "bigtech",
+    "alt": {
+      "id": "Rak server biru tinta terhubung pipa kaca biru langit yang tebal ke pusat data bertingkat dan bola dunia dalam kubah kaca, di atas podium krem besar, menggambarkan arsitektur platform skala global.",
+      "en": "Ink-blue server racks linked by thick sky-blue glass pipes to a tiered data hub and a globe under a glass dome, on a large cream podium, illustrating global-scale platform architecture."
+    }
   },
   "text": {
     "id": {
@@ -76,7 +80,8 @@
           }
         ]
       },
-      "listTitle": "Daftar artikel"
+      "listTitle": "Daftar artikel",
+      "blurb": "Serial pendamping System Design: cara produk terkenal dibangun, digambar sebagai diagram berlapis yang bisa kamu pakai di aplikasimu."
     },
     "en": {
       "accent": "Big Tech Architecture Teardowns",
@@ -123,7 +128,16 @@
           }
         ]
       },
-      "listTitle": "Article list"
+      "listTitle": "Article list",
+      "blurb": "Companion series to System Design: how well-known products are built, drawn as layered diagrams you can reuse in your own app."
     }
+  },
+  "pvCard": {
+    "cover": "draft",
+    "note": {
+      "id": "Menengah · draf pratinjau, belum dijadwalkan",
+      "en": "Intermediate · preview drafts, not scheduled"
+    },
+    "th": "a"
   }
 }

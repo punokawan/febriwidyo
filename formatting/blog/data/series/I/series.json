@@ -31,7 +31,11 @@
   },
   "pageCover": {
     "dir": "series-covers",
-    "base": "aplikasi"
+    "base": "aplikasi",
+    "alt": {
+      "id": "Roda gigi, gerbang, dan pengukur hijau tersambung di atas podium krem.",
+      "en": "A green gear, gate, and gauge are connected on a cream plinth."
+    }
   },
   "text": {
     "id": {
@@ -91,7 +95,8 @@
           }
         ]
       },
-      "listTitle": "Daftar artikel"
+      "listTitle": "Daftar artikel",
+      "blurb": "Usulan serial baru: dari vibe coding yang disiplin sampai agen AI yang tidak boros token, melanjutkan Serial A bagian 7 sampai 9."
     },
     "en": {
       "accent": "Low-Cost, Controlled AI Apps & Agents",
@@ -150,7 +155,16 @@
           }
         ]
       },
-      "listTitle": "Article list"
+      "listTitle": "Article list",
+      "blurb": "A new series proposal: from disciplined vibe coding to AI agents that do not burn tokens, continuing Series A parts 7 to 9."
     }
+  },
+  "pvCard": {
+    "cover": "draft",
+    "note": {
+      "id": "Pemula ke developer · draf pratinjau menunggu review, belum dijadwalkan",
+      "en": "Beginner to developer · preview drafts awaiting review, not scheduled"
+    },
+    "th": "b"
   }
 }

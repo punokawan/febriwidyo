@@ -65,5 +65,33 @@
     "id": "Dasar system design",
     "en": "System design basics",
     "img": "sa-b1"
+  },
+  "rm": {
+    "sum": {
+      "en": "A map of system parts and terms (clients, APIs, data, queues) before diving into each piece.",
+      "id": "Peta istilah dan komponen sistem (klien, API, data, antrean) sebelum masuk ke tiap bagian."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Beginner to intermediate"
+        ],
+        [
+          "Schedule",
+          "Estimated 18 Dec 2026"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Pemula ke menengah"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 18 Des 2026"
+        ]
+      ]
+    }
   }
 }

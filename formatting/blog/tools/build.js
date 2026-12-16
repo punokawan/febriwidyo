@@ -82,6 +82,12 @@ function load() {
   series.length = 0;
   keep.forEach((s) => series.push(s));
   const index = readJson(path.join(DATA, 'index.json'));
+  // pratinjau: indeks memuat juga draft dan usulan (urutan, seri, kategori, dan teks tambahan di index.pv)
+  const pv = index.pv; delete index.pv;
+  if (PREVIEW && pv) {
+    index.order = pv.order; index.seriesOrder = pv.seriesOrder; index.cats = index.cats.concat(pv.cats);
+    for (const l of LANGS) index.text[l] = Object.assign({}, index.text[l], pv.text[l]);
+  }
   index.order = index.order.filter((s) => articles[s]);
   return { site, series, articles, drafts, index, glossary: readJson(path.join(DATA, 'glosarium.json')), start: readJson(path.join(DATA, 'start-here.json')) };
 }
@@ -101,6 +107,8 @@ function makeCtx({ site, series, articles, drafts, index, glossary, start }) {
     visible: (slug) => !drafts.has(slug) && !(articles[slug] && articles[slug].proposal),
     isDraft: (slug) => articles[slug].meta.status !== 'published',
     preview: PREVIEW,
+    // tautan "Blog" di navigasi dan breadcrumb: indeks pratinjau bila --preview, selain itu blog live
+    blogHome: PREVIEW ? site.previewBlogUrl : site.blogUrl,
     badge: (slug, L) => site.ui[L][articles[slug].meta.status === 'published' ? 'published' : articles[slug].meta.status],
     seriesOf: (slug) => series.find((s) => s.articles.includes(slug)),
     seriesByLetter: (l) => series.find((s) => s.letter === l),
@@ -182,7 +190,7 @@ function build() {
   }
   // aset bersama: satu salinan
   const sc = path.join(MAIN, 'scripts');
-  const js = ['lang', 'sec', 'share', 'copy', 'checklist', 'pm', 'slider', 'index', 'glossary'].map((n) => fs.readFileSync(path.join(sc, n + '.js'), 'utf8')).join('\n');
+  const js = ['lang', 'sec', 'share', 'copy', 'checklist', 'pm', 'slider', 'index', 'glossary'].concat(PREVIEW ? ['index-pv'] : []).map((n) => fs.readFileSync(path.join(sc, n + '.js'), 'utf8')).join('\n');
   write(path.join(OUT, 'assets', 'site.js'), js);
   fs.copyFileSync(path.join(MAIN, 'styles', 'site.css'), path.join(OUT, 'assets', 'site.css'));
   fs.copyFileSync(path.join(MAIN, 'styles', 'favicon-green.svg'), path.join(OUT, 'assets', 'favicon-green.svg'));

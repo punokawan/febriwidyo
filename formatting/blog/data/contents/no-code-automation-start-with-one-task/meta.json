@@ -73,5 +73,45 @@
       "id": "Otomatisasi Tanpa Coding: Mulai dari…",
       "en": "Automation Without Coding: Start with…"
     }
+  },
+  "slide": {
+    "id": "Otomatisasi Tanpa Coding: Mulai dari Satu Tugas",
+    "en": "Automation Without Coding: Start with One Task"
+  },
+  "imgAlt": {
+    "id": "Panah menghubungkan tanda centang dengan roda gigi biru.",
+    "en": "An arrow connects a checkmark to a blue gear."
+  },
+  "rm": {
+    "sum": {
+      "en": "An automation ladder (templates, connectors, schedules, triggers) with a small business order recap example.",
+      "id": "Tangga otomatisasi (template, connector, jadwal, pemicu), dengan contoh rekap pesanan UMKM."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Intermediate (non-technical)"
+        ],
+        [
+          "Schedule",
+          "Estimated 26 Jan 2027"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Menengah (non-teknis)"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 26 Jan 2027"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet: outline only",
+      "id": "Belum ditulis: baru kerangka"
+    }
   }
 }

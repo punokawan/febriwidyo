@@ -54,5 +54,38 @@
       "id": "Belajar AI dari Nol: Kenali 6 Level…",
       "en": "AI for Beginners: 6 Levels of Using AI"
     }
+  },
+  "slide": {
+    "id": "Belajar AI dari Nol: Kenali 6 Level…",
+    "en": "AI for Beginners: 6 Levels of Using AI",
+    "own": "slide"
+  },
+  "rm": {
+    "sum": {
+      "en": "An intro to generative AI and a 6 level pyramid, so readers know where they stand and what comes next.",
+      "id": "Pengenalan AI generatif dan piramida 6 level, supaya pembaca tahu posisinya sekarang dan langkah berikutnya."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Complete beginner"
+        ],
+        [
+          "Schedule",
+          "Preview draft, awaiting fact-check"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Pemula total"
+        ],
+        [
+          "Jadwal",
+          "Draf pratinjau, menunggu cek fakta"
+        ]
+      ]
+    }
   }
 }

@@ -64,5 +64,33 @@
     "id": "Caching dan rate limiting",
     "en": "Caching and rate limiting",
     "img": "sa-b4"
+  },
+  "rm": {
+    "sum": {
+      "en": "Cache frequent results and limit request rates so AI apps get faster and cheaper.",
+      "id": "Menyimpan hasil yang sering dipakai dan membatasi laju permintaan agar aplikasi AI lebih cepat dan murah."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Intermediate"
+        ],
+        [
+          "Schedule",
+          "Estimated 22 Jan 2027"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Menengah"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 22 Jan 2027"
+        ]
+      ]
+    }
   }
 }

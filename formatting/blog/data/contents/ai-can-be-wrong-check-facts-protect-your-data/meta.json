@@ -73,5 +73,41 @@
       "id": "AI bisa salah: cara cek fakta dan mel…",
       "en": "AI can be wrong: how to fact-check an…"
     }
+  },
+  "slide": {
+    "id": "AI bisa salah: cara cek fakta dan melindungi data Anda",
+    "en": "AI Can Be Wrong: Check Facts and Protect Your Data"
+  },
+  "imgAlt": {
+    "id": "Kaca pembesar bertanda centang dan perisai bergembok mengapit kartu jawaban biru.",
+    "en": "Kaca pembesar bertanda centang dan perisai bergembok mengapit kartu jawaban biru."
+  },
+  "rm": {
+    "sum": {
+      "en": "Spot confident but wrong answers (hallucinations) and know which data never goes into AI.",
+      "id": "Mengenali jawaban salah yang terdengar meyakinkan (halusinasi) dan data yang tidak boleh dimasukkan ke AI."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Beginner"
+        ],
+        [
+          "Schedule",
+          "Preview draft, awaiting fact-check"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Pemula"
+        ],
+        [
+          "Jadwal",
+          "Draf pratinjau, menunggu cek fakta"
+        ]
+      ]
+    }
   }
 }

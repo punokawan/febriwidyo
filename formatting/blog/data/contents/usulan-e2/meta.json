@@ -33,5 +33,37 @@
       "id": "Time Complexity: Hitung Langkah Kode…",
       "en": "Time Complexity: Count Steps in Python…"
     }
+  },
+  "rm": {
+    "sum": {
+      "en": "Count steps in back to back loops, nested loops, and searches that stop early.",
+      "id": "Menghitung langkah dari loop berurutan, loop bersarang, dan pencarian yang berhenti lebih awal."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Beginner"
+        ],
+        [
+          "Schedule",
+          "Estimated 28 Jan 2027"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Pemula"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 28 Jan 2027"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet: outline only",
+      "id": "Belum ditulis: baru kerangka"
+    }
   }
 }

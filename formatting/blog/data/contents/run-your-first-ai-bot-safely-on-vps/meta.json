@@ -75,5 +75,33 @@
       "id": "Agent & Integrasi",
       "en": "Agents & Integrations"
     }
+  },
+  "rm": {
+    "sum": {
+      "en": "Run your first AI bot on a VPS with a protected API key, spending limits, and clean logs.",
+      "id": "Menjalankan bot AI pertama di VPS dengan kunci API terlindungi, batas biaya, dan log yang rapi."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Intermediate"
+        ],
+        [
+          "Schedule",
+          "Published 8 Dec 2026"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Menengah"
+        ],
+        [
+          "Jadwal",
+          "Terbit 8 Des 2026"
+        ]
+      ]
+    }
   }
 }

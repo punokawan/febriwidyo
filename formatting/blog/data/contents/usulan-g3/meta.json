@@ -33,5 +33,37 @@
       "id": "Pilih Cloud API atau Model Lokal",
       "en": "Choose Between a Cloud API and a Local…"
     }
+  },
+  "rm": {
+    "sum": {
+      "en": "Weigh cost, privacy, and capability between a cloud API and running a model yourself.",
+      "id": "Menimbang biaya, privasi, dan kemampuan antara memakai API cloud dan menjalankan model sendiri."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Intermediate"
+        ],
+        [
+          "Schedule",
+          "Not scheduled yet"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Menengah"
+        ],
+        [
+          "Jadwal",
+          "Belum dijadwalkan"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet: outline only",
+      "id": "Belum ditulis: baru kerangka"
+    }
   }
 }

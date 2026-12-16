@@ -33,5 +33,37 @@
       "id": "Audit Kode AI: Cek Kompleksitas dan…",
       "en": "Audit AI Code: Check Complexity and…"
     }
+  },
+  "rm": {
+    "sum": {
+      "en": "Correct AI-written code still needs checking as data grows: analyse, test the output, then measure.",
+      "id": "Kode buatan AI yang benar tetap perlu dicek saat datanya membesar: analisis, uji hasil, lalu ukur."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Builder"
+        ],
+        [
+          "Schedule",
+          "Estimated 6 May 2027"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Builder"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 6 Mei 2027"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet: outline only",
+      "id": "Belum ditulis: baru kerangka"
+    }
   }
 }

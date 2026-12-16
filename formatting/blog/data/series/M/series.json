@@ -22,7 +22,8 @@
       "title": {
         "id": "Edisi bulanan mulai Januari 2027",
         "en": "Monthly editions start January 2027"
-      }
+      },
+      "ph": "AI"
     }
   ],
   "dateModified": "2026-12-14",
@@ -135,7 +136,11 @@
   "pv": {
     "pageCover": {
       "dir": "series-covers",
-      "base": "rekap"
+      "base": "rekap",
+      "alt": {
+        "id": "Diorama miniatur di atas podium bulat krem bertepi biru malam: kalender meja dengan satu tanggal bersorot emas pucat di kiri, pipa kaca biru yang naik melewati tangga krem ke papan ringkasan kecil bergrafik batang emas dan kubah kaca berisi kilau emas di kanan atas.",
+        "en": "Miniature diorama on a round cream podium with a midnight-blue rim: a desk calendar with one day highlighted in pale gold on the left, and a blue glass tube rising up cream stairs to a small summary board with a gold bar chart and a glass dome holding a gold sparkle at upper right."
+      }
     },
     "text": {
       "id": {
@@ -172,18 +177,25 @@
             "text": "Mulai dari M0.",
             "key": "main"
           },
-          "fork": "",
+          "fork": "Lanjutan, berurutan",
           "next": [
             {
               "cls": "rm-opt",
               "tag": "Edisi bulanan",
               "title": "Mulai Januari 2027",
               "text": "Tiap tanggal 1, rekap bulan sebelumnya.",
-              "key": "L1"
+              "key": "soon",
+              "soon": {
+                "code": "M1",
+                "title": "Edisi bulanan mulai Januari 2027",
+                "state": "Usulan",
+                "prop": true
+              }
             }
           ]
         },
-        "listTitle": "Daftar artikel"
+        "listTitle": "Daftar artikel",
+        "blurb": "Tiap tanggal 1, rekap tech dan AI bulan sebelumnya. Rekap AI 2026 menjadi edisi tahunan (M0); edisi bulanan mulai Januari 2027 (M1 dan seterusnya)."
       },
       "en": {
         "accent": "Monthly Tech & AI Recap",
@@ -215,22 +227,29 @@
           "main": {
             "cls": "rm-main",
             "tag": "Annual edition",
-            "title": "Recap 2026",
+            "title": "2026 recap",
             "text": "Start with M0.",
             "key": "main"
           },
-          "fork": "",
+          "fork": "Next, in order",
           "next": [
             {
               "cls": "rm-opt",
               "tag": "Monthly editions",
-              "title": "From January 2027",
-              "text": "On the 1st of each month, a recap of the month before.",
-              "key": "L1"
+              "title": "Starting January 2027",
+              "text": "On the 1st of every month, a recap of the previous month.",
+              "key": "soon",
+              "soon": {
+                "code": "M1",
+                "title": "Monthly editions start January 2027",
+                "state": "Proposal",
+                "prop": true
+              }
             }
           ]
         },
-        "listTitle": "Article list"
+        "listTitle": "Article list",
+        "blurb": "On the 1st of every month, a recap of the previous month in tech and AI. AI Recap 2026 is the annual edition (M0); monthly editions start in January 2027 (M1 onward)."
       }
     },
     "head": {
@@ -243,5 +262,23 @@
         "desc": "A new series proposal: on the 1st of every month, a recap of the previous month in tech and AI. AI Recap 2026 is the annual edition (M0); monthly editions start in January 2027 (M1 onward)."
       }
     }
+  },
+  "pvCard": {
+    "cover": "soon",
+    "prop": true,
+    "meta": {
+      "id": "1 terbit (edisi tahunan), edisi bulanan masih usulan",
+      "en": "1 published (annual edition), monthly editions proposed"
+    },
+    "badge": {
+      "id": "Bulanan",
+      "en": "Monthly"
+    },
+    "note": {
+      "id": "Semua tingkat · bulanan mulai Januari 2027",
+      "en": "All levels · monthly from January 2027"
+    },
+    "date": null,
+    "th": "a"
   }
 }

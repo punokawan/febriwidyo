@@ -133,7 +133,11 @@
   "pv": {
     "pageCover": {
       "dir": "series-covers",
-      "base": "tips"
+      "base": "tips",
+      "alt": {
+        "id": "",
+        "en": ""
+      }
     },
     "text": {
       "id": {
@@ -193,7 +197,8 @@
             }
           ]
         },
-        "listTitle": "Daftar artikel"
+        "listTitle": "Daftar artikel",
+        "blurb": "Tulisan pendek berkala. Yang cepat basi (harga, kuota, model) ditinjau ulang 7 sampai 60 hari sekali."
       },
       "en": {
         "accent": "Hacks, Tips and Tricks",
@@ -252,7 +257,8 @@
             }
           ]
         },
-        "listTitle": "Article list"
+        "listTitle": "Article list",
+        "blurb": "Short recurring posts. Fast-changing ones (prices, quotas, models) are reviewed every 7 to 60 days."
       }
     },
     "head": {
@@ -265,5 +271,14 @@
         "desc": "Short recurring posts. Fast-changing ones (prices, quotas, models) are reviewed every 7 to 60 days."
       }
     }
+  },
+  "pvCard": {
+    "cover": "soon",
+    "prop": true,
+    "note": {
+      "id": "Semua level · satu tulisan tiap Rabu",
+      "en": "All levels · one post every Wednesday"
+    },
+    "th": "t"
   }
 }

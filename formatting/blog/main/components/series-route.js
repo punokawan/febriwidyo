@@ -9,7 +9,7 @@ module.exports = (ctx, ser, L) => {
   const lane = (l) => {
     k++;
     const nodes = nodesOf(l);
-    const soon = l.soon ? '<li class="rm-node is-soon"><span class="rm-code">' + esc(l.soon.code) + '</span><span class="rm-text"><span class="rm-title">' + esc(l.soon.title) + '</span><span class="rm-state">' + esc(l.soon.state) + '</span></span></li>' : '';
+    const soon = l.soon ? '<li class="rm-node is-soon' + (l.soon.prop ? ' is-prop' : '') + '"><span class="rm-code">' + esc(l.soon.code) + '</span><span class="rm-text"><span class="rm-title">' + esc(l.soon.title) + '</span><span class="rm-state">' + esc(l.soon.state) + '</span></span></li>' : '';
     return '<section class="rm-lane ' + l.cls + '" aria-labelledby="' + L + '-rm-' + k + '"><div class="rm-head"><span class="rm-tag">' + esc(l.tag) + '</span><h3 id="' + L + '-rm-' + k + '">' + esc(l.title) + '</h3><p>' + esc(l.text) + '</p></div>' +
       '<ol class="rm-track" style="--n:' + (nodes.length + (l.soon ? 1 : 0)) + '">' + nodes.map((n) => { const prop = ctx.article(n.slug).proposal; return '<li class="rm-node ' + (ctx.isDraft(n.slug) ? 'is-soon' : 'is-live') + (prop ? ' is-prop' : '') + '"><span class="rm-code">' + ctx.code(n.slug) + '</span><span class="rm-text"><span class="rm-title">' + (prop ? esc(n.title) : '<a href="' + ctx.pageHref(n.slug, ctx.page) + '">' + esc(n.title) + '</a>') + '</span><span class="rm-state">' + (prop ? ctx.badge(n.slug, L) : ctx.isDraft(n.slug) ? ctx.site.ui[L].draftBadge : ctx.badge(n.slug, L)) + '</span></span></li>'; }).join('') + soon + '</ol></section>';
   };

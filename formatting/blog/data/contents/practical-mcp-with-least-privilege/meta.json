@@ -55,5 +55,9 @@
       "id": "MCP Praktis dengan Izin Minimal",
       "en": "Practical MCP with Least Privilege"
     }
+  },
+  "imgAlt": {
+    "id": "Robot kecil di samping hub penghubung hijau yang tersambung ke basis data, map, dan kalender lewat gembok kecil, hanya satu yang terbuka dengan kunci emas.",
+    "en": "A small robot beside a green connector hub linked to a database, a folder and a calendar through small padlocks, with only one opened by a gold key."
   }
 }

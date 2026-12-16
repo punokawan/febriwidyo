@@ -30,7 +30,11 @@
   },
   "pageCover": {
     "dir": "series-covers",
-    "base": "fondasi"
+    "base": "fondasi",
+    "alt": {
+      "id": "Pohon keputusan kaca biru dan gelembung percakapan di atas buku terbuka.",
+      "en": "A blue glass decision tree and speech bubble above an open book."
+    }
   },
   "text": {
     "id": {
@@ -83,7 +87,8 @@
           }
         ]
       },
-      "listTitle": "Daftar artikel"
+      "listTitle": "Daftar artikel",
+      "blurb": "Usulan serial baru: pintu masuk AI dan machine learning untuk pemula, dari memilih ML klasik atau LLM sampai mengatur konteks agar hemat biaya."
     },
     "en": {
       "accent": "Practical AI & ML Foundations",
@@ -135,7 +140,16 @@
           }
         ]
       },
-      "listTitle": "Article list"
+      "listTitle": "Article list",
+      "blurb": "A new series proposal: an entry point to AI and machine learning for beginners, from choosing classic ML or an LLM to managing context for lower cost."
     }
+  },
+  "pvCard": {
+    "cover": "draft",
+    "note": {
+      "id": "Pemula ke menengah · draf pratinjau menunggu review, belum dijadwalkan",
+      "en": "Beginner to intermediate · preview drafts awaiting review, not scheduled"
+    },
+    "th": "u"
   }
 }

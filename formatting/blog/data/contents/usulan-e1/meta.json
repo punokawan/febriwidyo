@@ -33,5 +33,37 @@
       "id": "Big O: Membaca Pertumbuhan Kerja Kode",
       "en": "Big O: Understanding How Code Work Grows"
     }
+  },
+  "rm": {
+    "sum": {
+      "en": "Big O shows how fast the work grows as data grows, not how many seconds the code takes.",
+      "id": "Big O menjelaskan seberapa cepat pekerjaan kode bertambah saat data membesar, bukan berapa detik kode berjalan."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Beginner"
+        ],
+        [
+          "Schedule",
+          "Estimated 14 Jan 2027"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Pemula"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 14 Jan 2027"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet: outline only",
+      "id": "Belum ditulis: baru kerangka"
+    }
   }
 }

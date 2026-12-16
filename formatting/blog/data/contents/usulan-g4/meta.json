@@ -33,5 +33,37 @@
       "id": "Pilih dan Amankan Gateway AI",
       "en": "Choose and Secure an AI Gateway"
     }
+  },
+  "rm": {
+    "sum": {
+      "en": "When an AI gateway helps with many models, and how to secure its keys and spending limits.",
+      "id": "Kapan gateway AI berguna untuk banyak model, dan cara mengamankan kunci serta batas biayanya."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Builder"
+        ],
+        [
+          "Schedule",
+          "Not scheduled yet"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Builder"
+        ],
+        [
+          "Jadwal",
+          "Belum dijadwalkan"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet: outline only",
+      "id": "Belum ditulis: baru kerangka"
+    }
   }
 }

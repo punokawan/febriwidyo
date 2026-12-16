@@ -33,5 +33,37 @@
       "id": "Pahami Harga Token AI dan Perkirakan…",
       "en": "Understand AI Token Pricing and…"
     }
+  },
+  "rm": {
+    "sum": {
+      "en": "Read input and output token prices, then estimate the monthly cost of an AI app.",
+      "id": "Cara membaca tarif token input dan output, lalu menghitung perkiraan biaya bulanan aplikasi AI."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Beginner"
+        ],
+        [
+          "Schedule",
+          "Not scheduled yet"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Pemula"
+        ],
+        [
+          "Jadwal",
+          "Belum dijadwalkan"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet: outline only",
+      "id": "Belum ditulis: baru kerangka"
+    }
   }
 }

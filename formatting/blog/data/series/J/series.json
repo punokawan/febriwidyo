@@ -28,7 +28,11 @@
   },
   "pageCover": {
     "dir": "series-covers",
-    "base": "keamanan"
+    "base": "keamanan",
+    "alt": {
+      "id": "Server keramik ungu bergembok emas di atas podium krem besar, terhubung pipa kaca ungu bercahaya menaiki tangga menuju perisai dan pengukur uji di bawah kubah kaca.",
+      "en": "A violet ceramic server with a gold padlock on a large cream podium, linked by a glowing violet glass pipe up a staircase to a shield and test gauge under a glass dome."
+    }
   },
   "text": {
     "id": {
@@ -76,7 +80,8 @@
           }
         ]
       },
-      "listTitle": "Daftar artikel"
+      "listTitle": "Daftar artikel",
+      "blurb": "Usulan serial baru: keamanan AI yang aplikatif untuk builder, dari peta risiko LLM dan agen sampai uji ketahanan sebelum rilis."
     },
     "en": {
       "accent": "AI Security & Resilience Testing",
@@ -123,7 +128,16 @@
           }
         ]
       },
-      "listTitle": "Article list"
+      "listTitle": "Article list",
+      "blurb": "A new series proposal: applied AI security for builders, from an LLM and agent risk map to resilience testing before launch."
     }
+  },
+  "pvCard": {
+    "cover": "draft",
+    "note": {
+      "id": "Menengah ke developer · draf pratinjau menunggu review, belum dijadwalkan",
+      "en": "Intermediate to developer · preview drafts awaiting review, not scheduled"
+    },
+    "th": "c"
   }
 }

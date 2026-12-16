@@ -33,5 +33,9 @@
       "id": "Triase Otomatis Ratusan Ulasan Pelanggan dan Draf Balasan dengan Batch API",
       "en": "Automated Customer Review Triage and Reply Drafts Using Batch API"
     }
+  },
+  "review": {
+    "sum": "Pilah ratusan ulasan pelanggan dan buat draf balasan lewat Batch API berdiskon 50%, dengan balasan yang tetap ditinjau manusia.",
+    "score": "17/20"
   }
 }

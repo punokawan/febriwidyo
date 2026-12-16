@@ -33,5 +33,37 @@
       "id": "Graf, BFS, dan DFS: Menelusuri Hubungan…",
       "en": "Graphs, BFS, and DFS: Exploring…"
     }
+  },
+  "rm": {
+    "sum": {
+      "en": "Links between data can be drawn as a graph and explored in two ways.",
+      "id": "Hubungan antardata bisa digambar sebagai graf dan ditelusuri dengan dua cara."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Intermediate"
+        ],
+        [
+          "Schedule",
+          "Estimated 22 Apr 2027"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Menengah"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 22 Apr 2027"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet: outline only",
+      "id": "Belum ditulis: baru kerangka"
+    }
   }
 }

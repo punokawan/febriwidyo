@@ -63,5 +63,45 @@
   "slide": {
     "id": "Amankan VPS Baru",
     "en": "Secure a New VPS"
+  },
+  "rm": {
+    "sum": {
+      "en": "Quick steps: SSH keys, a firewall, and updates on a freshly created VPS.",
+      "id": "Langkah kilat: kunci SSH, firewall, dan pembaruan pada VPS yang baru dibuat."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Beginner"
+        ],
+        [
+          "Schedule",
+          "Estimated 16 Dec 2026"
+        ],
+        [
+          "Type",
+          "Evergreen"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Pemula"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 16 Des 2026"
+        ],
+        [
+          "Jenis",
+          "Evergreen"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet: outline only",
+      "id": "Belum ditulis: baru kerangka"
+    }
   }
 }

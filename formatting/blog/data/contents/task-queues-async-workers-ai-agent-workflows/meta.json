@@ -54,5 +54,33 @@
     "id": "Antrean dan worker asinkron",
     "en": "Queues and async workers",
     "img": "sa-b5"
+  },
+  "rm": {
+    "sum": {
+      "en": "Move slow work to queues and workers so agent workflows do not stall or get lost midway.",
+      "id": "Memindahkan pekerjaan lama ke antrean dan worker agar alur agent tidak macet atau hilang di tengah jalan."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Intermediate"
+        ],
+        [
+          "Schedule",
+          "Estimated 29 Jan 2027"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Menengah"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 29 Jan 2027"
+        ]
+      ]
+    }
   }
 }

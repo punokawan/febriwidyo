@@ -1,5 +1,6 @@
 'use strict';
 const { escAttr } = require('../lib/util.js');
+const pvAssets = require('./pv-assets.js');
 
 // <head> umum untuk halaman di luar artikel dan seri (indeks, mulai dari sini, glosarium, pengalihan).
 // o: { title, desc, canonical, alts: [[hreflang, url]], og: [[property, isi]], twitter: [[name, isi]], ld, links: [html], cfg, locale, noicon }
@@ -21,6 +22,7 @@ function pageHead(ctx, o) {
     (o.links || []).join('\n'),
     '<link rel="icon" href="' + ctx.up + 'assets/favicon-green.svg" type="image/svg+xml" />',
     '<link rel="stylesheet" href="' + ctx.up + 'assets/site.css" />',
+    pvAssets(ctx, ctx.up, true),
     '<script id="fw-config" type="application/json">' + JSON.stringify(o.cfg) + '</script>',
   ].filter(Boolean).join('\n');
 }

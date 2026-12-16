@@ -35,7 +35,11 @@
   },
   "pageCover": {
     "dir": "series-covers",
-    "base": "serial-e"
+    "base": "serial-e",
+    "alt": {
+      "id": "",
+      "en": ""
+    }
   },
   "text": {
     "id": {
@@ -95,7 +99,8 @@
           }
         ]
       },
-      "listTitle": "Daftar artikel"
+      "listTitle": "Daftar artikel",
+      "blurb": "Kategori baru: Big O, kompleksitas, struktur data, dan algoritma dengan contoh Python sehari-hari."
     },
     "en": {
       "accent": "CS Fundamentals (Code Walkthroughs: Time and Memory)",
@@ -154,7 +159,21 @@
           }
         ]
       },
-      "listTitle": "Article list"
+      "listTitle": "Article list",
+      "blurb": "New category: Big O, complexity, data structures, and algorithms with everyday Python examples."
     }
+  },
+  "pvCard": {
+    "cover": "soon",
+    "prop": true,
+    "meta": {
+      "id": "9 bagian, usulan, menunggu persetujuan",
+      "en": "9 parts, proposal, awaiting approval"
+    },
+    "note": {
+      "id": "Pemula ke builder · usulan · Kamis, dua minggu sekali",
+      "en": "Beginner to builder · proposal · every other Thursday"
+    },
+    "th": "e"
   }
 }

@@ -35,7 +35,11 @@
   },
   "pageCover": {
     "dir": "series-covers",
-    "base": "serial-d"
+    "base": "serial-d",
+    "alt": {
+      "id": "",
+      "en": ""
+    }
   },
   "text": {
     "id": {
@@ -95,7 +99,8 @@
           }
         ]
       },
-      "listTitle": "Daftar artikel"
+      "listTitle": "Daftar artikel",
+      "blurb": "Untuk pembaca yang baru mulai: dari mengenal AI, menulis prompt, cek fakta, sampai prototipe pertama."
     },
     "en": {
       "accent": "Learning AI from Zero",
@@ -154,7 +159,16 @@
           }
         ]
       },
-      "listTitle": "Article list"
+      "listTitle": "Article list",
+      "blurb": "For readers just starting out: from meeting AI and writing prompts to fact-checking and a first prototype."
     }
+  },
+  "pvCard": {
+    "cover": "soon",
+    "note": {
+      "id": "Pemula total ke builder pemula · draf pratinjau menunggu tinjauan · tiap Selasa",
+      "en": "Complete beginner to beginner builder · preview drafts awaiting review · every Tuesday"
+    },
+    "th": "d"
   }
 }

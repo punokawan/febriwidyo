@@ -33,5 +33,45 @@
       "id": "Rekomendasi VPS untuk Builder AI",
       "en": "VPS Picks for AI Builders"
     }
+  },
+  "rm": {
+    "sum": {
+      "en": "VPS options that fit AI bots and APIs (not large models), with dated prices and specs.",
+      "id": "VPS yang pas untuk bot dan API AI (bukan model besar), dengan harga dan spesifikasi bertanggal."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Builder"
+        ],
+        [
+          "Schedule",
+          "Estimated 17 Feb 2027"
+        ],
+        [
+          "Type",
+          "Changes fast"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Builder"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 17 Feb 2027"
+        ],
+        [
+          "Jenis",
+          "Cepat basi"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet: outline only",
+      "id": "Belum ditulis: baru kerangka"
+    }
   }
 }

@@ -50,5 +50,37 @@
       "id": "Bangun Asisten Suara AI Pertamamu",
       "en": "Build Your First AI Voice Assistant"
     }
+  },
+  "imgAlt": {
+    "id": "Mikrofon studio krem dan periwinkle mengalirkan pipa kaca biru bercahaya yang berkelok naik melewati tangga krem ke kubah kaca berisi speaker pintar krem kecil dengan cincin menyala, semuanya di atas podium krem besar.",
+    "en": "A cream and periwinkle studio microphone sends a glowing blue glass tube winding up cream stairs to a glass dome holding a small cream smart speaker with a glowing ring, all on a large cream podium."
+  },
+  "rm": {
+    "sum": {
+      "en": "Chain speech recognition, an AI model, and synthetic speech into a simple voice assistant.",
+      "id": "Merangkai pengenal suara, model AI, dan suara sintetis menjadi asisten suara sederhana."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Intermediate"
+        ],
+        [
+          "Schedule",
+          "Preview draft, awaiting fact-check"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Menengah"
+        ],
+        [
+          "Jadwal",
+          "Draf pratinjau, menunggu cek fakta"
+        ]
+      ]
+    }
   }
 }

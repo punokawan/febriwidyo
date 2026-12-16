@@ -201,337 +201,156 @@
       ],
       "rows": [
         {
-          "t": "Atur Batas Biaya dan Alarm Penggunaan API",
-          "en": "Set API Spending Caps and Usage Alerts",
-          "ser": "Serial F · 4/14",
-          "lvl": "Pemula",
-          "key": "t13",
-          "sum": "-",
-          "score": "-"
+          "slug": "usulan-f13",
+          "key": "t13"
         },
         {
-          "t": "Trik Terminal: Cari File, Baca Log, Ulangi Perintah",
-          "en": "Terminal Tricks: Find Files, Read Logs, Repeat Commands",
-          "ser": "Serial F · 5/14",
-          "lvl": "Pemula",
-          "key": "t11",
-          "sum": "-",
-          "score": "-"
+          "slug": "usulan-f11",
+          "key": "t11"
         },
         {
-          "t": "Big O: Membaca Pertumbuhan Kerja Kode",
-          "en": "Big O: Understanding How Code Work Grows",
-          "ser": "Serial E · 1/9",
-          "lvl": "Menengah",
-          "key": "e1",
-          "sum": "-",
-          "score": "-"
+          "slug": "usulan-e1",
+          "key": "e1"
         },
         {
-          "t": "Jangan Terkunci Satu API: Siapkan Cadangan Penyedia",
-          "en": "Avoid API Lock-in: Plan a Backup Provider",
-          "ser": "Serial F · 6/14",
-          "lvl": "Menengah",
-          "key": "t14",
-          "sum": "-",
-          "score": "-"
+          "slug": "usulan-f14",
+          "key": "t14"
         },
         {
-          "t": "Prompt Caching: Kapan Menghemat dan Kapan Tidak",
-          "en": "Prompt Caching: When It Saves Money and When It Does Not",
-          "ser": "Serial F · 7/14",
-          "lvl": "Menengah",
-          "key": "t9",
-          "sum": "-",
-          "score": "-"
+          "slug": "usulan-f9",
+          "key": "t9"
         },
         {
-          "t": "Time Complexity: Hitung Langkah Kode Python",
-          "en": "Time Complexity: Count Steps in Python Code",
-          "ser": "Serial E · 2/9",
-          "lvl": "Menengah",
-          "key": "e2",
-          "sum": "-",
-          "score": "-"
+          "slug": "usulan-e2",
+          "key": "e2"
         },
         {
-          "t": "Memilih Penyedia Inference API: Model, Biaya, Batas Pakai",
-          "en": "Choosing an Inference API Provider: Models, Cost, Limits",
-          "ser": "Serial F · 8/14",
-          "lvl": "Menengah",
-          "key": "t1",
-          "sum": "-",
-          "score": "-"
+          "slug": "usulan-f1",
+          "key": "t1"
         },
         {
-          "t": "Workflow, Loop, dan Agent AI: Kapan Pakai dan Batasnya",
-          "en": "Workflows, Loops, and AI Agents: When and How Far",
-          "ser": "Serial C · 8/9",
-          "lvl": "Pemula",
+          "slug": "workflows-loops-ai-agents-when-and-how-far",
           "key": "d8",
-          "sum": "-",
-          "score": "-"
+          "t": "Workflow, Loop, dan Agent AI: Kapan Pakai dan Batasnya",
+          "en": "Workflows, Loops, and AI Agents: When and How Far"
         },
         {
-          "t": "Gateway Model (OpenRouter): Untung dan Ruginya",
-          "en": "Model Gateways (OpenRouter): Pros and Cons",
-          "ser": "Serial F · 9/14",
-          "lvl": "Menengah",
-          "key": "t2",
-          "sum": "-",
-          "score": "-"
+          "slug": "usulan-f2",
+          "key": "t2"
         },
         {
-          "t": "Space Complexity: Menukar Memori dengan Waktu",
-          "en": "Space Complexity: Trading Memory for Time",
-          "ser": "Serial E · 3/9",
-          "lvl": "Menengah",
-          "key": "e3",
-          "sum": "-",
-          "score": "-"
+          "slug": "usulan-e3",
+          "key": "e3"
         },
         {
-          "t": "Vibe Coding: Buat Prototipe Aplikasi Pertamamu",
-          "en": "Vibe Coding: Build Your First App Prototype",
-          "ser": "Serial C · 9/9",
-          "lvl": "Pemula",
+          "slug": "vibe-coding-first-app-prototype",
           "key": "d9",
-          "sum": "-",
-          "score": "-"
+          "t": "Vibe Coding: Buat Prototipe Aplikasi Pertamamu",
+          "en": "Vibe Coding: Build Your First App Prototype"
         },
         {
-          "t": "Rekomendasi VPS untuk Builder AI",
-          "en": "VPS Picks for AI Builders",
-          "ser": "Serial F · 10/14",
-          "lvl": "Pemula",
-          "key": "t3",
-          "sum": "-",
-          "score": "-"
+          "slug": "usulan-f3",
+          "key": "t3"
         },
         {
-          "t": "Kuota Paket Gratis API: Apa yang Boleh dan Tidak",
-          "en": "Free API Tiers: What You Can and Cannot Do",
-          "ser": "Serial F · 11/14",
-          "lvl": "Pemula",
-          "key": "t5",
-          "sum": "-",
-          "score": "-"
+          "slug": "usulan-f5",
+          "key": "t5"
         },
         {
-          "t": "List, Dict, Set, Stack, Queue: Pilih yang Tepat",
-          "en": "List, Dict, Set, Stack, Queue: Choose Wisely",
-          "ser": "Serial E · 4/9",
-          "lvl": "Menengah",
-          "key": "e4",
-          "sum": "-",
-          "score": "-"
+          "slug": "usulan-e4",
+          "key": "e4"
         },
         {
-          "t": "VPS Kecil untuk Bot Telegram: Spesifikasi Minimum",
-          "en": "A Small VPS for a Telegram Bot: Minimum Specs",
-          "ser": "Serial F · 12/14",
-          "lvl": "Pemula",
-          "key": "t6",
-          "sum": "-",
-          "score": "-"
+          "slug": "usulan-f6",
+          "key": "t6"
         },
         {
-          "t": "Model Terbaru dan Kapan Layak Pindah",
-          "en": "Latest Models and When to Switch",
-          "ser": "Serial F · 13/14",
-          "lvl": "Pemula",
-          "key": "t7",
-          "sum": "-",
-          "score": "-"
+          "slug": "usulan-f7",
+          "key": "t7"
         },
         {
-          "t": "Linear vs Binary Search: Kapan Memakai Keduanya?",
-          "en": "Linear vs Binary Search: When to Use Each",
-          "ser": "Serial E · 5/9",
-          "lvl": "Menengah",
-          "key": "e5",
-          "sum": "-",
-          "score": "-"
+          "slug": "usulan-e5",
+          "key": "e5"
         },
         {
-          "t": "Kredit Gratis dan Promo AI: Cek Syarat Sebelum Daftar",
-          "en": "Free Credits and AI Promos: Read the Terms First",
-          "ser": "Serial F · 14/14",
-          "lvl": "Pemula",
-          "key": "t4",
-          "sum": "-",
-          "score": "-"
+          "slug": "usulan-f4",
+          "key": "t4"
         },
         {
-          "t": "Sorting: Dari Bubble Sort ke sorted() Python",
-          "en": "Sorting: From Bubble Sort to Python sorted()",
-          "ser": "Serial E · 6/9",
-          "lvl": "Menengah",
-          "key": "e6",
-          "sum": "-",
-          "score": "-"
+          "slug": "usulan-e6",
+          "key": "e6"
         },
         {
-          "t": "Rekursi dan Memoization: Awal Dynamic Programming",
-          "en": "Recursion and Memoization: A First Look at DP",
-          "ser": "Serial E · 7/9",
-          "lvl": "Lanjut",
-          "key": "e7",
-          "sum": "-",
-          "score": "-"
+          "slug": "usulan-e7",
+          "key": "e7"
         },
         {
-          "t": "Graf, BFS, dan DFS: Menelusuri Hubungan Data",
-          "en": "Graphs, BFS, and DFS: Exploring Connected Data",
-          "ser": "Serial E · 8/9",
-          "lvl": "Lanjut",
-          "key": "e8",
-          "sum": "-",
-          "score": "-"
+          "slug": "usulan-e8",
+          "key": "e8"
         },
         {
-          "t": "Audit Kode AI: Cek Kompleksitas dan Profil Python",
-          "en": "Audit AI Code: Check Complexity and Profile Python",
-          "ser": "Serial E · 9/9",
-          "lvl": "Lanjut",
-          "key": "e9",
-          "sum": "-",
-          "score": "-"
+          "slug": "usulan-e9",
+          "key": "e9"
         },
         {
-          "t": "Pahami Harga Token AI dan Perkirakan Biayanya",
-          "en": "Understand AI Token Pricing and Estimate Your Costs",
-          "ser": "Serial G · 1/4",
-          "lvl": "Pemula",
-          "key": "g1",
-          "sum": "-",
-          "score": "-"
+          "slug": "usulan-g1",
+          "key": "g1"
         },
         {
-          "t": "Pantau Pemakaian AI dan Atur Batas Belanja",
-          "en": "Track AI Usage and Set Spending Caps",
-          "ser": "Serial G · 2/4",
-          "lvl": "Pemula",
-          "key": "g2",
-          "sum": "-",
-          "score": "-"
+          "slug": "usulan-g2",
+          "key": "g2"
         },
         {
-          "t": "Pilih Cloud API atau Model Lokal",
-          "en": "Choose Between a Cloud API and a Local Model",
-          "ser": "Serial G · 3/4",
-          "lvl": "Menengah",
-          "key": "g3",
-          "sum": "-",
-          "score": "-"
+          "slug": "usulan-g3",
+          "key": "g3"
         },
         {
-          "t": "Pilih dan Amankan Gateway AI",
-          "en": "Choose and Secure an AI Gateway",
-          "ser": "Serial G · 4/4",
-          "lvl": "Lanjut",
-          "key": "g4",
-          "sum": "-",
-          "score": "-"
+          "slug": "usulan-g4",
+          "key": "g4"
         },
         {
-          "t": "Kapan Pakai Machine Learning Klasik vs LLM: Panduan Hemat Biaya untuk Pemula dan Builder",
-          "en": "When to Use Classic Machine Learning vs LLMs: A Budget-Friendly Guide for Beginners and Builders",
-          "ser": "Serial H · 1/4",
-          "lvl": "Pemula",
-          "key": "fondasi-1",
-          "sum": "-",
-          "score": "-"
+          "slug": "usulan-h1",
+          "key": "fondasi-1"
         },
         {
-          "t": "Agen Catatan Rapat dan Rekaman Suara Jadi Daftar Tugas Siap Eksekusi",
-          "en": "Meeting Notes and Voice Recording Agent That Outputs Actionable Task Lists",
-          "ser": "Serial K · 1/10",
-          "lvl": "Pemula",
-          "key": "resep-uc1",
-          "sum": "Prioritas 1 dari 4 pembuka. Unggah rekaman atau transkrip rapat campur Indonesia dan Inggris, lalu dapatkan daftar keputusan, tugas, PIC, dan tenggat yang siap ditempel ke Trello, Notion, atau Sheets.",
-          "score": "18/20"
+          "slug": "usulan-k1",
+          "key": "resep-uc1"
         },
         {
-          "t": "Asisten FAQ Usaha Kecil di Telegram dengan Batas Biaya Ketat dan Anti Halusinasi",
-          "en": "Small Business FAQ Assistant on Telegram with Strict Cost Caps and Grounded Answers",
-          "ser": "Serial K · 3/10",
-          "lvl": "Pemula ke Menengah",
-          "key": "resep-uc3",
-          "sum": "Prioritas 2 dari 4 pembuka. Bot Telegram FAQ untuk usaha kecil yang menjawab hanya dari satu berkas FAQ, meneruskan ke admin bila tidak tahu, dan berhenti otomatis saat batas biaya tercapai.",
-          "score": "20/20"
+          "slug": "usulan-k3",
+          "key": "resep-uc3"
         },
         {
-          "t": "Bot Ringkasan Email dan Berita Harian Pribadi di VPS Sendiri ke Telegram",
-          "en": "Self-Hosted Daily Email and News Digest Bot on Your Own VPS to Telegram",
-          "ser": "Serial K · 2/10",
-          "lvl": "Pemula ke Menengah",
-          "key": "resep-uc2",
-          "sum": "Prioritas 3 dari 4 pembuka. Bot terjadwal di VPS sendiri yang merangkum newsletter dan berita menjadi satu pesan Telegram tiap pagi, dengan pertahanan terhadap prompt injection tidak langsung.",
-          "score": "19/20"
+          "slug": "usulan-k2",
+          "key": "resep-uc2"
         },
         {
-          "t": "Pemantau Kesehatan VPS Otomatis yang Merangkum Log Error dan Lapor ke Telegram",
-          "en": "Automated VPS Health Monitor That Summarizes Error Logs to Telegram",
-          "ser": "Serial K · 4/10",
-          "lvl": "Menengah",
-          "key": "resep-uc4",
-          "sum": "Prioritas 4 dari 4 pembuka. Pemantau VPS yang memeriksa log secara deterministik lebih dulu, memanggil AI hanya saat ada error, lalu melaporkan ringkasannya ke Telegram dengan izin hanya-baca.",
-          "score": "19/20"
+          "slug": "usulan-k4",
+          "key": "resep-uc4"
         },
         {
-          "t": "Ekstraktor Struk Belanja, Nota, dan Faktur PDF Langsung ke CSV dan Spreadsheet",
-          "en": "Receipt and PDF Invoice Extractor Directly to CSV and Spreadsheets",
-          "ser": "Serial K · 5/10",
-          "lvl": "Pemula ke Menengah",
-          "key": "resep-uc5",
-          "sum": "Ubah foto struk, nota, dan faktur PDF menjadi baris CSV atau spreadsheet dengan skema ketat dan kolom penanda untuk dicek manusia.",
-          "score": "18/20"
+          "slug": "usulan-k5",
+          "key": "resep-uc5"
         },
         {
-          "t": "Pemeriksa Risiko Kontrak Kerja dan Perjanjian Sewa dengan Kutipan Halaman",
-          "en": "Contract and Lease Risk Checker with Page-Level Citations",
-          "ser": "Serial K · 6/10",
-          "lvl": "Pemula",
-          "key": "resep-uc6",
-          "sum": "Periksa risiko kontrak kerja atau perjanjian sewa dengan kutipan halaman, dan sembunyikan data pribadi sebelum dokumen dikirim.",
-          "score": "17/20"
+          "slug": "usulan-k6",
+          "key": "resep-uc6"
         },
         {
-          "t": "Peninjau Pull Request dan Pencegah Bocor Rahasia Otomatis di GitHub Actions",
-          "en": "Automated Pull Request Bug and Secret Leak Reviewer in GitHub Actions",
-          "ser": "Serial K · 7/10",
-          "lvl": "Menengah ke Developer",
-          "key": "resep-uc7",
-          "sum": "Pasang peninjau pull request di GitHub Actions yang menjalankan filter statis lebih dulu, memakai izin minimal, dan meminta AI hanya meninjau diff kecil serta kebocoran rahasia.",
-          "score": "18/20"
+          "slug": "usulan-k7",
+          "key": "resep-uc7"
         },
         {
-          "t": "Triase Otomatis Ratusan Ulasan Pelanggan dan Draf Balasan dengan Batch API",
-          "en": "Automated Customer Review Triage and Reply Drafts Using Batch API",
-          "ser": "Serial K · 8/10",
-          "lvl": "Menengah",
-          "key": "resep-uc8",
-          "sum": "Pilah ratusan ulasan pelanggan dan buat draf balasan lewat Batch API berdiskon 50%, dengan balasan yang tetap ditinjau manusia.",
-          "score": "17/20"
+          "slug": "usulan-k8",
+          "key": "resep-uc8"
         },
         {
-          "t": "Mesin Pencari Catatan Pribadi dan SOP Tim di Satu VPS dengan SQLite FTS5",
-          "en": "Personal Notes and Team SOP Search Engine on One VPS with SQLite FTS5",
-          "ser": "Serial K · 9/10",
-          "lvl": "Menengah ke Developer",
-          "key": "resep-uc9",
-          "sum": "Bangun pencarian catatan pribadi dan SOP tim di satu VPS dengan SQLite FTS5, ditambah embedding lokal atau API hemat, tanpa biaya SaaS vektor.",
-          "score": "17/20"
+          "slug": "usulan-k9",
+          "key": "resep-uc9"
         },
         {
-          "t": "Server MCP Read-Only untuk Tanya Laporan Penjualan di SQLite Lokal dengan Aman",
-          "en": "Safe Read-Only MCP Server to Query Local Sales Reports in SQLite",
-          "ser": "Serial K · 10/10",
-          "lvl": "Developer",
-          "key": "resep-uc10",
-          "sum": "Buat server MCP hanya-baca untuk bertanya soal laporan penjualan di SQLite lokal, dengan mode baca saja dan tanpa SQL bebas.",
-          "score": "18/20"
+          "slug": "usulan-k10",
+          "key": "resep-uc10"
         }
       ]
     },
@@ -551,23 +370,19 @@
         {
           "ser": "Serial M · Edisi Tahunan 2026",
           "lvl": "Menengah",
-          "slug": "ai-recap-2026",
-          "date": "14 Des 2026"
+          "slug": "ai-recap-2026"
         },
         {
           "lvl": "Lanjut",
-          "slug": "system-design-basics-for-ai-builders",
-          "date": "14 Des 2026"
+          "slug": "system-design-basics-for-ai-builders"
         },
         {
           "lvl": "Menengah",
-          "slug": "safe-api-key-habits-store-limit-rotate-leaked",
-          "date": "14 Des 2026"
+          "slug": "safe-api-key-habits-store-limit-rotate-leaked"
         },
         {
           "lvl": "Menengah",
-          "slug": "secure-new-vps-10-minutes-ssh-firewall-updates",
-          "date": "14 Des 2026"
+          "slug": "secure-new-vps-10-minutes-ssh-firewall-updates"
         },
         {
           "lvl": "Menengah",
@@ -607,38 +422,31 @@
         },
         {
           "lvl": "Lanjut",
-          "slug": "api-design-data-contracts-idempotency-ai-agents",
-          "date": "14 Des 2026"
+          "slug": "api-design-data-contracts-idempotency-ai-agents"
         },
         {
           "lvl": "Lanjut",
-          "slug": "choosing-data-storage-sqlite-postgres-agent-memory",
-          "date": "14 Des 2026"
+          "slug": "choosing-data-storage-sqlite-postgres-agent-memory"
         },
         {
           "lvl": "Lanjut",
-          "slug": "caching-and-rate-limiting-for-ai-apps",
-          "date": "14 Des 2026"
+          "slug": "caching-and-rate-limiting-for-ai-apps"
         },
         {
           "lvl": "Lanjut",
-          "slug": "task-queues-async-workers-ai-agent-workflows",
-          "date": "14 Des 2026"
+          "slug": "task-queues-async-workers-ai-agent-workflows"
         },
         {
           "lvl": "Lanjut",
-          "slug": "resilient-system-design-timeouts-retries-ai-fallbacks",
-          "date": "14 Des 2026"
+          "slug": "resilient-system-design-timeouts-retries-ai-fallbacks"
         },
         {
           "lvl": "Lanjut",
-          "slug": "system-observability-and-ai-agent-evaluation",
-          "date": "14 Des 2026"
+          "slug": "system-observability-and-ai-agent-evaluation"
         },
         {
           "lvl": "Lanjut",
-          "slug": "scaling-from-one-vps-to-multi-service-multi-tenant",
-          "date": "14 Des 2026"
+          "slug": "scaling-from-one-vps-to-multi-service-multi-tenant"
         }
       ]
     }

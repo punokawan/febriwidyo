@@ -18,7 +18,13 @@ function derive(tk, row, ctx) {
   const a = ctx.article(slug);
   d.prev = [SITE + 'preview/blog/' + slug + '/id/', SITE + 'preview/blog/' + slug + '/en/'];
   d.live = [SITE + 'blog/' + slug + '/id/', SITE + 'blog/' + slug + '/en/'];
-  if (a) { d.t = a.text.id.title; d.en = a.text.en.title; if (a.meta.date) d.date = dateId(a.meta.date); }
+  if (a) {
+    d.t = a.text.id.title; d.en = a.text.en.title; if (a.meta.date) d.date = dateId(a.meta.date);
+    // tingkat dari kartu artikel (meta.sc atau meta.idx); ringkasan dan skor usulan dari meta.review, "-" bila tidak ada
+    const sc = a.meta.sc, lv = sc ? sc.lvl : a.meta.idx && a.meta.idx.level;
+    if (lv) d.lvl = typeof lv === 'string' ? ctx.index.levels.find((l) => l.key === lv).id : lv.id;
+    d.sum = a.meta.review ? a.meta.review.sum : '-'; d.score = a.meta.review ? a.meta.review.score : '-';
+  }
   const s = ctx.seriesOf(slug);
   if (s) d.ser = 'Serial ' + s.letter + ' · ' + (s.articles.indexOf(slug) + 1) + '/' + (s.total || s.articles.length);
   return d;

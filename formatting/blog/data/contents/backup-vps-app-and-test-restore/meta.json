@@ -61,5 +61,33 @@
       "id": "Siapkan backup terenkripsi aplikasi VPS Ubuntu 24.04 dengan Restic dan systemd timer, kirim salinan off-site, lalu uji pemulihan ke folder sementara aman.",
       "en": "Set up encrypted backups for your Ubuntu 24.04 VPS app using Restic and a systemd timer, keep off-site copies, and run an isolated restore test cleanly."
     }
+  },
+  "rm": {
+    "sum": {
+      "en": "Schedule backups and prove the data can really be restored before you need it.",
+      "id": "Membuat backup terjadwal dan membuktikan data benar-benar bisa dipulihkan sebelum dibutuhkan."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Beginner to intermediate"
+        ],
+        [
+          "Schedule",
+          "Published 8 Dec 2026"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Pemula ke menengah"
+        ],
+        [
+          "Jadwal",
+          "Terbit 8 Des 2026"
+        ]
+      ]
+    }
   }
 }

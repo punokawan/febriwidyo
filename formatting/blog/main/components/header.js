@@ -5,7 +5,7 @@ const { escAttr } = require('../lib/util.js');
 function header(ctx, L) {
   const ui = ctx.site.ui[L];
   const links = ui.nav.map(([href, label]) => {
-    if (href === 'blog') return '<a href="' + ctx.site.blogUrl + '" aria-current="page">' + label + '</a>';
+    if (href === 'blog') return '<a href="' + ctx.blogHome + '" aria-current="page">' + label + '</a>';
     return '<a href="' + ctx.site.base + href + '">' + label + '</a>';
   }).join('');
   const sw = (l) => '<a href="' + (l === ctx.page ? './' : '../' + l + '/') + '" data-l="' + l + '" hreflang="' + l + '" aria-current="' + (l === L) + '">' + l.toUpperCase() + '</a>';

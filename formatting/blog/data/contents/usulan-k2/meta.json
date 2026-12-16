@@ -37,5 +37,9 @@
       "id": "Bot Ringkasan Email dan Berita Harian Pribadi di VPS Sendiri ke Telegram",
       "en": "Self-Hosted Daily Email and News Digest Bot on Your Own VPS to Telegram"
     }
+  },
+  "review": {
+    "sum": "Prioritas 3 dari 4 pembuka. Bot terjadwal di VPS sendiri yang merangkum newsletter dan berita menjadi satu pesan Telegram tiap pagi, dengan pertahanan terhadap prompt injection tidak langsung.",
+    "score": "19/20"
   }
 }

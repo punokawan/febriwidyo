@@ -63,5 +63,45 @@
   "slide": {
     "id": "Kebiasaan Aman API Key",
     "en": "Safe API Key Habits"
+  },
+  "rm": {
+    "sum": {
+      "en": "Three simple habits that keep API keys from leaking or being misused.",
+      "id": "Tiga kebiasaan sederhana agar kunci API tidak bocor atau disalahgunakan."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Beginner"
+        ],
+        [
+          "Schedule",
+          "Estimated 23 Dec 2026"
+        ],
+        [
+          "Type",
+          "Evergreen"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Pemula"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 23 Des 2026"
+        ],
+        [
+          "Jenis",
+          "Evergreen"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet: outline only",
+      "id": "Belum ditulis: baru kerangka"
+    }
   }
 }

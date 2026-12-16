@@ -54,5 +54,33 @@
     "id": "Timeout, retry, fallback",
     "en": "Timeouts, retries, fallbacks",
     "img": "sa-b6"
+  },
+  "rm": {
+    "sum": {
+      "en": "Prepare for failing services or models with timeouts, retries, circuit breakers, and backup models.",
+      "id": "Menyiapkan sistem saat layanan atau model AI gagal: batas waktu, coba ulang, pemutus, dan model cadangan."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Intermediate to advanced"
+        ],
+        [
+          "Schedule",
+          "Estimated 5 Feb 2027"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Menengah ke lanjutan"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 5 Feb 2027"
+        ]
+      ]
+    }
   }
 }

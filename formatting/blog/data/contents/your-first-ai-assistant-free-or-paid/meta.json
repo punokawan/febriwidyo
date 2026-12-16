@@ -54,5 +54,38 @@
       "id": "Asisten AI Pertama: Pilih Gratis atau…",
       "en": "Your First AI Assistant: Free or Paid?"
     }
+  },
+  "slide": {
+    "id": "Asisten AI Pertama: Pilih Gratis atau…",
+    "en": "Your First AI Assistant: Free or Paid?",
+    "own": "slide"
+  },
+  "rm": {
+    "sum": {
+      "en": "Compare free and low-cost plans of popular AI assistants, and when an upgrade is worth it.",
+      "id": "Membandingkan versi gratis dan paket murah asisten AI populer, serta kapan perlu naik paket."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Beginner"
+        ],
+        [
+          "Schedule",
+          "Preview draft, awaiting fact-check"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Pemula"
+        ],
+        [
+          "Jadwal",
+          "Draf pratinjau, menunggu cek fakta"
+        ]
+      ]
+    }
   }
 }

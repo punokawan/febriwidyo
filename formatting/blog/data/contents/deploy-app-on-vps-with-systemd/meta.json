@@ -71,5 +71,33 @@
       "id": "Panduan deploy aplikasi web pertamamu di VPS Ubuntu 24.04 memakai systemd: akun non-sudo, hardening dasar, log journalctl, update versi, dan rollback sederhana.",
       "en": "Deploy your first web app on an Ubuntu 24.04 VPS with systemd: non-sudo service user, safe hardening, journalctl logs, version updates, and simple rollback."
     }
+  },
+  "rm": {
+    "sum": {
+      "en": "Run your app as a systemd service so it restarts on its own after a crash or reboot.",
+      "id": "Menjalankan aplikasi sebagai layanan systemd agar hidup lagi otomatis setelah crash atau reboot."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Beginner"
+        ],
+        [
+          "Schedule",
+          "Published 8 Dec 2026"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Pemula"
+        ],
+        [
+          "Jadwal",
+          "Terbit 8 Des 2026"
+        ]
+      ]
+    }
   }
 }

@@ -46,5 +46,45 @@
       "id": "Skill, plugin, MCP, dan project: apa…",
       "en": "Skills, plugins, MCP, and projects: w…"
     }
+  },
+  "slide": {
+    "id": "Skill, plugin, MCP, dan project: apa bedanya dan kapan dipakai",
+    "en": "Skills, plugins, MCP, and projects: what differs and when to use each"
+  },
+  "imgAlt": {
+    "id": "Kotak alat, colokan, konektor, dan folder tersusun pada tingkat kaca biru.",
+    "en": "A toolbox, plug, connector, and folder are arranged on blue glass tiers."
+  },
+  "rm": {
+    "sum": {
+      "en": "Ways to extend AI, explained like onboarding a new hire: SOPs, app access, and a desk.",
+      "id": "Cara memperluas kemampuan AI dengan perumpamaan menyiapkan karyawan baru: SOP, akses aplikasi, dan meja kerja."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Intermediate"
+        ],
+        [
+          "Schedule",
+          "Estimated 2 Feb 2027"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Menengah"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 2 Feb 2027"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet: outline only",
+      "id": "Belum ditulis: baru kerangka"
+    }
   }
 }

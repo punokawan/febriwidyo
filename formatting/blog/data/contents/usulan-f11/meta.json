@@ -33,5 +33,45 @@
       "id": "Trik Terminal: Cari File, Baca Log,…",
       "en": "Terminal Tricks: Find Files, Read Logs,…"
     }
+  },
+  "rm": {
+    "sum": {
+      "en": "The terminal commands that save the most time when running a server.",
+      "id": "Perintah terminal yang paling sering menghemat waktu saat mengurus server."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Beginner"
+        ],
+        [
+          "Schedule",
+          "Estimated 13 Jan 2027"
+        ],
+        [
+          "Type",
+          "Evergreen"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Pemula"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 13 Jan 2027"
+        ],
+        [
+          "Jenis",
+          "Evergreen"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet: outline only",
+      "id": "Belum ditulis: baru kerangka"
+    }
   }
 }

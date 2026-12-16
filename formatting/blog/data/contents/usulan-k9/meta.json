@@ -37,5 +37,9 @@
       "id": "Mesin Pencari Catatan Pribadi dan SOP Tim di Satu VPS dengan SQLite FTS5",
       "en": "Personal Notes and Team SOP Search Engine on One VPS with SQLite FTS5"
     }
+  },
+  "review": {
+    "sum": "Bangun pencarian catatan pribadi dan SOP tim di satu VPS dengan SQLite FTS5, ditambah embedding lokal atau API hemat, tanpa biaya SaaS vektor.",
+    "score": "17/20"
   }
 }

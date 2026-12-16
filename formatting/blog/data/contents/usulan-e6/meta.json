@@ -33,5 +33,37 @@
       "id": "Sorting: Dari Bubble Sort ke sorted()…",
       "en": "Sorting: From Bubble Sort to Python…"
     }
+  },
+  "rm": {
+    "sum": {
+      "en": "Bubble sort to grasp the idea, sorted() for real work.",
+      "id": "Bubble sort untuk memahami ide, sorted() untuk kerja nyata."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Intermediate"
+        ],
+        [
+          "Schedule",
+          "Estimated 25 Mar 2027"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Menengah"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 25 Mar 2027"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet: outline only",
+      "id": "Belum ditulis: baru kerangka"
+    }
   }
 }

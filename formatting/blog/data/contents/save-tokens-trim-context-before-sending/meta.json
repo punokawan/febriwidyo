@@ -54,5 +54,50 @@
       "id": "Hemat Token: Rapikan Konteks Sebelum…",
       "en": "Save Tokens: Trim Your Context Before…"
     }
+  },
+  "slide": {
+    "id": "Hemat Token: Rapikan Konteks Sebelum…",
+    "en": "Save Tokens: Trim Your Context Before…",
+    "own": "slide"
+  },
+  "rm": {
+    "sum": {
+      "en": "Cut unneeded context so costs drop without hurting answer quality.",
+      "id": "Memangkas konteks yang tidak perlu agar biaya turun tanpa menurunkan mutu jawaban."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Beginner to intermediate"
+        ],
+        [
+          "Schedule",
+          "Estimated 30 Dec 2026"
+        ],
+        [
+          "Type",
+          "Evergreen"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Pemula ke menengah"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 30 Des 2026"
+        ],
+        [
+          "Jenis",
+          "Evergreen"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet: outline only",
+      "id": "Belum ditulis: baru kerangka"
+    }
   }
 }

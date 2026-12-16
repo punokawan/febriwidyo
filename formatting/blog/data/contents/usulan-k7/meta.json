@@ -37,5 +37,9 @@
       "id": "Peninjau Pull Request dan Pencegah Bocor Rahasia Otomatis di GitHub Actions",
       "en": "Automated Pull Request Bug and Secret Leak Reviewer in GitHub Actions"
     }
+  },
+  "review": {
+    "sum": "Pasang peninjau pull request di GitHub Actions yang menjalankan filter statis lebih dulu, memakai izin minimal, dan meminta AI hanya meninjau diff kecil serta kebocoran rahasia.",
+    "score": "18/20"
   }
 }

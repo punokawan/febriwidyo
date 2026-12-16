@@ -33,5 +33,37 @@
       "id": "Pantau Pemakaian AI dan Atur Batas Belanja",
       "en": "Track AI Usage and Set Spending Caps"
     }
+  },
+  "rm": {
+    "sum": {
+      "en": "Track API usage and set spending caps and alerts before the bill grows.",
+      "id": "Memantau pemakaian API dan memasang batas belanja serta alarm sebelum tagihan membengkak."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Beginner to intermediate"
+        ],
+        [
+          "Schedule",
+          "Not scheduled yet"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Pemula ke menengah"
+        ],
+        [
+          "Jadwal",
+          "Belum dijadwalkan"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet: outline only",
+      "id": "Belum ditulis: baru kerangka"
+    }
   }
 }

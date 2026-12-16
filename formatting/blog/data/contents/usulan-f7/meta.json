@@ -33,5 +33,45 @@
       "id": "Model Terbaru dan Kapan Layak Pindah",
       "en": "Latest Models and When to Switch"
     }
+  },
+  "rm": {
+    "sum": {
+      "en": "A table of the latest models and the signs that switching is worth it.",
+      "id": "Tabel model terbaru dan tanda kapan perpindahan model memang sepadan."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Intermediate"
+        ],
+        [
+          "Schedule",
+          "Estimated 10 Mar 2027"
+        ],
+        [
+          "Type",
+          "Changes fast"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Menengah"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 10 Mar 2027"
+        ],
+        [
+          "Jenis",
+          "Cepat basi"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet: outline only",
+      "id": "Belum ditulis: baru kerangka"
+    }
   }
 }

@@ -33,5 +33,37 @@
       "id": "Rekursi dan Memoization: Awal Dynamic…",
       "en": "Recursion and Memoization: A First Look…"
     }
+  },
+  "rm": {
+    "sum": {
+      "en": "Draw the call tree, find repeated work, then store the results.",
+      "id": "Gambar pohon panggilan, temukan kerja berulang, lalu simpan hasilnya."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Intermediate"
+        ],
+        [
+          "Schedule",
+          "Estimated 8 Apr 2027"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Menengah"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 8 Apr 2027"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet: outline only",
+      "id": "Belum ditulis: baru kerangka"
+    }
   }
 }

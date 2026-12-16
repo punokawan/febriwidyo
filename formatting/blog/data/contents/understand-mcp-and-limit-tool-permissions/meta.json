@@ -50,5 +50,37 @@
       "id": "Kenali MCP dan Batasi Izin Tools",
       "en": "Understand MCP and Limit Tool Permissions"
     }
+  },
+  "imgAlt": {
+    "id": "Hub konektor porselen krem dengan lima soket bulat: dua soket tersambung kabel kaca biru periwinkle yang melewati lengkung kecil bergembok emas menuju map dan kunci pas mungil, sedangkan tiga soket lain tertutup, di atas podium krem besar.",
+    "en": "A cream porcelain connector hub with five round sockets: two are plugged with periwinkle-blue glass cables that pass under a small arch holding a gold padlock to a tiny folder and wrench, while the other three sockets are capped, on a large cream podium."
+  },
+  "rm": {
+    "sum": {
+      "en": "How MCP connects tools to AI agents, and how to keep their permissions tight and safe.",
+      "id": "Cara kerja MCP untuk menyambungkan tools ke agent AI, dan cara membatasi izinnya agar aman."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Intermediate to advanced"
+        ],
+        [
+          "Schedule",
+          "Preview draft, awaiting fact-check"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Menengah ke lanjutan"
+        ],
+        [
+          "Jadwal",
+          "Draf pratinjau, menunggu cek fakta"
+        ]
+      ]
+    }
   }
 }

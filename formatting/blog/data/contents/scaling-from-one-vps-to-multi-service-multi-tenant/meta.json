@@ -54,5 +54,37 @@
     "id": "Skala dan multi-tenant",
     "en": "Scaling and multi-tenant",
     "img": "sa-b8"
+  },
+  "rm": {
+    "sum": {
+      "en": "When and how to split one VPS into several services and keep each customer's data apart.",
+      "id": "Kapan dan bagaimana memecah satu VPS menjadi beberapa layanan, serta memisahkan data antarpelanggan."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Intermediate to advanced"
+        ],
+        [
+          "Schedule",
+          "Estimated 19 Feb 2027"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Menengah ke lanjutan"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 19 Feb 2027"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet",
+      "id": "Belum ditulis"
+    }
   }
 }

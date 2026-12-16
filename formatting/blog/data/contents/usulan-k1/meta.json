@@ -33,5 +33,9 @@
       "id": "Agen Catatan Rapat dan Rekaman Suara Jadi Daftar Tugas Siap Eksekusi",
       "en": "Meeting Notes and Voice Recording Agent That Outputs Actionable Task Lists"
     }
+  },
+  "review": {
+    "sum": "Prioritas 1 dari 4 pembuka. Unggah rekaman atau transkrip rapat campur Indonesia dan Inggris, lalu dapatkan daftar keputusan, tugas, PIC, dan tenggat yang siap ditempel ke Trello, Notion, atau Sheets.",
+    "score": "18/20"
   }
 }

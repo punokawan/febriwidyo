@@ -50,5 +50,45 @@
       "id": "Vibe coding: membuat prototipe aplika…",
       "en": "Vibe coding: building your first app…"
     }
+  },
+  "slide": {
+    "id": "Vibe coding: membuat prototipe aplikasi pertama dengan bantuan AI",
+    "en": "Vibe coding: building your first app prototype with AI"
+  },
+  "imgAlt": {
+    "id": "Sosok biru di atas tangga menghadap sketsa aplikasi di layar ponsel.",
+    "en": "A blue figure atop steps faces an app wireframe on a phone screen."
+  },
+  "rm": {
+    "sum": {
+      "en": "Build a prototype with AI and no-setup builders, estimate the cost, and know when to ask a developer to review.",
+      "id": "Langkah membuat prototipe dengan AI, builder tanpa setup, perkiraan biaya, dan kapan minta developer memeriksa."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Beginner builder"
+        ],
+        [
+          "Schedule",
+          "Estimated 16 Feb 2027"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Builder pemula"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 16 Feb 2027"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet: outline only",
+      "id": "Belum ditulis: baru kerangka"
+    }
   }
 }

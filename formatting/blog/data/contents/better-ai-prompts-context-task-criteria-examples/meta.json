@@ -73,5 +73,41 @@
       "id": "Prompt yang lebih baik: konteks, tuga…",
       "en": "Better prompts: context, task, criter…"
     }
+  },
+  "slide": {
+    "id": "Prompt yang lebih baik: konteks, tugas, kriteria, dan contoh",
+    "en": "Better AI Prompts: Context, Task, Criteria, Examples"
+  },
+  "imgAlt": {
+    "id": "Empat tingkat kaca biru berikon mengarah ke gelembung jawaban.",
+    "en": "Empat tingkat kaca biru berikon mengarah ke gelembung jawaban."
+  },
+  "rm": {
+    "sum": {
+      "en": "How to brief AI so it hands back finished work instead of loose ideas.",
+      "id": "Cara memberi tugas supaya AI menyerahkan hasil jadi, bukan sekadar ide."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Beginner"
+        ],
+        [
+          "Schedule",
+          "Preview draft, awaiting fact-check"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Pemula"
+        ],
+        [
+          "Jadwal",
+          "Draf pratinjau, menunggu cek fakta"
+        ]
+      ]
+    }
   }
 }

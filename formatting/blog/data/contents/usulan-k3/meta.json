@@ -37,5 +37,9 @@
       "id": "Asisten FAQ Usaha Kecil di Telegram dengan Batas Biaya Ketat dan Anti Halusinasi",
       "en": "Small Business FAQ Assistant on Telegram with Strict Cost Caps and Grounded Answers"
     }
+  },
+  "review": {
+    "sum": "Prioritas 2 dari 4 pembuka. Bot Telegram FAQ untuk usaha kecil yang menjawab hanya dari satu berkas FAQ, meneruskan ke admin bila tidak tahu, dan berhenti otomatis saat batas biaya tercapai.",
+    "score": "20/20"
   }
 }

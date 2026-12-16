@@ -22,8 +22,8 @@ function aside(ctx, art, L) {
     '      <button type="button" data-share="copy" data-done="' + ui.linkCopied + '" aria-label="' + ui.copyLink + '">' + SVG.copy + '</button>\n    </div><p class="share-status" aria-live="polite"></p>';
   return '<aside class="aside">\n' +
     '    <div class="cta-dark"><p class="kicker">' + esc(f.ctaKicker || ui.ctaKicker) + '</p><h3>' + esc(f.ctaTitle) + '</h3><p>' + esc(f.ctaText) + '</p><a class="btn btn-lime btn-block" href="' + ctx.mdHooks.link(f.ctaHref, L) + '">' + esc(f.ctaBtn) + '</a></div>\n' +
-    (ser ? '    <div class="side-card"><p class="kicker">' + ui.seriesKicker + '</p><h3>' + ser.title[L] + '</h3><p>' + (art.meta.sideNote ? esc(art.meta.sideNote[L]) : fill(ui.seriesNote, { l: ser.letter, p, n })) + also + '</p><a class="more" href="' + ctx.seriesHref(ser, ctx.page) + '">' + ui.wholeSeries + '</a><br><a class="more" href="' + ctx.site.blogUrl + '">' + ui.allArticles + '</a></div>\n'
-      : '    <div class="side-card"><p class="kicker">' + esc(art.meta.sideCard.kicker[L]) + '</p><h3>' + esc(art.meta.sideCard.title[L]) + '</h3><p>' + esc(art.meta.sideCard.note[L]) + '</p><a class="more" href="' + ctx.site.blogUrl + '">' + ui.allArticles + '</a></div>\n') +
+    (ser ? '    <div class="side-card"><p class="kicker">' + ui.seriesKicker + '</p><h3>' + ser.title[L] + '</h3><p>' + (art.meta.sideNote ? esc(art.meta.sideNote[L]) : fill(ui.seriesNote, { l: ser.letter, p, n })) + also + '</p><a class="more" href="' + ctx.seriesHref(ser, ctx.page) + '">' + ui.wholeSeries + '</a><br><a class="more" href="' + ctx.blogHome + '">' + ui.allArticles + '</a></div>\n'
+      : '    <div class="side-card"><p class="kicker">' + esc(art.meta.sideCard.kicker[L]) + '</p><h3>' + esc(art.meta.sideCard.title[L]) + '</h3><p>' + esc(art.meta.sideCard.note[L]) + '</p><a class="more" href="' + ctx.blogHome + '">' + ui.allArticles + '</a></div>\n') +
     '    <div class="side-card"><p class="kicker">' + ui.shareKicker + '</p><h3>' + ui.shareTitle + '</h3>' + share + '</div>\n  </aside>';
 }
 module.exports = aside;

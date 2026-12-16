@@ -33,5 +33,37 @@
       "id": "List, Dict, Set, Stack, Queue: Pilih…",
       "en": "List, Dict, Set, Stack, Queue: Choose…"
     }
+  },
+  "rm": {
+    "sum": {
+      "en": "Pick a data structure based on the operations your app uses most.",
+      "id": "Pilih struktur data dari operasi yang paling sering dipakai aplikasi."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Beginner to intermediate"
+        ],
+        [
+          "Schedule",
+          "Estimated 25 Feb 2027"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Pemula ke menengah"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 25 Feb 2027"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet: outline only",
+      "id": "Belum ditulis: baru kerangka"
+    }
   }
 }

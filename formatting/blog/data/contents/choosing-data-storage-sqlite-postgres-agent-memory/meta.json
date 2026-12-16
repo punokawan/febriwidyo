@@ -54,5 +54,33 @@
     "id": "Penyimpanan data",
     "en": "Data storage",
     "img": "sa-b3"
+  },
+  "rm": {
+    "sum": {
+      "en": "When SQLite is enough, when to move to PostgreSQL or object storage, and where agent memory lives.",
+      "id": "Kapan cukup SQLite, kapan perlu PostgreSQL atau penyimpanan objek, dan di mana memori agent disimpan."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Intermediate"
+        ],
+        [
+          "Schedule",
+          "Estimated 15 Jan 2027"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Menengah"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 15 Jan 2027"
+        ]
+      ]
+    }
   }
 }

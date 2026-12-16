@@ -1,6 +1,7 @@
 {
   "base": "https://punokawan.github.io/febriwidyo/",
   "blogUrl": "https://punokawan.github.io/febriwidyo/blog/",
+  "previewBlogUrl": "https://punokawan.github.io/febriwidyo/preview/formatting/blog/",
   "author": { "name": "Febrianto Widyoutomo", "mark": "FW" },
   "themeColor": "#f7f4ec",
   "blogName": "Blog Febrianto Widyoutomo",

@@ -73,5 +73,41 @@
       "id": "Memilih Model AI: Pahami Perbedaan da…",
       "en": "Choosing an AI Model: Differences and…"
     }
+  },
+  "slide": {
+    "id": "Memilih Model AI: Pahami Perbedaan dan Benchmark",
+    "en": "Choosing an AI Model: Differences and Benchmarks"
+  },
+  "imgAlt": {
+    "id": "Tiga grafik batang kaca biru mengelilingi timbangan.",
+    "en": "Tiga grafik batang kaca biru mengelilingi timbangan."
+  },
+  "rm": {
+    "sum": {
+      "en": "Why there are so many AI models and how to read benchmarks without being fooled by numbers.",
+      "id": "Kenapa model AI ada banyak dan cara membaca benchmark tanpa terkecoh angka."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Beginner to intermediate"
+        ],
+        [
+          "Schedule",
+          "Preview draft, awaiting fact-check"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Pemula ke menengah"
+        ],
+        [
+          "Jadwal",
+          "Draf pratinjau, menunggu cek fakta"
+        ]
+      ]
+    }
   }
 }

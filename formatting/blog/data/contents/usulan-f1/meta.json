@@ -33,5 +33,45 @@
       "id": "Memilih Penyedia Inference API: Model,…",
       "en": "Choosing an Inference API Provider:…"
     }
+  },
+  "rm": {
+    "sum": {
+      "en": "Compare AI model API providers on model choice, pricing, and rate limits.",
+      "id": "Membandingkan penyedia API model AI dari sisi pilihan model, tarif, dan batas pakai."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Builder"
+        ],
+        [
+          "Schedule",
+          "Estimated 3 Feb 2027"
+        ],
+        [
+          "Type",
+          "Changes fast"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Builder"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 3 Feb 2027"
+        ],
+        [
+          "Jenis",
+          "Cepat basi"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet: outline only",
+      "id": "Belum ditulis: baru kerangka"
+    }
   }
 }

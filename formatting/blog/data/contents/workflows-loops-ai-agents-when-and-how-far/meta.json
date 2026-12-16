@@ -50,5 +50,45 @@
       "id": "Workflow, loop, dan agent AI: kapan d…",
       "en": "Workflows, loops, and AI agents: when…"
     }
+  },
+  "slide": {
+    "id": "Workflow, loop, dan agent AI: kapan dipakai dan sejauh apa",
+    "en": "Workflows, loops, and AI agents: when to use each and how far"
+  },
+  "imgAlt": {
+    "id": "Panah melingkar menghubungkan robot biru dengan gerbang bertanda centang emas.",
+    "en": "A circular arrow links a blue robot to a gate with a gold checkmark."
+  },
+  "rm": {
+    "sum": {
+      "en": "Choose between fixed steps, looping AI, and agents, with their costs, risks, and permission limits.",
+      "id": "Pilihan antara langkah tetap, AI yang mengulang, dan agent, beserta biaya, risiko, dan batas wewenangnya."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Intermediate"
+        ],
+        [
+          "Schedule",
+          "Estimated 9 Feb 2027"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Menengah"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 9 Feb 2027"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet: outline only",
+      "id": "Belum ditulis: baru kerangka"
+    }
   }
 }

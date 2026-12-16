@@ -54,5 +54,33 @@
     "id": "API, kontrak data, idempotency",
     "en": "API, data contracts, idempotency",
     "img": "sa-b2"
+  },
+  "rm": {
+    "sum": {
+      "en": "Design clear APIs and data contracts, plus idempotency so agent actions never run twice.",
+      "id": "Merancang API dan kontrak data yang jelas, plus idempotency agar aksi agent tidak terulang dua kali."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Intermediate"
+        ],
+        [
+          "Schedule",
+          "Estimated 8 Jan 2027"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Menengah"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 8 Jan 2027"
+        ]
+      ]
+    }
   }
 }

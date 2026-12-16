@@ -33,5 +33,45 @@
       "id": "Gateway Model (OpenRouter): Untung dan…",
       "en": "Model Gateways (OpenRouter): Pros and Cons"
     }
+  },
+  "rm": {
+    "sum": {
+      "en": "One key for many models: what you gain and what to watch out for.",
+      "id": "Satu kunci untuk banyak model: kemudahan yang didapat dan hal yang perlu diwaspadai."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Builder"
+        ],
+        [
+          "Schedule",
+          "Estimated 10 Feb 2027"
+        ],
+        [
+          "Type",
+          "Changes fast"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Builder"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 10 Feb 2027"
+        ],
+        [
+          "Jenis",
+          "Cepat basi"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet: outline only",
+      "id": "Belum ditulis: baru kerangka"
+    }
   }
 }
