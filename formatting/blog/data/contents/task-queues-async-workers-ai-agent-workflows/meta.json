@@ -30,5 +30,29 @@
       "id": "Antrean dan worker asinkron",
       "en": "Queues and async workers"
     }
+  },
+  "idx": {
+    "cat": "developer",
+    "level": "adv",
+    "tags": "system design ai agent",
+    "out": {
+      "id": "Setelah membaca, kamu bisa merancang antrean untuk tugas agent AI yang panjang.",
+      "en": "After reading, you can design queues for long AI agent tasks."
+    },
+    "sTag": {
+      "id": {
+        "text": "Serial B · 5/8",
+        "title": "Bagian 5 dari 8, Serial B"
+      },
+      "en": {
+        "text": "Series B · 5/8",
+        "title": "Part 5 of 8, Series B"
+      }
+    }
+  },
+  "slide": {
+    "id": "Antrean dan worker asinkron",
+    "en": "Queues and async workers",
+    "img": "sa-b5"
   }
 }

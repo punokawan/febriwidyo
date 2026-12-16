@@ -1,0 +1,67 @@
+{
+  "slug": "secure-new-vps-10-minutes-ssh-firewall-updates",
+  "series": "F",
+  "status": "published",
+  "date": "2026-12-14",
+  "cat": "infra",
+  "code": "F12",
+  "readMin": {
+    "id": 4,
+    "en": 5
+  },
+  "hero": "t12-1",
+  "seo": {
+    "ogImage": "t12-1.webp",
+    "twitterImage": "t12-1.webp",
+    "ldImage": "t12-1.webp",
+    "dateModified": "2026-12-14"
+  },
+  "related": [
+    "store-secrets-and-api-keys-safely-vps",
+    "safe-api-key-habits-store-limit-rotate-leaked"
+  ],
+  "card": {
+    "id": "Checklist 10 menit mengamankan VPS Ubuntu baru: pasang SSH key Ed25519, matikan login password, aktifkan firewall UFW, dan nyalakan update otomatis aman.",
+    "en": "A 10-minute checklist to secure a new Ubuntu VPS: add an Ed25519 SSH key, disable password login, enable the UFW firewall, and verify automatic updates."
+  },
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Amankan VPS Baru dalam 10 Menit",
+      "en": "Secure a New VPS in 10 Minutes"
+    }
+  },
+  "start": {
+    "id": {
+      "text": "Baru menyewa VPS? Mulai di F12",
+      "detail": "Checklist singkat: SSH key, firewall, dan update otomatis."
+    },
+    "en": {
+      "text": "Just rented a VPS? Start at F12",
+      "detail": "A short checklist: SSH key, firewall, and automatic updates."
+    }
+  },
+  "idx": {
+    "cat": "security",
+    "level": "mid",
+    "tags": "vps ssh firewall ubuntu",
+    "out": {
+      "id": "Setelah membaca, kamu bisa mengamankan VPS baru dengan SSH key, firewall, dan update otomatis.",
+      "en": "After reading, you can secure a new VPS with SSH keys, firewall, and auto-updates."
+    },
+    "sTag": {
+      "id": {
+        "text": "Serial F · 1/14",
+        "title": "Bagian 1 dari 14, Serial F"
+      },
+      "en": {
+        "text": "Series F · 1/14",
+        "title": "Part 1 of 14, Series F"
+      }
+    }
+  },
+  "slide": {
+    "id": "Amankan VPS Baru",
+    "en": "Secure a New VPS"
+  }
+}

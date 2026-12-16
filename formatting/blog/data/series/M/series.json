@@ -1,0 +1,135 @@
+{
+  "letter": "M",
+  "slug": "series-monthly-tech-ai-recap",
+  "codePrefix": "M",
+  "title": {
+    "id": "Rekap Bulanan Tech & AI",
+    "en": "Monthly Tech & AI Recap"
+  },
+  "theme": {
+    "accent": "#2f6b14"
+  },
+  "articles": [
+    "ai-recap-2026"
+  ],
+  "soon": [
+    {
+      "code": "M1",
+      "state": {
+        "id": "Usulan",
+        "en": "Proposal"
+      },
+      "title": {
+        "id": "Edisi bulanan mulai Januari 2027",
+        "en": "Monthly editions start January 2027"
+      }
+    }
+  ],
+  "dateModified": "2026-12-14",
+  "ogImage": "ai-recap-2026/2026-12-11-ai-recap-2026-hero-a-sosial-v1.png",
+  "head": {
+    "id": {
+      "title": "Serial M: Rekap Bulanan Tech & AI | Febrianto Widyoutomo",
+      "desc": "Serial M: tiap tanggal 1, rekap tech dan AI bulan sebelumnya. Rekap AI 2026 adalah edisi tahunan (M0); edisi bulanan mulai Januari 2027."
+    },
+    "en": {
+      "title": "Series M: Monthly Tech & AI Recap | Febrianto Widyoutomo",
+      "desc": "Series M: on the 1st of every month, a recap of the previous month in tech and AI. AI Recap 2026 is the annual edition (M0); monthly editions start in January 2027."
+    }
+  },
+  "text": {
+    "id": {
+      "accent": "Rekap Bulanan Tech & AI",
+      "sub": "Tiap tanggal 1, rekap tech dan AI bulan sebelumnya. Rekap AI 2026 menjadi edisi tahunan (M0); edisi bulanan mulai Januari 2027 (M1 dan seterusnya).",
+      "start": {
+        "title": "Mulai dari mana?",
+        "intro": "Serial M merekap tech dan AI bulan sebelumnya, terbit tiap tanggal 1. Rekap AI 2026 menjadi edisi tahunan (M0).",
+        "note": "Judul edisi bulanan akan ditambahkan saat edisinya terbit.",
+        "extra": [
+          {
+            "text": "Menunggu rekap bulanan? M1 belum terbit",
+            "detail": "Edisi bulanan mulai Januari 2027 (M1 dan seterusnya)."
+          }
+        ]
+      },
+      "orderTitle": "Urutan baca",
+      "route": {
+        "main": {
+          "cls": "rm-main",
+          "tag": "Edisi tahunan",
+          "title": "Rekap 2026",
+          "text": "Mulai dari M0.",
+          "key": "main"
+        },
+        "fork": "Lanjutan, berurutan",
+        "next": [
+          {
+            "cls": "rm-opt",
+            "tag": "Edisi bulanan",
+            "title": "Mulai Januari 2027",
+            "text": "Tiap tanggal 1, rekap bulan sebelumnya.",
+            "key": "soon",
+            "soon": {
+              "code": "M1",
+              "title": "Edisi bulanan mulai Januari 2027",
+              "state": "Belum terbit"
+            }
+          }
+        ]
+      },
+      "warn": "Nama model, harga, kuota, dan versi perangkat lunak cepat berubah. Setiap artikel mencantumkan sumber dan tanggal tinjauannya.",
+      "listTitle": "Daftar artikel",
+      "blurb": "Tiap tanggal 1, rekap tech dan AI bulan sebelumnya.",
+      "coverBadge": "Bulanan"
+    },
+    "en": {
+      "accent": "Monthly Tech & AI Recap",
+      "sub": "On the 1st of every month, a recap of the previous month in tech and AI. AI Recap 2026 is the annual edition (M0); monthly editions start in January 2027 (M1 onward).",
+      "start": {
+        "title": "Where should I start?",
+        "intro": "Series M recaps the previous month in tech and AI, published on the 1st of every month. AI Recap 2026 is the annual edition (M0).",
+        "note": "Monthly edition titles will be added when each edition is published.",
+        "extra": [
+          {
+            "text": "Waiting for the monthly recap? M1 is not yet published",
+            "detail": "Monthly editions start in January 2027 (M1 onward)."
+          }
+        ]
+      },
+      "orderTitle": "Reading order",
+      "route": {
+        "main": {
+          "cls": "rm-main",
+          "tag": "Annual edition",
+          "title": "2026 recap",
+          "text": "Start with M0.",
+          "key": "main"
+        },
+        "fork": "Next, in order",
+        "next": [
+          {
+            "cls": "rm-opt",
+            "tag": "Monthly editions",
+            "title": "Starting January 2027",
+            "text": "On the 1st of every month, a recap of the previous month.",
+            "key": "soon",
+            "soon": {
+              "code": "M1",
+              "title": "Monthly editions start January 2027",
+              "state": "Not yet published"
+            }
+          }
+        ]
+      },
+      "warn": "Model names, prices, quotas, and software versions change quickly. Each article lists its sources and review date.",
+      "listTitle": "Article list",
+      "blurb": "On the 1st of every month, a recap of the previous month in tech and AI.",
+      "coverBadge": "Monthly"
+    }
+  },
+  "indexCover": {
+    "dir": "series-covers",
+    "base": "rekap",
+    "v": 1
+  }
+}

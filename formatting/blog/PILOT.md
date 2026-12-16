@@ -1,8 +1,39 @@
-# Pilot formatting blog febriwidyo (Serial A dan B)
+# Formatting blog febriwidyo (pilot A dan B, fase 1: semua yang live)
 
 Dikerjakan oleh: IT Gatotkaca. Tanpa push. `template/`, `blog/`, `preview/blog/` tidak diubah (dicek dengan diff -rq terhadap isi dasar-formatting-9d69309.tgz: kosong).
 
-## Hasil singkat
+## Fase 1 migrasi (16 Des 2026): semua yang live
+
+Dikerjakan oleh: IT Gatotkaca. Dasar master 26fe703. Tanpa push. Semua halaman `blog/` live kini dibangun dari data ke `preview/formatting/blog/`: 20 artikel (17 A/B + ai-recap-2026, safe-api-key-habits-store-limit-rotate-leaked, secure-new-vps-10-minutes-ssh-firewall-updates), 4 seri (A, B, F, M) beserta series-covers/, start-here, glosarium, indeks id/ dan en/ (tab Posts dan tab Serial), feed.xml, pengalihan akar, dan sitemap-blog.xml (berkas terpisah, tidak menimpa sitemap.xml akar). 281 berkas.
+
+Pola data baru:
+- `data/index.json`: urutan 20 slug, featured, urutan seri, kategori, tag, tingkat, teks indeks. Per artikel, `idx` di meta.json (cat, level, tags, out, sTag; opsional `card` bila teks kartu indeks beda dari `card`, `catLabel`) dan `slide` (judul lembar slider). Per seri: `blurb`, `coverBadge`, `indexCover`. Layout posts.js dan series.js membangun tab dari data ini, bukan salinan.
+- Seri sebagian terbit (F 14 bagian, M 1 bagian): `total` di series.json untuk jumlah penuh, `meta.code` bila kode bukan awalan+nomor (F12, F10, M0), larik `soon` untuk entri berikut yang belum terbit (muncul di pager dan simpul "segera" rute). Artikel yang belum live DILEWATI, bukan dibuat sebagai entri draft: paling sederhana, hitungan dan kartu sama dengan live. Fase 2 cukup menambah folder artikel dan memindahkan slug dari `soon` ke `articles`.
+- `data/start-here.json` (judul diambil dari H1 artikel), `data/glosarium.json` (118 istilah per bahasa dengan `used` dan `ref`, rujukan R1 dst, sampul webp). Kartu glosarium Serial A menunjuk halaman pindah (stub "moved") seperti live.
+- Pengalihan akar `<slug>/` dan `index.html`: canonical ke id/ live, meta refresh 0, og/twitter tetap, tautan manual, noindex hanya di pratinjau. Indeks blog id/ dan en/ memuat satu bahasa saja (seperti live), tombol bahasa berupa tautan.
+- Kode: layouts posts, series, start-here, glossary, redirect, moved, feed; components page-head, index-cards; scripts index (filter, tab) dan glossary (cari). site.css tambah ~10 KB (indeks, tab, kartu seri, glosarium, sitasi); site.js tambah dua skrip.
+
+Bukti:
+- 17 artikel A/B dan 2 seri A/B: HTML byte sama dengan 26fe703 (diff -rq terhadap preview/formatting/blog: hanya assets/site.css dan assets/site.js berbeda, karena CSS dan skrip bersama bertambah).
+- Build dua kali ke dua folder: md5 gabungan daftar md5 sama (281 berkas).
+- check.js lolos (82 halaman, 3111 tautan internal, 1660 gambar dan aset, tanpa tanda pisah). Tanpa PNG di data dan hasil.
+- compare.js ke live untuk SEMUA halaman live (indeks id/en, start-here, glosarium, 20 artikel, 4 seri): teks id dan en SAMA, urutan heading dan gambar SAMA, SEO SAMA (selisih disengaja di bawah). Rujukan glosarium (782 kata) SAMA. Feed: 40 butir, judul, tautan, guid, tanggal sama. Daftar alamat sitemap blog sama dengan live ditambah 6 (seri F, seri M, dan seri B system design).
+
+Selisih disengaja fase 1 (tambahan dari tabel Selisih di bawah):
+1. ai-recap-2026 halaman id live: blok en menulis "with a 11 December", data baru "with an 11" (salah ketik live dibetulkan).
+2. JSON-LD ai-recap-2026: BlogPosting live tanpa alternativeHeadline, url, image; data baru menambah. BreadcrumbList live Blog > Rekap AI 2026 > judul, data baru Beranda > Blog > judul (struktur umum). FAQPage ditambah inLanguage dan url di artikel baru; artikel pilot A/B tetap tanpa url pada FAQPage.
+3. M0 tanpa ldImage (seperti live); ai-recap ldImage jatuh ke og image.
+4. Glosarium: sampul PNG live jadi webp (glosarium-hero-v1.webp); gambar baru semua webp.
+5. start-here: judul diambil dari H1 artikel (satu sumber).
+6. Indeks: atribut data-text (teks pencarian, tak terlihat) diturunkan dari judul, kartu, kategori, tingkat, dan tag; live menulisnya tangan dan tidak seragam. Hasil pencarian bisa sedikit lebih luas.
+7. Feed: deskripsi secure-your-first-vps (id) mengikuti deskripsi halaman ("atau web"); live feed memakai lead ("bot, atau AI agent").
+8. Sitemap: dibangkitkan dari data. lastmod memakai tanggal terbit atau ubah di data (live: tanggal tangan, beberapa beda); entri seri F, M, dan B system design ditambah (live belum memuatnya). Baru dipakai bila Baginda setuju menimpa sitemap.xml akar.
+9. Halaman pratinjau pengalihan (akar dan indeks akar) membawa noindex; hreflang x-default tetap ke alamat live (fase 3 menggantinya ke id/ sesuai aturan 4).
+10. Slider memakai id `sa-` yang dinormalkan per seri.
+
+Belum diverifikasi: tampilan piksel dan tangkapan layar (browser server tidak bisa membuka localhost); perilaku skrip indeks (filter, tab) dan glosarium (cari) di browser (hanya cek sintaks dan check.js); tab Serial dan slider dibandingkan lewat teks dan struktur HTML, bukan tampilan.
+
+## Hasil singkat (pilot A dan B)
 
 Lanjutan (16 Des 2026): baris per artikel pindah ke meta.json, ada status draft/published (lihat Cara terbit), hasil build semua-terbit byte sama dengan sebelumnya (md5 gabungan d159dd379d797ece098b1cd8b1e0f5c4, 202 berkas).
 
@@ -22,6 +53,8 @@ formatting/blog/
   data/site.json     menu, teks antarmuka id/en, kategori, nama bulan
   data/contents/<slug>/  meta.json (status, kartu, rute, slide, start), id.md, en.md, *.webp
   data/series/A|B/series.json  urutan slug (articles), theme, judul dan teks bersama seri, cover (img/)
+  main/layouts/      + posts, series, start-here, glossary, redirect, moved, feed
+  data/index.json, start-here.json, glosarium.json, series/F|M|, contents/<slug>/idx
   tools/             build.js, check.js, compare.js (pembanding ke live), htmltree.js
 out/preview/formatting/blog/   <slug>/{id,en}/index.html, <seri>/{id,en}/index.html, assets/ (satu salinan)
 ```
@@ -164,7 +197,7 @@ Baris per berkas tools/: build 126, check 66, compare 114, htmltree 83.
 
 ## Yang belum dicakup
 
-- Tab Posts blog/#posts, tab Serial blog/#series, seri lain, glosarium seri (kartu glosarium di A8 dan A9 menunjuk halaman live), pengalihan akar (blog/<slug>/ gabungan), halaman posts.js dan series.js opsional.
+- Tab Posts dan Serial, seri F dan M, glosarium, start-here, pengalihan akar, dan feed kini dicakup fase 1 (lihat atas). Draft dan usulan di pratinjau menyusul di fase 2.
 - Gambar SD7 dan SD8 (sd7-1.webp dll.) hanya satu ukuran (1664 px), tanpa varian 800/1600; tidak ada alat resize di server ini.
 - Tampilan tidak dibandingkan piksel dengan live. Browser Chrome di server tidak bisa membuka localhost (proxy SOCKS), jadi tidak ada tangkapan layar. CSS dibawa dari blog-v3.css (salinan di preview/blog/, 17 salinan md5 sama) ditambah blok gaya inline live, dengan --green diganti --accent (empat variabel). Disarankan Baginda atau IT Wisanggeni melihat 2 atau 3 halaman di browser sebelum lanjut.
 - CSS live yang diambil dari preview/blog/blog-v3.css: salinan CSS di root blog/ live tidak ada di paket dasar, jadi dianggap sama dengan salinan pratinjau.

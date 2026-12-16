@@ -30,5 +30,29 @@
       "id": "Timeout, retry, fallback",
       "en": "Timeouts, retries, fallbacks"
     }
+  },
+  "idx": {
+    "cat": "developer",
+    "level": "adv",
+    "tags": "system design ai agent",
+    "out": {
+      "id": "Setelah membaca, kamu bisa memasang timeout, retry, dan fallback model di aplikasi AI.",
+      "en": "After reading, you can add timeouts, retries, and model fallbacks to AI apps."
+    },
+    "sTag": {
+      "id": {
+        "text": "Serial B · 6/8",
+        "title": "Bagian 6 dari 8, Serial B"
+      },
+      "en": {
+        "text": "Series B · 6/8",
+        "title": "Part 6 of 8, Series B"
+      }
+    }
+  },
+  "slide": {
+    "id": "Timeout, retry, fallback",
+    "en": "Timeouts, retries, fallbacks",
+    "img": "sa-b6"
   }
 }

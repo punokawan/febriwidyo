@@ -36,5 +36,28 @@
     "id": "Docker untuk pemula",
     "en": "Docker for beginners",
     "img": "sa-a8"
+  },
+  "idx": {
+    "cat": "security",
+    "level": "mid",
+    "tags": "vps ubuntu docker",
+    "out": {
+      "id": "Setelah membaca, kamu bisa menjalankan aplikasi Docker di balik Caddy.",
+      "en": "After reading, you can run a Docker application behind Caddy."
+    },
+    "sTag": {
+      "id": {
+        "text": "Serial A · 8/9",
+        "title": "Bagian 8 dari 9, Serial A"
+      },
+      "en": {
+        "text": "Series A · 8/9",
+        "title": "Part 8 of 9, Series A"
+      }
+    },
+    "card": {
+      "id": "Panduan Docker untuk pemula di VPS Ubuntu 24.04: pasang Docker Compose v2, kunci port 127.0.0.1 di balik Caddy agar aman dari bypass UFW, dan pakai secret.",
+      "en": "Beginner Docker guide for Ubuntu 24.04 VPS: install Compose v2, bind ports to 127.0.0.1 behind Caddy to avoid UFW bypass, and use non-root secrets."
+    }
   }
 }

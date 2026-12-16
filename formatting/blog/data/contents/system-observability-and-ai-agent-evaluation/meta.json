@@ -40,5 +40,29 @@
       "text": "Agent already runs steadily, but you need latency traces and quality checks? Start at SD7",
       "detail": "You already run an AI app or agent with API contracts, storage, and basic retries (comparable to SD1 through SD6) plus a local Python virtual environment to set up traces, metrics, and pre-release evaluations."
     }
+  },
+  "idx": {
+    "cat": "developer",
+    "level": "adv",
+    "tags": "system design ai agent",
+    "out": {
+      "id": "Setelah membaca, kamu bisa menelusuri permintaan lambat melalui log, metrik, dan trace.",
+      "en": "After reading, you can investigate slow requests using logs, metrics, and traces."
+    },
+    "sTag": {
+      "id": {
+        "text": "Serial B · 7/8",
+        "title": "Bagian 7 dari 8, Serial B"
+      },
+      "en": {
+        "text": "Series B · 7/8",
+        "title": "Part 7 of 8, Series B"
+      }
+    }
+  },
+  "slide": {
+    "id": "Observability dan evaluasi",
+    "en": "Observability and evaluation",
+    "img": "sa-b7"
   }
 }

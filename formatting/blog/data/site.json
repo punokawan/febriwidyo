@@ -3,6 +3,8 @@
   "blogUrl": "https://punokawan.github.io/febriwidyo/blog/",
   "author": { "name": "Febrianto Widyoutomo", "mark": "FW" },
   "themeColor": "#f7f4ec",
+  "blogName": "Blog Febrianto Widyoutomo",
+  "feed": { "language": "en", "desc": "Practical notes on AI, future tech and the systems behind them, in English and Indonesian. / Catatan praktis tentang AI, future tech, dan sistem di baliknya." },
   "months": {
     "id": ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"],
     "en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -10,7 +12,8 @@
   "cats": {
     "design": { "id": "System Design", "en": "System Design" },
     "infra": { "id": "Keamanan & Infrastruktur", "en": "Security & Infrastructure" },
-    "agent": { "id": "Agent & Integrasi", "en": "Agents & Integrations" }
+    "agent": { "id": "Agent & Integrasi", "en": "Agents & Integrations" },
+    "recap": { "id": "Rekap & Tren", "en": "Recaps & Trends" }
   },
   "ui": {
     "id": {
@@ -23,9 +26,12 @@
       "seriesNote": "Serial {l}, bagian {p} dari {n}.", "wholeSeries": "Lihat seluruh serial →", "allArticles": "Lihat semua artikel →",
       "shareKicker": "// Bagikan", "shareTitle": "Bagikan artikel ini", "copyLink": "Salin tautan", "linkCopied": "Tautan disalin.",
       "pagerLabel": "Navigasi Serial {l}", "prev": "← Sebelumnya · {c}", "next": "Berikutnya · {c} →",
+      "nextSoon": "Berikutnya \u00b7 {c} \u00b7 {s}", "notPublished": "Belum terbit",
       "first": "Ini bagian pertama serial.", "complete": "Serial {l} selesai →", "seeSeries": "Lihat seluruh serial",
       "keepReading": "Lanjut membaca", "readArticle": "Baca artikel →",
       "alsoRead": "Baca juga:", "published": "Terbit", "draft": "Draf", "parts": "{n} bagian", "partCat": "Bagian {p} \u00b7 {c}", "readShort": "Baca \u2192", "slideOf": "{i} dari {n}", "seriesKickerFull": "// Serial {l} \u00b7 {n} bagian \u00b7 {m} terbit", "checklistCount": "{x} dari {n} selesai", "checklistReset": "Reset centang", "checklistNote": "Centangmu hanya tersimpan di browser ini.",
+      "redirect": { "text": "Buka halaman", "link": "Bahasa Indonesia" },
+      "glossaryMoved": { "title": "Glosarium sudah pindah", "text": "Glosarium Serial A kini menjadi glosarium bersama.", "link": "Buka glosarium bersama" },
       "copy": "Salin", "copied": "Tersalin", "copyFail": "Gagal menyalin", "copyAria": "Salin perintah"
     },
     "en": {
@@ -38,9 +44,12 @@
       "seriesNote": "Series {l}, part {p} of {n}.", "wholeSeries": "See the whole series →", "allArticles": "See all articles →",
       "shareKicker": "// Share", "shareTitle": "Share this article", "copyLink": "Copy link", "linkCopied": "Link copied.",
       "pagerLabel": "Series {l} navigation", "prev": "← Previous · {c}", "next": "Next · {c} →",
+      "nextSoon": "Next \u00b7 {c} \u00b7 {s}", "notPublished": "Not yet published",
       "first": "This is the first part of the series.", "complete": "Series {l} complete →", "seeSeries": "See the whole series",
       "keepReading": "Keep reading", "readArticle": "Read article →",
-      "alsoRead": "Also read:", "published": "Published", "draft": "Draft", "parts": "{n} parts", "partCat": "Part {p} \u00b7 {c}", "readShort": "Read \u2192", "slideOf": "{i} of {n}", "seriesKickerFull": "// Series {l} \u00b7 {n} parts \u00b7 {m} published", "checklistCount": "{x} of {n} done", "checklistReset": "Reset checks", "checklistNote": "Your checks are saved only in this browser.",
+      "alsoRead": "Also read:", "published": "Published", "draft": "Draft", "parts": "{n} parts", "partCat": "Part {p} \u00b7 {c}", "readShort": "Read \u2192", "slideOf": "{i} of {n}", "seriesKickerFull": "// Series {l} \u00b7 {n} parts \u00b7 {m} published", "seriesKickerOne": "// Series {l} \u00b7 1 part \u00b7 {m} published", "checklistCount": "{x} of {n} done", "checklistReset": "Reset checks", "checklistNote": "Your checks are saved only in this browser.",
+      "redirect": { "text": "Open the page in", "link": "English" },
+      "glossaryMoved": { "title": "The glossary has moved", "text": "The Series A glossary is now the shared glossary.", "link": "Open the shared glossary" },
       "copy": "Copy", "copied": "Copied!", "copyFail": "Copy failed", "copyAria": "Copy command"
     }
   }

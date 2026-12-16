@@ -18,7 +18,7 @@ function head(ctx, art, page, cfgJson, themeCss) {
         '@type': 'BlogPosting', headline: h.title, alternativeHeadline: art.head[other].title, description: h.desc, inLanguage: page,
         author: { '@type': 'Person', name: S.author.name, url: S.base },
         datePublished: art.meta.date, dateModified: art.meta.seo.dateModified, url: live(page), mainEntityOfPage: live(page),
-        image: S.blogUrl + art.slug + '/' + art.meta.seo.ldImage,
+        image: S.blogUrl + art.slug + '/' + (art.meta.seo.ldImage || art.meta.seo.ogImage),
       },
       art.faqLd[page],
       {
@@ -64,7 +64,7 @@ function seriesHead(ctx, ser, page, cfgJson, themeCss) {
   const S = ctx.site;
   const live = (l) => S.blogUrl + ser.slug + '/' + l + '/';
   const h = Object.assign({}, ser.head[page]);
-  h.desc = fill(h.desc, { n: ser.articles.length });
+  h.desc = fill(h.desc, { n: ctx.total(ser), m: ser.articles.length });
   const meta = (k, v, attr) => '<meta ' + (attr || 'name') + '="' + k + '" content="' + escAttr(v) + '" />';
   const ld = {
     '@context': 'https://schema.org', '@type': 'CollectionPage', name: h.title.replace(/ \| .*$/, ''), description: h.desc, url: live(page), inLanguage: page,

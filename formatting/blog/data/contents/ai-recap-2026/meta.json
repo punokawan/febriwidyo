@@ -1,0 +1,84 @@
+{
+  "slug": "ai-recap-2026",
+  "series": "M",
+  "status": "published",
+  "date": "2026-12-14",
+  "checked": "2026-12-11",
+  "checkedLabel": {
+    "id": "Dicek",
+    "en": "Checked"
+  },
+  "cat": "recap",
+  "code": "M0",
+  "readMin": {
+    "id": 12,
+    "en": 12
+  },
+  "hero": "2026-12-11-ai-recap-2026-hero-a-v1",
+  "seo": {
+    "ogImage": "2026-12-11-ai-recap-2026-hero-a-sosial-v1.png",
+    "twitterImage": "2026-12-11-ai-recap-2026-hero-a-sosial-v1.png",
+    "dateModified": "2026-12-14"
+  },
+  "related": [
+    "run-your-first-ai-bot-safely-on-vps",
+    "docker-for-beginners-run-apps-on-vps",
+    "glossary:A"
+  ],
+  "card": {
+    "id": "Rekap AI 2026 dari Januari hingga Desember: model baru, AI Agent, standar MCP dan OWASP, EU AI Act, PP 33/2026 Indonesia, serta panduan siap 2027.",
+    "en": "Verified 2026 AI recap from January to December: frontier models, AI agents, MCP and OWASP standards, EU AI Act, Indonesia PP 33/2026, and 2027 prep."
+  },
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Rekap AI 2026: Rilis Model, Agent, Aturan, dan Peta 2027",
+      "en": "AI Recap 2026: Models, Agents, Rules, and 2027 Roadmap"
+    }
+  },
+  "start": {
+    "id": {
+      "text": "Ingin ringkasan tahun 2026? Mulai di M0",
+      "detail": "Edisi tahunan: rilis model, agent, aturan, dan peta 2027."
+    },
+    "en": {
+      "text": "Want a summary of 2026? Start at M0",
+      "detail": "Annual edition: model releases, agents, rules, and the 2027 roadmap."
+    }
+  },
+  "cardCat": {
+    "id": "Edisi tahunan · M0",
+    "en": "Annual edition · M0"
+  },
+  "partLabel": {
+    "id": "Edisi Tahunan 2026",
+    "en": "2026 Annual Edition"
+  },
+  "sideNote": {
+    "id": "Serial M, Edisi Tahunan 2026. Edisi Desember menyusul 1 Jan 2027, lalu tiap tanggal 1.",
+    "en": "Series M, 2026 Annual Edition. The December edition follows on 1 Jan 2027, then on the 1st of every month."
+  },
+  "idx": {
+    "cat": "ai-tools",
+    "level": "mid",
+    "tags": "recap ai agent",
+    "out": {
+      "id": "Setelah membaca, kamu tahu apa yang berubah di AI sepanjang 2026 dan tenggat 2027 yang perlu disiapkan.",
+      "en": "After reading, you can see what changed in AI during 2026 and which deadlines to prepare for in 2027."
+    },
+    "sTag": {
+      "id": {
+        "text": "Serial M · Edisi Tahunan 2026",
+        "title": "Edisi M0, Serial M · Rekap Bulanan Tech &amp; AI"
+      },
+      "en": {
+        "text": "Series M · 2026 Annual Edition",
+        "title": "Edition M0, Series M · Monthly Tech &amp; AI Recap"
+      }
+    }
+  },
+  "slide": {
+    "id": "Rekap AI 2026",
+    "en": "AI Recap 2026"
+  }
+}

@@ -1,0 +1,3921 @@
+{
+ "dateModified": "2026-12-12",
+ "ogImage": "series-secure-vps-to-ai-agents/glosarium/glosarium-hero-v1.png",
+ "cover": {
+  "file": "glosarium-hero-v1.webp",
+  "w": 1672,
+  "h": 941
+ },
+ "text": {
+  "id": {
+   "title": "Glosarium bersama: VPS, System Design, dan Agent AI | Febrianto Widyoutomo",
+   "desc": "Arti 118 istilah tentang VPS, system design, dan agent AI dalam bahasa sederhana, dengan tautan ke artikel penjelas dan daftar rujukan bertanggal.",
+   "ldName": "Glosarium bersama: VPS, system design, dan agent AI",
+   "crumb": "Glosarium",
+   "kicker": "// Glosarium · 118 istilah",
+   "h1": [
+    "Glosarium ",
+    "bersama."
+   ],
+   "sub": "Temukan arti istilah, lalu gunakan slug artikel untuk membaca penjelasan lanjut. Sebanyak 44 istilah dipakai lintas serial, 34 khusus Serial A, dan 40 khusus Serial B; setiap istilah muncul sekali dalam tiap bahasa.",
+   "notes": [
+    "Istilah diurutkan menurut nama dalam bahasa yang sedang dibaca, di dalam kelompok serialnya. Rujukan bertanggal 12 Desember 2026 mengikuti daftar sumber yang diperiksa pada tanggal tersebut; judul sumber resmi dipertahankan. Artikel Serial A berstatus terbit dan Serial B berstatus pratinjau pada tanggal itu.",
+    "Nama model, harga, dan kuota dapat cepat berubah; periksa dokumentasi penyedia sebelum memakainya untuk keputusan biaya atau konfigurasi."
+   ],
+   "coverAlt": "Buku glosarium hijau dan kaca pembesar dikelilingi ikon server, awan, dan gembok di atas panggung krem.",
+   "tpl": "{a} dari {b} istilah",
+   "form": {
+    "label": "Cari istilah",
+    "ph": "Cari istilah, mis. firewall",
+    "clear": "Hapus"
+   },
+   "snavAria": "Lompat ke kelompok",
+   "snav": [
+    {
+     "k": "x",
+     "t": "Lintas serial"
+    },
+    {
+     "k": "a",
+     "t": "Serial A"
+    },
+    {
+     "k": "b",
+     "t": "Serial B"
+    }
+   ],
+   "empty": "Tidak ada istilah yang cocok. Coba kata lain atau hapus pencarian.",
+   "time": [
+    "2026-12-12",
+    "12 Des 2026"
+   ],
+   "azAria": "Lompat ke huruf",
+   "usedLabel": "Artikel penjelas:",
+   "refLabel": "Rujukan:",
+   "refNote": "tinjauan 12 Desember 2026"
+  },
+  "en": {
+   "title": "Shared Glossary: VPS, System Design, and AI Agent Terms | Febrianto Widyoutomo",
+   "desc": "Plain-language meanings of 118 terms about VPS, system design, and AI agents, with links to explainer articles and a dated reference list.",
+   "ldName": "Shared glossary: VPS, system design, and AI agents",
+   "crumb": "Glossary",
+   "kicker": "// Glossary · 118 terms",
+   "h1": [
+    "Shared ",
+    "glossary."
+   ],
+   "sub": "Find a term, then use its article slugs for further explanation. There are 44 terms shared across series, 34 specific to Series A, and 40 specific to Series B; each term appears once in each language.",
+   "notes": [
+    "Terms are alphabetized by their name in the language being read, within each series group. References dated 12 December 2026 follow the source register checked on that date; official source titles are retained. Series A articles were published and Series B articles were previews on that date.",
+    "Model names, prices, and quotas can change quickly; check provider documentation before making cost or configuration decisions."
+   ],
+   "coverAlt": "A green glossary book and magnifying glass sit on a cream pedestal with server, cloud, and padlock icons.",
+   "tpl": "{a} of {b} terms",
+   "form": {
+    "label": "Search terms",
+    "ph": "Search terms, e.g. firewall",
+    "clear": "Clear"
+   },
+   "snavAria": "Jump to group",
+   "snav": [
+    {
+     "k": "x",
+     "t": "Across series"
+    },
+    {
+     "k": "a",
+     "t": "Series A"
+    },
+    {
+     "k": "b",
+     "t": "Series B"
+    }
+   ],
+   "empty": "No matching terms. Try another word or clear the search.",
+   "time": [
+    "2026-12-12",
+    "12 Dec 2026"
+   ],
+   "azAria": "Jump to letter",
+   "usedLabel": "Explainer articles:",
+   "refLabel": "References:",
+   "refNote": "review date 12 December 2026"
+  }
+ },
+ "refs": {
+  "h": [
+   "Daftar rujukan",
+   "Reference list"
+  ],
+  "note": [
+   "Tanggal berikut adalah tanggal pemeriksaan pada daftar sumber, bukan perkiraan tanggal terbit dokumen.",
+   "The dates below are source-register review dates, not inferred publication dates."
+  ],
+  "items": [
+   {
+    "n": 1,
+    "u": "https://caddyserver.com/docs/",
+    "t": "Caddy Docs",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 2,
+    "u": "https://adr.github.io/",
+    "t": "ADR GitHub Organization",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 3,
+    "u": "https://www.anthropic.com/engineering/building-effective-agents",
+    "t": "Anthropic: Building Effective Agents",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 4,
+    "u": "https://developers.cloudflare.com/ai-gateway/features/caching/",
+    "t": "Cloudflare AI Gateway: Caching",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 5,
+    "u": "https://developers.cloudflare.com/ai-gateway/features/routing/",
+    "t": "Cloudflare AI Gateway: Routing",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 6,
+    "u": "https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html",
+    "t": "systemd.exec Manual",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 7,
+    "u": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+    "t": "AWS Builders' Library: Timeouts, Retries, and Backoff with Jitter",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 8,
+    "u": "https://www.postgresql.org/docs/current/sql-select.html",
+    "t": "PostgreSQL SELECT (SKIP LOCKED)",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 9,
+    "u": "https://www.rfc-editor.org/rfc/rfc9110.html",
+    "t": "RFC 9110: HTTP Semantics",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ],
+    "note": [
+     "Untuk API key, rujukan ini menjelaskan kerangka autentikasi HTTP, bukan standar tunggal API key.",
+     "For API keys, this reference covers HTTP authentication rather than a universal API-key standard."
+    ]
+   },
+   {
+    "n": 10,
+    "u": "https://restic.readthedocs.io/en/stable/",
+    "t": "Restic Docs",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 11,
+    "u": "https://www.postgresql.org/docs/current/app-pgdump.html",
+    "t": "PostgreSQL pg_dump",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 12,
+    "u": "https://core.telegram.org/bots/api",
+    "t": "Telegram Bot API Docs",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ],
+    "note": [
+     "Pada Webhook, ini contoh implementasi Telegram, bukan spesifikasi webhook umum.",
+     "For Webhook, this is a Telegram implementation example, not a general webhook specification."
+    ]
+   },
+   {
+    "n": 13,
+    "u": "https://www.rfc-editor.org/rfc/rfc9111.html",
+    "t": "RFC 9111: HTTP Caching",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 14,
+    "u": "https://caddyserver.com/docs/caddyfile/directives/reverse_proxy",
+    "t": "Caddy Docs: reverse_proxy",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 15,
+    "u": "https://martinfowler.com/bliki/CircuitBreaker.html",
+    "t": "Martin Fowler: CircuitBreaker",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 16,
+    "u": "https://redis.io/docs/latest/develop/data-types/streams/",
+    "t": "Redis Streams Docs",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 17,
+    "u": "https://sre.google/sre-book/addressing-cascading-failures/",
+    "t": "Google SRE Book: Addressing Cascading Failures",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 18,
+    "u": "https://www.rfc-editor.org/rfc/rfc1035",
+    "t": "RFC 1035: Domain Names",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 19,
+    "u": "https://docs.docker.com/get-started/docker-overview/",
+    "t": "Docker Overview Docs",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 20,
+    "u": "https://docs.docker.com/compose/",
+    "t": "Docker Compose Docs",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 21,
+    "u": "https://docs.docker.com/reference/dockerfile/",
+    "t": "Dockerfile Reference",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 22,
+    "u": "https://github.com/pgvector/pgvector",
+    "t": "pgvector GitHub Repository",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 23,
+    "u": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+    "t": "Anthropic: Demystifying Evals for AI Agents",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 24,
+    "u": "https://github.com/fail2ban/fail2ban",
+    "t": "Fail2ban Official Repository",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 25,
+    "u": "https://documentation.ubuntu.com/server/how-to/security/firewalls/",
+    "t": "Ubuntu Server Docs: Firewalls",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 26,
+    "u": "https://git-scm.com/doc",
+    "t": "Git Official Documentation",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 27,
+    "u": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+    "t": "AWS Well-Architected Framework",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 28,
+    "u": "https://www.anthropic.com/engineering/managed-agents",
+    "t": "Anthropic: Managed Agents Engineering",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 29,
+    "u": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+    "t": "MDN HTTP Caching",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 30,
+    "u": "https://www.rfc-editor.org/rfc/rfc8446",
+    "t": "RFC 8446: TLS 1.3",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 31,
+    "u": "https://developer.mozilla.org/en-US/docs/Glossary/Idempotent",
+    "t": "MDN: Idempotent",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 32,
+    "u": "https://docs.stripe.com/api/idempotent_requests",
+    "t": "Stripe Idempotent Requests",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 33,
+    "u": "https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/tenant-isolation.html",
+    "t": "AWS Well-Architected SaaS Lens: Tenant Isolation",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 34,
+    "u": "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html",
+    "t": "journalctl Manual",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 35,
+    "u": "https://json-schema.org/overview/what-is-jsonschema",
+    "t": "JSON Schema Overview",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 36,
+    "u": "https://www.postgresql.org/docs/current/datatype-json.html",
+    "t": "PostgreSQL JSON Types Docs",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 37,
+    "u": "https://json-schema.org/understanding-json-schema/reference/object",
+    "t": "JSON Schema Reference",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 38,
+    "u": "https://www.openssh.com/",
+    "t": "OpenSSH Project",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 39,
+    "u": "https://sre.google/sre-book/service-level-objectives/",
+    "t": "Google SRE Book: Service Level Objectives",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 40,
+    "u": "https://opentelemetry.io/docs/concepts/signals/",
+    "t": "OpenTelemetry: Signals",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 41,
+    "u": "https://modelcontextprotocol.io/docs/getting-started/intro",
+    "t": "Model Context Protocol Docs",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 42,
+    "u": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html",
+    "t": "Amazon S3 User Guide",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 43,
+    "u": "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html",
+    "t": "systemd.service Manual",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 44,
+    "u": "https://opentelemetry.io/docs/languages/python/instrumentation/",
+    "t": "OpenTelemetry Python Instrumentation",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 45,
+    "u": "https://ubuntu.com/about/release-cycle",
+    "t": "Ubuntu Release Cycle",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 46,
+    "u": "https://www.postgresql.org/docs/current/index.html",
+    "t": "PostgreSQL Documentation",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 47,
+    "u": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+    "t": "Claude Prompt Caching",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 48,
+    "u": "https://ai.google.dev/gemini-api/docs/caching",
+    "t": "Gemini Caching",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 49,
+    "u": "https://developers.openai.com/api/docs/guides/prompt-caching",
+    "t": "OpenAI Prompt Caching",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 50,
+    "u": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+    "t": "OWASP LLM01: Prompt Injection",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 51,
+    "u": "https://12factor.net/processes",
+    "t": "The Twelve-Factor App: Processes",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 52,
+    "u": "https://developers.cloudflare.com/ai-gateway/features/rate-limiting/",
+    "t": "Cloudflare AI Gateway: Rate Limiting",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 53,
+    "u": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+    "t": "PostgreSQL Row Security Policies",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 54,
+    "u": "https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html",
+    "t": "systemd Resource Control",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 55,
+    "u": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions",
+    "t": "GitHub Docs: Using Secrets",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 56,
+    "u": "https://github.com/open-telemetry/semantic-conventions-genai",
+    "t": "OpenTelemetry GenAI Semantic Conventions",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 57,
+    "u": "https://www.sqlite.org/wal.html",
+    "t": "SQLite Write-Ahead Logging (WAL)",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 58,
+    "u": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events",
+    "t": "MDN: Using Server-Sent Events",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 59,
+    "u": "https://html.spec.whatwg.org/multipage/server-sent-events.html#the-last-event-id-header",
+    "t": "WHATWG HTML Spec",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 60,
+    "u": "https://ai.google.dev/gemini-api/docs/structured-output",
+    "t": "Google AI Gemini: Structured Output",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 61,
+    "u": "https://www.sudo.ws/docs/man/sudo.man/",
+    "t": "Sudo Manual",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 62,
+    "u": "https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html",
+    "t": "systemd.timer Manual",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 63,
+    "u": "https://docs.docker.com/engine/storage/volumes/",
+    "t": "Docker Storage: Volumes",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 64,
+    "u": "https://www.rfc-editor.org/rfc/rfc6585",
+    "t": "RFC 6585: Additional HTTP Status Codes",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 65,
+    "u": "https://www.rfc-editor.org/rfc/rfc3596",
+    "t": "RFC 3596: DNS Extensions to Support IP Version 6",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 66,
+    "u": "https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html",
+    "t": "systemd.unit Manual",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   },
+   {
+    "n": 67,
+    "u": "https://www.sqlite.org/backup.html",
+    "t": "SQLite Backup API",
+    "d": [
+     "Ditinjau 12 Desember 2026.",
+     "Reviewed 12 December 2026."
+    ]
+   }
+  ]
+ },
+ "sections": [
+  {
+   "k": "x",
+   "h": {
+    "id": "Lintas serial: VPS dan system design",
+    "en": "Across series: VPS and system design"
+   },
+   "unit": {
+    "id": "istilah",
+    "en": "terms"
+   }
+  },
+  {
+   "k": "a",
+   "h": {
+    "id": "Serial A: VPS Aman, dari Aplikasi ke Agent AI",
+    "en": "Series A: Secure VPS, from Apps to AI Agents"
+   },
+   "unit": {
+    "id": "istilah",
+    "en": "terms"
+   }
+  },
+  {
+   "k": "b",
+   "h": {
+    "id": "Serial B: System Design untuk AI Builder",
+    "en": "Series B: System Design for AI Builders"
+   },
+   "unit": {
+    "id": "istilah",
+    "en": "terms"
+   }
+  }
+ ],
+ "terms": {
+  "id": [
+   {
+    "id": "agent-ai",
+    "sec": "x",
+    "t": "Agent AI",
+    "d": "Sistem AI yang memilih langkah dan memakai alat untuk menyelesaikan tujuan dalam batas izin yang diberikan.",
+    "used": [
+     "run-your-first-ai-bot-safely-on-vps",
+     "limit-ai-agent-permissions-and-check-security",
+     "system-design-basics-for-ai-builders",
+     "task-queues-async-workers-ai-agent-workflows",
+     "system-observability-and-ai-agent-evaluation"
+    ],
+    "ref": [
+     3
+    ]
+   },
+   {
+    "id": "ai-gateway",
+    "sec": "x",
+    "t": "AI Gateway",
+    "d": "Perantara antara aplikasi dan penyedia AI untuk mengatur hal seperti routing, cache, dan pembatasan penggunaan sesuai fiturnya.",
+    "used": [
+     "secure-your-first-vps",
+     "caching-and-rate-limiting-for-ai-apps",
+     "resilient-system-design-timeouts-retries-ai-fallbacks"
+    ],
+    "ref": [
+     4,
+     5
+    ]
+   },
+   {
+    "id": "api-key",
+    "sec": "x",
+    "t": "API key",
+    "d": "Kredensial untuk mengenali atau mengizinkan aplikasi memakai API; perlakukan sebagai rahasia bila pemegangnya dapat memperoleh akses.",
+    "used": [
+     "store-secrets-and-api-keys-safely-vps",
+     "run-your-first-ai-bot-safely-on-vps",
+     "api-design-data-contracts-idempotency-ai-agents",
+     "caching-and-rate-limiting-for-ai-apps"
+    ],
+    "ref": [
+     9
+    ]
+   },
+   {
+    "id": "backup-cadangan",
+    "sec": "x",
+    "t": "Backup (cadangan)",
+    "d": "Salinan data untuk pemulihan jika data asli hilang atau rusak; kegunaannya perlu diperiksa lewat uji restore.",
+    "used": [
+     "backup-vps-app-and-test-restore",
+     "secure-your-first-vps",
+     "choosing-data-storage-sqlite-postgres-agent-memory"
+    ],
+    "ref": [
+     10,
+     11
+    ]
+   },
+   {
+    "id": "batas-belanja",
+    "sec": "x",
+    "t": "Batas belanja",
+    "d": "Batas pengeluaran untuk membatasi biaya penggunaan; periksa apakah penyedia benar-benar menghentikan pemakaian atau hanya mengirim peringatan.",
+    "used": [
+     "store-secrets-and-api-keys-safely-vps",
+     "run-your-first-ai-bot-safely-on-vps",
+     "system-design-basics-for-ai-builders",
+     "caching-and-rate-limiting-for-ai-apps"
+    ]
+   },
+   {
+    "id": "bot",
+    "sec": "x",
+    "t": "Bot",
+    "d": "Program yang merespons pesan atau kejadian secara otomatis; bot dapat memakai aturan tetap tanpa model AI.",
+    "used": [
+     "run-your-first-ai-bot-safely-on-vps",
+     "deploy-app-on-vps-with-systemd",
+     "system-design-basics-for-ai-builders"
+    ],
+    "ref": [
+     12
+    ]
+   },
+   {
+    "id": "caddy",
+    "sec": "x",
+    "t": "Caddy",
+    "d": "Server web yang dapat mengurus HTTPS dan meneruskan permintaan ke aplikasi sebagai reverse proxy.",
+    "used": [
+     "connect-domain-and-https-on-vps",
+     "monitor-vps-apps-and-security-updates",
+     "docker-for-beginners-run-apps-on-vps",
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ],
+    "ref": [
+     14
+    ]
+   },
+   {
+    "id": "docker-container",
+    "sec": "x",
+    "t": "Docker / Container",
+    "d": "Docker adalah perangkat untuk membuat dan menjalankan container, yaitu lingkungan proses terisolasi yang umumnya berbagi kernel host.",
+    "used": [
+     "docker-for-beginners-run-apps-on-vps",
+     "system-design-basics-for-ai-builders",
+     "task-queues-async-workers-ai-agent-workflows"
+    ],
+    "ref": [
+     19
+    ]
+   },
+   {
+    "id": "domain",
+    "sec": "x",
+    "t": "Domain",
+    "d": "Nama yang dapat dibaca manusia dalam sistem DNS, misalnya example.com, untuk menamai sumber daya internet.",
+    "used": [
+     "connect-domain-and-https-on-vps",
+     "docker-for-beginners-run-apps-on-vps",
+     "api-design-data-contracts-idempotency-ai-agents"
+    ],
+    "ref": [
+     18
+    ]
+   },
+   {
+    "id": "evaluasi-agent-ai-eval",
+    "sec": "x",
+    "t": "Evaluasi agent AI (Eval)",
+    "d": "Penilaian agent memakai tugas, kriteria, dan hasil yang dapat dibandingkan untuk memeriksa kualitas serta perilakunya.",
+    "used": [
+     "limit-ai-agent-permissions-and-check-security",
+     "system-observability-and-ai-agent-evaluation"
+    ],
+    "ref": [
+     23
+    ]
+   },
+   {
+    "id": "health-check-readiness-check",
+    "sec": "x",
+    "t": "Health check / Readiness check",
+    "d": "Health check memeriksa kondisi komponen, sedangkan readiness check memeriksa kesiapan menerima pekerjaan; proses hidup belum tentu siap melayani.",
+    "used": [
+     "monitor-vps-apps-and-security-updates",
+     "docker-for-beginners-run-apps-on-vps",
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ],
+    "ref": [
+     14
+    ]
+   },
+   {
+    "id": "https-tls",
+    "sec": "x",
+    "t": "HTTPS / TLS",
+    "d": "HTTPS adalah HTTP melalui koneksi TLS, yang melindungi data dalam perjalanan dan membantu memverifikasi identitas server lewat sertifikat.",
+    "used": [
+     "connect-domain-and-https-on-vps",
+     "deploy-app-on-vps-with-systemd",
+     "api-design-data-contracts-idempotency-ai-agents",
+     "caching-and-rate-limiting-for-ai-apps"
+    ],
+    "ref": [
+     30
+    ]
+   },
+   {
+    "id": "kode-status-http-202-409-422-429",
+    "sec": "x",
+    "t": "Kode status HTTP (202, 409, 422, 429)",
+    "d": "202 berarti diterima tetapi belum selesai, 409 konflik dengan kondisi sumber daya, 422 isi permintaan tidak dapat diproses secara semantik, dan 429 terlalu banyak permintaan.",
+    "used": [
+     "run-your-first-ai-bot-safely-on-vps",
+     "api-design-data-contracts-idempotency-ai-agents",
+     "caching-and-rate-limiting-for-ai-apps",
+     "task-queues-async-workers-ai-agent-workflows",
+     "resilient-system-design-timeouts-retries-ai-fallbacks"
+    ],
+    "ref": [
+     9,
+     64
+    ]
+   },
+   {
+    "id": "localhost-127-0-0-1",
+    "sec": "x",
+    "t": "Localhost (127.0.0.1)",
+    "d": "Nama yang menunjuk perangkat itu sendiri; 127.0.0.1 adalah alamat loopback IPv4, sehingga bind ke sana membatasi akses langsung dari luar ruang jaringan tersebut.",
+    "used": [
+     "secure-your-first-vps",
+     "deploy-app-on-vps-with-systemd",
+     "connect-domain-and-https-on-vps",
+     "docker-for-beginners-run-apps-on-vps",
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ]
+   },
+   {
+    "id": "log",
+    "sec": "x",
+    "t": "Log",
+    "d": "Dalam operasi VPS, log mencatat kejadian host atau layanan seperti yang dibaca lewat journalctl; dalam observability, log terstruktur dapat dihubungkan ke trace_id dan span_id untuk menelusuri permintaan.",
+    "used": [
+     "secure-your-first-vps",
+     "monitor-vps-apps-and-security-updates",
+     "run-your-first-ai-bot-safely-on-vps",
+     "system-observability-and-ai-agent-evaluation"
+    ],
+    "ref": [
+     40,
+     34
+    ]
+   },
+   {
+    "id": "metrik",
+    "sec": "x",
+    "t": "Metrik",
+    "d": "Pengukuran angka dari perilaku sistem, misalnya jumlah permintaan, latensi, atau penggunaan memori pada interval tertentu.",
+    "used": [
+     "monitor-vps-apps-and-security-updates",
+     "system-design-basics-for-ai-builders",
+     "system-observability-and-ai-agent-evaluation"
+    ],
+    "ref": [
+     40
+    ]
+   },
+   {
+    "id": "object-storage-s3",
+    "sec": "x",
+    "t": "Object storage (S3)",
+    "d": "Penyimpanan data sebagai objek yang diakses melalui kunci dan API, misalnya melalui antarmuka S3; perilakunya berbeda dari disk lokal biasa.",
+    "used": [
+     "backup-vps-app-and-test-restore",
+     "choosing-data-storage-sqlite-postgres-agent-memory"
+    ],
+    "ref": [
+     42
+    ]
+   },
+   {
+    "id": "off-site",
+    "sec": "x",
+    "t": "Off-site",
+    "d": "Penyimpanan cadangan di luar lokasi atau lingkungan kegagalan utama agar kerusakan di tempat asal tidak sekaligus menghilangkan semua salinan.",
+    "used": [
+     "backup-vps-app-and-test-restore",
+     "secure-your-first-vps",
+     "system-design-basics-for-ai-builders"
+    ],
+    "ref": [
+     10
+    ]
+   },
+   {
+    "id": "pengguna-non-root",
+    "sec": "x",
+    "t": "Pengguna non-root",
+    "d": "Akun pengguna Linux yang bukan root; akun ini masih dapat memperoleh kemampuan tambahan bila diberi izin sudo atau akses istimewa lain.",
+    "used": [
+     "secure-your-first-vps",
+     "docker-for-beginners-run-apps-on-vps",
+     "task-queues-async-workers-ai-agent-workflows"
+    ],
+    "ref": [
+     21
+    ]
+   },
+   {
+    "id": "port",
+    "sec": "x",
+    "t": "Port",
+    "d": "Nomor tujuan komunikasi pada suatu alamat jaringan dan protokol transport, sehingga beberapa layanan dapat berbagi satu alamat IP.",
+    "used": [
+     "secure-your-first-vps",
+     "deploy-app-on-vps-with-systemd",
+     "connect-domain-and-https-on-vps",
+     "docker-for-beginners-run-apps-on-vps",
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ]
+   },
+   {
+    "id": "postgresql",
+    "sec": "x",
+    "t": "PostgreSQL",
+    "d": "Sistem basis data relasional yang mendukung transaksi, SQL, dan perluasan seperti tipe data serta indeks tambahan.",
+    "used": [
+     "backup-vps-app-and-test-restore",
+     "choosing-data-storage-sqlite-postgres-agent-memory",
+     "task-queues-async-workers-ai-agent-workflows",
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ],
+    "ref": [
+     46
+    ]
+   },
+   {
+    "id": "rate-limiting",
+    "sec": "x",
+    "t": "Rate limiting",
+    "d": "Dalam integrasi API, rate limiting adalah batas penyedia yang perlu dipatuhi; dalam desain aplikasi, ini kontrol buatan sendiri untuk membatasi permintaan, token, atau biaya dan dapat memakai HTTP 429.",
+    "used": [
+     "connect-domain-and-https-on-vps",
+     "run-your-first-ai-bot-safely-on-vps",
+     "caching-and-rate-limiting-for-ai-apps",
+     "resilient-system-design-timeouts-retries-ai-fallbacks"
+    ],
+    "ref": [
+     52
+    ]
+   },
+   {
+    "id": "redis-streams",
+    "sec": "x",
+    "t": "Redis Streams",
+    "d": "Struktur data Redis untuk menyimpan aliran entri berurutan, dengan fitur pembacaan kelompok dan pengakuan pemrosesan.",
+    "used": [
+     "secure-your-first-vps",
+     "caching-and-rate-limiting-for-ai-apps",
+     "task-queues-async-workers-ai-agent-workflows"
+    ],
+    "ref": [
+     16
+    ]
+   },
+   {
+    "id": "rest-api",
+    "sec": "x",
+    "t": "REST API",
+    "d": "Antarmuka layanan yang memakai konsep sumber daya dan operasi HTTP; memakai JSON saja tidak otomatis membuat API mengikuti gaya REST.",
+    "used": [
+     "deploy-app-on-vps-with-systemd",
+     "store-secrets-and-api-keys-safely-vps",
+     "api-design-data-contracts-idempotency-ai-agents"
+    ],
+    "ref": [
+     9
+    ]
+   },
+   {
+    "id": "restic",
+    "sec": "x",
+    "t": "Restic",
+    "d": "Perangkat lunak backup terenkripsi yang menyimpan snapshot dan menghindari penyimpanan ulang potongan data yang sama melalui deduplikasi.",
+    "used": [
+     "backup-vps-app-and-test-restore",
+     "secure-your-first-vps",
+     "docker-for-beginners-run-apps-on-vps",
+     "choosing-data-storage-sqlite-postgres-agent-memory"
+    ],
+    "ref": [
+     10
+    ]
+   },
+   {
+    "id": "restore-pemulihan",
+    "sec": "x",
+    "t": "Restore (pemulihan)",
+    "d": "Mengembalikan data dari backup ke lokasi tujuan; pemulihan perlu diperiksa agar data dapat dibaca dan dipakai aplikasi.",
+    "used": [
+     "backup-vps-app-and-test-restore",
+     "secure-your-first-vps",
+     "choosing-data-storage-sqlite-postgres-agent-memory",
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ],
+    "ref": [
+     10
+    ]
+   },
+   {
+    "id": "retensi",
+    "sec": "x",
+    "t": "Retensi",
+    "d": "Dalam operasi VPS, retensi mengatur lama menyimpan backup dan log; dalam desain aplikasi, retensi mengatur umur data seperti cache, kunci idempotency, dan telemetri sesuai kebijakan masing-masing.",
+    "used": [
+     "backup-vps-app-and-test-restore",
+     "monitor-vps-apps-and-security-updates",
+     "api-design-data-contracts-idempotency-ai-agents",
+     "caching-and-rate-limiting-for-ai-apps",
+     "system-observability-and-ai-agent-evaluation"
+    ],
+    "ref": [
+     10,
+     49
+    ]
+   },
+   {
+    "id": "reverse-proxy",
+    "sec": "x",
+    "t": "Reverse proxy",
+    "d": "Server di depan aplikasi yang menerima permintaan lalu meneruskannya ke layanan tujuan, misalnya sambil menangani HTTPS atau pembagian trafik.",
+    "used": [
+     "connect-domain-and-https-on-vps",
+     "deploy-app-on-vps-with-systemd",
+     "docker-for-beginners-run-apps-on-vps",
+     "system-design-basics-for-ai-builders",
+     "caching-and-rate-limiting-for-ai-apps",
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ],
+    "ref": [
+     14
+    ]
+   },
+   {
+    "id": "rollback",
+    "sec": "x",
+    "t": "Rollback",
+    "d": "Dalam operasi VPS, rollback mengembalikan versi aplikasi atau konfigurasi sebelum deploy; dalam desain multi-service, rollback dapat menyangkut migrasi, rute proxy, atau kebijakan basis data dan memerlukan rencana kompatibilitas data.",
+    "used": [
+     "deploy-app-on-vps-with-systemd",
+     "backup-vps-app-and-test-restore",
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ]
+   },
+   {
+    "id": "root",
+    "sec": "x",
+    "t": "root",
+    "d": "Akun administrator utama pada Linux atau Unix dengan kewenangan sangat luas dalam lingkungan sistemnya.",
+    "used": [
+     "secure-your-first-vps",
+     "store-secrets-and-api-keys-safely-vps",
+     "docker-for-beginners-run-apps-on-vps",
+     "task-queues-async-workers-ai-agent-workflows"
+    ]
+   },
+   {
+    "id": "sandbox",
+    "sec": "x",
+    "t": "Sandbox",
+    "d": "Dalam operasi VPS, sandbox membatasi proses melalui izin dan pengaturan OS seperti hardening systemd; dalam worker AI, sandbox adalah lingkungan eksekusi terisolasi yang dikelola bersama sesi dan harness.",
+    "used": [
+     "limit-ai-agent-permissions-and-check-security",
+     "task-queues-async-workers-ai-agent-workflows"
+    ],
+    "ref": [
+     54,
+     28,
+     6
+    ]
+   },
+   {
+    "id": "secret-rahasia",
+    "sec": "x",
+    "t": "Secret (rahasia)",
+    "d": "Informasi yang harus dibatasi aksesnya karena dapat memberi kewenangan atau membuka data, misalnya password, API key, atau token autentikasi.",
+    "used": [
+     "store-secrets-and-api-keys-safely-vps",
+     "run-your-first-ai-bot-safely-on-vps",
+     "docker-for-beginners-run-apps-on-vps",
+     "caching-and-rate-limiting-for-ai-apps",
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ],
+    "ref": [
+     55
+    ]
+   },
+   {
+    "id": "service-layanan",
+    "sec": "x",
+    "t": "Service (layanan)",
+    "d": "Dalam operasi VPS, service dapat berarti unit .service yang dikelola systemd; dalam arsitektur, service adalah komponen dengan tanggung jawab tertentu yang dapat direplikasi atau dipisahkan ke host lain.",
+    "used": [
+     "deploy-app-on-vps-with-systemd",
+     "monitor-vps-apps-and-security-updates",
+     "run-your-first-ai-bot-safely-on-vps",
+     "task-queues-async-workers-ai-agent-workflows",
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ],
+    "ref": [
+     43,
+     51
+    ]
+   },
+   {
+    "id": "snapshot",
+    "sec": "x",
+    "t": "Snapshot",
+    "d": "Dalam operasi VPS, snapshot dapat berupa titik cadangan Restic atau salinan disk penyedia; dalam basis data, snapshot menggambarkan keadaan data yang konsisten, sehingga salinan disk biasa belum tentu cukup.",
+    "used": [
+     "secure-your-first-vps",
+     "backup-vps-app-and-test-restore",
+     "choosing-data-storage-sqlite-postgres-agent-memory"
+    ],
+    "ref": [
+     10,
+     11
+    ]
+   },
+   {
+    "id": "sqlite-wal",
+    "sec": "x",
+    "t": "SQLite WAL",
+    "d": "Mode SQLite yang mencatat perubahan ke berkas write-ahead log sebelum digabung ke basis data utama; menyalin berkas basis data utama saja saat aktif dapat kehilangan perubahan atau menghasilkan salinan yang rusak.",
+    "used": [
+     "deploy-app-on-vps-with-systemd",
+     "backup-vps-app-and-test-restore",
+     "choosing-data-storage-sqlite-postgres-agent-memory",
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ],
+    "ref": [
+     57,
+     67
+    ]
+   },
+   {
+    "id": "systemd",
+    "sec": "x",
+    "t": "systemd",
+    "d": "Pengelola sistem dan layanan pada Linux yang menangani unit, dependensi, serta siklus hidup proses seperti mulai, berhenti, dan restart.",
+    "used": [
+     "deploy-app-on-vps-with-systemd",
+     "store-secrets-and-api-keys-safely-vps",
+     "run-your-first-ai-bot-safely-on-vps",
+     "limit-ai-agent-permissions-and-check-security",
+     "system-design-basics-for-ai-builders",
+     "task-queues-async-workers-ai-agent-workflows"
+    ],
+    "ref": [
+     43
+    ]
+   },
+   {
+    "id": "timeout",
+    "sec": "x",
+    "t": "Timeout",
+    "d": "Batas menunggu suatu operasi; timeout tidak otomatis membatalkan pekerjaan yang mungkin masih berlangsung di layanan tujuan.",
+    "used": [
+     "store-secrets-and-api-keys-safely-vps",
+     "run-your-first-ai-bot-safely-on-vps",
+     "api-design-data-contracts-idempotency-ai-agents",
+     "task-queues-async-workers-ai-agent-workflows",
+     "resilient-system-design-timeouts-retries-ai-fallbacks",
+     "system-observability-and-ai-agent-evaluation"
+    ],
+    "ref": [
+     7
+    ]
+   },
+   {
+    "id": "token",
+    "sec": "x",
+    "t": "Token",
+    "d": "Dalam akses API atau bot, token dapat berarti kredensial rahasia; dalam LLM, token adalah satuan potongan data teks yang dipakai untuk konteks dan perhitungan penggunaan, bukan selalu satu kata.",
+    "used": [
+     "store-secrets-and-api-keys-safely-vps",
+     "run-your-first-ai-bot-safely-on-vps",
+     "system-design-basics-for-ai-builders",
+     "caching-and-rate-limiting-for-ai-apps",
+     "resilient-system-design-timeouts-retries-ai-fallbacks",
+     "system-observability-and-ai-agent-evaluation"
+    ],
+    "ref": [
+     12,
+     49
+    ]
+   },
+   {
+    "id": "ttl-time-to-live",
+    "sec": "x",
+    "t": "TTL (Time to Live)",
+    "d": "Pada DNS, TTL membatasi lama catatan disimpan resolver sebelum perlu diperbarui; pada cache aplikasi, TTL menentukan masa berlaku entri, sementara prompt cache dapat memakai kebijakan retensi khusus penyedia.",
+    "used": [
+     "connect-domain-and-https-on-vps",
+     "caching-and-rate-limiting-for-ai-apps"
+    ],
+    "ref": [
+     18,
+     13
+    ]
+   },
+   {
+    "id": "ubuntu-lts",
+    "sec": "x",
+    "t": "Ubuntu LTS",
+    "d": "Rilis Ubuntu dengan dukungan jangka panjang; cakupan paket dan masa dukungan bergantung pada rilis serta jenis layanan dukungan.",
+    "used": [
+     "secure-your-first-vps",
+     "deploy-app-on-vps-with-systemd",
+     "docker-for-beginners-run-apps-on-vps",
+     "system-design-basics-for-ai-builders"
+    ],
+    "ref": [
+     45
+    ]
+   },
+   {
+    "id": "unit-file",
+    "sec": "x",
+    "t": "Unit file",
+    "d": "Berkas konfigurasi yang menjelaskan unit systemd, misalnya perintah menjalankan layanan, pengguna proses, dan hubungan dengan unit lain.",
+    "used": [
+     "deploy-app-on-vps-with-systemd",
+     "monitor-vps-apps-and-security-updates",
+     "run-your-first-ai-bot-safely-on-vps",
+     "task-queues-async-workers-ai-agent-workflows"
+    ],
+    "ref": [
+     43,
+     66
+    ]
+   },
+   {
+    "id": "volume-docker-bind-mount",
+    "sec": "x",
+    "t": "Volume Docker / Bind mount",
+    "d": "Volume adalah penyimpanan yang dikelola Docker, sedangkan bind mount menghubungkan jalur host ke container; keduanya dapat bertahan di luar umur container sesuai pengelolaannya.",
+    "used": [
+     "docker-for-beginners-run-apps-on-vps",
+     "task-queues-async-workers-ai-agent-workflows"
+    ],
+    "ref": [
+     63
+    ]
+   },
+   {
+    "id": "vps",
+    "sec": "x",
+    "t": "VPS",
+    "d": "Server virtual dengan lingkungan sistem dan sumber daya yang disediakan di atas infrastruktur fisik penyedia.",
+    "used": [
+     "secure-your-first-vps",
+     "backup-vps-app-and-test-restore",
+     "system-design-basics-for-ai-builders",
+     "choosing-data-storage-sqlite-postgres-agent-memory",
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ]
+   },
+   {
+    "id": "webhook",
+    "sec": "x",
+    "t": "Webhook",
+    "d": "Pemberitahuan HTTP dari suatu layanan ke alamat penerima ketika kejadian tertentu berlangsung; penerima perlu memverifikasi asalnya sesuai mekanisme layanan.",
+    "used": [
+     "run-your-first-ai-bot-safely-on-vps",
+     "store-secrets-and-api-keys-safely-vps",
+     "system-design-basics-for-ai-builders",
+     "api-design-data-contracts-idempotency-ai-agents"
+    ],
+    "ref": [
+     12
+    ]
+   },
+   {
+    "id": "access-log",
+    "sec": "a",
+    "t": "Access log",
+    "d": "Catatan permintaan yang diterima server web, misalnya alamat yang diminta dan kode respons; hindari merekam rahasia di dalamnya.",
+    "used": [
+     "monitor-vps-apps-and-security-updates",
+     "store-secrets-and-api-keys-safely-vps"
+    ],
+    "ref": [
+     1
+    ]
+   },
+   {
+    "id": "akun-layanan",
+    "sec": "a",
+    "t": "Akun layanan",
+    "d": "Identitas khusus untuk menjalankan aplikasi atau otomatisasi, terpisah dari akun pribadi; di VPS dapat berupa pengguna Linux khusus.",
+    "used": [
+     "secure-your-first-vps",
+     "deploy-app-on-vps-with-systemd",
+     "store-secrets-and-api-keys-safely-vps"
+    ],
+    "ref": [
+     6
+    ]
+   },
+   {
+    "id": "allowlist",
+    "sec": "a",
+    "t": "Allowlist",
+    "d": "Daftar pihak, alamat, atau tindakan yang secara eksplisit diizinkan; yang tidak terdaftar ditolak bila kebijakannya memakai prinsip tolak bawaan.",
+    "used": [
+     "run-your-first-ai-bot-safely-on-vps",
+     "limit-ai-agent-permissions-and-check-security"
+    ]
+   },
+   {
+    "id": "audit-log",
+    "sec": "a",
+    "t": "Audit log",
+    "d": "Catatan tindakan penting, termasuk siapa melakukan apa dan kapan, untuk menelusuri perubahan atau akses.",
+    "used": [
+     "store-secrets-and-api-keys-safely-vps",
+     "limit-ai-agent-permissions-and-check-security"
+    ]
+   },
+   {
+    "id": "dns",
+    "sec": "a",
+    "t": "DNS",
+    "d": "Sistem penamaan yang menghubungkan nama domain dengan informasi seperti alamat IP melalui catatan DNS.",
+    "used": [
+     "connect-domain-and-https-on-vps",
+     "docker-for-beginners-run-apps-on-vps"
+    ],
+    "ref": [
+     18
+    ]
+   },
+   {
+    "id": "docker-compose",
+    "sec": "a",
+    "t": "Docker Compose",
+    "d": "Alat untuk mendefinisikan dan menjalankan beberapa layanan container beserta jaringan dan penyimpanannya dari berkas konfigurasi.",
+    "used": [
+     "docker-for-beginners-run-apps-on-vps"
+    ],
+    "ref": [
+     20
+    ]
+   },
+   {
+    "id": "dockerfile",
+    "sec": "a",
+    "t": "Dockerfile",
+    "d": "Berkas instruksi untuk membangun image Docker, misalnya memilih image dasar dan menyalin aplikasi.",
+    "used": [
+     "docker-for-beginners-run-apps-on-vps"
+    ],
+    "ref": [
+     21
+    ]
+   },
+   {
+    "id": "environment-file",
+    "sec": "a",
+    "t": "Environment file",
+    "d": "Berkas yang memasok variabel lingkungan ke proses; jika berisi rahasia, batasi izin akses dan jangan masukkan ke Git.",
+    "used": [
+     "store-secrets-and-api-keys-safely-vps",
+     "backup-vps-app-and-test-restore",
+     "run-your-first-ai-bot-safely-on-vps"
+    ],
+    "ref": [
+     6
+    ]
+   },
+   {
+    "id": "fail2ban",
+    "sec": "a",
+    "t": "Fail2ban",
+    "d": "Alat yang membaca pola kegagalan dari log lalu menerapkan pemblokiran sementara sesuai konfigurasi.",
+    "used": [
+     "secure-your-first-vps"
+    ],
+    "ref": [
+     24
+    ]
+   },
+   {
+    "id": "firewall",
+    "sec": "a",
+    "t": "Firewall",
+    "d": "Aturan penyaringan lalu lintas jaringan untuk mengizinkan atau menolak koneksi berdasarkan kebijakan.",
+    "used": [
+     "secure-your-first-vps",
+     "connect-domain-and-https-on-vps",
+     "docker-for-beginners-run-apps-on-vps"
+    ],
+    "ref": [
+     25
+    ]
+   },
+   {
+    "id": "gerbang-persetujuan-human-in-the-loop",
+    "sec": "a",
+    "t": "Gerbang persetujuan (Human-in-the-loop)",
+    "d": "Titik ketika sistem berhenti untuk meminta persetujuan manusia sebelum menjalankan tindakan tertentu.",
+    "used": [
+     "limit-ai-agent-permissions-and-check-security"
+    ],
+    "ref": [
+     3
+    ]
+   },
+   {
+    "id": "git",
+    "sec": "a",
+    "t": "Git",
+    "d": "Sistem pencatatan versi yang menyimpan riwayat perubahan berkas dan membantu kerja bersama; riwayatnya juga dapat mempertahankan rahasia yang terlanjur dimasukkan.",
+    "used": [
+     "secure-your-first-vps",
+     "store-secrets-and-api-keys-safely-vps",
+     "backup-vps-app-and-test-restore"
+    ],
+    "ref": [
+     26
+    ]
+   },
+   {
+    "id": "hak-akses-minimum",
+    "sec": "a",
+    "t": "Hak akses minimum",
+    "d": "Prinsip memberi identitas atau proses hanya izin yang diperlukan untuk tugasnya, bukan akses luas sebagai bawaan.",
+    "used": [
+     "deploy-app-on-vps-with-systemd",
+     "store-secrets-and-api-keys-safely-vps",
+     "limit-ai-agent-permissions-and-check-security"
+    ],
+    "ref": [
+     27
+    ]
+   },
+   {
+    "id": "hardening",
+    "sec": "a",
+    "t": "Hardening",
+    "d": "Pengurangan permukaan serangan melalui konfigurasi yang lebih ketat, misalnya membatasi izin, akses jaringan, atau kemampuan proses.",
+    "used": [
+     "secure-your-first-vps",
+     "deploy-app-on-vps-with-systemd",
+     "run-your-first-ai-bot-safely-on-vps",
+     "docker-for-beginners-run-apps-on-vps"
+    ],
+    "ref": [
+     6
+    ]
+   },
+   {
+    "id": "image-docker",
+    "sec": "a",
+    "t": "Image Docker",
+    "d": "Paket berlapis yang menjadi dasar container, berisi aplikasi serta dependensinya; image berbeda dari container yang sedang berjalan.",
+    "used": [
+     "docker-for-beginners-run-apps-on-vps"
+    ],
+    "ref": [
+     19
+    ]
+   },
+   {
+    "id": "journalctl",
+    "sec": "a",
+    "t": "journalctl",
+    "d": "Perintah untuk membaca jurnal systemd, misalnya mencari catatan suatu layanan atau periode tertentu.",
+    "used": [
+     "secure-your-first-vps",
+     "deploy-app-on-vps-with-systemd",
+     "monitor-vps-apps-and-security-updates"
+    ],
+    "ref": [
+     34
+    ]
+   },
+   {
+    "id": "kebijakan-tool",
+    "sec": "a",
+    "t": "Kebijakan tool",
+    "d": "Aturan yang menentukan alat apa yang boleh dipakai agent, untuk tujuan apa, dan kapan memerlukan persetujuan.",
+    "used": [
+     "limit-ai-agent-permissions-and-check-security"
+    ]
+   },
+   {
+    "id": "konsol-penyedia",
+    "sec": "a",
+    "t": "Konsol penyedia",
+    "d": "Panel pengelolaan penyedia infrastruktur untuk mengatur sumber daya dan akses, misalnya membuka konsol pemulihan VPS.",
+    "used": [
+     "secure-your-first-vps",
+     "store-secrets-and-api-keys-safely-vps"
+    ]
+   },
+   {
+    "id": "kunci-ssh",
+    "sec": "a",
+    "t": "Kunci SSH",
+    "d": "Pasangan kunci kriptografi untuk autentikasi SSH: kunci publik dapat dipasang di server, sedangkan kunci privat harus dilindungi.",
+    "used": [
+     "secure-your-first-vps",
+     "store-secrets-and-api-keys-safely-vps",
+     "backup-vps-app-and-test-restore"
+    ],
+    "ref": [
+     38
+    ]
+   },
+   {
+    "id": "loadcredential",
+    "sec": "a",
+    "t": "LoadCredential",
+    "d": "Direktif systemd untuk menyediakan kredensial sebagai berkas bagi layanan saat dijalankan, sehingga aplikasi tidak harus menerima rahasia lewat variabel lingkungan.",
+    "used": [
+     "store-secrets-and-api-keys-safely-vps",
+     "run-your-first-ai-bot-safely-on-vps",
+     "limit-ai-agent-permissions-and-check-security"
+    ],
+    "ref": [
+     6
+    ]
+   },
+   {
+    "id": "long-polling",
+    "sec": "a",
+    "t": "Long polling",
+    "d": "Pola ketika server menahan permintaan sampai ada data atau batas waktu, lalu aplikasi membuka permintaan berikutnya untuk menunggu pembaruan lagi.",
+    "used": [
+     "run-your-first-ai-bot-safely-on-vps"
+    ],
+    "ref": [
+     12
+    ]
+   },
+   {
+    "id": "mcp-model-context-protocol",
+    "sec": "a",
+    "t": "MCP (Model Context Protocol)",
+    "d": "Protokol yang menstandarkan pertukaran konteks dan akses alat antara aplikasi AI dan server penyedia kemampuan; protokol ini tidak otomatis membuat alat aman.",
+    "used": [
+     "limit-ai-agent-permissions-and-check-security"
+    ],
+    "ref": [
+     41
+    ]
+   },
+   {
+    "id": "onfailure",
+    "sec": "a",
+    "t": "OnFailure=",
+    "d": "Pengaturan systemd yang memanggil unit lain ketika unit masuk kondisi gagal; pemberitahuan tetap memerlukan unit penanganan yang dikonfigurasi.",
+    "used": [
+     "monitor-vps-apps-and-security-updates",
+     "run-your-first-ai-bot-safely-on-vps"
+    ],
+    "ref": [
+     66
+    ]
+   },
+   {
+    "id": "passphrase",
+    "sec": "a",
+    "t": "Passphrase",
+    "d": "Rangkaian kata atau karakter untuk melindungi akses, misalnya mengenkripsi kunci privat atau membuka repositori backup terenkripsi.",
+    "used": [
+     "secure-your-first-vps"
+    ],
+    "ref": [
+     38
+    ]
+   },
+   {
+    "id": "pembaruan-otomatis",
+    "sec": "a",
+    "t": "Pembaruan otomatis",
+    "d": "Pemasangan pembaruan oleh sistem sesuai kebijakan jadwal dan paket yang dipilih; sebagian perubahan tetap dapat memerlukan restart.",
+    "used": [
+     "secure-your-first-vps",
+     "connect-domain-and-https-on-vps",
+     "monitor-vps-apps-and-security-updates"
+    ],
+    "ref": [
+     45
+    ]
+   },
+   {
+    "id": "pemulihan-bencana",
+    "sec": "a",
+    "t": "Pemulihan bencana",
+    "d": "Rencana dan proses mengembalikan layanan setelah gangguan besar, termasuk data, konfigurasi, akses, serta urutan pemulihannya.",
+    "used": [
+     "backup-vps-app-and-test-restore"
+    ],
+    "ref": [
+     27
+    ]
+   },
+   {
+    "id": "prompt-injection",
+    "sec": "a",
+    "t": "Prompt injection",
+    "d": "Upaya membuat model mengikuti instruksi dari konten yang seharusnya hanya dibaca sebagai data, misalnya teks halaman atau dokumen yang tidak tepercaya.",
+    "used": [
+     "run-your-first-ai-bot-safely-on-vps",
+     "limit-ai-agent-permissions-and-check-security"
+    ],
+    "ref": [
+     50
+    ]
+   },
+   {
+    "id": "record-a-aaaa",
+    "sec": "a",
+    "t": "Record A / AAAA",
+    "d": "Catatan DNS A memetakan nama ke alamat IPv4, sedangkan AAAA memetakannya ke alamat IPv6.",
+    "used": [
+     "connect-domain-and-https-on-vps"
+    ],
+    "ref": [
+     18,
+     65
+    ]
+   },
+   {
+    "id": "rotasi-key",
+    "sec": "a",
+    "t": "Rotasi key",
+    "d": "Penggantian kredensial dengan kunci baru dan pencabutan kunci lama melalui urutan yang menjaga akses layanan tetap berfungsi.",
+    "used": [
+     "store-secrets-and-api-keys-safely-vps",
+     "monitor-vps-apps-and-security-updates",
+     "limit-ai-agent-permissions-and-check-security"
+    ]
+   },
+   {
+    "id": "secrets-manager",
+    "sec": "a",
+    "t": "Secrets manager",
+    "d": "Sistem untuk menyimpan dan menyalurkan rahasia dengan kontrol akses serta pengelolaan siklus hidup, bukan sekadar berkas teks bersama.",
+    "used": [
+     "store-secrets-and-api-keys-safely-vps"
+    ]
+   },
+   {
+    "id": "ssh",
+    "sec": "a",
+    "t": "SSH",
+    "d": "Protokol untuk akses jarak jauh yang terenkripsi, lazim dipakai untuk masuk ke server dan menjalankan perintah.",
+    "used": [
+     "secure-your-first-vps",
+     "backup-vps-app-and-test-restore"
+    ],
+    "ref": [
+     38
+    ]
+   },
+   {
+    "id": "sudo",
+    "sec": "a",
+    "t": "sudo",
+    "d": "Perintah untuk menjalankan tindakan sebagai pengguna lain sesuai kebijakan izin, sering dipakai untuk tugas administrasi tanpa login langsung sebagai root.",
+    "used": [
+     "secure-your-first-vps",
+     "deploy-app-on-vps-with-systemd",
+     "backup-vps-app-and-test-restore"
+    ],
+    "ref": [
+     61
+    ]
+   },
+   {
+    "id": "systemd-timer",
+    "sec": "a",
+    "t": "systemd timer",
+    "d": "Unit systemd untuk menjadwalkan aktivasi unit lain berdasarkan waktu kalender atau selang waktu.",
+    "used": [
+     "backup-vps-app-and-test-restore",
+     "monitor-vps-apps-and-security-updates",
+     "limit-ai-agent-permissions-and-check-security"
+    ],
+    "ref": [
+     62
+    ]
+   },
+   {
+    "id": "ufw",
+    "sec": "a",
+    "t": "UFW",
+    "d": "Alat konfigurasi firewall bawaan Ubuntu, dengan antarmuka sederhana untuk iptables/netfilter; periksa juga aturan lain yang dibuat container atau penyedia jaringan.",
+    "used": [
+     "secure-your-first-vps",
+     "connect-domain-and-https-on-vps",
+     "docker-for-beginners-run-apps-on-vps",
+     "limit-ai-agent-permissions-and-check-security"
+    ],
+    "ref": [
+     25
+    ]
+   },
+   {
+    "id": "adr-architecture-decision-record",
+    "sec": "b",
+    "t": "ADR (Architecture Decision Record)",
+    "d": "Catatan singkat tentang keputusan arsitektur, alasan pemilihannya, dan konsekuensi yang diterima tim.",
+    "used": [
+     "system-design-basics-for-ai-builders"
+    ],
+    "ref": [
+     2
+    ]
+   },
+   {
+    "id": "anggaran-waktu-deadline",
+    "sec": "b",
+    "t": "Anggaran waktu (Deadline)",
+    "d": "Batas waktu total penyelesaian suatu pekerjaan, termasuk beberapa panggilan layanan dan percobaan ulang di dalamnya.",
+    "used": [
+     "resilient-system-design-timeouts-retries-ai-fallbacks"
+    ],
+    "ref": [
+     7
+    ]
+   },
+   {
+    "id": "antrean-tugas",
+    "sec": "b",
+    "t": "Antrean tugas",
+    "d": "Tempat menyimpan pekerjaan yang menunggu diambil worker agar permintaan pengguna tidak harus menunggu seluruh proses selesai.",
+    "used": [
+     "task-queues-async-workers-ai-agent-workflows",
+     "system-design-basics-for-ai-builders"
+    ],
+    "ref": [
+     8
+    ]
+   },
+   {
+    "id": "cache-invalidation",
+    "sec": "b",
+    "t": "Cache invalidation",
+    "d": "Proses menandai atau menghapus data cache yang sudah tidak sesuai agar pembacaan berikutnya memakai data yang lebih baru.",
+    "used": [
+     "caching-and-rate-limiting-for-ai-apps"
+    ],
+    "ref": [
+     13
+    ]
+   },
+   {
+    "id": "circuit-breaker",
+    "sec": "b",
+    "t": "Circuit breaker",
+    "d": "Mekanisme yang sementara menghentikan panggilan ke layanan yang sering gagal, lalu mencoba lagi secara terbatas untuk memeriksa pemulihan.",
+    "used": [
+     "resilient-system-design-timeouts-retries-ai-fallbacks"
+    ],
+    "ref": [
+     15
+    ]
+   },
+   {
+    "id": "consumer-group",
+    "sec": "b",
+    "t": "Consumer group",
+    "d": "Sekelompok pembaca antrean atau stream yang membagi pekerjaan; aturan pengakuan dan pengiriman ulang bergantung pada sistemnya.",
+    "used": [
+     "task-queues-async-workers-ai-agent-workflows"
+    ],
+    "ref": [
+     16
+    ]
+   },
+   {
+    "id": "degradasi-bertahap",
+    "sec": "b",
+    "t": "Degradasi bertahap",
+    "d": "Cara mempertahankan fungsi utama dengan mengurangi fitur atau kualitas layanan tertentu ketika sumber daya terbatas atau komponen gagal.",
+    "used": [
+     "resilient-system-design-timeouts-retries-ai-fallbacks"
+    ],
+    "ref": [
+     17
+    ]
+   },
+   {
+    "id": "embedding",
+    "sec": "b",
+    "t": "Embedding",
+    "d": "Representasi data sebagai vektor angka yang dapat dipakai untuk membandingkan kemiripan menurut model; hasil mirip belum tentu benar secara faktual.",
+    "used": [
+     "choosing-data-storage-sqlite-postgres-agent-memory"
+    ],
+    "ref": [
+     22
+    ]
+   },
+   {
+    "id": "fallback-model-routing-ai",
+    "sec": "b",
+    "t": "Fallback model / Routing AI",
+    "d": "Pemilihan penyedia atau model tujuan, termasuk pilihan pengganti ketika tujuan utama gagal; kemampuan dan biaya penggantinya dapat berbeda.",
+    "used": [
+     "resilient-system-design-timeouts-retries-ai-fallbacks"
+    ],
+    "ref": [
+     5
+    ]
+   },
+   {
+    "id": "harness-agent-harness",
+    "sec": "b",
+    "t": "Harness (Agent harness)",
+    "d": "Lapisan pengatur eksekusi agent yang menangani siklus kerja, penggunaan alat, dan konteks di sekitar model.",
+    "used": [
+     "task-queues-async-workers-ai-agent-workflows"
+    ],
+    "ref": [
+     28
+    ]
+   },
+   {
+    "id": "http-caching-cache-control",
+    "sec": "b",
+    "t": "HTTP Caching (Cache-Control)",
+    "d": "Penyimpanan ulang respons HTTP agar dapat dipakai kembali menurut aturan seperti Cache-Control; tidak semua respons aman dibagikan antar pengguna.",
+    "used": [
+     "caching-and-rate-limiting-for-ai-apps"
+    ],
+    "ref": [
+     13,
+     29
+    ]
+   },
+   {
+    "id": "idempotency-idempotency-key",
+    "sec": "b",
+    "t": "Idempotency / Idempotency-Key",
+    "d": "Idempotency menjaga agar pengulangan permintaan yang sama tidak menambah dampak yang dimaksud; Idempotency-Key membantu aplikasi mengenali percobaan ulang sesuai kebijakannya.",
+    "used": [
+     "api-design-data-contracts-idempotency-ai-agents",
+     "task-queues-async-workers-ai-agent-workflows",
+     "resilient-system-design-timeouts-retries-ai-fallbacks"
+    ],
+    "ref": [
+     31,
+     32
+    ]
+   },
+   {
+    "id": "isolasi-multi-tenant",
+    "sec": "b",
+    "t": "Isolasi multi-tenant",
+    "d": "Pemisahan data dan akses antar pelanggan yang berbagi aplikasi atau infrastruktur agar satu pelanggan tidak dapat membaca milik pelanggan lain.",
+    "used": [
+     "scaling-from-one-vps-to-multi-service-multi-tenant",
+     "caching-and-rate-limiting-for-ai-apps"
+    ],
+    "ref": [
+     33
+    ]
+   },
+   {
+    "id": "json-schema",
+    "sec": "b",
+    "t": "JSON Schema",
+    "d": "Aturan yang menjelaskan bentuk data JSON yang diharapkan, misalnya tipe nilai, properti wajib, dan batas nilainya.",
+    "used": [
+     "api-design-data-contracts-idempotency-ai-agents"
+    ],
+    "ref": [
+     35
+    ]
+   },
+   {
+    "id": "jsonb",
+    "sec": "b",
+    "t": "JSONB",
+    "d": "Tipe data PostgreSQL yang menyimpan JSON dalam bentuk biner terurai untuk pemrosesan dan pengindeksan; bentuk teks asalnya tidak dipertahankan persis.",
+    "used": [
+     "choosing-data-storage-sqlite-postgres-agent-memory",
+     "task-queues-async-workers-ai-agent-workflows"
+    ],
+    "ref": [
+     36
+    ]
+   },
+   {
+    "id": "kontrak-data",
+    "sec": "b",
+    "t": "Kontrak data",
+    "d": "Kesepakatan tentang bentuk, arti, dan aturan data yang dipertukarkan antarkomponen agar perubahan tidak mengejutkan pemakainya.",
+    "used": [
+     "api-design-data-contracts-idempotency-ai-agents",
+     "system-design-basics-for-ai-builders",
+     "choosing-data-storage-sqlite-postgres-agent-memory"
+    ],
+    "ref": [
+     37
+    ]
+   },
+   {
+    "id": "latensi-p95",
+    "sec": "b",
+    "t": "Latensi p95",
+    "d": "Ambang latensi persentil ke-95 pada periode pengukuran: sekitar 95% pengamatan selesai sama cepat atau lebih cepat dari nilai ini, sedangkan sisanya lebih lambat.",
+    "used": [
+     "system-design-basics-for-ai-builders",
+     "caching-and-rate-limiting-for-ai-apps",
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ],
+    "ref": [
+     39
+    ]
+   },
+   {
+    "id": "memori-agent",
+    "sec": "b",
+    "t": "Memori agent",
+    "d": "Data yang disimpan untuk membantu agent melanjutkan konteks atau mengambil informasi pada pekerjaan berikutnya, bukan ingatan yang selalu lengkap atau benar.",
+    "used": [
+     "choosing-data-storage-sqlite-postgres-agent-memory",
+     "task-queues-async-workers-ai-agent-workflows"
+    ],
+    "ref": [
+     3
+    ]
+   },
+   {
+    "id": "observability",
+    "sec": "b",
+    "t": "Observability",
+    "d": "Kemampuan memahami kondisi internal sistem dari keluaran seperti log, metrik, dan trace agar penyebab masalah dapat ditelusuri.",
+    "used": [
+     "system-observability-and-ai-agent-evaluation",
+     "resilient-system-design-timeouts-retries-ai-fallbacks",
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ],
+    "ref": [
+     40
+    ]
+   },
+   {
+    "id": "opentelemetry-otel",
+    "sec": "b",
+    "t": "OpenTelemetry (OTel)",
+    "d": "Kumpulan standar dan perangkat untuk menghasilkan, mengumpulkan, serta mengirim telemetri; bukan tempat penyimpanan atau dashboard dengan sendirinya.",
+    "used": [
+     "system-observability-and-ai-agent-evaluation"
+    ],
+    "ref": [
+     44
+    ]
+   },
+   {
+    "id": "pgvector-pencarian-vektor",
+    "sec": "b",
+    "t": "pgvector / Pencarian vektor",
+    "d": "pgvector menambahkan penyimpanan dan pencarian vektor di PostgreSQL; pencarian vektor memilih hasil berdasarkan kemiripan menurut ukuran yang digunakan.",
+    "used": [
+     "choosing-data-storage-sqlite-postgres-agent-memory"
+    ],
+    "ref": [
+     22
+    ]
+   },
+   {
+    "id": "prompt-caching",
+    "sec": "b",
+    "t": "Prompt caching",
+    "d": "Penggunaan kembali pemrosesan bagian awal (prefiks) prompt yang cocok, sesuai aturan penyedia, untuk mengurangi kerja inferensi; ini berbeda dari mengembalikan jawaban lama dari cache respons.",
+    "used": [
+     "caching-and-rate-limiting-for-ai-apps"
+    ],
+    "ref": [
+     47,
+     48,
+     49
+    ]
+   },
+   {
+    "id": "proses-stateless-12-factor",
+    "sec": "b",
+    "t": "Proses stateless (12-Factor)",
+    "d": "Proses yang tidak mengandalkan data sesi permanen di memori atau disk lokalnya agar instans lain dapat menangani pekerjaan dengan memakai penyimpanan bersama yang sesuai.",
+    "used": [
+     "scaling-from-one-vps-to-multi-service-multi-tenant",
+     "task-queues-async-workers-ai-agent-workflows"
+    ],
+    "ref": [
+     51
+    ]
+   },
+   {
+    "id": "retry-backoff-dengan-jitter",
+    "sec": "b",
+    "t": "Retry & Backoff dengan Jitter",
+    "d": "Percobaan ulang setelah gagal, dengan jeda yang bertambah dan variasi acak agar banyak pemanggil tidak mengulang secara serentak; gunakan hanya saat aman untuk diulang.",
+    "used": [
+     "resilient-system-design-timeouts-retries-ai-fallbacks"
+    ],
+    "ref": [
+     7
+    ]
+   },
+   {
+    "id": "retry-budget-retry-storm",
+    "sec": "b",
+    "t": "Retry budget / Retry storm",
+    "d": "Retry budget membatasi jumlah atau porsi percobaan ulang, sedangkan retry storm terjadi ketika percobaan ulang massal memperparah beban dan kegagalan.",
+    "used": [
+     "resilient-system-design-timeouts-retries-ai-fallbacks"
+    ],
+    "ref": [
+     17
+    ]
+   },
+   {
+    "id": "retry-after",
+    "sec": "b",
+    "t": "Retry-After",
+    "d": "Header HTTP yang menyarankan kapan permintaan dapat dicoba lagi, berupa tanggal HTTP atau jumlah detik untuk menunggu.",
+    "used": [
+     "caching-and-rate-limiting-for-ai-apps",
+     "resilient-system-design-timeouts-retries-ai-fallbacks"
+    ],
+    "ref": [
+     9
+    ]
+   },
+   {
+    "id": "row-level-security-rls",
+    "sec": "b",
+    "t": "Row-Level Security (RLS)",
+    "d": "Kebijakan basis data yang membatasi baris mana yang boleh dibaca atau diubah oleh suatu peran; konfigurasinya harus sesuai identitas dan hak akses pemakai.",
+    "used": [
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ],
+    "ref": [
+     53
+    ]
+   },
+   {
+    "id": "rps-requests-per-second",
+    "sec": "b",
+    "t": "RPS (Requests per Second)",
+    "d": "Jumlah permintaan per detik pada titik pengukuran tertentu; nilai ini berbeda dari jumlah permintaan yang sedang dikerjakan serentak.",
+    "used": [
+     "system-design-basics-for-ai-builders"
+    ]
+   },
+   {
+    "id": "semantic-conventions-genai",
+    "sec": "b",
+    "t": "Semantic Conventions (GenAI)",
+    "d": "Kesepakatan nama dan arti atribut telemetri AI generatif agar data dari alat berbeda lebih mudah dibandingkan; spesifikasinya dapat berubah antarversi.",
+    "used": [
+     "system-observability-and-ai-agent-evaluation"
+    ],
+    "ref": [
+     56
+    ]
+   },
+   {
+    "id": "sidik-jari-payload",
+    "sec": "b",
+    "t": "Sidik jari payload",
+    "d": "Nilai ringkas yang dihitung dari isi permintaan untuk membandingkan payload, misalnya mendeteksi pemakaian ulang kunci idempotency dengan isi berbeda; nilainya bukan bukti autentikasi.",
+    "used": [
+     "api-design-data-contracts-idempotency-ai-agents"
+    ],
+    "ref": [
+     32
+    ]
+   },
+   {
+    "id": "skala-horizontal",
+    "sec": "b",
+    "t": "Skala horizontal",
+    "d": "Penambahan instans atau mesin untuk membagi beban, bukan hanya memperbesar satu mesin; penyimpanan sesi dan data perlu mendukung pembagian tersebut.",
+    "used": [
+     "scaling-from-one-vps-to-multi-service-multi-tenant",
+     "system-design-basics-for-ai-builders"
+    ],
+    "ref": [
+     51
+    ]
+   },
+   {
+    "id": "skip-locked",
+    "sec": "b",
+    "t": "SKIP LOCKED",
+    "d": "Opsi PostgreSQL yang melewati baris yang sedang dikunci transaksi lain, berguna untuk beberapa worker pengambil tugas; hasilnya bukan pandangan lengkap semua baris.",
+    "used": [
+     "task-queues-async-workers-ai-agent-workflows"
+    ],
+    "ref": [
+     8
+    ]
+   },
+   {
+    "id": "sli-slo",
+    "sec": "b",
+    "t": "SLI / SLO",
+    "d": "SLI adalah ukuran perilaku layanan, misalnya proporsi permintaan berhasil; SLO adalah target yang ditetapkan untuk ukuran itu selama periode tertentu.",
+    "used": [
+     "system-design-basics-for-ai-builders"
+    ],
+    "ref": [
+     39
+    ]
+   },
+   {
+    "id": "sliding-window-fixed-window",
+    "sec": "b",
+    "t": "Sliding window / Fixed window",
+    "d": "Fixed window menghitung penggunaan dalam blok waktu tetap, sedangkan sliding window memakai jendela yang bergerak mengikuti waktu untuk menghitung penggunaan terbaru.",
+    "used": [
+     "caching-and-rate-limiting-for-ai-apps"
+    ],
+    "ref": [
+     52
+    ]
+   },
+   {
+    "id": "sse-server-sent-events-last-event-id",
+    "sec": "b",
+    "t": "SSE (Server-Sent Events) / Last-Event-ID",
+    "d": "SSE mengirim pembaruan satu arah dari server melalui koneksi HTTP; Last-Event-ID membantu menyebut kejadian terakhir saat menyambung lagi jika server mendukung pelanjutan.",
+    "used": [
+     "task-queues-async-workers-ai-agent-workflows"
+    ],
+    "ref": [
+     58,
+     59
+    ]
+   },
+   {
+    "id": "structured-output",
+    "sec": "b",
+    "t": "Structured output",
+    "d": "Keluaran model yang dibatasi mengikuti struktur tertentu seperti JSON Schema; bentuk yang valid belum menjamin isi faktualnya benar.",
+    "used": [
+     "api-design-data-contracts-idempotency-ai-agents",
+     "resilient-system-design-timeouts-retries-ai-fallbacks"
+    ],
+    "ref": [
+     60
+    ]
+   },
+   {
+    "id": "throughput",
+    "sec": "b",
+    "t": "Throughput",
+    "d": "Jumlah pekerjaan yang benar-benar diselesaikan per satuan waktu, misalnya tugas per menit; bedakan dari jumlah pekerjaan yang hanya diterima.",
+    "used": [
+     "system-design-basics-for-ai-builders",
+     "task-queues-async-workers-ai-agent-workflows"
+    ]
+   },
+   {
+    "id": "trace-span",
+    "sec": "b",
+    "t": "Trace & Span",
+    "d": "Trace menggambarkan perjalanan satu operasi lintas komponen, sedangkan span mencatat satu bagian pekerjaan dalam perjalanan itu beserta waktunya.",
+    "used": [
+     "system-observability-and-ai-agent-evaluation",
+     "system-design-basics-for-ai-builders"
+    ],
+    "ref": [
+     40
+    ]
+   },
+   {
+    "id": "worker-asinkron",
+    "sec": "b",
+    "t": "Worker (asinkron)",
+    "d": "Proses yang mengambil dan menjalankan pekerjaan di latar belakang sehingga respons permintaan awal tidak harus menunggu hasil akhirnya.",
+    "used": [
+     "task-queues-async-workers-ai-agent-workflows",
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ],
+    "ref": [
+     28
+    ]
+   },
+   {
+    "id": "workflow-vs-agent",
+    "sec": "b",
+    "t": "Workflow vs Agent",
+    "d": "Workflow mengikuti alur langkah yang ditentukan kode atau aturan, sedangkan agent memakai model untuk memilih langkah secara dinamis dalam batas tujuan dan izin.",
+    "used": [
+     "system-design-basics-for-ai-builders",
+     "system-observability-and-ai-agent-evaluation"
+    ],
+    "ref": [
+     3
+    ]
+   }
+  ],
+  "en": [
+   {
+    "id": "ai-agent",
+    "sec": "x",
+    "t": "AI agent",
+    "d": "An AI system that chooses steps and uses tools to pursue a goal within its granted permissions.",
+    "used": [
+     "run-your-first-ai-bot-safely-on-vps",
+     "limit-ai-agent-permissions-and-check-security",
+     "system-design-basics-for-ai-builders",
+     "task-queues-async-workers-ai-agent-workflows",
+     "system-observability-and-ai-agent-evaluation"
+    ],
+    "ref": [
+     3
+    ]
+   },
+   {
+    "id": "ai-agent-evaluation-eval",
+    "sec": "x",
+    "t": "AI agent evaluation (Eval)",
+    "d": "Assessment of an agent using tasks, criteria, and comparable results to examine quality and behavior.",
+    "used": [
+     "limit-ai-agent-permissions-and-check-security",
+     "system-observability-and-ai-agent-evaluation"
+    ],
+    "ref": [
+     23
+    ]
+   },
+   {
+    "id": "ai-gateway",
+    "sec": "x",
+    "t": "AI Gateway",
+    "d": "An intermediary between an application and AI providers that can manage routing, caching, and usage limits depending on its features.",
+    "used": [
+     "secure-your-first-vps",
+     "caching-and-rate-limiting-for-ai-apps",
+     "resilient-system-design-timeouts-retries-ai-fallbacks"
+    ],
+    "ref": [
+     4,
+     5
+    ]
+   },
+   {
+    "id": "api-key",
+    "sec": "x",
+    "t": "API key",
+    "d": "A credential used to identify or authorize an application using an API; treat it as secret when possession grants access.",
+    "used": [
+     "store-secrets-and-api-keys-safely-vps",
+     "run-your-first-ai-bot-safely-on-vps",
+     "api-design-data-contracts-idempotency-ai-agents",
+     "caching-and-rate-limiting-for-ai-apps"
+    ],
+    "ref": [
+     9
+    ]
+   },
+   {
+    "id": "backup",
+    "sec": "x",
+    "t": "Backup",
+    "d": "A copy of data kept for recovery if the original is lost or damaged; verify its usefulness with a restore drill.",
+    "used": [
+     "backup-vps-app-and-test-restore",
+     "secure-your-first-vps",
+     "choosing-data-storage-sqlite-postgres-agent-memory"
+    ],
+    "ref": [
+     10,
+     11
+    ]
+   },
+   {
+    "id": "bot",
+    "sec": "x",
+    "t": "Bot",
+    "d": "A program that responds automatically to messages or events; a bot can use fixed rules without an AI model.",
+    "used": [
+     "run-your-first-ai-bot-safely-on-vps",
+     "deploy-app-on-vps-with-systemd",
+     "system-design-basics-for-ai-builders"
+    ],
+    "ref": [
+     12
+    ]
+   },
+   {
+    "id": "caddy",
+    "sec": "x",
+    "t": "Caddy",
+    "d": "A web server that can manage HTTPS and forward requests to an application as a reverse proxy.",
+    "used": [
+     "connect-domain-and-https-on-vps",
+     "monitor-vps-apps-and-security-updates",
+     "docker-for-beginners-run-apps-on-vps",
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ],
+    "ref": [
+     14
+    ]
+   },
+   {
+    "id": "docker-container",
+    "sec": "x",
+    "t": "Docker / Container",
+    "d": "Docker provides tools for building and running containers, isolated process environments that generally share the host kernel.",
+    "used": [
+     "docker-for-beginners-run-apps-on-vps",
+     "system-design-basics-for-ai-builders",
+     "task-queues-async-workers-ai-agent-workflows"
+    ],
+    "ref": [
+     19
+    ]
+   },
+   {
+    "id": "docker-volume-bind-mount",
+    "sec": "x",
+    "t": "Docker volume / Bind mount",
+    "d": "A volume is Docker-managed storage, while a bind mount connects a host path to a container; both can outlive a container depending on how they are managed.",
+    "used": [
+     "docker-for-beginners-run-apps-on-vps",
+     "task-queues-async-workers-ai-agent-workflows"
+    ],
+    "ref": [
+     63
+    ]
+   },
+   {
+    "id": "domain",
+    "sec": "x",
+    "t": "Domain",
+    "d": "A human-readable name in DNS, such as example.com, used to name internet resources.",
+    "used": [
+     "connect-domain-and-https-on-vps",
+     "docker-for-beginners-run-apps-on-vps",
+     "api-design-data-contracts-idempotency-ai-agents"
+    ],
+    "ref": [
+     18
+    ]
+   },
+   {
+    "id": "health-check-readiness-check",
+    "sec": "x",
+    "t": "Health check / Readiness check",
+    "d": "A health check examines a component's condition, while a readiness check examines whether it can accept work; a running process may not be ready.",
+    "used": [
+     "monitor-vps-apps-and-security-updates",
+     "docker-for-beginners-run-apps-on-vps",
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ],
+    "ref": [
+     14
+    ]
+   },
+   {
+    "id": "http-status-codes-202-409-422-429",
+    "sec": "x",
+    "t": "HTTP status codes (202, 409, 422, 429)",
+    "d": "202 means accepted but unfinished, 409 a conflict with resource state, 422 semantically unprocessable request content, and 429 too many requests.",
+    "used": [
+     "run-your-first-ai-bot-safely-on-vps",
+     "api-design-data-contracts-idempotency-ai-agents",
+     "caching-and-rate-limiting-for-ai-apps",
+     "task-queues-async-workers-ai-agent-workflows",
+     "resilient-system-design-timeouts-retries-ai-fallbacks"
+    ],
+    "ref": [
+     9,
+     64
+    ]
+   },
+   {
+    "id": "https-tls",
+    "sec": "x",
+    "t": "HTTPS / TLS",
+    "d": "HTTPS is HTTP over TLS, protecting data in transit and helping verify the server's identity through certificates.",
+    "used": [
+     "connect-domain-and-https-on-vps",
+     "deploy-app-on-vps-with-systemd",
+     "api-design-data-contracts-idempotency-ai-agents",
+     "caching-and-rate-limiting-for-ai-apps"
+    ],
+    "ref": [
+     30
+    ]
+   },
+   {
+    "id": "localhost-127-0-0-1",
+    "sec": "x",
+    "t": "Localhost (127.0.0.1)",
+    "d": "A name referring to the local machine; 127.0.0.1 is the IPv4 loopback address, so binding there restricts direct access from outside that network namespace.",
+    "used": [
+     "secure-your-first-vps",
+     "deploy-app-on-vps-with-systemd",
+     "connect-domain-and-https-on-vps",
+     "docker-for-beginners-run-apps-on-vps",
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ]
+   },
+   {
+    "id": "log",
+    "sec": "x",
+    "t": "Log",
+    "d": "In VPS operations, logs record host or service events, such as those read with journalctl; in observability, structured logs can link to trace_id and span_id to follow requests.",
+    "used": [
+     "secure-your-first-vps",
+     "monitor-vps-apps-and-security-updates",
+     "run-your-first-ai-bot-safely-on-vps",
+     "system-observability-and-ai-agent-evaluation"
+    ],
+    "ref": [
+     40,
+     34
+    ]
+   },
+   {
+    "id": "metrics",
+    "sec": "x",
+    "t": "Metrics",
+    "d": "Numerical measurements of system behavior, such as request counts, latency, or memory use over an interval.",
+    "used": [
+     "monitor-vps-apps-and-security-updates",
+     "system-design-basics-for-ai-builders",
+     "system-observability-and-ai-agent-evaluation"
+    ],
+    "ref": [
+     40
+    ]
+   },
+   {
+    "id": "non-root-user",
+    "sec": "x",
+    "t": "Non-root user",
+    "d": "A Linux user account other than root; it may still gain additional capabilities through sudo or other privileged access.",
+    "used": [
+     "secure-your-first-vps",
+     "docker-for-beginners-run-apps-on-vps",
+     "task-queues-async-workers-ai-agent-workflows"
+    ],
+    "ref": [
+     21
+    ]
+   },
+   {
+    "id": "object-storage-s3",
+    "sec": "x",
+    "t": "Object storage (S3)",
+    "d": "Storage of data as objects accessed by keys and an API, such as an S3 interface; its behavior differs from a normal local disk.",
+    "used": [
+     "backup-vps-app-and-test-restore",
+     "choosing-data-storage-sqlite-postgres-agent-memory"
+    ],
+    "ref": [
+     42
+    ]
+   },
+   {
+    "id": "off-site",
+    "sec": "x",
+    "t": "Off-site",
+    "d": "Keeping backups outside the primary location or failure environment so damage at the source does not destroy every copy.",
+    "used": [
+     "backup-vps-app-and-test-restore",
+     "secure-your-first-vps",
+     "system-design-basics-for-ai-builders"
+    ],
+    "ref": [
+     10
+    ]
+   },
+   {
+    "id": "port",
+    "sec": "x",
+    "t": "Port",
+    "d": "A communication endpoint number for a network address and transport protocol, allowing several services to share one IP address.",
+    "used": [
+     "secure-your-first-vps",
+     "deploy-app-on-vps-with-systemd",
+     "connect-domain-and-https-on-vps",
+     "docker-for-beginners-run-apps-on-vps",
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ]
+   },
+   {
+    "id": "postgresql",
+    "sec": "x",
+    "t": "PostgreSQL",
+    "d": "A relational database system supporting transactions, SQL, and extensions such as additional data types and indexes.",
+    "used": [
+     "backup-vps-app-and-test-restore",
+     "choosing-data-storage-sqlite-postgres-agent-memory",
+     "task-queues-async-workers-ai-agent-workflows",
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ],
+    "ref": [
+     46
+    ]
+   },
+   {
+    "id": "rate-limiting",
+    "sec": "x",
+    "t": "Rate limiting",
+    "d": "In API integration, rate limiting means provider limits you must respect; in application design, it is your own control on requests, tokens, or costs and may use HTTP 429.",
+    "used": [
+     "connect-domain-and-https-on-vps",
+     "run-your-first-ai-bot-safely-on-vps",
+     "caching-and-rate-limiting-for-ai-apps",
+     "resilient-system-design-timeouts-retries-ai-fallbacks"
+    ],
+    "ref": [
+     52
+    ]
+   },
+   {
+    "id": "redis-streams",
+    "sec": "x",
+    "t": "Redis Streams",
+    "d": "A Redis data structure for ordered streams of entries, with group-reading and processing-acknowledgment features.",
+    "used": [
+     "secure-your-first-vps",
+     "caching-and-rate-limiting-for-ai-apps",
+     "task-queues-async-workers-ai-agent-workflows"
+    ],
+    "ref": [
+     16
+    ]
+   },
+   {
+    "id": "rest-api",
+    "sec": "x",
+    "t": "REST API",
+    "d": "A service interface using resources and HTTP operations; using JSON alone does not automatically make an API RESTful.",
+    "used": [
+     "deploy-app-on-vps-with-systemd",
+     "store-secrets-and-api-keys-safely-vps",
+     "api-design-data-contracts-idempotency-ai-agents"
+    ],
+    "ref": [
+     9
+    ]
+   },
+   {
+    "id": "restic",
+    "sec": "x",
+    "t": "Restic",
+    "d": "Encrypted backup software that stores snapshots and avoids repeatedly storing identical data chunks through deduplication.",
+    "used": [
+     "backup-vps-app-and-test-restore",
+     "secure-your-first-vps",
+     "docker-for-beginners-run-apps-on-vps",
+     "choosing-data-storage-sqlite-postgres-agent-memory"
+    ],
+    "ref": [
+     10
+    ]
+   },
+   {
+    "id": "restore",
+    "sec": "x",
+    "t": "Restore",
+    "d": "Recovering data from a backup to a destination; verify that the recovered data can be read and used by the application.",
+    "used": [
+     "backup-vps-app-and-test-restore",
+     "secure-your-first-vps",
+     "choosing-data-storage-sqlite-postgres-agent-memory",
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ],
+    "ref": [
+     10
+    ]
+   },
+   {
+    "id": "retention",
+    "sec": "x",
+    "t": "Retention",
+    "d": "In VPS operations, retention controls how long backups and logs are kept; in application design, it controls the lifetime of data such as caches, idempotency keys, and telemetry under their respective policies.",
+    "used": [
+     "backup-vps-app-and-test-restore",
+     "monitor-vps-apps-and-security-updates",
+     "api-design-data-contracts-idempotency-ai-agents",
+     "caching-and-rate-limiting-for-ai-apps",
+     "system-observability-and-ai-agent-evaluation"
+    ],
+    "ref": [
+     10,
+     49
+    ]
+   },
+   {
+    "id": "reverse-proxy",
+    "sec": "x",
+    "t": "Reverse proxy",
+    "d": "A server in front of applications that receives requests and forwards them to target services, possibly handling HTTPS or traffic distribution.",
+    "used": [
+     "connect-domain-and-https-on-vps",
+     "deploy-app-on-vps-with-systemd",
+     "docker-for-beginners-run-apps-on-vps",
+     "system-design-basics-for-ai-builders",
+     "caching-and-rate-limiting-for-ai-apps",
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ],
+    "ref": [
+     14
+    ]
+   },
+   {
+    "id": "rollback",
+    "sec": "x",
+    "t": "Rollback",
+    "d": "In VPS operations, rollback restores a prior application or configuration version; in multi-service design, it can involve migrations, proxy routes, or database policies and requires a data-compatibility plan.",
+    "used": [
+     "deploy-app-on-vps-with-systemd",
+     "backup-vps-app-and-test-restore",
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ]
+   },
+   {
+    "id": "root",
+    "sec": "x",
+    "t": "root",
+    "d": "The primary administrator account on Linux or Unix, with extensive authority within its system environment.",
+    "used": [
+     "secure-your-first-vps",
+     "store-secrets-and-api-keys-safely-vps",
+     "docker-for-beginners-run-apps-on-vps",
+     "task-queues-async-workers-ai-agent-workflows"
+    ]
+   },
+   {
+    "id": "sandbox",
+    "sec": "x",
+    "t": "Sandbox",
+    "d": "In VPS operations, a sandbox restricts processes through OS permissions and settings such as systemd hardening; in AI workers, it is an isolated execution environment managed alongside the session and harness.",
+    "used": [
+     "limit-ai-agent-permissions-and-check-security",
+     "task-queues-async-workers-ai-agent-workflows"
+    ],
+    "ref": [
+     54,
+     28,
+     6
+    ]
+   },
+   {
+    "id": "secret",
+    "sec": "x",
+    "t": "Secret",
+    "d": "Information whose access must be restricted because it can grant authority or expose data, such as passwords, API keys, or authentication tokens.",
+    "used": [
+     "store-secrets-and-api-keys-safely-vps",
+     "run-your-first-ai-bot-safely-on-vps",
+     "docker-for-beginners-run-apps-on-vps",
+     "caching-and-rate-limiting-for-ai-apps",
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ],
+    "ref": [
+     55
+    ]
+   },
+   {
+    "id": "service",
+    "sec": "x",
+    "t": "Service",
+    "d": "In VPS operations, a service can mean a systemd-managed .service unit; in architecture, it is a component with a defined responsibility that may be replicated or moved to another host.",
+    "used": [
+     "deploy-app-on-vps-with-systemd",
+     "monitor-vps-apps-and-security-updates",
+     "run-your-first-ai-bot-safely-on-vps",
+     "task-queues-async-workers-ai-agent-workflows",
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ],
+    "ref": [
+     43,
+     51
+    ]
+   },
+   {
+    "id": "snapshot",
+    "sec": "x",
+    "t": "Snapshot",
+    "d": "In VPS operations, a snapshot can be a Restic backup point or provider disk copy; in databases, it represents a consistent data state, so an ordinary disk copy may not suffice.",
+    "used": [
+     "secure-your-first-vps",
+     "backup-vps-app-and-test-restore",
+     "choosing-data-storage-sqlite-postgres-agent-memory"
+    ],
+    "ref": [
+     10,
+     11
+    ]
+   },
+   {
+    "id": "spending-cap",
+    "sec": "x",
+    "t": "Spending cap",
+    "d": "A spending boundary intended to control usage costs; check whether the provider actually stops usage or merely sends alerts.",
+    "used": [
+     "store-secrets-and-api-keys-safely-vps",
+     "run-your-first-ai-bot-safely-on-vps",
+     "system-design-basics-for-ai-builders",
+     "caching-and-rate-limiting-for-ai-apps"
+    ]
+   },
+   {
+    "id": "sqlite-wal",
+    "sec": "x",
+    "t": "SQLite WAL",
+    "d": "A SQLite mode that records changes in a write-ahead log before merging them into the main database; copying only the main file while active can miss changes or produce a corrupted copy.",
+    "used": [
+     "deploy-app-on-vps-with-systemd",
+     "backup-vps-app-and-test-restore",
+     "choosing-data-storage-sqlite-postgres-agent-memory",
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ],
+    "ref": [
+     57,
+     67
+    ]
+   },
+   {
+    "id": "systemd",
+    "sec": "x",
+    "t": "systemd",
+    "d": "A Linux system and service manager handling units, dependencies, and process lifecycles such as starting, stopping, and restarting.",
+    "used": [
+     "deploy-app-on-vps-with-systemd",
+     "store-secrets-and-api-keys-safely-vps",
+     "run-your-first-ai-bot-safely-on-vps",
+     "limit-ai-agent-permissions-and-check-security",
+     "system-design-basics-for-ai-builders",
+     "task-queues-async-workers-ai-agent-workflows"
+    ],
+    "ref": [
+     43
+    ]
+   },
+   {
+    "id": "timeout",
+    "sec": "x",
+    "t": "Timeout",
+    "d": "A limit on how long to wait for an operation; a timeout does not automatically cancel work that may still be running downstream.",
+    "used": [
+     "store-secrets-and-api-keys-safely-vps",
+     "run-your-first-ai-bot-safely-on-vps",
+     "api-design-data-contracts-idempotency-ai-agents",
+     "task-queues-async-workers-ai-agent-workflows",
+     "resilient-system-design-timeouts-retries-ai-fallbacks",
+     "system-observability-and-ai-agent-evaluation"
+    ],
+    "ref": [
+     7
+    ]
+   },
+   {
+    "id": "token",
+    "sec": "x",
+    "t": "Token",
+    "d": "In API or bot access, a token can be a secret credential; in LLMs, a token is a unit of text data used for context and usage accounting, not necessarily one word.",
+    "used": [
+     "store-secrets-and-api-keys-safely-vps",
+     "run-your-first-ai-bot-safely-on-vps",
+     "system-design-basics-for-ai-builders",
+     "caching-and-rate-limiting-for-ai-apps",
+     "resilient-system-design-timeouts-retries-ai-fallbacks",
+     "system-observability-and-ai-agent-evaluation"
+    ],
+    "ref": [
+     12,
+     49
+    ]
+   },
+   {
+    "id": "ttl-time-to-live",
+    "sec": "x",
+    "t": "TTL (Time to Live)",
+    "d": "In DNS, TTL limits how long a resolver caches a record before refreshing it; in application caching, it sets entry lifetime, while prompt caches may follow provider-specific retention policies.",
+    "used": [
+     "connect-domain-and-https-on-vps",
+     "caching-and-rate-limiting-for-ai-apps"
+    ],
+    "ref": [
+     18,
+     13
+    ]
+   },
+   {
+    "id": "ubuntu-lts",
+    "sec": "x",
+    "t": "Ubuntu LTS",
+    "d": "An Ubuntu release with long-term support; package coverage and support duration depend on the release and support offering.",
+    "used": [
+     "secure-your-first-vps",
+     "deploy-app-on-vps-with-systemd",
+     "docker-for-beginners-run-apps-on-vps",
+     "system-design-basics-for-ai-builders"
+    ],
+    "ref": [
+     45
+    ]
+   },
+   {
+    "id": "unit-file",
+    "sec": "x",
+    "t": "Unit file",
+    "d": "A configuration file describing a systemd unit, such as its service command, process user, and relationships with other units.",
+    "used": [
+     "deploy-app-on-vps-with-systemd",
+     "monitor-vps-apps-and-security-updates",
+     "run-your-first-ai-bot-safely-on-vps",
+     "task-queues-async-workers-ai-agent-workflows"
+    ],
+    "ref": [
+     43,
+     66
+    ]
+   },
+   {
+    "id": "vps",
+    "sec": "x",
+    "t": "VPS",
+    "d": "A virtual server with a system environment and resources provided on a provider's physical infrastructure.",
+    "used": [
+     "secure-your-first-vps",
+     "backup-vps-app-and-test-restore",
+     "system-design-basics-for-ai-builders",
+     "choosing-data-storage-sqlite-postgres-agent-memory",
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ]
+   },
+   {
+    "id": "webhook",
+    "sec": "x",
+    "t": "Webhook",
+    "d": "An HTTP notification sent by a service to a receiving address when an event occurs; the receiver should verify its origin using the service's mechanism.",
+    "used": [
+     "run-your-first-ai-bot-safely-on-vps",
+     "store-secrets-and-api-keys-safely-vps",
+     "system-design-basics-for-ai-builders",
+     "api-design-data-contracts-idempotency-ai-agents"
+    ],
+    "ref": [
+     12
+    ]
+   },
+   {
+    "id": "a-aaaa-record",
+    "sec": "a",
+    "t": "A / AAAA record",
+    "d": "A DNS A record maps a name to an IPv4 address, while an AAAA record maps it to an IPv6 address.",
+    "used": [
+     "connect-domain-and-https-on-vps"
+    ],
+    "ref": [
+     18,
+     65
+    ]
+   },
+   {
+    "id": "access-log",
+    "sec": "a",
+    "t": "Access log",
+    "d": "A record of requests received by a web server, such as the requested path and response status; keep secrets out of it.",
+    "used": [
+     "monitor-vps-apps-and-security-updates",
+     "store-secrets-and-api-keys-safely-vps"
+    ],
+    "ref": [
+     1
+    ]
+   },
+   {
+    "id": "allowlist",
+    "sec": "a",
+    "t": "Allowlist",
+    "d": "A list of explicitly permitted identities, addresses, or actions; unlisted items are rejected under a default-deny policy.",
+    "used": [
+     "run-your-first-ai-bot-safely-on-vps",
+     "limit-ai-agent-permissions-and-check-security"
+    ]
+   },
+   {
+    "id": "approval-gate-human-in-the-loop",
+    "sec": "a",
+    "t": "Approval gate (Human-in-the-loop)",
+    "d": "A point where the system pauses for human approval before carrying out a particular action.",
+    "used": [
+     "limit-ai-agent-permissions-and-check-security"
+    ],
+    "ref": [
+     3
+    ]
+   },
+   {
+    "id": "audit-log",
+    "sec": "a",
+    "t": "Audit log",
+    "d": "A record of important actions, including who did what and when, used to investigate changes or access.",
+    "used": [
+     "store-secrets-and-api-keys-safely-vps",
+     "limit-ai-agent-permissions-and-check-security"
+    ]
+   },
+   {
+    "id": "automatic-updates",
+    "sec": "a",
+    "t": "Automatic updates",
+    "d": "System-managed installation of updates under a schedule and package policy; some changes may still require a restart.",
+    "used": [
+     "secure-your-first-vps",
+     "connect-domain-and-https-on-vps",
+     "monitor-vps-apps-and-security-updates"
+    ],
+    "ref": [
+     45
+    ]
+   },
+   {
+    "id": "disaster-recovery",
+    "sec": "a",
+    "t": "Disaster recovery",
+    "d": "A plan and process for restoring service after a major disruption, including data, configuration, access, and recovery order.",
+    "used": [
+     "backup-vps-app-and-test-restore"
+    ],
+    "ref": [
+     27
+    ]
+   },
+   {
+    "id": "dns",
+    "sec": "a",
+    "t": "DNS",
+    "d": "A naming system that connects domain names with information such as IP addresses through DNS records.",
+    "used": [
+     "connect-domain-and-https-on-vps",
+     "docker-for-beginners-run-apps-on-vps"
+    ],
+    "ref": [
+     18
+    ]
+   },
+   {
+    "id": "docker-compose",
+    "sec": "a",
+    "t": "Docker Compose",
+    "d": "A tool for defining and running multiple container services with their networks and storage from a configuration file.",
+    "used": [
+     "docker-for-beginners-run-apps-on-vps"
+    ],
+    "ref": [
+     20
+    ]
+   },
+   {
+    "id": "docker-image",
+    "sec": "a",
+    "t": "Docker image",
+    "d": "A layered package used as a container's starting point, containing an application and its dependencies; an image is distinct from a running container.",
+    "used": [
+     "docker-for-beginners-run-apps-on-vps"
+    ],
+    "ref": [
+     19
+    ]
+   },
+   {
+    "id": "dockerfile",
+    "sec": "a",
+    "t": "Dockerfile",
+    "d": "A file of instructions for building a Docker image, such as selecting a base image and copying application files.",
+    "used": [
+     "docker-for-beginners-run-apps-on-vps"
+    ],
+    "ref": [
+     21
+    ]
+   },
+   {
+    "id": "environment-file",
+    "sec": "a",
+    "t": "Environment file",
+    "d": "A file supplying environment variables to a process; restrict access and keep it out of Git if it contains secrets.",
+    "used": [
+     "store-secrets-and-api-keys-safely-vps",
+     "backup-vps-app-and-test-restore",
+     "run-your-first-ai-bot-safely-on-vps"
+    ],
+    "ref": [
+     6
+    ]
+   },
+   {
+    "id": "fail2ban",
+    "sec": "a",
+    "t": "Fail2ban",
+    "d": "A tool that reads failure patterns in logs and applies temporary blocking according to configuration.",
+    "used": [
+     "secure-your-first-vps"
+    ],
+    "ref": [
+     24
+    ]
+   },
+   {
+    "id": "firewall",
+    "sec": "a",
+    "t": "Firewall",
+    "d": "Network traffic filtering rules that allow or reject connections according to policy.",
+    "used": [
+     "secure-your-first-vps",
+     "connect-domain-and-https-on-vps",
+     "docker-for-beginners-run-apps-on-vps"
+    ],
+    "ref": [
+     25
+    ]
+   },
+   {
+    "id": "git",
+    "sec": "a",
+    "t": "Git",
+    "d": "A version control system that records file changes and supports collaboration; its history can retain secrets committed accidentally.",
+    "used": [
+     "secure-your-first-vps",
+     "store-secrets-and-api-keys-safely-vps",
+     "backup-vps-app-and-test-restore"
+    ],
+    "ref": [
+     26
+    ]
+   },
+   {
+    "id": "hardening",
+    "sec": "a",
+    "t": "Hardening",
+    "d": "Reducing attack surface through stricter configuration, such as limiting permissions, network access, or process capabilities.",
+    "used": [
+     "secure-your-first-vps",
+     "deploy-app-on-vps-with-systemd",
+     "run-your-first-ai-bot-safely-on-vps",
+     "docker-for-beginners-run-apps-on-vps"
+    ],
+    "ref": [
+     6
+    ]
+   },
+   {
+    "id": "journalctl",
+    "sec": "a",
+    "t": "journalctl",
+    "d": "A command for reading the systemd journal, such as finding entries for a service or time period.",
+    "used": [
+     "secure-your-first-vps",
+     "deploy-app-on-vps-with-systemd",
+     "monitor-vps-apps-and-security-updates"
+    ],
+    "ref": [
+     34
+    ]
+   },
+   {
+    "id": "key-rotation",
+    "sec": "a",
+    "t": "Key rotation",
+    "d": "Replacing a credential with a new key and revoking the old one in an order that keeps service access working.",
+    "used": [
+     "store-secrets-and-api-keys-safely-vps",
+     "monitor-vps-apps-and-security-updates",
+     "limit-ai-agent-permissions-and-check-security"
+    ]
+   },
+   {
+    "id": "least-privilege",
+    "sec": "a",
+    "t": "Least privilege",
+    "d": "The principle of granting an identity or process only the permissions its task needs rather than broad access by default.",
+    "used": [
+     "deploy-app-on-vps-with-systemd",
+     "store-secrets-and-api-keys-safely-vps",
+     "limit-ai-agent-permissions-and-check-security"
+    ],
+    "ref": [
+     27
+    ]
+   },
+   {
+    "id": "loadcredential",
+    "sec": "a",
+    "t": "LoadCredential",
+    "d": "A systemd directive that supplies credentials as files when a service runs, avoiding the need to pass secrets through environment variables.",
+    "used": [
+     "store-secrets-and-api-keys-safely-vps",
+     "run-your-first-ai-bot-safely-on-vps",
+     "limit-ai-agent-permissions-and-check-security"
+    ],
+    "ref": [
+     6
+    ]
+   },
+   {
+    "id": "long-polling",
+    "sec": "a",
+    "t": "Long polling",
+    "d": "A pattern where a server holds a request until data arrives or a timeout expires, after which the application sends another request for further updates.",
+    "used": [
+     "run-your-first-ai-bot-safely-on-vps"
+    ],
+    "ref": [
+     12
+    ]
+   },
+   {
+    "id": "mcp-model-context-protocol",
+    "sec": "a",
+    "t": "MCP (Model Context Protocol)",
+    "d": "A protocol standardizing context exchange and tool access between AI applications and capability-providing servers; the protocol does not automatically make tools safe.",
+    "used": [
+     "limit-ai-agent-permissions-and-check-security"
+    ],
+    "ref": [
+     41
+    ]
+   },
+   {
+    "id": "onfailure",
+    "sec": "a",
+    "t": "OnFailure=",
+    "d": "A systemd setting that activates another unit when a unit enters a failed state; notifications still require a configured handler unit.",
+    "used": [
+     "monitor-vps-apps-and-security-updates",
+     "run-your-first-ai-bot-safely-on-vps"
+    ],
+    "ref": [
+     66
+    ]
+   },
+   {
+    "id": "passphrase",
+    "sec": "a",
+    "t": "Passphrase",
+    "d": "A sequence of words or characters protecting access, such as encrypting a private key or unlocking an encrypted backup repository.",
+    "used": [
+     "secure-your-first-vps"
+    ],
+    "ref": [
+     38
+    ]
+   },
+   {
+    "id": "prompt-injection",
+    "sec": "a",
+    "t": "Prompt injection",
+    "d": "An attempt to make a model follow instructions in content that should only be treated as data, such as an untrusted page or document.",
+    "used": [
+     "run-your-first-ai-bot-safely-on-vps",
+     "limit-ai-agent-permissions-and-check-security"
+    ],
+    "ref": [
+     50
+    ]
+   },
+   {
+    "id": "provider-console",
+    "sec": "a",
+    "t": "Provider console",
+    "d": "An infrastructure provider's management panel for resources and access, such as opening a VPS recovery console.",
+    "used": [
+     "secure-your-first-vps",
+     "store-secrets-and-api-keys-safely-vps"
+    ]
+   },
+   {
+    "id": "secrets-manager",
+    "sec": "a",
+    "t": "Secrets manager",
+    "d": "A system for storing and delivering secrets with access controls and lifecycle management, rather than merely a shared text file.",
+    "used": [
+     "store-secrets-and-api-keys-safely-vps"
+    ]
+   },
+   {
+    "id": "service-account",
+    "sec": "a",
+    "t": "Service account",
+    "d": "A dedicated identity for running an application or automation separately from a personal account; on a VPS it can be a dedicated Linux user.",
+    "used": [
+     "secure-your-first-vps",
+     "deploy-app-on-vps-with-systemd",
+     "store-secrets-and-api-keys-safely-vps"
+    ],
+    "ref": [
+     6
+    ]
+   },
+   {
+    "id": "ssh",
+    "sec": "a",
+    "t": "SSH",
+    "d": "An encrypted remote-access protocol commonly used to sign in to servers and run commands.",
+    "used": [
+     "secure-your-first-vps",
+     "backup-vps-app-and-test-restore"
+    ],
+    "ref": [
+     38
+    ]
+   },
+   {
+    "id": "ssh-key",
+    "sec": "a",
+    "t": "SSH key",
+    "d": "A cryptographic key pair for SSH authentication: the public key can be installed on a server, while the private key must be protected.",
+    "used": [
+     "secure-your-first-vps",
+     "store-secrets-and-api-keys-safely-vps",
+     "backup-vps-app-and-test-restore"
+    ],
+    "ref": [
+     38
+    ]
+   },
+   {
+    "id": "sudo",
+    "sec": "a",
+    "t": "sudo",
+    "d": "A command for running an action as another user under a permission policy, often used for administration without signing in directly as root.",
+    "used": [
+     "secure-your-first-vps",
+     "deploy-app-on-vps-with-systemd",
+     "backup-vps-app-and-test-restore"
+    ],
+    "ref": [
+     61
+    ]
+   },
+   {
+    "id": "systemd-timer",
+    "sec": "a",
+    "t": "systemd timer",
+    "d": "A systemd unit scheduling activation of another unit by calendar time or elapsed intervals.",
+    "used": [
+     "backup-vps-app-and-test-restore",
+     "monitor-vps-apps-and-security-updates",
+     "limit-ai-agent-permissions-and-check-security"
+    ],
+    "ref": [
+     62
+    ]
+   },
+   {
+    "id": "tool-policy",
+    "sec": "a",
+    "t": "Tool policy",
+    "d": "Rules specifying which tools an agent may use, for what purposes, and when approval is required.",
+    "used": [
+     "limit-ai-agent-permissions-and-check-security"
+    ]
+   },
+   {
+    "id": "ufw",
+    "sec": "a",
+    "t": "UFW",
+    "d": "Ubuntu's default firewall configuration tool, with a simpler frontend for iptables/netfilter; also check rules created by containers or the network provider.",
+    "used": [
+     "secure-your-first-vps",
+     "connect-domain-and-https-on-vps",
+     "docker-for-beginners-run-apps-on-vps",
+     "limit-ai-agent-permissions-and-check-security"
+    ],
+    "ref": [
+     25
+    ]
+   },
+   {
+    "id": "adr-architecture-decision-record",
+    "sec": "b",
+    "t": "ADR (Architecture Decision Record)",
+    "d": "A short record of an architectural decision, why it was chosen, and the consequences the team accepts.",
+    "used": [
+     "system-design-basics-for-ai-builders"
+    ],
+    "ref": [
+     2
+    ]
+   },
+   {
+    "id": "agent-memory",
+    "sec": "b",
+    "t": "Agent memory",
+    "d": "Stored data that helps an agent retain context or retrieve information in later work, rather than a memory that is always complete or correct.",
+    "used": [
+     "choosing-data-storage-sqlite-postgres-agent-memory",
+     "task-queues-async-workers-ai-agent-workflows"
+    ],
+    "ref": [
+     3
+    ]
+   },
+   {
+    "id": "async-worker",
+    "sec": "b",
+    "t": "Async worker",
+    "d": "A process that picks up and runs background jobs so the initial request response need not wait for their final result.",
+    "used": [
+     "task-queues-async-workers-ai-agent-workflows",
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ],
+    "ref": [
+     28
+    ]
+   },
+   {
+    "id": "cache-invalidation",
+    "sec": "b",
+    "t": "Cache invalidation",
+    "d": "The process of marking or removing outdated cached data so later reads use fresher data.",
+    "used": [
+     "caching-and-rate-limiting-for-ai-apps"
+    ],
+    "ref": [
+     13
+    ]
+   },
+   {
+    "id": "circuit-breaker",
+    "sec": "b",
+    "t": "Circuit breaker",
+    "d": "A mechanism that temporarily stops calls to a repeatedly failing service, then probes recovery with limited attempts.",
+    "used": [
+     "resilient-system-design-timeouts-retries-ai-fallbacks"
+    ],
+    "ref": [
+     15
+    ]
+   },
+   {
+    "id": "consumer-group",
+    "sec": "b",
+    "t": "Consumer group",
+    "d": "A group of queue or stream readers that share work; acknowledgment and redelivery rules depend on the system.",
+    "used": [
+     "task-queues-async-workers-ai-agent-workflows"
+    ],
+    "ref": [
+     16
+    ]
+   },
+   {
+    "id": "data-contract",
+    "sec": "b",
+    "t": "Data contract",
+    "d": "An agreement about the structure, meaning, and rules of data exchanged between components so changes do not surprise consumers.",
+    "used": [
+     "api-design-data-contracts-idempotency-ai-agents",
+     "system-design-basics-for-ai-builders",
+     "choosing-data-storage-sqlite-postgres-agent-memory"
+    ],
+    "ref": [
+     37
+    ]
+   },
+   {
+    "id": "embedding",
+    "sec": "b",
+    "t": "Embedding",
+    "d": "A numerical vector representation used to compare similarity under a model; similar results are not necessarily factually correct.",
+    "used": [
+     "choosing-data-storage-sqlite-postgres-agent-memory"
+    ],
+    "ref": [
+     22
+    ]
+   },
+   {
+    "id": "graceful-degradation",
+    "sec": "b",
+    "t": "Graceful degradation",
+    "d": "Keeping essential functionality available by reducing selected features or service quality when resources are limited or components fail.",
+    "used": [
+     "resilient-system-design-timeouts-retries-ai-fallbacks"
+    ],
+    "ref": [
+     17
+    ]
+   },
+   {
+    "id": "harness-agent-harness",
+    "sec": "b",
+    "t": "Harness (Agent harness)",
+    "d": "The execution framework around an agent's model that manages its work loop, tool use, and context.",
+    "used": [
+     "task-queues-async-workers-ai-agent-workflows"
+    ],
+    "ref": [
+     28
+    ]
+   },
+   {
+    "id": "horizontal-scaling",
+    "sec": "b",
+    "t": "Horizontal scaling",
+    "d": "Adding instances or machines to share load rather than enlarging a single machine; session and data storage must support that distribution.",
+    "used": [
+     "scaling-from-one-vps-to-multi-service-multi-tenant",
+     "system-design-basics-for-ai-builders"
+    ],
+    "ref": [
+     51
+    ]
+   },
+   {
+    "id": "http-caching-cache-control",
+    "sec": "b",
+    "t": "HTTP Caching (Cache-Control)",
+    "d": "Reusing stored HTTP responses under rules such as Cache-Control; not every response is safe to share between users.",
+    "used": [
+     "caching-and-rate-limiting-for-ai-apps"
+    ],
+    "ref": [
+     13,
+     29
+    ]
+   },
+   {
+    "id": "idempotency-idempotency-key",
+    "sec": "b",
+    "t": "Idempotency / Idempotency-Key",
+    "d": "Idempotency means repeating the same request does not add to its intended effect; an Idempotency-Key helps an application recognize retries under its policy.",
+    "used": [
+     "api-design-data-contracts-idempotency-ai-agents",
+     "task-queues-async-workers-ai-agent-workflows",
+     "resilient-system-design-timeouts-retries-ai-fallbacks"
+    ],
+    "ref": [
+     31,
+     32
+    ]
+   },
+   {
+    "id": "json-schema",
+    "sec": "b",
+    "t": "JSON Schema",
+    "d": "Rules describing the expected shape of JSON data, such as value types, required properties, and value constraints.",
+    "used": [
+     "api-design-data-contracts-idempotency-ai-agents"
+    ],
+    "ref": [
+     35
+    ]
+   },
+   {
+    "id": "jsonb",
+    "sec": "b",
+    "t": "JSONB",
+    "d": "A PostgreSQL type storing JSON in a decomposed binary format for processing and indexing; it does not preserve the original text exactly.",
+    "used": [
+     "choosing-data-storage-sqlite-postgres-agent-memory",
+     "task-queues-async-workers-ai-agent-workflows"
+    ],
+    "ref": [
+     36
+    ]
+   },
+   {
+    "id": "model-fallback-ai-routing",
+    "sec": "b",
+    "t": "Model fallback / AI routing",
+    "d": "Selection of a target provider or model, including a substitute when the primary fails; substitutes can differ in capabilities and cost.",
+    "used": [
+     "resilient-system-design-timeouts-retries-ai-fallbacks"
+    ],
+    "ref": [
+     5
+    ]
+   },
+   {
+    "id": "multi-tenant-isolation",
+    "sec": "b",
+    "t": "Multi-tenant isolation",
+    "d": "Separation of data and access between customers sharing an application or infrastructure so one customer cannot read another's data.",
+    "used": [
+     "scaling-from-one-vps-to-multi-service-multi-tenant",
+     "caching-and-rate-limiting-for-ai-apps"
+    ],
+    "ref": [
+     33
+    ]
+   },
+   {
+    "id": "observability",
+    "sec": "b",
+    "t": "Observability",
+    "d": "The ability to understand a system's internal condition from outputs such as logs, metrics, and traces so problems can be investigated.",
+    "used": [
+     "system-observability-and-ai-agent-evaluation",
+     "resilient-system-design-timeouts-retries-ai-fallbacks",
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ],
+    "ref": [
+     40
+    ]
+   },
+   {
+    "id": "opentelemetry-otel",
+    "sec": "b",
+    "t": "OpenTelemetry (OTel)",
+    "d": "A collection of standards and tools for producing, collecting, and exporting telemetry; it is not itself a storage backend or dashboard.",
+    "used": [
+     "system-observability-and-ai-agent-evaluation"
+    ],
+    "ref": [
+     44
+    ]
+   },
+   {
+    "id": "p95-latency",
+    "sec": "b",
+    "t": "p95 latency",
+    "d": "The 95th-percentile latency threshold in a measurement period: roughly 95% of observations finish at or below it, while the remainder are slower.",
+    "used": [
+     "system-design-basics-for-ai-builders",
+     "caching-and-rate-limiting-for-ai-apps",
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ],
+    "ref": [
+     39
+    ]
+   },
+   {
+    "id": "payload-fingerprint",
+    "sec": "b",
+    "t": "Payload fingerprint",
+    "d": "A compact value computed from request content to compare payloads, such as detecting reuse of an idempotency key with different content; it is not authentication proof.",
+    "used": [
+     "api-design-data-contracts-idempotency-ai-agents"
+    ],
+    "ref": [
+     32
+    ]
+   },
+   {
+    "id": "pgvector-vector-search",
+    "sec": "b",
+    "t": "pgvector / Vector search",
+    "d": "pgvector adds vector storage and search to PostgreSQL; vector search selects results by similarity under the chosen distance measure.",
+    "used": [
+     "choosing-data-storage-sqlite-postgres-agent-memory"
+    ],
+    "ref": [
+     22
+    ]
+   },
+   {
+    "id": "prompt-caching",
+    "sec": "b",
+    "t": "Prompt caching",
+    "d": "Reuse of processing for matching prompt prefixes under provider rules to reduce inference work; this differs from returning an old answer from a response cache.",
+    "used": [
+     "caching-and-rate-limiting-for-ai-apps"
+    ],
+    "ref": [
+     47,
+     48,
+     49
+    ]
+   },
+   {
+    "id": "retry-exponential-backoff-with-jitter",
+    "sec": "b",
+    "t": "Retry & Exponential Backoff with Jitter",
+    "d": "Retrying after failure with increasing delays and random variation so callers do not all retry together; use only when repetition is safe.",
+    "used": [
+     "resilient-system-design-timeouts-retries-ai-fallbacks"
+    ],
+    "ref": [
+     7
+    ]
+   },
+   {
+    "id": "retry-budget-retry-storm",
+    "sec": "b",
+    "t": "Retry budget / Retry storm",
+    "d": "A retry budget limits the number or share of retries, while a retry storm occurs when mass retries worsen load and failures.",
+    "used": [
+     "resilient-system-design-timeouts-retries-ai-fallbacks"
+    ],
+    "ref": [
+     17
+    ]
+   },
+   {
+    "id": "retry-after",
+    "sec": "b",
+    "t": "Retry-After",
+    "d": "An HTTP header suggesting when to retry a request, expressed as an HTTP date or a number of seconds to wait.",
+    "used": [
+     "caching-and-rate-limiting-for-ai-apps",
+     "resilient-system-design-timeouts-retries-ai-fallbacks"
+    ],
+    "ref": [
+     9
+    ]
+   },
+   {
+    "id": "row-level-security-rls",
+    "sec": "b",
+    "t": "Row-Level Security (RLS)",
+    "d": "Database policies restricting which rows a role can read or change; configuration must match the caller's identity and permissions.",
+    "used": [
+     "scaling-from-one-vps-to-multi-service-multi-tenant"
+    ],
+    "ref": [
+     53
+    ]
+   },
+   {
+    "id": "rps-requests-per-second",
+    "sec": "b",
+    "t": "RPS (Requests per Second)",
+    "d": "The number of requests per second at a measurement point; this differs from the number being processed concurrently.",
+    "used": [
+     "system-design-basics-for-ai-builders"
+    ]
+   },
+   {
+    "id": "semantic-conventions-genai",
+    "sec": "b",
+    "t": "Semantic Conventions (GenAI)",
+    "d": "Agreed names and meanings for generative AI telemetry attributes so data from different tools is easier to compare; specifications may change between versions.",
+    "used": [
+     "system-observability-and-ai-agent-evaluation"
+    ],
+    "ref": [
+     56
+    ]
+   },
+   {
+    "id": "skip-locked",
+    "sec": "b",
+    "t": "SKIP LOCKED",
+    "d": "A PostgreSQL option that skips rows locked by other transactions, useful for multiple job workers; its results are not a complete view of all rows.",
+    "used": [
+     "task-queues-async-workers-ai-agent-workflows"
+    ],
+    "ref": [
+     8
+    ]
+   },
+   {
+    "id": "sli-slo",
+    "sec": "b",
+    "t": "SLI / SLO",
+    "d": "An SLI measures service behavior, such as the share of successful requests; an SLO sets a target for that measure over a defined period.",
+    "used": [
+     "system-design-basics-for-ai-builders"
+    ],
+    "ref": [
+     39
+    ]
+   },
+   {
+    "id": "sliding-window-fixed-window",
+    "sec": "b",
+    "t": "Sliding window / Fixed window",
+    "d": "A fixed window counts usage in fixed time blocks, while a sliding window moves with time to count recent usage.",
+    "used": [
+     "caching-and-rate-limiting-for-ai-apps"
+    ],
+    "ref": [
+     52
+    ]
+   },
+   {
+    "id": "sse-server-sent-events-last-event-id",
+    "sec": "b",
+    "t": "SSE (Server-Sent Events) / Last-Event-ID",
+    "d": "SSE sends one-way updates from a server over HTTP; Last-Event-ID identifies the last event on reconnection when the server supports resuming.",
+    "used": [
+     "task-queues-async-workers-ai-agent-workflows"
+    ],
+    "ref": [
+     58,
+     59
+    ]
+   },
+   {
+    "id": "stateless-process-12-factor",
+    "sec": "b",
+    "t": "Stateless process (12-Factor)",
+    "d": "A process that does not depend on durable session data in its own memory or local disk, allowing another instance to handle work using suitable shared storage.",
+    "used": [
+     "scaling-from-one-vps-to-multi-service-multi-tenant",
+     "task-queues-async-workers-ai-agent-workflows"
+    ],
+    "ref": [
+     51
+    ]
+   },
+   {
+    "id": "structured-output",
+    "sec": "b",
+    "t": "Structured output",
+    "d": "Model output constrained to follow a defined structure such as JSON Schema; valid structure does not guarantee factual correctness.",
+    "used": [
+     "api-design-data-contracts-idempotency-ai-agents",
+     "resilient-system-design-timeouts-retries-ai-fallbacks"
+    ],
+    "ref": [
+     60
+    ]
+   },
+   {
+    "id": "task-queue",
+    "sec": "b",
+    "t": "Task queue",
+    "d": "A place to hold jobs until workers pick them up, so a user request need not wait for all processing to finish.",
+    "used": [
+     "task-queues-async-workers-ai-agent-workflows",
+     "system-design-basics-for-ai-builders"
+    ],
+    "ref": [
+     8
+    ]
+   },
+   {
+    "id": "throughput",
+    "sec": "b",
+    "t": "Throughput",
+    "d": "The amount of work actually completed per unit of time, such as jobs per minute; distinguish it from work merely accepted.",
+    "used": [
+     "system-design-basics-for-ai-builders",
+     "task-queues-async-workers-ai-agent-workflows"
+    ]
+   },
+   {
+    "id": "time-budget-deadline",
+    "sec": "b",
+    "t": "Time budget (Deadline)",
+    "d": "The total time allowed for a job, including its service calls and retries.",
+    "used": [
+     "resilient-system-design-timeouts-retries-ai-fallbacks"
+    ],
+    "ref": [
+     7
+    ]
+   },
+   {
+    "id": "trace-span",
+    "sec": "b",
+    "t": "Trace & Span",
+    "d": "A trace follows an operation across components, while a span records one piece of that work and its timing.",
+    "used": [
+     "system-observability-and-ai-agent-evaluation",
+     "system-design-basics-for-ai-builders"
+    ],
+    "ref": [
+     40
+    ]
+   },
+   {
+    "id": "workflow-vs-agent",
+    "sec": "b",
+    "t": "Workflow vs Agent",
+    "d": "A workflow follows steps defined by code or rules, while an agent uses a model to choose steps dynamically within its goals and permissions.",
+    "used": [
+     "system-design-basics-for-ai-builders",
+     "system-observability-and-ai-agent-evaluation"
+    ],
+    "ref": [
+     3
+    ]
+   }
+  ]
+ }
+}

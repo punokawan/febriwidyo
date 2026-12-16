@@ -24,7 +24,7 @@ function seriesCard(ctx, ser, slug, i, L) {
   const ui = ctx.site.ui[L];
   const href = ctx.pageHref(slug, ctx.page);
   return '<article class="card"><a class="card-media" href="' + href + '" tabindex="-1" aria-hidden="true">' + picture(ctx, a, a.meta.cardImage || a.meta.hero, '', 'card', ctx.imageDir(slug)) + '</a>' +
-    '<div class="card-body"><div class="card-top"><span class="cat">' + ui.partCat.replace('{p}', i + 1).replace('{c}', ctx.code(slug)) + '</span><span class="badge-new">' + ctx.badge(slug, L) + '</span></div>' +
+    '<div class="card-body"><div class="card-top"><span class="cat">' + (a.meta.cardCat ? esc(a.meta.cardCat[L]) : ui.partCat.replace('{p}', i + 1).replace('{c}', ctx.code(slug))) + '</span><span class="badge-new">' + ctx.badge(slug, L) + '</span></div>' +
     '<h3><a href="' + href + '">' + esc(a.text[L].title) + '</a></h3><p>' + esc(a.meta.card[L]) + '</p><p><a href="' + href + '">' + ui.readShort + '</a></p></div></article>';
 }
 module.exports = { card, glossaryCard, seriesCard };

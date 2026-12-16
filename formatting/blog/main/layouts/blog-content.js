@@ -16,7 +16,7 @@ const { themeCss } = require('../lib/util.js');
 function block(ctx, art, L) {
   return '<div lang="' + L + '" data-language="' + L + '"' + (L === ctx.page ? '' : ' hidden') + '>\n' +
     header(ctx, L) + '\n<main>\n' + hero(ctx, art, L) + '\n<div class="shell post-layout">\n  ' + toc(ctx, art, L) + '\n  <article class="prose">\n' +
-    body(ctx, art, L, art.ast[L].blocks, 0) + '\n\n    ' + nextstep(ctx, art, L) + '\n      ' + pager(ctx, art, L) + '\n  </article>\n  ' + aside(ctx, art, L) + '\n</div>\n' +
+    body(ctx, art, L, art.ast[L].blocks, 0) + '\n\n    ' + (art.text[L].nextTitle ? nextstep(ctx, art, L) + '\n      ' : '') + pager(ctx, art, L) + '\n  </article>\n  ' + aside(ctx, art, L) + '\n</div>\n' +
     related(ctx, art, L) + '\n</main>\n' + footer(ctx) + '\n</div>';
 }
 

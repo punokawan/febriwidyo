@@ -13,6 +13,10 @@ function inline(src, hooks) {
   while (i < src.length) {
     const c = src[i];
     if (c === '\\' && i + 1 < src.length) { out += esc(src[i + 1]); i += 2; continue; }
+    if (c === '^' && src[i + 1] === '[') {
+      const e = src.indexOf(']', i + 2);
+      if (e > 0) { const r = src.slice(i + 2, e); out += '<sup class="cite"><a href="' + link('#' + r) + '">' + esc(r) + '</a></sup>'; i = e + 1; continue; }
+    }
     if (c === '`') {
       const e = src.indexOf('`', i + 1);
       if (e > 0) { out += '<code>' + esc(src.slice(i + 1, e)) + '</code>'; i = e + 1; continue; }

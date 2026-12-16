@@ -1,0 +1,213 @@
+{
+  "text": {
+    "id": {
+      "breadcrumbLabel": "Breadcrumb",
+      "home": "Beranda",
+      "kicker": "// {n} artikel · {k} kelompok topik",
+      "titleLead": "Blog",
+      "accent": "Febrianto Widyoutomo.",
+      "sub": "Catatan praktis tentang AI, future tech, dan sistem di baliknya, ditulis untuk pemula AI dan builder.",
+      "startLink": "Mulai dari sini →",
+      "searchTitle": "Apa yang kamu cari?",
+      "qLabel": "Cari artikel",
+      "qPlaceholder": "Cari judul, ringkasan, atau topik",
+      "cLabel": "Kategori",
+      "tLabel": "Tag",
+      "lvLabel": "Tingkat",
+      "cAll": "Semua kategori",
+      "tAll": "Semua tag",
+      "lvAll": "Semua",
+      "result": "{n} artikel terbit ditampilkan",
+      "topics": "Pilih topik",
+      "chipAll": "Semua",
+      "tabsLabel": "Tampilan konten",
+      "tabPosts": "Tulisan",
+      "tabSeries": "Serial",
+      "newBadge": "Baru",
+      "readBtn": "Baca artikel →",
+      "empty": "Belum ada artikel terbit yang cocok. Coba kategori atau kata kunci lain.",
+      "levelTitle": "Tingkat:",
+      "seriesCat": "Serial",
+      "sMeta": "{n} bagian, {m} terbit",
+      "sBarLabel": "Kemajuan serial: {n} bagian, {m} terbit",
+      "sBtn": "Lihat serial →",
+      "carousel": {
+        "role": "korsel",
+        "dot": "Ke lembar",
+        "prev": "Lembar sebelumnya",
+        "next": "Lembar berikutnya",
+        "slideRole": "lembar"
+      },
+      "carouselLabel": "Lembar episode Serial {l}",
+      "sTagEdition": "Edisi {c}, Serial {l} · {t}",
+      "resultOne": "{n} artikel terbit ditampilkan"
+    },
+    "en": {
+      "breadcrumbLabel": "Breadcrumb",
+      "home": "Home",
+      "kicker": "// {n} articles · {k} topic groups",
+      "titleLead": "Blog",
+      "accent": "Febrianto Widyoutomo.",
+      "sub": "Practical notes on AI, future tech, and the systems behind them, written for AI beginners and builders.",
+      "startLink": "Start here →",
+      "searchTitle": "What are you looking for?",
+      "qLabel": "Search articles",
+      "qPlaceholder": "Search titles, summaries, or topics",
+      "cLabel": "Category",
+      "tLabel": "Tag",
+      "lvLabel": "Level",
+      "cAll": "All categories",
+      "tAll": "All tags",
+      "lvAll": "All levels",
+      "result": "{n} published articles shown",
+      "topics": "Pick a topic",
+      "chipAll": "All",
+      "tabsLabel": "Content view",
+      "tabPosts": "Posts",
+      "tabSeries": "Series",
+      "newBadge": "New",
+      "readBtn": "Read article →",
+      "empty": "No published article matches yet. Try another category or keyword.",
+      "levelTitle": "Level:",
+      "seriesCat": "Series",
+      "sMeta": "{n} parts, {m} published",
+      "sMetaOne": "1 part, {m} published",
+      "sBarLabel": "Series progress: {n} parts, {m} published",
+      "sBarLabelOne": "Series progress: 1 part, {m} published",
+      "sBtn": "See series →",
+      "carousel": {
+        "role": "carousel",
+        "dot": "Go to slide",
+        "prev": "Previous slide",
+        "next": "Next slide",
+        "slideRole": "slide"
+      },
+      "carouselLabel": "Series {l} episode slides",
+      "sTagEdition": "Edition {c}, Series {l} · {t}",
+      "resultOne": "{n} published article shown"
+    }
+  },
+  "head": {
+    "id": {
+      "title": "Blog | Febrianto Widyoutomo",
+      "desc": "Catatan praktis tentang AI, future tech, dan sistem di baliknya, untuk pemula AI dan builder.",
+      "ogAlt": "A robot waving from a server under a glass arch, with a chat bubble and a padlocked shield.",
+      "ogTitle": "Blog Febrianto Widyoutomo"
+    },
+    "en": {
+      "title": "Blog | Febrianto Widyoutomo",
+      "desc": "Practical notes on AI, future tech, and the systems behind them, for AI beginners and builders.",
+      "ogAlt": "A robot waving from a server under a glass arch, with a chat bubble and a padlocked shield.",
+      "ogTitle": "Blog Febrianto Widyoutomo"
+    }
+  },
+  "order": [
+    "ai-recap-2026",
+    "safe-api-key-habits-store-limit-rotate-leaked",
+    "scaling-from-one-vps-to-multi-service-multi-tenant",
+    "system-observability-and-ai-agent-evaluation",
+    "resilient-system-design-timeouts-retries-ai-fallbacks",
+    "task-queues-async-workers-ai-agent-workflows",
+    "caching-and-rate-limiting-for-ai-apps",
+    "choosing-data-storage-sqlite-postgres-agent-memory",
+    "api-design-data-contracts-idempotency-ai-agents",
+    "system-design-basics-for-ai-builders",
+    "secure-new-vps-10-minutes-ssh-firewall-updates",
+    "limit-ai-agent-permissions-and-check-security",
+    "docker-for-beginners-run-apps-on-vps",
+    "run-your-first-ai-bot-safely-on-vps",
+    "monitor-vps-apps-and-security-updates",
+    "backup-vps-app-and-test-restore",
+    "connect-domain-and-https-on-vps",
+    "store-secrets-and-api-keys-safely-vps",
+    "deploy-app-on-vps-with-systemd",
+    "secure-your-first-vps"
+  ],
+  "featured": "ai-recap-2026",
+  "seriesOrder": [
+    "A",
+    "B",
+    "F",
+    "M"
+  ],
+  "ogImage": "run-your-first-ai-bot-safely-on-vps/2026-12-08-a7-hero-b-v1.png",
+  "cats": [
+    {
+      "key": "security",
+      "id": "Keamanan & Infrastruktur",
+      "en": "Security & Infrastructure"
+    },
+    {
+      "key": "ai-tools",
+      "id": "AI tools",
+      "en": "AI tools"
+    },
+    {
+      "key": "developer",
+      "id": "Developer",
+      "en": "Developer"
+    }
+  ],
+  "tags": [
+    {
+      "key": "vps",
+      "id": "VPS",
+      "en": "VPS"
+    },
+    {
+      "key": "ssh",
+      "id": "SSH",
+      "en": "SSH"
+    },
+    {
+      "key": "firewall",
+      "id": "Firewall",
+      "en": "Firewall"
+    },
+    {
+      "key": "ubuntu",
+      "id": "Ubuntu",
+      "en": "Ubuntu"
+    },
+    {
+      "key": "ai agent",
+      "id": "AI agent",
+      "en": "AI agent"
+    },
+    {
+      "key": "api key",
+      "id": "API key",
+      "en": "API key"
+    },
+    {
+      "key": "system design",
+      "id": "System design",
+      "en": "System design"
+    },
+    {
+      "key": "recap",
+      "id": "Rekap",
+      "en": "Recap"
+    }
+  ],
+  "levels": [
+    {
+      "key": "beg",
+      "id": "Pemula",
+      "en": "Beginner",
+      "n": 1
+    },
+    {
+      "key": "mid",
+      "id": "Menengah",
+      "en": "Intermediate",
+      "n": 2
+    },
+    {
+      "key": "adv",
+      "id": "Lanjut",
+      "en": "Advanced",
+      "n": 3
+    }
+  ]
+}

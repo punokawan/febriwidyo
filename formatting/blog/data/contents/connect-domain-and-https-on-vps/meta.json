@@ -48,5 +48,28 @@
       "text": "App already running on VPS and have a domain? Start at A4",
       "detail": "You already have a secured VPS with an active systemd app on 127.0.0.1:3000 (secrets kept out of code) and an active domain whose DNS A/AAAA records you control."
     }
+  },
+  "idx": {
+    "cat": "security",
+    "level": "mid",
+    "tags": "vps ubuntu",
+    "out": {
+      "id": "Setelah membaca, kamu bisa mengaktifkan HTTPS domain di VPS menggunakan Caddy.",
+      "en": "After reading, you can enable HTTPS for a VPS domain using Caddy."
+    },
+    "sTag": {
+      "id": {
+        "text": "Serial A · 4/9",
+        "title": "Bagian 4 dari 9, Serial A"
+      },
+      "en": {
+        "text": "Series A · 4/9",
+        "title": "Part 4 of 9, Series A"
+      }
+    },
+    "card": {
+      "id": "Hubungkan domain ke VPS Ubuntu 24.04 dan aktifkan HTTPS otomatis lewat Caddy reverse proxy: atur DNS A/AAAA, buka UFW 80/443, redirect 308, dan cek TLS.",
+      "en": "Connect a domain to your Ubuntu 24.04 VPS with Caddy automatic HTTPS: point DNS A/AAAA records, open UFW ports 80/443, proxy 127.0.0.1:3000, verify TLS."
+    }
   }
 }

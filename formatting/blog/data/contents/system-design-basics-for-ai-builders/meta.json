@@ -41,5 +41,29 @@
       "text": "Already run an app or bot on 1 VPS without a system map? Start at SD1",
       "detail": "You already run an AI app or bot on a single VPS (comparable to Series A) and want to map 5 core components, peak load (RPS, p95, tokens), and starter SLO targets."
     }
+  },
+  "idx": {
+    "cat": "developer",
+    "level": "adv",
+    "tags": "system design vps ai agent",
+    "out": {
+      "id": "Setelah membaca, kamu bisa memetakan komponen inti aplikasi AI sebelum memecah server.",
+      "en": "After reading, you can map an AI application's core components before splitting servers."
+    },
+    "sTag": {
+      "id": {
+        "text": "Serial B · 1/8",
+        "title": "Bagian 1 dari 8, Serial B"
+      },
+      "en": {
+        "text": "Series B · 1/8",
+        "title": "Part 1 of 8, Series B"
+      }
+    }
+  },
+  "slide": {
+    "id": "Dasar system design",
+    "en": "System design basics",
+    "img": "sa-b1"
   }
 }

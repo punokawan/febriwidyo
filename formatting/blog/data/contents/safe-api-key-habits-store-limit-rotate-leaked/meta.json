@@ -1,0 +1,67 @@
+{
+  "slug": "safe-api-key-habits-store-limit-rotate-leaked",
+  "series": "F",
+  "status": "published",
+  "date": "2026-12-14",
+  "cat": "infra",
+  "code": "F10",
+  "readMin": {
+    "id": 5,
+    "en": 5
+  },
+  "hero": "t10-1",
+  "seo": {
+    "ogImage": "t10-1.webp",
+    "twitterImage": "t10-1.webp",
+    "ldImage": "t10-1.webp",
+    "dateModified": "2026-12-14"
+  },
+  "related": [
+    "store-secrets-and-api-keys-safely-vps",
+    "secure-new-vps-10-minutes-ssh-firewall-updates"
+  ],
+  "card": {
+    "id": "Kebiasaan aman mengelola API key di proyek AI: simpan di environment variable bukan kode, batasi izin kunci, nyalakan push protection, dan rotasi cepat.",
+    "en": "Safe daily habits for API keys in AI projects: store keys in environment variables, restrict scope and origins, enable push protection, and rotate fast."
+  },
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Kebiasaan Aman API Key",
+      "en": "Safe API Key Habits"
+    }
+  },
+  "start": {
+    "id": {
+      "text": "Sudah memakai API AI? Mulai di F10",
+      "detail": "Kebiasaan aman menyimpan, membatasi, dan mengganti API key."
+    },
+    "en": {
+      "text": "Already using an AI API? Start at F10",
+      "detail": "Safe habits to store, restrict, and rotate API keys."
+    }
+  },
+  "idx": {
+    "cat": "security",
+    "level": "mid",
+    "tags": "api key vps ubuntu",
+    "out": {
+      "id": "Setelah membaca, kamu bisa menyimpan, membatasi, dan mengganti API key yang bocor.",
+      "en": "After reading, you can store and restrict API keys, and rotate leaked ones."
+    },
+    "sTag": {
+      "id": {
+        "text": "Serial F · 2/14",
+        "title": "Bagian 2 dari 14, Serial F"
+      },
+      "en": {
+        "text": "Series F · 2/14",
+        "title": "Part 2 of 14, Series F"
+      }
+    }
+  },
+  "slide": {
+    "id": "Kebiasaan Aman API Key",
+    "en": "Safe API Key Habits"
+  }
+}

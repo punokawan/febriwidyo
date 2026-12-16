@@ -15,7 +15,7 @@ function body(ctx, art, L, blocks, depth) {
       b.rows.map((r) => '<tr>' + r.map((c) => cell('td', c)).join('') + '</tr>').join('') + '</tbody></table>';
     return '<div class="' + wrap + '">' + t + '</div>';
   };
-  const list = (b) => '<' + b.type + '>' + b.items.map((x) => '<li>' + I(x) + '</li>').join('') + '</' + b.type + '>';
+  const list = (b) => '<' + b.type + (b.cls ? ' class="' + b.cls + '"' : '') + '>' + b.items.map((x) => { const m = /^(.*) \{#([\w-]+)\}$/.exec(x); return m ? '<li id="' + L + '-' + m[2] + '">' + I(m[1]) + '</li>' : '<li>' + I(x) + '</li>'; }).join('') + '</' + b.type + '>';
   const one = (b) => {
     switch (b.type) {
       case 'h2': case 'h3': return '<' + b.type + (b.id ? ' id="' + L + '-' + b.id + '"' : '') + '>' + I(b.text) + '</' + b.type + '>';

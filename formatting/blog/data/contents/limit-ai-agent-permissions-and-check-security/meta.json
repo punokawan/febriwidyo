@@ -36,5 +36,28 @@
     "id": "Batasi agent AI",
     "en": "Limit AI agents",
     "img": "sa-a9"
+  },
+  "idx": {
+    "cat": "security",
+    "level": "mid",
+    "tags": "vps ubuntu ai agent",
+    "out": {
+      "id": "Setelah membaca, kamu bisa membatasi akses tool agent AI melalui kode host.",
+      "en": "After reading, you can restrict AI agent tool access through host code."
+    },
+    "sTag": {
+      "id": {
+        "text": "Serial A · 9/9",
+        "title": "Bagian 9 dari 9, Serial A"
+      },
+      "en": {
+        "text": "Series A · 9/9",
+        "title": "Part 9 of 9, Series A"
+      }
+    },
+    "card": {
+      "id": "Batasi wewenang agent AI di VPS: pisahkan tool baca, persetujuan, dan larangan di kode host, tambah sandbox systemd, tinjau MCP, lalu audit secara berkala.",
+      "en": "Limit AI agent permissions on a VPS: split read, approval, and forbidden tools in host code, add a systemd sandbox, review MCP, then audit regularly."
+    }
   }
 }

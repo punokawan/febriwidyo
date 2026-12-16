@@ -30,5 +30,29 @@
       "id": "Penyimpanan data",
       "en": "Data storage"
     }
+  },
+  "idx": {
+    "cat": "developer",
+    "level": "adv",
+    "tags": "system design ai agent",
+    "out": {
+      "id": "Setelah membaca, kamu bisa memilih penyimpanan data untuk aplikasi di VPS.",
+      "en": "After reading, you can choose data storage for an application on a VPS."
+    },
+    "sTag": {
+      "id": {
+        "text": "Serial B · 3/8",
+        "title": "Bagian 3 dari 8, Serial B"
+      },
+      "en": {
+        "text": "Series B · 3/8",
+        "title": "Part 3 of 8, Series B"
+      }
+    }
+  },
+  "slide": {
+    "id": "Penyimpanan data",
+    "en": "Data storage",
+    "img": "sa-b3"
   }
 }

@@ -94,7 +94,9 @@
         ]
       },
       "warn": "Nama model, harga, kuota, dan versi perangkat lunak cepat berubah. Setiap artikel mencantumkan sumber dan tanggal tinjauannya; perintah di A1 diuji di VPS publik Ubuntu 24.04.5 pada 8 Des 2026 (panel penyedia dan salinan off-site belum diuji, mengikuti dokumentasi resmi penyedia). A2-A9 sudah terbit dan perintahnya belum diuji di VPS nyata.",
-      "listTitle": "Daftar artikel"
+      "listTitle": "Daftar artikel",
+      "blurb": "Amankan VPS, jalankan aplikasi, lalu lanjut ke bot dan agent AI.",
+      "coverBadge": "9 bagian"
     },
     "en": {
       "accent": "A Secure VPS, from Apps to AI Agents",
@@ -143,8 +145,16 @@
         ]
       },
       "warn": "Model names, prices, quotas, and software versions change quickly. Each article lists its sources and review date; the commands in A1 were tested on a public Ubuntu 24.04.5 VPS on 8 Dec 2026 (provider-panel parts and off-site copies were not tested and follow the providers’ official documentation). A2-A9 are published and their commands have not been tested on a real VPS.",
-      "listTitle": "Articles"
+      "listTitle": "Articles",
+      "blurb": "Secure a VPS, run apps, then move on to bots and AI agents.",
+      "coverBadge": "9 parts"
     }
   },
-  "cover": "sa-a0"
+  "cover": "sa-a0",
+  "indexCover": {
+    "dir": "series-secure-vps-to-ai-agents/slides",
+    "base": "sa-a0",
+    "v": 3,
+    "sizes": "(max-width:600px) 92vw, 380px"
+  }
 }

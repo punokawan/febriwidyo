@@ -69,7 +69,9 @@
         ]
       },
       "warn": "Nama model, harga, kuota, dan versi perangkat lunak cepat berubah. Setiap artikel mencantumkan sumber dan tanggal tinjauannya.",
-      "listTitle": "Daftar artikel"
+      "listTitle": "Daftar artikel",
+      "blurb": "Rancang sistem yang aman, tahan gagal, dan hemat biaya di sekitar aplikasi dan agent AI.",
+      "coverBadge": "8 bagian"
     },
     "en": {
       "accent": "System Design for AI Builders",
@@ -108,7 +110,15 @@
         ]
       },
       "warn": "Model names, prices, quotas, and software versions change quickly. Each article lists its sources and review date.",
-      "listTitle": "Article list"
+      "listTitle": "Article list",
+      "blurb": "Design secure, resilient, and affordable systems around your apps and AI agents.",
+      "coverBadge": "8 parts"
     }
+  },
+  "indexCover": {
+    "dir": "series-system-design-for-ai-builders/slides",
+    "base": "sa-b0",
+    "v": 1,
+    "sizes": "(max-width:600px) 92vw, 380px"
   }
 }

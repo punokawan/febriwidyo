@@ -30,5 +30,29 @@
       "id": "API, kontrak data, idempotency",
       "en": "API, data contracts, idempotency"
     }
+  },
+  "idx": {
+    "cat": "developer",
+    "level": "adv",
+    "tags": "system design ai agent",
+    "out": {
+      "id": "Setelah membaca, kamu bisa mencegah tindakan ganda dengan Idempotency-Key.",
+      "en": "After reading, you can prevent duplicate actions with Idempotency-Key."
+    },
+    "sTag": {
+      "id": {
+        "text": "Serial B · 2/8",
+        "title": "Bagian 2 dari 8, Serial B"
+      },
+      "en": {
+        "text": "Series B · 2/8",
+        "title": "Part 2 of 8, Series B"
+      }
+    }
+  },
+  "slide": {
+    "id": "API, kontrak data, idempotency",
+    "en": "API, data contracts, idempotency",
+    "img": "sa-b2"
   }
 }

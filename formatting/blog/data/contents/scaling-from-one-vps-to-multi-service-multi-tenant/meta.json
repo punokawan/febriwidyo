@@ -30,5 +30,29 @@
       "id": "Skala dan multi-tenant",
       "en": "Scaling and multi-tenant"
     }
+  },
+  "idx": {
+    "cat": "developer",
+    "level": "adv",
+    "tags": "system design vps ai agent",
+    "out": {
+      "id": "Setelah membaca, kamu bisa merencanakan skala dari satu VPS ke banyak layanan dengan isolasi tenant.",
+      "en": "After reading, you can plan scaling from one VPS to multiple services with tenant isolation."
+    },
+    "sTag": {
+      "id": {
+        "text": "Serial B · 8/8",
+        "title": "Bagian 8 dari 8, Serial B"
+      },
+      "en": {
+        "text": "Series B · 8/8",
+        "title": "Part 8 of 8, Series B"
+      }
+    }
+  },
+  "slide": {
+    "id": "Skala dan multi-tenant",
+    "en": "Scaling and multi-tenant",
+    "img": "sa-b8"
   }
 }

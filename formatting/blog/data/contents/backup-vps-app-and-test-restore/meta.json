@@ -38,5 +38,28 @@
     "id": "Backup & uji restore",
     "en": "Backup & restore test",
     "img": "sa-a5"
+  },
+  "idx": {
+    "cat": "security",
+    "level": "mid",
+    "tags": "vps ubuntu",
+    "out": {
+      "id": "Setelah membaca, kamu bisa membuat backup terenkripsi VPS dan menguji pemulihannya.",
+      "en": "After reading, you can create encrypted VPS backups and test restoring them."
+    },
+    "sTag": {
+      "id": {
+        "text": "Serial A · 5/9",
+        "title": "Bagian 5 dari 9, Serial A"
+      },
+      "en": {
+        "text": "Series A · 5/9",
+        "title": "Part 5 of 9, Series A"
+      }
+    },
+    "card": {
+      "id": "Siapkan backup terenkripsi aplikasi VPS Ubuntu 24.04 dengan Restic dan systemd timer, kirim salinan off-site, lalu uji pemulihan ke folder sementara aman.",
+      "en": "Set up encrypted backups for your Ubuntu 24.04 VPS app using Restic and a systemd timer, keep off-site copies, and run an isolated restore test cleanly."
+    }
   }
 }

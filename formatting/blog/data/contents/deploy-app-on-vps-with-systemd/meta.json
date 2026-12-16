@@ -48,5 +48,28 @@
       "text": "Already have a secured VPS and sudo user? Start at A2",
       "detail": "You already have a hardened Ubuntu 24.04 LTS VPS (SSH key, UFW, updates), a non-root sudo user (not root), and systemd/Python 3.12."
     }
+  },
+  "idx": {
+    "cat": "security",
+    "level": "mid",
+    "tags": "vps ubuntu",
+    "out": {
+      "id": "Setelah membaca, kamu bisa menjalankan aplikasi web sebagai layanan systemd.",
+      "en": "After reading, you can run a web application as a systemd service."
+    },
+    "sTag": {
+      "id": {
+        "text": "Serial A · 2/9",
+        "title": "Bagian 2 dari 9, Serial A"
+      },
+      "en": {
+        "text": "Series A · 2/9",
+        "title": "Part 2 of 9, Series A"
+      }
+    },
+    "card": {
+      "id": "Panduan deploy aplikasi web pertamamu di VPS Ubuntu 24.04 memakai systemd: akun non-sudo, hardening dasar, log journalctl, update versi, dan rollback sederhana.",
+      "en": "Deploy your first web app on an Ubuntu 24.04 VPS with systemd: non-sudo service user, safe hardening, journalctl logs, version updates, and simple rollback."
+    }
   }
 }

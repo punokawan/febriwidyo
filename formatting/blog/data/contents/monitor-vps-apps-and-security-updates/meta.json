@@ -38,5 +38,28 @@
     "id": "Pantau & pembaruan",
     "en": "Monitoring & updates",
     "img": "sa-a6"
+  },
+  "idx": {
+    "cat": "security",
+    "level": "mid",
+    "tags": "vps ubuntu",
+    "out": {
+      "id": "Setelah membaca, kamu bisa memantau layanan VPS dan mengelola pembaruan keamanan.",
+      "en": "After reading, you can monitor VPS services and manage security updates."
+    },
+    "sTag": {
+      "id": {
+        "text": "Serial A · 6/9",
+        "title": "Bagian 6 dari 9, Serial A"
+      },
+      "en": {
+        "text": "Series A · 6/9",
+        "title": "Part 6 of 9, Series A"
+      }
+    },
+    "card": {
+      "id": "Pantau kesehatan layanan VPS Ubuntu 24.04 lewat systemd dan Caddy, batasi ukuran log, lalu kelola pembaruan keamanan serta jadwal reboot dengan tenang.",
+      "en": "Monitor your Ubuntu 24.04 VPS services with systemd and Caddy logs, cap log growth, and manage automatic security updates and reboots without guesswork."
+    }
   }
 }

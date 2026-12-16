@@ -1,0 +1,121 @@
+{
+  "letter": "F",
+  "slug": "series-hacks-tips-and-tricks",
+  "codePrefix": "F",
+  "title": {
+    "id": "Hacks, Tips and Tricks",
+    "en": "Hacks, Tips and Tricks"
+  },
+  "theme": {
+    "accent": "#2f6b14"
+  },
+  "articles": [
+    "secure-new-vps-10-minutes-ssh-firewall-updates",
+    "safe-api-key-habits-store-limit-rotate-leaked"
+  ],
+  "total": 14,
+  "soon": [
+    {
+      "code": "F8",
+      "title": {
+        "id": "Hemat Token: Rapikan Konteks Sebelum Kirim Prompt",
+        "en": "Save Tokens: Trim Your Context Before Sending"
+      }
+    }
+  ],
+  "dateModified": "2026-12-14",
+  "ogImage": "secure-new-vps-10-minutes-ssh-firewall-updates/t12-1.webp",
+  "head": {
+    "id": {
+      "title": "Serial F: Hacks, Tips and Tricks | Febrianto Widyoutomo",
+      "desc": "Serial F: tulisan pendek berkala tentang kebiasaan aman dan hemat untuk builder AI. {n} bagian, {m} sudah terbit."
+    },
+    "en": {
+      "title": "Series F: Hacks, Tips and Tricks | Febrianto Widyoutomo",
+      "desc": "Series F: short recurring posts on safe, frugal habits for AI builders. {n} parts, {m} published."
+    }
+  },
+  "text": {
+    "id": {
+      "accent": "Hacks, Tips and Tricks",
+      "sub": "Tulisan pendek berkala. Yang cepat basi (harga, kuota, model) ditinjau ulang 7 sampai 60 hari sekali.",
+      "start": {
+        "title": "Mulai dari mana?",
+        "intro": "Serial F berisi tulisan pendek yang berdiri sendiri, jadi boleh dibaca dari mana saja. Dua tulisan sudah terbit; yang lain terbit bertahap.",
+        "note": "Tulisan lain belum terbit dan akan ditautkan di sini saat terbit."
+      },
+      "orderTitle": "Urutan baca",
+      "route": {
+        "main": {
+          "cls": "rm-main",
+          "tag": "Sudah terbit",
+          "title": "Kebiasaan aman",
+          "text": "VPS dan API key.",
+          "key": "main"
+        },
+        "fork": "Tiap tulisan berdiri sendiri",
+        "next": [
+          {
+            "cls": "rm-opt",
+            "tag": "Berikutnya",
+            "title": "Terbit bertahap",
+            "text": "Tiap tulisan berdiri sendiri.",
+            "key": "soon",
+            "soon": {
+              "code": "+12",
+              "title": "12 tulisan lain, judul ditambahkan saat terbit",
+              "state": "Belum terbit"
+            }
+          }
+        ]
+      },
+      "warn": "Nama model, harga, kuota, dan versi perangkat lunak cepat berubah. Setiap artikel mencantumkan sumber dan tanggal tinjauannya.",
+      "listTitle": "Daftar artikel",
+      "blurb": "Tulisan pendek berkala: kebiasaan aman dan hemat untuk builder AI.",
+      "coverBadge": "14 bagian"
+    },
+    "en": {
+      "accent": "Hacks, Tips and Tricks",
+      "sub": "Short recurring posts. Fast-changing ones (prices, quotas, models) are reviewed every 7 to 60 days.",
+      "start": {
+        "title": "Where should I start?",
+        "intro": "Series F is a set of short, standalone posts, so you can read them in any order. Two are published; the rest follow gradually.",
+        "note": "Other posts are not yet published and will be linked here when they are."
+      },
+      "orderTitle": "Reading order",
+      "route": {
+        "main": {
+          "cls": "rm-main",
+          "tag": "Published",
+          "title": "Safe habits",
+          "text": "VPS and API keys.",
+          "key": "main"
+        },
+        "fork": "Each post stands alone",
+        "next": [
+          {
+            "cls": "rm-opt",
+            "tag": "Next",
+            "title": "Published gradually",
+            "text": "Each post stands alone.",
+            "key": "soon",
+            "soon": {
+              "code": "+12",
+              "title": "12 more posts, titles added on publication",
+              "state": "Not yet published"
+            }
+          }
+        ]
+      },
+      "warn": "Model names, prices, quotas, and software versions change quickly. Each article lists its sources and review date.",
+      "listTitle": "Article list",
+      "blurb": "Short recurring posts: safe and frugal habits for AI builders.",
+      "coverBadge": "14 parts"
+    }
+  },
+  "indexCover": {
+    "dir": "series-covers",
+    "base": "tips",
+    "v": 1
+  }
+}

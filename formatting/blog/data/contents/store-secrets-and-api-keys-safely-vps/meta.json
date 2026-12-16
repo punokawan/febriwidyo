@@ -38,5 +38,28 @@
     "id": "Secret & kunci API",
     "en": "Secrets & API keys",
     "img": "sa-a3"
+  },
+  "idx": {
+    "cat": "security",
+    "level": "mid",
+    "tags": "vps ubuntu",
+    "out": {
+      "id": "Setelah membaca, kamu bisa memilih cara menyimpan kunci API di VPS.",
+      "en": "After reading, you can choose how to store API keys on a VPS."
+    },
+    "sTag": {
+      "id": {
+        "text": "Serial A · 3/9",
+        "title": "Bagian 3 dari 9, Serial A"
+      },
+      "en": {
+        "text": "Series A · 3/9",
+        "title": "Part 3 of 9, Series A"
+      }
+    },
+    "card": {
+      "id": "Cara aman simpan kunci API di VPS Ubuntu 24.04: bandingkan EnvironmentFile 600 vs systemd credentials terenkripsi, hindari bocor di Git, rotasi, dan limit.",
+      "en": "Store API keys safely on an Ubuntu 24.04 VPS: compare EnvironmentFile 600 vs encrypted systemd credentials, keep secrets out of Git, rotate keys, set caps."
+    }
   }
 }

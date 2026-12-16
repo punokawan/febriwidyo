@@ -40,5 +40,29 @@
       "text": "API and database are solid, but token costs or traffic spike? Start at SD4",
       "detail": "You already have a component map, clear API contracts, data storage, and a reverse proxy (comparable to A4 and SD1 through SD3), and need caching plus rate limits to curb cost and latency."
     }
+  },
+  "idx": {
+    "cat": "developer",
+    "level": "adv",
+    "tags": "system design ai agent",
+    "out": {
+      "id": "Setelah membaca, kamu bisa memakai caching dan rate limiting untuk mengendalikan biaya AI.",
+      "en": "After reading, you can use caching and rate limiting to control AI costs."
+    },
+    "sTag": {
+      "id": {
+        "text": "Serial B · 4/8",
+        "title": "Bagian 4 dari 8, Serial B"
+      },
+      "en": {
+        "text": "Series B · 4/8",
+        "title": "Part 4 of 8, Series B"
+      }
+    }
+  },
+  "slide": {
+    "id": "Caching dan rate limiting",
+    "en": "Caching and rate limiting",
+    "img": "sa-b4"
   }
 }

@@ -8,7 +8,7 @@ function hero(ctx, art, L) {
   const ser = ctx.seriesOf(art.slug);
   const cat = ctx.site.cats[art.meta.cat][L];
   const time = (iso) => '<time datetime="' + iso + '">' + fmtDate(iso, L, ctx.site) + '</time>';
-  const checked = art.meta.checked ? '<span class="dot">·</span><span class="checked">' + ui.lastChecked + ' ' + time(art.meta.checked) + '</span>' : '';
+  const checked = art.meta.checked ? '<span class="dot">·</span><span class="checked">' + (art.meta.checkedLabel ? art.meta.checkedLabel[L] : ui.lastChecked) + ' ' + time(art.meta.checked) + '</span>' : '';
   return '<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">\n  <div class="article-hero">\n    <div>\n' +
     '      <nav class="breadcrumb" aria-label="' + ui.breadcrumbLabel + '"><a href="' + ctx.site.base + '">' + ui.home + '</a><span aria-hidden="true">/</span><a href="' + ctx.site.blogUrl + '">' + ui.blog + '</a><span aria-hidden="true">/</span><span>' + cat + '</span></nav>\n' +
     '      <p class="kicker">' + ui.series + ' ' + ser.letter + ' · ' + ser.title[L] + ' · ' + ctx.code(art.slug) + '</p>\n' +

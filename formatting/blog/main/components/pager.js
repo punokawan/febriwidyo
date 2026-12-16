@@ -16,10 +16,13 @@ function pager(ctx, art, L) {
   if (i < ser.articles.length - 1) {
     const s = ser.articles[i + 1];
     next = '<a class="sp-next" href="' + link(s) + '" rel="next"><span class="sp-dir">' + fill(ui.next, { c: ctx.code(s) }) + '</span><span class="sp-title">' + title(s) + '</span></a>';
+  } else if (ser.soon && ser.soon.length) {
+    const s = ser.soon[0];
+    next = '<span class="sp-card sp-next sp-soon"><span class="sp-dir">' + fill(ui.nextSoon, { c: s.code, s: (s.state || ui.notPublished)[L] || ui.notPublished }) + '</span><span class="sp-title">' + esc(s.title[L]) + '</span></span>';
   } else {
     next = '<a class="sp-next" href="' + ctx.seriesHref(ser, ctx.page) + '"><span class="sp-dir">' + fill(ui.complete, { l: ser.letter }) + '</span><span class="sp-title">' + ui.seeSeries + '</span></a>';
   }
   return '<nav class="series-pager" aria-label="' + fill(ui.pagerLabel, { l: ser.letter }) + '">' + prev + next + '</nav>' +
-    '<p class="sp-meta">' + ui.series + ' ' + ser.letter + ' · ' + ui.part + ' ' + (i + 1) + ' ' + ui.of + ' ' + ser.articles.length + ' · <a href="' + ctx.seriesHref(ser, ctx.page) + '">' + ui.wholeSeries + '</a></p>';
+    '<p class="sp-meta">' + ui.series + ' ' + ser.letter + ' · ' + (art.meta.partLabel ? art.meta.partLabel[L] : ui.part + ' ' + (i + 1) + ' ' + ui.of + ' ' + ctx.total(ser)) + ' · <a href="' + ctx.seriesHref(ser, ctx.page) + '">' + ui.wholeSeries + '</a></p>';
 }
 module.exports = pager;
