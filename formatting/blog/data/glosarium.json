@@ -19,7 +19,7 @@
    ],
    "sub": "Temukan arti istilah, lalu buka tiap entri untuk melihat artikel penjelas dan rujukannya. Daftar diurutkan dari A sampai Z, dan tag pada tiap istilah bisa dipakai sebagai filter; setiap istilah muncul sekali dalam tiap bahasa.",
    "notes": [
-    "Istilah diurutkan menurut nama dalam bahasa yang sedang dibaca. Rujukan bertanggal 12 Desember 2026 mengikuti daftar sumber yang diperiksa pada tanggal tersebut; judul sumber resmi dipertahankan. Artikel Serial A dan Serial B berstatus terbit pada tanggal itu.",
+    "Istilah diurutkan menurut nama dalam bahasa yang sedang dibaca. Rujukan bertanggal 12 Desember 2026 mengikuti daftar sumber yang diperiksa pada tanggal tersebut; judul sumber resmi dipertahankan. Serial A terbit 12 Desember 2026, Serial B 14 Desember 2026, dan dua artikel Serial F (F10 dan F12) ikut menjadi artikel penjelas.",
     "Nama model, harga, dan kuota dapat cepat berubah; periksa dokumentasi penyedia sebelum memakainya untuk keputusan biaya atau konfigurasi."
    ],
    "coverAlt": "Buku glosarium hijau dan kaca pembesar dikelilingi ikon server, awan, dan gembok di atas panggung krem.",
@@ -61,7 +61,7 @@
    ],
    "sub": "Find a term, then open its entry to see the explaining articles and references. The list runs from A to Z, and the tag on each term works as a filter; each term appears once in each language.",
    "notes": [
-    "Terms are alphabetized by their name in the language being read. References dated 12 December 2026 follow the source register checked on that date; official source titles are retained. Series A and Series B articles were published as of that date.",
+    "Terms are alphabetized by their name in the language being read. References dated 12 December 2026 follow the source register checked on that date; official source titles are retained. Series A was published on 12 December 2026, Series B on 14 December 2026, and two Series F articles (F10 and F12) also serve as explainer articles.",
     "Model names, prices, and quotas can change quickly; check provider documentation before making cost or configuration decisions."
    ],
    "coverAlt": "A green glossary book and magnifying glass sit on a cream pedestal with server, cloud, and padlock icons.",
