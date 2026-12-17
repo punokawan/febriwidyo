@@ -1,0 +1,86 @@
+{
+  "slug": "big-o-notation-how-code-work-grows",
+  "status": "draft",
+  "series": "E",
+  "date": "2026-12-17",
+  "dateLabel": {
+    "id": "Draf",
+    "en": "Draft"
+  },
+  "cat": "design",
+  "readMin": {
+    "id": 7,
+    "en": 6
+  },
+  "hero": "2026-12-17-e1-hero-a-v1",
+  "seo": {
+    "ogImage": "2026-12-17-e1-hero-a-v1-1600.webp",
+    "twitterImage": "2026-12-17-e1-hero-a-v1-1600.webp",
+    "ldImage": "2026-12-17-e1-hero-a-v1-1600.webp",
+    "dateModified": "2026-12-17"
+  },
+  "related": [
+    "system-design-basics-for-ai-builders",
+    "safe-controlled-vibe-coding"
+  ],
+  "sc": {
+    "cat": {
+      "id": "Developer",
+      "en": "Developer"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa membaca seberapa cepat kerja kode bertambah dengan Big O.",
+      "en": "After reading, you can read how fast code work grows using Big O."
+    },
+    "lvl": "mid",
+    "date": {
+      "id": "Perkiraan terbit: 14 Jan 2027",
+      "en": "Est. publish: 14 Jan 2027"
+    }
+  },
+  "code": "E1",
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Big O: Membaca Pertumbuhan Kerja Kode",
+      "en": "Big O: Understanding How Code Work Grows"
+    }
+  },
+  "imgAlt": {
+    "id": "Diorama keramik krem di atas podium bulat bertepi coral: deretan blok data yang makin tinggi, pengukur langkah coral, dan pipa kaca coral yang menanjak lewat tangga ke kubah kaca berisi kurva pertumbuhan.",
+    "en": "Cream ceramic diorama on a round podium with a coral rim: data blocks growing taller, a coral step gauge, and a coral glass tube climbing stairs to a glass dome holding a growth curve."
+  },
+  "rm": {
+    "sum": {
+      "en": "Big O shows how fast the work grows as data grows, not how many seconds the code takes.",
+      "id": "Big O menjelaskan seberapa cepat pekerjaan kode bertambah saat data membesar, bukan berapa detik kode berjalan."
+    },
+    "meta": {
+      "id": [
+        [
+          "Level",
+          "Pemula"
+        ],
+        [
+          "Jadwal",
+          "Draf pratinjau, menunggu cek fakta"
+        ]
+      ],
+      "en": [
+        [
+          "Level",
+          "Beginner"
+        ],
+        [
+          "Schedule",
+          "Preview draft, awaiting fact-check"
+        ]
+      ]
+    }
+  },
+  "idx": {
+    "cat": "developer",
+    "level": "beg",
+    "tags": "big o complexity python cs fundamentals"
+  }
+}

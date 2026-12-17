@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Time Complexity: Count Steps in Python Code</title>
+<meta name="description" content="Learn to count execution steps in Python for sequential loops, nested loops, and early-exit searches, plus official CPython costs for list, dict, and set." />
+<link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/time-complexity-count-steps-python-code/en/" />
+<link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/time-complexity-count-steps-python-code/en/" />
+<link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/time-complexity-count-steps-python-code/id/" />
+<link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/time-complexity-count-steps-python-code/id/" />
+<link rel="icon" href="../../assets/favicon-green.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../assets/site.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../../assets/preview.css" />
+<style id="theme">:root{--accent:#c0442b;}</style>
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/time-complexity-count-steps-python-code/en/" />
+<meta property="og:title" content="Time Complexity: Count Steps in Python Code" />
+<meta property="og:description" content="Learn to count execution steps in Python for sequential loops, nested loops, and early-exit searches, plus official CPython costs for list, dict, and set." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/time-complexity-count-steps-python-code/2026-12-17-e2-hero-a-v1-1600.webp" />
+<meta property="og:image:alt" content="Cream podium with a coral rim showing a coral stopwatch, a single tile row with a straight glass tube (sequential loops), a tile grid with a winding glass tube (nested loops), and stairs to a dome with an upward arrow." />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Time Complexity: Count Steps in Python Code" />
+<meta name="twitter:description" content="Learn to count execution steps in Python for sequential loops, nested loops, and early-exit searches, plus official CPython costs for list, dict, and set." />
+<meta name="twitter:image" content="https://punokawan.github.io/febriwidyo/blog/time-complexity-count-steps-python-code/2026-12-17-e2-hero-a-v1-1600.webp" />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Time Complexity: Count Steps in Python Code",
+      "alternativeHeadline": "Time Complexity: Hitung Langkah Kode Python",
+      "description": "Learn to count execution steps in Python for sequential loops, nested loops, and early-exit searches, plus official CPython costs for list, dict, and set.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo",
+        "url": "https://punokawan.github.io/febriwidyo/"
+      },
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "url": "https://punokawan.github.io/febriwidyo/blog/time-complexity-count-steps-python-code/en/",
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/time-complexity-count-steps-python-code/en/",
+      "image": "https://punokawan.github.io/febriwidyo/blog/time-complexity-count-steps-python-code/2026-12-17-e2-hero-a-v1-1600.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between sequential loops and nested loops in time complexity?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sequential loops run one after the other, so their costs add together: O(n) + O(n) simplifies to O(n). Nested loops run the entire inner loop for every single step of the outer loop, so their costs multiply to O(n^2). Scaling the input tenfold makes nested loops do roughly one hundred times more work."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why should functions with two different inputs keep n and m separate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When a function processes a user list of size n and a rule list of size m, those two inputs rarely grow at the same rate. Keeping O(n + m) or O(n * m) preserves which input actually drives runtime. Collapsing both variables into one n can hide the real bottleneck in production."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does adding break or early return improve worst-case time complexity?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Under the official NIST DADS definition, worst case describes the input that forces the most steps. An early-exit search achieves a best case of O(1) when the target sits at index zero, yet when the target is absent the loop still inspects every element, keeping the worst-case time complexity at O(n)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does calling list.pop(0) inside a loop make Python code unexpectedly slow?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Official Python 3 documentation lists list.pop(k) at O(n - k) because every subsequent element must shift left by one slot. Repeating pop(0) inside a while loop turns a simple queue drain into O(n^2) work. For FIFO queues, the official Python tutorial recommends collections.deque so popleft() stays fast at both ends."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://punokawan.github.io/febriwidyo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://punokawan.github.io/febriwidyo/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Time Complexity: Count Steps in Python Code",
+          "item": "https://punokawan.github.io/febriwidyo/blog/time-complexity-count-steps-python-code/en/"
+        }
+      ]
+    }
+  ]
+}</script>
+<script id="fw-config" type="application/json">{"page":"en","titles":{"id":"Time Complexity: Hitung Langkah Kode Python","en":"Time Complexity: Count Steps in Python Code"},"descriptions":{"id":"Pelajari cara menghitung langkah kode Python untuk loop berurutan, loop bersarang, dan pencarian berhenti awal, plus biaya operasi list, dict, dan set.","en":"Learn to count execution steps in Python for sequential loops, nested loops, and early-exit searches, plus official CPython costs for list, dict, and set."},"faq":{"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Apa bedanya menghitung dua loop berurutan dan dua loop bersarang?","acceptedAnswer":{"@type":"Answer","text":"Dua loop berurutan menjalankan kerja satu setelah lainnya sehingga biayanya dijumlahkan, misalnya O(n) + O(n) yang disederhanakan menjadi O(n). Sebaliknya, dua loop bersarang menjalankan seluruh loop dalam untuk setiap iterasi loop luar sehingga biayanya dikalikan menjadi O(n^2). Saat data naik sepuluh kali, loop bersarang bekerja sekitar seratus kali lebih banyak."}},{"@type":"Question","name":"Mengapa kita tidak boleh menggabung dua input berbeda menjadi satu huruf n?","acceptedAnswer":{"@type":"Answer","text":"Jika satu fungsi membaca daftar pengguna berukuran n dan daftar aturan berukuran m, keduanya bisa tumbuh dengan laju sangat berbeda. Menulis O(n + m) atau O(n * m) menjaga analisis tetap akurat ketika m jauh lebih besar daripada n, atau sebaliknya. Menggabungkan keduanya menjadi n sering menyembunyikan sumber kelambatan utama di produksi."}},{"@type":"Question","name":"Apakah break di dalam loop mengubah kompleksitas worst case?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Menurut definisi resmi NIST DADS, kasus terburuk adalah kondisi input yang memaksa algoritma mengambil langkah terbanyak. Pada pencarian linear dengan break, jika target berada di elemen pertama maka kasus terbaiknya O(1), tetapi jika target tidak ada di daftar, loop tetap memeriksa seluruh elemen sehingga kasus terburuknya tetap O(n)."}},{"@type":"Question","name":"Mengapa list.pop(0) di dalam loop sering membuat kode Python tiba-tiba melambat?","acceptedAnswer":{"@type":"Answer","text":"Dokumentasi resmi Python 3 menjelaskan bahwa list.pop(k) berbiaya O(n - k) karena semua elemen setelah indeks k harus digeser ke kiri. Memanggil pop(0) berulang kali di dalam loop while menghasilkan total kerja O(n^2). Untuk antrean FIFO, tutorial resmi Python menyarankan collections.deque dengan popleft() yang jauh lebih cepat."}}]},"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What is the difference between sequential loops and nested loops in time complexity?","acceptedAnswer":{"@type":"Answer","text":"Sequential loops run one after the other, so their costs add together: O(n) + O(n) simplifies to O(n). Nested loops run the entire inner loop for every single step of the outer loop, so their costs multiply to O(n^2). Scaling the input tenfold makes nested loops do roughly one hundred times more work."}},{"@type":"Question","name":"Why should functions with two different inputs keep n and m separate?","acceptedAnswer":{"@type":"Answer","text":"When a function processes a user list of size n and a rule list of size m, those two inputs rarely grow at the same rate. Keeping O(n + m) or O(n * m) preserves which input actually drives runtime. Collapsing both variables into one n can hide the real bottleneck in production."}},{"@type":"Question","name":"Does adding break or early return improve worst-case time complexity?","acceptedAnswer":{"@type":"Answer","text":"No. Under the official NIST DADS definition, worst case describes the input that forces the most steps. An early-exit search achieves a best case of O(1) when the target sits at index zero, yet when the target is absent the loop still inspects every element, keeping the worst-case time complexity at O(n)."}},{"@type":"Question","name":"Why does calling list.pop(0) inside a loop make Python code unexpectedly slow?","acceptedAnswer":{"@type":"Answer","text":"Official Python 3 documentation lists list.pop(k) at O(n - k) because every subsequent element must shift left by one slot. Repeating pop(0) inside a while loop turns a simple queue drain into O(n^2) work. For FIFO queues, the official Python tutorial recommends collections.deque so popleft() stays fast at both ends."}}]}},"copy":{"id":{"copy":"Salin","done":"Tersalin","fail":"Gagal menyalin","aria":"Salin perintah"},"en":{"copy":"Copy","done":"Copied!","fail":"Copy failed","aria":"Copy command"}},"checklist":{"id":{"count":"{x} dari {n} selesai","reset":"Reset centang","note":"Centangmu hanya tersimpan di browser ini."},"en":{"count":"{x} of {n} done","reset":"Reset checks","note":"Your checks are saved only in this browser."}}}</script>
+</head><body data-pm-key="time-complexity-count-steps-python-code-pm">
+<div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
+<div lang="en" data-language="en">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="false">ID</a><a href="./" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>System Design</span></nav>
+      <p class="kicker">Series E · CS Fundamentals (Code Walkthroughs: Time and Memory) · E2 <span class="badge-draft">Draft · Preview</span></p>
+      <h1>Time Complexity: Count Steps in Python Code</h1>
+      <p class="lead">Learn to count execution steps in Python for sequential loops, nested loops, and early-exit searches, plus official CPython costs for list, dict, and set.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-17">Draft Dec 17, 2026</time><span class="dot">·</span><span>7 min read</span></div>
+    </div>
+    <figure class="hero-figure"><picture><source type="image/webp" srcset="../2026-12-17-e2-hero-a-v1-800.webp 800w, ../2026-12-17-e2-hero-a-v1-1600.webp 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 40px), (max-width: 1239px) calc((100vw - 84px) * 0.475), 549px" /><img src="../2026-12-17-e2-hero-a-v1-1600.webp" width="1600" height="900" alt="Cream podium with a coral rim showing a coral stopwatch, a single tile row with a straight glass tube (sequential loops), a tile grid with a winding glass tube (nested loops), and stairs to a dome with an upward arrow." fetchpriority="high" /></picture></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">0. Ground rules for counting steps before you look at loops</a></li><li><a href="#en-s2">1. Sequential loops (add) vs nested loops (multiply)</a></li><li><a href="#en-s3">2. Early-exit search: best case, average case, worst case</a></li><li><a href="#en-s4">3. Hidden one-line traps inside Python loops</a></li><li><a href="#en-s5">4. Test your step count with <code>time.perf_counter()</code></a></li><li><a href="#en-s6">5. Step-counting checklist before moving on to E3</a></li><li><a href="#en-faq">FAQ</a></li><li><a href="#en-s7">Sources</a></li><li><a href="#en-s8">Related articles</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Quick summary</h2><ol><li><span>Back-to-back loops add up (<code>O(n) + O(n) = O(n)</code>), while a loop nested inside another loop multiplies (<code>O(n) * O(n) = O(n^2)</code>).</span></li><li><span>When a function iterates over two separate inputs of sizes <code>n</code> and <code>m</code>, keep both variables distinct, such as <code>O(n + m)</code> or <code>O(n * m)</code>.</span></li><li><span>Early-exit searches using <code>break</code> or <code>return</code> have a best case of <code>O(1)</code> at index zero, yet their worst case remains <code>O(n)</code>.</span></li><li><span>Watch for hidden one-line <code>O(n)</code> calls inside loops: <code>x in my_list</code>, <code>my_list.pop(0)</code>, <code>my_list.insert(0, x)</code>, and large list slices.</span></li><li><span>Verify your step analysis by scaling input sizes up and timing with <code>time.perf_counter()</code> or <code>timeit</code>.</span></li></ol></div>
+<h2 id="en-s1">0. Ground rules for counting steps before you look at loops</h2>
+<p>In E1 you met Big O as the shape of a growth curve. Here we learn to compute it from real code. Start with what counts as <strong>one constant step</strong> (<code>O(1)</code>):</p>
+<ul><li>assigning a variable, such as <code>total = 0</code></li><li>simple arithmetic, such as <code>a + b</code></li><li>index access <code>items[i]</code></li><li><code>len(items)</code></li></ul>
+<p>A constant step does not care how large the list is. That is why a function's Big O is almost always decided by <strong>the line that runs most often inside a loop</strong>. Aim your counting there, and do not fixate on lines outside loops that run only once.</p>
+<h2 id="en-s2">1. Sequential loops (add) vs nested loops (multiply)</h2>
+<p><strong>Sequential loops.</strong> Two separate loops, each walking <code>n</code> elements, run one after the other. Their steps add: <code>n + n = 2n</code>, which becomes <code>O(n)</code> once the constant is dropped.</p>
+<pre><code>def count_and_sum(items):
+    count = 0
+    for item in items:      # n steps
+        count += 1
+    total = 0
+    for item in items:      # another n steps
+        total += item
+    return count, total     # total 2n -&gt; O(n)</code></pre>
+<p><strong>Nested loops.</strong> The inner loop runs in full for every iteration of the outer loop. Steps multiply: <code>n * n = n^2</code>, so <code>O(n^2)</code>.</p>
+<pre><code>def count_pairs(items):
+    pairs = 0
+    for a in items:         # n times
+        for b in items:     # n times for each a
+            pairs += 1
+    return pairs            # n * n -&gt; O(n^2)</code></pre>
+<p><strong>The triangle is still quadratic.</strong> What if the inner loop starts at <code>i + 1</code>, like <code>for j in range(i + 1, n)</code>? The iteration count is <code>(n - 1) + (n - 2) + ... + 1</code>, which equals <code>n(n - 1)/2</code>. After dropping the <code>1/2</code> constant and the smaller term, it is still <code>O(n^2)</code>.</p>
+<p><strong>Two different inputs.</strong> If a function reads a user list of size <code>n</code> and a rule list of size <code>m</code>, do not merge them into one letter. Two sequential loops give <code>O(n + m)</code>, and two nested loops give <code>O(n * m)</code>.</p>
+<p>When the data grows 10 times, sequential loops do roughly 10 times more work, while nested loops do roughly 100 times more.</p>
+<h2 id="en-s3">2. Early-exit search: best case, average case, worst case</h2>
+<pre><code>def find_index(items, target):
+    for i, item in enumerate(items):
+        if item == target:
+            return i        # stop as soon as it is found
+    return -1</code></pre>
+<p>NIST DADS defines three kinds of case analysis (worst case modified 12 August 2014, best case 17 December 2004, average case 12 August 2019; checked 17 Dec 2026). For the function above:</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Case</th><th>Input condition</th><th>Steps</th><th>Big O</th></tr></thead><tbody><tr><td>Best case</td><td>target is the first element</td><td>1</td><td><code>O(1)</code></td></tr><tr><td>Average case</td><td>target sits at a random position</td><td>about half the list</td><td><code>O(n)</code></td></tr><tr><td>Worst case</td><td>target is last or absent</td><td>all <code>n</code> elements</td><td><code>O(n)</code></td></tr></tbody></table></div>
+<p>So an early <code>return</code> improves the best case but <strong>does not change the worst case</strong>. When you pick an algorithm for a real service, the worst case usually decides whether the system stays responsive.</p>
+<h2 id="en-s4">3. Hidden one-line traps inside Python loops</h2>
+<p>One line of Python can hide another loop. The four patterns below look like <code>O(n)</code> but are quietly <code>O(n^2)</code>, because a single step inside the loop is itself <code>O(n)</code>.</p>
+<p><strong>1. <code>x in list</code> inside a loop.</strong></p>
+<pre><code>seen_list = []
+for x in data:
+    if x in seen_list:      # O(n) inside a loop that runs n times
+        continue
+    seen_list.append(x)</code></pre>
+<p>Fix: make <code>seen_list</code> a <code>set</code>, so the check averages <code>O(1)</code>.</p>
+<p><strong>2. <code>pop(0)</code> on a queue.</strong></p>
+<pre><code>while queue:
+    item = queue.pop(0)     # shifts every remaining element</code></pre>
+<p>Fix: use <code>collections.deque</code> and <code>popleft()</code>.</p>
+<p><strong>3. Slicing inside a loop.</strong></p>
+<pre><code>while items:
+    first = items[0]
+    items = items[1:]       # each slice copies n - 1 elements</code></pre>
+<p>Fix: iterate by index, or use a <code>deque</code>.</p>
+<p><strong>4. Repeatedly concatenating lists.</strong></p>
+<pre><code>out = []
+for item in data:
+    out = out + [item]      # builds a new list, O(len(out) + 1)</code></pre>
+<p>Fix: <code>out.append(item)</code>.</p>
+<p>A compact cost table for built-in operations, from the official Python 3.15.3 page "Time complexity of operations on built-in types" (updated 16 Dec 2026, checked 17 Dec 2026):</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Operation</th><th>Type</th><th>Cost</th></tr></thead><tbody><tr><td><code>l.append(x)</code></td><td>list</td><td><code>O(1)</code></td></tr><tr><td><code>l.pop(k)</code>, <code>l.insert(k, x)</code></td><td>list</td><td><code>O(n - k)</code></td></tr><tr><td><code>l[i:j]</code></td><td>list</td><td><code>O(j - i)</code></td></tr><tr><td><code>l1 + l2</code></td><td>list</td><td><code>O(len(l1) + len(l2))</code></td></tr><tr><td><code>x in l</code></td><td>list</td><td><code>O(n)</code></td></tr><tr><td><code>l.sort()</code></td><td>list</td><td><code>O(n log n)</code></td></tr><tr><td><code>x in s</code>, <code>key in d</code>, <code>d.get(key)</code>, <code>d[key] = v</code>, <code>del d[key]</code></td><td>set, dict</td><td>average <code>O(1)</code>, worst <code>O(n)</code></td></tr></tbody></table></div>
+<p>For queues, the Python 3.15.3 Tutorial section 5.1.2 (updated 16 Dec 2026, checked 17 Dec 2026) explains that inserting or removing at the front of a <code>list</code> is slow because every other element must shift, and it recommends <code>collections.deque</code> for fast operations at both ends.</p>
+<h2 id="en-s5">4. Test your step count with <code>time.perf_counter()</code></h2>
+<p>The Python 3.15.3 documentation (checked 17 Dec 2026) describes <code>time.perf_counter()</code> as the highest-resolution clock for measuring short durations. It is monotonic, and only the difference between two calls is meaningful.</p>
+<p class="where"><strong>Local laptop, Python 3, a .py file or notebook</strong></p>
+<pre><code>from collections import deque
+import time
+
+def drain_list(n):
+    items = list(range(n))
+    while items:
+        items.pop(0)
+
+def drain_deque(n):
+    items = deque(range(n))
+    while items:
+        items.popleft()
+
+for n in (5_000, 10_000, 20_000):
+    t0 = time.perf_counter()
+    drain_list(n)
+    t_list = time.perf_counter() - t0
+
+    t0 = time.perf_counter()
+    drain_deque(n)
+    t_deque = time.perf_counter() - t0
+
+    print(f"n={n}: list.pop(0)={t_list:.5f}s | deque.popleft()={t_deque:.5f}s")</code></pre>
+<p>How to read the result: do not compare the seconds with anyone else's machine, compare the <strong>ratio between rows</strong>. Each time <code>n</code> doubles, <code>deque.popleft()</code> (total <code>O(n)</code>) should grow roughly 2 times, while <code>list.pop(0)</code> (total <code>O(n^2)</code>) should grow close to 4 times. For a cleaner measurement, repeat a few times with <code>timeit.repeat</code> and keep the smallest value.</p>
+<h2 id="en-s6">5. Step-counting checklist before moving on to E3</h2>
+<p><strong>Success check:</strong> If you can tick all five items, you are ready for E3.</p>
+<table data-fw-checklist="time-complexity-count-steps-python-code">
+<thead><tr><th>Step</th><th>Done?</th></tr></thead>
+<tbody>
+<tr><td>I know sequential loops add and nested loops multiply.</td><td>☐</td></tr>
+<tr><td>I keep <code>n</code> and <code>m</code> separate for two different inputs.</td><td>☐</td></tr>
+<tr><td>I can name the best case and worst case of a search with an early <code>return</code>.</td><td>☐</td></tr>
+<tr><td>I recognize the four traps: <code>x in list</code>, <code>pop(0)</code>, slicing in a loop, and <code>out = out + [x]</code>.</td><td>☐</td></tr>
+<tr><td>I compared the time ratios of <code>list.pop(0)</code> and <code>deque.popleft()</code> at three sizes of <code>n</code>.</td><td>☐</td></tr>
+</tbody>
+</table>
+<h2 id="en-faq">FAQ</h2>
+<div class="faq-list"><details class="faq-item"><summary>What is the difference between sequential loops and nested loops in time complexity?</summary><p>Sequential loops run one after the other, so their costs add together: <code>O(n) + O(n)</code> simplifies to <code>O(n)</code>. Nested loops run the entire inner loop for every single step of the outer loop, so their costs multiply to <code>O(n^2)</code>. Scaling the input tenfold makes nested loops do roughly one hundred times more work.</p></details>
+<details class="faq-item"><summary>Why should functions with two different inputs keep <code>n</code> and <code>m</code> separate?</summary><p>When a function processes a user list of size <code>n</code> and a rule list of size <code>m</code>, those two inputs rarely grow at the same rate. Keeping <code>O(n + m)</code> or <code>O(n * m)</code> preserves which input actually drives runtime. Collapsing both variables into one <code>n</code> can hide the real bottleneck in production.</p></details>
+<details class="faq-item"><summary>Does adding <code>break</code> or early <code>return</code> improve worst-case time complexity?</summary><p>No. Under the official NIST DADS definition, worst case describes the input that forces the most steps. An early-exit search achieves a best case of <code>O(1)</code> when the target sits at index zero, yet when the target is absent the loop still inspects every element, keeping the worst-case time complexity at <code>O(n)</code>.</p></details>
+<details class="faq-item"><summary>Why does calling <code>list.pop(0)</code> inside a loop make Python code unexpectedly slow?</summary><p>Official Python 3 documentation lists <code>list.pop(k)</code> at <code>O(n - k)</code> because every subsequent element must shift left by one slot. Repeating <code>pop(0)</code> inside a <code>while</code> loop turns a simple queue drain into <code>O(n^2)</code> work. For FIFO queues, the official Python tutorial recommends <code>collections.deque</code> so <code>popleft()</code> stays fast at both ends.</p></details></div>
+<h2 id="en-s7">Sources</h2>
+<ul><li>Python 3.15.3, <a href="https://docs.python.org/3/builtins/time-complexity.html" rel="noopener">Time complexity of operations on built-in types</a>, updated 16 Dec 2026, checked 17 Dec 2026.</li><li>Python 3.15.3, <a href="https://docs.python.org/3/tutorial/datastructures.html" rel="noopener">Tutorial, section 5.1.2 Using Lists as Queues</a>, updated 16 Dec 2026, checked 17 Dec 2026.</li><li>NIST DADS, <a href="https://xlinux.nist.gov/dads/HTML/worstcase.html" rel="noopener">worst case</a>, <a href="https://xlinux.nist.gov/dads/HTML/bestcase.html" rel="noopener">best case</a>, <a href="https://xlinux.nist.gov/dads/HTML/averagecase.html" rel="noopener">average case</a>, checked 17 Dec 2026.</li><li>Python 3.15.3, <a href="https://docs.python.org/3/library/time.html" rel="noopener">time.perf_counter()</a>, updated 16 Dec 2026, checked 17 Dec 2026.</li><li>Python 3.15.3, <a href="https://docs.python.org/3/library/timeit.html" rel="noopener">timeit</a>, updated 16 Dec 2026, checked 17 Dec 2026.</li></ul>
+<h2 id="en-s8">Related articles</h2>
+<ul><li>Previous: <strong>E1, Big O: Understanding How Code Work Grows</strong>.</li><li>Next: <strong>E3, Space Complexity: Trading Memory for Time</strong>.</li><li><a href="../../system-design-basics-for-ai-builders/en/">System Design Basics for AI Beginners and Builders</a></li></ul>
+
+    <nav class="series-pager" aria-label="Series E navigation"><a class="sp-prev" href="../../big-o-notation-how-code-work-grows/en/" rel="prev"><span class="sp-dir">← Previous · E1</span><span class="sp-title">Big O: Understanding How Code Work Grows</span></a><a class="sp-next" href="../../space-complexity-trading-memory-for-time/en/" rel="next"><span class="sp-dir">Next · E3 →</span><span class="sp-title">Space Complexity: Trading Memory for Time</span></a></nav><p class="sp-meta">Series E · Part 2 of 9 · <a href="../../series-cs-fundamentals-time-and-memory/en/">See the whole series →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and FAQ on this page.</p><a class="btn btn-lime btn-block" href="#en-faq">Open the FAQ</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>CS Fundamentals (Code Walkthroughs: Time and Memory)</h3><p>Series E, part 2 of 9.</p><a class="more" href="../../series-cs-fundamentals-time-and-memory/en/">See the whole series →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">See all articles →</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../big-o-notation-how-code-work-grows/en/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../big-o-notation-how-code-work-grows/2026-12-17-e1-hero-a-v1-800.webp 800w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../big-o-notation-how-code-work-grows/2026-12-17-e1-hero-a-v1-800.webp" width="800" height="450" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">Developer</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../big-o-notation-how-code-work-grows/en/">Big O: Understanding How Code Work Grows</a></h3><p><a class="more" href="../../big-o-notation-how-code-work-grows/en/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../system-design-basics-for-ai-builders/en/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../system-design-basics-for-ai-builders/2026-12-09-sd1-hero-a-v2-800.webp 800w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../system-design-basics-for-ai-builders/2026-12-09-sd1-hero-a-v2-800.webp" width="800" height="450" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span></div><h3><a href="../../system-design-basics-for-ai-builders/en/">System Design Basics for AI Beginners and Builders</a></h3><p><a class="more" href="../../system-design-basics-for-ai-builders/en/">Read article →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
+</div>
+<div lang="id" data-language="id" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="true">ID</a><a href="./" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>System Design</span></nav>
+      <p class="kicker">Serial E · Dasar Ilmu Komputer (Bedah Kode: Waktu dan Memori) · E2 <span class="badge-draft">Draf · Pratinjau</span></p>
+      <h1>Time Complexity: Hitung Langkah Kode Python</h1>
+      <p class="lead">Pelajari cara menghitung langkah kode Python untuk loop berurutan, loop bersarang, dan pencarian berhenti awal, plus biaya operasi list, dict, dan set.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-17">Draf 17 Des 2026</time><span class="dot">·</span><span>8 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><picture><source type="image/webp" srcset="../2026-12-17-e2-hero-a-v1-800.webp 800w, ../2026-12-17-e2-hero-a-v1-1600.webp 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 40px), (max-width: 1239px) calc((100vw - 84px) * 0.475), 549px" /><img src="../2026-12-17-e2-hero-a-v1-1600.webp" width="1600" height="900" alt="Podium krem bertepi coral dengan stopwatch coral, satu baris ubin dengan pipa kaca lurus (loop berurutan), dan kisi ubin dengan pipa kaca berkelok (loop bersarang), plus tangga ke kubah berisi panah naik." fetchpriority="high" /></picture></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">0. Aturan dasar menghitung langkah sebelum melihat loop</a></li><li><a href="#id-s2">1. Loop berurutan (tambah) vs loop bersarang (kali)</a></li><li><a href="#id-s3">2. Pencarian berhenti awal: best case, average case, worst case</a></li><li><a href="#id-s4">3. Jebakan tersembunyi satu baris di dalam loop Python</a></li><li><a href="#id-s5">4. Uji hitungan langkahmu dengan <code>time.perf_counter()</code></a></li><li><a href="#id-s6">5. Checklist hitung langkah sebelum lanjut ke E3</a></li><li><a href="#id-faq">Tanya jawab</a></li><li><a href="#id-s7">Sumber</a></li><li><a href="#id-s8">Artikel terkait</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Dua loop berurutan dijumlahkan (<code>O(n) + O(n) = O(n)</code>), sedangkan loop di dalam loop dikalikan (<code>O(n) * O(n) = O(n^2)</code>).</span></li><li><span>Kalau fungsi memakai dua input berbeda ukuran <code>n</code> dan <code>m</code>, tulis kompleksitasnya tetap terpisah, misalnya <code>O(n + m)</code> atau <code>O(n * m)</code>.</span></li><li><span>Pencarian dengan <code>break</code> atau <code>return</code> awal punya best case <code>O(1)</code> bila ketemu di elemen pertama, tetapi worst case tetap <code>O(n)</code>.</span></li><li><span>Waspadai operasi <code>O(n)</code> yang tersembunyi dalam satu baris Python: <code>x in my_list</code>, <code>my_list.pop(0)</code>, <code>my_list.insert(0, x)</code>, dan salinan slice besar.</span></li><li><span>Pakai <code>time.perf_counter()</code> atau <code>timeit</code> dengan data bertingkat untuk memeriksa apakah kode mengikuti tren linear atau kuadratik.</span></li></ol></div>
+<h2 id="id-s1">0. Aturan dasar menghitung langkah sebelum melihat loop</h2>
+<p>Di E1 kamu sudah mengenal Big O sebagai bentuk kurva pertumbuhan. Di sini kita belajar menghitungnya dari kode nyata. Mulailah dari apa yang dihitung sebagai <strong>satu langkah konstan</strong> (<code>O(1)</code>):</p>
+<ul><li>penetapan variabel seperti <code>total = 0</code></li><li>aritmetika sederhana seperti <code>a + b</code></li><li>akses indeks <code>items[i]</code></li><li><code>len(items)</code></li></ul>
+<p>Satu langkah konstan tidak peduli seberapa besar daftarnya. Karena itu, yang menentukan Big O sebuah fungsi hampir selalu <strong>baris yang paling sering dieksekusi di dalam loop</strong>. Fokuskan hitunganmu ke sana, dan jangan terpaku pada baris di luar loop yang hanya jalan sekali.</p>
+<h2 id="id-s2">1. Loop berurutan (tambah) vs loop bersarang (kali)</h2>
+<p><strong>Loop berurutan.</strong> Dua loop terpisah, masing-masing melewati <code>n</code> elemen, dikerjakan satu setelah yang lain. Langkahnya dijumlahkan: <code>n + n = 2n</code>, yang setelah membuang konstanta menjadi <code>O(n)</code>.</p>
+<pre><code>def count_and_sum(items):
+    count = 0
+    for item in items:      # n langkah
+        count += 1
+    total = 0
+    for item in items:      # n langkah lagi
+        total += item
+    return count, total     # total 2n -&gt; O(n)</code></pre>
+<p><strong>Loop bersarang.</strong> Loop dalam dijalankan penuh untuk setiap iterasi loop luar. Langkahnya dikalikan: <code>n * n = n^2</code>, jadi <code>O(n^2)</code>.</p>
+<pre><code>def count_pairs(items):
+    pairs = 0
+    for a in items:         # n kali
+        for b in items:     # n kali untuk setiap a
+            pairs += 1
+    return pairs            # n * n -&gt; O(n^2)</code></pre>
+<p><strong>Segitiga tetap kuadratik.</strong> Bagaimana kalau loop dalam dimulai dari <code>i + 1</code>, seperti <code>for j in range(i + 1, n)</code>? Jumlah iterasinya <code>(n - 1) + (n - 2) + ... + 1</code>, yaitu <code>n(n - 1)/2</code>. Setelah membuang konstanta <code>1/2</code> dan suku kecil, hasilnya tetap <code>O(n^2)</code>.</p>
+<p><strong>Dua input berbeda.</strong> Kalau fungsi membaca daftar pengguna berukuran <code>n</code> dan daftar aturan berukuran <code>m</code>, jangan satukan jadi satu huruf. Dua loop berurutan menjadi <code>O(n + m)</code>, dua loop bersarang menjadi <code>O(n * m)</code>.</p>
+<p>Saat data naik 10 kali, loop berurutan bekerja sekitar 10 kali lebih banyak, sedangkan loop bersarang sekitar 100 kali lebih banyak.</p>
+<h2 id="id-s3">2. Pencarian berhenti awal: best case, average case, worst case</h2>
+<pre><code>def find_index(items, target):
+    for i, item in enumerate(items):
+        if item == target:
+            return i        # berhenti begitu ketemu
+    return -1</code></pre>
+<p>NIST DADS mendefinisikan tiga jenis analisis kasus (worst case diubah 12 Agustus 2014, best case 17 Desember 2004, average case 12 Agustus 2019; dicek 17 Des 2026). Untuk fungsi di atas:</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Kasus</th><th>Kondisi input</th><th>Langkah</th><th>Big O</th></tr></thead><tbody><tr><td>Best case</td><td>target ada di elemen pertama</td><td>1</td><td><code>O(1)</code></td></tr><tr><td>Average case</td><td>target ada di posisi acak</td><td>sekitar setengah daftar</td><td><code>O(n)</code></td></tr><tr><td>Worst case</td><td>target di elemen terakhir atau tidak ada</td><td>seluruh <code>n</code> elemen</td><td><code>O(n)</code></td></tr></tbody></table></div>
+<p>Jadi <code>return</code> awal memperbaiki best case, tetapi <strong>tidak mengubah worst case</strong>. Waktu kita memilih algoritma untuk layanan nyata, worst case biasanya yang menentukan apakah sistem tetap responsif.</p>
+<h2 id="id-s4">3. Jebakan tersembunyi satu baris di dalam loop Python</h2>
+<p>Satu baris Python bisa menyembunyikan loop lain. Empat pola berikut tampak seperti <code>O(n)</code> tetapi diam-diam <code>O(n^2)</code>, karena satu langkah di dalam loop sendiri berbiaya <code>O(n)</code>.</p>
+<p><strong>1. <code>x in list</code> di dalam loop.</strong></p>
+<pre><code>seen_list = []
+for x in data:
+    if x in seen_list:      # O(n) di dalam loop n kali
+        continue
+    seen_list.append(x)</code></pre>
+<p>Perbaikan: jadikan <code>seen_list</code> sebuah <code>set</code>, sehingga pengecekan rata-rata <code>O(1)</code>.</p>
+<p><strong>2. <code>pop(0)</code> pada antrean.</strong></p>
+<pre><code>while queue:
+    item = queue.pop(0)     # menggeser semua elemen sisanya</code></pre>
+<p>Perbaikan: pakai <code>collections.deque</code> dan <code>popleft()</code>.</p>
+<p><strong>3. Slicing di dalam loop.</strong></p>
+<pre><code>while items:
+    first = items[0]
+    items = items[1:]       # tiap slice menyalin n - 1 elemen</code></pre>
+<p>Perbaikan: iterasi dengan indeks, atau pakai <code>deque</code>.</p>
+<p><strong>4. Menyambung list berulang kali.</strong></p>
+<pre><code>out = []
+for item in data:
+    out = out + [item]      # membuat list baru, O(len(out) + 1)</code></pre>
+<p>Perbaikan: <code>out.append(item)</code>.</p>
+<p>Tabel ringkas biaya operasi bawaan, dari dokumentasi resmi Python 3.15.3, halaman "Time complexity of operations on built-in types" (diperbarui 16 Des 2026, dicek 17 Des 2026):</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Operasi</th><th>Tipe</th><th>Biaya</th></tr></thead><tbody><tr><td><code>l.append(x)</code></td><td>list</td><td><code>O(1)</code></td></tr><tr><td><code>l.pop(k)</code>, <code>l.insert(k, x)</code></td><td>list</td><td><code>O(n - k)</code></td></tr><tr><td><code>l[i:j]</code></td><td>list</td><td><code>O(j - i)</code></td></tr><tr><td><code>l1 + l2</code></td><td>list</td><td><code>O(len(l1) + len(l2))</code></td></tr><tr><td><code>x in l</code></td><td>list</td><td><code>O(n)</code></td></tr><tr><td><code>l.sort()</code></td><td>list</td><td><code>O(n log n)</code></td></tr><tr><td><code>x in s</code>, <code>key in d</code>, <code>d.get(key)</code>, <code>d[key] = v</code>, <code>del d[key]</code></td><td>set, dict</td><td>rata-rata <code>O(1)</code>, terburuk <code>O(n)</code></td></tr></tbody></table></div>
+<p>Untuk antrean, Tutorial Python 3.15.3 bagian 5.1.2 (diperbarui 16 Des 2026, dicek 17 Des 2026) menjelaskan bahwa menyisipkan atau menghapus dari awal <code>list</code> lambat karena semua elemen lain harus digeser, dan menyarankan <code>collections.deque</code> untuk operasi cepat di kedua ujung.</p>
+<h2 id="id-s5">4. Uji hitungan langkahmu dengan <code>time.perf_counter()</code></h2>
+<p>Dokumentasi Python 3.15.3 (dicek 17 Des 2026) menjelaskan <code>time.perf_counter()</code> sebagai jam beresolusi tertinggi untuk mengukur durasi singkat. Jam ini monotonik dan hanya selisih dua panggilannya yang bermakna.</p>
+<p class="where"><strong>Laptop lokal, Python 3, berkas .py atau notebook</strong></p>
+<pre><code>from collections import deque
+import time
+
+def drain_list(n):
+    items = list(range(n))
+    while items:
+        items.pop(0)
+
+def drain_deque(n):
+    items = deque(range(n))
+    while items:
+        items.popleft()
+
+for n in (5_000, 10_000, 20_000):
+    t0 = time.perf_counter()
+    drain_list(n)
+    t_list = time.perf_counter() - t0
+
+    t0 = time.perf_counter()
+    drain_deque(n)
+    t_deque = time.perf_counter() - t0
+
+    print(f"n={n}: list.pop(0)={t_list:.5f}s | deque.popleft()={t_deque:.5f}s")</code></pre>
+<p>Cara membaca hasilnya: jangan bandingkan detiknya dengan mesin orang lain, bandingkan <strong>rasio antar baris</strong>. Tiap <code>n</code> naik dua kali lipat, <code>deque.popleft()</code> (total <code>O(n)</code>) seharusnya naik sekitar 2 kali, sedangkan <code>list.pop(0)</code> (total <code>O(n^2)</code>) seharusnya naik mendekati 4 kali. Untuk pengukuran yang lebih bersih, ulangi beberapa kali dengan <code>timeit.repeat</code> dan ambil nilai terkecil.</p>
+<h2 id="id-s6">5. Checklist hitung langkah sebelum lanjut ke E3</h2>
+<p><strong>Tanda berhasil:</strong> Kalau kelima butir ini bisa kamu centang, kamu siap ke E3.</p>
+<table data-fw-checklist="time-complexity-count-steps-python-code">
+<thead><tr><th>Langkah</th><th>Sudah?</th></tr></thead>
+<tbody>
+<tr><td>Saya tahu loop berurutan dijumlahkan dan loop bersarang dikalikan.</td><td>☐</td></tr>
+<tr><td>Saya memakai <code>n</code> dan <code>m</code> terpisah untuk dua input berbeda.</td><td>☐</td></tr>
+<tr><td>Saya bisa menyebut best case dan worst case sebuah pencarian dengan <code>return</code> awal.</td><td>☐</td></tr>
+<tr><td>Saya mengenali empat jebakan: <code>x in list</code>, <code>pop(0)</code>, slice di loop, dan <code>out = out + [x]</code>.</td><td>☐</td></tr>
+<tr><td>Saya sudah membandingkan rasio waktu <code>list.pop(0)</code> dan <code>deque.popleft()</code> pada tiga ukuran <code>n</code>.</td><td>☐</td></tr>
+</tbody>
+</table>
+<h2 id="id-faq">Tanya jawab</h2>
+<div class="faq-list"><details class="faq-item"><summary>Apa bedanya menghitung dua loop berurutan dan dua loop bersarang?</summary><p>Dua loop berurutan menjalankan kerja satu setelah lainnya sehingga biayanya dijumlahkan, misalnya <code>O(n) + O(n)</code> yang disederhanakan menjadi <code>O(n)</code>. Sebaliknya, dua loop bersarang menjalankan seluruh loop dalam untuk setiap iterasi loop luar sehingga biayanya dikalikan menjadi <code>O(n^2)</code>. Saat data naik sepuluh kali, loop bersarang bekerja sekitar seratus kali lebih banyak.</p></details>
+<details class="faq-item"><summary>Mengapa kita tidak boleh menggabung dua input berbeda menjadi satu huruf <code>n</code>?</summary><p>Jika satu fungsi membaca daftar pengguna berukuran <code>n</code> dan daftar aturan berukuran <code>m</code>, keduanya bisa tumbuh dengan laju sangat berbeda. Menulis <code>O(n + m)</code> atau <code>O(n * m)</code> menjaga analisis tetap akurat ketika <code>m</code> jauh lebih besar daripada <code>n</code>, atau sebaliknya. Menggabungkan keduanya menjadi <code>n</code> sering menyembunyikan sumber kelambatan utama di produksi.</p></details>
+<details class="faq-item"><summary>Apakah <code>break</code> di dalam loop mengubah kompleksitas worst case?</summary><p>Tidak. Menurut definisi resmi NIST DADS, kasus terburuk adalah kondisi input yang memaksa algoritma mengambil langkah terbanyak. Pada pencarian linear dengan <code>break</code>, jika target berada di elemen pertama maka kasus terbaiknya <code>O(1)</code>, tetapi jika target tidak ada di daftar, loop tetap memeriksa seluruh elemen sehingga kasus terburuknya tetap <code>O(n)</code>.</p></details>
+<details class="faq-item"><summary>Mengapa <code>list.pop(0)</code> di dalam loop sering membuat kode Python tiba-tiba melambat?</summary><p>Dokumentasi resmi Python 3 menjelaskan bahwa <code>list.pop(k)</code> berbiaya <code>O(n - k)</code> karena semua elemen setelah indeks <code>k</code> harus digeser ke kiri. Memanggil <code>pop(0)</code> berulang kali di dalam loop <code>while</code> menghasilkan total kerja <code>O(n^2)</code>. Untuk antrean FIFO, tutorial resmi Python menyarankan <code>collections.deque</code> dengan <code>popleft()</code> yang jauh lebih cepat.</p></details></div>
+<h2 id="id-s7">Sumber</h2>
+<ul><li>Python 3.15.3, <a href="https://docs.python.org/3/builtins/time-complexity.html" rel="noopener">Time complexity of operations on built-in types</a>, diperbarui 16 Des 2026, dicek 17 Des 2026.</li><li>Python 3.15.3, <a href="https://docs.python.org/3/tutorial/datastructures.html" rel="noopener">Tutorial, bagian 5.1.2 Using Lists as Queues</a>, diperbarui 16 Des 2026, dicek 17 Des 2026.</li><li>NIST DADS, <a href="https://xlinux.nist.gov/dads/HTML/worstcase.html" rel="noopener">worst case</a>, <a href="https://xlinux.nist.gov/dads/HTML/bestcase.html" rel="noopener">best case</a>, <a href="https://xlinux.nist.gov/dads/HTML/averagecase.html" rel="noopener">average case</a>, dicek 17 Des 2026.</li><li>Python 3.15.3, <a href="https://docs.python.org/3/library/time.html" rel="noopener">time.perf_counter()</a>, diperbarui 16 Des 2026, dicek 17 Des 2026.</li><li>Python 3.15.3, <a href="https://docs.python.org/3/library/timeit.html" rel="noopener">timeit</a>, diperbarui 16 Des 2026, dicek 17 Des 2026.</li></ul>
+<h2 id="id-s8">Artikel terkait</h2>
+<ul><li>Sebelumnya: <strong>E1, Big O: Membaca Pertumbuhan Kerja Kode</strong>.</li><li>Berikutnya: <strong>E3, Space Complexity: Menukar Memori dengan Waktu</strong>.</li><li><a href="../../system-design-basics-for-ai-builders/en/">Peta Dasar System Design untuk Pemula AI dan Builder</a></li></ul>
+
+    <nav class="series-pager" aria-label="Navigasi Serial E"><a class="sp-prev" href="../../big-o-notation-how-code-work-grows/en/" rel="prev"><span class="sp-dir">← Sebelumnya · E1</span><span class="sp-title">Big O: Membaca Pertumbuhan Kerja Kode</span></a><a class="sp-next" href="../../space-complexity-trading-memory-for-time/en/" rel="next"><span class="sp-dir">Berikutnya · E3 →</span><span class="sp-title">Space Complexity: Menukar Memori dengan Waktu</span></a></nav><p class="sp-meta">Serial E · Bagian 2 dari 9 · <a href="../../series-cs-fundamentals-time-and-memory/en/">Lihat seluruh serial →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Ringkas</p><h3>Mau versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class="btn btn-lime btn-block" href="#id-faq">Buka tanya jawab</a></div>
+    <div class="side-card"><p class="kicker">// Serial</p><h3>Dasar Ilmu Komputer (Bedah Kode: Waktu dan Memori)</h3><p>Serial E, bagian 2 dari 9.</p><a class="more" href="../../series-cs-fundamentals-time-and-memory/en/">Lihat seluruh serial →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">Lihat semua artikel →</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../big-o-notation-how-code-work-grows/en/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../big-o-notation-how-code-work-grows/2026-12-17-e1-hero-a-v1-800.webp 800w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../big-o-notation-how-code-work-grows/2026-12-17-e1-hero-a-v1-800.webp" width="800" height="450" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">Developer</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../big-o-notation-how-code-work-grows/en/">Big O: Membaca Pertumbuhan Kerja Kode</a></h3><p><a class="more" href="../../big-o-notation-how-code-work-grows/en/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../system-design-basics-for-ai-builders/en/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../system-design-basics-for-ai-builders/2026-12-09-sd1-hero-a-v2-800.webp 800w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../system-design-basics-for-ai-builders/2026-12-09-sd1-hero-a-v2-800.webp" width="800" height="450" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span></div><h3><a href="../../system-design-basics-for-ai-builders/en/">Peta Dasar System Design untuk Pemula AI dan Builder</a></h3><p><a class="more" href="../../system-design-basics-for-ai-builders/en/">Baca artikel →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body></html>

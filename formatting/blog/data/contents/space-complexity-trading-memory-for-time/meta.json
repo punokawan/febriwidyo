@@ -1,0 +1,86 @@
+{
+  "slug": "space-complexity-trading-memory-for-time",
+  "status": "draft",
+  "series": "E",
+  "date": "2026-12-17",
+  "dateLabel": {
+    "id": "Draf",
+    "en": "Draft"
+  },
+  "cat": "design",
+  "readMin": {
+    "id": 8,
+    "en": 7
+  },
+  "hero": "2026-12-17-e3-hero-a-v1",
+  "seo": {
+    "ogImage": "2026-12-17-e3-hero-a-v1-1600.webp",
+    "twitterImage": "2026-12-17-e3-hero-a-v1-1600.webp",
+    "ldImage": "2026-12-17-e3-hero-a-v1-1600.webp",
+    "dateModified": "2026-12-17"
+  },
+  "related": [
+    "time-complexity-count-steps-python-code",
+    "caching-and-rate-limiting-for-ai-apps"
+  ],
+  "sc": {
+    "cat": {
+      "id": "Developer",
+      "en": "Developer"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa menilai pertukaran penggunaan memori dan waktu eksekusi.",
+      "en": "After reading, you can assess tradeoffs between memory usage and execution time."
+    },
+    "lvl": "mid",
+    "date": {
+      "id": "Perkiraan terbit: 11 Feb 2027",
+      "en": "Est. publish: 11 Feb 2027"
+    }
+  },
+  "code": "E3",
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Space Complexity: Menukar Memori dengan…",
+      "en": "Space Complexity: Trading Memory for Time"
+    }
+  },
+  "imgAlt": {
+    "id": "Timbangan keramik krem di atas podium bertepi coral: jam pasir (waktu) di satu sisi, tumpukan modul memori RAM di sisi lain, dengan pipa kaca coral pembawa satu butir dan kubah berisi chip memori.",
+    "en": "Cream ceramic balance scale on a coral-rimmed podium: an hourglass (time) on one side, stacked RAM memory modules on the other, with a coral glass tube carrying one bead and a dome holding a memory chip."
+  },
+  "rm": {
+    "sum": {
+      "en": "Saving old results can save time but costs memory, and that trade needs a reason.",
+      "id": "Menyimpan hasil lama bisa menghemat waktu tetapi memakan memori, dan keputusan itu perlu alasan."
+    },
+    "meta": {
+      "id": [
+        [
+          "Level",
+          "Pemula"
+        ],
+        [
+          "Jadwal",
+          "Draf pratinjau, menunggu cek fakta"
+        ]
+      ],
+      "en": [
+        [
+          "Level",
+          "Beginner"
+        ],
+        [
+          "Schedule",
+          "Preview draft, awaiting fact-check"
+        ]
+      ]
+    }
+  },
+  "idx": {
+    "cat": "developer",
+    "level": "mid",
+    "tags": "space complexity python tracemalloc lru_cache memory"
+  }
+}

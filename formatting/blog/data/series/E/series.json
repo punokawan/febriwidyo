@@ -10,9 +10,9 @@
     "accent": "#c0442b"
   },
   "articles": [
-    "usulan-e1",
-    "usulan-e2",
-    "usulan-e3",
+    "big-o-notation-how-code-work-grows",
+    "time-complexity-count-steps-python-code",
+    "space-complexity-trading-memory-for-time",
     "usulan-e4",
     "usulan-e5",
     "usulan-e6",

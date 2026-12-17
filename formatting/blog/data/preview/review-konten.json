@@ -21,7 +21,8 @@
     "Baris usulan serial (Fondasi AI &amp; ML Praktis, Aplikasi &amp; Agen, Keamanan AI, Resep AI Praktis) tidak lagi di tabel B karena serialnya sudah ada di tab Series sebagai Serial H, I, J, dan K.",
     "Enam calon Bedah Big Tech dari urutan yang Baginda tetapkan 11 Des 2026 (Strava, Google Maps, Instagram, WhatsApp, X/Threads, TikTok Live) belum punya kartu, jadi tidak lagi tercantum di tabel B. Serial L saat ini berisi Netflix dan Spotify.",
     "Serial K Resep AI Praktis (10 baris) berasal dari usulan Widura 12 Des 2026. Skor dari 20 dari tabel skor Widura (kebaruan, minat cari, persaingan, kecocokan blog); itu perkiraan dan opini redaksi, bukan data volume pencarian. Prioritas 1 sampai 4 sebagai pembuka: K1, K3, K2, K4.",
-    "Cek fakta Serial K: naskah belum ada, jadi belum ada cek fakta per artikel. Harga dan dokumentasi yang dirujuk usulan sudah diverifikasi Widura ke sumber resmi pada 12 Des 2026, dan itu harus dicek ulang saat naskah ditulis."
+    "Cek fakta Serial K: naskah belum ada, jadi belum ada cek fakta per artikel. Harga dan dokumentasi yang dirujuk usulan sudah diverifikasi Widura ke sumber resmi pada 12 Des 2026, dan itu harus dicek ulang saat naskah ditulis.",
+    "Serial E bagian 1 sampai 3 (E1, E2, E3) kini berupa draf pratinjau per 17 Des 2026, jadi pindah dari tabel B ke tabel A. Gambar isi menyusul; cek fakta Widura berjalan."
   ],
   "tables": {
     "A": {
@@ -183,6 +184,24 @@
           "key": "check-ai-agent-production-readiness",
           "slug": "check-ai-agent-production-readiness",
           "fact": "Menunggu cek fakta"
+        },
+        {
+          "lvl": "Pemula",
+          "key": "big-o-notation-how-code-work-grows",
+          "slug": "big-o-notation-how-code-work-grows",
+          "fact": "Menunggu cek fakta"
+        },
+        {
+          "lvl": "Pemula",
+          "key": "time-complexity-count-steps-python-code",
+          "slug": "time-complexity-count-steps-python-code",
+          "fact": "Menunggu cek fakta"
+        },
+        {
+          "lvl": "Pemula",
+          "key": "space-complexity-trading-memory-for-time",
+          "slug": "space-complexity-trading-memory-for-time",
+          "fact": "Menunggu cek fakta"
         }
       ]
     },
@@ -209,20 +228,12 @@
           "key": "t11"
         },
         {
-          "slug": "usulan-e1",
-          "key": "e1"
-        },
-        {
           "slug": "usulan-f14",
           "key": "t14"
         },
         {
           "slug": "usulan-f9",
           "key": "t9"
-        },
-        {
-          "slug": "usulan-e2",
-          "key": "e2"
         },
         {
           "slug": "usulan-f1",
@@ -237,10 +248,6 @@
         {
           "slug": "usulan-f2",
           "key": "t2"
-        },
-        {
-          "slug": "usulan-e3",
-          "key": "e3"
         },
         {
           "slug": "vibe-coding-first-app-prototype",

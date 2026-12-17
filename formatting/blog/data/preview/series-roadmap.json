@@ -255,13 +255,13 @@
       },
       "cards": [
         {
-          "slug": "usulan-e1"
+          "slug": "big-o-notation-how-code-work-grows"
         },
         {
-          "slug": "usulan-e2"
+          "slug": "time-complexity-count-steps-python-code"
         },
         {
-          "slug": "usulan-e3"
+          "slug": "space-complexity-trading-memory-for-time"
         },
         {
           "slug": "usulan-e4"

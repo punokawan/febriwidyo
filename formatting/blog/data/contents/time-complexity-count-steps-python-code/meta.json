@@ -1,0 +1,86 @@
+{
+  "slug": "time-complexity-count-steps-python-code",
+  "status": "draft",
+  "series": "E",
+  "date": "2026-12-17",
+  "dateLabel": {
+    "id": "Draf",
+    "en": "Draft"
+  },
+  "cat": "design",
+  "readMin": {
+    "id": 8,
+    "en": 7
+  },
+  "hero": "2026-12-17-e2-hero-a-v1",
+  "seo": {
+    "ogImage": "2026-12-17-e2-hero-a-v1-1600.webp",
+    "twitterImage": "2026-12-17-e2-hero-a-v1-1600.webp",
+    "ldImage": "2026-12-17-e2-hero-a-v1-1600.webp",
+    "dateModified": "2026-12-17"
+  },
+  "related": [
+    "big-o-notation-how-code-work-grows",
+    "system-design-basics-for-ai-builders"
+  ],
+  "sc": {
+    "cat": {
+      "id": "Developer",
+      "en": "Developer"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa menghitung langkah eksekusi kode Python.",
+      "en": "After reading, you can count execution steps in Python code."
+    },
+    "lvl": "mid",
+    "date": {
+      "id": "Perkiraan terbit: 28 Jan 2027",
+      "en": "Est. publish: 28 Jan 2027"
+    }
+  },
+  "code": "E2",
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Time Complexity: Hitung Langkah Kode…",
+      "en": "Time Complexity: Count Steps in Python…"
+    }
+  },
+  "imgAlt": {
+    "id": "Podium krem bertepi coral dengan stopwatch coral, satu baris ubin dengan pipa kaca lurus (loop berurutan), dan kisi ubin dengan pipa kaca berkelok (loop bersarang), plus tangga ke kubah berisi panah naik.",
+    "en": "Cream podium with a coral rim showing a coral stopwatch, a single tile row with a straight glass tube (sequential loops), a tile grid with a winding glass tube (nested loops), and stairs to a dome with an upward arrow."
+  },
+  "rm": {
+    "sum": {
+      "en": "Count steps in back to back loops, nested loops, and searches that stop early.",
+      "id": "Menghitung langkah dari loop berurutan, loop bersarang, dan pencarian yang berhenti lebih awal."
+    },
+    "meta": {
+      "id": [
+        [
+          "Level",
+          "Pemula"
+        ],
+        [
+          "Jadwal",
+          "Draf pratinjau, menunggu cek fakta"
+        ]
+      ],
+      "en": [
+        [
+          "Level",
+          "Beginner"
+        ],
+        [
+          "Schedule",
+          "Preview draft, awaiting fact-check"
+        ]
+      ]
+    }
+  },
+  "idx": {
+    "cat": "developer",
+    "level": "beg",
+    "tags": "time complexity python loops deque big o"
+  }
+}

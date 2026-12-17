@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Space Complexity: Menukar Memori dengan Waktu</title>
+<meta name="description" content="Pahami space complexity di Python: bedakan memori input dan tambahan, ukur puncak RAM dengan tracemalloc, serta atur batas cache lru_cache secara aman." />
+<link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/space-complexity-trading-memory-for-time/id/" />
+<link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/space-complexity-trading-memory-for-time/en/" />
+<link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/space-complexity-trading-memory-for-time/id/" />
+<link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/space-complexity-trading-memory-for-time/id/" />
+<link rel="icon" href="../../assets/favicon-green.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../assets/site.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../../assets/preview.css" />
+<style id="theme">:root{--accent:#c0442b;}</style>
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/space-complexity-trading-memory-for-time/id/" />
+<meta property="og:title" content="Space Complexity: Menukar Memori dengan Waktu" />
+<meta property="og:description" content="Pahami space complexity di Python: bedakan memori input dan tambahan, ukur puncak RAM dengan tracemalloc, serta atur batas cache lru_cache secara aman." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/space-complexity-trading-memory-for-time/2026-12-17-e3-hero-a-v1-1600.webp" />
+<meta property="og:image:alt" content="Timbangan keramik krem di atas podium bertepi coral: jam pasir (waktu) di satu sisi, tumpukan modul memori RAM di sisi lain, dengan pipa kaca coral pembawa satu butir dan kubah berisi chip memori." />
+<meta property="og:locale" content="id_ID" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Space Complexity: Menukar Memori dengan Waktu" />
+<meta name="twitter:description" content="Pahami space complexity di Python: bedakan memori input dan tambahan, ukur puncak RAM dengan tracemalloc, serta atur batas cache lru_cache secara aman." />
+<meta name="twitter:image" content="https://punokawan.github.io/febriwidyo/blog/space-complexity-trading-memory-for-time/2026-12-17-e3-hero-a-v1-1600.webp" />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Space Complexity: Menukar Memori dengan Waktu",
+      "alternativeHeadline": "Space Complexity: Trading Memory for Time",
+      "description": "Pahami space complexity di Python: bedakan memori input dan tambahan, ukur puncak RAM dengan tracemalloc, serta atur batas cache lru_cache secara aman.",
+      "inLanguage": "id",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo",
+        "url": "https://punokawan.github.io/febriwidyo/"
+      },
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "url": "https://punokawan.github.io/febriwidyo/blog/space-complexity-trading-memory-for-time/id/",
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/space-complexity-trading-memory-for-time/id/",
+      "image": "https://punokawan.github.io/febriwidyo/blog/space-complexity-trading-memory-for-time/2026-12-17-e3-hero-a-v1-1600.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "id",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Apa perbedaan space complexity dan auxiliary space?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Space complexity menghitung total memori yang dipakai algoritma termasuk ruang untuk menyimpan input asli maupun ruang kerja tambahan. Sebaliknya, auxiliary space hanya menghitung memori ekstra yang dialokasikan kode selama berjalan, seperti tabel hash, salinan daftar, atau tumpukan panggilan fungsi. Memisahkan keduanya membantu menilai apakah sebuah fungsi benar-benar hemat memori atau hanya bekerja in-place."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mengapa sys.getsizeof() sering memberi angka memori yang menyesatkan untuk list atau dict?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Menurut dokumentasi resmi Python 3, sys.getsizeof() hanya menghitung memori yang langsung melekat pada objek tersebut, tidak termasuk memori dari elemen lain yang dirujuk di dalamnya. Akibatnya, list berisi ribuan string panjang terlihat kecil jika dicek langsung dengan getsizeof(). Untuk mengukur lonjakan RAM nyata selama eksekusi, gunakan modul bawaan tracemalloc."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kapan sebaiknya memakai generator daripada list di Python?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gunakan generator ketika kamu hanya perlu memproses data satu kali secara berurutan, misalnya menjumlahkan angka, memfilter baris log, atau memproses potongan teks panjang. Menurut glosarium resmi Python 3, generator menghasilkan nilai satu per satu sehingga ruang tambahannya tetap O(1). Pilih list jika kamu memang butuh indeks acak atau iterasi berulang."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apa risiko memakai @functools.cache tanpa batas pada server VPS kecil?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dokumentasi resmi Python 3 menyatakan @functools.cache setara dengan lru_cache(maxsize=None) yang tidak pernah membuang entri lama. Jika fungsi dipanggil dengan argumen unik terus-menerus, misalnya ID pengguna atau teks prompt yang selalu berubah, kamus cache akan membesar tanpa henti hingga memenuhi RAM VPS. Gunakan @functools.lru_cache(maxsize=128) atau batas terukur lainnya."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Beranda",
+          "item": "https://punokawan.github.io/febriwidyo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://punokawan.github.io/febriwidyo/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Space Complexity: Menukar Memori dengan Waktu",
+          "item": "https://punokawan.github.io/febriwidyo/blog/space-complexity-trading-memory-for-time/id/"
+        }
+      ]
+    }
+  ]
+}</script>
+<script id="fw-config" type="application/json">{"page":"id","titles":{"id":"Space Complexity: Menukar Memori dengan Waktu","en":"Space Complexity: Trading Memory for Time"},"descriptions":{"id":"Pahami space complexity di Python: bedakan memori input dan tambahan, ukur puncak RAM dengan tracemalloc, serta atur batas cache lru_cache secara aman.","en":"Understand space complexity in Python: separate input from auxiliary memory, measure peak RAM with tracemalloc, and cap lru_cache memory usage safely."},"faq":{"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Apa perbedaan space complexity dan auxiliary space?","acceptedAnswer":{"@type":"Answer","text":"Space complexity menghitung total memori yang dipakai algoritma termasuk ruang untuk menyimpan input asli maupun ruang kerja tambahan. Sebaliknya, auxiliary space hanya menghitung memori ekstra yang dialokasikan kode selama berjalan, seperti tabel hash, salinan daftar, atau tumpukan panggilan fungsi. Memisahkan keduanya membantu menilai apakah sebuah fungsi benar-benar hemat memori atau hanya bekerja in-place."}},{"@type":"Question","name":"Mengapa sys.getsizeof() sering memberi angka memori yang menyesatkan untuk list atau dict?","acceptedAnswer":{"@type":"Answer","text":"Menurut dokumentasi resmi Python 3, sys.getsizeof() hanya menghitung memori yang langsung melekat pada objek tersebut, tidak termasuk memori dari elemen lain yang dirujuk di dalamnya. Akibatnya, list berisi ribuan string panjang terlihat kecil jika dicek langsung dengan getsizeof(). Untuk mengukur lonjakan RAM nyata selama eksekusi, gunakan modul bawaan tracemalloc."}},{"@type":"Question","name":"Kapan sebaiknya memakai generator daripada list di Python?","acceptedAnswer":{"@type":"Answer","text":"Gunakan generator ketika kamu hanya perlu memproses data satu kali secara berurutan, misalnya menjumlahkan angka, memfilter baris log, atau memproses potongan teks panjang. Menurut glosarium resmi Python 3, generator menghasilkan nilai satu per satu sehingga ruang tambahannya tetap O(1). Pilih list jika kamu memang butuh indeks acak atau iterasi berulang."}},{"@type":"Question","name":"Apa risiko memakai @functools.cache tanpa batas pada server VPS kecil?","acceptedAnswer":{"@type":"Answer","text":"Dokumentasi resmi Python 3 menyatakan @functools.cache setara dengan lru_cache(maxsize=None) yang tidak pernah membuang entri lama. Jika fungsi dipanggil dengan argumen unik terus-menerus, misalnya ID pengguna atau teks prompt yang selalu berubah, kamus cache akan membesar tanpa henti hingga memenuhi RAM VPS. Gunakan @functools.lru_cache(maxsize=128) atau batas terukur lainnya."}}]},"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What is the difference between space complexity and auxiliary space?","acceptedAnswer":{"@type":"Answer","text":"Space complexity counts all memory an algorithm uses, including both the original input and any temporary storage created during execution. Auxiliary space counts only the extra working memory allocated by your code, such as hash tables, list copies, or call stacks. Separating them reveals whether a routine truly stays lightweight or copies data silently."}},{"@type":"Question","name":"Why does sys.getsizeof() often underreport the real memory of a Python list or dict?","acceptedAnswer":{"@type":"Answer","text":"Official Python 3 documentation states that sys.getsizeof() accounts only for memory directly attributed to the container object itself, excluding the objects it references. A list holding thousands of long strings therefore looks misleadingly small under getsizeof(). To measure actual memory spikes across all allocations during execution, use Python's built-in tracemalloc module instead."}},{"@type":"Question","name":"When should you choose a Python generator instead of building a list?","acceptedAnswer":{"@type":"Answer","text":"Choose a generator whenever you only need a single forward pass over data, such as summing values, filtering log lines, or streaming text chunks. Per the official Python 3 glossary, generators yield items lazily one at a time, keeping auxiliary memory at O(1). Build a list only when you need random indexing or repeated passes."}},{"@type":"Question","name":"What is the risk of using unbounded @functools.cache on a small VPS?","acceptedAnswer":{"@type":"Answer","text":"Official Python 3 documentation notes that @functools.cache is equivalent to lru_cache(maxsize=None) and never evicts older entries. If your app calls the function with ever-changing inputs like user IDs or unique prompt texts, the internal cache dictionary grows without limit until RAM runs out. Prefer @functools.lru_cache(maxsize=...) with an explicit upper bound."}}]}},"copy":{"id":{"copy":"Salin","done":"Tersalin","fail":"Gagal menyalin","aria":"Salin perintah"},"en":{"copy":"Copy","done":"Copied!","fail":"Copy failed","aria":"Copy command"}},"checklist":{"id":{"count":"{x} dari {n} selesai","reset":"Reset centang","note":"Centangmu hanya tersimpan di browser ini."},"en":{"count":"{x} of {n} done","reset":"Reset checks","note":"Your checks are saved only in this browser."}}}</script>
+</head><body data-pm-key="space-complexity-trading-memory-for-time-pm">
+<div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
+<div lang="en" data-language="en" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="./" data-l="id" hreflang="id" aria-current="false">ID</a><a href="../en/" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>System Design</span></nav>
+      <p class="kicker">Series E · CS Fundamentals (Code Walkthroughs: Time and Memory) · E3 <span class="badge-draft">Draft · Preview</span></p>
+      <h1>Space Complexity: Trading Memory for Time</h1>
+      <p class="lead">Understand space complexity in Python: separate input from auxiliary memory, measure peak RAM with tracemalloc, and cap lru_cache memory usage safely.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-17">Draft Dec 17, 2026</time><span class="dot">·</span><span>7 min read</span></div>
+    </div>
+    <figure class="hero-figure"><picture><source type="image/webp" srcset="../2026-12-17-e3-hero-a-v1-800.webp 800w, ../2026-12-17-e3-hero-a-v1-1600.webp 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 40px), (max-width: 1239px) calc((100vw - 84px) * 0.475), 549px" /><img src="../2026-12-17-e3-hero-a-v1-1600.webp" width="1600" height="900" alt="Cream ceramic balance scale on a coral-rimmed podium: an hourglass (time) on one side, stacked RAM memory modules on the other, with a coral glass tube carrying one bead and a dome holding a memory chip." fetchpriority="high" /></picture></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">0. Why memory decides the fate of apps on a small VPS</a></li><li><a href="#en-s2">1. Sources of memory use that are easy to miss when reading code</a></li><li><a href="#en-s3">2. The time-space tradeoff: when it is worth trading RAM for speed</a></li><li><a href="#en-s4">3. Measure real peak RAM with <code>tracemalloc</code>, not only <code>sys.getsizeof()</code></a></li><li><a href="#en-s5">4. Using caches safely in Python: <code>lru_cache(maxsize=...)</code> vs <code>cache</code></a></li><li><a href="#en-s6">5. Memory management checklist before moving on to E4</a></li><li><a href="#en-faq">FAQ</a></li><li><a href="#en-s7">Sources</a></li><li><a href="#en-s8">Related articles</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Quick summary</h2><ol><li><span>Space complexity tracks how memory usage grows with input size. Separate input memory from the auxiliary space your code allocates.</span></li><li><span>Storing lookup tables in a <code>dict</code> or <code>set</code> often cuts runtime from <code>O(n^2)</code> to <code>O(n)</code> at the cost of <code>O(n)</code> extra memory.</span></li><li><span>Streaming values with a generator expression keeps auxiliary space at <code>O(1)</code>, avoiding the <code>O(n)</code> RAM spike of building a full intermediate <code>list</code>.</span></li><li><span>Measure peak allocations with <code>tracemalloc.get_traced_memory()</code>. <code>sys.getsizeof()</code> alone reports only the shallow size of a container.</span></li><li><span>Cap memoized functions with <code>@functools.lru_cache(maxsize=...)</code>. Unbounded <code>@functools.cache</code> never evicts old entries and can exhaust server RAM.</span></li></ol></div>
+<h2 id="en-s1">0. Why memory decides the fate of apps on a small VPS</h2>
+<p>A common scenario for AI builders: your script processes documents and feels fast on small data. On a VPS with 2 to 4 GB of RAM, you run it on the full data. The script builds a copy of a huge list, or a cache that never gets cleaned, and the system kills the process for running out of memory (OOM). Runtime was never the problem. Memory ran out.</p>
+<p>Space complexity asks the same kind of question as time complexity, but for RAM: <strong>if the data becomes 10 times bigger, how many times bigger is the memory?</strong></p>
+<p>One distinction helps:</p>
+<ul><li><strong>Input memory</strong>: the space for the original data handed to the function.</li><li><strong>Auxiliary space</strong>: the extra space your code allocates while running, such as a <code>set</code>, a list copy, or the function call stack.</li></ul>
+<p>Code that works directly on its input with small auxiliary memory is called <strong>in-place</strong> (NIST DADS, in-place sort entry, modified 15 March 2004, checked 17 Dec 2026). NIST also notes that complexity covers memory resources, not only time.</p>
+<h2 id="en-s2">1. Sources of memory use that are easy to miss when reading code</h2>
+<p>The three sources people overlook most:</p>
+<ol><li><strong>New data structures</strong>: a <code>list</code>, <code>dict</code>, or <code>set</code> you fill inside the function.</li><li><strong>Hidden copies</strong>: <code>items[:]</code>, <code>list(range(n))</code>, or a slice that builds a new list.</li><li><strong>Call stack depth</strong>: a recursive function that calls itself <code>n</code> levels deep uses space proportional to <code>n</code>.</li></ol>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Auxiliary memory</th><th>Python example</th></tr></thead><tbody><tr><td><code>O(1)</code></td><td>a few counter variables, <code>sum(x for x in items)</code></td></tr><tr><td><code>O(n)</code></td><td><code>copy = items[:]</code>, <code>seen = set(items)</code>, <code>[x * x for x in items]</code></td></tr><tr><td><code>O(n^2)</code></td><td><code>grid = [[0] * n for _ in range(n)]</code></td></tr></tbody></table></div>
+<p>The clearest comparison is two ways to sum squares: <code>sum([x * x for x in range(n)])</code> builds a full <code>list</code> first (<code>O(n)</code>), while <code>sum(x * x for x in range(n))</code> yields one value per turn (<code>O(1)</code> auxiliary memory). The official Python 3.15.3 glossary (updated 16 Dec 2026, checked 17 Dec 2026) explains that a generator suspends its state at each <code>yield</code> and produces items one at a time, without loading the whole collection at once.</p>
+<h2 id="en-s3">2. The time-space tradeoff: when it is worth trading RAM for speed</h2>
+<p>Case study: checking whether a list contains duplicates.</p>
+<pre><code>def has_duplicate_nested(items):
+    for i in range(len(items)):
+        for j in range(i + 1, len(items)):
+            if items[i] == items[j]:
+                return True
+    return False
+
+def has_duplicate_set(items):
+    seen = set()
+    for item in items:
+        if item in seen:
+            return True
+        seen.add(item)
+    return False</code></pre>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Approach</th><th>Time</th><th>Auxiliary memory</th></tr></thead><tbody><tr><td>Two nested loops</td><td><code>O(n^2)</code></td><td><code>O(1)</code></td></tr><tr><td><code>set</code></td><td>average <code>O(n)</code></td><td><code>O(n)</code></td></tr></tbody></table></div>
+<p>The <code>set</code> version trades memory for speed. The trade is <strong>reasonable</strong> when data is searched repeatedly and RAM is still comfortable. It is <strong>dangerous</strong> when very large data streams through a small VPS, because <code>seen</code> can grow as large as the data itself. In that case, consider processing in chunks, or accept the longer runtime.</p>
+<h2 id="en-s4">3. Measure real peak RAM with <code>tracemalloc</code>, not only <code>sys.getsizeof()</code></h2>
+<p>The official Python 3.15.3 documentation for <code>sys.getsizeof</code> (checked 17 Dec 2026) states that it counts only the memory directly attributed to the object, not the objects it refers to. A <code>list</code> holding thousands of long strings will look small. To see the real spike during execution, use <code>tracemalloc</code> (updated 16 Dec 2026, checked 17 Dec 2026): <code>get_traced_memory()</code> returns <code>(current, peak)</code> in bytes, and <code>reset_peak()</code> resets the peak before the next measurement.</p>
+<p class="where"><strong>Local laptop, Python 3, a .py file or notebook</strong></p>
+<pre><code>import tracemalloc
+
+tracemalloc.start()
+
+total_list = sum([x * x for x in range(100_000)])
+cur_list, peak_list = tracemalloc.get_traced_memory()
+tracemalloc.reset_peak()
+
+total_gen = sum(x * x for x in range(100_000))
+cur_gen, peak_gen = tracemalloc.get_traced_memory()
+tracemalloc.stop()
+
+print(f"List comprehension: total={total_list}, peak={peak_list} bytes")
+print(f"Generator expr    : total={total_gen}, peak={peak_gen} bytes")</code></pre>
+<p>How to check: both <code>total</code> values must match, since the result is identical. What differs is <code>peak</code>. The <code>list</code> version's peak should be far larger than the generator's, and the gap should grow if you replace <code>100_000</code> with a bigger number. The exact byte counts depend on your Python version and machine, so do not copy numbers from someone else.</p>
+<h2 id="en-s5">4. Using caches safely in Python: <code>lru_cache(maxsize=...)</code> vs <code>cache</code></h2>
+<p>Caching is the most common time-space tradeoff: store a function's results so later calls with the same arguments skip the recomputation. The <code>functools</code> documentation (Python 3.15.3, updated 16 Dec 2026, checked 17 Dec 2026) distinguishes two decorators:</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Decorator</th><th>Limit</th><th>Behavior</th></tr></thead><tbody><tr><td><code>@functools.lru_cache(maxsize=128)</code></td><td>keeps up to <code>maxsize</code> most recent calls</td><td>evicts the least recently used entry</td></tr><tr><td><code>@functools.cache</code></td><td>unbounded, equivalent to <code>lru_cache(maxsize=None)</code></td><td>never evicts old entries</td></tr></tbody></table></div>
+<p>Function arguments must be <em>hashable</em>. <code>@functools.cache</code> only fits when the input space is small and bounded. If your function is called with ever-changing user IDs or prompt texts, the cache dictionary grows without limit until RAM is full.</p>
+<p class="where"><strong>Local laptop, Python 3, a .py file or notebook</strong></p>
+<pre><code>from functools import lru_cache
+
+@lru_cache(maxsize=128)
+def normalize_tag(raw_tag):
+    return raw_tag.strip().lower()
+
+print(normalize_tag("  Python "))
+print(normalize_tag.cache_info())</code></pre>
+<p>On the first call with an empty cache, the output is <code>python</code> followed by <code>CacheInfo(hits=0, misses=1, maxsize=128, currsize=1)</code>. Use <code>cache_info()</code> to monitor the cache and <code>cache_clear()</code> to empty it. For caching practice in AI apps, see the Series B article on caching and rate limiting.</p>
+<p>A quick rule of thumb:</p>
+<ol><li>Data is read once from start to end: <strong>generator</strong>, <code>O(1)</code> auxiliary memory.</li><li>Data is looked up repeatedly: <strong><code>set</code> or <code>dict</code></strong>, <code>O(n)</code> auxiliary memory.</li><li>An expensive result is recomputed with the same arguments: <strong><code>lru_cache(maxsize=...)</code></strong> with a clear limit.</li></ol>
+<h2 id="en-s6">5. Memory management checklist before moving on to E4</h2>
+<p><strong>Success check:</strong> If you can tick all five items, you are ready for E4.</p>
+<table data-fw-checklist="space-complexity-trading-memory-for-time">
+<thead><tr><th>Step</th><th>Done?</th></tr></thead>
+<tbody>
+<tr><td>I can tell input memory apart from auxiliary space.</td><td>☐</td></tr>
+<tr><td>I know <code>set</code> or <code>dict</code> trades <code>O(n)</code> memory for faster time.</td><td>☐</td></tr>
+<tr><td>I use a generator when the data only needs one pass.</td><td>☐</td></tr>
+<tr><td>I measure peak RAM with <code>tracemalloc</code>, not only <code>sys.getsizeof()</code>.</td><td>☐</td></tr>
+<tr><td>I set <code>maxsize</code> on cached functions whose inputs keep changing.</td><td>☐</td></tr>
+</tbody>
+</table>
+<h2 id="en-faq">FAQ</h2>
+<div class="faq-list"><details class="faq-item"><summary>What is the difference between space complexity and auxiliary space?</summary><p>Space complexity counts all memory an algorithm uses, including both the original input and any temporary storage created during execution. Auxiliary space counts only the extra working memory allocated by your code, such as hash tables, list copies, or call stacks. Separating them reveals whether a routine truly stays lightweight or copies data silently.</p></details>
+<details class="faq-item"><summary>Why does <code>sys.getsizeof()</code> often underreport the real memory of a Python <code>list</code> or <code>dict</code>?</summary><p>Official Python 3 documentation states that <code>sys.getsizeof()</code> accounts only for memory directly attributed to the container object itself, excluding the objects it references. A list holding thousands of long strings therefore looks misleadingly small under <code>getsizeof()</code>. To measure actual memory spikes across all allocations during execution, use Python's built-in <code>tracemalloc</code> module instead.</p></details>
+<details class="faq-item"><summary>When should you choose a Python generator instead of building a <code>list</code>?</summary><p>Choose a generator whenever you only need a single forward pass over data, such as summing values, filtering log lines, or streaming text chunks. Per the official Python 3 glossary, generators yield items lazily one at a time, keeping auxiliary memory at <code>O(1)</code>. Build a <code>list</code> only when you need random indexing or repeated passes.</p></details>
+<details class="faq-item"><summary>What is the risk of using unbounded <code>@functools.cache</code> on a small VPS?</summary><p>Official Python 3 documentation notes that <code>@functools.cache</code> is equivalent to <code>lru_cache(maxsize=None)</code> and never evicts older entries. If your app calls the function with ever-changing inputs like user IDs or unique prompt texts, the internal cache dictionary grows without limit until RAM runs out. Prefer <code>@functools.lru_cache(maxsize=...)</code> with an explicit upper bound.</p></details></div>
+<h2 id="en-s7">Sources</h2>
+<ul><li>Python 3.15.3, <a href="https://docs.python.org/3/library/tracemalloc.html" rel="noopener">tracemalloc</a>, updated 16 Dec 2026, checked 17 Dec 2026.</li><li>Python 3.15.3, <a href="https://docs.python.org/3/library/functools.html" rel="noopener">functools.lru_cache and functools.cache</a>, updated 16 Dec 2026, checked 17 Dec 2026.</li><li>Python 3.15.3, <a href="https://docs.python.org/3/library/sys.html" rel="noopener">sys.getsizeof</a>, updated 16 Dec 2026, checked 17 Dec 2026.</li><li>Python 3.15.3, <a href="https://docs.python.org/3/glossary.html" rel="noopener">Glossary: generator iterator, generator expression</a>, updated 16 Dec 2026, checked 17 Dec 2026.</li><li>NIST DADS, <a href="https://xlinux.nist.gov/dads/HTML/complexity.html" rel="noopener">complexity</a> and <a href="https://xlinux.nist.gov/dads/HTML/inplacesort.html" rel="noopener">in-place sort</a>, modified 15 March 2004, checked 17 Dec 2026.</li></ul>
+<h2 id="en-s8">Related articles</h2>
+<ul><li>Previous: <strong>E2, Time Complexity: Count Steps in Python Code</strong>.</li><li>Next: <strong>E4, List, Dict, Set, Stack, Queue: Choose the Right One</strong>.</li><li><a href="../../caching-and-rate-limiting-for-ai-apps/id/">Caching and Rate Limiting for AI Apps and Agents</a></li></ul>
+
+    <nav class="series-pager" aria-label="Series E navigation"><a class="sp-prev" href="../../time-complexity-count-steps-python-code/id/" rel="prev"><span class="sp-dir">← Previous · E2</span><span class="sp-title">Time Complexity: Count Steps in Python Code</span></a><span class="sp-card sp-next sp-soon"><span class="sp-dir">Next · E4 · Proposal</span><span class="sp-title">List, Dict, Set, Stack, Queue: Choose Wisely</span></span></nav><p class="sp-meta">Series E · Part 3 of 9 · <a href="../../series-cs-fundamentals-time-and-memory/id/">See the whole series →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and FAQ on this page.</p><a class="btn btn-lime btn-block" href="#en-faq">Open the FAQ</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>CS Fundamentals (Code Walkthroughs: Time and Memory)</h3><p>Series E, part 3 of 9.</p><a class="more" href="../../series-cs-fundamentals-time-and-memory/id/">See the whole series →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">See all articles →</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../time-complexity-count-steps-python-code/id/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../time-complexity-count-steps-python-code/2026-12-17-e2-hero-a-v1-800.webp 800w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../time-complexity-count-steps-python-code/2026-12-17-e2-hero-a-v1-800.webp" width="800" height="450" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">Developer</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../time-complexity-count-steps-python-code/id/">Time Complexity: Count Steps in Python Code</a></h3><p><a class="more" href="../../time-complexity-count-steps-python-code/id/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../caching-and-rate-limiting-for-ai-apps/id/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../caching-and-rate-limiting-for-ai-apps/2026-12-09-sd4-hero-a-v1-800.webp 800w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../caching-and-rate-limiting-for-ai-apps/2026-12-09-sd4-hero-a-v1-800.webp" width="800" height="450" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span></div><h3><a href="../../caching-and-rate-limiting-for-ai-apps/id/">Caching and Rate Limiting for AI Apps and Agents</a></h3><p><a class="more" href="../../caching-and-rate-limiting-for-ai-apps/id/">Read article →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
+</div>
+<div lang="id" data-language="id">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="./" data-l="id" hreflang="id" aria-current="true">ID</a><a href="../en/" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>System Design</span></nav>
+      <p class="kicker">Serial E · Dasar Ilmu Komputer (Bedah Kode: Waktu dan Memori) · E3 <span class="badge-draft">Draf · Pratinjau</span></p>
+      <h1>Space Complexity: Menukar Memori dengan Waktu</h1>
+      <p class="lead">Pahami space complexity di Python: bedakan memori input dan tambahan, ukur puncak RAM dengan tracemalloc, serta atur batas cache lru_cache secara aman.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-17">Draf 17 Des 2026</time><span class="dot">·</span><span>8 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><picture><source type="image/webp" srcset="../2026-12-17-e3-hero-a-v1-800.webp 800w, ../2026-12-17-e3-hero-a-v1-1600.webp 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 40px), (max-width: 1239px) calc((100vw - 84px) * 0.475), 549px" /><img src="../2026-12-17-e3-hero-a-v1-1600.webp" width="1600" height="900" alt="Timbangan keramik krem di atas podium bertepi coral: jam pasir (waktu) di satu sisi, tumpukan modul memori RAM di sisi lain, dengan pipa kaca coral pembawa satu butir dan kubah berisi chip memori." fetchpriority="high" /></picture></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">0. Mengapa memori ikut menentukan nasib aplikasi di VPS kecil</a></li><li><a href="#id-s2">1. Sumber penggunaan memori yang sering luput saat membaca kode</a></li><li><a href="#id-s3">2. Time-space tradeoff: kapan pantas menukar RAM demi kecepatan</a></li><li><a href="#id-s4">3. Ukur puncak RAM nyata dengan <code>tracemalloc</code>, bukan cuma <code>sys.getsizeof()</code></a></li><li><a href="#id-s5">4. Memakai cache aman di Python: <code>lru_cache(maxsize=...)</code> vs <code>cache</code></a></li><li><a href="#id-s6">5. Checklist manajemen memori sebelum lanjut ke E4</a></li><li><a href="#id-faq">Tanya jawab</a></li><li><a href="#id-s7">Sumber</a></li><li><a href="#id-s8">Artikel terkait</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Space complexity mengukur pertumbuhan penggunaan memori saat data membesar. Pisahkan memori input dari memori tambahan (auxiliary space) yang dibuat kodemu.</span></li><li><span>Menyimpan hasil atau indeks tambahan di <code>dict</code> atau <code>set</code> sering memangkas waktu dari <code>O(n^2)</code> menjadi <code>O(n)</code>, dengan harga memori tambahan <code>O(n)</code>.</span></li><li><span>Mengalirkan data dengan generator expression menjaga memori tambahan tetap <code>O(1)</code>, jauh lebih hemat daripada membangun <code>list</code> penuh <code>O(n)</code> di RAM.</span></li><li><span>Pakai <code>tracemalloc.get_traced_memory()</code> untuk melihat puncak memori nyata. <code>sys.getsizeof()</code> saja hanya menghitung ukuran dangkal kontainer.</span></li><li><span>Untuk cache fungsi, pilih <code>@functools.lru_cache(maxsize=...)</code> dengan batas jelas. <code>@functools.cache</code> tanpa batas bisa membuat RAM terus membesar.</span></li></ol></div>
+<h2 id="id-s1">0. Mengapa memori ikut menentukan nasib aplikasi di VPS kecil</h2>
+<p>Skenario yang umum bagi builder AI: skripmu memproses dokumen dan terasa cepat pada data kecil. Di VPS dengan RAM 2 sampai 4 GB, kamu menjalankannya pada data penuh. Skrip membangun salinan daftar besar, atau cache yang tak pernah dibersihkan, lalu proses dimatikan sistem karena kehabisan memori (OOM). Waktu eksekusi tidak pernah jadi masalah. Memorinya yang habis.</p>
+<p>Space complexity menjawab pertanyaan serupa dengan time complexity, tetapi untuk RAM: <strong>kalau datanya 10 kali lebih banyak, memorinya jadi berapa kali lebih banyak?</strong></p>
+<p>Ada satu pembedaan yang membantu:</p>
+<ul><li><strong>Memori input</strong>: ruang untuk data asli yang diberikan kepada fungsi.</li><li><strong>Memori tambahan (auxiliary space)</strong>: ruang ekstra yang dialokasikan kodemu saat berjalan, seperti <code>set</code>, salinan daftar, atau tumpukan pemanggilan fungsi.</li></ul>
+<p>Kode yang bekerja langsung pada input dengan memori tambahan kecil disebut bekerja <strong>in-place</strong> (NIST DADS, entri in-place sort, diubah 15 Maret 2004, dicek 17 Des 2026). NIST juga mencatat bahwa kompleksitas mencakup sumber daya memori, tidak hanya waktu.</p>
+<h2 id="id-s2">1. Sumber penggunaan memori yang sering luput saat membaca kode</h2>
+<p>Tiga sumber yang paling sering terlewat:</p>
+<ol><li><strong>Struktur data baru</strong>: <code>list</code>, <code>dict</code>, atau <code>set</code> yang kamu isi di dalam fungsi.</li><li><strong>Salinan tersembunyi</strong>: <code>items[:]</code>, <code>list(range(n))</code>, atau slice yang membuat daftar baru.</li><li><strong>Kedalaman call stack</strong>: fungsi rekursif yang memanggil dirinya sedalam <code>n</code> tingkat memakai ruang sebanding <code>n</code>.</li></ol>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Memori tambahan</th><th>Contoh Python</th></tr></thead><tbody><tr><td><code>O(1)</code></td><td>beberapa variabel penghitung, <code>sum(x for x in items)</code></td></tr><tr><td><code>O(n)</code></td><td><code>copy = items[:]</code>, <code>seen = set(items)</code>, <code>[x * x for x in items]</code></td></tr><tr><td><code>O(n^2)</code></td><td><code>grid = [[0] * n for _ in range(n)]</code></td></tr></tbody></table></div>
+<p>Perbandingan paling jelas ada pada dua cara menjumlahkan kuadrat: <code>sum([x * x for x in range(n)])</code> membangun <code>list</code> penuh lebih dulu (<code>O(n)</code>), sedangkan <code>sum(x * x for x in range(n))</code> menghasilkan satu nilai per giliran (<code>O(1)</code> memori tambahan). Glosarium resmi Python 3.15.3 (diperbarui 16 Des 2026, dicek 17 Des 2026) menjelaskan bahwa generator menangguhkan statusnya di setiap <code>yield</code> dan menghasilkan elemen satu per satu, tanpa memuat seluruh koleksi sekaligus.</p>
+<h2 id="id-s3">2. Time-space tradeoff: kapan pantas menukar RAM demi kecepatan</h2>
+<p>Studi kasus: mengecek apakah sebuah daftar mengandung duplikat.</p>
+<pre><code>def has_duplicate_nested(items):
+    for i in range(len(items)):
+        for j in range(i + 1, len(items)):
+            if items[i] == items[j]:
+                return True
+    return False
+
+def has_duplicate_set(items):
+    seen = set()
+    for item in items:
+        if item in seen:
+            return True
+        seen.add(item)
+    return False</code></pre>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Pendekatan</th><th>Waktu</th><th>Memori tambahan</th></tr></thead><tbody><tr><td>Dua loop bersarang</td><td><code>O(n^2)</code></td><td><code>O(1)</code></td></tr><tr><td><code>set</code></td><td><code>O(n)</code> rata-rata</td><td><code>O(n)</code></td></tr></tbody></table></div>
+<p>Versi <code>set</code> menukar memori dengan kecepatan. Pertukaran ini <strong>masuk akal</strong> ketika data dicari berulang kali dan RAM masih longgar. Pertukaran ini <strong>berbahaya</strong> ketika data mengalir sangat besar di VPS kecil, karena <code>seen</code> bisa tumbuh sebesar datanya sendiri. Di kasus itu, pertimbangkan memproses per potongan, atau terima waktu yang lebih lama.</p>
+<h2 id="id-s4">3. Ukur puncak RAM nyata dengan <code>tracemalloc</code>, bukan cuma <code>sys.getsizeof()</code></h2>
+<p>Dokumentasi resmi Python 3.15.3 untuk <code>sys.getsizeof</code> (dicek 17 Des 2026) menyatakan bahwa fungsi ini hanya menghitung memori yang langsung melekat pada objek, tidak termasuk objek yang dirujuknya. Sebuah <code>list</code> berisi ribuan string panjang akan tampak kecil. Untuk melihat lonjakan nyata selama eksekusi, pakai <code>tracemalloc</code> (diperbarui 16 Des 2026, dicek 17 Des 2026): <code>get_traced_memory()</code> mengembalikan <code>(current, peak)</code> dalam byte, dan <code>reset_peak()</code> mengatur ulang puncak sebelum pengukuran berikutnya.</p>
+<p class="where"><strong>Laptop lokal, Python 3, berkas .py atau notebook</strong></p>
+<pre><code>import tracemalloc
+
+tracemalloc.start()
+
+total_list = sum([x * x for x in range(100_000)])
+cur_list, peak_list = tracemalloc.get_traced_memory()
+tracemalloc.reset_peak()
+
+total_gen = sum(x * x for x in range(100_000))
+cur_gen, peak_gen = tracemalloc.get_traced_memory()
+tracemalloc.stop()
+
+print(f"List comprehension: total={total_list}, peak={peak_list} bytes")
+print(f"Generator expr    : total={total_gen}, peak={peak_gen} bytes")</code></pre>
+<p>Cara memeriksa: kedua <code>total</code> harus sama, karena hasilnya identik. Yang berbeda adalah <code>peak</code>. Angka puncak versi <code>list</code> seharusnya jauh lebih besar daripada versi generator, dan selisihnya ikut naik bila <code>100_000</code> kamu ganti dengan angka lebih besar. Jumlah byte persisnya bergantung pada versi Python dan mesinmu, jadi jangan menyalin angka dari orang lain.</p>
+<h2 id="id-s5">4. Memakai cache aman di Python: <code>lru_cache(maxsize=...)</code> vs <code>cache</code></h2>
+<p>Cache adalah time-space tradeoff yang paling sering dipakai: simpan hasil fungsi agar panggilan berikutnya dengan argumen sama tidak menghitung ulang. Dokumentasi <code>functools</code> (Python 3.15.3, diperbarui 16 Des 2026, dicek 17 Des 2026) membedakan dua dekorator:</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Dekorator</th><th>Batas</th><th>Perilaku</th></tr></thead><tbody><tr><td><code>@functools.lru_cache(maxsize=128)</code></td><td>menyimpan hingga <code>maxsize</code> panggilan terbaru</td><td>membuang entri yang paling lama tidak dipakai</td></tr><tr><td><code>@functools.cache</code></td><td>tanpa batas, setara <code>lru_cache(maxsize=None)</code></td><td>tidak pernah membuang entri lama</td></tr></tbody></table></div>
+<p>Argumen fungsi harus <em>hashable</em>. <code>@functools.cache</code> hanya cocok bila ruang inputnya kecil dan terbatas. Kalau fungsimu dipanggil dengan ID pengguna atau teks prompt yang selalu berubah, kamus cache akan tumbuh tanpa henti sampai RAM penuh.</p>
+<p class="where"><strong>Laptop lokal, Python 3, berkas .py atau notebook</strong></p>
+<pre><code>from functools import lru_cache
+
+@lru_cache(maxsize=128)
+def normalize_tag(raw_tag):
+    return raw_tag.strip().lower()
+
+print(normalize_tag("  Python "))
+print(normalize_tag.cache_info())</code></pre>
+<p>Pada panggilan pertama dengan cache kosong, keluarannya <code>python</code> lalu <code>CacheInfo(hits=0, misses=1, maxsize=128, currsize=1)</code>. Pakai <code>cache_info()</code> untuk memantau isi cache, dan <code>cache_clear()</code> untuk mengosongkannya. Untuk praktik caching di aplikasi AI, lihat artikel Serial B tentang caching dan rate limiting.</p>
+<p>Aturan pilih cepat:</p>
+<ol><li>Data hanya dibaca sekali dari awal sampai akhir: <strong>generator</strong>, memori tambahan <code>O(1)</code>.</li><li>Data dicari berulang kali: <strong><code>set</code> atau <code>dict</code></strong>, memori tambahan <code>O(n)</code>.</li><li>Hasil yang mahal dihitung berulang dengan argumen yang sama: <strong><code>lru_cache(maxsize=...)</code></strong> dengan batas jelas.</li></ol>
+<h2 id="id-s6">5. Checklist manajemen memori sebelum lanjut ke E4</h2>
+<p><strong>Tanda berhasil:</strong> Kalau kelima butir ini bisa kamu centang, kamu siap ke E4.</p>
+<table data-fw-checklist="space-complexity-trading-memory-for-time">
+<thead><tr><th>Langkah</th><th>Sudah?</th></tr></thead>
+<tbody>
+<tr><td>Saya bisa membedakan memori input dari memori tambahan (auxiliary space).</td><td>☐</td></tr>
+<tr><td>Saya tahu <code>set</code> atau <code>dict</code> menukar memori <code>O(n)</code> demi waktu yang lebih cepat.</td><td>☐</td></tr>
+<tr><td>Saya memakai generator saat data cukup dibaca sekali.</td><td>☐</td></tr>
+<tr><td>Saya mengukur puncak RAM dengan <code>tracemalloc</code>, tidak hanya <code>sys.getsizeof()</code>.</td><td>☐</td></tr>
+<tr><td>Saya memasang <code>maxsize</code> pada cache fungsi yang inputnya bisa terus berubah.</td><td>☐</td></tr>
+</tbody>
+</table>
+<h2 id="id-faq">Tanya jawab</h2>
+<div class="faq-list"><details class="faq-item"><summary>Apa perbedaan space complexity dan auxiliary space?</summary><p>Space complexity menghitung total memori yang dipakai algoritma termasuk ruang untuk menyimpan input asli maupun ruang kerja tambahan. Sebaliknya, auxiliary space hanya menghitung memori ekstra yang dialokasikan kode selama berjalan, seperti tabel hash, salinan daftar, atau tumpukan panggilan fungsi. Memisahkan keduanya membantu menilai apakah sebuah fungsi benar-benar hemat memori atau hanya bekerja in-place.</p></details>
+<details class="faq-item"><summary>Mengapa <code>sys.getsizeof()</code> sering memberi angka memori yang menyesatkan untuk <code>list</code> atau <code>dict</code>?</summary><p>Menurut dokumentasi resmi Python 3, <code>sys.getsizeof()</code> hanya menghitung memori yang langsung melekat pada objek tersebut, tidak termasuk memori dari elemen lain yang dirujuk di dalamnya. Akibatnya, <code>list</code> berisi ribuan string panjang terlihat kecil jika dicek langsung dengan <code>getsizeof()</code>. Untuk mengukur lonjakan RAM nyata selama eksekusi, gunakan modul bawaan <code>tracemalloc</code>.</p></details>
+<details class="faq-item"><summary>Kapan sebaiknya memakai generator daripada <code>list</code> di Python?</summary><p>Gunakan generator ketika kamu hanya perlu memproses data satu kali secara berurutan, misalnya menjumlahkan angka, memfilter baris log, atau memproses potongan teks panjang. Menurut glosarium resmi Python 3, generator menghasilkan nilai satu per satu sehingga ruang tambahannya tetap <code>O(1)</code>. Pilih <code>list</code> jika kamu memang butuh indeks acak atau iterasi berulang.</p></details>
+<details class="faq-item"><summary>Apa risiko memakai <code>@functools.cache</code> tanpa batas pada server VPS kecil?</summary><p>Dokumentasi resmi Python 3 menyatakan <code>@functools.cache</code> setara dengan <code>lru_cache(maxsize=None)</code> yang tidak pernah membuang entri lama. Jika fungsi dipanggil dengan argumen unik terus-menerus, misalnya ID pengguna atau teks prompt yang selalu berubah, kamus cache akan membesar tanpa henti hingga memenuhi RAM VPS. Gunakan <code>@functools.lru_cache(maxsize=128)</code> atau batas terukur lainnya.</p></details></div>
+<h2 id="id-s7">Sumber</h2>
+<ul><li>Python 3.15.3, <a href="https://docs.python.org/3/library/tracemalloc.html" rel="noopener">tracemalloc</a>, diperbarui 16 Des 2026, dicek 17 Des 2026.</li><li>Python 3.15.3, <a href="https://docs.python.org/3/library/functools.html" rel="noopener">functools.lru_cache dan functools.cache</a>, diperbarui 16 Des 2026, dicek 17 Des 2026.</li><li>Python 3.15.3, <a href="https://docs.python.org/3/library/sys.html" rel="noopener">sys.getsizeof</a>, diperbarui 16 Des 2026, dicek 17 Des 2026.</li><li>Python 3.15.3, <a href="https://docs.python.org/3/glossary.html" rel="noopener">Glossary: generator iterator, generator expression</a>, diperbarui 16 Des 2026, dicek 17 Des 2026.</li><li>NIST DADS, <a href="https://xlinux.nist.gov/dads/HTML/complexity.html" rel="noopener">complexity</a> dan <a href="https://xlinux.nist.gov/dads/HTML/inplacesort.html" rel="noopener">in-place sort</a>, diubah 15 Maret 2004, dicek 17 Des 2026.</li></ul>
+<h2 id="id-s8">Artikel terkait</h2>
+<ul><li>Sebelumnya: <strong>E2, Time Complexity: Hitung Langkah Kode Python</strong>.</li><li>Berikutnya: <strong>E4, List, Dict, Set, Stack, Queue: Pilih yang Tepat</strong>.</li><li><a href="../../caching-and-rate-limiting-for-ai-apps/id/">Caching dan Rate Limiting untuk Aplikasi dan Agent AI</a></li></ul>
+
+    <nav class="series-pager" aria-label="Navigasi Serial E"><a class="sp-prev" href="../../time-complexity-count-steps-python-code/id/" rel="prev"><span class="sp-dir">← Sebelumnya · E2</span><span class="sp-title">Time Complexity: Hitung Langkah Kode Python</span></a><span class="sp-card sp-next sp-soon"><span class="sp-dir">Berikutnya · E4 · Usulan</span><span class="sp-title">List, Dict, Set, Stack, Queue: Pilih yang Tepat</span></span></nav><p class="sp-meta">Serial E · Bagian 3 dari 9 · <a href="../../series-cs-fundamentals-time-and-memory/id/">Lihat seluruh serial →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Ringkas</p><h3>Mau versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class="btn btn-lime btn-block" href="#id-faq">Buka tanya jawab</a></div>
+    <div class="side-card"><p class="kicker">// Serial</p><h3>Dasar Ilmu Komputer (Bedah Kode: Waktu dan Memori)</h3><p>Serial E, bagian 3 dari 9.</p><a class="more" href="../../series-cs-fundamentals-time-and-memory/id/">Lihat seluruh serial →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">Lihat semua artikel →</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../time-complexity-count-steps-python-code/id/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../time-complexity-count-steps-python-code/2026-12-17-e2-hero-a-v1-800.webp 800w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../time-complexity-count-steps-python-code/2026-12-17-e2-hero-a-v1-800.webp" width="800" height="450" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">Developer</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../time-complexity-count-steps-python-code/id/">Time Complexity: Hitung Langkah Kode Python</a></h3><p><a class="more" href="../../time-complexity-count-steps-python-code/id/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../caching-and-rate-limiting-for-ai-apps/id/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../caching-and-rate-limiting-for-ai-apps/2026-12-09-sd4-hero-a-v1-800.webp 800w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../caching-and-rate-limiting-for-ai-apps/2026-12-09-sd4-hero-a-v1-800.webp" width="800" height="450" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span></div><h3><a href="../../caching-and-rate-limiting-for-ai-apps/id/">Caching dan Rate Limiting untuk Aplikasi dan Agent AI</a></h3><p><a class="more" href="../../caching-and-rate-limiting-for-ai-apps/id/">Baca artikel →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body></html>

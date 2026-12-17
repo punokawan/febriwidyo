@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Big O: Understanding How Code Work Grows</title>
+<meta name="description" content="Learn Big O notation to read how Python code work grows as input scales, with O(1) to O(n^2) examples, timeit checks, and verified official references." />
+<link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/big-o-notation-how-code-work-grows/en/" />
+<link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/big-o-notation-how-code-work-grows/en/" />
+<link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/big-o-notation-how-code-work-grows/id/" />
+<link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/big-o-notation-how-code-work-grows/id/" />
+<link rel="icon" href="../../assets/favicon-green.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../assets/site.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../../assets/preview.css" />
+<style id="theme">:root{--accent:#c0442b;}</style>
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/big-o-notation-how-code-work-grows/en/" />
+<meta property="og:title" content="Big O: Understanding How Code Work Grows" />
+<meta property="og:description" content="Learn Big O notation to read how Python code work grows as input scales, with O(1) to O(n^2) examples, timeit checks, and verified official references." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/big-o-notation-how-code-work-grows/2026-12-17-e1-hero-a-v1-1600.webp" />
+<meta property="og:image:alt" content="Cream ceramic diorama on a round podium with a coral rim: data blocks growing taller, a coral step gauge, and a coral glass tube climbing stairs to a glass dome holding a growth curve." />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Big O: Understanding How Code Work Grows" />
+<meta name="twitter:description" content="Learn Big O notation to read how Python code work grows as input scales, with O(1) to O(n^2) examples, timeit checks, and verified official references." />
+<meta name="twitter:image" content="https://punokawan.github.io/febriwidyo/blog/big-o-notation-how-code-work-grows/2026-12-17-e1-hero-a-v1-1600.webp" />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Big O: Understanding How Code Work Grows",
+      "alternativeHeadline": "Big O: Membaca Pertumbuhan Kerja Kode",
+      "description": "Learn Big O notation to read how Python code work grows as input scales, with O(1) to O(n^2) examples, timeit checks, and verified official references.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo",
+        "url": "https://punokawan.github.io/febriwidyo/"
+      },
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "url": "https://punokawan.github.io/febriwidyo/blog/big-o-notation-how-code-work-grows/en/",
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/big-o-notation-how-code-work-grows/en/",
+      "image": "https://punokawan.github.io/febriwidyo/blog/big-o-notation-how-code-work-grows/2026-12-17-e1-hero-a-v1-1600.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Big O measure how many seconds Python code takes to run?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Big O does not measure wall-clock seconds because real execution time shifts with CPU speed, memory bandwidth, background processes, and Python versions. Instead, Big O describes how the number of work steps grows as input size increases. That lets you compare two algorithms fairly on paper before benchmarking them on target hardware."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do we drop constants and lower-order terms in Big O notation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Constants and lower-order terms are dropped because they stop shaping the growth curve once input size becomes large. Following the official NIST DADS example, n^2 + 3n + 4 simplifies to O(n^2) because the squared term dominates total operations. Big O focuses on how work scales rather than exact step counts on tiny inputs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Big O always mean the worst-case runtime of an algorithm?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not strictly. Mathematically, Big O denotes an asymptotic upper bound on a growth function rather than a synonym for worst case. You can apply Big O to bound best-case, average-case, or worst-case behavior separately. In day-to-day engineering, developers often pair Big O with worst-case inputs so services stay responsive even under unfriendly data."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is x in list much slower than x in set on large datasets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "According to the official Python 3 built-in time complexity documentation, x in list scans items sequentially in O(n) time. By contrast, a Python set uses a hash table, making x in set an average O(1) lookup unless extreme hash collisions occur. Once your collection reaches tens of thousands of items, that scaling gap becomes immediately visible."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://punokawan.github.io/febriwidyo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://punokawan.github.io/febriwidyo/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Big O: Understanding How Code Work Grows",
+          "item": "https://punokawan.github.io/febriwidyo/blog/big-o-notation-how-code-work-grows/en/"
+        }
+      ]
+    }
+  ]
+}</script>
+<script id="fw-config" type="application/json">{"page":"en","titles":{"id":"Big O: Membaca Pertumbuhan Kerja Kode","en":"Big O: Understanding How Code Work Grows"},"descriptions":{"id":"Pahami notasi Big O untuk membaca pertumbuhan kerja kode Python saat data membesar, lengkap contoh O(1) sampai O(n^2), uji timeit, dan referensi resmi.","en":"Learn Big O notation to read how Python code work grows as input scales, with O(1) to O(n^2) examples, timeit checks, and verified official references."},"faq":{"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Apakah Big O mengukur berapa detik kode Python selesai berjalan?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Big O tidak mengukur durasi dalam detik karena waktu nyata berubah tergantung prosesor, memori, beban sistem operasi, dan versi Python. Big O mengukur pola pertumbuhan jumlah langkah kerja saat jumlah item data bertambah. Dengan cara ini, kamu bisa membandingkan dua algoritma secara adil sebelum menjalankan pengujian di mesin produksi."}},{"@type":"Question","name":"Mengapa konstanta dan suku kecil dihapus dalam notasi Big O?","acceptedAnswer":{"@type":"Answer","text":"Konstanta pengali dan suku berderajat rendah dihapus karena pengaruhnya mengecil saat ukuran input menjadi sangat besar. Sebagai contoh dari definisi NIST DADS, fungsi n^2 + 3n + 4 disederhanakan menjadi O(n^2) sebab suku n^2 mendominasi pertumbuhan langkah. Fokus Big O adalah bentuk kurva pertumbuhan, bukan hitungan operasi presisi pada data kecil."}},{"@type":"Question","name":"Apakah Big O selalu sama dengan kasus terburuk (worst case)?","acceptedAnswer":{"@type":"Answer","text":"Tidak selalu. Big O secara matematis berarti batas atas asimtotik dari suatu fungsi, bukan sinonim otomatis untuk kasus terburuk. Kamu bisa memakai notasi Big O untuk menyatakan batas atas pada kasus terbaik, kasus rata-rata, maupun kasus terburuk. Dalam praktik rekayasa sehari-hari, banyak orang memang paling sering menerapkan Big O pada kasus terburuk agar sistem tetap aman."}},{"@type":"Question","name":"Mengapa x in list jauh lebih lambat dibanding x in set saat data besar?","acceptedAnswer":{"@type":"Answer","text":"Menurut dokumentasi resmi Python 3 tentang kompleksitas tipe bawaan, pencarian x in list memeriksa elemen satu per satu dari awal hingga akhir sehingga berbiaya O(n). Sebaliknya, set memakai tabel hash sehingga pencarian x in set rata-rata berbiaya O(1). Pada ratusan ribu item, perbedaan pertumbuhan ini terasa langsung sebagai jeda yang nyata."}}]},"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Does Big O measure how many seconds Python code takes to run?","acceptedAnswer":{"@type":"Answer","text":"No. Big O does not measure wall-clock seconds because real execution time shifts with CPU speed, memory bandwidth, background processes, and Python versions. Instead, Big O describes how the number of work steps grows as input size increases. That lets you compare two algorithms fairly on paper before benchmarking them on target hardware."}},{"@type":"Question","name":"Why do we drop constants and lower-order terms in Big O notation?","acceptedAnswer":{"@type":"Answer","text":"Constants and lower-order terms are dropped because they stop shaping the growth curve once input size becomes large. Following the official NIST DADS example, n^2 + 3n + 4 simplifies to O(n^2) because the squared term dominates total operations. Big O focuses on how work scales rather than exact step counts on tiny inputs."}},{"@type":"Question","name":"Does Big O always mean the worst-case runtime of an algorithm?","acceptedAnswer":{"@type":"Answer","text":"Not strictly. Mathematically, Big O denotes an asymptotic upper bound on a growth function rather than a synonym for worst case. You can apply Big O to bound best-case, average-case, or worst-case behavior separately. In day-to-day engineering, developers often pair Big O with worst-case inputs so services stay responsive even under unfriendly data."}},{"@type":"Question","name":"Why is x in list much slower than x in set on large datasets?","acceptedAnswer":{"@type":"Answer","text":"According to the official Python 3 built-in time complexity documentation, x in list scans items sequentially in O(n) time. By contrast, a Python set uses a hash table, making x in set an average O(1) lookup unless extreme hash collisions occur. Once your collection reaches tens of thousands of items, that scaling gap becomes immediately visible."}}]}},"copy":{"id":{"copy":"Salin","done":"Tersalin","fail":"Gagal menyalin","aria":"Salin perintah"},"en":{"copy":"Copy","done":"Copied!","fail":"Copy failed","aria":"Copy command"}},"checklist":{"id":{"count":"{x} dari {n} selesai","reset":"Reset centang","note":"Centangmu hanya tersimpan di browser ini."},"en":{"count":"{x} of {n} done","reset":"Reset checks","note":"Your checks are saved only in this browser."}}}</script>
+</head><body data-pm-key="big-o-notation-how-code-work-grows-pm">
+<div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
+<div lang="en" data-language="en">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="false">ID</a><a href="./" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>System Design</span></nav>
+      <p class="kicker">Series E · CS Fundamentals (Code Walkthroughs: Time and Memory) · E1 <span class="badge-draft">Draft · Preview</span></p>
+      <h1>Big O: Understanding How Code Work Grows</h1>
+      <p class="lead">Learn Big O notation to read how Python code work grows as input scales, with O(1) to O(n^2) examples, timeit checks, and verified official references.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-17">Draft Dec 17, 2026</time><span class="dot">·</span><span>6 min read</span></div>
+    </div>
+    <figure class="hero-figure"><picture><source type="image/webp" srcset="../2026-12-17-e1-hero-a-v1-800.webp 800w, ../2026-12-17-e1-hero-a-v1-1600.webp 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 40px), (max-width: 1239px) calc((100vw - 84px) * 0.475), 549px" /><img src="../2026-12-17-e1-hero-a-v1-1600.webp" width="1600" height="900" alt="Cream ceramic diorama on a round podium with a coral rim: data blocks growing taller, a coral step gauge, and a coral glass tube climbing stairs to a glass dome holding a growth curve." fetchpriority="high" /></picture></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">0. Why code that is fast on your laptop can slow down as data grows</a></li><li><a href="#en-s2">1. What Big O notation is, and why constants are ignored</a></li><li><a href="#en-s3">2. The six growth classes you will meet most often</a></li><li><a href="#en-s4">3. Everyday Python examples: <code>O(1)</code> vs <code>O(n)</code> vs <code>O(n^2)</code></a></li><li><a href="#en-s5">4. Watch the growth trend yourself with <code>timeit</code></a></li><li><a href="#en-s6">5. Checklist before moving on to E2</a></li><li><a href="#en-faq">FAQ</a></li><li><a href="#en-s7">Sources</a></li><li><a href="#en-s8">Related articles</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Quick summary</h2><ol><li><span>Big O measures how fast a program's operation count grows as input size <code>n</code> increases, not how many wall-clock seconds it takes on one laptop.</span></li><li><span>Under the NIST DADS definition, <code>f(n) = O(g(n))</code> is an asymptotic upper bound that drops constant multipliers and smaller terms as <code>n</code> grows large.</span></li><li><span>Six growth classes appear most often in Python projects: <code>O(1)</code>, <code>O(log n)</code>, <code>O(n)</code>, <code>O(n log n)</code>, <code>O(n^2)</code>, and <code>O(2^n)</code>.</span></li><li><span><code>x in my_list</code> is <code>O(n)</code>, while <code>x in my_set</code> averages <code>O(1)</code> in CPython per the official Python 3 documentation.</span></li><li><span>Use Big O to spot scaling traps early, then confirm the trend across increasing input sizes with Python's built-in <code>timeit</code> module.</span></li></ol></div>
+<h2 id="en-s1">0. Why code that is fast on your laptop can slow down as data grows</h2>
+<p>Picture a prototype that runs smoothly on 50 test records. Then you feed 50,000 log lines or RAG documents into the same function, and everything stalls. The code did not change. The data size did, and some parts of the code work much harder as data grows.</p>
+<p>Measuring in seconds alone is misleading, because the result depends on the CPU, memory, system load, and Python version. Two algorithms can look equally fast on small data while one of them grows far more steeply. Big O answers a steadier question: <strong>if the data becomes 10 times bigger, how many times more work is it?</strong></p>
+<p>Big O does not replace real measurement. Use it to filter out dangerous patterns before you write the code, then measure to confirm.</p>
+<h2 id="en-s2">1. What Big O notation is, and why constants are ignored</h2>
+<p>The plain version: Big O describes the <strong>shape of the curve</strong> of how the number of steps grows with input size <code>n</code>.</p>
+<p>The formal version, from the NIST Dictionary of Algorithms and Data Structures (entry modified 6 September 2019, checked 17 Dec 2026): <code>f(n) = O(g(n))</code> means there are constants <code>c</code> and <code>k</code> such that <code>0 &lt;= f(n) &lt;= c * g(n)</code> for all <code>n &gt;= k</code>. In other words, <code>g(n)</code> is an <strong>asymptotic upper bound</strong>: for large enough <code>n</code>, <code>f(n)</code> never exceeds a multiple of <code>g(n)</code>.</p>
+<p>Two simplification rules follow from that definition:</p>
+<ol><li><strong>Drop constant multipliers.</strong> <code>3n</code> and <code>100n</code> are both <code>O(n)</code>.</li><li><strong>Drop smaller terms.</strong> The NIST example: <code>n^2 + 3n + 4</code> is <code>O(n^2)</code>, because the <code>n^2</code> term dominates when <code>n</code> is large.</li></ol>
+<p>Two clarifications that often confuse beginners:</p>
+<ul><li><strong>Big O is not Big Theta.</strong> Big O is an upper bound. Big Theta (NIST DADS, entry modified 24 February 2016) is a tight bound from both above and below.</li><li><strong>Big O is not automatically the worst case.</strong> It is an upper bound on a function. You can apply it to the best, average, or worst case. In practice people most often apply it to the worst case so systems stay safe.</li></ul>
+<h2 id="en-s3">2. The six growth classes you will meet most often</h2>
+<p>This table shows rough step counts for three input sizes. The numbers come from arithmetic, not from measurements on any particular machine.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Class</th><th>Python example</th><th>n = 10</th><th>n = 1,000</th><th>n = 100,000</th></tr></thead><tbody><tr><td><code>O(1)</code></td><td><code>items[0]</code>, <code>len(items)</code>, <code>l.append(x)</code></td><td>1</td><td>1</td><td>1</td></tr><tr><td><code>O(log n)</code></td><td>binary search on sorted data</td><td>about 3</td><td>about 10</td><td>about 17</td></tr><tr><td><code>O(n)</code></td><td><code>x in my_list</code>, a single <code>for</code> loop</td><td>10</td><td>1,000</td><td>100,000</td></tr><tr><td><code>O(n log n)</code></td><td><code>l.sort()</code></td><td>about 33</td><td>about 10,000</td><td>about 1.7 million</td></tr><tr><td><code>O(n^2)</code></td><td>two nested loops over the same data</td><td>100</td><td>1,000,000</td><td>10 billion</td></tr><tr><td><code>O(2^n)</code></td><td>trying every subset</td><td>1,024</td><td>about 10^301</td><td>unimaginable</td></tr></tbody></table></div>
+<p>The costs of <code>l[k]</code>, <code>len(l)</code>, <code>l.append(x)</code>, <code>x in l</code>, and <code>l.sort()</code> come from the official Python 3.15.3 page "Time complexity of operations on built-in types" (last updated 16 Dec 2026, checked 17 Dec 2026). Binary search and subsets are common textbook examples, not claims from that page.</p>
+<p>How to read it: <code>O(1)</code> through <code>O(n log n)</code> generally stay safe as data grows. <code>O(n^2)</code> starts to hurt at tens of thousands of items. <code>O(2^n)</code> only makes sense for very small <code>n</code>.</p>
+<h2 id="en-s4">3. Everyday Python examples: <code>O(1)</code> vs <code>O(n)</code> vs <code>O(n^2)</code></h2>
+<p><strong>Example 1: direct access, <code>O(1)</code>.</strong> No matter how long the list is, these two lines do a fixed number of steps.</p>
+<pre><code>first = items[0]
+count = len(items)</code></pre>
+<p><strong>Example 2: searching for an item, <code>O(n)</code> vs average <code>O(1)</code>.</strong> A <code>list</code> checks elements one by one from the start. A <code>set</code> uses a hash table, so on average it jumps straight to the right slot.</p>
+<pre><code>found_in_list = target in items_list   # O(n)
+found_in_set = target in items_set     # average O(1)</code></pre>
+<p>The Python documentation notes that a <code>set</code> lookup is <code>O(n)</code> in the worst case when every key collides. On ordinary data, what you see is the average <code>O(1)</code>.</p>
+<p><strong>Example 3: detecting duplicates, <code>O(n^2)</code> vs <code>O(n)</code>.</strong></p>
+<pre><code>def find_duplicates_nested(items):
+    duplicates = []
+    for i in range(len(items)):
+        for j in range(i + 1, len(items)):
+            if items[i] == items[j] and items[i] not in duplicates:
+                duplicates.append(items[i])
+    return duplicates
+
+def find_duplicates_set(items):
+    seen = set()
+    duplicates = set()
+    for item in items:
+        if item in seen:
+            duplicates.add(item)
+        else:
+            seen.add(item)
+    return list(duplicates)</code></pre>
+<p>The first version compares almost every pair of items, so its steps grow like <code>n^2</code>. The second walks the data once and only asks the <code>set</code>, so it grows like <code>n</code>. The price is extra memory for <code>seen</code>, which E3 covers.</p>
+<h2 id="en-s5">4. Watch the growth trend yourself with <code>timeit</code></h2>
+<p>The <code>timeit</code> module (Python 3.15.3 documentation, checked 17 Dec 2026) offers <code>timeit.repeat(stmt, setup, repeat=5, number=1000000)</code>. We take the smallest of a few repeats so brief system noise does not distort the reading.</p>
+<p class="where"><strong>Local laptop, Python 3, a .py file or notebook</strong></p>
+<pre><code>import timeit
+
+for n in (500, 1000, 2000):
+    sample = list(range(n)) + [n - 1]
+    t_nested = min(timeit.repeat(lambda: find_duplicates_nested(sample), repeat=3, number=1))
+    t_set = min(timeit.repeat(lambda: find_duplicates_set(sample), repeat=3, number=1))
+    print(f"n={n}: nested={t_nested:.5f}s | set={t_set:.5f}s")</code></pre>
+<p>The seconds on your machine will differ from anyone else's, and that is fine. What you look for is the <strong>ratio</strong>: when <code>n</code> doubles, the <code>O(n)</code> <code>set</code> version should grow roughly 2 times, while the <code>O(n^2)</code> <code>nested</code> version should grow roughly 4 times. If the data grows 10 times, compare roughly 10 times against 100 times.</p>
+<p>Three steps for reading Big O on your own code or AI-generated code:</p>
+<ol><li><strong>Pick <code>n</code>.</strong> What is growing: rows, documents, or users?</li><li><strong>Count loops and hidden operations.</strong> Nested loops multiply. A line like <code>x in my_list</code> inside a loop hides another loop.</li><li><strong>Drop constants and smaller terms.</strong> Keep the term that grows fastest.</li></ol>
+<h2 id="en-s6">5. Checklist before moving on to E2</h2>
+<p><strong>Success check:</strong> If you can tick all five items, you are ready for E2.</p>
+<table data-fw-checklist="big-o-notation-how-code-work-grows">
+<thead><tr><th>Step</th><th>Done?</th></tr></thead>
+<tbody>
+<tr><td>I can explain why Big O describes step growth, not seconds.</td><td>☐</td></tr>
+<tr><td>I can simplify <code>n^2 + 3n + 4</code> to <code>O(n^2)</code> and say why.</td><td>☐</td></tr>
+<tr><td>I recognize the six classes: <code>O(1)</code>, <code>O(log n)</code>, <code>O(n)</code>, <code>O(n log n)</code>, <code>O(n^2)</code>, <code>O(2^n)</code>.</td><td>☐</td></tr>
+<tr><td>I know the difference between <code>x in list</code> and <code>x in set</code>.</td><td>☐</td></tr>
+<tr><td>I have run the <code>timeit</code> trend test and read the ratios.</td><td>☐</td></tr>
+</tbody>
+</table>
+<h2 id="en-faq">FAQ</h2>
+<div class="faq-list"><details class="faq-item"><summary>Does Big O measure how many seconds Python code takes to run?</summary><p>No. Big O does not measure wall-clock seconds because real execution time shifts with CPU speed, memory bandwidth, background processes, and Python versions. Instead, Big O describes how the number of work steps grows as input size increases. That lets you compare two algorithms fairly on paper before benchmarking them on target hardware.</p></details>
+<details class="faq-item"><summary>Why do we drop constants and lower-order terms in Big O notation?</summary><p>Constants and lower-order terms are dropped because they stop shaping the growth curve once input size becomes large. Following the official NIST DADS example, <code>n^2 + 3n + 4</code> simplifies to <code>O(n^2)</code> because the squared term dominates total operations. Big O focuses on how work scales rather than exact step counts on tiny inputs.</p></details>
+<details class="faq-item"><summary>Does Big O always mean the worst-case runtime of an algorithm?</summary><p>Not strictly. Mathematically, Big O denotes an asymptotic upper bound on a growth function rather than a synonym for worst case. You can apply Big O to bound best-case, average-case, or worst-case behavior separately. In day-to-day engineering, developers often pair Big O with worst-case inputs so services stay responsive even under unfriendly data.</p></details>
+<details class="faq-item"><summary>Why is <code>x in list</code> much slower than <code>x in set</code> on large datasets?</summary><p>According to the official Python 3 built-in time complexity documentation, <code>x in list</code> scans items sequentially in <code>O(n)</code> time. By contrast, a Python <code>set</code> uses a hash table, making <code>x in set</code> an average <code>O(1)</code> lookup unless extreme hash collisions occur. Once your collection reaches tens of thousands of items, that scaling gap becomes immediately visible.</p></details></div>
+<h2 id="en-s7">Sources</h2>
+<ul><li>NIST DADS, <a href="https://xlinux.nist.gov/dads/HTML/bigOnotation.html" rel="noopener">big-O notation</a>, modified 6 September 2019, checked 17 Dec 2026.</li><li>NIST DADS, <a href="https://xlinux.nist.gov/dads/HTML/theta.html" rel="noopener">Theta</a>, modified 24 February 2016, and <a href="https://xlinux.nist.gov/dads/HTML/complexity.html" rel="noopener">complexity</a>, checked 17 Dec 2026.</li><li>Python 3.15.3, <a href="https://docs.python.org/3/builtins/time-complexity.html" rel="noopener">Time complexity of operations on built-in types</a>, updated 16 Dec 2026, checked 17 Dec 2026.</li><li>Python 3.15.3, <a href="https://docs.python.org/3/library/timeit.html" rel="noopener">timeit</a>, updated 16 Dec 2026, checked 17 Dec 2026.</li><li>MIT OpenCourseWare, <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/" rel="noopener">6.006 Introduction to Algorithms, Spring 2020</a>, checked 17 Dec 2026.</li></ul>
+<h2 id="en-s8">Related articles</h2>
+<ul><li>Next in Series E: <strong>E2, Time Complexity: Count Steps in Python Code</strong>.</li><li><a href="../../system-design-basics-for-ai-builders/en/">System Design Basics for AI Beginners and Builders</a></li><li>Safe and Controlled Vibe Coding: Spec-Driven Workflows, Git Checkpoints, Automated Tests, and Secret Protection</li></ul>
+
+    <nav class="series-pager" aria-label="Series E navigation"><span class="sp-card sp-empty">This is the first part of the series.</span><a class="sp-next" href="../../time-complexity-count-steps-python-code/en/" rel="next"><span class="sp-dir">Next · E2 →</span><span class="sp-title">Time Complexity: Count Steps in Python Code</span></a></nav><p class="sp-meta">Series E · Part 1 of 9 · <a href="../../series-cs-fundamentals-time-and-memory/en/">See the whole series →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and FAQ on this page.</p><a class="btn btn-lime btn-block" href="#en-faq">Open the FAQ</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>CS Fundamentals (Code Walkthroughs: Time and Memory)</h3><p>Series E, part 1 of 9.</p><a class="more" href="../../series-cs-fundamentals-time-and-memory/en/">See the whole series →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">See all articles →</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../system-design-basics-for-ai-builders/en/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../system-design-basics-for-ai-builders/2026-12-09-sd1-hero-a-v2-800.webp 800w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../system-design-basics-for-ai-builders/2026-12-09-sd1-hero-a-v2-800.webp" width="800" height="450" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span></div><h3><a href="../../system-design-basics-for-ai-builders/en/">System Design Basics for AI Beginners and Builders</a></h3><p><a class="more" href="../../system-design-basics-for-ai-builders/en/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../safe-controlled-vibe-coding/en/" tabindex="-1" aria-hidden="true"><img src="../../safe-controlled-vibe-coding/aplikasi1-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Low-Cost, Controlled AI Apps & Agents</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../safe-controlled-vibe-coding/en/">Safe and Controlled Vibe Coding: Spec-Driven Workflows, Git Checkpoints, Automated Tests, and Secret Protection</a></h3><p><a class="more" href="../../safe-controlled-vibe-coding/en/">Read article →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
+</div>
+<div lang="id" data-language="id" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="true">ID</a><a href="./" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>System Design</span></nav>
+      <p class="kicker">Serial E · Dasar Ilmu Komputer (Bedah Kode: Waktu dan Memori) · E1 <span class="badge-draft">Draf · Pratinjau</span></p>
+      <h1>Big O: Membaca Pertumbuhan Kerja Kode</h1>
+      <p class="lead">Pahami notasi Big O untuk membaca pertumbuhan kerja kode Python saat data membesar, lengkap contoh O(1) sampai O(n^2), uji timeit, dan referensi resmi.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-17">Draf 17 Des 2026</time><span class="dot">·</span><span>7 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><picture><source type="image/webp" srcset="../2026-12-17-e1-hero-a-v1-800.webp 800w, ../2026-12-17-e1-hero-a-v1-1600.webp 1600w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc(100vw - 40px), (max-width: 1239px) calc((100vw - 84px) * 0.475), 549px" /><img src="../2026-12-17-e1-hero-a-v1-1600.webp" width="1600" height="900" alt="Diorama keramik krem di atas podium bulat bertepi coral: deretan blok data yang makin tinggi, pengukur langkah coral, dan pipa kaca coral yang menanjak lewat tangga ke kubah kaca berisi kurva pertumbuhan." fetchpriority="high" /></picture></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">0. Mengapa kode yang cepat di laptop bisa melambat saat data membesar</a></li><li><a href="#id-s2">1. Apa itu notasi Big O dan mengapa konstanta diabaikan</a></li><li><a href="#id-s3">2. Enam kelas pertumbuhan yang paling sering ditemui</a></li><li><a href="#id-s4">3. Contoh Python sehari-hari: <code>O(1)</code> vs <code>O(n)</code> vs <code>O(n^2)</code></a></li><li><a href="#id-s5">4. Amati tren pertumbuhan sendiri memakai <code>timeit</code></a></li><li><a href="#id-s6">5. Checklist pemahaman sebelum lanjut ke E2</a></li><li><a href="#id-faq">Tanya jawab</a></li><li><a href="#id-s7">Sumber</a></li><li><a href="#id-s8">Artikel terkait</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Big O mengukur seberapa cepat jumlah langkah kerja kode bertambah ketika ukuran data <code>n</code> membesar, bukan berapa detik kode berjalan di satu laptop.</span></li><li><span>Menurut definisi NIST DADS, <code>f(n) = O(g(n))</code> adalah batas atas asimtotik yang mengabaikan konstanta pengali dan suku kecil saat <code>n</code> sangat besar.</span></li><li><span>Enam kelas pertumbuhan yang paling sering ditemui builder Python: <code>O(1)</code>, <code>O(log n)</code>, <code>O(n)</code>, <code>O(n log n)</code>, <code>O(n^2)</code>, dan <code>O(2^n)</code>.</span></li><li><span><code>x in my_list</code> berbiaya <code>O(n)</code>, sedangkan <code>x in my_set</code> rata-rata <code>O(1)</code> di CPython menurut dokumentasi resmi Python 3.</span></li><li><span>Pakai Big O untuk menyaring pola lambat sejak awal, lalu konfirmasi trennya pada data bertingkat dengan modul bawaan <code>timeit</code>.</span></li></ol></div>
+<h2 id="id-s1">0. Mengapa kode yang cepat di laptop bisa melambat saat data membesar</h2>
+<p>Bayangkan prototipemu berjalan mulus untuk 50 data uji. Lalu kamu mengirim 50.000 baris log atau dokumen RAG ke fungsi yang sama, dan prosesnya macet. Kodenya tidak berubah. Yang berubah adalah ukuran data, dan sebagian kode ternyata bekerja jauh lebih keras ketika data membesar.</p>
+<p>Mengukur dengan detik saja menyesatkan, karena hasilnya bergantung pada prosesor, memori, beban sistem, dan versi Python. Dua algoritma bisa tampak sama cepat di laptopmu pada data kecil, padahal salah satunya tumbuh jauh lebih curam. Big O menjawab pertanyaan yang lebih stabil: <strong>kalau datanya jadi 10 kali lebih banyak, pekerjaannya jadi berapa kali lebih banyak?</strong></p>
+<p>Big O tidak menggantikan pengukuran nyata. Pakai Big O untuk menyaring pola yang berbahaya sebelum menulis kode, lalu pakai pengukuran untuk memastikan.</p>
+<h2 id="id-s2">1. Apa itu notasi Big O dan mengapa konstanta diabaikan</h2>
+<p>Versi awamnya: Big O menggambarkan <strong>bentuk kurva</strong> pertumbuhan jumlah langkah terhadap ukuran data <code>n</code>.</p>
+<p>Versi resminya, dari NIST Dictionary of Algorithms and Data Structures (entri diubah 6 September 2019, dicek 17 Des 2026): <code>f(n) = O(g(n))</code> berarti ada konstanta <code>c</code> dan <code>k</code> sehingga <code>0 &lt;= f(n) &lt;= c * g(n)</code> untuk semua <code>n &gt;= k</code>. Dengan kata lain, <code>g(n)</code> adalah <strong>batas atas asimtotik</strong>: untuk <code>n</code> yang cukup besar, <code>f(n)</code> tidak akan melewati kelipatan <code>g(n)</code>.</p>
+<p>Dari definisi itu lahir dua aturan penyederhanaan:</p>
+<ol><li><strong>Buang konstanta pengali.</strong> <code>3n</code> dan <code>100n</code> sama-sama <code>O(n)</code>.</li><li><strong>Buang suku yang lebih kecil.</strong> Contoh dari NIST: <code>n^2 + 3n + 4</code> adalah <code>O(n^2)</code>, karena suku <code>n^2</code> mendominasi saat <code>n</code> besar.</li></ol>
+<p>Dua klarifikasi yang sering membingungkan pemula:</p>
+<ul><li><strong>Big O bukan Big Theta.</strong> Big O adalah batas atas. Big Theta (NIST DADS, entri diubah 24 Februari 2016) adalah batas yang ketat dari atas dan bawah.</li><li><strong>Big O bukan sinonim otomatis untuk kasus terburuk.</strong> Big O adalah batas atas sebuah fungsi. Kamu bisa memakainya untuk kasus terbaik, rata-rata, atau terburuk. Dalam praktik, orang paling sering menerapkannya pada kasus terburuk agar sistem tetap aman.</li></ul>
+<h2 id="id-s3">2. Enam kelas pertumbuhan yang paling sering ditemui</h2>
+<p>Tabel ini menunjukkan jumlah langkah kasar untuk tiga ukuran data. Angkanya hasil hitungan matematika, bukan hasil pengukuran di mesin tertentu.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Kelas</th><th>Contoh operasi Python</th><th>n = 10</th><th>n = 1.000</th><th>n = 100.000</th></tr></thead><tbody><tr><td><code>O(1)</code></td><td><code>items[0]</code>, <code>len(items)</code>, <code>l.append(x)</code></td><td>1</td><td>1</td><td>1</td></tr><tr><td><code>O(log n)</code></td><td>pencarian biner pada data terurut</td><td>sekitar 3</td><td>sekitar 10</td><td>sekitar 17</td></tr><tr><td><code>O(n)</code></td><td><code>x in my_list</code>, satu loop <code>for</code></td><td>10</td><td>1.000</td><td>100.000</td></tr><tr><td><code>O(n log n)</code></td><td><code>l.sort()</code></td><td>sekitar 33</td><td>sekitar 10.000</td><td>sekitar 1,7 juta</td></tr><tr><td><code>O(n^2)</code></td><td>dua loop bersarang atas data yang sama</td><td>100</td><td>1.000.000</td><td>10 miliar</td></tr><tr><td><code>O(2^n)</code></td><td>mencoba semua subset</td><td>1.024</td><td>sekitar 10^301</td><td>tak terbayangkan</td></tr></tbody></table></div>
+<p>Operasi <code>l[k]</code>, <code>len(l)</code>, <code>l.append(x)</code>, <code>x in l</code>, dan <code>l.sort()</code> di atas diambil dari dokumentasi resmi Python 3.15.3, halaman "Time complexity of operations on built-in types" (terakhir diperbarui 16 Des 2026, dicek 17 Des 2026). Pencarian biner dan subset adalah contoh umum, bukan klaim dari halaman itu.</p>
+<p>Cara membacanya: <code>O(1)</code> sampai <code>O(n log n)</code> umumnya aman saat data membesar. <code>O(n^2)</code> mulai terasa pada puluhan ribu item. <code>O(2^n)</code> hanya masuk akal untuk <code>n</code> yang sangat kecil.</p>
+<h2 id="id-s4">3. Contoh Python sehari-hari: <code>O(1)</code> vs <code>O(n)</code> vs <code>O(n^2)</code></h2>
+<p><strong>Contoh 1: akses langsung, <code>O(1)</code>.</strong> Berapa pun panjang daftarnya, dua baris ini mengerjakan jumlah langkah yang tetap.</p>
+<pre><code>first = items[0]
+count = len(items)</code></pre>
+<p><strong>Contoh 2: mencari item, <code>O(n)</code> lawan <code>O(1)</code> rata-rata.</strong> <code>list</code> memeriksa elemen satu per satu dari awal. <code>set</code> memakai tabel hash, sehingga rata-rata langsung menuju slot yang tepat.</p>
+<pre><code>found_in_list = target in items_list   # O(n)
+found_in_set = target in items_set     # rata-rata O(1)</code></pre>
+<p>Dokumentasi Python mencatat bahwa kasus terburuk <code>set</code> adalah <code>O(n)</code> bila terjadi kolisi hash total. Pada data biasa, yang kamu temui adalah rata-rata <code>O(1)</code>.</p>
+<p><strong>Contoh 3: mendeteksi duplikat, <code>O(n^2)</code> lawan <code>O(n)</code>.</strong></p>
+<pre><code>def find_duplicates_nested(items):
+    duplicates = []
+    for i in range(len(items)):
+        for j in range(i + 1, len(items)):
+            if items[i] == items[j] and items[i] not in duplicates:
+                duplicates.append(items[i])
+    return duplicates
+
+def find_duplicates_set(items):
+    seen = set()
+    duplicates = set()
+    for item in items:
+        if item in seen:
+            duplicates.add(item)
+        else:
+            seen.add(item)
+    return list(duplicates)</code></pre>
+<p>Versi pertama membandingkan hampir setiap pasangan item, jadi langkahnya tumbuh seperti <code>n^2</code>. Versi kedua melewati data sekali dan hanya bertanya ke <code>set</code>, jadi tumbuh seperti <code>n</code>. Harganya adalah memori tambahan untuk <code>seen</code>, yang dibahas di E3.</p>
+<h2 id="id-s5">4. Amati tren pertumbuhan sendiri memakai <code>timeit</code></h2>
+<p>Modul <code>timeit</code> (dokumentasi Python 3.15.3, dicek 17 Des 2026) punya <code>timeit.repeat(stmt, setup, repeat=5, number=1000000)</code>. Kita ambil nilai terkecil dari beberapa kali ulang supaya gangguan sesaat dari sistem tidak ikut terbaca.</p>
+<p class="where"><strong>Laptop lokal, Python 3, berkas .py atau notebook</strong></p>
+<pre><code>import timeit
+
+for n in (500, 1000, 2000):
+    sample = list(range(n)) + [n - 1]
+    t_nested = min(timeit.repeat(lambda: find_duplicates_nested(sample), repeat=3, number=1))
+    t_set = min(timeit.repeat(lambda: find_duplicates_set(sample), repeat=3, number=1))
+    print(f"n={n}: nested={t_nested:.5f}s | set={t_set:.5f}s")</code></pre>
+<p>Angka detik di mesinmu akan berbeda dari mesin orang lain, dan itu wajar. Yang kamu cari adalah <strong>rasionya</strong>: ketika <code>n</code> naik dua kali lipat, versi <code>set</code> yang <code>O(n)</code> seharusnya naik sekitar dua kali, sedangkan versi <code>nested</code> yang <code>O(n^2)</code> seharusnya naik sekitar empat kali. Kalau data naik 10 kali, bandingannya sekitar 10 kali lawan 100 kali.</p>
+<p>Tiga langkah membaca Big O pada kodemu sendiri atau kode buatan AI:</p>
+<ol><li><strong>Tentukan <code>n</code>.</strong> Apa yang membesar: jumlah baris, dokumen, atau pengguna?</li><li><strong>Hitung loop dan operasi tersembunyi.</strong> Loop bersarang mengalikan. Satu baris seperti <code>x in my_list</code> di dalam loop menyembunyikan loop lain.</li><li><strong>Buang konstanta dan suku kecil.</strong> Sisakan suku yang tumbuh paling cepat.</li></ol>
+<h2 id="id-s6">5. Checklist pemahaman sebelum lanjut ke E2</h2>
+<p><strong>Tanda berhasil:</strong> Kalau kelima butir ini bisa kamu centang, kamu siap ke E2.</p>
+<table data-fw-checklist="big-o-notation-how-code-work-grows">
+<thead><tr><th>Langkah</th><th>Sudah?</th></tr></thead>
+<tbody>
+<tr><td>Saya bisa menjelaskan mengapa Big O membahas pertumbuhan langkah, bukan detik.</td><td>☐</td></tr>
+<tr><td>Saya bisa menyederhanakan <code>n^2 + 3n + 4</code> menjadi <code>O(n^2)</code> dan tahu alasannya.</td><td>☐</td></tr>
+<tr><td>Saya mengenali enam kelas: <code>O(1)</code>, <code>O(log n)</code>, <code>O(n)</code>, <code>O(n log n)</code>, <code>O(n^2)</code>, <code>O(2^n)</code>.</td><td>☐</td></tr>
+<tr><td>Saya tahu beda <code>x in list</code> dan <code>x in set</code>.</td><td>☐</td></tr>
+<tr><td>Saya sudah menjalankan uji tren <code>timeit</code> dan membaca rasionya.</td><td>☐</td></tr>
+</tbody>
+</table>
+<h2 id="id-faq">Tanya jawab</h2>
+<div class="faq-list"><details class="faq-item"><summary>Apakah Big O mengukur berapa detik kode Python selesai berjalan?</summary><p>Tidak. Big O tidak mengukur durasi dalam detik karena waktu nyata berubah tergantung prosesor, memori, beban sistem operasi, dan versi Python. Big O mengukur pola pertumbuhan jumlah langkah kerja saat jumlah item data bertambah. Dengan cara ini, kamu bisa membandingkan dua algoritma secara adil sebelum menjalankan pengujian di mesin produksi.</p></details>
+<details class="faq-item"><summary>Mengapa konstanta dan suku kecil dihapus dalam notasi Big O?</summary><p>Konstanta pengali dan suku berderajat rendah dihapus karena pengaruhnya mengecil saat ukuran input menjadi sangat besar. Sebagai contoh dari definisi NIST DADS, fungsi <code>n^2 + 3n + 4</code> disederhanakan menjadi <code>O(n^2)</code> sebab suku <code>n^2</code> mendominasi pertumbuhan langkah. Fokus Big O adalah bentuk kurva pertumbuhan, bukan hitungan operasi presisi pada data kecil.</p></details>
+<details class="faq-item"><summary>Apakah Big O selalu sama dengan kasus terburuk (worst case)?</summary><p>Tidak selalu. Big O secara matematis berarti batas atas asimtotik dari suatu fungsi, bukan sinonim otomatis untuk kasus terburuk. Kamu bisa memakai notasi Big O untuk menyatakan batas atas pada kasus terbaik, kasus rata-rata, maupun kasus terburuk. Dalam praktik rekayasa sehari-hari, banyak orang memang paling sering menerapkan Big O pada kasus terburuk agar sistem tetap aman.</p></details>
+<details class="faq-item"><summary>Mengapa <code>x in list</code> jauh lebih lambat dibanding <code>x in set</code> saat data besar?</summary><p>Menurut dokumentasi resmi Python 3 tentang kompleksitas tipe bawaan, pencarian <code>x in list</code> memeriksa elemen satu per satu dari awal hingga akhir sehingga berbiaya <code>O(n)</code>. Sebaliknya, <code>set</code> memakai tabel hash sehingga pencarian <code>x in set</code> rata-rata berbiaya <code>O(1)</code>. Pada ratusan ribu item, perbedaan pertumbuhan ini terasa langsung sebagai jeda yang nyata.</p></details></div>
+<h2 id="id-s7">Sumber</h2>
+<ul><li>NIST DADS, <a href="https://xlinux.nist.gov/dads/HTML/bigOnotation.html" rel="noopener">big-O notation</a>, diubah 6 September 2019, dicek 17 Des 2026.</li><li>NIST DADS, <a href="https://xlinux.nist.gov/dads/HTML/theta.html" rel="noopener">Theta</a>, diubah 24 Februari 2016, dan <a href="https://xlinux.nist.gov/dads/HTML/complexity.html" rel="noopener">complexity</a>, dicek 17 Des 2026.</li><li>Python 3.15.3, <a href="https://docs.python.org/3/builtins/time-complexity.html" rel="noopener">Time complexity of operations on built-in types</a>, diperbarui 16 Des 2026, dicek 17 Des 2026.</li><li>Python 3.15.3, <a href="https://docs.python.org/3/library/timeit.html" rel="noopener">timeit</a>, diperbarui 16 Des 2026, dicek 17 Des 2026.</li><li>MIT OpenCourseWare, <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/" rel="noopener">6.006 Introduction to Algorithms, Spring 2020</a>, dicek 17 Des 2026.</li></ul>
+<h2 id="id-s8">Artikel terkait</h2>
+<ul><li>Berikutnya di Serial E: <strong>E2, Time Complexity: Hitung Langkah Kode Python</strong>.</li><li><a href="../../system-design-basics-for-ai-builders/en/">Peta Dasar System Design untuk Pemula AI dan Builder</a></li><li>Vibe Coding yang Aman dan Terkendali: Alur Kerja Spec, Git, Tes Otomatis, dan Anti Bocor Rahasia</li></ul>
+
+    <nav class="series-pager" aria-label="Navigasi Serial E"><span class="sp-card sp-empty">Ini bagian pertama serial.</span><a class="sp-next" href="../../time-complexity-count-steps-python-code/en/" rel="next"><span class="sp-dir">Berikutnya · E2 →</span><span class="sp-title">Time Complexity: Hitung Langkah Kode Python</span></a></nav><p class="sp-meta">Serial E · Bagian 1 dari 9 · <a href="../../series-cs-fundamentals-time-and-memory/en/">Lihat seluruh serial →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Ringkas</p><h3>Mau versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class="btn btn-lime btn-block" href="#id-faq">Buka tanya jawab</a></div>
+    <div class="side-card"><p class="kicker">// Serial</p><h3>Dasar Ilmu Komputer (Bedah Kode: Waktu dan Memori)</h3><p>Serial E, bagian 1 dari 9.</p><a class="more" href="../../series-cs-fundamentals-time-and-memory/en/">Lihat seluruh serial →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">Lihat semua artikel →</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../system-design-basics-for-ai-builders/en/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../system-design-basics-for-ai-builders/2026-12-09-sd1-hero-a-v2-800.webp 800w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../system-design-basics-for-ai-builders/2026-12-09-sd1-hero-a-v2-800.webp" width="800" height="450" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span></div><h3><a href="../../system-design-basics-for-ai-builders/en/">Peta Dasar System Design untuk Pemula AI dan Builder</a></h3><p><a class="more" href="../../system-design-basics-for-ai-builders/en/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../safe-controlled-vibe-coding/en/" tabindex="-1" aria-hidden="true"><img src="../../safe-controlled-vibe-coding/aplikasi1-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Aplikasi & Agen AI Hemat dan Terkendali</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../safe-controlled-vibe-coding/en/">Vibe Coding yang Aman dan Terkendali: Alur Kerja Spec, Git, Tes Otomatis, dan Anti Bocor Rahasia</a></h3><p><a class="more" href="../../safe-controlled-vibe-coding/en/">Baca artikel →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body></html>
