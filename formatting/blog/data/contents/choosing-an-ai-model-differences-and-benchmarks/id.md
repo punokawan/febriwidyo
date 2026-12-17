@@ -33,6 +33,8 @@ Dokumentasi Anthropic, dicek 14 Desember 2026, menulis: "Choosing a Claude model
 
 Daftar model, harga, dan batas di halaman penyedia berubah dari waktu ke waktu, jadi buka tabel resminya saat kamu memutuskan, jangan menyalin angka dari artikel ini.
 
+![Panel kaca dengan lima penggeser untuk kemampuan, kecepatan, biaya, effort, dan jendela konteks.](c5-2.webp)
+
 ## Dua titik awal yang masuk akal {#s3}
 
 Anthropic menjelaskan dua jalur:
@@ -51,6 +53,8 @@ Benchmark adalah tes standar yang dijalankan pada banyak model agar bisa dibandi
 - **Arena** tidak punya kunci jawaban tetap. Orang memberi suara: "In battle mode, you'll be served 2 anonymous models." Peringkatnya berasal dari preferensi manusia.
 
 OpenAI, dalam panduan praktik evaluasinya, menyebut "Industry benchmarks for comparing models in isolation, like MMLU" sebagai salah satu jenis evaluasi. Panduan itu lalu menegaskan fokusnya ada pada jenis lain: merancang evaluasi milikmu sendiri.
+
+![Tiga model berdiri di garis start yang sama menghadapi lembar soal dan papan nilai yang sama.](c5-3.webp)
 
 ## Cara membaca benchmark {#s5}
 
@@ -89,6 +93,8 @@ Benchmark lain yang bisa dijelajahi: Humanity's Last Exam, ARC-AGI (ARC Prize), 
 5. **Bandingkan tiga hal: kualitas, kecepatan, biaya.** Pilih model teringan yang masih lulus standarmu. Catat modelnya agar bisa diuji ulang saat ada yang baru.
 
 Soal nama model: Anthropic menulis bahwa setiap ID model Claude adalah snapshot yang dipatok. Jadi hasil ujimu milik ID tertentu, dan model baru perlu diuji baru.
+
+![Corong kaca menyaring banyak kubus model menjadi daftar pendek (Shortlist), diuji dengan ceklis berlabel Your tasks, lalu satu pilihan berlabel Pick.](c5-4.webp)
 
 ## Cara memeriksa {#s8}
 

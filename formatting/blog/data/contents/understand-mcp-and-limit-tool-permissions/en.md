@@ -1,7 +1,7 @@
 ---
 title: Understand MCP and Limit Tool Permissions
 lead: Learn MCP's host, client, and server roles, then limit tool permissions: narrow allowlists, human approval, minimal scopes, and isolated local servers.
-heroAlt: A cream porcelain connector hub with five round sockets: two are plugged with periwinkle-blue glass cables that pass under a small arch holding a gold padlock to a tiny folder and wrench, while the other three sockets are capped, on a large cream podium.
+heroAlt: A cream porcelain connector hub with five round sockets: two are plugged with royal blue glass cables that pass under a small arch holding a gold padlock to a tiny folder and wrench, while the other three sockets are capped, on a large cream podium.
 ctaKicker: // Summary
 ctaTitle: Want the short version?
 ctaText: Read the quick summary and FAQ on this page.

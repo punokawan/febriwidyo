@@ -30,6 +30,8 @@ The practical result: a confident tone does not prove an answer is right. Names,
 
 Steps 1 and 2 help, but they do not remove errors completely. Anthropic's documentation states that these techniques do not eliminate hallucinations entirely.
 
+![Four stepped glass platforms with a question mark, quote, magnifier, and shield illustrate the four fact-checking steps.](c4-2.webp)
+
 ## What happens to your conversations {#s3}
 
 Each service has its own rules. This table summarizes what the official help pages say, checked December 14, 2026.
@@ -55,6 +57,8 @@ The official pages above describe settings, not manners for sharing data, so thi
 - Never paste passwords, API keys, or card details into any chat.
 - For sensitive topics you cannot anonymize, use a temporary or incognito mode if the service offers one, and check that service's settings first.
 - When you are done, delete chats that contain data you do not want kept.
+
+![A sheet of text with name, phone, and address masked by redaction strips before entering a chat card.](c4-3.webp)
 
 ## How to check {#s5}
 

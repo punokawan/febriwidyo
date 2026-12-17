@@ -47,6 +47,8 @@ Skill adalah instruksi tertulis yang dikemas untuk tugas tertentu, misalnya "car
 
 Di Claude Code, [plugin](https://code.claude.com/docs/en/plugins/overview) adalah direktori berisi skill, agent, hook, server MCP, atau komponen lain yang dipasang dan dimuat sebagai satu unit. Skill dan server MCP tetap bisa dipakai tanpa plugin; plugin berguna bila kamu ingin beberapa komponen dibungkus jadi satu paket yang bisa dipasang dengan satu perintah. **Gunanya:** memasang satu paket alih-alih merakit satu per satu.
 
+![Empat objek: map berkas, kartu resep, colokan, dan kotak paket untuk project, skill, MCP, dan plugin.](c7-2.webp)
+
 ## Tabel ringkas {#s3}
 
 | Ingin menambah | Pakai | Isinya | Contoh |
@@ -73,6 +75,8 @@ Menyambungkan AI ke alat berarti memberi akses. Pegang tiga aturan:
 - **Pasang hanya dari sumber yang kamu percaya.** Dokumentasi Agent Skills menyarankan memakai skill hanya dari sumber tepercaya (buatanmu sendiri atau dari Anthropic), karena skill yang jahat bisa mengarahkan Claude memanggil alat atau menjalankan kode di luar tujuan yang tertulis. Untuk plugin, dokumentasi Claude Code menyatakan plugin yang kamu pasang bisa menjalankan kode dengan hak penggunamu, apa pun tingkat marketplace-nya.
 - **Beri izin sekecil mungkin.** Mulai dari izin baca saja bila itu cukup.
 - **Tinjau sebelum menyetujui tindakan yang mengubah data.** Untuk MCP, panduan lengkapnya ada di [D1: Kenali MCP dan Batasi Izin Tools](slug:understand-mcp-and-limit-tool-permissions).
+
+![Sebuah soket dengan tiga gerbang berurutan: sumber tepercaya, izin minimal, dan tinjauan.](c7-3.webp)
 
 ## Latihan 30 menit {#s6}
 

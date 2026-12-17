@@ -1,7 +1,7 @@
 ---
 title: Periksa Kesiapan Agent AI untuk Produksi
 lead: Daftar periksa kesiapan produksi untuk agent AI: kriteria sukses terukur, batas langkah, penanganan galat, izin minimal, guardrails, dan pelacakan.
-heroAlt: Gerbang lengkung porselen krem bertanda centang emas berdiri di atas jalur kaca tebal biru periwinkle dari kotak server kecil, di samping tiga alat ukur bulat dan daftar periksa bercentang emas, di atas podium krem besar.
+heroAlt: Gerbang lengkung porselen krem bertanda centang emas berdiri di atas jalur kaca tebal biru royal dari kotak server kecil, di samping tiga alat ukur bulat dan daftar periksa bercentang emas, di atas podium krem besar.
 ctaKicker: // Ringkas
 ctaTitle: Mau versi singkat?
 ctaText: Baca ringkasan cepat dan tanya jawab di halaman ini.
@@ -27,6 +27,8 @@ Agent yang jalan di laptopmu belum tentu siap dipakai orang lain. Sebelum rilis,
 | 6 | Guardrails | Apakah input dan output diperiksa sebelum dipakai? |
 | 7 | Pelacakan | Apakah kamu bisa melihat apa yang dilakukan agent, tanpa menyimpan data yang tidak perlu? |
 
+![Jalur kaca melewati tujuh gerbang lengkung porselen bertanda centang emas menuju kotak server kecil berlabel Ready for production.](d3-2.webp)
+
 ## 1. Kriteria sukses yang terukur {#s2}
 
 [Panduan pengujian Anthropic](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests), dicek 14 Desember 2026, meminta kriteria sukses yang spesifik ("Clearly define what you want to achieve.") dan terukur ("Use quantitative metrics or well-defined qualitative scales."). Halaman itu juga mencantumkan biaya dan waktu respons yang dapat diterima sebagai kriteria umum. Contoh kriteria keselamatan di sana: kurang dari 0,1% keluaran dari 10.000 percobaan ditandai mengandung toksisitas oleh filter konten. Tulis angka lulusmu sebelum menguji, bukan sesudahnya.
@@ -39,6 +41,8 @@ Panduan yang sama menyarankan eval yang meniru sebaran tugas nyata, dan menyebut
 
 Artikel Anthropic yang sama menyebut bahwa agent yang otonom berarti biaya lebih tinggi dan kemungkinan galat yang menumpuk. Karena itu, ia menyebut kondisi berhenti sebagai hal yang lazim: "stopping conditions (such as a maximum number of iterations)". Panduan OpenAI menambahkan bahwa membatasi jumlah token keluaran mengurangi peluang penyalahgunaan, dan membatasi panjang input pengguna membantu menghindari prompt injection. Pasang tiga batas: jumlah iterasi, token keluaran per panggilan, dan anggaran per tugas atau per hari. Anthropic menjelaskan batas belanja bulanan di [halaman rate limits](https://platform.claude.com/docs/en/api/rate-limits), dicek 14 Desember 2026, dan halaman itu menyebut bahwa saat batas belanja tercapai, percobaan ulang gagal sampai akses dipulihkan.
 
+![Robot porselen kecil berputar di jalur kaca bulat, dengan tiga alat ukur berlabel Steps, Output, dan Cost.](d3-3.webp)
+
 ## 4. Tangani galat dan percobaan ulang dengan batas {#s5}
 
 [Dokumentasi galat Anthropic](https://platform.claude.com/docs/en/api/errors), dicek 14 Desember 2026, menyebut bahwa SDK secara bawaan mengulang permintaan yang gagal hingga dua kali (tiga percobaan seluruhnya), dan bila respons memuat header `retry-after`, SDK menunggu selama yang tertulis. Tanpa SDK, halaman itu meminta kamu mengikuti `x-should-retry` dan `retry-after` di kodemu, dengan backoff dan batas percobaan. Kode 529 berarti API sementara kelebihan beban. Galat 429 akibat batas belanja tingkat akun tidak punya header `retry-after` dan terus gagal sampai akses dipulihkan, jadi jangan mengulangnya tanpa henti. Rancang jalur cadangan: pesan ramah ke pengguna, atau antrean untuk dicoba nanti.
@@ -50,6 +54,8 @@ Artikel Anthropic yang sama menyebut bahwa agent yang otonom berarti biaya lebih
 ## 6. Guardrails pada input dan output {#s7}
 
 [Dokumentasi guardrails OpenAI Agents SDK](https://openai.github.io/openai-agents-python/guardrails/), dicek 14 Desember 2026, menyatakan guardrails melakukan pemeriksaan dan validasi pada input pengguna dan output agent, dan dapat memberi sinyal gagal lewat tripwire. Perhatikan modenya: guardrail input yang berjalan paralel dapat membiarkan agent sudah memakai token dan menjalankan tools sebelum dibatalkan, sedangkan guardrail yang selesai sebelum agent mulai menghindarinya. Guardrail output selalu berjalan setelah agent selesai. Untuk tindakan yang mahal atau tidak bisa dibatalkan, pilih guardrail yang selesai lebih dulu.
+
+![Kabel kaca melewati dua pos pemeriksa porselen berlabel Input check dan Output check, dengan satu blok berlabel Agent di antaranya.](d3-4.webp)
 
 ## 7. Pelacakan tanpa membocorkan data {#s8}
 

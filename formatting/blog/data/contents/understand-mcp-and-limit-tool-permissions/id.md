@@ -1,7 +1,7 @@
 ---
 title: Kenali MCP dan Batasi Izin Tools
 lead: Kenali peran host, client, dan server MCP, lalu batasi izin tools: daftar izin sempit, persetujuan manusia, scope minimal, dan server lokal terisolasi.
-heroAlt: Hub konektor porselen krem dengan lima soket bulat: dua soket tersambung kabel kaca biru periwinkle yang melewati lengkung kecil bergembok emas menuju map dan kunci pas mungil, sedangkan tiga soket lain tertutup, di atas podium krem besar.
+heroAlt: Hub konektor porselen krem dengan lima soket bulat: dua soket tersambung kabel kaca biru royal yang melewati lengkung kecil bergembok emas menuju map dan kunci pas mungil, sedangkan tiga soket lain tertutup, di atas podium krem besar.
 ctaKicker: // Ringkas
 ctaTitle: Mau versi singkat?
 ctaText: Baca ringkasan cepat dan tanya jawab di halaman ini.

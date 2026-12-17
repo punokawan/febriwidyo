@@ -41,6 +41,8 @@ Example: the AI writes a draft, it is checked against a list of criteria, fixed 
 
 Example: "Find 5 competitors, collect their prices, and make a comparison table." The AI decides where to search, which tools to use, and when it is done. Choose an agent when the steps cannot be set in advance and a human can review the result.
 
+![Three paths: a straight line for workflow, a circle with a check gate for loop, and a branching path for agent.](c8-2.webp)
+
 ## Quick table {#s2}
 
 | Trait | Workflow | Loop | Agent |
@@ -68,6 +70,8 @@ Use four safety limits:
 2. **The smallest permission.** Read-only if that is enough. Actions that cannot be undone, such as sending, paying, or deleting, need human approval.
 3. **An activity log.** Make sure you can see what the AI did.
 4. **Review points.** A human checks the result before it reaches customers or important systems.
+
+![A small robot inside a fence with four limits: time, access, log, and review.](c8-3.webp)
 
 ## Step-by-step exercise (40 minutes) {#s5}
 

@@ -1,7 +1,7 @@
 ---
 title: Build Your First AI Voice Assistant
 lead: Build your first voice assistant: pick a chained or speech-to-speech design, transcribe recordings, answer in text, and disclose the voice is AI-generated.
-heroAlt: A cream and periwinkle studio microphone sends a glowing blue glass tube winding up cream stairs to a glass dome holding a small cream smart speaker with a glowing ring, all on a large cream podium.
+heroAlt: A cream and royal blue studio microphone sends a glowing blue glass tube winding up cream stairs to a glass dome holding a small cream smart speaker with a glowing ring, all on a large cream podium.
 ctaKicker: // Summary
 ctaTitle: Want the short version?
 ctaText: Read the quick summary and FAQ on this page.
@@ -25,6 +25,8 @@ The [OpenAI voice agents guide](https://developers.openai.com/api/docs/guides/vo
 | Speech-to-speech (Realtime API) | One model interprets audio and answers in speech | Conversation that feels immediate, with interruptions and a short first-audio delay |
 
 That page says to use the chained path "when you want to inspect or transform text between speech recognition, your agent, and speech generation." The [Realtime guide](https://developers.openai.com/api/docs/guides/realtime), checked December 14, 2026, explains that the model works directly with audio, maintains conversation state, and can call tools. For a first assistant, pick chained: it is easier to inspect and maintain. The page gives no latency numbers for comparison, so measure it yourself if speed matters.
+
+![Two glass cable paths: one through three small porcelain blocks labeled Chained, one through a single large block labeled Speech to speech.](d2-2.webp)
 
 ## Step 1: turn speech into text {#s2}
 
@@ -50,6 +52,8 @@ The [OpenAI text-to-speech guide](https://developers.openai.com/api/docs/guides/
 
 Because of that shutdown date, speech output for a new project is safer to design around the Realtime API, or around another voice library that you evaluate yourself. If you still use the Speech API, treat it as a temporary bridge and keep the speech stage in one function so it is easy to replace.
 
+![A glass cable passes three porcelain stations: a microphone, a text card with a magnifier, and a speaker, labeled Speech to text, Text brain and Text to speech.](d2-3.webp)
+
 ## Step 4: tell users the voice is AI-generated {#s5}
 
 The OpenAI text-to-speech page states: "Our usage policies require you to provide a clear disclosure to end users that the TTS voice they are hearing is AI-generated and not a human voice." Put the disclosure in the interface or in the assistant's opening line, for example "I am an AI voice assistant."
@@ -57,6 +61,8 @@ The OpenAI text-to-speech page states: "Our usage policies require you to provid
 ## Step 5: protect voice privacy {#s6}
 
 If you use the browser's built-in recognition through the Web Speech API, the [MDN documentation](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API), checked December 14, 2026, states that by default the browser decides whether recognition happens on a remote service or on the user's device. Tell users where their voice goes, and keep recordings only as long as you need them.
+
+![A porcelain smart speaker labeled AI voice with a glass dome labeled On device, connected by one blue glass cable to a cloud labeled Remote.](d2-4.webp)
 
 ## How to check {#s7}
 

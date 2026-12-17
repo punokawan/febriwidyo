@@ -1,7 +1,7 @@
 ---
 title: Bangun Asisten Suara AI Pertamamu
 lead: Bangun asisten suara pertamamu: pilih alur berantai atau speech-to-speech, transkripsi rekaman, beri jawaban teks, dan ungkapkan bahwa suaranya buatan AI.
-heroAlt: Mikrofon studio krem dan periwinkle mengalirkan pipa kaca biru bercahaya yang berkelok naik melewati tangga krem ke kubah kaca berisi speaker pintar krem kecil dengan cincin menyala, semuanya di atas podium krem besar.
+heroAlt: Mikrofon studio krem dan biru royal mengalirkan pipa kaca biru bercahaya yang berkelok naik melewati tangga krem ke kubah kaca berisi speaker pintar krem kecil dengan cincin menyala, semuanya di atas podium krem besar.
 ctaKicker: // Ringkas
 ctaTitle: Mau versi singkat?
 ctaText: Baca ringkasan cepat dan tanya jawab di halaman ini.
@@ -25,6 +25,8 @@ Asisten suara pertama paling mudah dibangun sebagai alur berantai: suara jadi te
 | Speech-to-speech (Realtime API) | Satu model menafsirkan audio dan menjawab dengan suara | Percakapan yang terasa langsung, dengan interupsi dan jeda awal yang pendek |
 
 Halaman itu menulis bahwa jalur berantai dipakai "when you want to inspect or transform text between speech recognition, your agent, and speech generation." [Panduan Realtime](https://developers.openai.com/api/docs/guides/realtime), dicek 14 Desember 2026, menjelaskan bahwa modelnya bekerja langsung dengan audio, menjaga status percakapan, dan dapat memanggil tools. Untuk asisten pertama, pilih berantai: lebih mudah diperiksa dan dirawat. Halaman ini tidak memberi angka latensi perbandingan, jadi uji sendiri bila kecepatan penting.
+
+![Dua jalur kabel kaca: satu melewati tiga balok porselen kecil berlabel Chained, satu melewati satu balok besar berlabel Speech to speech.](d2-2.webp)
 
 ## Tahap 1: ubah suara jadi teks {#s2}
 
@@ -50,6 +52,8 @@ Teks hasil transkripsi masuk ke model bahasa seperti pesan biasa. Daftar fitur P
 
 Karena jadwal berhenti itu, suara keluaran untuk proyek baru lebih aman dirancang lewat Realtime API, atau dengan pustaka suara lain yang kamu periksa sendiri. Bila tetap memakai Speech API, anggap itu jembatan sementara dan pisahkan tahap suara dalam satu fungsi supaya mudah diganti.
 
+![Kabel kaca melewati tiga stasiun porselen: mikrofon, kartu teks dengan kaca pembesar, dan speaker, berlabel Speech to text, Text brain, dan Text to speech.](d2-3.webp)
+
 ## Tahap 4: beri tahu pengguna bahwa suaranya buatan AI {#s5}
 
 Halaman text-to-speech OpenAI menyatakan: "Our usage policies require you to provide a clear disclosure to end users that the TTS voice they are hearing is AI-generated and not a human voice." Tuliskan pengungkapan itu di antarmuka atau di kalimat pembuka asisten, misalnya "Saya asisten suara buatan AI."
@@ -57,6 +61,8 @@ Halaman text-to-speech OpenAI menyatakan: "Our usage policies require you to pro
 ## Tahap 5: jaga privasi suara {#s6}
 
 Bila kamu memakai pengenalan suara bawaan peramban lewat Web Speech API, [dokumentasi MDN](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API), dicek 14 Desember 2026, menyatakan bahwa secara bawaan peramban memutuskan apakah pengenalan berjalan di layanan jarak jauh atau di perangkat pengguna. Beri tahu pengguna ke mana suaranya dikirim, dan simpan rekaman hanya selama dibutuhkan.
+
+![Speaker pintar porselen berlabel AI voice dengan kubah kaca berlabel On device, terhubung lewat satu kabel kaca biru ke awan berlabel Remote.](d2-4.webp)
 
 ## Cara memeriksa {#s7}
 

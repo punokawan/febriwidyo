@@ -26,6 +26,8 @@ Tiap alat punya istilahnya sendiri, tetapi strukturnya sama. Tabel ini menunjukk
 | Apa yang dilakukan berikutnya | Action: kejadian yang dilakukan Zap setelah terpicu. | Node: titik masuk untuk mengambil data, fungsi untuk mengolah data, atau pintu keluar untuk mengirim data. | Module: blok bangunan untuk menyusun scenario. |
 | Satuan hitung / satu kali jalan | Task: satuan yang dipakai Zapier untuk mengukur pemakaian. | Execution: satu kali jalan sebuah workflow. | Operation: satu kali jalan sebuah module untuk mengolah data atau memeriksa data baru. |
 
+![Tiga objek dihubungkan panah: pemicu, langkah kerja, dan satu kali jalan.](c6-2.webp)
+
 ## Pilih satu tugas {#s2}
 
 Tugas pertama yang baik punya satu kejadian yang jelas, satu hasil yang jelas, dan risiko kecil bila salah. Contoh: saat formulir dikirim, tambahkan satu baris ke spreadsheet; saat email berlabel tertentu masuk, kirim pesan chat ke dirimu sendiri. Hindari yang mengirim pesan ke orang lain atau menghapus data sampai kamu percaya pada alurnya.
@@ -40,6 +42,8 @@ Tugas pertama yang baik punya satu kejadian yang jelas, satu hasil yang jelas, d
 6. **Aktifkan.** Di Zapier, klik Publish. Di n8n, dokumentasinya menyebut ini publish, dan workflow produksi lalu berjalan otomatis. Di Make, atur jadwal di Schedule settings, dan trigger instan berjalan begitu data tiba.
 
 Zapier mencatat bahwa saat kamu menguji langkah action, "Zapier akan melakukan action itu atas namamu", jadi pengujian bisa mengubah data di aplikasi yang terhubung. Pakai sheet atau folder uji dulu. Zapier juga menyebut Zap yang sudah dipublikasikan hanya memantau data baru yang muncul setelah dipublikasikan, jadi data lama tidak diproses.
+
+![Kartu berlabel Test first tersambung lewat pipa kaca ke tombol berlabel Then publish yang dikelilingi pagar kaca.](c6-3.webp)
 
 ## Biaya satu kali jalan {#s4}
 

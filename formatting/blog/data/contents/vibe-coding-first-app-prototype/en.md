@@ -37,6 +37,8 @@ Keep in mind: AI-written code can still contain mistakes, including security hol
 | A personal or small internal tool | Storing customer data without safeguards |
 | Learning how apps work | A system that must always be reliable |
 
+![A balance scale: a small prototype on one side, a high-stakes system behind a fence on the other.](c9-2.webp)
+
 ## Three practical scenarios {#s3}
 
 These three examples are illustrative scenarios written for this article, not real case studies.
@@ -57,6 +59,8 @@ These three examples are illustrative scenarios written for this article, not re
 6. **Fix one thing per round.** Describe the problem in plain words: "The total does not increase when I add data."
 7. **Save the working version** before adding a new feature, so it is easy to go back if something breaks.
 8. **Ask the AI to explain** how the parts you do not understand work.
+
+![A four-stage loop: ask, test, fix one thing, and save the working version.](c9-3.webp)
 
 ## Common mistakes {#s5}
 

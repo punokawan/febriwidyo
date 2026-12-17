@@ -33,6 +33,8 @@ Anthropic's documentation, checked December 14, 2026, says: "Choosing a Claude m
 
 Model lists, prices, and limits on provider pages change over time, so open the official table when you decide instead of copying numbers from this article.
 
+![A glass control panel with five sliders for ability, speed, cost, effort, and context window.](c5-2.webp)
+
 ## Two sensible starting points {#s3}
 
 Anthropic describes two paths:
@@ -51,6 +53,8 @@ A benchmark is a standard test run on many models so they can be compared. In ge
 - **Arena** has no fixed answer key. People vote instead: "In battle mode, you'll be served 2 anonymous models." The ranking comes from human preference.
 
 OpenAI, in its evaluation best practices guide, lists "Industry benchmarks for comparing models in isolation, like MMLU" as one type of eval. The guide then stresses that its focus is another type: designing your own evals.
+
+![Three models stand at the same starting line facing the same test sheet and scoreboard.](c5-3.webp)
 
 ## How to read benchmarks {#s5}
 
@@ -89,6 +93,8 @@ Other benchmarks you can explore: Humanity's Last Exam, ARC-AGI (ARC Prize), Ter
 5. **Compare three things: quality, speed, cost.** Pick the lightest model that still passes your standard. Record the model so you can retest when a new one arrives.
 
 About model names: Anthropic writes that every Claude model ID is a pinned snapshot. So your test results belong to a specific ID, and a new model needs a new test.
+
+![A glass funnel narrows many model cubes to a shortlist, tested with a checklist labeled Your tasks, then one choice labeled Pick.](c5-4.webp)
 
 ## How to check {#s8}
 

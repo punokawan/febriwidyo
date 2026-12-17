@@ -1,7 +1,7 @@
 ---
 title: Check If Your AI Agent Is Ready for Production
 lead: A production-readiness checklist for AI agents: measurable success criteria, step limits, error handling, least privilege, guardrails, and tracing.
-heroAlt: A cream porcelain arch gate with a gold checkmark stands over a thick periwinkle-blue glass path that runs from a small server box, beside three round gauges and a checklist with gold ticks, on a large cream podium.
+heroAlt: A cream porcelain arch gate with a gold checkmark stands over a thick royal blue glass path that runs from a small server box, beside three round gauges and a checklist with gold ticks, on a large cream podium.
 ctaKicker: // Summary
 ctaTitle: Want the short version?
 ctaText: Read the quick summary and FAQ on this page.
@@ -27,6 +27,8 @@ An agent that works on your laptop is not necessarily ready for other people. Be
 | 6 | Guardrails | Are input and output checked before use? |
 | 7 | Tracing | Can you see what the agent did, without storing data you do not need? |
 
+![A glass path runs through seven porcelain arch gates with gold checkmarks toward a small server box labeled Ready for production.](d3-2.webp)
+
 ## 1. Measurable success criteria {#s2}
 
 The [Anthropic testing guide](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests), checked December 14, 2026, asks for success criteria that are specific ("Clearly define what you want to achieve.") and measurable ("Use quantitative metrics or well-defined qualitative scales."). It also lists budget and acceptable response time as common criteria. Its safety example: fewer than 0.1% of outputs out of 10,000 trials flagged for toxicity by the content filter. Write your pass mark before testing, not after.
@@ -39,6 +41,8 @@ The same guide recommends evals that mirror your real task distribution, and nam
 
 The same Anthropic article notes that autonomous agents mean higher costs and the potential for compounding errors. It describes stopping conditions as common: "stopping conditions (such as a maximum number of iterations)". The OpenAI guide adds that limiting output tokens reduces the chance of misuse, and limiting user input length helps avoid prompt injection. Set three limits: iterations, output tokens per call, and a budget per task or per day. Anthropic explains monthly spend limits on its [rate limits page](https://platform.claude.com/docs/en/api/rate-limits), checked December 14, 2026, and states that once a spend cap is reached, retries fail until access resumes.
 
+![A small porcelain robot loops on a round glass track, with three gauges labeled Steps, Output and Cost.](d3-3.webp)
+
 ## 4. Handle errors and retries with limits {#s5}
 
 The [Anthropic errors documentation](https://platform.claude.com/docs/en/api/errors), checked December 14, 2026, states that by default the SDK retries a failed request up to two times (three attempts in all), and if the response has a `retry-after` header, the SDK waits as long as it says. Without the SDK, the page asks you to follow `x-should-retry` and `retry-after` in your own code, with backoff and a retry limit. Status 529 means the API is temporarily overloaded. A tier spend-cap 429 has no `retry-after` header and keeps failing until access resumes, so do not retry it forever. Design a fallback: a friendly message to the user, or a queue to try again later.
@@ -50,6 +54,8 @@ The [Claude Agent SDK permissions documentation](https://code.claude.com/docs/en
 ## 6. Guardrails on input and output {#s7}
 
 The [OpenAI Agents SDK guardrails documentation](https://openai.github.io/openai-agents-python/guardrails/), checked December 14, 2026, says guardrails run checks and validations on user input and agent output, and can signal failure with a tripwire. Mind the modes: an input guardrail running in parallel may let the agent consume tokens and run tools before being cancelled, while a guardrail that completes before the agent starts avoids that. Output guardrails always run after the agent completes. For costly or irreversible actions, choose the guardrail that finishes first.
+
+![A glass cable passes two porcelain checkpoints labeled Input check and Output check, with a block labeled Agent between them.](d3-4.webp)
 
 ## 7. Tracing without leaking data {#s8}
 

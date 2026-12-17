@@ -47,6 +47,8 @@ The [MCP documentation](https://modelcontextprotocol.io/docs/getting-started/int
 
 In Claude Code, a [plugin](https://code.claude.com/docs/en/plugins/overview) is a directory of skills, agents, hooks, MCP servers, or other components that is installed and loaded as one unit. Skills and MCP servers still work on their own without a plugin; a plugin helps when you want several components packaged as one unit you can install with one command. **The point:** install one package instead of assembling each piece yourself.
 
+![Four objects: a folder, a recipe card, a plug, and a package box for project, skill, MCP, and plugin.](c7-2.webp)
+
 ## Quick table {#s3}
 
 | You want to add | Use | What it holds | Example |
@@ -73,6 +75,8 @@ Connecting AI to tools means granting access. Hold three rules:
 - **Install only from sources you trust.** The Agent Skills documentation advises using skills only from trusted sources (ones you made yourself or got from Anthropic), because a malicious skill can direct Claude to call tools or run code in ways that do not match its stated purpose. For plugins, the Claude Code documentation says a plugin you install can run code with your user privileges, whatever the marketplace tier.
 - **Grant the smallest permission possible.** Start with read-only if that is enough.
 - **Review before approving any action that changes data.** For MCP, the full guide is [D1: Understand MCP and Limit Tool Permissions](slug:understand-mcp-and-limit-tool-permissions).
+
+![A socket guarded by three gates in a row: trusted source, least access, and review.](c7-3.webp)
 
 ## A 30-minute exercise {#s6}
 

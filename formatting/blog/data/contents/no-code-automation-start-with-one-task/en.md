@@ -26,6 +26,8 @@ Each tool uses its own words, but the structure is the same. The table shows the
 | What it does next | Action: "an event a Zap performs after it is triggered." | Node: "an entry point for retrieving data, a function to process data, or an exit for sending data." | Module: "a building block you use to create a scenario." |
 | Usage unit / one run | Task: the unit Zapier uses to measure usage. | Execution: "a single run of a workflow." | Operation: "a single module run to process data or check for new data." |
 
+![Three objects connected by arrows: a trigger, an action, and a single run.](c6-2.webp)
+
 ## Pick one task {#s2}
 
 A good first task has one clear event, one clear result, and low risk if it goes wrong. Examples: when a form is submitted, add a row to a spreadsheet; when an email arrives with a certain label, send yourself a chat message. Avoid anything that sends messages to other people or deletes data until you trust the flow.
@@ -40,6 +42,8 @@ A good first task has one clear event, one clear result, and low risk if it goes
 6. **Turn it on.** In Zapier you click Publish. In n8n the docs call this publishing, and production workflows then run automatically. In Make you set the schedule in Schedule settings, and an instant trigger runs as data arrives.
 
 Zapier notes that when you test an action step, "Zapier will perform the action on your behalf," so a test can change data in the connected app. Use a test sheet or test folder first. Zapier also says a published Zap only monitors new data that occurs after it is published, so old records are not processed.
+
+![A card labeled Test first connects through a glass pipe to a button labeled Then publish, surrounded by a glass fence.](c6-3.webp)
 
 ## What a run costs {#s4}
 

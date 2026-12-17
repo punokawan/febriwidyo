@@ -37,6 +37,8 @@ Perlu dipahami: AI yang menulis kode tetap bisa membuat kesalahan, termasuk cela
 | Alat pribadi atau internal kecil | Menyimpan data pelanggan tanpa pengamanan |
 | Belajar cara kerja aplikasi | Sistem yang harus selalu andal |
 
+![Timbangan: prototipe kecil di satu sisi, sistem berisiko tinggi di balik pagar di sisi lain.](c9-2.webp)
+
 ## Tiga contoh skenario {#s3}
 
 Ketiga contoh ini skenario ilustrasi yang disusun untuk artikel ini, bukan studi kasus nyata.
@@ -57,6 +59,8 @@ Ketiga contoh ini skenario ilustrasi yang disusun untuk artikel ini, bukan studi
 6. **Perbaiki satu hal per putaran.** Jelaskan masalahnya dengan kata sederhana: "Total tidak bertambah saat saya menambah data."
 7. **Simpan versi yang berjalan** sebelum menambah fitur baru, supaya mudah kembali bila rusak.
 8. **Minta AI menjelaskan** cara kerja bagian yang tidak kamu mengerti.
+
+![Putaran empat tahap: minta, uji, perbaiki satu hal, dan simpan versi yang berjalan.](c9-3.webp)
 
 ## Kesalahan umum {#s5}
 

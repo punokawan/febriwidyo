@@ -19,6 +19,8 @@ A good prompt does not have to be long, but it has to be complete. Use four part
 
 The [Anthropic prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), checked December 14, 2026, offer an analogy: "Think of Claude as a brilliant but new employee who lacks context on your norms and workflows." The model is smart, but it does not know who you are, who the text is for, or what you count as a correct result. Everything you leave out, it has to guess. The four parts below close those gaps.
 
+![Four glass cubes labeled context, task, criteria, and examples lead to a single speech bubble.](c3-2.webp)
+
 ## Part 1: context {#s2}
 
 Describe the situation: who you are, who the result is for, and what it is for. The same Anthropic page says: "The more precisely you explain what you want, the better the result." Context also helps the model understand the reason behind a rule, so it can apply the rule sensibly. The page puts it this way: "Claude can generalize from the explanation."
@@ -106,9 +108,13 @@ Reply to a customer who is angry that the order is late.
 
 This prompt does not say who you are, what the facts are, how long the reply should be, or what must not be promised. The model has to guess all of it, including the arrival time and any compensation. The full prompt above closes those guesses one by one, and you can check the result against the criteria list.
 
+![Two panels: a short prompt leads to a messy reply, while a structured prompt leads to a neat one.](c3-3.webp)
+
 ## Separate instructions from material {#s6}
 
 If the prompt includes a document, a customer message, or pasted data, add markers so the model does not mistake the content for instructions. Anthropic says XML tags "help Claude parse complex prompts unambiguously", and OpenAI writes that "XML tags can help delineate where one piece of content (like a supporting document used for reference) begins and ends." OpenAI also notes that Markdown headers and lists can mark distinct sections of a prompt.
+
+![An instruction card sits above two separate material boxes divided by clear borders.](c3-4.webp)
 
 ## A ready-to-use template {#s7}
 

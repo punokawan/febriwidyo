@@ -140,6 +140,7 @@
 <p>Example: the AI writes a draft, it is checked against a list of criteria, fixed if any fail, and repeated at most 3 times. Choose a loop when result quality can be checked clearly, for instance with automated tests or a criteria list.</p>
 <h3>Agent: the AI chooses the steps</h3>
 <p>Example: "Find 5 competitors, collect their prices, and make a comparison table." The AI decides where to search, which tools to use, and when it is done. Choose an agent when the steps cannot be set in advance and a human can review the result.</p>
+<figure class="inline-fig"><img src="../c8-2.webp" width="960" height="540" alt="Three paths: a straight line for workflow, a circle with a check gate for loop, and a branching path for agent." loading="lazy" decoding="async" /></figure>
 <h2 id="en-s2">Quick table</h2>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Trait</th><th>Workflow</th><th>Loop</th><th>Agent</th></tr></thead><tbody><tr><td>Who picks the steps</td><td>You</td><td>You, with repetition</td><td>The AI</td></tr><tr><td>Predictability</td><td>High</td><td>Medium</td><td>Low</td></tr><tr><td>Cost per task</td><td>Low</td><td>Medium</td><td>High and variable</td></tr><tr><td>Suited to</td><td>Routine tasks</td><td>Measurable quality</td><td>Open-ended tasks</td></tr></tbody></table></div>
 <h2 id="en-s3">Three practical scenarios</h2>
@@ -150,6 +151,7 @@
 <h2 id="en-s4">How much freedom to give</h2>
 <p>Use four safety limits:</p>
 <ol><li><strong>A step and time limit.</strong> Set a maximum number of rounds or minutes.</li><li><strong>The smallest permission.</strong> Read-only if that is enough. Actions that cannot be undone, such as sending, paying, or deleting, need human approval.</li><li><strong>An activity log.</strong> Make sure you can see what the AI did.</li><li><strong>Review points.</strong> A human checks the result before it reaches customers or important systems.</li></ol>
+<figure class="inline-fig"><img src="../c8-3.webp" width="960" height="540" alt="A small robot inside a fence with four limits: time, access, log, and review." loading="lazy" decoding="async" /></figure>
 <h2 id="en-s5">Step-by-step exercise (40 minutes)</h2>
 <ol><li>Pick one task you now do by hand, such as writing a weekly summary.</li><li>Write down the steps. If the path is certain, decide: <strong>workflow</strong>. Done here.</li><li>If quality needs guarding, write 5 checkable criteria, then design a <strong>loop</strong>: write, check, fix, at most 3 rounds.</li><li>Only if the steps truly cannot be set, consider an <strong>agent</strong>, with read-only permission.</li><li>Run it 3 times on test data. Note the time, estimated cost, and number of corrections.</li><li>Compare with doing it by hand. Continue only if it saves time and the result is trustworthy.</li></ol>
 <h2 id="en-s6">Common mistakes</h2>
@@ -218,6 +220,7 @@
 <p>Contoh: AI menulis draf, lalu diperiksa terhadap daftar kriteria, lalu diperbaiki bila ada yang gagal, dan diulang maksimal 3 kali. Pilih loop bila kualitas hasil bisa diperiksa secara jelas, misalnya dengan uji otomatis atau daftar kriteria.</p>
 <h3>Agent: AI memilih langkah</h3>
 <p>Contoh: "Cari 5 kompetitor, kumpulkan harga mereka, dan buat tabel perbandingan." AI memutuskan mencari di mana, alat apa yang dipakai, dan kapan selesai. Pilih agent bila langkahnya tidak bisa ditentukan di muka dan hasilnya bisa ditinjau manusia.</p>
+<figure class="inline-fig"><img src="../c8-2.webp" width="960" height="540" alt="Tiga lintasan: jalur lurus untuk workflow, jalur melingkar dengan pemeriksaan untuk loop, dan jalur bercabang untuk agent." loading="lazy" decoding="async" /></figure>
 <h2 id="id-s2">Tabel ringkas</h2>
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ciri</th><th>Workflow</th><th>Loop</th><th>Agent</th></tr></thead><tbody><tr><td>Siapa memilih langkah</td><td>Kamu</td><td>Kamu, dengan pengulangan</td><td>AI</td></tr><tr><td>Kemudahan diprediksi</td><td>Tinggi</td><td>Sedang</td><td>Rendah</td></tr><tr><td>Biaya per tugas</td><td>Rendah</td><td>Sedang</td><td>Tinggi dan bervariasi</td></tr><tr><td>Cocok untuk</td><td>Tugas rutin</td><td>Mutu bisa diukur</td><td>Tugas terbuka</td></tr></tbody></table></div>
 <h2 id="id-s3">Tiga contoh skenario</h2>
@@ -228,6 +231,7 @@
 <h2 id="id-s4">Seberapa jauh memberi kebebasan</h2>
 <p>Gunakan empat batas pengaman:</p>
 <ol><li><strong>Batas langkah dan waktu.</strong> Tentukan maksimal putaran atau menit.</li><li><strong>Izin sekecil mungkin.</strong> Baca saja bila cukup. Tindakan yang tidak bisa dibatalkan, seperti mengirim, membayar, atau menghapus, perlu persetujuan manusia.</li><li><strong>Catatan kegiatan.</strong> Pastikan kamu bisa melihat apa saja yang dikerjakan AI.</li><li><strong>Titik tinjau.</strong> Manusia memeriksa hasil sebelum keluar ke pelanggan atau sistem penting.</li></ol>
+<figure class="inline-fig"><img src="../c8-3.webp" width="960" height="540" alt="Robot kecil di dalam pagar dengan empat batas: waktu, izin, catatan, dan tinjauan." loading="lazy" decoding="async" /></figure>
 <h2 id="id-s5">Latihan langkah demi langkah (40 menit)</h2>
 <ol><li>Pilih satu tugas yang sekarang kamu kerjakan manual, misalnya membuat ringkasan mingguan.</li><li>Tulis langkahnya. Bila jalurnya pasti, putuskan: <strong>workflow</strong>. Selesai di sini.</li><li>Bila mutu perlu dijaga, tulis 5 kriteria yang bisa dicek, lalu rancang <strong>loop</strong>: tulis, cek, perbaiki, maksimal 3 putaran.</li><li>Hanya bila langkahnya benar-benar tidak bisa ditentukan, pertimbangkan <strong>agent</strong>, dengan izin baca saja.</li><li>Jalankan 3 kali dengan data uji. Catat waktu, biaya perkiraan, dan jumlah koreksi.</li><li>Bandingkan dengan mengerjakan manual. Lanjutkan hanya bila hemat waktu dan hasilnya bisa dipercaya.</li></ol>
 <h2 id="id-s6">Kesalahan umum</h2>

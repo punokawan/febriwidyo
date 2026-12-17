@@ -41,6 +41,8 @@ Contoh: AI menulis draf, lalu diperiksa terhadap daftar kriteria, lalu diperbaik
 
 Contoh: "Cari 5 kompetitor, kumpulkan harga mereka, dan buat tabel perbandingan." AI memutuskan mencari di mana, alat apa yang dipakai, dan kapan selesai. Pilih agent bila langkahnya tidak bisa ditentukan di muka dan hasilnya bisa ditinjau manusia.
 
+![Tiga lintasan: jalur lurus untuk workflow, jalur melingkar dengan pemeriksaan untuk loop, dan jalur bercabang untuk agent.](c8-2.webp)
+
 ## Tabel ringkas {#s2}
 
 | Ciri | Workflow | Loop | Agent |
@@ -68,6 +70,8 @@ Gunakan empat batas pengaman:
 2. **Izin sekecil mungkin.** Baca saja bila cukup. Tindakan yang tidak bisa dibatalkan, seperti mengirim, membayar, atau menghapus, perlu persetujuan manusia.
 3. **Catatan kegiatan.** Pastikan kamu bisa melihat apa saja yang dikerjakan AI.
 4. **Titik tinjau.** Manusia memeriksa hasil sebelum keluar ke pelanggan atau sistem penting.
+
+![Robot kecil di dalam pagar dengan empat batas: waktu, izin, catatan, dan tinjauan.](c8-3.webp)
 
 ## Latihan langkah demi langkah (40 menit) {#s5}
 

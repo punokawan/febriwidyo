@@ -30,6 +30,8 @@ Akibatnya praktis: nada yakin tidak membuktikan jawabannya benar. Nama, angka, t
 
 Teknik pada langkah 1 dan 2 membantu, tetapi tidak menghapus kesalahan sepenuhnya. Dokumentasi Anthropic menyatakan teknik-teknik itu tidak menghilangkan halusinasi secara total.
 
+![Empat pijakan kaca berundak dengan ikon tanda tanya, kutipan, kaca pembesar, dan perisai menggambarkan empat langkah cek fakta.](c4-2.webp)
+
 ## Apa yang terjadi pada obrolanmu {#s3}
 
 Setiap layanan punya aturan sendiri. Tabel ini merangkum yang tertulis di halaman bantuan resmi, dicek 14 Desember 2026.
@@ -55,6 +57,8 @@ Halaman resmi di atas menjelaskan pengaturan, bukan tata krama berbagi data, jad
 - Jangan menempelkan kata sandi, kunci API, atau data kartu ke obrolan mana pun.
 - Untuk topik sensitif yang tidak bisa disamarkan, pakai mode sementara atau mode penyamaran bila layanannya menyediakan, dan periksa dulu pengaturan layanan itu.
 - Setelah selesai, hapus obrolan yang memuat data yang tidak ingin kamu simpan.
+
+![Selembar teks dengan nama, telepon, dan alamat ditutup pita penyamar sebelum masuk ke kartu obrolan.](c4-3.webp)
 
 ## Cara memeriksa {#s5}
 

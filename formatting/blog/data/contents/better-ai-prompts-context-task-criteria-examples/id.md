@@ -19,6 +19,8 @@ Prompt yang baik tidak harus panjang, tetapi harus lengkap. Pakai empat bagian: 
 
 Dokumentasi [Anthropic tentang praktik prompting](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), dicek 14 Desember 2026, memberi perumpamaan: "Think of Claude as a brilliant but new employee who lacks context on your norms and workflows." Model pintar, tetapi ia tidak tahu siapa kamu, untuk siapa tulisannya, dan seperti apa hasil yang kamu anggap benar. Semua yang tidak kamu tulis harus ia tebak. Empat bagian di bawah ini menutup tebakan itu.
 
+![Empat kubus kaca berlabel konteks, tugas, kriteria, dan contoh mengarah ke satu gelembung percakapan.](c3-2.webp)
+
 ## Bagian 1: konteks {#s2}
 
 Ceritakan situasinya: siapa kamu, untuk siapa hasilnya, dan untuk apa. Halaman Anthropic yang sama menyatakan: "The more precisely you explain what you want, the better the result." Konteks juga membantu model memahami alasan di balik sebuah aturan, sehingga ia bisa menerapkannya dengan wajar. Halaman itu menulis: "Claude can generalize from the explanation."
@@ -106,9 +108,13 @@ Balas pelanggan yang marah karena pesanan telat.
 
 Prompt ini tidak menyebut siapa kamu, apa faktanya, seberapa panjang balasannya, dan apa yang tidak boleh dijanjikan. Model harus menebak semuanya, termasuk jam tiba dan kompensasi. Prompt lengkap di atas menutup tebakan itu satu per satu, dan hasilnya bisa kamu periksa terhadap daftar kriteria.
 
+![Dua panel: prompt singkat menghasilkan balasan berantakan, prompt terstruktur menghasilkan balasan rapi.](c3-3.webp)
+
 ## Pisahkan instruksi dari bahan {#s6}
 
 Bila prompt memuat dokumen, pesan pelanggan, atau data tempelan, beri penanda supaya model tidak mengira isinya perintah. Anthropic menyebut tag XML "help Claude parse complex prompts unambiguously", dan OpenAI menulis bahwa "XML tags can help delineate where one piece of content (like a supporting document used for reference) begins and ends." Header dan daftar Markdown juga disebut OpenAI bisa menandai bagian prompt yang berbeda.
+
+![Kartu instruksi di atas dan dua kotak bahan terpisah di bawahnya dengan pembatas jelas.](c3-4.webp)
 
 ## Templat siap pakai {#s7}
 
