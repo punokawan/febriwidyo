@@ -1,0 +1,117 @@
+{
+  "slug": "free-api-tiers-what-you-can-and-cannot-do",
+  "status": "draft",
+  "series": "F",
+  "date": "2027-02-24",
+  "dateLabel": {
+    "id": "Perkiraan terbit",
+    "en": "Planned"
+  },
+  "catLabel": {
+    "id": "AI tools",
+    "en": "AI tools"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 5,
+    "en": 5
+  },
+  "hero": "t5-1",
+  "seo": {
+    "ogImage": "t5-1.webp",
+    "twitterImage": "t5-1.webp",
+    "ldImage": "t5-1.webp",
+    "dateModified": "2026-12-17"
+  },
+  "related": [
+    "safe-api-key-habits-store-limit-rotate-leaked",
+    "ai-can-be-wrong-check-facts-protect-your-data"
+  ],
+  "card": {
+    "id": "Kenali batas paket gratis API AI (Gemini, Groq, OpenRouter, Cloudflare) per Desember 2026: kuota harian, larangan data sensitif, dan aturan wilayah EEA/UK.",
+    "en": "Know the rules of free AI API tiers (Gemini, Groq, OpenRouter, Cloudflare) as of December 2026: daily quotas, data-training terms, and regional restrictions."
+  },
+  "sc": {
+    "cat": {
+      "id": "AI tools",
+      "en": "AI tools"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa memeriksa batas penggunaan paket API gratis.",
+      "en": "After reading, you can check usage limits on free API plans."
+    },
+    "lvl": "beg",
+    "date": {
+      "id": "Perkiraan terbit: 24 Feb 2027",
+      "en": "Est. publish: 24 Feb 2027"
+    }
+  },
+  "code": "F5",
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Kuota Paket Gratis API: Apa yang Boleh dan Tidak",
+      "en": "Free API Tiers: What You Can and Cannot Do"
+    }
+  },
+  "imgAlt": {
+    "id": "Ilustrasi porselen tiket bertuliskan FREE TIER, kaca pembesar di atas tulisan kecil, alat ukur kuota harian, dan perisai gembok data.",
+    "en": "Porcelain illustration of a ticket labeled FREE TIER, a magnifying glass over small print, a daily quota gauge, and a data padlock shield."
+  },
+  "rm": {
+    "sum": {
+      "en": "Free tier quotas and usage terms of API providers, checked against official pages.",
+      "id": "Batas kuota gratis penyedia API dan syarat pakainya, dicek dari halaman resmi."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Beginner to intermediate"
+        ],
+        [
+          "Schedule",
+          "Estimated 24 Feb 2027"
+        ],
+        [
+          "Type",
+          "Changes fast"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Pemula ke menengah"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 24 Feb 2027"
+        ],
+        [
+          "Jenis",
+          "Cepat basi"
+        ]
+      ]
+    }
+  },
+  "idx": {
+    "cat": "ai-tools",
+    "level": "beg",
+    "tags": "free tier api quota privacy gemini groq cloudflare",
+    "sTag": {
+      "id": {
+        "text": "Serial F · 11/14",
+        "title": "Bagian 11 dari 14, Serial F"
+      },
+      "en": {
+        "text": "Series F · 11/14",
+        "title": "Part 11 of 14, Series F"
+      }
+    }
+  },
+  "glosarium": [
+    "api-key",
+    "rate-limiting",
+    "token"
+  ]
+}

@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Model Gateways (OpenRouter): Pros and Cons</title>
+<meta name="description" content="An honest look at OpenRouter as an AI model gateway: one API for hundreds of models, 5.5% credit fees, BYOK rules, automatic fallbacks, and ZDR trade-offs." />
+<link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/model-gateways-openrouter-pros-and-cons/en/" />
+<link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/model-gateways-openrouter-pros-and-cons/en/" />
+<link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/model-gateways-openrouter-pros-and-cons/id/" />
+<link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/model-gateways-openrouter-pros-and-cons/id/" />
+<link rel="icon" href="../../assets/favicon-green.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../assets/site.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../../assets/preview.css" />
+<style id="theme">:root{--accent:#2f6b14;}</style>
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/model-gateways-openrouter-pros-and-cons/en/" />
+<meta property="og:title" content="Model Gateways (OpenRouter): Pros and Cons" />
+<meta property="og:description" content="An honest look at OpenRouter as an AI model gateway: one API for hundreds of models, 5.5% credit fees, BYOK rules, automatic fallbacks, and ZDR trade-offs." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/model-gateways-openrouter-pros-and-cons/t2-1.webp" />
+<meta property="og:image:alt" content="Porcelain illustration of an arched gateway with a glowing core, one thick glass pipe going in, five thin pipes leading out to five cubes, and a shield with a keyhole." />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Model Gateways (OpenRouter): Pros and Cons" />
+<meta name="twitter:description" content="An honest look at OpenRouter as an AI model gateway: one API for hundreds of models, 5.5% credit fees, BYOK rules, automatic fallbacks, and ZDR trade-offs." />
+<meta name="twitter:image" content="https://punokawan.github.io/febriwidyo/blog/model-gateways-openrouter-pros-and-cons/t2-1.webp" />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Model Gateways (OpenRouter): Pros and Cons",
+      "alternativeHeadline": "Gateway Model (OpenRouter): Untung dan Ruginya",
+      "description": "An honest look at OpenRouter as an AI model gateway: one API for hundreds of models, 5.5% credit fees, BYOK rules, automatic fallbacks, and ZDR trade-offs.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo",
+        "url": "https://punokawan.github.io/febriwidyo/"
+      },
+      "datePublished": "2027-02-10",
+      "dateModified": "2026-12-17",
+      "url": "https://punokawan.github.io/febriwidyo/blog/model-gateways-openrouter-pros-and-cons/en/",
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/model-gateways-openrouter-pros-and-cons/en/",
+      "image": "https://punokawan.github.io/febriwidyo/blog/model-gateways-openrouter-pros-and-cons/t2-1.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are per-token prices higher on OpenRouter than calling providers directly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On PayGo Standard, OpenRouter passes through underlying provider token prices with zero per-token markup. However, buying credits incurs a 5.5% fee with a $0.80 minimum for cards, or a 5% fee for crypto. Your effective spend therefore runs roughly five percent above direct provider billing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does OpenRouter BYOK (Bring Your Own Keys) pricing work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When you plug your own provider keys into OpenRouter, pay-as-you-go accounts include a free allowance of up to $25,000 per month measured at OpenRouter list prices. Usage beyond that monthly allowance incurs a 5% fee deducted from your OpenRouter credit balance. Remember to declare direct ZDR agreements on workspace keys."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does enabling ZDR on OpenRouter mean zero data is ever inspected or logged?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enforcing ZDR restricts routing to endpoints that do not routinely store prompts or train on your data. Still, OpenRouter logs request metadata like token counts and latency, and screens traffic in flight for CSAM under its October 2026 policy. In addition, Batch API does not support ZDR and web-search tools are blocked."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When is calling a direct provider API better than using OpenRouter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Call providers directly when your app relies heavily on one model at scale, needs brand-new native parameters immediately, or requires a direct compliance contract with a single vendor. Direct calls also remove an extra network hop, avoid a single gateway point of failure, and save the 5.5% credit purchase fee."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://punokawan.github.io/febriwidyo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://punokawan.github.io/febriwidyo/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Model Gateways (OpenRouter): Pros and Cons",
+          "item": "https://punokawan.github.io/febriwidyo/blog/model-gateways-openrouter-pros-and-cons/en/"
+        }
+      ]
+    }
+  ]
+}</script>
+<script id="fw-config" type="application/json">{"page":"en","titles":{"id":"Gateway Model (OpenRouter): Untung dan Ruginya","en":"Model Gateways (OpenRouter): Pros and Cons"},"descriptions":{"id":"Ulasan jujur untung rugi memakai OpenRouter sebagai gateway AI: satu API ratusan model, biaya top-up 5,5%, aturan BYOK, fallback otomatis, dan batas ZDR.","en":"An honest look at OpenRouter as an AI model gateway: one API for hundreds of models, 5.5% credit fees, BYOK rules, automatic fallbacks, and ZDR trade-offs."},"faq":{"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Apakah harga token di OpenRouter lebih mahal dari penyedia aslinya?","acceptedAnswer":{"@type":"Answer","text":"Pada paket PayGo Standard, OpenRouter meneruskan tarif per token dari penyedia tanpa markup tambahan. Namun kamu tetap membayar biaya pembelian kredit sebesar 5,5% dengan minimal $0,80 bila memakai kartu, atau 5% bila memakai kripto. Jadi biaya efektifnya sedikit lebih tinggi sekitar lima persen dibanding membayar langsung."}},{"@type":"Question","name":"Bagaimana aturan biaya BYOK (Bring Your Own Keys) di OpenRouter?","acceptedAnswer":{"@type":"Answer","text":"Jika kamu menautkan kunci API milikmu sendiri ke OpenRouter, kamu mendapat kuota gratis hingga $25.000 per bulan dihitung berdasarkan harga daftar inferensi. Pemakaian BYOK di atas batas tersebut dikenakan biaya 5% yang dipotong dari saldo kredit OpenRouter. Pastikan juga status ZDR kunci BYOK dideklarasikan di pengaturan workspace."}},{"@type":"Question","name":"Apakah mengaktifkan ZDR di OpenRouter berarti tidak ada data yang diproses perantara?","acceptedAnswer":{"@type":"Answer","text":"ZDR memastikan endpoint penyedia terpilih tidak menyimpan atau melatih model memakai prompt dan jawabanmu secara rutin. Meski begitu, OpenRouter tetap mencatat metadata seperti jumlah token dan latensi, serta melakukan pemindaian keamanan CSAM saat transit. Selain itu, Batch API tidak mendukung ZDR dan tool pencarian web akan ditolak."}},{"@type":"Question","name":"Kapan sebaiknya tetap memakai API penyedia langsung dibanding OpenRouter?","acceptedAnswer":{"@type":"Answer","text":"Pilih API penyedia langsung jika aplikasimu hanya memakai satu model utama bervolume besar, membutuhkan fitur paling baru yang belum tersedia di gateway, atau terikat kontrak kepatuhan data langsung dengan penyedia. Menggunakan jalur langsung juga menghilangkan satu titik gagal perantara dan menghemat biaya transaksi pembelian kredit 5,5%."}}]},"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Are per-token prices higher on OpenRouter than calling providers directly?","acceptedAnswer":{"@type":"Answer","text":"On PayGo Standard, OpenRouter passes through underlying provider token prices with zero per-token markup. However, buying credits incurs a 5.5% fee with a $0.80 minimum for cards, or a 5% fee for crypto. Your effective spend therefore runs roughly five percent above direct provider billing."}},{"@type":"Question","name":"How does OpenRouter BYOK (Bring Your Own Keys) pricing work?","acceptedAnswer":{"@type":"Answer","text":"When you plug your own provider keys into OpenRouter, pay-as-you-go accounts include a free allowance of up to $25,000 per month measured at OpenRouter list prices. Usage beyond that monthly allowance incurs a 5% fee deducted from your OpenRouter credit balance. Remember to declare direct ZDR agreements on workspace keys."}},{"@type":"Question","name":"Does enabling ZDR on OpenRouter mean zero data is ever inspected or logged?","acceptedAnswer":{"@type":"Answer","text":"Enforcing ZDR restricts routing to endpoints that do not routinely store prompts or train on your data. Still, OpenRouter logs request metadata like token counts and latency, and screens traffic in flight for CSAM under its October 2026 policy. In addition, Batch API does not support ZDR and web-search tools are blocked."}},{"@type":"Question","name":"When is calling a direct provider API better than using OpenRouter?","acceptedAnswer":{"@type":"Answer","text":"Call providers directly when your app relies heavily on one model at scale, needs brand-new native parameters immediately, or requires a direct compliance contract with a single vendor. Direct calls also remove an extra network hop, avoid a single gateway point of failure, and save the 5.5% credit purchase fee."}}]}},"copy":{"id":{"copy":"Salin","done":"Tersalin","fail":"Gagal menyalin","aria":"Salin perintah"},"en":{"copy":"Copy","done":"Copied!","fail":"Copy failed","aria":"Copy command"}},"checklist":{"id":{"count":"{x} dari {n} selesai","reset":"Reset centang","note":"Centangmu hanya tersimpan di browser ini."},"en":{"count":"{x} of {n} done","reset":"Reset checks","note":"Your checks are saved only in this browser."}}}</script>
+</head><body data-pm-key="model-gateways-openrouter-pros-and-cons-pm">
+<div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
+<div lang="en" data-language="en">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="false">ID</a><a href="./" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>AI tools</span></nav>
+      <p class="kicker">Series F · Hacks, Tips and Tricks · F2 <span class="badge-draft">Draft · Preview</span></p>
+      <h1>Model Gateways (OpenRouter): Pros and Cons</h1>
+      <p class="lead">An honest look at OpenRouter as an AI model gateway: one API for hundreds of models, 5.5% credit fees, BYOK rules, automatic fallbacks, and ZDR trade-offs.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2027-02-10">Planned Feb 10, 2027</time><span class="dot">·</span><span>5 min read</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../t2-1.webp" width="960" height="540" alt="Porcelain illustration of an arched gateway with a glowing core, one thick glass pipe going in, five thin pipes leading out to five cubes, and a shield with a keyhole." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">What you get from one OpenRouter door</a></li><li><a href="#en-s2">Hidden costs and trade-offs you must know</a></li><li><a href="#en-s3">A safe provider routing and ZDR example</a></li><li><a href="#en-s4">When to use OpenRouter and when to go straight to the original provider</a></li><li><a href="#en-s5">Notes that change the decision</a></li><li><a href="#en-s6">Sources and attribution</a></li><li><a href="#en-faq">FAQ</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Quick summary</h2><ol><li><span>OpenRouter gives you one API key and one balance for hundreds of models, but buying credits by card carries a 5.5% fee (minimum $0.80).</span></li><li><span>A gateway adds one network hop and one point of failure. ZDR (zero data retention) has limits you should read.</span></li><li><span>Use it to compare many models and prototype fast. For high-volume core traffic or very sensitive data, consider a direct provider API.</span></li></ol></div>
+<p>A model gateway offers a shortcut: one door to many providers. This guide weighs the pros and cons for beginners and solo builders. Team-scale gateway architecture is covered in another series. All numbers were checked on 17 Dec 2026 and change quickly, so check the official OpenRouter docs before you decide. For direct providers, see <a href="../../choosing-an-inference-api-provider-models-cost-limits/en/">F1</a>.</p>
+<h2 id="en-s1">What you get from one OpenRouter door</h2>
+<ul><li>One API key, one balance, and one OpenAI-compatible SDK format for hundreds of models across providers.</li><li>Automatic fallback when one host has an outage.</li><li>A credit limit per API key (<code>limit</code>, <code>limit_reset</code>).</li><li>Routing selectors such as <code>:floor</code>, <code>:nitro</code>, and <code>provider.order</code>.</li></ul>
+<figure class="inline-fig"><img src="../t2-2.webp" width="960" height="540" alt="Comparison diagram of the direct path, App to OpenAI, Claude, or Gemini, and the gateway path, App to OpenRouter to the provider, with the extra hop and fallback marked." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s2">Hidden costs and trade-offs you must know</h2>
+<h3>Credit purchase fees and BYOK</h3>
+<p>Standard token prices are passed through with no markup, but buying credits carries a fee: 5.5% for cards (minimum $0.80) and 5% for crypto. With BYOK (Bring Your Own Keys, using your own provider keys), usage is free up to $25,000 per month (measured at inference list prices). Above that, a 5% fee is deducted from your OpenRouter credit balance.</p>
+<p>Estimate: for a small $20 per month bill, the 5.5% card fee is only about $1.10 per month. That is often worth the integration time saved while you are still trying many models.</p>
+<p>Models labeled <code>:free</code> are limited to 50 requests per day by default, or 1,000 requests per day after buying at least 10 credits.</p>
+<h3>Latency and a single point of failure</h3>
+<p>A gateway adds one network hop between your app and the model provider. If OpenRouter has an outage, every model is affected unless you keep a direct path as a backup (see <a href="../../avoid-api-lock-in-plan-a-backup-provider/en/">F14</a>).</p>
+<h3>Privacy and ZDR</h3>
+<p>OpenRouter groups endpoints into three: ZDR, Safety Retention, and Retention and Training. Some key limits according to the official docs (policy of 27 Oct 2026):</p>
+<ul><li>Every request, including ZDR ones, still goes through CSAM scanning in transit.</li><li>The Batch API does not support ZDR.</li><li>When ZDR is forced on, the built-in Web Search and Web Fetch tools are rejected.</li></ul>
+<p>ZDR can be forced through account privacy settings, Guardrails, or per request with <code>provider.zdr: true</code>.</p>
+<figure class="inline-fig"><img src="../t2-3.webp" width="960" height="540" alt="Comparison card of OpenRouter's three data policy levels: ZDR, Safety Retention, and Retention and Training." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s3">A safe provider routing and ZDR example</h2>
+<p><strong>Where and which account: API calls to OpenRouter from your own code, with your OpenRouter key in an environment variable.</strong> The payload below pins the provider, turns off fallbacks, and forces ZDR. Fill in the model and provider names you need.</p>
+<pre><code>{
+  "model": "anthropic/claude-sonnet-5-5",
+  "messages": [{ "role": "user", "content": "Summarize this paragraph in 3 points." }],
+  "provider": {
+    "order": ["Anthropic"],
+    "allow_fallbacks": false,
+    "data_collection": "deny",
+    "zdr": true
+  }
+}</code></pre>
+<p>With <code>allow_fallbacks</code> set to <code>false</code>, the request fails if that provider is down, so choose this setting only when your data matters more than availability.</p>
+<p>How to check: send one test request and confirm it succeeds, then match each <code>provider</code> field above against the Provider Routing and Provider Logging pages listed under Sources.</p>
+<h2 id="en-s4">When to use OpenRouter and when to go straight to the original provider</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Criterion</th><th>Use OpenRouter</th><th>Use the direct API</th></tr></thead><tbody><tr><td>Number of models</td><td>You swap between many models often</td><td>One main model</td></tr><tr><td>Volume</td><td>Small to medium</td><td>Large and steady</td></tr><tr><td>Data</td><td>Public or not sensitive</td><td>Confidential or under a compliance contract</td></tr><tr><td>Features</td><td>Common features are enough</td><td>You need the newest features not yet in the gateway</td></tr></tbody></table></div>
+<p>Opinion: use OpenRouter when comparing many models, prototyping fast, or needing a ready-made fallback. Move high-volume core traffic or very sensitive data to a direct provider API, or to BYOK with a direct ZDR agreement.</p>
+<figure class="inline-fig"><img src="../t2-4.webp" width="960" height="540" alt="Quick decision matrix, Use OpenRouter or Use Direct API, based on four criteria." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s5">Notes that change the decision</h2>
+<ul><li>Card and BYOK fee percentages, the daily limit for free models, and the ZDR policy can change at any time. Check the official docs before topping up.</li><li>If a BYOK key has a direct ZDR agreement with its provider, declare that status in the workspace settings so ZDR routing treats it correctly.</li></ul>
+<h2 id="en-s6">Sources and attribution</h2>
+<p>Official documentation (checked 17 Dec 2026).</p>
+<ul><li><a href="https://openrouter.ai/docs/faq" rel="noopener">openrouter.ai: FAQ</a></li><li><a href="https://openrouter.ai/docs/guides/overview/auth/byok" rel="noopener">openrouter.ai: BYOK</a></li><li><a href="https://openrouter.ai/docs/guides/routing/provider-selection" rel="noopener">openrouter.ai: Provider routing</a></li><li><a href="https://openrouter.ai/docs/guides/privacy/provider-logging" rel="noopener">openrouter.ai: Provider logging</a></li><li><a href="https://openrouter.ai/docs/api_reference/limits" rel="noopener">openrouter.ai: Limits</a></li></ul>
+<h2 id="en-faq">FAQ</h2>
+<div class="faq-list"><details class="faq-item"><summary>Are per-token prices higher on OpenRouter than calling providers directly?</summary><p>On PayGo Standard, OpenRouter passes through underlying provider token prices with zero per-token markup. However, buying credits incurs a 5.5% fee with a $0.80 minimum for cards, or a 5% fee for crypto. Your effective spend therefore runs roughly five percent above direct provider billing.</p></details>
+<details class="faq-item"><summary>How does OpenRouter BYOK (Bring Your Own Keys) pricing work?</summary><p>When you plug your own provider keys into OpenRouter, pay-as-you-go accounts include a free allowance of up to $25,000 per month measured at OpenRouter list prices. Usage beyond that monthly allowance incurs a 5% fee deducted from your OpenRouter credit balance. Remember to declare direct ZDR agreements on workspace keys.</p></details>
+<details class="faq-item"><summary>Does enabling ZDR on OpenRouter mean zero data is ever inspected or logged?</summary><p>Enforcing ZDR restricts routing to endpoints that do not routinely store prompts or train on your data. Still, OpenRouter logs request metadata like token counts and latency, and screens traffic in flight for CSAM under its October 2026 policy. In addition, Batch API does not support ZDR and web-search tools are blocked.</p></details>
+<details class="faq-item"><summary>When is calling a direct provider API better than using OpenRouter?</summary><p>Call providers directly when your app relies heavily on one model at scale, needs brand-new native parameters immediately, or requires a direct compliance contract with a single vendor. Direct calls also remove an extra network hop, avoid a single gateway point of failure, and save the 5.5% credit purchase fee.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Next: F3</h2><p>With the API side sorted, continue to F3: VPS Picks for AI Builders.</p></div><a class="btn btn-lime" href="../../vps-picks-for-ai-builders/en/">Read F3</a></div>
+      <nav class="series-pager" aria-label="Series F navigation"><a class="sp-prev" href="../../choosing-an-inference-api-provider-models-cost-limits/en/" rel="prev"><span class="sp-dir">← Previous · F1</span><span class="sp-title">Choosing an Inference API Provider: Models, Cost, Limits</span></a><a class="sp-next" href="../../vps-picks-for-ai-builders/en/" rel="next"><span class="sp-dir">Next · F3 →</span><span class="sp-title">VPS Picks for AI Builders</span></a></nav><p class="sp-meta">Series F · Part 9 of 14 · <a href="../../series-hacks-tips-and-tricks/en/">See the whole series →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and the FAQ on this page.</p><a class="btn btn-lime btn-block" href="#en-faq">Open the FAQ</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>Hacks, Tips and Tricks</h3><p>Series F, part 9 of 14.</p><a class="more" href="../../series-hacks-tips-and-tricks/en/">See the whole series →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">See all articles →</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../resilient-system-design-timeouts-retries-ai-fallbacks/en/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../resilient-system-design-timeouts-retries-ai-fallbacks/2026-12-09-sd6-hero-a-v1-800.webp 800w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../resilient-system-design-timeouts-retries-ai-fallbacks/2026-12-09-sd6-hero-a-v1-800.webp" width="800" height="450" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span></div><h3><a href="../../resilient-system-design-timeouts-retries-ai-fallbacks/en/">Resilient AI Design: Timeouts, Retries, and Fallbacks</a></h3><p><a class="more" href="../../resilient-system-design-timeouts-retries-ai-fallbacks/en/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../safe-api-key-habits-store-limit-rotate-leaked/en/" tabindex="-1" aria-hidden="true"><img src="../../safe-api-key-habits-store-limit-rotate-leaked/t10-1.webp" width="1664" height="936" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="../../safe-api-key-habits-store-limit-rotate-leaked/en/">Safe API Key Habits: Store, Limit, Rotate If Leaked</a></h3><p><a class="more" href="../../safe-api-key-habits-store-limit-rotate-leaked/en/">Read article →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
+</div>
+<div lang="id" data-language="id" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="true">ID</a><a href="./" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>AI tools</span></nav>
+      <p class="kicker">Serial F · Hacks, Tips and Tricks · F2 <span class="badge-draft">Draf · Pratinjau</span></p>
+      <h1>Gateway Model (OpenRouter): Untung dan Ruginya</h1>
+      <p class="lead">Ulasan jujur untung rugi memakai OpenRouter sebagai gateway AI: satu API ratusan model, biaya top-up 5,5%, aturan BYOK, fallback otomatis, dan batas ZDR.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2027-02-10">Perkiraan terbit 10 Feb 2027</time><span class="dot">·</span><span>5 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../t2-1.webp" width="960" height="540" alt="Ilustrasi porselen gerbang lengkung dengan inti bercahaya, satu pipa kaca tebal masuk, lima pipa tipis keluar ke lima kubus, dan perisai berlubang kunci." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">Apa yang didapat dari satu pintu OpenRouter</a></li><li><a href="#id-s2">Biaya tersembunyi dan kompromi yang wajib diketahui</a></li><li><a href="#id-s3">Contoh konfigurasi routing penyedia dan ZDR yang aman</a></li><li><a href="#id-s4">Kapan pakai OpenRouter dan kapan langsung ke penyedia asli</a></li><li><a href="#id-s5">Catatan yang mengubah keputusan</a></li><li><a href="#id-s6">Sumber dan atribusi</a></li><li><a href="#id-faq">Tanya jawab</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>OpenRouter memberi satu API key dan satu saldo untuk ratusan model, tetapi pembelian kredit lewat kartu kena biaya 5,5% (minimal $0,80).</span></li><li><span>Gateway menambah satu perantara jaringan dan satu titik gagal. ZDR (zero data retention) punya batas yang perlu kamu baca.</span></li><li><span>Pakai untuk membandingkan banyak model dan prototipe cepat. Untuk trafik inti bervolume tinggi atau data sangat sensitif, pertimbangkan API penyedia langsung.</span></li></ol></div>
+<p>Gateway model menawarkan jalan pintas: satu pintu untuk banyak penyedia. Panduan ini menimbang untung dan ruginya untuk pemula dan builder solo. Arsitektur gateway skala tim dibahas di seri lain. Semua angka dicek pada 17 Des 2026 dan cepat berubah, jadi cek dokumentasi resmi OpenRouter sebelum memutuskan. Untuk pilihan penyedia langsung, lihat <a href="../../choosing-an-inference-api-provider-models-cost-limits/en/">F1</a>.</p>
+<h2 id="id-s1">Apa yang didapat dari satu pintu OpenRouter</h2>
+<ul><li>Satu API key, satu saldo, dan satu format SDK yang kompatibel dengan OpenAI untuk ratusan model lintas penyedia.</li><li>Fallback otomatis saat satu host gangguan.</li><li>Batas kredit per API key (<code>limit</code>, <code>limit_reset</code>).</li><li>Pemilih routing seperti <code>:floor</code>, <code>:nitro</code>, dan <code>provider.order</code>.</li></ul>
+<figure class="inline-fig"><img src="../t2-2.webp" width="960" height="540" alt="Diagram perbandingan jalur langsung, Aplikasi ke OpenAI, Claude, atau Gemini, dan jalur gateway, Aplikasi ke OpenRouter lalu ke penyedia, dengan tambahan hop dan fallback ditandai." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s2">Biaya tersembunyi dan kompromi yang wajib diketahui</h2>
+<h3>Biaya isi kredit dan BYOK</h3>
+<p>Harga token standar diteruskan tanpa markup, tetapi pembelian kredit kena biaya: kartu 5,5% (minimal $0,80) dan kripto 5%. Dengan BYOK (Bring Your Own Keys, memakai kunci penyedia milikmu sendiri), pemakaian gratis hingga $25.000 per bulan (dihitung dari harga daftar inferensi). Di atas itu dikenai biaya 5% yang dipotong dari saldo kredit OpenRouter.</p>
+<p>Perkiraan: untuk tagihan kecil $20 per bulan, biaya kartu 5,5% hanya sekitar $1,10 per bulan. Biaya itu sering sepadan dengan waktu integrasi yang terhemat saat kamu masih mencoba banyak model.</p>
+<p>Model berlabel <code>:free</code> dibatasi 50 permintaan per hari secara bawaan, atau 1.000 permintaan per hari setelah membeli minimal 10 kredit.</p>
+<h3>Latensi dan satu titik gagal</h3>
+<p>Gateway menambah satu perantara jaringan di antara aplikasimu dan penyedia model. Kalau OpenRouter gangguan, semua model ikut terdampak kecuali kamu punya jalur langsung sebagai cadangan (lihat <a href="../../avoid-api-lock-in-plan-a-backup-provider/en/">F14</a>).</p>
+<h3>Privasi dan ZDR</h3>
+<p>OpenRouter mengelompokkan endpoint menjadi tiga: ZDR, Safety Retention, dan Retention and Training. Beberapa batas penting menurut dokumentasi resmi (kebijakan 27 Okt 2026):</p>
+<ul><li>Semua permintaan, termasuk yang ZDR, tetap melewati pemindaian CSAM saat transit.</li><li>Batch API tidak mendukung ZDR.</li><li>Saat ZDR dipaksa aktif, tool Web Search dan Web Fetch bawaan ditolak.</li></ul>
+<p>ZDR bisa dipaksa lewat pengaturan privasi akun, Guardrails, atau per permintaan dengan <code>provider.zdr: true</code>.</p>
+<figure class="inline-fig"><img src="../t2-3.webp" width="960" height="540" alt="Kartu perbandingan tiga tingkat kebijakan data OpenRouter: ZDR, Safety Retention, dan Retention and Training." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s3">Contoh konfigurasi routing penyedia dan ZDR yang aman</h2>
+<p><strong>Tempat dan akun: panggilan API ke OpenRouter dari kode milikmu, dengan kunci OpenRouter di variabel lingkungan.</strong> Payload berikut mengunci penyedia, mematikan fallback, dan memaksa ZDR. Isi nama model dan penyedia sesuai kebutuhanmu.</p>
+<pre><code>{
+  "model": "anthropic/claude-sonnet-5-5",
+  "messages": [{ "role": "user", "content": "Ringkas paragraf ini dalam 3 poin." }],
+  "provider": {
+    "order": ["Anthropic"],
+    "allow_fallbacks": false,
+    "data_collection": "deny",
+    "zdr": true
+  }
+}</code></pre>
+<p>Dengan <code>allow_fallbacks</code> bernilai <code>false</code>, permintaan gagal bila penyedia itu gangguan, jadi pilih pengaturan ini hanya bila data lebih penting daripada ketersediaan.</p>
+<p>Cara memeriksa: kirim satu permintaan uji dan pastikan berhasil, lalu cocokkan setiap bidang <code>provider</code> di atas dengan halaman Provider Routing dan Provider Logging di bagian Sumber.</p>
+<h2 id="id-s4">Kapan pakai OpenRouter dan kapan langsung ke penyedia asli</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Kriteria</th><th>Pakai OpenRouter</th><th>Pakai API langsung</th></tr></thead><tbody><tr><td>Jumlah model</td><td>Sering gonta-ganti banyak model</td><td>Satu model utama</td></tr><tr><td>Volume</td><td>Kecil sampai menengah</td><td>Besar dan stabil</td></tr><tr><td>Data</td><td>Publik atau tidak sensitif</td><td>Rahasia atau terikat kontrak kepatuhan</td></tr><tr><td>Fitur</td><td>Cukup dengan fitur umum</td><td>Butuh fitur terbaru yang belum ada di gateway</td></tr></tbody></table></div>
+<p>Opini: pakai OpenRouter saat membandingkan banyak model, membangun prototipe cepat, atau butuh fallback siap pakai. Pindahkan trafik inti bervolume tinggi atau data sangat sensitif ke API penyedia langsung, atau BYOK dengan perjanjian ZDR langsung.</p>
+<figure class="inline-fig"><img src="../t2-4.webp" width="960" height="540" alt="Matriks keputusan cepat Pakai OpenRouter atau Pakai API Langsung berdasarkan empat kriteria." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s5">Catatan yang mengubah keputusan</h2>
+<ul><li>Persentase biaya kartu dan BYOK, batas harian model gratis, dan kebijakan ZDR bisa berubah sewaktu-waktu. Cek dokumentasi resmi sebelum mengisi saldo.</li><li>Jika kunci BYOK punya perjanjian ZDR langsung dengan penyedianya, deklarasikan statusnya di pengaturan workspace agar routing ZDR memperlakukannya dengan benar.</li></ul>
+<h2 id="id-s6">Sumber dan atribusi</h2>
+<p>Dokumentasi resmi (dicek 17 Des 2026).</p>
+<ul><li><a href="https://openrouter.ai/docs/faq" rel="noopener">openrouter.ai: FAQ</a></li><li><a href="https://openrouter.ai/docs/guides/overview/auth/byok" rel="noopener">openrouter.ai: BYOK</a></li><li><a href="https://openrouter.ai/docs/guides/routing/provider-selection" rel="noopener">openrouter.ai: Provider routing</a></li><li><a href="https://openrouter.ai/docs/guides/privacy/provider-logging" rel="noopener">openrouter.ai: Provider logging</a></li><li><a href="https://openrouter.ai/docs/api_reference/limits" rel="noopener">openrouter.ai: Limits</a></li></ul>
+<h2 id="id-faq">Tanya jawab</h2>
+<div class="faq-list"><details class="faq-item"><summary>Apakah harga token di OpenRouter lebih mahal dari penyedia aslinya?</summary><p>Pada paket PayGo Standard, OpenRouter meneruskan tarif per token dari penyedia tanpa markup tambahan. Namun kamu tetap membayar biaya pembelian kredit sebesar 5,5% dengan minimal $0,80 bila memakai kartu, atau 5% bila memakai kripto. Jadi biaya efektifnya sedikit lebih tinggi sekitar lima persen dibanding membayar langsung.</p></details>
+<details class="faq-item"><summary>Bagaimana aturan biaya BYOK (Bring Your Own Keys) di OpenRouter?</summary><p>Jika kamu menautkan kunci API milikmu sendiri ke OpenRouter, kamu mendapat kuota gratis hingga $25.000 per bulan dihitung berdasarkan harga daftar inferensi. Pemakaian BYOK di atas batas tersebut dikenakan biaya 5% yang dipotong dari saldo kredit OpenRouter. Pastikan juga status ZDR kunci BYOK dideklarasikan di pengaturan workspace.</p></details>
+<details class="faq-item"><summary>Apakah mengaktifkan ZDR di OpenRouter berarti tidak ada data yang diproses perantara?</summary><p>ZDR memastikan endpoint penyedia terpilih tidak menyimpan atau melatih model memakai prompt dan jawabanmu secara rutin. Meski begitu, OpenRouter tetap mencatat metadata seperti jumlah token dan latensi, serta melakukan pemindaian keamanan CSAM saat transit. Selain itu, Batch API tidak mendukung ZDR dan tool pencarian web akan ditolak.</p></details>
+<details class="faq-item"><summary>Kapan sebaiknya tetap memakai API penyedia langsung dibanding OpenRouter?</summary><p>Pilih API penyedia langsung jika aplikasimu hanya memakai satu model utama bervolume besar, membutuhkan fitur paling baru yang belum tersedia di gateway, atau terikat kontrak kepatuhan data langsung dengan penyedia. Menggunakan jalur langsung juga menghilangkan satu titik gagal perantara dan menghemat biaya transaksi pembelian kredit 5,5%.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke F3</h2><p>Setelah urusan API beres, lanjut ke F3: Rekomendasi VPS untuk Builder AI.</p></div><a class="btn btn-lime" href="../../vps-picks-for-ai-builders/en/">Baca F3</a></div>
+      <nav class="series-pager" aria-label="Navigasi Serial F"><a class="sp-prev" href="../../choosing-an-inference-api-provider-models-cost-limits/en/" rel="prev"><span class="sp-dir">← Sebelumnya · F1</span><span class="sp-title">Memilih Penyedia Inference API: Model, Biaya, Batas Pakai</span></a><a class="sp-next" href="../../vps-picks-for-ai-builders/en/" rel="next"><span class="sp-dir">Berikutnya · F3 →</span><span class="sp-title">Rekomendasi VPS untuk Builder AI</span></a></nav><p class="sp-meta">Serial F · Bagian 9 dari 14 · <a href="../../series-hacks-tips-and-tricks/en/">Lihat seluruh serial →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Ringkasan</p><h3>Ingin versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class="btn btn-lime btn-block" href="#id-faq">Buka tanya jawab</a></div>
+    <div class="side-card"><p class="kicker">// Serial</p><h3>Hacks, Tips and Tricks</h3><p>Serial F, bagian 9 dari 14.</p><a class="more" href="../../series-hacks-tips-and-tricks/en/">Lihat seluruh serial →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">Lihat semua artikel →</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../resilient-system-design-timeouts-retries-ai-fallbacks/en/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../resilient-system-design-timeouts-retries-ai-fallbacks/2026-12-09-sd6-hero-a-v1-800.webp 800w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../resilient-system-design-timeouts-retries-ai-fallbacks/2026-12-09-sd6-hero-a-v1-800.webp" width="800" height="450" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span></div><h3><a href="../../resilient-system-design-timeouts-retries-ai-fallbacks/en/">Desain Tahan Gagal: Timeout, Retry, dan Fallback AI</a></h3><p><a class="more" href="../../resilient-system-design-timeouts-retries-ai-fallbacks/en/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../safe-api-key-habits-store-limit-rotate-leaked/en/" tabindex="-1" aria-hidden="true"><img src="../../safe-api-key-habits-store-limit-rotate-leaked/t10-1.webp" width="1664" height="936" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="../../safe-api-key-habits-store-limit-rotate-leaked/en/">Kebiasaan Aman API Key: Simpan, Batasi, Ganti Saat Bocor</a></h3><p><a class="more" href="../../safe-api-key-habits-store-limit-rotate-leaked/en/">Baca artikel →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body></html>

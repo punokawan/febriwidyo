@@ -221,16 +221,16 @@
       },
       "cards": [
         {
-          "slug": "usulan-g1"
+          "slug": "understand-ai-token-pricing-and-estimate-costs"
         },
         {
-          "slug": "usulan-g2"
+          "slug": "track-ai-usage-and-set-spending-caps"
         },
         {
-          "slug": "usulan-g3"
+          "slug": "choose-between-cloud-api-and-local-model"
         },
         {
-          "slug": "usulan-g4"
+          "slug": "choose-and-secure-an-ai-gateway"
         }
       ]
     },
@@ -313,37 +313,37 @@
           "slug": "save-tokens-trim-context-before-sending"
         },
         {
-          "slug": "usulan-f13"
+          "slug": "set-api-spending-caps-and-usage-alerts"
         },
         {
-          "slug": "usulan-f11"
+          "slug": "terminal-tricks-find-files-read-logs-repeat-commands"
         },
         {
-          "slug": "usulan-f14"
+          "slug": "avoid-api-lock-in-plan-a-backup-provider"
         },
         {
-          "slug": "usulan-f9"
+          "slug": "prompt-caching-when-it-saves-money-and-when-it-does-not"
         },
         {
-          "slug": "usulan-f1"
+          "slug": "choosing-an-inference-api-provider-models-cost-limits"
         },
         {
-          "slug": "usulan-f2"
+          "slug": "model-gateways-openrouter-pros-and-cons"
         },
         {
-          "slug": "usulan-f3"
+          "slug": "vps-picks-for-ai-builders"
         },
         {
-          "slug": "usulan-f5"
+          "slug": "free-api-tiers-what-you-can-and-cannot-do"
         },
         {
-          "slug": "usulan-f6"
+          "slug": "small-vps-for-telegram-bot-minimum-specs"
         },
         {
-          "slug": "usulan-f7"
+          "slug": "latest-models-and-when-to-switch"
         },
         {
-          "slug": "usulan-f4"
+          "slug": "free-credits-and-ai-promos-read-the-terms-first"
         }
       ]
     }

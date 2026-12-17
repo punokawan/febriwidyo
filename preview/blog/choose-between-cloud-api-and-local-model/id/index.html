@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Pilih Cloud API atau Model Lokal</title>
+<meta name="description" content="Putuskan Cloud API atau model lokal dengan hitungan nyata: kebutuhan VRAM, titik impas biaya perangkat, syarat privasi, dan pola hybrid yang realistis." />
+<link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/choose-between-cloud-api-and-local-model/id/" />
+<link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/choose-between-cloud-api-and-local-model/en/" />
+<link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/choose-between-cloud-api-and-local-model/id/" />
+<link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/choose-between-cloud-api-and-local-model/id/" />
+<link rel="icon" href="../../assets/favicon-green.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../assets/site.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../../assets/preview.css" />
+<style id="theme">:root{--accent:#9a6300;}</style>
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/choose-between-cloud-api-and-local-model/id/" />
+<meta property="og:title" content="Pilih Cloud API atau Model Lokal" />
+<meta property="og:description" content="Putuskan Cloud API atau model lokal dengan hitungan nyata: kebutuhan VRAM, titik impas biaya perangkat, syarat privasi, dan pola hybrid yang realistis." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/choose-between-cloud-api-and-local-model/biaya3-1.webp" />
+<meta property="og:image:alt" content="Ilustrasi porselen dan kaca timbangan seimbang dengan awan berisi simpul jaringan di satu sisi dan mesin mini di sisi lain." />
+<meta property="og:locale" content="id_ID" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Pilih Cloud API atau Model Lokal" />
+<meta name="twitter:description" content="Putuskan Cloud API atau model lokal dengan hitungan nyata: kebutuhan VRAM, titik impas biaya perangkat, syarat privasi, dan pola hybrid yang realistis." />
+<meta name="twitter:image" content="https://punokawan.github.io/febriwidyo/blog/choose-between-cloud-api-and-local-model/biaya3-1.webp" />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Pilih Cloud API atau Model Lokal",
+      "alternativeHeadline": "Choose Between a Cloud API and a Local Model",
+      "description": "Putuskan Cloud API atau model lokal dengan hitungan nyata: kebutuhan VRAM, titik impas biaya perangkat, syarat privasi, dan pola hybrid yang realistis.",
+      "inLanguage": "id",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo",
+        "url": "https://punokawan.github.io/febriwidyo/"
+      },
+      "datePublished": "2027-01-29",
+      "dateModified": "2026-12-17",
+      "url": "https://punokawan.github.io/febriwidyo/blog/choose-between-cloud-api-and-local-model/id/",
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/choose-between-cloud-api-and-local-model/id/",
+      "image": "https://punokawan.github.io/febriwidyo/blog/choose-between-cloud-api-and-local-model/biaya3-1.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "id",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Berapa minimal VRAM untuk menjalankan model lokal 8B atau 32B?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sebagai patokan untuk kuantisasi 4-bit Q4_K_M, kalikan jumlah miliar parameter dengan sekitar 0,6 GB, lalu tambahkan ruang untuk KV cache dan sistem. Model kelas 7B sampai 9B biasanya nyaman di GPU 8 GB, sedangkan model dense 27B sampai 32B membutuhkan sekitar 24 GB untuk konteks sedang."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kapan membeli GPU sendiri lebih murah daripada Cloud API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Membeli GPU khusus masuk akal bila pemakaianmu tinggi dan konsisten, dengan tagihan cloud ratusan dolar per bulan, dan model open-weight 8B sampai 32B sudah cukup bagus untuk tugasmu. Bila tagihan API hanya $20 sampai $30 per bulan, GPU $1.500 butuh bertahun-tahun untuk impas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apa beda Ollama, llama.cpp, dan vLLM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ollama paling praktis untuk pengguna tunggal di laptop atau server pribadi. llama.cpp memberi kontrol lebih dan efisiensi lebih tinggi di CPU, Apple Silicon, dan berbagai GPU. vLLM dirancang untuk server NVIDIA yang melayani banyak pengguna serentak dengan throughput tinggi lewat PagedAttention."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bagaimana menerapkan pendekatan hybrid lokal dan cloud?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jalankan tugas sensitif, pengindeksan, atau ekstraksi sederhana di model lokal kecil pada mesin yang sudah kamu punya. Kirim hanya permintaan rumit, penulisan kode besar, atau analisis banyak langkah ke Cloud API setelah data pribadi disamarkan. Pola ini menjaga privasi sekaligus menekan biaya bulanan."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Beranda",
+          "item": "https://punokawan.github.io/febriwidyo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://punokawan.github.io/febriwidyo/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Pilih Cloud API atau Model Lokal",
+          "item": "https://punokawan.github.io/febriwidyo/blog/choose-between-cloud-api-and-local-model/id/"
+        }
+      ]
+    }
+  ]
+}</script>
+<script id="fw-config" type="application/json">{"page":"id","titles":{"id":"Pilih Cloud API atau Model Lokal","en":"Choose Between a Cloud API and a Local Model"},"descriptions":{"id":"Putuskan Cloud API atau model lokal dengan hitungan nyata: kebutuhan VRAM, titik impas biaya perangkat, syarat privasi, dan pola hybrid yang realistis.","en":"Decide between a Cloud API and a local model with real numbers: VRAM needs, hardware break-even cost, privacy rules, and a realistic hybrid pattern."},"faq":{"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Berapa minimal VRAM untuk menjalankan model lokal 8B atau 32B?","acceptedAnswer":{"@type":"Answer","text":"Sebagai patokan untuk kuantisasi 4-bit Q4_K_M, kalikan jumlah miliar parameter dengan sekitar 0,6 GB, lalu tambahkan ruang untuk KV cache dan sistem. Model kelas 7B sampai 9B biasanya nyaman di GPU 8 GB, sedangkan model dense 27B sampai 32B membutuhkan sekitar 24 GB untuk konteks sedang."}},{"@type":"Question","name":"Kapan membeli GPU sendiri lebih murah daripada Cloud API?","acceptedAnswer":{"@type":"Answer","text":"Membeli GPU khusus masuk akal bila pemakaianmu tinggi dan konsisten, dengan tagihan cloud ratusan dolar per bulan, dan model open-weight 8B sampai 32B sudah cukup bagus untuk tugasmu. Bila tagihan API hanya $20 sampai $30 per bulan, GPU $1.500 butuh bertahun-tahun untuk impas."}},{"@type":"Question","name":"Apa beda Ollama, llama.cpp, dan vLLM?","acceptedAnswer":{"@type":"Answer","text":"Ollama paling praktis untuk pengguna tunggal di laptop atau server pribadi. llama.cpp memberi kontrol lebih dan efisiensi lebih tinggi di CPU, Apple Silicon, dan berbagai GPU. vLLM dirancang untuk server NVIDIA yang melayani banyak pengguna serentak dengan throughput tinggi lewat PagedAttention."}},{"@type":"Question","name":"Bagaimana menerapkan pendekatan hybrid lokal dan cloud?","acceptedAnswer":{"@type":"Answer","text":"Jalankan tugas sensitif, pengindeksan, atau ekstraksi sederhana di model lokal kecil pada mesin yang sudah kamu punya. Kirim hanya permintaan rumit, penulisan kode besar, atau analisis banyak langkah ke Cloud API setelah data pribadi disamarkan. Pola ini menjaga privasi sekaligus menekan biaya bulanan."}}]},"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How much VRAM do I need to run an 8B or 32B local model?","acceptedAnswer":{"@type":"Answer","text":"As a rule of thumb for 4-bit Q4_K_M quantization, multiply the parameter count in billions by about 0.6 GB, then add room for the KV cache and the system. Models in the 7B to 9B class usually run comfortably on an 8 GB GPU, while dense 27B to 32B models need around 24 GB for moderate context."}},{"@type":"Question","name":"When is buying my own GPU cheaper than a Cloud API?","acceptedAnswer":{"@type":"Answer","text":"Buying a dedicated GPU makes sense when your usage is high and steady, with cloud bills in the hundreds of dollars per month, and an 8B to 32B open-weight model is good enough for your tasks. If your API bill is only $20 to $30 per month, a $1,500 GPU takes years to break even."}},{"@type":"Question","name":"How do Ollama, llama.cpp, and vLLM differ?","acceptedAnswer":{"@type":"Answer","text":"Ollama is the most practical for a single user on a laptop or personal server. llama.cpp gives more control and higher efficiency on CPUs, Apple Silicon, and many GPUs. vLLM is built for NVIDIA servers that serve many users at once with high throughput through PagedAttention."}},{"@type":"Question","name":"How do I apply a hybrid local and cloud approach?","acceptedAnswer":{"@type":"Answer","text":"Run sensitive tasks, indexing, or simple extraction on a small local model on hardware you already own. Send only complicated requests, large code writing, or multi-step analysis to a Cloud API after masking personal data. This pattern protects privacy while keeping the monthly bill down."}}]}},"copy":{"id":{"copy":"Salin","done":"Tersalin","fail":"Gagal menyalin","aria":"Salin perintah"},"en":{"copy":"Copy","done":"Copied!","fail":"Copy failed","aria":"Copy command"}},"checklist":{"id":{"count":"{x} dari {n} selesai","reset":"Reset centang","note":"Centangmu hanya tersimpan di browser ini."},"en":{"count":"{x} of {n} done","reset":"Reset checks","note":"Your checks are saved only in this browser."}}}</script>
+</head><body data-pm-key="choose-between-cloud-api-and-local-model-pm">
+<div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
+<div lang="en" data-language="en" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="./" data-l="id" hreflang="id" aria-current="false">ID</a><a href="../en/" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>AI tools</span></nav>
+      <p class="kicker">Series G · Costs & Model Choices · G3 <span class="badge-draft">Draft · Preview</span></p>
+      <h1>Choose Between a Cloud API and a Local Model</h1>
+      <p class="lead">Decide between a Cloud API and a local model with real numbers: VRAM needs, hardware break-even cost, privacy rules, and a realistic hybrid pattern.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2027-01-29">Planned Jan 29, 2027</time><span class="dot">·</span><span>5 min read</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../biaya3-1.webp" width="960" height="540" alt="Porcelain and glass illustration of a balanced scale with a cloud holding network nodes on one side and a mini machine on the other." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">The "local models are free" myth</a></li><li><a href="#en-s2">The VRAM and local engine map</a></li><li><a href="#en-s3">Four conditions where a local model clearly wins</a></li><li><a href="#en-s4">When a Cloud API is far cheaper, and the hybrid pattern</a></li><li><a href="#en-s5">Notes that change the decision</a></li><li><a href="#en-s6">Sources and attribution</a></li><li><a href="#en-faq">FAQ</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Quick summary</h2><ol><li><span>A local model is not free: count hardware, VRAM, and electricity, not only the API price you avoid.</span></li><li><span>For 4-bit weights, plan about 0.6 GB per billion parameters, plus at least 2 GB for the KV cache and runtime overhead.</span></li><li><span>Use a hybrid pattern: a small model on hardware you already own for routine and sensitive tasks, a Cloud API for heavy reasoning.</span></li></ol></div>
+<p>Many people assume a local model is always cheaper. Sometimes it is, often it is not. This article gives you rules you can apply before buying hardware. All numbers and tool names below were checked on 17 Dec 2026 and change quickly, so check the official pages in the sources section before you buy a GPU. For token price basics, read <a href="../../understand-ai-token-pricing-and-estimate-costs/id/">G1</a> first.</p>
+<h2 id="en-s1">The "local models are free" myth</h2>
+<p>Running a model yourself replaces the token bill with three other costs:</p>
+<ul><li><strong>Hardware:</strong> a GPU or a machine with large memory, or the time share of a laptop you already own.</li><li><strong>Memory:</strong> model weights plus a KV cache that grows with context length and the number of parallel requests.</li><li><strong>Power and upkeep:</strong> electricity, runtime updates, and your time.</li></ul>
+<p>If you already own a laptop with 16 to 32 GB of RAM or a 24 GB GPU for daily work, the extra cost of trying a local model is close to electricity only. If you must buy new hardware just for this, the math is very different.</p>
+<h2 id="en-s2">The VRAM and local engine map</h2>
+<p>Checked 17 Dec 2026. Fact: 4-bit <code>Q4_K_M</code> weights need about 0.6 GB per billion parameters. Add at least 2 GB for the KV cache and runtime overhead. A practical map with the whole model loaded on the GPU:</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>VRAM / memory</th><th>Model class (<code>Q4_K_M</code>)</th></tr></thead><tbody><tr><td>8 GB</td><td>7B to 9B, context 16K to 32K</td></tr><tr><td>16 GB</td><td>14B to 20B, context 32K and up</td></tr><tr><td>24 GB (for example RTX 3090 or 4090)</td><td>dense 27B to 32B, or MoE around 35B</td></tr><tr><td>64 GB and up (unified memory or multi-GPU)</td><td>70B class and up</td></tr></tbody></table></div>
+<p>Mixture-of-Experts models still need memory for the <strong>total parameters</strong>, even though speed follows the active parameters.</p>
+<figure class="inline-fig"><img src="../biaya3-2.webp" width="960" height="540" alt="Amber glass steps labeled 8 GB = 7B-9B, 16 GB = 14B-20B, 24 GB = 27B-32B and 64 GB+ = 70B+, with a small chip beside them." loading="lazy" decoding="async" /></figure>
+<h3>Pick an engine by goal</h3>
+<ul><li><strong>Ollama:</strong> the easiest for laptops and solo development. It supports CUDA, ROCm, and Metal, with automatic context sizing based on VRAM since v0.15.5. Estimate: wrapper overhead of roughly 10 to 20% slower than a tuned <code>llama.cpp</code>.</li><li><strong><code>llama.cpp</code>:</strong> the most efficient for direct local inference, CPU plus GPU hybrid, Apple Silicon, and Vulkan, Metal, and CUDA. KV cache quantization (<code>-ctk q8_0 -ctv q8_0</code>) cuts KV memory by about 50%.</li><li><strong>vLLM:</strong> for multi-user servers on NVIDIA CUDA. PagedAttention gives much higher concurrent throughput, but it needs about 16 to 24 GB of VRAM or more because it reserves 20 to 30% extra memory for batching.</li></ul>
+<figure class="inline-fig"><img src="../biaya3-3.webp" width="960" height="540" alt="Three upright porcelain cards labeled OLLAMA (EASY), LLAMA.CPP (FAST LOCAL) and VLLM (MULTI-USER), each with an amber glass icon." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s3">Four conditions where a local model clearly wins</h2>
+<ol><li>Your data falls under strict confidentiality rules, or you work on a closed, offline network.</li><li>Call volume is very high and repetitive for simple tasks that an 8B to 32B model handles well.</li><li>You need a fixed, predictable cost with no token bill fluctuation.</li><li>You experiment offline and do not want rate limits in your way.</li></ol>
+<h2 id="en-s4">When a Cloud API is far cheaper, and the hybrid pattern</h2>
+<p>Break-even is hardware cost divided by net monthly savings. Illustrative example: a $1,500 GPU to avoid a $30 monthly bill, with $10 per month of electricity, takes 75 months to break even. Ignore electricity and it is 50 months. Neither counts depreciation.</p>
+<p><strong>Where and which account: your laptop or local server, your own Node.js project.</strong> This function only calculates, it does not call any API.</p>
+<pre><code>export function estimateBreakEvenMonths(hardwareUsd, monthlyCloudUsd, monthlyPowerUsd = 10) {
+  const netMonthlySaving = monthlyCloudUsd - monthlyPowerUsd;
+  if (netMonthlySaving &lt;= 0) return Infinity;
+  return Number((hardwareUsd / netMonthlySaving).toFixed(1));
+}</code></pre>
+<p>Estimate: with cloud spend under $50 to $100 per month and no offline requirement, a Cloud API is almost always cheaper overall than buying a new GPU. Break-even gets interesting once routine cloud spend reaches hundreds of dollars per month for a workload an 8B to 32B model can serve.</p>
+<p>Opinion: the hybrid pattern makes the most sense. Run a small local model for classification, extracting personal data, or experiments on a laptop you already own. Send heavy reasoning and complex code to a Cloud API, after masking personal data.</p>
+<figure class="inline-fig"><img src="../biaya3-4.webp" width="960" height="540" alt="Gold paths from a router box: SENSITIVE / SIMPLE goes to a server labeled LOCAL MODEL, and COMPLEX REASONING goes to a glass cloud labeled CLOUD API." loading="lazy" decoding="async" /></figure>
+<h3>How to check your decision</h3>
+<ol><li>Write down your monthly Cloud API bill from the cost report (<a href="../../track-ai-usage-and-set-spending-caps/id/">G2</a>) and the price of the hardware you would have to buy, or 0 if you already own it.</li><li>Run the function above, then compare the result with a reasonable lifespan for the hardware.</li><li>Check whether an 8B to 32B model meets your quality bar on 20 real examples of your own tasks before you buy anything.</li></ol>
+<h2 id="en-s5">Notes that change the decision</h2>
+<ul><li>Small open-weight model efficiency, consumer GPU prices, and Cloud API mini model rates (example for comparison: $0.10 input and $0.50 output per million tokens) keep changing. Recalculate break-even before buying expensive hardware.</li><li>The memory sizes in the table are rules of thumb. Long context and many parallel requests grow the KV cache, so leave headroom.</li></ul>
+<h2 id="en-s6">Sources and attribution</h2>
+<p>Official documentation (checked 17 Dec 2026).</p>
+<ul><li><a href="https://docs.ollama.com/" rel="noopener">docs.ollama.com</a></li><li><a href="https://github.com/ollama/ollama" rel="noopener">github.com/ollama/ollama</a></li><li><a href="https://github.com/ggml-org/llama.cpp" rel="noopener">github.com/ggml-org/llama.cpp</a></li><li><a href="https://docs.vllm.ai/en/latest/" rel="noopener">docs.vllm.ai</a></li><li><a href="https://developers.openai.com/api/docs/pricing" rel="noopener">developers.openai.com: pricing</a></li></ul>
+<h2 id="en-faq">FAQ</h2>
+<div class="faq-list"><details class="faq-item"><summary>How much VRAM do I need to run an 8B or 32B local model?</summary><p>As a rule of thumb for 4-bit Q4_K_M quantization, multiply the parameter count in billions by about 0.6 GB, then add room for the KV cache and the system. Models in the 7B to 9B class usually run comfortably on an 8 GB GPU, while dense 27B to 32B models need around 24 GB for moderate context.</p></details>
+<details class="faq-item"><summary>When is buying my own GPU cheaper than a Cloud API?</summary><p>Buying a dedicated GPU makes sense when your usage is high and steady, with cloud bills in the hundreds of dollars per month, and an 8B to 32B open-weight model is good enough for your tasks. If your API bill is only $20 to $30 per month, a $1,500 GPU takes years to break even.</p></details>
+<details class="faq-item"><summary>How do Ollama, llama.cpp, and vLLM differ?</summary><p>Ollama is the most practical for a single user on a laptop or personal server. llama.cpp gives more control and higher efficiency on CPUs, Apple Silicon, and many GPUs. vLLM is built for NVIDIA servers that serve many users at once with high throughput through PagedAttention.</p></details>
+<details class="faq-item"><summary>How do I apply a hybrid local and cloud approach?</summary><p>Run sensitive tasks, indexing, or simple extraction on a small local model on hardware you already own. Send only complicated requests, large code writing, or multi-step analysis to a Cloud API after masking personal data. This pattern protects privacy while keeping the monthly bill down.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>On to G4</h2><p>Once you know where the model runs, continue to G4: Choose and Secure an AI Gateway.</p></div><a class="btn btn-lime" href="../../choose-and-secure-an-ai-gateway/id/">Read G4</a></div>
+      <nav class="series-pager" aria-label="Series G navigation"><a class="sp-prev" href="../../track-ai-usage-and-set-spending-caps/id/" rel="prev"><span class="sp-dir">← Previous · G2</span><span class="sp-title">Track AI Usage and Set Spending Caps</span></a><a class="sp-next" href="../../choose-and-secure-an-ai-gateway/id/" rel="next"><span class="sp-dir">Next · G4 →</span><span class="sp-title">Choose and Secure an AI Gateway</span></a></nav><p class="sp-meta">Series G · Part 3 of 4 · <a href="../../series-costs-and-model-choices/id/">See the whole series →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and FAQ on this page.</p><a class="btn btn-lime btn-block" href="#en-faq">Open the FAQ</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>Costs & Model Choices</h3><p>Series G, part 3 of 4.</p><a class="more" href="../../series-costs-and-model-choices/id/">See the whole series →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">See all articles →</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../choosing-an-ai-model-differences-and-benchmarks/id/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../choosing-an-ai-model-differences-and-benchmarks/d5-1-v2-960.webp 960w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../choosing-an-ai-model-differences-and-benchmarks/d5-1-v2-960.webp" width="960" height="540" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">Learning AI from Zero</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../choosing-an-ai-model-differences-and-benchmarks/id/">Choosing an AI Model: Differences and Benchmarks</a></h3><p><a class="more" href="../../choosing-an-ai-model-differences-and-benchmarks/id/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../your-first-ai-assistant-free-or-paid/id/" tabindex="-1" aria-hidden="true"><img src="../../your-first-ai-assistant-free-or-paid/d2-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Learning AI</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../your-first-ai-assistant-free-or-paid/id/">Your First AI Assistant: Free or Paid?</a></h3><p><a class="more" href="../../your-first-ai-assistant-free-or-paid/id/">Read article →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
+</div>
+<div lang="id" data-language="id">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="./" data-l="id" hreflang="id" aria-current="true">ID</a><a href="../en/" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>AI tools</span></nav>
+      <p class="kicker">Serial G · Biaya & Pilihan Model · G3 <span class="badge-draft">Draf · Pratinjau</span></p>
+      <h1>Pilih Cloud API atau Model Lokal</h1>
+      <p class="lead">Putuskan Cloud API atau model lokal dengan hitungan nyata: kebutuhan VRAM, titik impas biaya perangkat, syarat privasi, dan pola hybrid yang realistis.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2027-01-29">Perkiraan terbit 29 Jan 2027</time><span class="dot">·</span><span>5 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../biaya3-1.webp" width="960" height="540" alt="Ilustrasi porselen dan kaca timbangan seimbang dengan awan berisi simpul jaringan di satu sisi dan mesin mini di sisi lain." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">Mitos "model lokal itu gratis"</a></li><li><a href="#id-s2">Peta kebutuhan VRAM dan mesin lokal</a></li><li><a href="#id-s3">Empat kondisi saat model lokal benar-benar menang</a></li><li><a href="#id-s4">Kapan Cloud API jauh lebih hemat dan pola hybrid</a></li><li><a href="#id-s5">Catatan yang mengubah keputusan</a></li><li><a href="#id-s6">Sumber dan atribusi</a></li><li><a href="#id-faq">Tanya jawab</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Model lokal tidak gratis: hitung biaya perangkat, VRAM, dan listrik, bukan hanya harga API yang dihindari.</span></li><li><span>Untuk bobot 4-bit, kira-kira 0,6 GB per miliar parameter, ditambah minimal 2 GB untuk KV cache dan overhead runtime.</span></li><li><span>Pakai pola hybrid: model kecil di perangkat yang sudah kamu punya untuk tugas rutin dan sensitif, Cloud API untuk penalaran berat.</span></li></ol></div>
+<p>Banyak orang menganggap model lokal pasti lebih hemat. Kadang benar, sering tidak. Artikel ini memberi aturan hitung yang bisa kamu pakai sebelum membeli perangkat keras. Semua angka dan nama alat di bawah dicek pada 17 Des 2026 dan cepat berubah, jadi cek halaman resmi di bagian sumber sebelum membeli GPU. Untuk dasar harga token, baca dulu <a href="../../understand-ai-token-pricing-and-estimate-costs/id/">G1</a>.</p>
+<h2 id="id-s1">Mitos "model lokal itu gratis"</h2>
+<p>Menjalankan model sendiri berarti kamu menggantikan tagihan token dengan tiga biaya lain:</p>
+<ul><li><strong>Perangkat:</strong> GPU atau mesin dengan memori besar, atau waktu pakai laptop yang sudah ada.</li><li><strong>Memori:</strong> bobot model plus KV cache yang tumbuh sesuai panjang konteks dan jumlah permintaan paralel.</li><li><strong>Listrik dan perawatan:</strong> daya, pembaruan runtime, dan waktu kamu.</li></ul>
+<p>Bila kamu sudah punya laptop berRAM 16 sampai 32 GB atau GPU 24 GB untuk kerja harian, biaya tambahan mencoba model lokal mendekati biaya listrik saja. Bila harus membeli perangkat baru khusus untuk ini, hitungannya sangat berbeda.</p>
+<h2 id="id-s2">Peta kebutuhan VRAM dan mesin lokal</h2>
+<p>Cek 17 Des 2026. Fakta: bobot kuantisasi 4-bit <code>Q4_K_M</code> butuh sekitar 0,6 GB per miliar parameter. Tambahkan minimal 2 GB untuk KV cache dan overhead runtime. Peta praktis dengan seluruh model dimuat ke GPU:</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>VRAM / memori</th><th>Kelas model (<code>Q4_K_M</code>)</th></tr></thead><tbody><tr><td>8 GB</td><td>7B sampai 9B, konteks 16K sampai 32K</td></tr><tr><td>16 GB</td><td>14B sampai 20B, konteks 32K ke atas</td></tr><tr><td>24 GB (misalnya RTX 3090 atau 4090)</td><td>dense 27B sampai 32B, atau MoE sekitar 35B</td></tr><tr><td>64 GB ke atas (unified memory atau multi-GPU)</td><td>kelas 70B ke atas</td></tr></tbody></table></div>
+<p>Model Mixture-of-Experts tetap butuh memori sesuai <strong>total parameter</strong>, walau kecepatannya mengikuti parameter aktif.</p>
+<figure class="inline-fig"><img src="../biaya3-2.webp" width="960" height="540" alt="Anak tangga kaca amber berlabel 8 GB = 7B-9B, 16 GB = 14B-20B, 24 GB = 27B-32B, dan 64 GB+ = 70B+, dengan chip kecil di sampingnya." loading="lazy" decoding="async" /></figure>
+<h3>Pilih mesin sesuai tujuan</h3>
+<ul><li><strong>Ollama:</strong> paling mudah untuk laptop dan pengembangan solo. Mendukung CUDA, ROCm, dan Metal, dengan penyesuaian konteks otomatis berdasarkan VRAM sejak v0.15.5. Perkiraan: overhead pembungkus sekitar 10 sampai 20% lebih lambat daripada <code>llama.cpp</code> yang disetel.</li><li><strong><code>llama.cpp</code>:</strong> paling efisien untuk inferensi lokal langsung, hybrid CPU dan GPU, Apple Silicon, serta Vulkan, Metal, dan CUDA. Kuantisasi KV cache (<code>-ctk q8_0 -ctv q8_0</code>) memangkas memori KV sekitar 50%.</li><li><strong>vLLM:</strong> untuk server banyak pengguna serentak di NVIDIA CUDA. PagedAttention memberi throughput konkuren jauh lebih tinggi, tetapi butuh sekitar 16 sampai 24 GB VRAM atau lebih karena mencadangkan 20 sampai 30% memori ekstra untuk batching.</li></ul>
+<figure class="inline-fig"><img src="../biaya3-3.webp" width="960" height="540" alt="Tiga kartu porselen berdiri berlabel OLLAMA (EASY), LLAMA.CPP (FAST LOCAL), dan VLLM (MULTI-USER), masing-masing dengan ikon kaca amber." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s3">Empat kondisi saat model lokal benar-benar menang</h2>
+<ol><li>Data terikat aturan kerahasiaan ketat, atau jaringan tertutup dan offline.</li><li>Volume panggilan sangat tinggi dan berulang untuk tugas sederhana yang cukup ditangani model 8B sampai 32B.</li><li>Kamu butuh biaya tetap yang bisa diprediksi, tanpa fluktuasi tagihan token.</li><li>Kamu bereksperimen offline dan tidak ingin terhalang batas laju.</li></ol>
+<h2 id="id-s4">Kapan Cloud API jauh lebih hemat dan pola hybrid</h2>
+<p>Titik impas dihitung dari biaya perangkat dibagi penghematan bersih per bulan. Contoh ilustratif: GPU $1.500 untuk menghindari tagihan $30 per bulan, dengan listrik $10 per bulan, butuh 75 bulan untuk impas. Bila listrik diabaikan, hitungannya 50 bulan. Keduanya belum memasukkan depresiasi.</p>
+<p><strong>Tempat dan akun: laptop atau server lokal, proyek Node.js milikmu.</strong> Fungsi ini hanya menghitung, tidak memanggil API.</p>
+<pre><code>export function estimateBreakEvenMonths(hardwareUsd, monthlyCloudUsd, monthlyPowerUsd = 10) {
+  const netMonthlySaving = monthlyCloudUsd - monthlyPowerUsd;
+  if (netMonthlySaving &lt;= 0) return Infinity;
+  return Number((hardwareUsd / netMonthlySaving).toFixed(1));
+}</code></pre>
+<p>Perkiraan: bila belanja cloud di bawah $50 sampai $100 per bulan dan tidak ada kewajiban offline, Cloud API hampir selalu lebih murah secara total daripada membeli GPU baru. Titik impas mulai menarik saat belanja cloud rutin menembus ratusan dolar per bulan untuk beban kerja yang cukup dilayani model 8B sampai 32B.</p>
+<p>Opini: pola hybrid paling masuk akal. Jalankan model lokal kecil untuk klasifikasi, ekstraksi data pribadi, atau percobaan di laptop yang sudah kamu miliki. Arahkan penalaran berat dan kode kompleks ke Cloud API, setelah data pribadi disamarkan.</p>
+<figure class="inline-fig"><img src="../biaya3-4.webp" width="960" height="540" alt="Jalur emas dari kotak router: dari SENSITIVE / SIMPLE ke server berlabel LOCAL MODEL, dan dari COMPLEX REASONING ke awan kaca berlabel CLOUD API." loading="lazy" decoding="async" /></figure>
+<h3>Cara memeriksa keputusanmu</h3>
+<ol><li>Tulis tagihan Cloud API bulanan dari laporan biaya (<a href="../../track-ai-usage-and-set-spending-caps/id/">G2</a>) dan harga perangkat yang harus dibeli, atau isi 0 bila sudah punya.</li><li>Jalankan fungsi di atas, lalu bandingkan hasilnya dengan umur pakai wajar perangkat.</li><li>Cek apakah model 8B sampai 32B memenuhi kualitas yang kamu butuhkan pada 20 contoh tugas nyatamu sebelum membeli apa pun.</li></ol>
+<h2 id="id-s5">Catatan yang mengubah keputusan</h2>
+<ul><li>Efisiensi model open-weight kecil, harga GPU konsumen, dan tarif model mini Cloud API (contoh pembanding: $0,10 input dan $0,50 output per juta token) terus berubah. Hitung ulang titik impas sebelum membeli perangkat mahal.</li><li>Ukuran memori di tabel adalah patokan. Konteks panjang dan banyak permintaan paralel menambah KV cache, jadi sisakan ruang.</li></ul>
+<h2 id="id-s6">Sumber dan atribusi</h2>
+<p>Dokumentasi resmi (dicek 17 Des 2026).</p>
+<ul><li><a href="https://docs.ollama.com/" rel="noopener">docs.ollama.com</a></li><li><a href="https://github.com/ollama/ollama" rel="noopener">github.com/ollama/ollama</a></li><li><a href="https://github.com/ggml-org/llama.cpp" rel="noopener">github.com/ggml-org/llama.cpp</a></li><li><a href="https://docs.vllm.ai/en/latest/" rel="noopener">docs.vllm.ai</a></li><li><a href="https://developers.openai.com/api/docs/pricing" rel="noopener">developers.openai.com: pricing</a></li></ul>
+<h2 id="id-faq">Tanya jawab</h2>
+<div class="faq-list"><details class="faq-item"><summary>Berapa minimal VRAM untuk menjalankan model lokal 8B atau 32B?</summary><p>Sebagai patokan untuk kuantisasi 4-bit Q4_K_M, kalikan jumlah miliar parameter dengan sekitar 0,6 GB, lalu tambahkan ruang untuk KV cache dan sistem. Model kelas 7B sampai 9B biasanya nyaman di GPU 8 GB, sedangkan model dense 27B sampai 32B membutuhkan sekitar 24 GB untuk konteks sedang.</p></details>
+<details class="faq-item"><summary>Kapan membeli GPU sendiri lebih murah daripada Cloud API?</summary><p>Membeli GPU khusus masuk akal bila pemakaianmu tinggi dan konsisten, dengan tagihan cloud ratusan dolar per bulan, dan model open-weight 8B sampai 32B sudah cukup bagus untuk tugasmu. Bila tagihan API hanya $20 sampai $30 per bulan, GPU $1.500 butuh bertahun-tahun untuk impas.</p></details>
+<details class="faq-item"><summary>Apa beda Ollama, llama.cpp, dan vLLM?</summary><p>Ollama paling praktis untuk pengguna tunggal di laptop atau server pribadi. llama.cpp memberi kontrol lebih dan efisiensi lebih tinggi di CPU, Apple Silicon, dan berbagai GPU. vLLM dirancang untuk server NVIDIA yang melayani banyak pengguna serentak dengan throughput tinggi lewat PagedAttention.</p></details>
+<details class="faq-item"><summary>Bagaimana menerapkan pendekatan hybrid lokal dan cloud?</summary><p>Jalankan tugas sensitif, pengindeksan, atau ekstraksi sederhana di model lokal kecil pada mesin yang sudah kamu punya. Kirim hanya permintaan rumit, penulisan kode besar, atau analisis banyak langkah ke Cloud API setelah data pribadi disamarkan. Pola ini menjaga privasi sekaligus menekan biaya bulanan.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke G4</h2><p>Setelah memilih tempat model berjalan, lanjut ke G4: Pilih dan Amankan Gateway AI.</p></div><a class="btn btn-lime" href="../../choose-and-secure-an-ai-gateway/id/">Baca G4</a></div>
+      <nav class="series-pager" aria-label="Navigasi Serial G"><a class="sp-prev" href="../../track-ai-usage-and-set-spending-caps/id/" rel="prev"><span class="sp-dir">← Sebelumnya · G2</span><span class="sp-title">Pantau Pemakaian AI dan Atur Batas Belanja</span></a><a class="sp-next" href="../../choose-and-secure-an-ai-gateway/id/" rel="next"><span class="sp-dir">Berikutnya · G4 →</span><span class="sp-title">Pilih dan Amankan Gateway AI</span></a></nav><p class="sp-meta">Serial G · Bagian 3 dari 4 · <a href="../../series-costs-and-model-choices/id/">Lihat seluruh serial →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Ringkasan</p><h3>Ingin versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class="btn btn-lime btn-block" href="#id-faq">Buka tanya jawab</a></div>
+    <div class="side-card"><p class="kicker">// Serial</p><h3>Biaya & Pilihan Model</h3><p>Serial G, bagian 3 dari 4.</p><a class="more" href="../../series-costs-and-model-choices/id/">Lihat seluruh serial →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">Lihat semua artikel →</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../choosing-an-ai-model-differences-and-benchmarks/id/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../choosing-an-ai-model-differences-and-benchmarks/d5-1-v2-960.webp 960w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../choosing-an-ai-model-differences-and-benchmarks/d5-1-v2-960.webp" width="960" height="540" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">Belajar AI dari Nol</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../choosing-an-ai-model-differences-and-benchmarks/id/">Memilih Model AI: Pahami Perbedaan dan Benchmark</a></h3><p><a class="more" href="../../choosing-an-ai-model-differences-and-benchmarks/id/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../your-first-ai-assistant-free-or-paid/id/" tabindex="-1" aria-hidden="true"><img src="../../your-first-ai-assistant-free-or-paid/d2-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Belajar AI</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../your-first-ai-assistant-free-or-paid/id/">Asisten AI Pertama: Pilih Gratis atau Berbayar?</a></h3><p><a class="more" href="../../your-first-ai-assistant-free-or-paid/id/">Baca artikel →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body></html>

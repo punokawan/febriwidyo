@@ -1,0 +1,125 @@
+{
+  "slug": "choose-and-secure-an-ai-gateway",
+  "status": "draft",
+  "series": "G",
+  "date": "2027-02-05",
+  "dateLabel": {
+    "id": "Perkiraan terbit",
+    "en": "Planned"
+  },
+  "catLabel": {
+    "id": "AI tools",
+    "en": "AI tools"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 6,
+    "en": 6
+  },
+  "hero": "biaya4-1",
+  "seo": {
+    "ogImage": "biaya4-1.webp",
+    "twitterImage": "biaya4-1.webp",
+    "ldImage": "biaya4-1.webp",
+    "dateModified": "2026-12-17"
+  },
+  "related": [
+    "store-secrets-and-api-keys-safely-vps",
+    "limit-ai-agent-permissions-and-check-security"
+  ],
+  "card": {
+    "id": "Bandingkan tiga arsitektur gateway AI (Cloudflare AI Gateway, LiteLLM Proxy, OpenRouter), lalu terapkan tujuh kontrol keamanan sebelum gateway masuk produksi.",
+    "en": "Compare three AI gateway architectures (Cloudflare AI Gateway, LiteLLM Proxy, OpenRouter), then apply seven security controls before the gateway goes to production."
+  },
+  "sc": {
+    "cat": {
+      "id": "AI tools",
+      "en": "AI tools"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa memilih gateway AI dan mengatur keamanannya.",
+      "en": "After reading, you can choose an AI gateway and configure its security."
+    },
+    "lvl": "adv",
+    "date": {
+      "id": "Perkiraan terbit: 5 Feb 2027",
+      "en": "Est. publish: 5 Feb 2027"
+    }
+  },
+  "code": "G4",
+  "route": {
+    "lane": "L1",
+    "title": {
+      "id": "Pilih dan Amankan Gateway AI",
+      "en": "Choose and Secure an AI Gateway"
+    }
+  },
+  "imgAlt": {
+    "id": "Gerbang lengkung porselen berlabel AI GATEWAY dengan perisai kristal, kunci kaca berlabel VIRTUAL KEY, dan lencana emas DLP.",
+    "en": "A porcelain arch labeled AI GATEWAY with a crystal shield, a glass key labeled VIRTUAL KEY and a gold DLP badge."
+  },
+  "rm": {
+    "sum": {
+      "en": "When an AI gateway helps with many models, and how to secure its keys and spending limits.",
+      "id": "Kapan gateway AI berguna untuk banyak model, dan cara mengamankan kunci serta batas biayanya."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Advanced"
+        ],
+        [
+          "Schedule",
+          "Estimated 5 Feb 2027"
+        ],
+        [
+          "Type",
+          "Evergreen"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Lanjut"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 5 Feb 2027"
+        ],
+        [
+          "Jenis",
+          "Evergreen"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet: outline only",
+      "id": "Belum ditulis: baru kerangka"
+    }
+  },
+  "idx": {
+    "cat": "security",
+    "level": "adv",
+    "tags": "ai gateway cloudflare litellm openrouter virtual keys dlp hardening",
+    "sTag": {
+      "id": {
+        "text": "Serial G · 4/4",
+        "title": "Bagian 4 dari 4, Serial G"
+      },
+      "en": {
+        "text": "Series G · 4/4",
+        "title": "Part 4 of 4, Series G"
+      }
+    }
+  },
+  "glosarium": [
+    "ai-gateway",
+    "api-key",
+    "allowlist",
+    "audit-log",
+    "hardening",
+    "secret-rahasia",
+    "rotasi-key"
+  ]
+}

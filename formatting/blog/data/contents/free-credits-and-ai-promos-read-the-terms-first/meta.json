@@ -1,0 +1,117 @@
+{
+  "slug": "free-credits-and-ai-promos-read-the-terms-first",
+  "status": "draft",
+  "series": "F",
+  "date": "2027-03-17",
+  "dateLabel": {
+    "id": "Perkiraan terbit",
+    "en": "Planned"
+  },
+  "catLabel": {
+    "id": "AI tools",
+    "en": "AI tools"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 5,
+    "en": 6
+  },
+  "hero": "t4-1",
+  "seo": {
+    "ogImage": "t4-1.webp",
+    "twitterImage": "t4-1.webp",
+    "ldImage": "t4-1.webp",
+    "dateModified": "2026-12-17"
+  },
+  "related": [
+    "safe-api-key-habits-store-limit-rotate-leaked",
+    "store-secrets-and-api-keys-safely-vps"
+  ],
+  "card": {
+    "id": "Sebelum mengambil kredit gratis cloud dan promo AI (GCP $300, AWS $200, Azure $200), cek 6 syarat penting ini: pengecualian Gemini API, masa hangus, dan kartu.",
+    "en": "Before claiming cloud free credits or AI promos (GCP $300, AWS $200, Azure $200), check six key rules: Gemini API exclusions, expiry dates, and billing traps."
+  },
+  "sc": {
+    "cat": {
+      "id": "AI tools",
+      "en": "AI tools"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa memeriksa syarat promo AI sebelum mendaftar.",
+      "en": "After reading, you can check AI promotion terms before signing up."
+    },
+    "lvl": "beg",
+    "date": {
+      "id": "Perkiraan terbit: 17 Mar 2027",
+      "en": "Est. publish: 17 Mar 2027"
+    }
+  },
+  "code": "F4",
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Kredit Gratis dan Promo AI: Cek Syarat Sebelum Daftar",
+      "en": "Free Credits and AI Promos: Read the Terms First"
+    }
+  },
+  "imgAlt": {
+    "id": "Tiket hadiah porselen merah muda dengan pita dan ikon kado, kaca pembesar di atas daftar syarat, serta tumpukan koin emas di podium krem.",
+    "en": "A pink porcelain gift ticket with a ribbon and gift icon, a magnifying glass over a terms list, and stacks of gold coins on a cream podium."
+  },
+  "rm": {
+    "sum": {
+      "en": "Current AI credit promos and the terms people often miss.",
+      "id": "Promo kredit AI yang sedang berlaku dan syarat yang sering terlewat."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Beginner"
+        ],
+        [
+          "Schedule",
+          "Estimated 17 Mar 2027"
+        ],
+        [
+          "Type",
+          "Changes fast"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Pemula"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 17 Mar 2027"
+        ],
+        [
+          "Jenis",
+          "Cepat basi"
+        ]
+      ]
+    }
+  },
+  "idx": {
+    "cat": "ai-tools",
+    "level": "beg",
+    "tags": "free credits promo terms cloud trial",
+    "sTag": {
+      "id": {
+        "text": "Serial F · 14/14",
+        "title": "Bagian 14 dari 14, Serial F"
+      },
+      "en": {
+        "text": "Series F · 14/14",
+        "title": "Part 14 of 14, Series F"
+      }
+    }
+  },
+  "glosarium": [
+    "api-key",
+    "batas-belanja",
+    "token"
+  ]
+}

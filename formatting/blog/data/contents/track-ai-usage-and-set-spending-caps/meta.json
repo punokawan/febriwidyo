@@ -1,0 +1,122 @@
+{
+  "slug": "track-ai-usage-and-set-spending-caps",
+  "status": "draft",
+  "series": "G",
+  "date": "2027-01-22",
+  "dateLabel": {
+    "id": "Perkiraan terbit",
+    "en": "Planned"
+  },
+  "catLabel": {
+    "id": "AI tools",
+    "en": "AI tools"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 6,
+    "en": 6
+  },
+  "hero": "biaya2-1",
+  "seo": {
+    "ogImage": "biaya2-1.webp",
+    "twitterImage": "biaya2-1.webp",
+    "ldImage": "biaya2-1.webp",
+    "dateModified": "2026-12-17"
+  },
+  "related": [
+    "safe-api-key-habits-store-limit-rotate-leaked",
+    "monitor-vps-apps-and-security-updates"
+  ],
+  "card": {
+    "id": "Bangun sistem pantau pemakaian AI dan batas belanja berlapis: pisahkan kunci per fitur, tarik laporan lewat Usage dan Cost API, lalu pasang rem biaya di aplikasi.",
+    "en": "Build a reliable AI cost-monitoring setup with layered spending caps: isolate keys per feature, pull the Usage and Cost APIs, and add a budget circuit breaker in your app."
+  },
+  "sc": {
+    "cat": {
+      "id": "AI tools",
+      "en": "AI tools"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa mengatur batas belanja berdasarkan pemakaian AI.",
+      "en": "After reading, you can set spending caps based on AI usage."
+    },
+    "lvl": "beg",
+    "date": {
+      "id": "Perkiraan terbit: 22 Jan 2027",
+      "en": "Est. publish: 22 Jan 2027"
+    }
+  },
+  "code": "G2",
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Pantau Pemakaian AI dan Atur Batas Belanja",
+      "en": "Track AI Usage and Set Spending Caps"
+    }
+  },
+  "imgAlt": {
+    "id": "Deretan batang amber yang makin tinggi dengan panah naik menuju alat ukur setengah lingkaran, di atas podium krem.",
+    "en": "Amber bars rising in height with an upward arrow toward a half-circle gauge, on a cream podium."
+  },
+  "rm": {
+    "sum": {
+      "en": "Track API usage and set spending caps and alerts before the bill grows.",
+      "id": "Memantau pemakaian API dan memasang batas belanja serta alarm sebelum tagihan membengkak."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Beginner"
+        ],
+        [
+          "Schedule",
+          "Estimated 22 Jan 2027"
+        ],
+        [
+          "Type",
+          "Evergreen"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Pemula"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 22 Jan 2027"
+        ],
+        [
+          "Jenis",
+          "Evergreen"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet: outline only",
+      "id": "Belum ditulis: baru kerangka"
+    }
+  },
+  "idx": {
+    "cat": "ai-tools",
+    "level": "beg",
+    "tags": "usage cost api spend cap circuit breaker openai anthropic google",
+    "sTag": {
+      "id": {
+        "text": "Serial G · 2/4",
+        "title": "Bagian 2 dari 4, Serial G"
+      },
+      "en": {
+        "text": "Series G · 2/4",
+        "title": "Part 2 of 4, Series G"
+      }
+    }
+  },
+  "glosarium": [
+    "batas-belanja",
+    "api-key",
+    "circuit-breaker",
+    "konsol-penyedia"
+  ]
+}

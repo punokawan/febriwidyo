@@ -1,0 +1,117 @@
+{
+  "slug": "model-gateways-openrouter-pros-and-cons",
+  "status": "draft",
+  "series": "F",
+  "date": "2027-02-10",
+  "dateLabel": {
+    "id": "Perkiraan terbit",
+    "en": "Planned"
+  },
+  "catLabel": {
+    "id": "AI tools",
+    "en": "AI tools"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 5,
+    "en": 5
+  },
+  "hero": "t2-1",
+  "seo": {
+    "ogImage": "t2-1.webp",
+    "twitterImage": "t2-1.webp",
+    "ldImage": "t2-1.webp",
+    "dateModified": "2026-12-17"
+  },
+  "related": [
+    "resilient-system-design-timeouts-retries-ai-fallbacks",
+    "safe-api-key-habits-store-limit-rotate-leaked"
+  ],
+  "card": {
+    "id": "Ulasan jujur untung rugi memakai OpenRouter sebagai gateway AI: satu API ratusan model, biaya top-up 5,5%, aturan BYOK, fallback otomatis, dan batas ZDR.",
+    "en": "An honest look at OpenRouter as an AI model gateway: one API for hundreds of models, 5.5% credit fees, BYOK rules, automatic fallbacks, and ZDR trade-offs."
+  },
+  "sc": {
+    "cat": {
+      "id": "AI tools",
+      "en": "AI tools"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa menimbang keuntungan dan kerugian gateway OpenRouter.",
+      "en": "After reading, you can weigh the benefits and drawbacks of the OpenRouter gateway."
+    },
+    "lvl": "mid",
+    "date": {
+      "id": "Perkiraan terbit: 10 Feb 2027",
+      "en": "Est. publish: 10 Feb 2027"
+    }
+  },
+  "code": "F2",
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Gateway Model (OpenRouter): Untung dan Ruginya",
+      "en": "Model Gateways (OpenRouter): Pros and Cons"
+    }
+  },
+  "imgAlt": {
+    "id": "Ilustrasi porselen gerbang lengkung dengan inti bercahaya, satu pipa kaca tebal masuk, lima pipa tipis keluar ke lima kubus, dan perisai berlubang kunci.",
+    "en": "Porcelain illustration of an arched gateway with a glowing core, one thick glass pipe going in, five thin pipes leading out to five cubes, and a shield with a keyhole."
+  },
+  "rm": {
+    "sum": {
+      "en": "One key for many models: what you gain and what to watch out for.",
+      "id": "Satu kunci untuk banyak model: kemudahan yang didapat dan hal yang perlu diwaspadai."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Builder"
+        ],
+        [
+          "Schedule",
+          "Estimated 10 Feb 2027"
+        ],
+        [
+          "Type",
+          "Changes fast"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Builder"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 10 Feb 2027"
+        ],
+        [
+          "Jenis",
+          "Cepat basi"
+        ]
+      ]
+    }
+  },
+  "idx": {
+    "cat": "ai-tools",
+    "level": "mid",
+    "tags": "openrouter gateway byok zdr routing",
+    "sTag": {
+      "id": {
+        "text": "Serial F · 9/14",
+        "title": "Bagian 9 dari 14, Serial F"
+      },
+      "en": {
+        "text": "Series F · 9/14",
+        "title": "Part 9 of 14, Series F"
+      }
+    }
+  },
+  "glosarium": [
+    "ai-gateway",
+    "api-key",
+    "fallback-model-routing-ai"
+  ]
+}

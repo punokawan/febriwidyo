@@ -1,0 +1,118 @@
+{
+  "slug": "choosing-an-inference-api-provider-models-cost-limits",
+  "status": "draft",
+  "series": "F",
+  "date": "2027-02-03",
+  "dateLabel": {
+    "id": "Perkiraan terbit",
+    "en": "Planned"
+  },
+  "catLabel": {
+    "id": "AI tools",
+    "en": "AI tools"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 6,
+    "en": 6
+  },
+  "hero": "t1-1",
+  "seo": {
+    "ogImage": "t1-1.webp",
+    "twitterImage": "t1-1.webp",
+    "ldImage": "t1-1.webp",
+    "dateModified": "2026-12-17"
+  },
+  "related": [
+    "choosing-an-ai-model-differences-and-benchmarks",
+    "save-tokens-trim-context-before-sending"
+  ],
+  "card": {
+    "id": "Cara memilih penyedia inference API AI untuk builder: bandingkan model frontier dan open-weight, tarif token Desember 2026, serta batas RPM dan TPM tiap tier.",
+    "en": "How to choose an AI inference API provider: compare frontier and open-weight models, December 2026 token pricing, and RPM or TPM tier limits before building."
+  },
+  "sc": {
+    "cat": {
+      "id": "AI tools",
+      "en": "AI tools"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa membandingkan penyedia inference API berdasarkan biaya dan batas penggunaan.",
+      "en": "After reading, you can compare inference API providers by cost and usage limits."
+    },
+    "lvl": "mid",
+    "date": {
+      "id": "Perkiraan terbit: 3 Feb 2027",
+      "en": "Est. publish: 3 Feb 2027"
+    }
+  },
+  "code": "F1",
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Memilih Penyedia Inference API: Model, Biaya, Batas Pakai",
+      "en": "Choosing an Inference API Provider: Models, Cost, Limits"
+    }
+  },
+  "imgAlt": {
+    "id": "Ilustrasi porselen panel kontrol dengan tiga dial (chip, koin, speedometer), bola kaca berisi kubus, dan tiga kubus kecil yang terhubung kabel.",
+    "en": "Porcelain illustration of a control panel with three dials (chip, coin, speedometer), a glass sphere holding a cube, and three small cubes joined by cables."
+  },
+  "rm": {
+    "sum": {
+      "en": "Compare AI model API providers on model choice, pricing, and rate limits.",
+      "id": "Membandingkan penyedia API model AI dari sisi pilihan model, tarif, dan batas pakai."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Builder"
+        ],
+        [
+          "Schedule",
+          "Estimated 3 Feb 2027"
+        ],
+        [
+          "Type",
+          "Changes fast"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Builder"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 3 Feb 2027"
+        ],
+        [
+          "Jenis",
+          "Cepat basi"
+        ]
+      ]
+    }
+  },
+  "idx": {
+    "cat": "ai-tools",
+    "level": "mid",
+    "tags": "inference api pricing rpm tpm provider",
+    "sTag": {
+      "id": {
+        "text": "Serial F · 8/14",
+        "title": "Bagian 8 dari 14, Serial F"
+      },
+      "en": {
+        "text": "Series F · 8/14",
+        "title": "Part 8 of 14, Series F"
+      }
+    }
+  },
+  "glosarium": [
+    "token",
+    "rate-limiting",
+    "api-key",
+    "ai-gateway"
+  ]
+}

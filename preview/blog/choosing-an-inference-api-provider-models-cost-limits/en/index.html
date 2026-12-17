@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Choosing an Inference API Provider: Models, Cost, Limits</title>
+<meta name="description" content="How to choose an AI inference API provider: compare frontier and open-weight models, December 2026 token pricing, and RPM or TPM tier limits before building." />
+<link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/choosing-an-inference-api-provider-models-cost-limits/en/" />
+<link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/choosing-an-inference-api-provider-models-cost-limits/en/" />
+<link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/choosing-an-inference-api-provider-models-cost-limits/id/" />
+<link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/choosing-an-inference-api-provider-models-cost-limits/id/" />
+<link rel="icon" href="../../assets/favicon-green.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../assets/site.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../../assets/preview.css" />
+<style id="theme">:root{--accent:#2f6b14;}</style>
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/choosing-an-inference-api-provider-models-cost-limits/en/" />
+<meta property="og:title" content="Choosing an Inference API Provider: Models, Cost, Limits" />
+<meta property="og:description" content="How to choose an AI inference API provider: compare frontier and open-weight models, December 2026 token pricing, and RPM or TPM tier limits before building." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/choosing-an-inference-api-provider-models-cost-limits/t1-1.webp" />
+<meta property="og:image:alt" content="Porcelain illustration of a control panel with three dials (chip, coin, speedometer), a glass sphere holding a cube, and three small cubes joined by cables." />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Choosing an Inference API Provider: Models, Cost, Limits" />
+<meta name="twitter:description" content="How to choose an AI inference API provider: compare frontier and open-weight models, December 2026 token pricing, and RPM or TPM tier limits before building." />
+<meta name="twitter:image" content="https://punokawan.github.io/febriwidyo/blog/choosing-an-inference-api-provider-models-cost-limits/t1-1.webp" />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Choosing an Inference API Provider: Models, Cost, Limits",
+      "alternativeHeadline": "Memilih Penyedia Inference API: Model, Biaya, Batas Pakai",
+      "description": "How to choose an AI inference API provider: compare frontier and open-weight models, December 2026 token pricing, and RPM or TPM tier limits before building.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo",
+        "url": "https://punokawan.github.io/febriwidyo/"
+      },
+      "datePublished": "2027-02-03",
+      "dateModified": "2026-12-17",
+      "url": "https://punokawan.github.io/febriwidyo/blog/choosing-an-inference-api-provider-models-cost-limits/en/",
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/choosing-an-inference-api-provider-models-cost-limits/en/",
+      "image": "https://punokawan.github.io/febriwidyo/blog/choosing-an-inference-api-provider-models-cost-limits/t1-1.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why is comparing AI API providers by input token price alone misleading?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Across most frontier models, output tokens cost roughly five times more than input tokens, and internal reasoning tokens are usually billed at output rates. Very long prompts can also trigger higher long-context pricing across the entire request. Always estimate monthly cost using your app's real input-to-output token ratio."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do RPM, TPM, and RPD mean in API rate limit tables?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "RPM stands for requests per minute, TPM means total tokens per minute, and RPD means requests per day. High-traffic chatbots with short messages usually hit RPM limits first, while document summarizers or coding agents sending large files tend to hit TPM ceilings even with very few requests."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do starting API usage tiers upgrade on OpenAI in 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As of December 2026, OpenAI paid usage tiers upgrade automatically based on cumulative prepaid credit purchases. Spending $5 unlocks the Build tier with a $500 monthly limit, $100 unlocks Launch, and $500 unlocks Grow. Always verify per-model RPM and TPM quotas inside your account dashboard before shipping traffic."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When should a builder choose an open-weight inference host like Groq over frontier APIs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Specialized open-weight hosts like Groq excel at low-latency tasks such as classification, quick JSON extraction, and voice pipelines where response speed matters most. For multi-step reasoning, large codebase edits, or strict policy adherence, frontier APIs from OpenAI, Anthropic, or Google typically deliver stronger accuracy out of the box."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://punokawan.github.io/febriwidyo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://punokawan.github.io/febriwidyo/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Choosing an Inference API Provider: Models, Cost, Limits",
+          "item": "https://punokawan.github.io/febriwidyo/blog/choosing-an-inference-api-provider-models-cost-limits/en/"
+        }
+      ]
+    }
+  ]
+}</script>
+<script id="fw-config" type="application/json">{"page":"en","titles":{"id":"Memilih Penyedia Inference API: Model, Biaya, Batas Pakai","en":"Choosing an Inference API Provider: Models, Cost, Limits"},"descriptions":{"id":"Cara memilih penyedia inference API AI untuk builder: bandingkan model frontier dan open-weight, tarif token Desember 2026, serta batas RPM dan TPM tiap tier.","en":"How to choose an AI inference API provider: compare frontier and open-weight models, December 2026 token pricing, and RPM or TPM tier limits before building."},"faq":{"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Mengapa membandingkan penyedia API hanya dari harga input sering menyesatkan?","acceptedAnswer":{"@type":"Answer","text":"Pada hampir semua model frontier, tarif token output bernilai lima kali lipat dari tarif input, dan token penalaran internal ikut ditagih sebagai output. Selain itu, permintaan konteks sangat panjang bisa memicu penggandaan tarif di seluruh prompt. Selalu hitung simulasi biaya memakai rasio input dan output aktual dari aplikasimu."}},{"@type":"Question","name":"Apa arti RPM, TPM, dan RPD pada dokumentasi batas pakai API?","acceptedAnswer":{"@type":"Answer","text":"RPM berarti batas permintaan per menit, TPM berarti batas total token per menit, dan RPD berarti batas permintaan per hari. Aplikasi dengan prompt pendek tapi ramai pengguna sering mentok di RPM, sedangkan aplikasi perangkum dokumen panjang lebih cepat menabrak TPM meski jumlah permintaannya masih sedikit."}},{"@type":"Question","name":"Bagaimana cara menaikkan batas tier API di OpenAI saat baru mulai?","acceptedAnswer":{"@type":"Answer","text":"Per Desember 2026, tier berbayar OpenAI naik otomatis berdasarkan akumulasi pembelian kredit prabayar. Membeli total $5 menaikkan akun ke tier Build dengan batas bulanan $500, total $100 membuka tier Launch, dan total $500 membuka tier Grow. Pastikan kamu memeriksa batas RPM model spesifik di dasbor sebelum meluncurkan proyek."}},{"@type":"Question","name":"Kapan sebaiknya memilih penyedia open-weight seperti Groq dibanding penyedia frontier?","acceptedAnswer":{"@type":"Answer","text":"Penyedia akselerator open-weight seperti Groq sangat kuat untuk tugas cepat berlatensi rendah seperti klasifikasi, ekstraksi JSON sederhana, atau antarmuka suara waktu nyata dengan biaya efisien. Namun untuk penalaran rumit, penulisan kode besar, atau kepatuhan instruksi panjang, model frontier dari OpenAI, Claude, atau Gemini masih sering lebih konsisten."}}]},"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Why is comparing AI API providers by input token price alone misleading?","acceptedAnswer":{"@type":"Answer","text":"Across most frontier models, output tokens cost roughly five times more than input tokens, and internal reasoning tokens are usually billed at output rates. Very long prompts can also trigger higher long-context pricing across the entire request. Always estimate monthly cost using your app's real input-to-output token ratio."}},{"@type":"Question","name":"What do RPM, TPM, and RPD mean in API rate limit tables?","acceptedAnswer":{"@type":"Answer","text":"RPM stands for requests per minute, TPM means total tokens per minute, and RPD means requests per day. High-traffic chatbots with short messages usually hit RPM limits first, while document summarizers or coding agents sending large files tend to hit TPM ceilings even with very few requests."}},{"@type":"Question","name":"How do starting API usage tiers upgrade on OpenAI in 2026?","acceptedAnswer":{"@type":"Answer","text":"As of December 2026, OpenAI paid usage tiers upgrade automatically based on cumulative prepaid credit purchases. Spending $5 unlocks the Build tier with a $500 monthly limit, $100 unlocks Launch, and $500 unlocks Grow. Always verify per-model RPM and TPM quotas inside your account dashboard before shipping traffic."}},{"@type":"Question","name":"When should a builder choose an open-weight inference host like Groq over frontier APIs?","acceptedAnswer":{"@type":"Answer","text":"Specialized open-weight hosts like Groq excel at low-latency tasks such as classification, quick JSON extraction, and voice pipelines where response speed matters most. For multi-step reasoning, large codebase edits, or strict policy adherence, frontier APIs from OpenAI, Anthropic, or Google typically deliver stronger accuracy out of the box."}}]}},"copy":{"id":{"copy":"Salin","done":"Tersalin","fail":"Gagal menyalin","aria":"Salin perintah"},"en":{"copy":"Copy","done":"Copied!","fail":"Copy failed","aria":"Copy command"}},"checklist":{"id":{"count":"{x} dari {n} selesai","reset":"Reset centang","note":"Centangmu hanya tersimpan di browser ini."},"en":{"count":"{x} of {n} done","reset":"Reset checks","note":"Your checks are saved only in this browser."}}}</script>
+</head><body data-pm-key="choosing-an-inference-api-provider-models-cost-limits-pm">
+<div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
+<div lang="en" data-language="en">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="false">ID</a><a href="./" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>AI tools</span></nav>
+      <p class="kicker">Series F · Hacks, Tips and Tricks · F1 <span class="badge-draft">Draft · Preview</span></p>
+      <h1>Choosing an Inference API Provider: Models, Cost, Limits</h1>
+      <p class="lead">How to choose an AI inference API provider: compare frontier and open-weight models, December 2026 token pricing, and RPM or TPM tier limits before building.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2027-02-03">Planned Feb 3, 2027</time><span class="dot">·</span><span>6 min read</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../t1-1.webp" width="960" height="540" alt="Porcelain illustration of a control panel with three dials (chip, coin, speedometer), a glass sphere holding a cube, and three small cubes joined by cables." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">Four dimensions beyond the price per million tokens</a></li><li><a href="#en-s2">A snapshot of the main providers (checked 17 Dec 2026)</a></li><li><a href="#en-s3">How to read usage limits: RPM, TPM, RPD, and tier upgrade rules</a></li><li><a href="#en-s4">A quick 3-step decision flow for your first project</a></li><li><a href="#en-s5">Notes that change the decision</a></li><li><a href="#en-s6">Sources and attribution</a></li><li><a href="#en-faq">FAQ</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Quick summary</h2><ol><li><span>Do not pick a provider by input price alone. Count output price, thinking tokens, long context, and the starting tier limits.</span></li><li><span>Start from the task: quick classification suits small or open-weight models, heavy reasoning needs a flagship model.</span></li><li><span>Pick one direct provider as your main, then keep one cheap model from another provider as a comparison and backup.</span></li></ol></div>
+<p>Picking your first provider feels confusing because model names, prices, and limits differ everywhere. This guide gives a fast way to compare, not a permanent list. All numbers were checked on 17 Dec 2026 and change very quickly, so check the official pages right before you decide. Cloud versus local strategy is covered in another series, and gateways in <a href="../../model-gateways-openrouter-pros-and-cons/en/">F2</a>.</p>
+<h2 id="en-s1">Four dimensions beyond the price per million tokens</h2>
+<ol><li><strong>Output price.</strong> Output rates are often about 5 times input rates, for example $2 for input and $10 for output per million tokens.</li><li><strong>Thinking tokens.</strong> Internal reasoning tokens are billed as output on many models.</li><li><strong>Long context.</strong> A request that crosses a certain threshold can get a higher rate for the whole prompt. Example: <code>gpt-6.3-astra</code> applies a long-context rate above 272 thousand tokens of context.</li><li><strong>Discounts.</strong> The Batch API offers a 50% discount for work that does not need to be fast, and caching can cut input cost (see <a href="../../prompt-caching-when-it-saves-money-and-when-it-does-not/en/">F9</a>).</li></ol>
+<figure class="inline-fig"><img src="../t1-2.webp" width="960" height="540" alt="Chart comparing the real components of one request's bill: input token share, output tokens at about five times the rate, and reasoning tokens." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s2">A snapshot of the main providers (checked 17 Dec 2026)</h2>
+<p>Rates per million tokens (MTok), input then output, according to each official pricing page.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Provider and model</th><th>Input / Output per MTok</th><th>Note</th></tr></thead><tbody><tr><td>OpenAI <code>gpt-6-luna</code></td><td>$0.10 / $0.50</td><td>Small class</td></tr><tr><td>OpenAI <code>gpt-6.1-terra</code></td><td>$1 / $5</td><td></td></tr><tr><td>OpenAI <code>gpt-6.2-sol</code></td><td>$2 / $10</td><td></td></tr><tr><td>OpenAI <code>gpt-6.3-astra</code></td><td>$8 / $40</td><td>Long-context rate above 272 thousand tokens</td></tr><tr><td>Claude <code>claude-haiku-5-5</code></td><td>from $0.10 / $0.50</td><td>1 million token context</td></tr><tr><td>Claude <code>claude-sonnet-5-5</code></td><td>$2 / $10</td><td>1 million token context</td></tr><tr><td>Claude <code>claude-opus-5-5</code></td><td>$4 / $20</td><td>1 million token context</td></tr><tr><td>Claude <code>claude-fable-5-2</code></td><td>$8 / $40</td><td>1 million token context</td></tr><tr><td>Gemini <code>gemini-4-carbon</code></td><td>$4 / $20</td><td>Paid only</td></tr><tr><td>Gemini <code>gemini-3.8-flash</code> and <code>3.6-flash</code></td><td>$0.75 / $3.75 until 31 Dec 2026, then $1.50 / $7.50 from 1 Jan 2027</td><td>Promo scheduled to end (checked 17 Dec 2026)</td></tr><tr><td>Groq (open-weight)</td><td>See the Groq pricing page</td><td>Low latency for open models</td></tr><tr><td>Cloudflare Workers AI</td><td>10,000 Neurons per day free, then $0.011 per 1,000 Neurons</td><td>Paid plan $5 per month</td></tr></tbody></table></div>
+<p>On Groq's free plan, limits were tightened as of 14 Dec 2026 to 10 RPM and 100 RPD per model (for the main text model example: 8,000 TPM and 200,000 TPD), counted per organization.</p>
+<p>Warning: model names, prices, and quotas change within weeks. As checked on 17 Dec 2026, the Gemini Flash promo was scheduled to end on 31 Dec 2026 and move to $1.50 / $7.50 from 1 Jan 2027, so re-check this table on the official pricing pages before using it.</p>
+<h2 id="en-s3">How to read usage limits: RPM, TPM, RPD, and tier upgrade rules</h2>
+<ul><li><strong>RPM:</strong> requests per minute. Apps with many users and short messages usually hit this first.</li><li><strong>TPM:</strong> total tokens per minute. Long-document summarizers or coding agents that send many files hit it sooner.</li><li><strong>RPD:</strong> requests per day. Free plans often run out at the end of the day.</li></ul>
+<p>As of Dec 2026, OpenAI paid tiers upgrade automatically with total prepaid credit purchases: $5 unlocks the Build tier with a $500 monthly limit, $100 unlocks Launch, and $500 unlocks Grow. You still need to read the per-model RPM and TPM limits in your own account dashboard.</p>
+<figure class="inline-fig"><img src="../t1-3.webp" width="960" height="540" alt="Infographic of three usage-limit bottlenecks: RPM full from many small users, TPM full from large documents, and RPD full at the end of the day." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s4">A quick 3-step decision flow for your first project</h2>
+<ol><li><strong>Define the task.</strong> Simple classification or extraction: small, flash, or open-weight model. Heavy reasoning or big code work: flagship model.</li><li><strong>Check tier limits and data privacy.</strong> Make sure the starting RPM and TPM cover your busy hour, and read the data retention options.</li><li><strong>Calculate monthly cost</strong> with your real input and output ratio.</li></ol>
+<p><strong>Where and which account: a note or JSON file in your project, no API key.</strong> Write your workload like this and fill in your own numbers.</p>
+<pre><code>{
+  "evaluation_date": "2026-12-17",
+  "workload": "daily_support_triage",
+  "avg_input_tokens": 1200,
+  "avg_output_tokens": 250,
+  "requests_per_day": 500,
+  "checks": ["output_token_rate", "thinking_token_billing", "rpm_and_tpm_at_starting_tier", "zero_data_retention_option"]
+}</code></pre>
+<p>Estimate for the workload above: 500 requests per day with 1,200 input and 250 output tokens means about 18 million input tokens and 3.75 million output tokens per month. The small class at $0.10 / $0.50 costs about $3.68 per month, while the mid class at $2 / $10 costs about $73.50 per month, before caching or the Batch API.</p>
+<p>Opinion: pick one direct main provider that fits your core features best, then keep one cheap-class model from a different provider as a comparison and backup (see <a href="../../avoid-api-lock-in-plan-a-backup-provider/en/">F14</a>).</p>
+<figure class="inline-fig"><img src="../t1-4.webp" width="960" height="540" alt="Three-step decision tree for picking a first inference provider for beginners and builders: task, tier limits and privacy, then monthly cost." loading="lazy" decoding="async" /></figure>
+<p>How to check: before paying, run 10 of your real prompts on your chosen model, note the input and output tokens from the response, then multiply by the official rates.</p>
+<h2 id="en-s5">Notes that change the decision</h2>
+<ul><li>The <code>gemini-3.8-flash</code> and <code>3.6-flash</code> promo rate ($0.75 / $3.75) was scheduled to end on 31 Dec 2026 and rise to $1.50 / $7.50 on 1 Jan 2027. Make sure your budget uses the current standard rate from the official page.</li><li>Free plan limits can be tightened on short notice, like Groq on 14 Dec 2026. Do not build a paid service on a free quota.</li></ul>
+<h2 id="en-s6">Sources and attribution</h2>
+<p>Official documentation (checked 17 Dec 2026).</p>
+<ul><li><a href="https://developers.openai.com/api/docs/pricing" rel="noopener">developers.openai.com: Pricing</a></li><li><a href="https://developers.openai.com/api/docs/guides/rate-limits" rel="noopener">developers.openai.com: Rate limits</a></li><li><a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener">platform.claude.com: Pricing</a></li><li><a href="https://aistudio.google.com/docs/pricing" rel="noopener">aistudio.google.com: Pricing</a></li><li><a href="https://console.groq.com/docs/rate-limits" rel="noopener">console.groq.com: Rate limits</a></li><li><a href="https://developers.cloudflare.com/workers-ai/platform/pricing/" rel="noopener">developers.cloudflare.com: Workers AI pricing</a></li></ul>
+<h2 id="en-faq">FAQ</h2>
+<div class="faq-list"><details class="faq-item"><summary>Why is comparing AI API providers by input token price alone misleading?</summary><p>Across most frontier models, output tokens cost roughly five times more than input tokens, and internal reasoning tokens are usually billed at output rates. Very long prompts can also trigger higher long-context pricing across the entire request. Always estimate monthly cost using your app's real input-to-output token ratio.</p></details>
+<details class="faq-item"><summary>What do RPM, TPM, and RPD mean in API rate limit tables?</summary><p>RPM stands for requests per minute, TPM means total tokens per minute, and RPD means requests per day. High-traffic chatbots with short messages usually hit RPM limits first, while document summarizers or coding agents sending large files tend to hit TPM ceilings even with very few requests.</p></details>
+<details class="faq-item"><summary>How do starting API usage tiers upgrade on OpenAI in 2026?</summary><p>As of December 2026, OpenAI paid usage tiers upgrade automatically based on cumulative prepaid credit purchases. Spending $5 unlocks the Build tier with a $500 monthly limit, $100 unlocks Launch, and $500 unlocks Grow. Always verify per-model RPM and TPM quotas inside your account dashboard before shipping traffic.</p></details>
+<details class="faq-item"><summary>When should a builder choose an open-weight inference host like Groq over frontier APIs?</summary><p>Specialized open-weight hosts like Groq excel at low-latency tasks such as classification, quick JSON extraction, and voice pipelines where response speed matters most. For multi-step reasoning, large codebase edits, or strict policy adherence, frontier APIs from OpenAI, Anthropic, or Google typically deliver stronger accuracy out of the box.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Next: F2</h2><p>Once you have a main provider, continue to F2: Model Gateways (OpenRouter): Pros and Cons.</p></div><a class="btn btn-lime" href="../../model-gateways-openrouter-pros-and-cons/en/">Read F2</a></div>
+      <nav class="series-pager" aria-label="Series F navigation"><a class="sp-prev" href="../../prompt-caching-when-it-saves-money-and-when-it-does-not/en/" rel="prev"><span class="sp-dir">← Previous · F9</span><span class="sp-title">Prompt Caching: When It Saves Money and When It Does Not</span></a><a class="sp-next" href="../../model-gateways-openrouter-pros-and-cons/en/" rel="next"><span class="sp-dir">Next · F2 →</span><span class="sp-title">Model Gateways (OpenRouter): Pros and Cons</span></a></nav><p class="sp-meta">Series F · Part 8 of 14 · <a href="../../series-hacks-tips-and-tricks/en/">See the whole series →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and the FAQ on this page.</p><a class="btn btn-lime btn-block" href="#en-faq">Open the FAQ</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>Hacks, Tips and Tricks</h3><p>Series F, part 8 of 14.</p><a class="more" href="../../series-hacks-tips-and-tricks/en/">See the whole series →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">See all articles →</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../choosing-an-ai-model-differences-and-benchmarks/en/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../choosing-an-ai-model-differences-and-benchmarks/d5-1-v2-960.webp 960w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../choosing-an-ai-model-differences-and-benchmarks/d5-1-v2-960.webp" width="960" height="540" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">Learning AI from Zero</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../choosing-an-ai-model-differences-and-benchmarks/en/">Choosing an AI Model: Differences and Benchmarks</a></h3><p><a class="more" href="../../choosing-an-ai-model-differences-and-benchmarks/en/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../save-tokens-trim-context-before-sending/en/" tabindex="-1" aria-hidden="true"><img src="../../save-tokens-trim-context-before-sending/t8-1.webp" width="1664" height="936" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Cost & Efficiency</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../save-tokens-trim-context-before-sending/en/">Save Tokens: Trim Your Context Before Sending</a></h3><p><a class="more" href="../../save-tokens-trim-context-before-sending/en/">Read article →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
+</div>
+<div lang="id" data-language="id" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="true">ID</a><a href="./" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>AI tools</span></nav>
+      <p class="kicker">Serial F · Hacks, Tips and Tricks · F1 <span class="badge-draft">Draf · Pratinjau</span></p>
+      <h1>Memilih Penyedia Inference API: Model, Biaya, Batas Pakai</h1>
+      <p class="lead">Cara memilih penyedia inference API AI untuk builder: bandingkan model frontier dan open-weight, tarif token Desember 2026, serta batas RPM dan TPM tiap tier.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2027-02-03">Perkiraan terbit 3 Feb 2027</time><span class="dot">·</span><span>6 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../t1-1.webp" width="960" height="540" alt="Ilustrasi porselen panel kontrol dengan tiga dial (chip, koin, speedometer), bola kaca berisi kubus, dan tiga kubus kecil yang terhubung kabel." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">Empat dimensi memilih penyedia selain harga per juta token</a></li><li><a href="#id-s2">Potret perbandingan penyedia utama (cek 17 Des 2026)</a></li><li><a href="#id-s3">Cara membaca batas pakai: RPM, TPM, RPD, dan syarat naik tier</a></li><li><a href="#id-s4">Alur keputusan cepat 3 langkah untuk proyek pertamamu</a></li><li><a href="#id-s5">Catatan yang mengubah keputusan</a></li><li><a href="#id-s6">Sumber dan atribusi</a></li><li><a href="#id-faq">Tanya jawab</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Jangan memilih penyedia dari harga input saja. Hitung harga output, token berpikir, konteks panjang, dan batas pakai tier awal.</span></li><li><span>Mulai dari kebutuhan tugas: klasifikasi cepat cocok untuk model kecil atau open-weight, penalaran berat butuh model flagship.</span></li><li><span>Pilih satu penyedia langsung sebagai utama, lalu siapkan satu model murah dari penyedia lain sebagai pembanding dan cadangan.</span></li></ol></div>
+<p>Memilih penyedia pertama terasa membingungkan karena nama model, harga, dan batas pakai berbeda di setiap tempat. Panduan ini memberi cara membandingkan cepat, bukan daftar abadi. Semua angka dicek pada 17 Des 2026 dan sangat cepat berubah, jadi cek halaman resmi tepat sebelum kamu memutuskan. Strategi cloud melawan lokal dibahas di seri lain, dan gateway di <a href="../../model-gateways-openrouter-pros-and-cons/en/">F2</a>.</p>
+<h2 id="id-s1">Empat dimensi memilih penyedia selain harga per juta token</h2>
+<ol><li><strong>Harga output.</strong> Tarif output sering sekitar 5 kali tarif input, misalnya $2 untuk input dan $10 untuk output per juta token.</li><li><strong>Token berpikir.</strong> Token penalaran internal ikut ditagih sebagai output pada banyak model.</li><li><strong>Konteks panjang.</strong> Permintaan yang melewati ambang tertentu bisa kena tarif lebih tinggi untuk seluruh prompt. Contoh: <code>gpt-6.3-astra</code> menerapkan tarif panjang di atas 272 ribu token konteks.</li><li><strong>Diskon.</strong> Batch API menawarkan diskon 50% untuk tugas yang tidak perlu cepat, dan caching bisa memangkas biaya input (lihat <a href="../../prompt-caching-when-it-saves-money-and-when-it-does-not/en/">F9</a>).</li></ol>
+<figure class="inline-fig"><img src="../t1-2.webp" width="960" height="540" alt="Bagan perbandingan komponen tagihan nyata dalam satu permintaan: porsi token input, token output sekitar lima kali tarif, dan token reasoning." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s2">Potret perbandingan penyedia utama (cek 17 Des 2026)</h2>
+<p>Tarif per juta token (MTok), input lalu output, menurut halaman harga resmi masing-masing.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Penyedia dan model</th><th>Input / Output per MTok</th><th>Catatan</th></tr></thead><tbody><tr><td>OpenAI <code>gpt-6-luna</code></td><td>$0.10 / $0.50</td><td>Kelas kecil</td></tr><tr><td>OpenAI <code>gpt-6.1-terra</code></td><td>$1 / $5</td><td></td></tr><tr><td>OpenAI <code>gpt-6.2-sol</code></td><td>$2 / $10</td><td></td></tr><tr><td>OpenAI <code>gpt-6.3-astra</code></td><td>$8 / $40</td><td>Tarif panjang di atas 272 ribu token konteks</td></tr><tr><td>Claude <code>claude-haiku-5-5</code></td><td>mulai $0.10 / $0.50</td><td>Konteks 1 juta token</td></tr><tr><td>Claude <code>claude-sonnet-5-5</code></td><td>$2 / $10</td><td>Konteks 1 juta token</td></tr><tr><td>Claude <code>claude-opus-5-5</code></td><td>$4 / $20</td><td>Konteks 1 juta token</td></tr><tr><td>Claude <code>claude-fable-5-2</code></td><td>$8 / $40</td><td>Konteks 1 juta token</td></tr><tr><td>Gemini <code>gemini-4-carbon</code></td><td>$4 / $20</td><td>Hanya berbayar</td></tr><tr><td>Gemini <code>gemini-3.8-flash</code> dan <code>3.6-flash</code></td><td>$0.75 / $3.75 sampai 31 Des 2026, lalu $1.50 / $7.50 mulai 1 Jan 2027</td><td>Promo dijadwalkan berakhir (cek 17 Des 2026)</td></tr><tr><td>Groq (open-weight)</td><td>Lihat halaman harga Groq</td><td>Latensi rendah untuk model terbuka</td></tr><tr><td>Cloudflare Workers AI</td><td>10.000 Neurons per hari gratis, lalu $0.011 per 1.000 Neurons</td><td>Paket berbayar $5 per bulan</td></tr></tbody></table></div>
+<p>Pada paket gratis Groq, batas diperketat per 14 Des 2026 menjadi 10 RPM dan 100 RPD per model (contoh model teks utama: 8.000 TPM dan 200.000 TPD), dihitung per organisasi.</p>
+<p>Peringatan: nama model, harga, dan kuota berubah dalam hitungan minggu. Per cek 17 Des 2026, promo Gemini Flash dijadwalkan berakhir 31 Des 2026 dan beralih ke $1.50 / $7.50 mulai 1 Jan 2027, jadi cek ulang tabel ini di halaman resmi sebelum dipakai.</p>
+<h2 id="id-s3">Cara membaca batas pakai: RPM, TPM, RPD, dan syarat naik tier</h2>
+<ul><li><strong>RPM:</strong> permintaan per menit. Aplikasi dengan banyak pengguna dan pesan pendek biasanya mentok di sini.</li><li><strong>TPM:</strong> total token per menit. Perangkum dokumen panjang atau agen kode yang mengirim banyak berkas lebih cepat menabraknya.</li><li><strong>RPD:</strong> permintaan per hari. Paket gratis sering mentok di akhir hari.</li></ul>
+<p>Per Des 2026, tier berbayar OpenAI naik otomatis mengikuti total pembelian kredit prabayar: $5 membuka tier Build dengan batas bulanan $500, $100 membuka Launch, dan $500 membuka Grow. Batas RPM dan TPM per model tetap harus kamu lihat di dasbor akunmu.</p>
+<figure class="inline-fig"><img src="../t1-3.webp" width="960" height="540" alt="Infografik tiga jenis kemacetan batas pakai: RPM penuh karena banyak pengguna kecil, TPM penuh karena dokumen besar, dan RPD penuh di akhir hari." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s4">Alur keputusan cepat 3 langkah untuk proyek pertamamu</h2>
+<ol><li><strong>Tentukan tugas.</strong> Klasifikasi atau ekstraksi sederhana: model kecil, flash, atau open-weight. Penalaran berat atau kode besar: model flagship.</li><li><strong>Cek batas tier dan privasi data.</strong> Pastikan RPM dan TPM tier awal cukup untuk jam sibuk, dan baca opsi retensi data.</li><li><strong>Hitung biaya bulanan</strong> dengan rasio input dan output nyata.</li></ol>
+<p><strong>Tempat dan akun: catatan atau berkas JSON di proyekmu, tanpa kunci API.</strong> Tuliskan beban kerjamu seperti ini lalu isi angka sendiri.</p>
+<pre><code>{
+  "evaluation_date": "2026-12-17",
+  "workload": "daily_support_triage",
+  "avg_input_tokens": 1200,
+  "avg_output_tokens": 250,
+  "requests_per_day": 500,
+  "checks": ["output_token_rate", "thinking_token_billing", "rpm_and_tpm_at_starting_tier", "zero_data_retention_option"]
+}</code></pre>
+<p>Perkiraan untuk beban di atas: 500 permintaan per hari dengan 1.200 input dan 250 output berarti sekitar 18 juta token input dan 3,75 juta token output per bulan. Kelas kecil $0.10 / $0.50 menghabiskan sekitar $3,68 per bulan, sedangkan kelas menengah $2 / $10 sekitar $73,50 per bulan, sebelum caching atau Batch API.</p>
+<p>Opini: pilih satu penyedia langsung utama yang paling cocok dengan fitur intimu, lalu siapkan satu model kelas murah dari penyedia berbeda sebagai pembanding dan cadangan (lihat <a href="../../avoid-api-lock-in-plan-a-backup-provider/en/">F14</a>).</p>
+<figure class="inline-fig"><img src="../t1-4.webp" width="960" height="540" alt="Pohon keputusan tiga langkah memilih penyedia inference pertama untuk pemula dan builder: tugas, batas tier dan privasi, lalu biaya bulanan." loading="lazy" decoding="async" /></figure>
+<p>Cara memeriksa: sebelum membayar, jalankan 10 prompt nyatamu di model pilihan, catat token input dan output dari respons, lalu kalikan dengan tarif resmi.</p>
+<h2 id="id-s5">Catatan yang mengubah keputusan</h2>
+<ul><li>Tarif promo <code>gemini-3.8-flash</code> dan <code>3.6-flash</code> ($0.75 / $3.75) tercatat berakhir 31 Des 2026 dan naik menjadi $1.50 / $7.50 mulai 1 Jan 2027. Pastikan kamu menghitung dengan tarif reguler terbaru di halaman resmi.</li><li>Batas paket gratis bisa diperketat tanpa pemberitahuan panjang, seperti Groq pada 14 Des 2026. Jangan membangun layanan berbayar di atas kuota gratis.</li></ul>
+<h2 id="id-s6">Sumber dan atribusi</h2>
+<p>Dokumentasi resmi (dicek 17 Des 2026).</p>
+<ul><li><a href="https://developers.openai.com/api/docs/pricing" rel="noopener">developers.openai.com: Pricing</a></li><li><a href="https://developers.openai.com/api/docs/guides/rate-limits" rel="noopener">developers.openai.com: Rate limits</a></li><li><a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener">platform.claude.com: Pricing</a></li><li><a href="https://aistudio.google.com/docs/pricing" rel="noopener">aistudio.google.com: Pricing</a></li><li><a href="https://console.groq.com/docs/rate-limits" rel="noopener">console.groq.com: Rate limits</a></li><li><a href="https://developers.cloudflare.com/workers-ai/platform/pricing/" rel="noopener">developers.cloudflare.com: Workers AI pricing</a></li></ul>
+<h2 id="id-faq">Tanya jawab</h2>
+<div class="faq-list"><details class="faq-item"><summary>Mengapa membandingkan penyedia API hanya dari harga input sering menyesatkan?</summary><p>Pada hampir semua model frontier, tarif token output bernilai lima kali lipat dari tarif input, dan token penalaran internal ikut ditagih sebagai output. Selain itu, permintaan konteks sangat panjang bisa memicu penggandaan tarif di seluruh prompt. Selalu hitung simulasi biaya memakai rasio input dan output aktual dari aplikasimu.</p></details>
+<details class="faq-item"><summary>Apa arti RPM, TPM, dan RPD pada dokumentasi batas pakai API?</summary><p>RPM berarti batas permintaan per menit, TPM berarti batas total token per menit, dan RPD berarti batas permintaan per hari. Aplikasi dengan prompt pendek tapi ramai pengguna sering mentok di RPM, sedangkan aplikasi perangkum dokumen panjang lebih cepat menabrak TPM meski jumlah permintaannya masih sedikit.</p></details>
+<details class="faq-item"><summary>Bagaimana cara menaikkan batas tier API di OpenAI saat baru mulai?</summary><p>Per Desember 2026, tier berbayar OpenAI naik otomatis berdasarkan akumulasi pembelian kredit prabayar. Membeli total $5 menaikkan akun ke tier Build dengan batas bulanan $500, total $100 membuka tier Launch, dan total $500 membuka tier Grow. Pastikan kamu memeriksa batas RPM model spesifik di dasbor sebelum meluncurkan proyek.</p></details>
+<details class="faq-item"><summary>Kapan sebaiknya memilih penyedia open-weight seperti Groq dibanding penyedia frontier?</summary><p>Penyedia akselerator open-weight seperti Groq sangat kuat untuk tugas cepat berlatensi rendah seperti klasifikasi, ekstraksi JSON sederhana, atau antarmuka suara waktu nyata dengan biaya efisien. Namun untuk penalaran rumit, penulisan kode besar, atau kepatuhan instruksi panjang, model frontier dari OpenAI, Claude, atau Gemini masih sering lebih konsisten.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke F2</h2><p>Setelah memilih penyedia utama, lanjut ke F2: Gateway Model (OpenRouter): Untung dan Ruginya.</p></div><a class="btn btn-lime" href="../../model-gateways-openrouter-pros-and-cons/en/">Baca F2</a></div>
+      <nav class="series-pager" aria-label="Navigasi Serial F"><a class="sp-prev" href="../../prompt-caching-when-it-saves-money-and-when-it-does-not/en/" rel="prev"><span class="sp-dir">← Sebelumnya · F9</span><span class="sp-title">Prompt Caching: Kapan Menghemat dan Kapan Tidak</span></a><a class="sp-next" href="../../model-gateways-openrouter-pros-and-cons/en/" rel="next"><span class="sp-dir">Berikutnya · F2 →</span><span class="sp-title">Gateway Model (OpenRouter): Untung dan Ruginya</span></a></nav><p class="sp-meta">Serial F · Bagian 8 dari 14 · <a href="../../series-hacks-tips-and-tricks/en/">Lihat seluruh serial →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Ringkasan</p><h3>Ingin versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class="btn btn-lime btn-block" href="#id-faq">Buka tanya jawab</a></div>
+    <div class="side-card"><p class="kicker">// Serial</p><h3>Hacks, Tips and Tricks</h3><p>Serial F, bagian 8 dari 14.</p><a class="more" href="../../series-hacks-tips-and-tricks/en/">Lihat seluruh serial →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">Lihat semua artikel →</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../choosing-an-ai-model-differences-and-benchmarks/en/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../choosing-an-ai-model-differences-and-benchmarks/d5-1-v2-960.webp 960w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../choosing-an-ai-model-differences-and-benchmarks/d5-1-v2-960.webp" width="960" height="540" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">Belajar AI dari Nol</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../choosing-an-ai-model-differences-and-benchmarks/en/">Memilih Model AI: Pahami Perbedaan dan Benchmark</a></h3><p><a class="more" href="../../choosing-an-ai-model-differences-and-benchmarks/en/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../save-tokens-trim-context-before-sending/en/" tabindex="-1" aria-hidden="true"><img src="../../save-tokens-trim-context-before-sending/t8-1.webp" width="1664" height="936" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Biaya & Efisiensi</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../save-tokens-trim-context-before-sending/en/">Hemat Token: Rapikan Konteks Sebelum Kirim Prompt</a></h3><p><a class="more" href="../../save-tokens-trim-context-before-sending/en/">Baca artikel →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body></html>

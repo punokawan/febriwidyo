@@ -22,7 +22,8 @@
     "Enam calon Bedah Big Tech dari urutan yang Baginda tetapkan 11 Des 2026 (Strava, Google Maps, Instagram, WhatsApp, X/Threads, TikTok Live) belum punya kartu, jadi tidak lagi tercantum di tabel B. Serial L saat ini berisi Netflix dan Spotify.",
     "Serial K Resep AI Praktis (10 baris) berasal dari usulan Widura 12 Des 2026. Skor dari 20 dari tabel skor Widura (kebaruan, minat cari, persaingan, kecocokan blog); itu perkiraan dan opini redaksi, bukan data volume pencarian. Prioritas 1 sampai 4 sebagai pembuka: K1, K3, K2, K4.",
     "Cek fakta Serial K: naskah belum ada, jadi belum ada cek fakta per artikel. Harga dan dokumentasi yang dirujuk usulan sudah diverifikasi Widura ke sumber resmi pada 12 Des 2026, dan itu harus dicek ulang saat naskah ditulis.",
-    "Serial E bagian 1 sampai 3 (E1, E2, E3) kini berupa draf pratinjau per 17 Des 2026, jadi pindah dari tabel B ke tabel A. Gambar isi menyusul; cek fakta Widura berjalan."
+    "Serial E bagian 1 sampai 3 (E1, E2, E3) kini berupa draf pratinjau per 17 Des 2026, jadi pindah dari tabel B ke tabel A. Gambar isi menyusul; cek fakta Widura berjalan.",
+    "Serial F (F1, F2, F3, F4, F5, F6, F7, F9, F11, F13, F14) dan Serial G (G1 sampai G4) kini berupa draf pratinjau per 18 Des 2026, jadi pindah dari tabel B ke tabel A. Tanggal terbit masih usulan."
   ],
   "tables": {
     "A": {
@@ -202,6 +203,96 @@
           "key": "space-complexity-trading-memory-for-time",
           "slug": "space-complexity-trading-memory-for-time",
           "fact": "Menunggu cek fakta"
+        },
+        {
+          "lvl": "Pemula",
+          "key": "set-api-spending-caps-and-usage-alerts",
+          "slug": "set-api-spending-caps-and-usage-alerts",
+          "fact": "Menunggu cek fakta"
+        },
+        {
+          "lvl": "Pemula",
+          "key": "terminal-tricks-find-files-read-logs-repeat-commands",
+          "slug": "terminal-tricks-find-files-read-logs-repeat-commands",
+          "fact": "Menunggu cek fakta"
+        },
+        {
+          "lvl": "Menengah",
+          "key": "avoid-api-lock-in-plan-a-backup-provider",
+          "slug": "avoid-api-lock-in-plan-a-backup-provider",
+          "fact": "Menunggu cek fakta"
+        },
+        {
+          "lvl": "Menengah",
+          "key": "prompt-caching-when-it-saves-money-and-when-it-does-not",
+          "slug": "prompt-caching-when-it-saves-money-and-when-it-does-not",
+          "fact": "Menunggu cek fakta"
+        },
+        {
+          "lvl": "Menengah",
+          "key": "choosing-an-inference-api-provider-models-cost-limits",
+          "slug": "choosing-an-inference-api-provider-models-cost-limits",
+          "fact": "Menunggu cek fakta"
+        },
+        {
+          "lvl": "Menengah",
+          "key": "model-gateways-openrouter-pros-and-cons",
+          "slug": "model-gateways-openrouter-pros-and-cons",
+          "fact": "Menunggu cek fakta"
+        },
+        {
+          "lvl": "Pemula",
+          "key": "vps-picks-for-ai-builders",
+          "slug": "vps-picks-for-ai-builders",
+          "fact": "Menunggu cek fakta"
+        },
+        {
+          "lvl": "Pemula",
+          "key": "free-api-tiers-what-you-can-and-cannot-do",
+          "slug": "free-api-tiers-what-you-can-and-cannot-do",
+          "fact": "Menunggu cek fakta"
+        },
+        {
+          "lvl": "Pemula",
+          "key": "small-vps-for-telegram-bot-minimum-specs",
+          "slug": "small-vps-for-telegram-bot-minimum-specs",
+          "fact": "Menunggu cek fakta"
+        },
+        {
+          "lvl": "Pemula",
+          "key": "latest-models-and-when-to-switch",
+          "slug": "latest-models-and-when-to-switch",
+          "fact": "Menunggu cek fakta"
+        },
+        {
+          "lvl": "Pemula",
+          "key": "free-credits-and-ai-promos-read-the-terms-first",
+          "slug": "free-credits-and-ai-promos-read-the-terms-first",
+          "fact": "Menunggu cek fakta"
+        },
+        {
+          "lvl": "Pemula",
+          "key": "understand-ai-token-pricing-and-estimate-costs",
+          "slug": "understand-ai-token-pricing-and-estimate-costs",
+          "fact": "Menunggu cek fakta"
+        },
+        {
+          "lvl": "Pemula",
+          "key": "track-ai-usage-and-set-spending-caps",
+          "slug": "track-ai-usage-and-set-spending-caps",
+          "fact": "Menunggu cek fakta"
+        },
+        {
+          "lvl": "Menengah",
+          "key": "choose-between-cloud-api-and-local-model",
+          "slug": "choose-between-cloud-api-and-local-model",
+          "fact": "Menunggu cek fakta"
+        },
+        {
+          "lvl": "Lanjut",
+          "key": "choose-and-secure-an-ai-gateway",
+          "slug": "choose-and-secure-an-ai-gateway",
+          "fact": "Menunggu cek fakta"
         }
       ]
     },
@@ -220,34 +311,10 @@
       ],
       "rows": [
         {
-          "slug": "usulan-f13",
-          "key": "t13"
-        },
-        {
-          "slug": "usulan-f11",
-          "key": "t11"
-        },
-        {
-          "slug": "usulan-f14",
-          "key": "t14"
-        },
-        {
-          "slug": "usulan-f9",
-          "key": "t9"
-        },
-        {
-          "slug": "usulan-f1",
-          "key": "t1"
-        },
-        {
           "slug": "workflows-loops-ai-agents-when-and-how-far",
           "key": "d8",
           "t": "Workflow, Loop, dan Agent AI: Kapan Pakai dan Batasnya",
           "en": "Workflows, Loops, and AI Agents: When and How Far"
-        },
-        {
-          "slug": "usulan-f2",
-          "key": "t2"
         },
         {
           "slug": "vibe-coding-first-app-prototype",
@@ -256,32 +323,12 @@
           "en": "Vibe Coding: Build Your First App Prototype"
         },
         {
-          "slug": "usulan-f3",
-          "key": "t3"
-        },
-        {
-          "slug": "usulan-f5",
-          "key": "t5"
-        },
-        {
           "slug": "usulan-e4",
           "key": "e4"
         },
         {
-          "slug": "usulan-f6",
-          "key": "t6"
-        },
-        {
-          "slug": "usulan-f7",
-          "key": "t7"
-        },
-        {
           "slug": "usulan-e5",
           "key": "e5"
-        },
-        {
-          "slug": "usulan-f4",
-          "key": "t4"
         },
         {
           "slug": "usulan-e6",
@@ -298,22 +345,6 @@
         {
           "slug": "usulan-e9",
           "key": "e9"
-        },
-        {
-          "slug": "usulan-g1",
-          "key": "g1"
-        },
-        {
-          "slug": "usulan-g2",
-          "key": "g2"
-        },
-        {
-          "slug": "usulan-g3",
-          "key": "g3"
-        },
-        {
-          "slug": "usulan-g4",
-          "key": "g4"
         },
         {
           "slug": "usulan-h1",

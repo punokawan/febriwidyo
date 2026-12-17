@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Trik Terminal: Cari File, Baca Log, Ulangi Perintah</title>
+<meta name="description" content="Kumpulan trik terminal Linux untuk pemula dan builder: cari file dengan find, saring log pakai grep dan journalctl, serta ulangi perintah cepat lewat Ctrl+R." />
+<link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/terminal-tricks-find-files-read-logs-repeat-commands/id/" />
+<link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/terminal-tricks-find-files-read-logs-repeat-commands/en/" />
+<link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/terminal-tricks-find-files-read-logs-repeat-commands/id/" />
+<link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/terminal-tricks-find-files-read-logs-repeat-commands/id/" />
+<link rel="icon" href="../../assets/favicon-green.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../assets/site.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../../assets/preview.css" />
+<style id="theme">:root{--accent:#2f6b14;}</style>
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/terminal-tricks-find-files-read-logs-repeat-commands/id/" />
+<meta property="og:title" content="Trik Terminal: Cari File, Baca Log, Ulangi Perintah" />
+<meta property="og:description" content="Kumpulan trik terminal Linux untuk pemula dan builder: cari file dengan find, saring log pakai grep dan journalctl, serta ulangi perintah cepat lewat Ctrl+R." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/terminal-tricks-find-files-read-logs-repeat-commands/t11-1.webp" />
+<meta property="og:image:alt" content="Ilustrasi porselen monitor retro berisi perintah find, logs, dan repeat, dengan kaca pembesar di atas kartu berkas dan gulungan kertas log." />
+<meta property="og:locale" content="id_ID" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Trik Terminal: Cari File, Baca Log, Ulangi Perintah" />
+<meta name="twitter:description" content="Kumpulan trik terminal Linux untuk pemula dan builder: cari file dengan find, saring log pakai grep dan journalctl, serta ulangi perintah cepat lewat Ctrl+R." />
+<meta name="twitter:image" content="https://punokawan.github.io/febriwidyo/blog/terminal-tricks-find-files-read-logs-repeat-commands/t11-1.webp" />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Trik Terminal: Cari File, Baca Log, Ulangi Perintah",
+      "alternativeHeadline": "Terminal Tricks: Find Files, Read Logs, Repeat Commands",
+      "description": "Kumpulan trik terminal Linux untuk pemula dan builder: cari file dengan find, saring log pakai grep dan journalctl, serta ulangi perintah cepat lewat Ctrl+R.",
+      "inLanguage": "id",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo",
+        "url": "https://punokawan.github.io/febriwidyo/"
+      },
+      "datePublished": "2027-01-13",
+      "dateModified": "2026-12-17",
+      "url": "https://punokawan.github.io/febriwidyo/blog/terminal-tricks-find-files-read-logs-repeat-commands/id/",
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/terminal-tricks-find-files-read-logs-repeat-commands/id/",
+      "image": "https://punokawan.github.io/febriwidyo/blog/terminal-tricks-find-files-read-logs-repeat-commands/t11-1.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "id",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Kapan sebaiknya memakai find dibandingkan grep di terminal Linux?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gunakan perintah find saat kamu mencari file berdasarkan nama, ekstensi, ukuran, atau waktu perubahan di dalam direktori tertentu. Gunakan grep atau ripgrep saat kamu ingin mencari kata atau pesan error yang tertulis di dalam isi file. Keduanya juga bisa digabungkan, tetapi memisahkan fungsinya membuat pencarian jauh lebih cepat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bagaimana cara melihat hanya pesan error dari layanan systemd memakai journalctl?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jalankan perintah journalctl diikuti nama layanan memakai flag -u, lalu saring tingkat keparahan dengan -p err dan rentang waktu memakai --since. Contohnya, journalctl -u nama-bot.service --since \"1 hour ago\" -p err --no-pager menampilkan error satu jam terakhir langsung ke layar tanpa mengunci terminal dalam mode pager."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah aman selalu menjalankan sudo !! saat lupa mengetik sudo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Perintah sudo !! sangat praktis untuk mengulang perintah terakhir dengan hak administrator, tetapi bisa berbahaya jika perintah sebelumnya adalah operasi hapus atau tulis ulang file penting. Biasakan memeriksa ulang perintah terakhir dengan tombol panah atas atau history terlebih dulu sebelum mengeksekusi sudo !! pada server produksi."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mengapa banyak developer memasang ripgrep (rg) selain grep bawaan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ripgrep secara bawaan membaca aturan .gitignore, melewati folder besar seperti .git, dan menghindari file biner sehingga hasil pencarian kode lebih bersih dan cepat. Meski begitu, grep tetap wajib dikuasai karena hampir selalu sudah terpasang di setiap VPS Linux baru tanpa perlu instalasi paket tambahan terlebih dulu."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Beranda",
+          "item": "https://punokawan.github.io/febriwidyo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://punokawan.github.io/febriwidyo/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Trik Terminal: Cari File, Baca Log, Ulangi Perintah",
+          "item": "https://punokawan.github.io/febriwidyo/blog/terminal-tricks-find-files-read-logs-repeat-commands/id/"
+        }
+      ]
+    }
+  ]
+}</script>
+<script id="fw-config" type="application/json">{"page":"id","titles":{"id":"Trik Terminal: Cari File, Baca Log, Ulangi Perintah","en":"Terminal Tricks: Find Files, Read Logs, Repeat Commands"},"descriptions":{"id":"Kumpulan trik terminal Linux untuk pemula dan builder: cari file dengan find, saring log pakai grep dan journalctl, serta ulangi perintah cepat lewat Ctrl+R.","en":"Practical Linux terminal tricks for beginners and builders: locate files with find, filter logs using grep and journalctl, and repeat commands with Ctrl+R."},"faq":{"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Kapan sebaiknya memakai find dibandingkan grep di terminal Linux?","acceptedAnswer":{"@type":"Answer","text":"Gunakan perintah find saat kamu mencari file berdasarkan nama, ekstensi, ukuran, atau waktu perubahan di dalam direktori tertentu. Gunakan grep atau ripgrep saat kamu ingin mencari kata atau pesan error yang tertulis di dalam isi file. Keduanya juga bisa digabungkan, tetapi memisahkan fungsinya membuat pencarian jauh lebih cepat."}},{"@type":"Question","name":"Bagaimana cara melihat hanya pesan error dari layanan systemd memakai journalctl?","acceptedAnswer":{"@type":"Answer","text":"Jalankan perintah journalctl diikuti nama layanan memakai flag -u, lalu saring tingkat keparahan dengan -p err dan rentang waktu memakai --since. Contohnya, journalctl -u nama-bot.service --since \"1 hour ago\" -p err --no-pager menampilkan error satu jam terakhir langsung ke layar tanpa mengunci terminal dalam mode pager."}},{"@type":"Question","name":"Apakah aman selalu menjalankan sudo !! saat lupa mengetik sudo?","acceptedAnswer":{"@type":"Answer","text":"Perintah sudo !! sangat praktis untuk mengulang perintah terakhir dengan hak administrator, tetapi bisa berbahaya jika perintah sebelumnya adalah operasi hapus atau tulis ulang file penting. Biasakan memeriksa ulang perintah terakhir dengan tombol panah atas atau history terlebih dulu sebelum mengeksekusi sudo !! pada server produksi."}},{"@type":"Question","name":"Mengapa banyak developer memasang ripgrep (rg) selain grep bawaan?","acceptedAnswer":{"@type":"Answer","text":"Ripgrep secara bawaan membaca aturan .gitignore, melewati folder besar seperti .git, dan menghindari file biner sehingga hasil pencarian kode lebih bersih dan cepat. Meski begitu, grep tetap wajib dikuasai karena hampir selalu sudah terpasang di setiap VPS Linux baru tanpa perlu instalasi paket tambahan terlebih dulu."}}]},"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"When should I use find instead of grep in a Linux terminal?","acceptedAnswer":{"@type":"Answer","text":"Use find when you want to locate files by filename, extension, file size, or modification date inside a directory tree. Use grep or ripgrep when you need to search text patterns or error strings inside file contents. Separating both jobs keeps your queries fast and easy to read."}},{"@type":"Question","name":"How do I filter only error messages from a systemd service using journalctl?","acceptedAnswer":{"@type":"Answer","text":"Pass the service unit with -u, restrict priority with -p err, and add a time window using --since. For example, running journalctl -u bot.service --since \"1 hour ago\" -p err --no-pager prints only error lines from the past hour directly to standard output without opening an interactive pager."}},{"@type":"Question","name":"Is it always safe to run sudo !! when I forget sudo?","acceptedAnswer":{"@type":"Answer","text":"Running sudo !! is convenient for re-running your previous command with root privileges, yet it can cause damage if the last command modifies system files or deletes directories. Always verify what the previous command actually was by pressing the Up arrow first, especially when connected to a live VPS."}},{"@type":"Question","name":"Why do many builders install ripgrep (rg) when grep is already available?","acceptedAnswer":{"@type":"Answer","text":"Ripgrep automatically respects .gitignore rules, skips hidden directories like .git, and ignores binary files by default, making code searches noticeably faster and cleaner. Even so, knowing standard grep flags remains essential because grep comes preinstalled on nearly every fresh Linux server without needing any extra packages."}}]}},"copy":{"id":{"copy":"Salin","done":"Tersalin","fail":"Gagal menyalin","aria":"Salin perintah"},"en":{"copy":"Copy","done":"Copied!","fail":"Copy failed","aria":"Copy command"}},"checklist":{"id":{"count":"{x} dari {n} selesai","reset":"Reset centang","note":"Centangmu hanya tersimpan di browser ini."},"en":{"count":"{x} of {n} done","reset":"Reset checks","note":"Your checks are saved only in this browser."}}}</script>
+</head><body data-pm-key="terminal-tricks-find-files-read-logs-repeat-commands-pm">
+<div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
+<div lang="en" data-language="en" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="./" data-l="id" hreflang="id" aria-current="false">ID</a><a href="../en/" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>Productivity</span></nav>
+      <p class="kicker">Series F · Hacks, Tips and Tricks · F11 <span class="badge-draft">Draft · Preview</span></p>
+      <h1>Terminal Tricks: Find Files, Read Logs, Repeat Commands</h1>
+      <p class="lead">Practical Linux terminal tricks for beginners and builders: locate files with find, filter logs using grep and journalctl, and repeat commands with Ctrl+R.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2027-01-13">Planned Jan 13, 2027</time><span class="dot">·</span><span>5 min read</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../t11-1.webp" width="960" height="540" alt="Porcelain illustration of a retro monitor showing the commands find, logs, and repeat, with a magnifying glass over a file card and a roll of log paper." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">Find files and text without opening them one by one</a></li><li><a href="#en-s2">Read server logs directly and with focus</a></li><li><a href="#en-s3">Repeat and fix commands without retyping</a></li><li><a href="#en-s4">How to check the result</a></li><li><a href="#en-s5">Notes that change the decision</a></li><li><a href="#en-s6">Sources and attribution</a></li><li><a href="#en-faq">FAQ</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Quick summary</h2><ol><li><span>Use <code>find</code> to locate files by name, modification time, or size. Use <code>grep</code> or <code>rg</code> to search text inside files.</span></li><li><span>Read logs with limits: <code>tail -n 100 -f</code> for plain log files, <code>journalctl -u name.service -n 50 --no-pager</code> for systemd services.</span></li><li><span>Repeat commands with <code>Ctrl+R</code>, <code>sudo !!</code>, and <code>!$</code>, but check the command you are about to repeat first.</span></li></ol></div>
+<p>The commands below work on Linux and mostly on macOS too. All of them only read, so they do not change or delete files. The focus is the daily work of a builder checking a VPS or a local project, not a complete Linux administration tutorial. Checked against the official manuals on Dec 17, 2026.</p>
+<h2 id="en-s1">Find files and text without opening them one by one</h2>
+<h3><code>find</code>: search by name, time, size</h3>
+<p><strong>Where and which account: VPS or laptop terminal, a regular user account.</strong> This example finds files whose names contain <code>.env</code> and that changed in the last 24 hours. Replace <code>/srv/myapp</code> with your folder.</p>
+<pre><code>find /srv/myapp -maxdepth 3 -type f -mtime -1 -iname "*.env*"</code></pre>
+<ul><li><code>-iname</code> matches names without caring about upper or lower case.</li><li><code>-mtime -1</code> picks files changed less than 1 day ago.</li><li><code>-size +50M</code> picks files larger than 50 MB.</li><li><code>-maxdepth 3</code> limits depth so <code>find</code> does not scan the whole disk.</li></ul>
+<h3><code>grep</code> and <code>rg</code>: search text inside files</h3>
+<p><strong>Where and which account: VPS or laptop terminal, a regular user account.</strong> This example searches for <code>429</code> in code while skipping the <code>.git</code> and <code>node_modules</code> folders.</p>
+<pre><code>grep -rn --exclude-dir=.git --exclude-dir=node_modules "429" /srv/myapp</code></pre>
+<p><code>grep</code> is almost always preinstalled on a fresh VPS. <code>rg</code> (ripgrep) respects <code>.gitignore</code> by default and skips binary and hidden files, so results are cleaner, but it must be installed separately.</p>
+<figure class="inline-fig"><img src="../t11-2.webp" width="960" height="540" alt="Three-column visual cheat sheet: Find Files with find, Find Text with grep or rg, and Read Logs with tail or journalctl." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s2">Read server logs directly and with focus</h2>
+<h3><code>tail -f</code> for plain log files</h3>
+<p><strong>Where and which account: VPS terminal, an account allowed to read that log file.</strong> This prints the last 100 lines and then keeps following new ones. Press <code>Ctrl+C</code> to stop.</p>
+<pre><code>tail -n 100 -f app.log</code></pre>
+<h3><code>journalctl</code> for systemd services</h3>
+<p><strong>Where and which account: VPS terminal, an account allowed to read the service journal (often needs <code>sudo</code> or a specific group membership).</strong> Replace <code>telegram-bot.service</code> with your service name.</p>
+<pre><code># last 50 lines without a pager
+journalctl -u telegram-bot.service -n 50 --no-pager
+
+# only errors since 2 hours ago, follow live
+journalctl -u telegram-bot.service --since "2 hours ago" -p err -f</code></pre>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody><tr><td><code>-u</code></td><td>Pick a service</td></tr><tr><td><code>-n 50</code></td><td>Limit to the last 50 lines</td></tr><tr><td><code>--since "2 hours ago"</code></td><td>Start from a time window</td></tr><tr><td><code>-p err</code></td><td>Error level and above only</td></tr><tr><td><code>-f</code></td><td>Follow new log lines</td></tr><tr><td><code>--no-pager</code></td><td>Print directly, without opening a pager</td></tr></tbody></table></div>
+<figure class="inline-fig"><img src="../t11-3.webp" width="960" height="540" alt="Anatomy diagram of a journalctl command with the -u, --since, -p, and -n options, each with an explanatory arrow." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s3">Repeat and fix commands without retyping</h2>
+<ul><li><strong><code>Ctrl+R</code>:</strong> search command history. Type a fragment, press <code>Ctrl+R</code> again for the previous match, and <code>Enter</code> to run it.</li><li><strong><code>sudo !!</code>:</strong> repeats the last command with <code>sudo</code>. Dangerous if the last command deletes or overwrites files, so press the Up arrow first to look at it.</li><li><strong><code>!$</code>:</strong> reuses the last argument of the previous command, for example <code>mkdir new-project</code> then <code>cd !$</code>.</li></ul>
+<p>Opinion: get in the habit of adding <code>--no-pager</code> or a line limit when reading logs so your screen and any text you copy to an AI assistant stay short.</p>
+<figure class="inline-fig"><img src="../t11-4.webp" width="960" height="540" alt="Illustration of Bash history shortcuts: Ctrl+R, double exclamation mark, exclamation dollar, and the Up arrow, showing how to save keystrokes without running a dangerous command." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s4">How to check the result</h2>
+<p><strong>Where and which account: VPS or laptop terminal, a regular user account.</strong> The three commands below are safe to run and show whether the patterns work on your machine.</p>
+<pre><code>find . -maxdepth 2 -type f -iname "*.md" | head -n 5
+grep -rn --exclude-dir=.git "TODO" . | head -n 5
+history | tail -n 5</code></pre>
+<p>Check that <code>find</code> shows only <code>.md</code> files up to two folder levels, that <code>grep</code> does not enter the <code>.git</code> folder, and that <code>history</code> shows the commands you just ran. Estimate: mastering these 8 to 10 patterns usually cuts a VPS bug search from a dozen minutes to under two.</p>
+<h2 id="en-s5">Notes that change the decision</h2>
+<ul><li>Log file locations can differ between distros and inside Docker containers. Find the location with <code>find</code> before guessing.</li><li><code>sudo !!</code> runs the last command with administrator rights. Check the command first on a production server.</li><li>The core <code>find</code>, <code>grep</code>, <code>bash</code>, and <code>journalctl</code> commands are very stable, but options can differ between versions. Check <code>man</code> on your own machine if results differ.</li></ul>
+<h2 id="en-s6">Sources and attribution</h2>
+<p>Official manuals (checked Dec 17, 2026).</p>
+<ul><li><a href="https://man7.org/linux/man-pages/man1/find.1.html" rel="noopener">man7.org: find(1)</a></li><li><a href="https://man7.org/linux/man-pages/man1/grep.1.html" rel="noopener">man7.org: grep(1)</a></li><li><a href="https://man7.org/linux/man-pages/man1/tail.1.html" rel="noopener">man7.org: tail(1)</a></li><li><a href="https://man7.org/linux/man-pages/man1/bash.1.html" rel="noopener">man7.org: bash(1)</a></li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/journalctl.html" rel="noopener">freedesktop.org: journalctl</a></li><li><a href="https://github.com/BurntSushi/ripgrep" rel="noopener">github.com: ripgrep</a></li></ul>
+<h2 id="en-faq">FAQ</h2>
+<div class="faq-list"><details class="faq-item"><summary>When should I use find instead of grep in a Linux terminal?</summary><p>Use find when you want to locate files by filename, extension, file size, or modification date inside a directory tree. Use grep or ripgrep when you need to search text patterns or error strings inside file contents. Separating both jobs keeps your queries fast and easy to read.</p></details>
+<details class="faq-item"><summary>How do I filter only error messages from a systemd service using journalctl?</summary><p>Pass the service unit with -u, restrict priority with -p err, and add a time window using --since. For example, running journalctl -u bot.service --since "1 hour ago" -p err --no-pager prints only error lines from the past hour directly to standard output without opening an interactive pager.</p></details>
+<details class="faq-item"><summary>Is it always safe to run sudo !! when I forget sudo?</summary><p>Running sudo !! is convenient for re-running your previous command with root privileges, yet it can cause damage if the last command modifies system files or deletes directories. Always verify what the previous command actually was by pressing the Up arrow first, especially when connected to a live VPS.</p></details>
+<details class="faq-item"><summary>Why do many builders install ripgrep (rg) when grep is already available?</summary><p>Ripgrep automatically respects .gitignore rules, skips hidden directories like .git, and ignores binary files by default, making code searches noticeably faster and cleaner. Even so, knowing standard grep flags remains essential because grep comes preinstalled on nearly every fresh Linux server without needing any extra packages.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Continue to F14</h2><p>Once the terminal feels faster, continue to F14: Avoid API Lock-in: Plan a Backup Provider.</p></div><a class="btn btn-lime" href="../../avoid-api-lock-in-plan-a-backup-provider/id/">Read F14</a></div>
+      <nav class="series-pager" aria-label="Series F navigation"><a class="sp-prev" href="../../set-api-spending-caps-and-usage-alerts/id/" rel="prev"><span class="sp-dir">← Previous · F13</span><span class="sp-title">Set API Spending Caps and Usage Alerts</span></a><a class="sp-next" href="../../avoid-api-lock-in-plan-a-backup-provider/id/" rel="next"><span class="sp-dir">Next · F14 →</span><span class="sp-title">Avoid API Lock-in: Plan a Backup Provider</span></a></nav><p class="sp-meta">Series F · Part 5 of 14 · <a href="../../series-hacks-tips-and-tricks/id/">See the whole series →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and FAQ on this page.</p><a class="btn btn-lime btn-block" href="#en-faq">Open the FAQ</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>Hacks, Tips and Tricks</h3><p>Series F, part 5 of 14.</p><a class="more" href="../../series-hacks-tips-and-tricks/id/">See the whole series →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">See all articles →</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../secure-new-vps-10-minutes-ssh-firewall-updates/id/" tabindex="-1" aria-hidden="true"><img src="../../secure-new-vps-10-minutes-ssh-firewall-updates/t12-1.webp" width="1664" height="936" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="../../secure-new-vps-10-minutes-ssh-firewall-updates/id/">Secure a New VPS in 10 Minutes (SSH Key, Firewall, Updates)</a></h3><p><a class="more" href="../../secure-new-vps-10-minutes-ssh-firewall-updates/id/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../monitor-vps-apps-and-security-updates/id/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../monitor-vps-apps-and-security-updates/2026-12-08-a6-hero-b-v1-800.webp 800w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../monitor-vps-apps-and-security-updates/2026-12-08-a6-hero-b-v1-800.webp" width="800" height="450" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="../../monitor-vps-apps-and-security-updates/id/">Monitor VPS Apps and Manage Security Updates</a></h3><p><a class="more" href="../../monitor-vps-apps-and-security-updates/id/">Read article →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
+</div>
+<div lang="id" data-language="id">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="./" data-l="id" hreflang="id" aria-current="true">ID</a><a href="../en/" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>Produktivitas</span></nav>
+      <p class="kicker">Serial F · Hacks, Tips and Tricks · F11 <span class="badge-draft">Draf · Pratinjau</span></p>
+      <h1>Trik Terminal: Cari File, Baca Log, Ulangi Perintah</h1>
+      <p class="lead">Kumpulan trik terminal Linux untuk pemula dan builder: cari file dengan find, saring log pakai grep dan journalctl, serta ulangi perintah cepat lewat Ctrl+R.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2027-01-13">Perkiraan terbit 13 Jan 2027</time><span class="dot">·</span><span>5 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../t11-1.webp" width="960" height="540" alt="Ilustrasi porselen monitor retro berisi perintah find, logs, dan repeat, dengan kaca pembesar di atas kartu berkas dan gulungan kertas log." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">Cari file dan isi teks tanpa membuka satu per satu</a></li><li><a href="#id-s2">Baca log server secara langsung dan terarah</a></li><li><a href="#id-s3">Ulangi dan perbaiki perintah tanpa mengetik ulang</a></li><li><a href="#id-s4">Cara memeriksa hasilnya</a></li><li><a href="#id-s5">Catatan yang mengubah keputusan</a></li><li><a href="#id-s6">Sumber dan atribusi</a></li><li><a href="#id-faq">Tanya jawab</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Pakai <code>find</code> untuk mencari file berdasarkan nama, waktu ubah, atau ukuran. Pakai <code>grep</code> atau <code>rg</code> untuk mencari teks di dalam file.</span></li><li><span>Baca log dengan batas: <code>tail -n 100 -f</code> untuk berkas log biasa, <code>journalctl -u nama.service -n 50 --no-pager</code> untuk layanan systemd.</span></li><li><span>Ulangi perintah dengan <code>Ctrl+R</code>, <code>sudo !!</code>, dan <code>!$</code>, tetapi periksa dulu perintah yang akan diulang.</span></li></ol></div>
+<p>Perintah di bawah berlaku untuk Linux dan sebagian besar juga macOS. Semuanya bersifat membaca saja, tidak mengubah atau menghapus file. Fokusnya pekerjaan harian builder saat mengecek VPS atau proyek lokal, bukan tutorial administrasi Linux lengkap. Dicek ke manual resmi pada 17 Des 2026.</p>
+<h2 id="id-s1">Cari file dan isi teks tanpa membuka satu per satu</h2>
+<h3><code>find</code>: cari berdasarkan nama, waktu, ukuran</h3>
+<p><strong>Tempat dan akun: terminal VPS atau laptop, akun pengguna biasa.</strong> Contoh ini mencari berkas yang namanya mengandung <code>.env</code> dan berubah dalam 24 jam terakhir. Ganti <code>/srv/myapp</code> dengan foldermu.</p>
+<pre><code>find /srv/myapp -maxdepth 3 -type f -mtime -1 -iname "*.env*"</code></pre>
+<ul><li><code>-iname</code> mencari nama tanpa membedakan huruf besar dan kecil.</li><li><code>-mtime -1</code> memilih file yang berubah kurang dari 1 hari lalu.</li><li><code>-size +50M</code> memilih file yang lebih besar dari 50 MB.</li><li><code>-maxdepth 3</code> membatasi kedalaman agar <code>find</code> tidak memindai seluruh disk.</li></ul>
+<h3><code>grep</code> dan <code>rg</code>: cari teks di dalam file</h3>
+<p><strong>Tempat dan akun: terminal VPS atau laptop, akun pengguna biasa.</strong> Contoh ini mencari kata <code>429</code> di kode sambil melewati folder <code>.git</code> dan <code>node_modules</code>.</p>
+<pre><code>grep -rn --exclude-dir=.git --exclude-dir=node_modules "429" /srv/myapp</code></pre>
+<p><code>grep</code> hampir selalu sudah terpasang di VPS baru. <code>rg</code> (ripgrep) secara bawaan menghormati <code>.gitignore</code> serta melewati berkas biner dan berkas tersembunyi, jadi hasilnya lebih bersih, tetapi perlu dipasang terpisah.</p>
+<figure class="inline-fig"><img src="../t11-2.webp" width="960" height="540" alt="Kartu contekan visual tiga kolom: Cari File dengan find, Cari Teks dengan grep atau rg, dan Baca Log dengan tail atau journalctl." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s2">Baca log server secara langsung dan terarah</h2>
+<h3><code>tail -f</code> untuk berkas log biasa</h3>
+<p><strong>Tempat dan akun: terminal VPS, akun yang boleh membaca berkas log itu.</strong> Perintah ini menampilkan 100 baris terakhir lalu terus mengikuti baris baru. Tekan <code>Ctrl+C</code> untuk berhenti.</p>
+<pre><code>tail -n 100 -f app.log</code></pre>
+<h3><code>journalctl</code> untuk layanan systemd</h3>
+<p><strong>Tempat dan akun: terminal VPS, akun yang boleh membaca jurnal layanan (sering memerlukan <code>sudo</code> atau keanggotaan grup tertentu).</strong> Ganti <code>telegram-bot.service</code> dengan nama layananmu.</p>
+<pre><code># 50 baris terakhir tanpa pager
+journalctl -u telegram-bot.service -n 50 --no-pager
+
+# hanya error sejak 2 jam lalu, ikuti secara langsung
+journalctl -u telegram-bot.service --since "2 hours ago" -p err -f</code></pre>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Opsi</th><th>Fungsi</th></tr></thead><tbody><tr><td><code>-u</code></td><td>Pilih layanan</td></tr><tr><td><code>-n 50</code></td><td>Batasi 50 baris terakhir</td></tr><tr><td><code>--since "2 hours ago"</code></td><td>Mulai dari rentang waktu tertentu</td></tr><tr><td><code>-p err</code></td><td>Hanya tingkat error ke atas</td></tr><tr><td><code>-f</code></td><td>Ikuti log baru</td></tr><tr><td><code>--no-pager</code></td><td>Cetak langsung, tanpa membuka pager</td></tr></tbody></table></div>
+<figure class="inline-fig"><img src="../t11-3.webp" width="960" height="540" alt="Diagram anatomi perintah journalctl dengan opsi -u, --since, -p, dan -n, masing-masing diberi panah penjelas." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s3">Ulangi dan perbaiki perintah tanpa mengetik ulang</h2>
+<ul><li><strong><code>Ctrl+R</code>:</strong> cari riwayat perintah. Ketik potongan kata, tekan <code>Ctrl+R</code> lagi untuk hasil sebelumnya, dan <code>Enter</code> untuk menjalankan.</li><li><strong><code>sudo !!</code>:</strong> mengulang perintah terakhir dengan <code>sudo</code>. Berbahaya bila perintah terakhir menghapus atau menimpa file, jadi tekan panah atas dulu untuk melihatnya.</li><li><strong><code>!$</code>:</strong> memakai argumen terakhir dari perintah sebelumnya, misalnya <code>mkdir proyek-baru</code> lalu <code>cd !$</code>.</li></ul>
+<p>Opini: biasakan menambahkan <code>--no-pager</code> atau batas jumlah baris saat membaca log agar layar dan salinan teks ke asisten AI tetap ringkas.</p>
+<figure class="inline-fig"><img src="../t11-4.webp" width="960" height="540" alt="Ilustrasi pintasan riwayat Bash: Ctrl+R, tanda seru ganda, tanda seru dolar, dan panah atas, menunjukkan cara menghemat ketikan tanpa menjalankan perintah berbahaya." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s4">Cara memeriksa hasilnya</h2>
+<p><strong>Tempat dan akun: terminal VPS atau laptop, akun pengguna biasa.</strong> Tiga perintah berikut aman dijalankan dan menunjukkan apakah polanya sudah benar di mesinmu.</p>
+<pre><code>find . -maxdepth 2 -type f -iname "*.md" | head -n 5
+grep -rn --exclude-dir=.git "TODO" . | head -n 5
+history | tail -n 5</code></pre>
+<p>Periksa bahwa <code>find</code> hanya menampilkan file <code>.md</code> sampai dua tingkat folder, bahwa <code>grep</code> tidak masuk ke folder <code>.git</code>, dan bahwa <code>history</code> menampilkan perintah yang baru kamu jalankan. Perkiraan: menguasai 8 sampai 10 pola ini biasanya memangkas pencarian bug di VPS dari belasan menit menjadi kurang dari dua menit.</p>
+<h2 id="id-s5">Catatan yang mengubah keputusan</h2>
+<ul><li>Lokasi berkas log bisa berbeda antar distro dan di dalam kontainer Docker. Cari lokasinya dulu dengan <code>find</code> sebelum menebak.</li><li><code>sudo !!</code> mengeksekusi perintah terakhir dengan hak administrator. Periksa perintahnya lebih dulu di server produksi.</li><li>Perintah inti <code>find</code>, <code>grep</code>, <code>bash</code>, dan <code>journalctl</code> sangat stabil, tetapi opsi bisa berbeda antar versi. Cek <code>man</code> di mesinmu bila hasilnya berbeda.</li></ul>
+<h2 id="id-s6">Sumber dan atribusi</h2>
+<p>Manual resmi (dicek 17 Des 2026).</p>
+<ul><li><a href="https://man7.org/linux/man-pages/man1/find.1.html" rel="noopener">man7.org: find(1)</a></li><li><a href="https://man7.org/linux/man-pages/man1/grep.1.html" rel="noopener">man7.org: grep(1)</a></li><li><a href="https://man7.org/linux/man-pages/man1/tail.1.html" rel="noopener">man7.org: tail(1)</a></li><li><a href="https://man7.org/linux/man-pages/man1/bash.1.html" rel="noopener">man7.org: bash(1)</a></li><li><a href="https://www.freedesktop.org/software/systemd/man/latest/journalctl.html" rel="noopener">freedesktop.org: journalctl</a></li><li><a href="https://github.com/BurntSushi/ripgrep" rel="noopener">github.com: ripgrep</a></li></ul>
+<h2 id="id-faq">Tanya jawab</h2>
+<div class="faq-list"><details class="faq-item"><summary>Kapan sebaiknya memakai find dibandingkan grep di terminal Linux?</summary><p>Gunakan perintah find saat kamu mencari file berdasarkan nama, ekstensi, ukuran, atau waktu perubahan di dalam direktori tertentu. Gunakan grep atau ripgrep saat kamu ingin mencari kata atau pesan error yang tertulis di dalam isi file. Keduanya juga bisa digabungkan, tetapi memisahkan fungsinya membuat pencarian jauh lebih cepat.</p></details>
+<details class="faq-item"><summary>Bagaimana cara melihat hanya pesan error dari layanan systemd memakai journalctl?</summary><p>Jalankan perintah journalctl diikuti nama layanan memakai flag -u, lalu saring tingkat keparahan dengan -p err dan rentang waktu memakai --since. Contohnya, journalctl -u nama-bot.service --since "1 hour ago" -p err --no-pager menampilkan error satu jam terakhir langsung ke layar tanpa mengunci terminal dalam mode pager.</p></details>
+<details class="faq-item"><summary>Apakah aman selalu menjalankan sudo !! saat lupa mengetik sudo?</summary><p>Perintah sudo !! sangat praktis untuk mengulang perintah terakhir dengan hak administrator, tetapi bisa berbahaya jika perintah sebelumnya adalah operasi hapus atau tulis ulang file penting. Biasakan memeriksa ulang perintah terakhir dengan tombol panah atas atau history terlebih dulu sebelum mengeksekusi sudo !! pada server produksi.</p></details>
+<details class="faq-item"><summary>Mengapa banyak developer memasang ripgrep (rg) selain grep bawaan?</summary><p>Ripgrep secara bawaan membaca aturan .gitignore, melewati folder besar seperti .git, dan menghindari file biner sehingga hasil pencarian kode lebih bersih dan cepat. Meski begitu, grep tetap wajib dikuasai karena hampir selalu sudah terpasang di setiap VPS Linux baru tanpa perlu instalasi paket tambahan terlebih dulu.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke F14</h2><p>Setelah terminal terasa lebih cepat, lanjut ke F14: Jangan Terkunci Satu API: Siapkan Cadangan Penyedia.</p></div><a class="btn btn-lime" href="../../avoid-api-lock-in-plan-a-backup-provider/id/">Baca F14</a></div>
+      <nav class="series-pager" aria-label="Navigasi Serial F"><a class="sp-prev" href="../../set-api-spending-caps-and-usage-alerts/id/" rel="prev"><span class="sp-dir">← Sebelumnya · F13</span><span class="sp-title">Atur Batas Biaya dan Alarm Penggunaan API</span></a><a class="sp-next" href="../../avoid-api-lock-in-plan-a-backup-provider/id/" rel="next"><span class="sp-dir">Berikutnya · F14 →</span><span class="sp-title">Jangan Terkunci Satu API: Siapkan Cadangan Penyedia</span></a></nav><p class="sp-meta">Serial F · Bagian 5 dari 14 · <a href="../../series-hacks-tips-and-tricks/id/">Lihat seluruh serial →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Ringkasan</p><h3>Ingin versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class="btn btn-lime btn-block" href="#id-faq">Buka tanya jawab</a></div>
+    <div class="side-card"><p class="kicker">// Serial</p><h3>Hacks, Tips and Tricks</h3><p>Serial F, bagian 5 dari 14.</p><a class="more" href="../../series-hacks-tips-and-tricks/id/">Lihat seluruh serial →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">Lihat semua artikel →</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../secure-new-vps-10-minutes-ssh-firewall-updates/id/" tabindex="-1" aria-hidden="true"><img src="../../secure-new-vps-10-minutes-ssh-firewall-updates/t12-1.webp" width="1664" height="936" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="../../secure-new-vps-10-minutes-ssh-firewall-updates/id/">Amankan VPS Baru dalam 10 Menit (SSH Key, Firewall, Update)</a></h3><p><a class="more" href="../../secure-new-vps-10-minutes-ssh-firewall-updates/id/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../monitor-vps-apps-and-security-updates/id/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../monitor-vps-apps-and-security-updates/2026-12-08-a6-hero-b-v1-800.webp 800w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../monitor-vps-apps-and-security-updates/2026-12-08-a6-hero-b-v1-800.webp" width="800" height="450" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="../../monitor-vps-apps-and-security-updates/id/">Pantau Aplikasi VPS dan Kelola Pembaruan Keamanan</a></h3><p><a class="more" href="../../monitor-vps-apps-and-security-updates/id/">Baca artikel →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body></html>

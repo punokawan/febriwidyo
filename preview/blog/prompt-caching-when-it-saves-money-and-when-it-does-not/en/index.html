@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Prompt Caching: When It Saves Money and When It Does Not</title>
+<meta name="description" content="Learn when prompt caching actually cuts AI costs across OpenAI, Claude, and Gemini: break-even math for 1.25x cache writes, 90% to 95% reads, and miss traps." />
+<link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/prompt-caching-when-it-saves-money-and-when-it-does-not/en/" />
+<link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/prompt-caching-when-it-saves-money-and-when-it-does-not/en/" />
+<link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/prompt-caching-when-it-saves-money-and-when-it-does-not/id/" />
+<link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/prompt-caching-when-it-saves-money-and-when-it-does-not/id/" />
+<link rel="icon" href="../../assets/favicon-green.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../assets/site.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../../assets/preview.css" />
+<style id="theme">:root{--accent:#2f6b14;}</style>
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/prompt-caching-when-it-saves-money-and-when-it-does-not/en/" />
+<meta property="og:title" content="Prompt Caching: When It Saves Money and When It Does Not" />
+<meta property="og:description" content="Learn when prompt caching actually cuts AI costs across OpenAI, Claude, and Gemini: break-even math for 1.25x cache writes, 90% to 95% reads, and miss traps." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/prompt-caching-when-it-saves-money-and-when-it-does-not/t9-1.webp" />
+<meta property="og:image:alt" content="Porcelain illustration of three locked blocks on top as the fixed prefix, two blocks below as the changing message, a discount badge, and a glass hourglass." />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Prompt Caching: When It Saves Money and When It Does Not" />
+<meta name="twitter:description" content="Learn when prompt caching actually cuts AI costs across OpenAI, Claude, and Gemini: break-even math for 1.25x cache writes, 90% to 95% reads, and miss traps." />
+<meta name="twitter:image" content="https://punokawan.github.io/febriwidyo/blog/prompt-caching-when-it-saves-money-and-when-it-does-not/t9-1.webp" />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Prompt Caching: When It Saves Money and When It Does Not",
+      "alternativeHeadline": "Prompt Caching: Kapan Menghemat dan Kapan Tidak",
+      "description": "Learn when prompt caching actually cuts AI costs across OpenAI, Claude, and Gemini: break-even math for 1.25x cache writes, 90% to 95% reads, and miss traps.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo",
+        "url": "https://punokawan.github.io/febriwidyo/"
+      },
+      "datePublished": "2027-01-27",
+      "dateModified": "2026-12-17",
+      "url": "https://punokawan.github.io/febriwidyo/blog/prompt-caching-when-it-saves-money-and-when-it-does-not/en/",
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/prompt-caching-when-it-saves-money-and-when-it-does-not/en/",
+      "image": "https://punokawan.github.io/febriwidyo/blog/prompt-caching-when-it-saves-money-and-when-it-does-not/t9-1.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "When does prompt caching actually increase your AI API bill?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Prompt caching increases costs whenever each request has a unique prefix or arrives after the cache time-to-live expires. You end up paying the 1.25x to 2.5x cache-write rate repeatedly without getting the 90% to 95% read discount. For non-repeating one-off workloads, disable cache writes when your provider offers an opt-out parameter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does putting the current timestamp at the top of a system prompt break caching?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Prompt caches match identical token prefixes starting from the very first token. Placing a changing timestamp, random request ID, or reordered tool list at the top invalidates every token that follows and triggers a full cache miss. Keep static instructions and documents first, and append dynamic variables at the end."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What changes in Google Gemini 4 caching starting January 12, 2027?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "According to official Gemini documentation checked in December 2026, Gemini 4 cache writes are scheduled for billing at 1.25x the base input rate starting January 12, 2027, paired with a five-minute minimum lifetime and a 95% cache-read discount. Developers running single-turn non-repeating jobs can pass cache_control to skip new cache writes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many requests does it take to break even on a 1.25x cache write?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At a 1.25x write multiplier and a 0.1x read multiplier, the initial request costs 25% more than an uncached call. On the very next matching request inside the cache lifetime, cumulative input cost drops to 1.35x instead of 2.00x, meaning a single cache hit already delivers net savings."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://punokawan.github.io/febriwidyo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://punokawan.github.io/febriwidyo/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Prompt Caching: When It Saves Money and When It Does Not",
+          "item": "https://punokawan.github.io/febriwidyo/blog/prompt-caching-when-it-saves-money-and-when-it-does-not/en/"
+        }
+      ]
+    }
+  ]
+}</script>
+<script id="fw-config" type="application/json">{"page":"en","titles":{"id":"Prompt Caching: Kapan Menghemat dan Kapan Tidak","en":"Prompt Caching: When It Saves Money and When It Does Not"},"descriptions":{"id":"Pahami cara kerja prompt caching di OpenAI, Claude, dan Gemini: hitung titik impas biaya tulis 1.25x, diskon baca 90% hingga 95%, dan jebakan cache miss.","en":"Learn when prompt caching actually cuts AI costs across OpenAI, Claude, and Gemini: break-even math for 1.25x cache writes, 90% to 95% reads, and miss traps."},"faq":{"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Kapan prompt caching justru membuat tagihan API lebih mahal?","acceptedAnswer":{"@type":"Answer","text":"Prompt caching membuat biaya lebih mahal saat setiap permintaan punya awalan unik atau jeda antarpanggilan lebih lama dari masa simpan cache. Kamu membayar tarif tulis 1.25x sampai 2.5x tanpa pernah menikmati diskon baca 90% hingga 95%. Pada pekerjaan satu kali jalan, matikan tulis cache bila penyedia menyediakan opsi opt-out."}},{"@type":"Question","name":"Mengapa menaruh jam saat ini di awal system prompt merusak prompt caching?","acceptedAnswer":{"@type":"Answer","text":"Mesin prompt caching bekerja dengan mencocokkan awalan token secara persis dari posisi pertama. Jika baris pembuka memuat timestamp detik, ID sesi acak, atau urutan tool yang berubah, seluruh token sesudahnya dianggap baru sehingga terjadi cache miss. Pindahkan semua data dinamis ke pesan pengguna di bagian paling akhir."}},{"@type":"Question","name":"Apa perubahan penting prompt caching Gemini 4 mulai Januari 2027?","acceptedAnswer":{"@type":"Answer","text":"Berdasarkan dokumentasi resmi Google Gemini per Desember 2026, mulai 12 Januari 2027 tulis cache pada model Gemini 4 dijadwalkan ditagih 1.25x tarif input dasar dengan masa simpan minimal 5 menit dan diskon baca 95%. Untuk permintaan tunggal tanpa pengulangan, pengembang bisa menonaktifkan tulis cache lewat parameter cache_control."}},{"@type":"Question","name":"Berapa kali panggilan yang dibutuhkan agar tulis cache 1.25x mulai menghemat?","acceptedAnswer":{"@type":"Answer","text":"Dengan pengali tulis 1.25x dan pengali baca 0.1x, satu panggilan pertama memang 25% lebih mahal daripada tanpa cache. Namun begitu panggilan kedua memakai prefix yang sama dalam masa berlaku cache, total biaya dua panggilan menjadi 1.35x dibanding 2.00x tanpa cache, sehingga penghematan langsung terasa sejak hit pertama."}}]},"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"When does prompt caching actually increase your AI API bill?","acceptedAnswer":{"@type":"Answer","text":"Prompt caching increases costs whenever each request has a unique prefix or arrives after the cache time-to-live expires. You end up paying the 1.25x to 2.5x cache-write rate repeatedly without getting the 90% to 95% read discount. For non-repeating one-off workloads, disable cache writes when your provider offers an opt-out parameter."}},{"@type":"Question","name":"Why does putting the current timestamp at the top of a system prompt break caching?","acceptedAnswer":{"@type":"Answer","text":"Prompt caches match identical token prefixes starting from the very first token. Placing a changing timestamp, random request ID, or reordered tool list at the top invalidates every token that follows and triggers a full cache miss. Keep static instructions and documents first, and append dynamic variables at the end."}},{"@type":"Question","name":"What changes in Google Gemini 4 caching starting January 12, 2027?","acceptedAnswer":{"@type":"Answer","text":"According to official Gemini documentation checked in December 2026, Gemini 4 cache writes are scheduled for billing at 1.25x the base input rate starting January 12, 2027, paired with a five-minute minimum lifetime and a 95% cache-read discount. Developers running single-turn non-repeating jobs can pass cache_control to skip new cache writes."}},{"@type":"Question","name":"How many requests does it take to break even on a 1.25x cache write?","acceptedAnswer":{"@type":"Answer","text":"At a 1.25x write multiplier and a 0.1x read multiplier, the initial request costs 25% more than an uncached call. On the very next matching request inside the cache lifetime, cumulative input cost drops to 1.35x instead of 2.00x, meaning a single cache hit already delivers net savings."}}]}},"copy":{"id":{"copy":"Salin","done":"Tersalin","fail":"Gagal menyalin","aria":"Salin perintah"},"en":{"copy":"Copy","done":"Copied!","fail":"Copy failed","aria":"Copy command"}},"checklist":{"id":{"count":"{x} dari {n} selesai","reset":"Reset centang","note":"Centangmu hanya tersimpan di browser ini."},"en":{"count":"{x} of {n} done","reset":"Reset checks","note":"Your checks are saved only in this browser."}}}</script>
+</head><body data-pm-key="prompt-caching-when-it-saves-money-and-when-it-does-not-pm">
+<div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
+<div lang="en" data-language="en">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="false">ID</a><a href="./" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>Developer</span></nav>
+      <p class="kicker">Series F · Hacks, Tips and Tricks · F9 <span class="badge-draft">Draft · Preview</span></p>
+      <h1>Prompt Caching: When It Saves Money and When It Does Not</h1>
+      <p class="lead">Learn when prompt caching actually cuts AI costs across OpenAI, Claude, and Gemini: break-even math for 1.25x cache writes, 90% to 95% reads, and miss traps.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2027-01-27">Planned Jan 27, 2027</time><span class="dot">·</span><span>6 min read</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../t9-1.webp" width="960" height="540" alt="Porcelain illustration of three locked blocks on top as the fixed prefix, two blocks below as the changing message, a discount badge, and a glass hourglass." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">How a prefix cache works and why prompt order decides everything</a></li><li><a href="#en-s2">Write, read, and lifetime (TTL) rates on OpenAI, Claude, and Gemini</a></li><li><a href="#en-s3">When prompt caching costs more (work out the break-even)</a></li><li><a href="#en-s4">4 common traps that make the cache always miss</a></li><li><a href="#en-s5">Notes that change the decision</a></li><li><a href="#en-s6">Sources and attribution</a></li><li><a href="#en-faq">FAQ</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Quick summary</h2><ol><li><span>Prompt caching only matches a prompt prefix that is exactly identical. Put the fixed parts on top and the changing parts at the bottom.</span></li><li><span>Writing to the cache can cost more than plain input (1.25x to 2.5x). Savings show up from the second call that lands inside the cache lifetime.</span></li><li><span>Work out the break-even point before turning caching on for workloads that rarely repeat.</span></li></ol></div>
+<p>Prompt caching is often called "automatic savings", yet it can raise your bill when used in the wrong place. This guide focuses on break-even math and prompt layout. Manual context trimming is already covered in <a href="../../save-tokens-trim-context-before-sending/en/">F8</a>. All rates were checked on 17 Dec 2026 and change quickly, so check the official pages before you decide.</p>
+<h2 id="en-s1">How a prefix cache works and why prompt order decides everything</h2>
+<p>The provider stores prompt prefixes it has already processed. A later call whose prefix matches exactly, byte for byte, can read from the cache at a much lower price. One different character in the first line makes everything after it count as new.</p>
+<p>The classic trap: the first line of the system prompt holds <code>Current time: 09:05:12</code> or a user ID. Every call then has a unique prefix, so there is never a hit.</p>
+<p>A safe order:</p>
+<ol><li>Tool definitions (<code>tools</code>).</li><li>System prompt and fixed instructions.</li><li>Stable reference documents.</li><li>Conversation history.</li><li>Dynamic data and the new question, last.</li></ol>
+<p>On Claude the hierarchy is strict: <code>tools</code>, then <code>system</code>, then <code>messages</code>. Changing the <code>tools</code> definition invalidates the whole cache after it.</p>
+<figure class="inline-fig"><img src="../t9-2.webp" width="960" height="540" alt="Anatomy diagram of a prompt, Wrong with a timestamp on line one causing a red cache miss, and Right with tools, system, documents, then dynamic data at the end." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s2">Write, read, and lifetime (TTL) rates on OpenAI, Claude, and Gemini</h2>
+<p>As of 17 Dec 2026, the official docs say the following. Multipliers apply to the model's base input rate.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th></th><th>OpenAI (GPT-5.6 and later)</th><th>Claude</th><th>Gemini 4</th></tr></thead><tbody><tr><td>Cache write</td><td>1.25x (30 minutes), 2.5x (12 hours)</td><td>1.25x (5 minutes), 2x (1 hour)</td><td>1.25x from 12 Jan 2027, minimum TTL 5 minutes</td></tr><tr><td>Cache read</td><td>Discount up to 95%</td><td>0.1x (90% discount)</td><td>95% discount (minimum prefix 4,096 tokens)</td></tr><tr><td>How to enable</td><td><code>prompt_cache_options</code> and Prompt Cache Diagnostics</td><td><code>cache_control: {"type": "ephemeral"}</code> at top level or explicit breakpoints</td><td>Implicit by default, <code>cache_control</code> to disable writes</td></tr></tbody></table></div>
+<p>An OpenAI pricing example: for <code>gpt-6.2-sol</code>, input is $2.00 per MTok and a cache read is $0.10 per MTok. On Gemini 3 and 2.5, the read discount is stated as up to 90%.</p>
+<p><strong>Change warning:</strong> write multipliers, minimum token limits, and the effective date of the Gemini 4 pricing change (12 Jan 2027) may change. Re-check before relying on these numbers.</p>
+<figure class="inline-fig"><img src="../t9-3.webp" width="960" height="540" alt="Compact comparison table of OpenAI, Claude, and Gemini showing write multiplier, read discount, and lifetime, checked 17 Dec 2026." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s3">When prompt caching costs more (work out the break-even)</h2>
+<p>This is an illustrative calculation, not a real bill. Say writes cost 1.25x and reads cost 0.1x. One call with no hit loses 25%. Two calls inside the TTL window: <code>1.25 + 0.10 = 1.35x</code>, versus <code>2.00x</code> without caching, a 32.5% saving.</p>
+<p>With a long TTL (write 2.0x or 2.5x), you need about 3 calls inside the lifetime to beat plain input.</p>
+<p><strong>Where and which account: laptop or server, your own Node.js project.</strong> The function below compares relative cost with and without the cache.</p>
+<pre><code>export function compareCachingCost(callsWithinTtl, writeMultiplier = 1.25, readMultiplier = 0.1) {
+  if (callsWithinTtl &lt;= 0) return { noCache: 0, withCache: 0, savingsPct: 0 };
+  const noCache = callsWithinTtl * 1.0;
+  const withCache = writeMultiplier + Math.max(0, callsWithinTtl - 1) * readMultiplier;
+  const savingsPct = ((noCache - withCache) / noCache) * 100;
+  return { noCache, withCache: Number(withCache.toFixed(2)), savingsPct: Number(savingsPct.toFixed(1)) };
+}</code></pre>
+<p>Estimate: an FAQ bot or coding agent that sends the same static context 10 times in 5 minutes can save roughly 75% to 85% of the input cost on the static part, depending on the length of the dynamic part and the output ratio. For one-off jobs with no repeats, turn off cache writes if the provider offers that option.</p>
+<figure class="inline-fig"><img src="../t9-4.webp" width="960" height="540" alt="Cumulative cost break-even chart: no cache as a straight line, 1.25x write dropping at the second call, and 2.5x write dropping at the third call." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s4">4 common traps that make the cache always miss</h2>
+<ol><li><strong>Dynamic data on top.</strong> A timestamp, session ID, or user name in the opening line. Move it to the last user message.</li><li><strong>Tool order changes.</strong> A tool list that is shuffled or reordered on each call destroys the prefix.</li><li><strong>Gaps longer than the TTL.</strong> A call that arrives after the cache expires pays the write rate again.</li><li><strong>Prefix too short.</strong> There is a minimum token count for caching, for example 4,096 tokens on Gemini 4. Short prompts never enter the cache.</li></ol>
+<p>Opinion: always put fixed instructions, the tool list, and reference documents at the very top. Put the current time and the new question at the very bottom.</p>
+<p>How to check: send two requests in a row with the same prefix, then read the token usage fields in the response. Look for the number of tokens read from the cache and the tokens written to it. Field names differ by provider, so match them against the official docs. If cache-read tokens stay at zero, your prefix is not identical yet.</p>
+<h2 id="en-s5">Notes that change the decision</h2>
+<ul><li>From 12 Jan 2027, Google's docs say Gemini 4 cache writes are billed at 1.25x. For one-off jobs with no repeats, turn off cache writes with <code>cache_control</code> so you keep paying 1.0x.</li><li>Write multipliers and TTL differ by provider and by model. Do not copy one provider's numbers to another.</li></ul>
+<h2 id="en-s6">Sources and attribution</h2>
+<p>Official documentation (checked 17 Dec 2026).</p>
+<ul><li><a href="https://developers.openai.com/api/docs/guides/prompt-caching" rel="noopener">developers.openai.com: Prompt caching</a></li><li><a href="https://developers.openai.com/api/docs/pricing" rel="noopener">developers.openai.com: Pricing</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" rel="noopener">platform.claude.com: Prompt caching</a></li><li><a href="https://aistudio.google.com/docs/caching" rel="noopener">aistudio.google.com: Context caching</a></li></ul>
+<h2 id="en-faq">FAQ</h2>
+<div class="faq-list"><details class="faq-item"><summary>When does prompt caching actually increase your AI API bill?</summary><p>Prompt caching increases costs whenever each request has a unique prefix or arrives after the cache time-to-live expires. You end up paying the 1.25x to 2.5x cache-write rate repeatedly without getting the 90% to 95% read discount. For non-repeating one-off workloads, disable cache writes when your provider offers an opt-out parameter.</p></details>
+<details class="faq-item"><summary>Why does putting the current timestamp at the top of a system prompt break caching?</summary><p>Prompt caches match identical token prefixes starting from the very first token. Placing a changing timestamp, random request ID, or reordered tool list at the top invalidates every token that follows and triggers a full cache miss. Keep static instructions and documents first, and append dynamic variables at the end.</p></details>
+<details class="faq-item"><summary>What changes in Google Gemini 4 caching starting January 12, 2027?</summary><p>According to official Gemini documentation checked in December 2026, Gemini 4 cache writes are scheduled for billing at 1.25x the base input rate starting January 12, 2027, paired with a five-minute minimum lifetime and a 95% cache-read discount. Developers running single-turn non-repeating jobs can pass cache_control to skip new cache writes.</p></details>
+<details class="faq-item"><summary>How many requests does it take to break even on a 1.25x cache write?</summary><p>At a 1.25x write multiplier and a 0.1x read multiplier, the initial request costs 25% more than an uncached call. On the very next matching request inside the cache lifetime, cumulative input cost drops to 1.35x instead of 2.00x, meaning a single cache hit already delivers net savings.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Next: F1</h2><p>Once caching makes sense, continue to F1: Choosing an Inference API Provider: Models, Cost, Limits.</p></div><a class="btn btn-lime" href="../../choosing-an-inference-api-provider-models-cost-limits/en/">Read F1</a></div>
+      <nav class="series-pager" aria-label="Series F navigation"><a class="sp-prev" href="../../avoid-api-lock-in-plan-a-backup-provider/en/" rel="prev"><span class="sp-dir">← Previous · F14</span><span class="sp-title">Avoid API Lock-in: Plan a Backup Provider</span></a><a class="sp-next" href="../../choosing-an-inference-api-provider-models-cost-limits/en/" rel="next"><span class="sp-dir">Next · F1 →</span><span class="sp-title">Choosing an Inference API Provider: Models, Cost, Limits</span></a></nav><p class="sp-meta">Series F · Part 7 of 14 · <a href="../../series-hacks-tips-and-tricks/en/">See the whole series →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and the FAQ on this page.</p><a class="btn btn-lime btn-block" href="#en-faq">Open the FAQ</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>Hacks, Tips and Tricks</h3><p>Series F, part 7 of 14.</p><a class="more" href="../../series-hacks-tips-and-tricks/en/">See the whole series →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">See all articles →</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../save-tokens-trim-context-before-sending/en/" tabindex="-1" aria-hidden="true"><img src="../../save-tokens-trim-context-before-sending/t8-1.webp" width="1664" height="936" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Cost & Efficiency</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../save-tokens-trim-context-before-sending/en/">Save Tokens: Trim Your Context Before Sending</a></h3><p><a class="more" href="../../save-tokens-trim-context-before-sending/en/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../caching-and-rate-limiting-for-ai-apps/en/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../caching-and-rate-limiting-for-ai-apps/2026-12-09-sd4-hero-a-v1-800.webp 800w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../caching-and-rate-limiting-for-ai-apps/2026-12-09-sd4-hero-a-v1-800.webp" width="800" height="450" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span></div><h3><a href="../../caching-and-rate-limiting-for-ai-apps/en/">Caching and Rate Limiting for AI Apps and Agents</a></h3><p><a class="more" href="../../caching-and-rate-limiting-for-ai-apps/en/">Read article →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
+</div>
+<div lang="id" data-language="id" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="true">ID</a><a href="./" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>Developer</span></nav>
+      <p class="kicker">Serial F · Hacks, Tips and Tricks · F9 <span class="badge-draft">Draf · Pratinjau</span></p>
+      <h1>Prompt Caching: Kapan Menghemat dan Kapan Tidak</h1>
+      <p class="lead">Pahami cara kerja prompt caching di OpenAI, Claude, dan Gemini: hitung titik impas biaya tulis 1.25x, diskon baca 90% hingga 95%, dan jebakan cache miss.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2027-01-27">Perkiraan terbit 27 Jan 2027</time><span class="dot">·</span><span>5 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../t9-1.webp" width="960" height="540" alt="Ilustrasi porselen tiga blok bergembok di atas sebagai awalan tetap, dua blok di bawah sebagai pesan yang berubah, lencana diskon, dan jam pasir kaca." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">Cara kerja prefix cache dan kenapa urutan prompt menentukan segalanya</a></li><li><a href="#id-s2">Perbandingan tarif tulis, baca, dan masa simpan (TTL) di OpenAI, Claude, dan Gemini</a></li><li><a href="#id-s3">Kapan prompt caching justru lebih mahal (hitung titik impas)</a></li><li><a href="#id-s4">4 jebakan umum yang membuat cache selalu meleset (cache miss)</a></li><li><a href="#id-s5">Catatan yang mengubah keputusan</a></li><li><a href="#id-s6">Sumber dan atribusi</a></li><li><a href="#id-faq">Tanya jawab</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Prompt caching hanya mencocokkan awalan prompt yang identik persis. Taruh bagian tetap di atas, bagian yang berubah di bawah.</span></li><li><span>Menulis cache bisa lebih mahal dari input biasa (1.25x sampai 2.5x). Hemat baru terasa dari panggilan kedua yang masih dalam masa simpan cache.</span></li><li><span>Hitung titik impas sebelum mengaktifkan caching di beban kerja yang jarang berulang.</span></li></ol></div>
+<p>Prompt caching sering disebut "hemat otomatis", padahal ia bisa menaikkan tagihan kalau dipakai di tempat yang salah. Panduan ini fokus pada hitung-hitungan impas dan susunan prompt. Pemangkasan konteks manual sudah dibahas di <a href="../../save-tokens-trim-context-before-sending/en/">F8</a>. Semua tarif dicek pada 17 Des 2026 dan cepat berubah, jadi cek halaman resmi sebelum memutuskan.</p>
+<h2 id="id-s1">Cara kerja prefix cache dan kenapa urutan prompt menentukan segalanya</h2>
+<p>Penyedia menyimpan awalan prompt yang pernah diproses. Panggilan berikutnya yang awalannya sama persis, byte demi byte, bisa membaca dari cache dengan harga jauh lebih murah. Satu karakter berbeda di baris pertama membuat seluruh bagian sesudahnya dianggap baru.</p>
+<p>Contoh jebakan klasik: baris pertama system prompt berisi <code>Current time: 09:05:12</code> atau ID pengguna. Setiap panggilan punya awalan unik, jadi tidak pernah ada hit.</p>
+<p>Urutan yang aman:</p>
+<ol><li>Definisi tool (<code>tools</code>).</li><li>System prompt dan instruksi tetap.</li><li>Dokumen rujukan yang stabil.</li><li>Riwayat percakapan.</li><li>Data dinamis dan pertanyaan baru, paling akhir.</li></ol>
+<p>Di Claude, hierarkinya ketat: <code>tools</code>, lalu <code>system</code>, lalu <code>messages</code>. Mengubah definisi <code>tools</code> membatalkan seluruh cache sesudahnya.</p>
+<figure class="inline-fig"><img src="../t9-2.webp" width="960" height="540" alt="Diagram anatomi prompt Salah, timestamp di baris pertama memicu cache miss merah, dan Benar, urutan tools, system, dokumen, lalu data dinamis di akhir." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s2">Perbandingan tarif tulis, baca, dan masa simpan (TTL) di OpenAI, Claude, dan Gemini</h2>
+<p>Per 17 Des 2026, dokumentasi resmi menyebut hal berikut. Pengali dihitung terhadap tarif input dasar model.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th></th><th>OpenAI (GPT-5.6 ke atas)</th><th>Claude</th><th>Gemini 4</th></tr></thead><tbody><tr><td>Tulis cache</td><td>1.25x (30 menit), 2.5x (12 jam)</td><td>1.25x (5 menit), 2x (1 jam)</td><td>1.25x mulai 12 Jan 2027, TTL minimal 5 menit</td></tr><tr><td>Baca cache</td><td>Diskon hingga 95%</td><td>0.1x (diskon 90%)</td><td>Diskon 95% (prefix minimal 4.096 token)</td></tr><tr><td>Cara aktif</td><td><code>prompt_cache_options</code> dan Prompt Cache Diagnostics</td><td><code>cache_control: {"type": "ephemeral"}</code> di tingkat atas atau breakpoint eksplisit</td><td>Implisit bawaan, <code>cache_control</code> untuk mematikan tulis</td></tr></tbody></table></div>
+<p>Contoh angka OpenAI dari halaman harga: untuk <code>gpt-6.2-sol</code>, input $2.00 per MTok dan baca cache $0.10 per MTok. Pada Gemini 3 dan 2.5, diskon baca disebut hingga 90%.</p>
+<p><strong>Peringatan perubahan:</strong> pengali tulis, batas minimal token, dan tanggal berlaku perubahan tarif Gemini 4 (12 Jan 2027) bisa berubah. Cek ulang sebelum mengandalkan angka ini.</p>
+<figure class="inline-fig"><img src="../t9-3.webp" width="960" height="540" alt="Tabel ringkas perbandingan OpenAI, Claude, dan Gemini untuk pengali tulis, diskon baca, dan masa simpan, dicek 17 Des 2026." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s3">Kapan prompt caching justru lebih mahal (hitung titik impas)</h2>
+<p>Ini perhitungan ilustratif, bukan tagihan nyata. Misalkan tulis 1.25x dan baca 0.1x. Satu panggilan tanpa hit rugi 25%. Dua panggilan dalam jendela TTL: <code>1.25 + 0.10 = 1.35x</code>, dibanding <code>2.00x</code> tanpa cache, jadi hemat 32,5%.</p>
+<p>Untuk TTL panjang (tulis 2.0x atau 2.5x), butuh sekitar 3 panggilan dalam masa simpan agar lebih murah dari input biasa.</p>
+<p><strong>Tempat dan akun: laptop atau server, proyek Node.js milikmu.</strong> Fungsi berikut membandingkan biaya relatif dengan dan tanpa cache.</p>
+<pre><code>export function compareCachingCost(callsWithinTtl, writeMultiplier = 1.25, readMultiplier = 0.1) {
+  if (callsWithinTtl &lt;= 0) return { noCache: 0, withCache: 0, savingsPct: 0 };
+  const noCache = callsWithinTtl * 1.0;
+  const withCache = writeMultiplier + Math.max(0, callsWithinTtl - 1) * readMultiplier;
+  const savingsPct = ((noCache - withCache) / noCache) * 100;
+  return { noCache, withCache: Number(withCache.toFixed(2)), savingsPct: Number(savingsPct.toFixed(1)) };
+}</code></pre>
+<p>Perkiraan: bot FAQ atau agen kode yang memanggil konteks statis sama 10 kali dalam 5 menit bisa menghemat sekitar 75% sampai 85% biaya input pada bagian statis, tergantung panjang bagian dinamis dan rasio output. Untuk pekerjaan sekali jalan tanpa pengulangan, matikan tulis cache bila penyedia menyediakan opsinya.</p>
+<figure class="inline-fig"><img src="../t9-4.webp" width="960" height="540" alt="Grafik titik impas biaya kumulatif: tanpa cache sebagai garis lurus, tulis 1.25x turun di panggilan kedua, dan tulis 2.5x turun di panggilan ketiga." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s4">4 jebakan umum yang membuat cache selalu meleset (cache miss)</h2>
+<ol><li><strong>Data dinamis di atas.</strong> Timestamp, ID sesi, atau nama pengguna di baris pembuka. Pindahkan ke pesan pengguna paling akhir.</li><li><strong>Urutan tool berubah.</strong> Daftar tool yang diacak atau disusun ulang tiap panggilan menghancurkan awalan.</li><li><strong>Jeda lebih lama dari TTL.</strong> Panggilan yang datang setelah cache kedaluwarsa membayar tarif tulis lagi.</li><li><strong>Prefix terlalu pendek.</strong> Ada batas minimal token agar bisa di-cache, misalnya 4.096 token untuk Gemini 4. Prompt pendek tidak pernah masuk cache.</li></ol>
+<p>Opini: selalu letakkan instruksi tetap, daftar tool, dan dokumen rujukan di bagian paling atas. Taruh waktu sekarang dan pertanyaan baru di paling bawah.</p>
+<p>Cara memeriksa: kirim dua permintaan berturut-turut dengan awalan sama, lalu baca kolom penggunaan token di respons. Cari jumlah token yang dibaca dari cache dan token yang ditulis ke cache. Nama kolomnya berbeda tiap penyedia, jadi cocokkan dengan dokumentasi resminya. Kalau token terbaca dari cache tetap nol, awalanmu belum identik.</p>
+<h2 id="id-s5">Catatan yang mengubah keputusan</h2>
+<ul><li>Mulai 12 Jan 2027, dokumentasi Google menyebut tulis cache Gemini 4 ditagih 1.25x. Untuk tugas sekali jalan tanpa pengulangan, matikan tulis cache lewat <code>cache_control</code> agar tetap membayar 1.0x.</li><li>Pengali tulis dan TTL berbeda tiap penyedia dan tiap model. Jangan menyalin angka satu penyedia ke penyedia lain.</li></ul>
+<h2 id="id-s6">Sumber dan atribusi</h2>
+<p>Dokumentasi resmi (dicek 17 Des 2026).</p>
+<ul><li><a href="https://developers.openai.com/api/docs/guides/prompt-caching" rel="noopener">developers.openai.com: Prompt caching</a></li><li><a href="https://developers.openai.com/api/docs/pricing" rel="noopener">developers.openai.com: Pricing</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" rel="noopener">platform.claude.com: Prompt caching</a></li><li><a href="https://aistudio.google.com/docs/caching" rel="noopener">aistudio.google.com: Context caching</a></li></ul>
+<h2 id="id-faq">Tanya jawab</h2>
+<div class="faq-list"><details class="faq-item"><summary>Kapan prompt caching justru membuat tagihan API lebih mahal?</summary><p>Prompt caching membuat biaya lebih mahal saat setiap permintaan punya awalan unik atau jeda antarpanggilan lebih lama dari masa simpan cache. Kamu membayar tarif tulis 1.25x sampai 2.5x tanpa pernah menikmati diskon baca 90% hingga 95%. Pada pekerjaan satu kali jalan, matikan tulis cache bila penyedia menyediakan opsi opt-out.</p></details>
+<details class="faq-item"><summary>Mengapa menaruh jam saat ini di awal system prompt merusak prompt caching?</summary><p>Mesin prompt caching bekerja dengan mencocokkan awalan token secara persis dari posisi pertama. Jika baris pembuka memuat timestamp detik, ID sesi acak, atau urutan tool yang berubah, seluruh token sesudahnya dianggap baru sehingga terjadi cache miss. Pindahkan semua data dinamis ke pesan pengguna di bagian paling akhir.</p></details>
+<details class="faq-item"><summary>Apa perubahan penting prompt caching Gemini 4 mulai Januari 2027?</summary><p>Berdasarkan dokumentasi resmi Google Gemini per Desember 2026, mulai 12 Januari 2027 tulis cache pada model Gemini 4 dijadwalkan ditagih 1.25x tarif input dasar dengan masa simpan minimal 5 menit dan diskon baca 95%. Untuk permintaan tunggal tanpa pengulangan, pengembang bisa menonaktifkan tulis cache lewat parameter cache_control.</p></details>
+<details class="faq-item"><summary>Berapa kali panggilan yang dibutuhkan agar tulis cache 1.25x mulai menghemat?</summary><p>Dengan pengali tulis 1.25x dan pengali baca 0.1x, satu panggilan pertama memang 25% lebih mahal daripada tanpa cache. Namun begitu panggilan kedua memakai prefix yang sama dalam masa berlaku cache, total biaya dua panggilan menjadi 1.35x dibanding 2.00x tanpa cache, sehingga penghematan langsung terasa sejak hit pertama.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke F1</h2><p>Setelah paham caching, lanjut ke F1: Memilih Penyedia Inference API: Model, Biaya, Batas Pakai.</p></div><a class="btn btn-lime" href="../../choosing-an-inference-api-provider-models-cost-limits/en/">Baca F1</a></div>
+      <nav class="series-pager" aria-label="Navigasi Serial F"><a class="sp-prev" href="../../avoid-api-lock-in-plan-a-backup-provider/en/" rel="prev"><span class="sp-dir">← Sebelumnya · F14</span><span class="sp-title">Jangan Terkunci Satu API: Siapkan Cadangan Penyedia</span></a><a class="sp-next" href="../../choosing-an-inference-api-provider-models-cost-limits/en/" rel="next"><span class="sp-dir">Berikutnya · F1 →</span><span class="sp-title">Memilih Penyedia Inference API: Model, Biaya, Batas Pakai</span></a></nav><p class="sp-meta">Serial F · Bagian 7 dari 14 · <a href="../../series-hacks-tips-and-tricks/en/">Lihat seluruh serial →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Ringkasan</p><h3>Ingin versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class="btn btn-lime btn-block" href="#id-faq">Buka tanya jawab</a></div>
+    <div class="side-card"><p class="kicker">// Serial</p><h3>Hacks, Tips and Tricks</h3><p>Serial F, bagian 7 dari 14.</p><a class="more" href="../../series-hacks-tips-and-tricks/en/">Lihat seluruh serial →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">Lihat semua artikel →</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../save-tokens-trim-context-before-sending/en/" tabindex="-1" aria-hidden="true"><img src="../../save-tokens-trim-context-before-sending/t8-1.webp" width="1664" height="936" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Biaya & Efisiensi</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../save-tokens-trim-context-before-sending/en/">Hemat Token: Rapikan Konteks Sebelum Kirim Prompt</a></h3><p><a class="more" href="../../save-tokens-trim-context-before-sending/en/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../caching-and-rate-limiting-for-ai-apps/en/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../caching-and-rate-limiting-for-ai-apps/2026-12-09-sd4-hero-a-v1-800.webp 800w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../caching-and-rate-limiting-for-ai-apps/2026-12-09-sd4-hero-a-v1-800.webp" width="800" height="450" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span></div><h3><a href="../../caching-and-rate-limiting-for-ai-apps/en/">Caching dan Rate Limiting untuk Aplikasi dan Agent AI</a></h3><p><a class="more" href="../../caching-and-rate-limiting-for-ai-apps/en/">Baca artikel →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body></html>

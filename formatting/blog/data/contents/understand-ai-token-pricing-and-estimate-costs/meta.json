@@ -1,0 +1,121 @@
+{
+  "slug": "understand-ai-token-pricing-and-estimate-costs",
+  "status": "draft",
+  "series": "G",
+  "date": "2027-01-15",
+  "dateLabel": {
+    "id": "Perkiraan terbit",
+    "en": "Planned"
+  },
+  "catLabel": {
+    "id": "AI tools",
+    "en": "AI tools"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 7,
+    "en": 7
+  },
+  "hero": "biaya1-1",
+  "seo": {
+    "ogImage": "biaya1-1.webp",
+    "twitterImage": "biaya1-1.webp",
+    "ldImage": "biaya1-1.webp",
+    "dateModified": "2026-12-17"
+  },
+  "related": [
+    "save-tokens-trim-context-before-sending",
+    "caching-and-rate-limiting-for-ai-apps"
+  ],
+  "card": {
+    "id": "Panduan pemula membaca harga token API AI per juta token: beda tarif input dan output, token berpikir, diskon Batch 50%, dan rumus menghitung biaya bulanan.",
+    "en": "A beginner guide to reading AI API token prices per million tokens: input vs output rates, thinking tokens, the 50% Batch discount, and a formula for your monthly bill."
+  },
+  "sc": {
+    "cat": {
+      "id": "AI tools",
+      "en": "AI tools"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa memperkirakan biaya AI berdasarkan harga token.",
+      "en": "After reading, you can estimate AI costs from token pricing."
+    },
+    "lvl": "beg",
+    "date": {
+      "id": "Perkiraan terbit: 15 Jan 2027",
+      "en": "Est. publish: 15 Jan 2027"
+    }
+  },
+  "code": "G1",
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Pahami Harga Token AI dan Perkirakan Biayanya",
+      "en": "Understand AI Token Pricing and Estimate Your Costs"
+    }
+  },
+  "imgAlt": {
+    "id": "Koin berlambang chip melayang menuju kalkulator amber di atas podium, di samping tumpukan koin.",
+    "en": "Chip-marked coins float toward an amber calculator on a podium, beside stacks of coins."
+  },
+  "rm": {
+    "sum": {
+      "en": "Read input and output token prices, then estimate the monthly cost of an AI app.",
+      "id": "Cara membaca tarif token input dan output, lalu menghitung perkiraan biaya bulanan aplikasi AI."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Beginner"
+        ],
+        [
+          "Schedule",
+          "Estimated 15 Jan 2027"
+        ],
+        [
+          "Type",
+          "Evergreen"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Pemula"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 15 Jan 2027"
+        ],
+        [
+          "Jenis",
+          "Evergreen"
+        ]
+      ]
+    },
+    "nolink": {
+      "en": "Not written yet: outline only",
+      "id": "Belum ditulis: baru kerangka"
+    }
+  },
+  "idx": {
+    "cat": "ai-tools",
+    "level": "beg",
+    "tags": "token price input output batch estimate cost openai claude gemini",
+    "sTag": {
+      "id": {
+        "text": "Serial G · 1/4",
+        "title": "Bagian 1 dari 4, Serial G"
+      },
+      "en": {
+        "text": "Series G · 1/4",
+        "title": "Part 1 of 4, Series G"
+      }
+    }
+  },
+  "glosarium": [
+    "token",
+    "prompt-caching",
+    "api-key"
+  ]
+}

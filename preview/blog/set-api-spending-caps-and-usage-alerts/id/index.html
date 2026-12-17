@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Atur Batas Biaya dan Alarm Penggunaan API</title>
+<meta name="description" content="Panduan cepat memasang batas biaya keras dan alarm pemakaian API di OpenAI, Claude, Gemini, dan OpenRouter agar skrip AI tidak menguras saldo bulananmu." />
+<link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/set-api-spending-caps-and-usage-alerts/id/" />
+<link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/set-api-spending-caps-and-usage-alerts/en/" />
+<link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/set-api-spending-caps-and-usage-alerts/id/" />
+<link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/set-api-spending-caps-and-usage-alerts/id/" />
+<link rel="icon" href="../../assets/favicon-green.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../assets/site.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../../assets/preview.css" />
+<style id="theme">:root{--accent:#2f6b14;}</style>
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/set-api-spending-caps-and-usage-alerts/id/" />
+<meta property="og:title" content="Atur Batas Biaya dan Alarm Penggunaan API" />
+<meta property="og:description" content="Panduan cepat memasang batas biaya keras dan alarm pemakaian API di OpenAI, Claude, Gemini, dan OpenRouter agar skrip AI tidak menguras saldo bulananmu." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/set-api-spending-caps-and-usage-alerts/t13-1.webp" />
+<meta property="og:image:alt" content="Ilustrasi porselen jam ukur krem dengan jarum di garis batas, tombol stop besar bertuliskan CAP, tumpukan koin, dan lonceng alarm kaca." />
+<meta property="og:locale" content="id_ID" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Atur Batas Biaya dan Alarm Penggunaan API" />
+<meta name="twitter:description" content="Panduan cepat memasang batas biaya keras dan alarm pemakaian API di OpenAI, Claude, Gemini, dan OpenRouter agar skrip AI tidak menguras saldo bulananmu." />
+<meta name="twitter:image" content="https://punokawan.github.io/febriwidyo/blog/set-api-spending-caps-and-usage-alerts/t13-1.webp" />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Atur Batas Biaya dan Alarm Penggunaan API",
+      "alternativeHeadline": "Set API Spending Caps and Usage Alerts",
+      "description": "Panduan cepat memasang batas biaya keras dan alarm pemakaian API di OpenAI, Claude, Gemini, dan OpenRouter agar skrip AI tidak menguras saldo bulananmu.",
+      "inLanguage": "id",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo",
+        "url": "https://punokawan.github.io/febriwidyo/"
+      },
+      "datePublished": "2027-01-06",
+      "dateModified": "2026-12-17",
+      "url": "https://punokawan.github.io/febriwidyo/blog/set-api-spending-caps-and-usage-alerts/id/",
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/set-api-spending-caps-and-usage-alerts/id/",
+      "image": "https://punokawan.github.io/febriwidyo/blog/set-api-spending-caps-and-usage-alerts/t13-1.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "id",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Apakah memasang anggaran di Google Cloud otomatis menghentikan tagihan Gemini API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Anggaran biasa di Google Cloud hanya mengirim email pemberitahuan dan tidak menghentikan tagihan. Untuk menghentikan permintaan baru Gemini API, kamu harus memakai fitur Spend Cap Budget yang berlaku untuk satu proyek dan satu layanan per bulan. Fitur ini mengirim alarm pada 50%, 80%, dan 100% lalu memblokir panggilan baru saat target tercapai."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mengapa tagihan API OpenAI kadang sedikit melewati batas keras yang sudah diatur?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dokumentasi OpenAI menjelaskan bahwa penegakan hard spend limit tidak berlangsung seketika karena pencatatan pemakaian memiliki jeda singkat. Permintaan yang sudah telanjur berjalan tetap diselesaikan dan ditagihkan sebelum sistem mulai mengembalikan error HTTP 429. Karena itu, pasang alarm di 50% sampai 80% batas agar kamu punya waktu mematikan skrip bermasalah."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bagaimana cara mencegah saldo OpenAI otomatis isi ulang saat terjadi bug perulangan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Buka pengaturan billing prabayar OpenAI lalu matikan fitur auto-reload sepenuhnya saat masih tahap belajar atau uji coba. Jika aplikasi produksi memang butuh auto-reload agar tidak berhenti mendadak, isi batas maksimal pengisian ulang bulanan dan pasang hard spend limit di tingkat proyek serta kunci API secara terpisah agar kerusakan tetap terbatas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apa keuntungan mengatur batas kredit per API key di OpenRouter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Batas kredit per kunci di OpenRouter memungkinkan kamu memberi plafon harian, mingguan, atau bulanan yang berbeda untuk setiap bot atau skrip dalam satu akun. Jika satu kunci bocor atau terkena perulangan error, OpenRouter mengembalikan HTTP 402 dengan penanda openrouter_key_limit tanpa menghabiskan sisa saldo utama yang dipakai proyek lain."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Beranda",
+          "item": "https://punokawan.github.io/febriwidyo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://punokawan.github.io/febriwidyo/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Atur Batas Biaya dan Alarm Penggunaan API",
+          "item": "https://punokawan.github.io/febriwidyo/blog/set-api-spending-caps-and-usage-alerts/id/"
+        }
+      ]
+    }
+  ]
+}</script>
+<script id="fw-config" type="application/json">{"page":"id","titles":{"id":"Atur Batas Biaya dan Alarm Penggunaan API","en":"Set API Spending Caps and Usage Alerts"},"descriptions":{"id":"Panduan cepat memasang batas biaya keras dan alarm pemakaian API di OpenAI, Claude, Gemini, dan OpenRouter agar skrip AI tidak menguras saldo bulananmu.","en":"Quick guide to setting hard spending caps and usage alerts across OpenAI, Claude, Gemini, and OpenRouter so runaway AI scripts never drain your budget."},"faq":{"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Apakah memasang anggaran di Google Cloud otomatis menghentikan tagihan Gemini API?","acceptedAnswer":{"@type":"Answer","text":"Anggaran biasa di Google Cloud hanya mengirim email pemberitahuan dan tidak menghentikan tagihan. Untuk menghentikan permintaan baru Gemini API, kamu harus memakai fitur Spend Cap Budget yang berlaku untuk satu proyek dan satu layanan per bulan. Fitur ini mengirim alarm pada 50%, 80%, dan 100% lalu memblokir panggilan baru saat target tercapai."}},{"@type":"Question","name":"Mengapa tagihan API OpenAI kadang sedikit melewati batas keras yang sudah diatur?","acceptedAnswer":{"@type":"Answer","text":"Dokumentasi OpenAI menjelaskan bahwa penegakan hard spend limit tidak berlangsung seketika karena pencatatan pemakaian memiliki jeda singkat. Permintaan yang sudah telanjur berjalan tetap diselesaikan dan ditagihkan sebelum sistem mulai mengembalikan error HTTP 429. Karena itu, pasang alarm di 50% sampai 80% batas agar kamu punya waktu mematikan skrip bermasalah."}},{"@type":"Question","name":"Bagaimana cara mencegah saldo OpenAI otomatis isi ulang saat terjadi bug perulangan?","acceptedAnswer":{"@type":"Answer","text":"Buka pengaturan billing prabayar OpenAI lalu matikan fitur auto-reload sepenuhnya saat masih tahap belajar atau uji coba. Jika aplikasi produksi memang butuh auto-reload agar tidak berhenti mendadak, isi batas maksimal pengisian ulang bulanan dan pasang hard spend limit di tingkat proyek serta kunci API secara terpisah agar kerusakan tetap terbatas."}},{"@type":"Question","name":"Apa keuntungan mengatur batas kredit per API key di OpenRouter?","acceptedAnswer":{"@type":"Answer","text":"Batas kredit per kunci di OpenRouter memungkinkan kamu memberi plafon harian, mingguan, atau bulanan yang berbeda untuk setiap bot atau skrip dalam satu akun. Jika satu kunci bocor atau terkena perulangan error, OpenRouter mengembalikan HTTP 402 dengan penanda openrouter_key_limit tanpa menghabiskan sisa saldo utama yang dipakai proyek lain."}}]},"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Does a standard Google Cloud budget automatically stop Gemini API charges?","acceptedAnswer":{"@type":"Answer","text":"A standard Google Cloud budget only sends alert emails and never stops billing on its own. To block new Gemini API requests automatically, you must configure a Spend Cap Budget scoped to one project and one service per month. It sends alerts at 50%, 80%, and 100% before blocking additional calls."}},{"@type":"Question","name":"Why can actual OpenAI API spend slightly exceed a configured hard limit?","acceptedAnswer":{"@type":"Answer","text":"OpenAI documentation notes that hard spend limit enforcement is not instantaneous because usage metering has a brief delay. Requests already in flight finish processing and are billed before new requests start receiving HTTP 429 errors. Setting alert thresholds at 50% to 80% gives you enough warning to stop faulty loops early."}},{"@type":"Question","name":"How do I stop prepaid OpenAI auto-reload from draining my card during a bug?","acceptedAnswer":{"@type":"Answer","text":"Open your OpenAI prepaid billing settings and turn off auto-reload while learning or running prototypes. If a production app needs auto-reload to stay online, configure an explicit monthly reload cap and combine it with a project hard spend limit and a per-key monthly cap so a single script cannot drain your account."}},{"@type":"Question","name":"Why should I set per-key credit limits when using OpenRouter?","acceptedAnswer":{"@type":"Answer","text":"Per-key credit limits in OpenRouter let you assign separate daily, weekly, or monthly USD caps to each bot, environment, or experiment inside one account. When one key hits its allowance due to a bug or leak, OpenRouter returns HTTP 402 with openrouter_key_limit while protecting the remaining balance for your other projects."}}]}},"copy":{"id":{"copy":"Salin","done":"Tersalin","fail":"Gagal menyalin","aria":"Salin perintah"},"en":{"copy":"Copy","done":"Copied!","fail":"Copy failed","aria":"Copy command"}},"checklist":{"id":{"count":"{x} dari {n} selesai","reset":"Reset centang","note":"Centangmu hanya tersimpan di browser ini."},"en":{"count":"{x} of {n} done","reset":"Reset checks","note":"Your checks are saved only in this browser."}}}</script>
+</head><body data-pm-key="set-api-spending-caps-and-usage-alerts-pm">
+<div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
+<div lang="en" data-language="en" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="./" data-l="id" hreflang="id" aria-current="false">ID</a><a href="../en/" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>AI tools</span></nav>
+      <p class="kicker">Series F · Hacks, Tips and Tricks · F13 <span class="badge-draft">Draft · Preview</span></p>
+      <h1>Set API Spending Caps and Usage Alerts</h1>
+      <p class="lead">Quick guide to setting hard spending caps and usage alerts across OpenAI, Claude, Gemini, and OpenRouter so runaway AI scripts never drain your budget.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2027-01-06">Planned Jan 6, 2027</time><span class="dot">·</span><span>6 min read</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../t13-1.webp" width="960" height="540" alt="Porcelain illustration of a cream gauge with its needle at the limit line, a large stop button labeled CAP, a stack of coins, and a glass alarm bell." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">Tell alerts and hard caps apart</a></li><li><a href="#en-s2">Set limits on the 4 main providers</a></li><li><a href="#en-s3">Stack three layers of protection</a></li><li><a href="#en-s4">How to check that alerts and 429 or 402 errors work</a></li><li><a href="#en-s5">Notes that change the decision</a></li><li><a href="#en-s6">Sources and attribution</a></li><li><a href="#en-faq">FAQ</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Quick summary</h2><ol><li><span>An alert only sends a notification. A hard cap rejects new requests once the number is reached.</span></li><li><span>Set both before running your first script: alerts at about 50% to 80%, and a hard cap at 100% of your budget.</span></li><li><span>Turn off balance auto-reload while you are learning, then make sure your code stops when it receives a 429 or 402 error.</span></li></ol></div>
+<p>One buggy loop or one leaked API key can burn hundreds of dollars in minutes if your credit card is the only safeguard. This checklist takes about 10 minutes. Every menu and number below was checked on Dec 17, 2026 and changes quickly, so open the official pages in the sources section before following the steps.</p>
+<h2 id="en-s1">Tell alerts and hard caps apart</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Type</th><th>What happens when the number is reached</th><th>Best for</th></tr></thead><tbody><tr><td>Alert</td><td>An email notification. Requests keep running and the bill keeps growing.</td><td>Warning you early</td></tr><tr><td>Hard cap</td><td>New requests are rejected, usually with HTTP 429 (OpenAI, Claude) or 402 (OpenRouter), or the service is blocked in Google Cloud.</td><td>Stopping the loss</td></tr></tbody></table></div>
+<p>An alert without a hard cap only tells you after the money is gone. A hard cap without an alert makes your script stop silently. Set both.</p>
+<figure class="inline-fig"><img src="../t13-2.webp" width="960" height="540" alt="Comparison diagram of two paths: Alerts only, where the cost graph keeps rising past a dashed line, and Hard Cap, where the graph stops firmly at a red line labeled HTTP 429 or 402." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s2">Set limits on the 4 main providers</h2>
+<p>Checked Dec 17, 2026. Menu names and tiers can change, so treat this list as a map, not a screenshot.</p>
+<h3>OpenAI</h3>
+<p><strong>Where and which account: OpenAI platform dashboard, the owner or an organization admin account.</strong> Open Organization Settings, then Limits (similar settings exist per project and per API key). Turn on <code>Alert when spend reaches</code> and tick <code>Enforce a hard limit</code>. On prepaid balances, turn off or cap monthly auto-reload.</p>
+<p>OpenAI does not enforce the hard limit instantly, so recorded usage can slightly exceed the limit. That is why alerts at 50% to 80% still matter. As of Dec 17, 2026, OpenAI tiers have monthly limits of Free $100, Build $500, Launch $5,000, and Grow $200,000. Prepaid balances start at $5 and expire after 1 year.</p>
+<h3>Claude API</h3>
+<p><strong>Where and which account: Claude Console, the organization owner account.</strong> Open <code>platform.claude.com/spending/spend-limits</code> and set a custom monthly limit lower than your tier limit. Current monthly tier limits are Start $500, Build $1,000, and Scale $200,000. When your limit is reached, access is paused until 00:00 UTC on the 1st of the next month, and requests get a 429 error with the code <code>enforced_spend_limit_reached</code>.</p>
+<h3>Google Cloud / Gemini API</h3>
+<p>There are two kinds of budget, and they are easy to confuse.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Budget type</th><th>Behavior</th></tr></thead><tbody><tr><td>Alerts-Only Budget</td><td>Sends alerts only. Does not stop charges.</td></tr><tr><td>Spend Cap Budget (GA since Oct 30, 2026)</td><td>Emails at 50%, 80%, and 100%, then blocks new requests. Applies to one project and one service, such as the Gemini API.</td></tr></tbody></table></div>
+<p><strong>Where and which account: Google Cloud Console, an account with Billing access on your project.</strong> Create a Spend Cap Budget for the Gemini API service on the project you use. As of Dec 17, 2026, supported services are the Gemini API, Gemini Enterprise Agent Platform, Cloud Run, and Cloud Run functions. A regular Google Cloud budget across services only sends alerts.</p>
+<h3>OpenRouter</h3>
+<p><strong>Where and which account: OpenRouter dashboard, the owner account.</strong> Set a USD limit directly on each API key with <code>limit</code> and <code>limit_reset</code> (<code>daily</code>, <code>weekly</code>, or <code>monthly</code>). When a key's limit runs out, OpenRouter returns HTTP 402 with <code>limit_source: "openrouter_key_limit"</code> without touching the main balance used by other projects.</p>
+<figure class="inline-fig"><img src="../t13-3.webp" width="960" height="540" alt="Infographic of four provider cards, OpenAI, Claude, Gemini or Google Cloud, and OpenRouter, summarizing where each spending limit menu is and what kind of stop it gives." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s3">Stack three layers of protection</h2>
+<p>A single limit leaks easily. Build from the inside out:</p>
+<ol><li><strong>Inner layer: a limit per API key.</strong> One key per script, with a small ceiling.</li><li><strong>Middle layer: a limit per project.</strong> Keep experiment and production projects separate.</li><li><strong>Outer layer: an organization limit and auto-reload off.</strong> This is the last net if the other two layers are missed.</li></ol>
+<p>Estimate: for a personal script you are just trying out, a starting cap of $5 to $10 per month with an alert at 50% is usually enough to learn without fear of a surprise bill. Opinion: never put production keys and experiment keys under the same limit.</p>
+<figure class="inline-fig"><img src="../t13-4.webp" width="960" height="540" alt="Diagram of a three-level layered defense: API key limit inside, project limit in the middle, and organization limit with auto-reload turned off outside." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s4">How to check that alerts and 429 or 402 errors work</h2>
+<p>Test the limit with small numbers instead of waiting for a large bill.</p>
+<ol><li>Create a key or project just for testing with a limit of about $1.</li><li>Run a short script that calls the model repeatedly until the limit is reached.</li><li>Confirm the alert email arrives and the next request gets a 429 or 402, not a normal answer.</li><li>Confirm your code stops instead of retrying forever.</li></ol>
+<p><strong>Where and which account: your laptop or local server, your own Node.js project.</strong> The function below stops the client on a 402 or 429 and prints the cause code. Copy it into the module that calls your API and adjust it.</p>
+<pre><code>export async function callWithBudgetGuard(url, options) {
+  const res = await fetch(url, options);
+  if (res.status === 402 || res.status === 429) {
+    const body = await res.json().catch(() =&gt; ({}));
+    const code = body?.error?.code || body?.error?.details?.error_code || body?.error?.metadata?.limit_source || "limit_reached";
+    throw new Error(`Budget or rate cap hit (${res.status}): ${code}`);
+  }
+  return res.json();
+}</code></pre>
+<p>A 429 is also used for ordinary rate limits, so read the message and code in the response body before concluding that the budget ran out.</p>
+<h2 id="en-s5">Notes that change the decision</h2>
+<ul><li>OpenAI's hard limit is not instant. Leave headroom below the amount you can actually afford to pay.</li><li>Google Cloud's Spend Cap covers only certain services, one service per budget. Other services in the same project still get alerts only if they use a regular budget.</li><li>Tier names, minimum top-ups, and the list of Spend Cap services can change. Recheck the official pages before relying on the numbers here.</li></ul>
+<h2 id="en-s6">Sources and attribution</h2>
+<p>Official documentation (checked Dec 17, 2026).</p>
+<ul><li><a href="https://developers.openai.com/api/docs/guides/spend-limits" rel="noopener">developers.openai.com: spend-limits</a></li><li><a href="https://developers.openai.com/api/docs/guides/rate-limits" rel="noopener">developers.openai.com: rate-limits</a></li><li><a href="https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing" rel="noopener">help.openai.com: prepaid billing</a></li><li><a href="https://platform.claude.com/docs/en/api/rate-limits" rel="noopener">platform.claude.com: rate-limits</a></li><li><a href="https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps" rel="noopener">docs.cloud.google.com: budgets-spend-caps</a></li><li><a href="https://docs.cloud.google.com/billing/docs/how-to/budgets" rel="noopener">docs.cloud.google.com: budgets</a></li><li><a href="https://openrouter.ai/docs/api_reference/limits" rel="noopener">openrouter.ai: limits</a></li></ul>
+<h2 id="en-faq">FAQ</h2>
+<div class="faq-list"><details class="faq-item"><summary>Does a standard Google Cloud budget automatically stop Gemini API charges?</summary><p>A standard Google Cloud budget only sends alert emails and never stops billing on its own. To block new Gemini API requests automatically, you must configure a Spend Cap Budget scoped to one project and one service per month. It sends alerts at 50%, 80%, and 100% before blocking additional calls.</p></details>
+<details class="faq-item"><summary>Why can actual OpenAI API spend slightly exceed a configured hard limit?</summary><p>OpenAI documentation notes that hard spend limit enforcement is not instantaneous because usage metering has a brief delay. Requests already in flight finish processing and are billed before new requests start receiving HTTP 429 errors. Setting alert thresholds at 50% to 80% gives you enough warning to stop faulty loops early.</p></details>
+<details class="faq-item"><summary>How do I stop prepaid OpenAI auto-reload from draining my card during a bug?</summary><p>Open your OpenAI prepaid billing settings and turn off auto-reload while learning or running prototypes. If a production app needs auto-reload to stay online, configure an explicit monthly reload cap and combine it with a project hard spend limit and a per-key monthly cap so a single script cannot drain your account.</p></details>
+<details class="faq-item"><summary>Why should I set per-key credit limits when using OpenRouter?</summary><p>Per-key credit limits in OpenRouter let you assign separate daily, weekly, or monthly USD caps to each bot, environment, or experiment inside one account. When one key hits its allowance due to a bug or leak, OpenRouter returns HTTP 402 with openrouter_key_limit while protecting the remaining balance for your other projects.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Continue to F11</h2><p>With spending limits in place, continue to F11: Terminal Tricks: Find Files, Read Logs, Repeat Commands.</p></div><a class="btn btn-lime" href="../../terminal-tricks-find-files-read-logs-repeat-commands/id/">Read F11</a></div>
+      <nav class="series-pager" aria-label="Series F navigation"><a class="sp-prev" href="../../save-tokens-trim-context-before-sending/id/" rel="prev"><span class="sp-dir">← Previous · F8</span><span class="sp-title">Save Tokens: Trim Your Context Before Sending</span></a><a class="sp-next" href="../../terminal-tricks-find-files-read-logs-repeat-commands/id/" rel="next"><span class="sp-dir">Next · F11 →</span><span class="sp-title">Terminal Tricks: Find Files, Read Logs, Repeat Commands</span></a></nav><p class="sp-meta">Series F · Part 4 of 14 · <a href="../../series-hacks-tips-and-tricks/id/">See the whole series →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and FAQ on this page.</p><a class="btn btn-lime btn-block" href="#en-faq">Open the FAQ</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>Hacks, Tips and Tricks</h3><p>Series F, part 4 of 14.</p><a class="more" href="../../series-hacks-tips-and-tricks/id/">See the whole series →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">See all articles →</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../save-tokens-trim-context-before-sending/id/" tabindex="-1" aria-hidden="true"><img src="../../save-tokens-trim-context-before-sending/t8-1.webp" width="1664" height="936" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Cost & Efficiency</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../save-tokens-trim-context-before-sending/id/">Save Tokens: Trim Your Context Before Sending</a></h3><p><a class="more" href="../../save-tokens-trim-context-before-sending/id/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../safe-api-key-habits-store-limit-rotate-leaked/id/" tabindex="-1" aria-hidden="true"><img src="../../safe-api-key-habits-store-limit-rotate-leaked/t10-1.webp" width="1664" height="936" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="../../safe-api-key-habits-store-limit-rotate-leaked/id/">Safe API Key Habits: Store, Limit, Rotate If Leaked</a></h3><p><a class="more" href="../../safe-api-key-habits-store-limit-rotate-leaked/id/">Read article →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
+</div>
+<div lang="id" data-language="id">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="./" data-l="id" hreflang="id" aria-current="true">ID</a><a href="../en/" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>AI tools</span></nav>
+      <p class="kicker">Serial F · Hacks, Tips and Tricks · F13 <span class="badge-draft">Draf · Pratinjau</span></p>
+      <h1>Atur Batas Biaya dan Alarm Penggunaan API</h1>
+      <p class="lead">Panduan cepat memasang batas biaya keras dan alarm pemakaian API di OpenAI, Claude, Gemini, dan OpenRouter agar skrip AI tidak menguras saldo bulananmu.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2027-01-06">Perkiraan terbit 6 Jan 2027</time><span class="dot">·</span><span>6 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../t13-1.webp" width="960" height="540" alt="Ilustrasi porselen jam ukur krem dengan jarum di garis batas, tombol stop besar bertuliskan CAP, tumpukan koin, dan lonceng alarm kaca." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">Bedakan alarm dan batas keras</a></li><li><a href="#id-s2">Pasang batas di 4 penyedia utama</a></li><li><a href="#id-s3">Susun tiga lapis pengaman</a></li><li><a href="#id-s4">Cara memeriksa alarm dan error 429 atau 402</a></li><li><a href="#id-s5">Catatan yang mengubah keputusan</a></li><li><a href="#id-s6">Sumber dan atribusi</a></li><li><a href="#id-faq">Tanya jawab</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Alarm hanya mengirim pemberitahuan. Batas keras (hard cap) menolak permintaan baru setelah angkanya tercapai.</span></li><li><span>Pasang keduanya sebelum menjalankan skrip pertama: alarm di sekitar 50% sampai 80%, batas keras di 100% anggaranmu.</span></li><li><span>Matikan auto-reload saldo selama masih belajar, lalu pastikan kodemu berhenti saat menerima error 429 atau 402.</span></li></ol></div>
+<p>Satu perulangan kode yang salah atau satu kunci API yang bocor bisa menghabiskan ratusan dolar dalam hitungan menit bila satu-satunya pengaman adalah kartu kredit. Daftar ini bisa kamu selesaikan dalam sekitar 10 menit. Semua menu dan angka di bawah dicek pada 17 Des 2026 dan cepat berubah, jadi buka halaman resmi di bagian sumber sebelum mengikuti langkahnya.</p>
+<h2 id="id-s1">Bedakan alarm dan batas keras</h2>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Jenis</th><th>Yang terjadi saat angka tercapai</th><th>Cocok untuk</th></tr></thead><tbody><tr><td>Alarm (alert)</td><td>Email pemberitahuan. Permintaan tetap jalan dan tagihan tetap naik.</td><td>Memberi tahu kamu lebih awal</td></tr><tr><td>Batas keras (hard cap)</td><td>Permintaan baru ditolak. Biasanya lewat HTTP 429 (OpenAI, Claude) atau 402 (OpenRouter), atau layanan diblokir di Google Cloud.</td><td>Menghentikan kerugian</td></tr></tbody></table></div>
+<p>Alarm tanpa batas keras hanya memberi tahu setelah uang keluar. Batas keras tanpa alarm membuat skripmu berhenti tanpa kabar. Pasang keduanya.</p>
+<figure class="inline-fig"><img src="../t13-2.webp" width="960" height="540" alt="Diagram perbandingan dua jalur: Alarm saja, grafik biaya terus naik melewati garis putus-putus, dan Hard Cap, grafik berhenti tegas di garis merah berlabel HTTP 429 atau 402." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s2">Pasang batas di 4 penyedia utama</h2>
+<p>Cek 17 Des 2026. Nama menu dan tier bisa berubah, jadi anggap daftar ini sebagai peta, bukan tangkapan layar.</p>
+<h3>OpenAI</h3>
+<p><strong>Tempat dan akun: dasbor platform OpenAI, akun pemilik atau admin organisasi.</strong> Buka Organization Settings, lalu Limits (pengaturan serupa tersedia per proyek dan per API key). Aktifkan <code>Alert when spend reaches</code> dan centang <code>Enforce a hard limit</code>. Pada saldo prabayar, matikan atau batasi auto-reload bulanan.</p>
+<p>Penegakan batas keras OpenAI tidak seketika, sehingga pemakaian yang tercatat bisa sedikit melewati angka batas. Karena itu alarm di 50% sampai 80% tetap perlu. Tier OpenAI per 17 Des 2026 memiliki batas bulanan Free $100, Build $500, Launch $5.000, dan Grow $200.000. Saldo prabayar minimal $5 dan hangus setelah 1 tahun.</p>
+<h3>Claude API</h3>
+<p><strong>Tempat dan akun: Claude Console, akun pemilik organisasi.</strong> Buka <code>platform.claude.com/spending/spend-limits</code> lalu atur batas bulanan kustom yang lebih rendah dari batas tier. Batas bulanan tier saat ini Start $500, Build $1.000, dan Scale $200.000. Saat batasmu tercapai, akses dijeda sampai 00:00 UTC tanggal 1 bulan berikutnya, dan permintaan mendapat error 429 dengan kode <code>enforced_spend_limit_reached</code>.</p>
+<h3>Google Cloud / Gemini API</h3>
+<p>Ada dua jenis anggaran dan keduanya mudah tertukar.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Jenis anggaran</th><th>Perilaku</th></tr></thead><tbody><tr><td>Alerts-Only Budget</td><td>Hanya mengirim alarm. Tidak menghentikan biaya.</td></tr><tr><td>Spend Cap Budget (GA sejak 30 Okt 2026)</td><td>Mengirim email di 50%, 80%, dan 100%, lalu memblokir permintaan baru. Berlaku untuk satu proyek dan satu layanan, misalnya Gemini API.</td></tr></tbody></table></div>
+<p><strong>Tempat dan akun: Google Cloud Console, akun dengan akses Billing pada proyekmu.</strong> Buat Spend Cap Budget untuk layanan Gemini API pada proyek yang kamu pakai. Layanan yang didukung per 17 Des 2026 adalah Gemini API, Gemini Enterprise Agent Platform, Cloud Run, dan Cloud Run functions. Anggaran Google Cloud biasa lintas layanan hanya mengirim alarm.</p>
+<h3>OpenRouter</h3>
+<p><strong>Tempat dan akun: dasbor OpenRouter, akun pemilik.</strong> Beri batas USD langsung pada tiap API key dengan <code>limit</code> dan <code>limit_reset</code> (<code>daily</code>, <code>weekly</code>, atau <code>monthly</code>). Saat batas kunci habis, OpenRouter mengembalikan HTTP 402 dengan <code>limit_source: "openrouter_key_limit"</code> tanpa menyentuh saldo utama untuk proyek lain.</p>
+<figure class="inline-fig"><img src="../t13-3.webp" width="960" height="540" alt="Infografik empat kartu penyedia, OpenAI, Claude, Gemini atau Google Cloud, dan OpenRouter, yang merangkum lokasi menu batas biaya dan jenis penghentiannya." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s3">Susun tiga lapis pengaman</h2>
+<p>Satu batas saja mudah bocor. Susun dari dalam ke luar:</p>
+<ol><li><strong>Lapis dalam: batas per API key.</strong> Satu kunci untuk satu skrip, dengan plafon kecil.</li><li><strong>Lapis tengah: batas per proyek.</strong> Pisahkan proyek eksperimen dan produksi.</li><li><strong>Lapis luar: batas organisasi dan auto-reload mati.</strong> Ini jaring terakhir bila dua lapis lain terlewat.</li></ol>
+<p>Perkiraan: untuk skrip pribadi yang baru dicoba, batas awal $5 sampai $10 per bulan dan alarm di 50% umumnya cukup untuk belajar tanpa takut tagihan tak terduga. Opini: jangan menaruh kunci produksi dan kunci eksperimen pada batas yang sama.</p>
+<figure class="inline-fig"><img src="../t13-4.webp" width="960" height="540" alt="Diagram alur pertahanan berlapis tiga tingkat: batas kunci API di dalam, batas proyek di tengah, dan batas organisasi dengan auto-reload dimatikan di luar." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s4">Cara memeriksa alarm dan error 429 atau 402</h2>
+<p>Uji batas dengan angka kecil, bukan dengan menunggu tagihan besar.</p>
+<ol><li>Buat kunci atau proyek khusus uji dengan batas sekitar $1.</li><li>Jalankan skrip pendek yang memanggil model berulang sampai batas tercapai.</li><li>Pastikan email alarm masuk dan permintaan berikutnya mendapat 429 atau 402, bukan jawaban normal.</li><li>Pastikan kodemu berhenti, bukan mengulang tanpa henti.</li></ol>
+<p><strong>Tempat dan akun: laptop atau server lokal, proyek Node.js milikmu.</strong> Fungsi berikut menghentikan klien saat menerima 402 atau 429, lalu menampilkan kode penyebabnya. Salin ke modul pemanggil API-mu dan sesuaikan.</p>
+<pre><code>export async function callWithBudgetGuard(url, options) {
+  const res = await fetch(url, options);
+  if (res.status === 402 || res.status === 429) {
+    const body = await res.json().catch(() =&gt; ({}));
+    const code = body?.error?.code || body?.error?.details?.error_code || body?.error?.metadata?.limit_source || "limit_reached";
+    throw new Error(`Budget or rate cap hit (${res.status}): ${code}`);
+  }
+  return res.json();
+}</code></pre>
+<p>Kode 429 juga dipakai untuk batas laju biasa, jadi baca pesan dan kode di badan responsnya sebelum menyimpulkan bahwa anggaran habis.</p>
+<h2 id="id-s5">Catatan yang mengubah keputusan</h2>
+<ul><li>Batas keras OpenAI tidak seketika. Sisakan ruang di bawah angka yang benar-benar sanggup kamu bayar.</li><li>Spend Cap Google Cloud hanya mencakup layanan tertentu dan satu layanan per anggaran. Layanan lain di proyek yang sama tetap hanya mendapat alarm bila memakai anggaran biasa.</li><li>Nama tier, batas minimal top-up, dan daftar layanan Spend Cap dapat berubah. Cek ulang halaman resmi sebelum mengandalkan angka di sini.</li></ul>
+<h2 id="id-s6">Sumber dan atribusi</h2>
+<p>Dokumentasi resmi (dicek 17 Des 2026).</p>
+<ul><li><a href="https://developers.openai.com/api/docs/guides/spend-limits" rel="noopener">developers.openai.com: spend-limits</a></li><li><a href="https://developers.openai.com/api/docs/guides/rate-limits" rel="noopener">developers.openai.com: rate-limits</a></li><li><a href="https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing" rel="noopener">help.openai.com: prepaid billing</a></li><li><a href="https://platform.claude.com/docs/en/api/rate-limits" rel="noopener">platform.claude.com: rate-limits</a></li><li><a href="https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps" rel="noopener">docs.cloud.google.com: budgets-spend-caps</a></li><li><a href="https://docs.cloud.google.com/billing/docs/how-to/budgets" rel="noopener">docs.cloud.google.com: budgets</a></li><li><a href="https://openrouter.ai/docs/api_reference/limits" rel="noopener">openrouter.ai: limits</a></li></ul>
+<h2 id="id-faq">Tanya jawab</h2>
+<div class="faq-list"><details class="faq-item"><summary>Apakah memasang anggaran di Google Cloud otomatis menghentikan tagihan Gemini API?</summary><p>Anggaran biasa di Google Cloud hanya mengirim email pemberitahuan dan tidak menghentikan tagihan. Untuk menghentikan permintaan baru Gemini API, kamu harus memakai fitur Spend Cap Budget yang berlaku untuk satu proyek dan satu layanan per bulan. Fitur ini mengirim alarm pada 50%, 80%, dan 100% lalu memblokir panggilan baru saat target tercapai.</p></details>
+<details class="faq-item"><summary>Mengapa tagihan API OpenAI kadang sedikit melewati batas keras yang sudah diatur?</summary><p>Dokumentasi OpenAI menjelaskan bahwa penegakan hard spend limit tidak berlangsung seketika karena pencatatan pemakaian memiliki jeda singkat. Permintaan yang sudah telanjur berjalan tetap diselesaikan dan ditagihkan sebelum sistem mulai mengembalikan error HTTP 429. Karena itu, pasang alarm di 50% sampai 80% batas agar kamu punya waktu mematikan skrip bermasalah.</p></details>
+<details class="faq-item"><summary>Bagaimana cara mencegah saldo OpenAI otomatis isi ulang saat terjadi bug perulangan?</summary><p>Buka pengaturan billing prabayar OpenAI lalu matikan fitur auto-reload sepenuhnya saat masih tahap belajar atau uji coba. Jika aplikasi produksi memang butuh auto-reload agar tidak berhenti mendadak, isi batas maksimal pengisian ulang bulanan dan pasang hard spend limit di tingkat proyek serta kunci API secara terpisah agar kerusakan tetap terbatas.</p></details>
+<details class="faq-item"><summary>Apa keuntungan mengatur batas kredit per API key di OpenRouter?</summary><p>Batas kredit per kunci di OpenRouter memungkinkan kamu memberi plafon harian, mingguan, atau bulanan yang berbeda untuk setiap bot atau skrip dalam satu akun. Jika satu kunci bocor atau terkena perulangan error, OpenRouter mengembalikan HTTP 402 dengan penanda openrouter_key_limit tanpa menghabiskan sisa saldo utama yang dipakai proyek lain.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke F11</h2><p>Setelah batas biaya terpasang, lanjut ke F11: Trik Terminal: Cari File, Baca Log, Ulangi Perintah.</p></div><a class="btn btn-lime" href="../../terminal-tricks-find-files-read-logs-repeat-commands/id/">Baca F11</a></div>
+      <nav class="series-pager" aria-label="Navigasi Serial F"><a class="sp-prev" href="../../save-tokens-trim-context-before-sending/id/" rel="prev"><span class="sp-dir">← Sebelumnya · F8</span><span class="sp-title">Hemat Token: Rapikan Konteks Sebelum Kirim Prompt</span></a><a class="sp-next" href="../../terminal-tricks-find-files-read-logs-repeat-commands/id/" rel="next"><span class="sp-dir">Berikutnya · F11 →</span><span class="sp-title">Trik Terminal: Cari File, Baca Log, Ulangi Perintah</span></a></nav><p class="sp-meta">Serial F · Bagian 4 dari 14 · <a href="../../series-hacks-tips-and-tricks/id/">Lihat seluruh serial →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Ringkasan</p><h3>Ingin versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class="btn btn-lime btn-block" href="#id-faq">Buka tanya jawab</a></div>
+    <div class="side-card"><p class="kicker">// Serial</p><h3>Hacks, Tips and Tricks</h3><p>Serial F, bagian 4 dari 14.</p><a class="more" href="../../series-hacks-tips-and-tricks/id/">Lihat seluruh serial →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">Lihat semua artikel →</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../save-tokens-trim-context-before-sending/id/" tabindex="-1" aria-hidden="true"><img src="../../save-tokens-trim-context-before-sending/t8-1.webp" width="1664" height="936" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Biaya & Efisiensi</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../save-tokens-trim-context-before-sending/id/">Hemat Token: Rapikan Konteks Sebelum Kirim Prompt</a></h3><p><a class="more" href="../../save-tokens-trim-context-before-sending/id/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../safe-api-key-habits-store-limit-rotate-leaked/id/" tabindex="-1" aria-hidden="true"><img src="../../safe-api-key-habits-store-limit-rotate-leaked/t10-1.webp" width="1664" height="936" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="../../safe-api-key-habits-store-limit-rotate-leaked/id/">Kebiasaan Aman API Key: Simpan, Batasi, Ganti Saat Bocor</a></h3><p><a class="more" href="../../safe-api-key-habits-store-limit-rotate-leaked/id/">Baca artikel →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body></html>

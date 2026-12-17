@@ -1,0 +1,117 @@
+{
+  "slug": "prompt-caching-when-it-saves-money-and-when-it-does-not",
+  "status": "draft",
+  "series": "F",
+  "date": "2027-01-27",
+  "dateLabel": {
+    "id": "Perkiraan terbit",
+    "en": "Planned"
+  },
+  "catLabel": {
+    "id": "Developer",
+    "en": "Developer"
+  },
+  "cat": "design",
+  "readMin": {
+    "id": 5,
+    "en": 6
+  },
+  "hero": "t9-1",
+  "seo": {
+    "ogImage": "t9-1.webp",
+    "twitterImage": "t9-1.webp",
+    "ldImage": "t9-1.webp",
+    "dateModified": "2026-12-17"
+  },
+  "related": [
+    "save-tokens-trim-context-before-sending",
+    "caching-and-rate-limiting-for-ai-apps"
+  ],
+  "card": {
+    "id": "Pahami cara kerja prompt caching di OpenAI, Claude, dan Gemini: hitung titik impas biaya tulis 1.25x, diskon baca 90% hingga 95%, dan jebakan cache miss.",
+    "en": "Learn when prompt caching actually cuts AI costs across OpenAI, Claude, and Gemini: break-even math for 1.25x cache writes, 90% to 95% reads, and miss traps."
+  },
+  "sc": {
+    "cat": {
+      "id": "Developer",
+      "en": "Developer"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa menilai kapan prompt caching menghemat biaya.",
+      "en": "After reading, you can assess when prompt caching saves money."
+    },
+    "lvl": "mid",
+    "date": {
+      "id": "Perkiraan terbit: 27 Jan 2027",
+      "en": "Est. publish: 27 Jan 2027"
+    }
+  },
+  "code": "F9",
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Prompt Caching: Kapan Menghemat dan Kapan Tidak",
+      "en": "Prompt Caching: When It Saves Money and When It Does Not"
+    }
+  },
+  "imgAlt": {
+    "id": "Ilustrasi porselen tiga blok bergembok di atas sebagai awalan tetap, dua blok di bawah sebagai pesan yang berubah, lencana diskon, dan jam pasir kaca.",
+    "en": "Porcelain illustration of three locked blocks on top as the fixed prefix, two blocks below as the changing message, a discount badge, and a glass hourglass."
+  },
+  "rm": {
+    "sum": {
+      "en": "When prompt caching cuts costs, and when it makes no difference.",
+      "id": "Kapan prompt caching memangkas biaya, dan kapan justru tidak berpengaruh."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Intermediate"
+        ],
+        [
+          "Schedule",
+          "Estimated 27 Jan 2027"
+        ],
+        [
+          "Type",
+          "Changes fast"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Menengah"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 27 Jan 2027"
+        ],
+        [
+          "Jenis",
+          "Cepat basi"
+        ]
+      ]
+    }
+  },
+  "idx": {
+    "cat": "developer",
+    "level": "mid",
+    "tags": "prompt caching cost openai claude gemini",
+    "sTag": {
+      "id": {
+        "text": "Serial F · 7/14",
+        "title": "Bagian 7 dari 14, Serial F"
+      },
+      "en": {
+        "text": "Series F · 7/14",
+        "title": "Part 7 of 14, Series F"
+      }
+    }
+  },
+  "glosarium": [
+    "prompt-caching",
+    "token",
+    "ttl-time-to-live"
+  ]
+}

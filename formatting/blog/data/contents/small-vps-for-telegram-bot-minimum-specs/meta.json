@@ -1,0 +1,119 @@
+{
+  "slug": "small-vps-for-telegram-bot-minimum-specs",
+  "status": "draft",
+  "series": "F",
+  "date": "2027-03-03",
+  "dateLabel": {
+    "id": "Perkiraan terbit",
+    "en": "Planned"
+  },
+  "catLabel": {
+    "id": "Keamanan & Infrastruktur",
+    "en": "Security & Infrastructure"
+  },
+  "cat": "infra",
+  "readMin": {
+    "id": 5,
+    "en": 5
+  },
+  "hero": "t6-1",
+  "seo": {
+    "ogImage": "t6-1.webp",
+    "twitterImage": "t6-1.webp",
+    "ldImage": "t6-1.webp",
+    "dateModified": "2026-12-17"
+  },
+  "related": [
+    "run-your-first-ai-bot-safely-on-vps",
+    "deploy-app-on-vps-with-systemd"
+  ],
+  "card": {
+    "id": "Spesifikasi minimum VPS untuk bot Telegram AI yang stabil 24/7: cek syarat RAM Ubuntu 24.04, bedakan polling vs webhook, aturan port HTTPS, dan swap aman.",
+    "en": "Minimum VPS specs for a reliable 24/7 Telegram AI bot: Ubuntu 24.04 memory baseline, polling vs webhook trade-offs, allowed HTTPS ports, and safe swap setup."
+  },
+  "sc": {
+    "cat": {
+      "id": "Keamanan & Infrastruktur",
+      "en": "Security & Infrastructure"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa menentukan spesifikasi minimum VPS untuk bot Telegram.",
+      "en": "After reading, you can determine minimum VPS specifications for a Telegram bot."
+    },
+    "lvl": "beg",
+    "date": {
+      "id": "Perkiraan terbit: 3 Mar 2027",
+      "en": "Est. publish: 3 Mar 2027"
+    }
+  },
+  "code": "F6",
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "VPS Kecil untuk Bot Telegram: Spesifikasi Minimum",
+      "en": "A Small VPS for a Telegram Bot: Minimum Specs"
+    }
+  },
+  "imgAlt": {
+    "id": "Ilustrasi porselen server mini dengan pesawat kertas kaca di atasnya, dua kartu RAM, dan perisai bergembok di depan gerbang port.",
+    "en": "Porcelain illustration of a mini server with a glass paper plane above it, two RAM cards, and a padlocked shield in front of a port gate."
+  },
+  "rm": {
+    "sum": {
+      "en": "The leanest specs that still run a Telegram bot reliably.",
+      "id": "Spesifikasi paling hemat yang masih cukup untuk menjalankan bot Telegram dengan stabil."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Beginner"
+        ],
+        [
+          "Schedule",
+          "Estimated 3 Mar 2027"
+        ],
+        [
+          "Type",
+          "Changes fast"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Pemula"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 3 Mar 2027"
+        ],
+        [
+          "Jenis",
+          "Cepat basi"
+        ]
+      ]
+    }
+  },
+  "idx": {
+    "cat": "security",
+    "level": "beg",
+    "tags": "telegram bot vps ram polling webhook ubuntu",
+    "sTag": {
+      "id": {
+        "text": "Serial F · 12/14",
+        "title": "Bagian 12 dari 14, Serial F"
+      },
+      "en": {
+        "text": "Series F · 12/14",
+        "title": "Part 12 of 14, Series F"
+      }
+    }
+  },
+  "glosarium": [
+    "vps",
+    "long-polling",
+    "webhook",
+    "bot",
+    "systemd"
+  ]
+}

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Track AI Usage and Set Spending Caps</title>
+<meta name="description" content="Build a reliable AI cost-monitoring setup with layered spending caps: isolate keys per feature, pull the Usage and Cost APIs, and add a budget circuit breaker in your app." />
+<link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/track-ai-usage-and-set-spending-caps/en/" />
+<link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/track-ai-usage-and-set-spending-caps/en/" />
+<link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/track-ai-usage-and-set-spending-caps/id/" />
+<link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/track-ai-usage-and-set-spending-caps/id/" />
+<link rel="icon" href="../../assets/favicon-green.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../assets/site.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../../assets/preview.css" />
+<style id="theme">:root{--accent:#9a6300;}</style>
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/track-ai-usage-and-set-spending-caps/en/" />
+<meta property="og:title" content="Track AI Usage and Set Spending Caps" />
+<meta property="og:description" content="Build a reliable AI cost-monitoring setup with layered spending caps: isolate keys per feature, pull the Usage and Cost APIs, and add a budget circuit breaker in your app." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/track-ai-usage-and-set-spending-caps/biaya2-1.webp" />
+<meta property="og:image:alt" content="Porcelain and glass illustration of a rising bar chart with an arrow pointing to a speedometer whose needle nears the limit." />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Track AI Usage and Set Spending Caps" />
+<meta name="twitter:description" content="Build a reliable AI cost-monitoring setup with layered spending caps: isolate keys per feature, pull the Usage and Cost APIs, and add a budget circuit breaker in your app." />
+<meta name="twitter:image" content="https://punokawan.github.io/febriwidyo/blog/track-ai-usage-and-set-spending-caps/biaya2-1.webp" />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Track AI Usage and Set Spending Caps",
+      "alternativeHeadline": "Pantau Pemakaian AI dan Atur Batas Belanja",
+      "description": "Build a reliable AI cost-monitoring setup with layered spending caps: isolate keys per feature, pull the Usage and Cost APIs, and add a budget circuit breaker in your app.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo",
+        "url": "https://punokawan.github.io/febriwidyo/"
+      },
+      "datePublished": "2027-01-22",
+      "dateModified": "2026-12-17",
+      "url": "https://punokawan.github.io/febriwidyo/blog/track-ai-usage-and-set-spending-caps/en/",
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/track-ai-usage-and-set-spending-caps/en/",
+      "image": "https://punokawan.github.io/febriwidyo/blog/track-ai-usage-and-set-spending-caps/biaya2-1.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why should I log token usage in my own code if the provider already has a billing dashboard?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Billing dashboards usually lag by minutes to hours, and they do not always know which feature or user in your app triggered a call. By recording the usage object from every response in a local log, you see cost per feature immediately and can switch on an automatic emergency brake before spending balloons."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Anthropic's new Analytics API differ from the older endpoint?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In October 2026, Anthropic launched the Usage and Cost Analytics API as a beta that supports grouping cost by API key and by user. Its data refreshes over hours, so for near-real-time alerts you can still use the older usage_report/messages endpoint, which has one-minute buckets."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a regular project API key read the OpenAI Costs API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. OpenAI's documentation requires an Admin API key with the api.usage.read scope to access /v1/organization/costs and /v1/organization/usage. A regular project key is rejected for insufficient permissions. Keep the admin key separate, for reporting scripts only, and do not place it on an application server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the safest order of layered spending limits for a small project up to a team?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Set up three layers that guard each other. First, a daily brake in app code that rejects excess requests instantly. Second, monthly hard limits per project and per API key at the provider. Third, an organization hard limit, with card auto-reload turned off or capped."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://punokawan.github.io/febriwidyo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://punokawan.github.io/febriwidyo/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Track AI Usage and Set Spending Caps",
+          "item": "https://punokawan.github.io/febriwidyo/blog/track-ai-usage-and-set-spending-caps/en/"
+        }
+      ]
+    }
+  ]
+}</script>
+<script id="fw-config" type="application/json">{"page":"en","titles":{"id":"Pantau Pemakaian AI dan Atur Batas Belanja","en":"Track AI Usage and Set Spending Caps"},"descriptions":{"id":"Bangun sistem pantau pemakaian AI dan batas belanja berlapis: pisahkan kunci per fitur, tarik laporan lewat Usage dan Cost API, lalu pasang rem biaya di aplikasi.","en":"Build a reliable AI cost-monitoring setup with layered spending caps: isolate keys per feature, pull the Usage and Cost APIs, and add a budget circuit breaker in your app."},"faq":{"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Mengapa saya tetap perlu mencatat token di kode sendiri jika penyedia sudah punya dasbor billing?","acceptedAnswer":{"@type":"Answer","text":"Dasbor billing biasanya terlambat beberapa menit hingga jam, dan tidak selalu tahu fitur atau pengguna mana di aplikasimu yang memicu panggilan. Dengan mencatat objek usage dari setiap respons ke log lokal, kamu melihat biaya per fitur seketika dan bisa menyalakan rem darurat otomatis sebelum biaya membengkak."}},{"@type":"Question","name":"Apa beda Analytics API baru dan endpoint lama pada Anthropic?","acceptedAnswer":{"@type":"Answer","text":"Pada Oktober 2026, Anthropic meluncurkan Usage and Cost Analytics API versi beta yang mendukung pengelompokan biaya per API key dan per pengguna. Datanya disegarkan dalam hitungan jam, sehingga untuk alarm mendekati waktu nyata kamu masih bisa memakai endpoint lama usage_report/messages yang berbucket satu menit."}},{"@type":"Question","name":"Apakah API key proyek biasa bisa membaca OpenAI Costs API?","acceptedAnswer":{"@type":"Answer","text":"Tidak bisa. Dokumentasi OpenAI mensyaratkan Admin API key dengan cakupan izin api.usage.read untuk mengakses /v1/organization/costs dan /v1/organization/usage. Kunci proyek biasa ditolak dengan pesan bahwa izin tidak cukup untuk endpoint itu. Simpan kunci admin terpisah, hanya untuk skrip pelaporan, dan jangan taruh di server aplikasi."}},{"@type":"Question","name":"Bagaimana urutan batas belanja berlapis yang paling aman untuk proyek kecil sampai tim?","acceptedAnswer":{"@type":"Answer","text":"Pasang tiga lapis yang saling menjaga. Pertama, rem harian di kode aplikasi yang menolak permintaan berlebih seketika. Kedua, batas keras bulanan per proyek dan per API key di penyedia. Ketiga, batas keras organisasi serta auto-reload kartu pembayaran yang dimatikan atau dibatasi supaya tidak mengisi saldo diam-diam."}}]},"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Why should I log token usage in my own code if the provider already has a billing dashboard?","acceptedAnswer":{"@type":"Answer","text":"Billing dashboards usually lag by minutes to hours, and they do not always know which feature or user in your app triggered a call. By recording the usage object from every response in a local log, you see cost per feature immediately and can switch on an automatic emergency brake before spending balloons."}},{"@type":"Question","name":"How does Anthropic's new Analytics API differ from the older endpoint?","acceptedAnswer":{"@type":"Answer","text":"In October 2026, Anthropic launched the Usage and Cost Analytics API as a beta that supports grouping cost by API key and by user. Its data refreshes over hours, so for near-real-time alerts you can still use the older usage_report/messages endpoint, which has one-minute buckets."}},{"@type":"Question","name":"Can a regular project API key read the OpenAI Costs API?","acceptedAnswer":{"@type":"Answer","text":"No. OpenAI's documentation requires an Admin API key with the api.usage.read scope to access /v1/organization/costs and /v1/organization/usage. A regular project key is rejected for insufficient permissions. Keep the admin key separate, for reporting scripts only, and do not place it on an application server."}},{"@type":"Question","name":"What is the safest order of layered spending limits for a small project up to a team?","acceptedAnswer":{"@type":"Answer","text":"Set up three layers that guard each other. First, a daily brake in app code that rejects excess requests instantly. Second, monthly hard limits per project and per API key at the provider. Third, an organization hard limit, with card auto-reload turned off or capped."}}]}},"copy":{"id":{"copy":"Salin","done":"Tersalin","fail":"Gagal menyalin","aria":"Salin perintah"},"en":{"copy":"Copy","done":"Copied!","fail":"Copy failed","aria":"Copy command"}},"checklist":{"id":{"count":"{x} dari {n} selesai","reset":"Reset centang","note":"Centangmu hanya tersimpan di browser ini."},"en":{"count":"{x} of {n} done","reset":"Reset checks","note":"Your checks are saved only in this browser."}}}</script>
+</head><body data-pm-key="track-ai-usage-and-set-spending-caps-pm">
+<div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
+<div lang="en" data-language="en">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="false">ID</a><a href="./" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>AI tools</span></nav>
+      <p class="kicker">Series G · Costs & Model Choices · G2 <span class="badge-draft">Draft · Preview</span></p>
+      <h1>Track AI Usage and Set Spending Caps</h1>
+      <p class="lead">Build a reliable AI cost-monitoring setup with layered spending caps: isolate keys per feature, pull the Usage and Cost APIs, and add a budget circuit breaker in your app.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2027-01-22">Planned Jan 22, 2027</time><span class="dot">·</span><span>6 min read</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../biaya2-1.webp" width="1664" height="936" alt="Porcelain and glass illustration of a rising bar chart with an arrow pointing to a speedometer whose needle nears the limit." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">Why one key for every project makes the bill blind</a></li><li><a href="#en-s2">Stack three layers of spending limits</a></li><li><a href="#en-s3">Pull usage data through the official APIs</a></li><li><a href="#en-s4">Add a cost logger and an automatic brake in your app</a></li><li><a href="#en-s5">Notes that change the decision</a></li><li><a href="#en-s6">Sources and attribution</a></li><li><a href="#en-faq">FAQ</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Quick summary</h2><ol><li><span>Give every environment and feature its own API key, so a cost spike points straight at its source.</span></li><li><span>Stack three brakes: a daily cap in your app code, limits per project and per key at the provider, and an organization hard limit.</span></li><li><span>Pull cost data through the official APIs, but never make the provider dashboard your only brake, because its data always lags.</span></li></ol></div>
+<p><a href="../../set-api-spending-caps-and-usage-alerts/en/">F13</a> shows how to set basic dashboard limits in about 10 minutes. This article goes further: it builds a monitoring and spending-control setup that keeps working as your app grows. Every endpoint name, release date, and header below was checked on Dec 17, 2026 and changes fast, so open the official reference pages in the sources section before you write a production script.</p>
+<h2 id="en-s1">Why one key for every project makes the bill blind</h2>
+<p>When every feature uses one API key, the bill is a single big number. You cannot tell whether a spike came from the FAQ bot, the PDF extraction script, or an experiment on your laptop. Separate identities from day one:</p>
+<ul><li>Give each of <code>dev</code>, <code>staging</code>, and <code>prod</code> its own project or workspace and key.</li><li>Split again per main feature, for example <code>bot-faq</code> and <code>extractor-pdf</code>.</li><li>Give batch jobs their own key, because their usage pattern is different.</li></ul>
+<p>That way one cost report shows which feature is ballooning, and one misbehaving key can be revoked without taking down the others.</p>
+<figure class="inline-fig"><img src="../biaya2-2.webp" width="960" height="540" alt="One amber stream splits into three gold lanes leading to three glass reports labeled DEV KEY, PROD FAQ KEY and BATCH KEY." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s2">Stack three layers of spending limits</h2>
+<p>A single brake fails easily. Stack three brakes that guard each other, from the fastest to the slowest:</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Layer</th><th>Where</th><th>Job</th></tr></thead><tbody><tr><td>1. App brake</td><td>Your application code</td><td>Rejects requests instantly once the daily cap is passed</td></tr><tr><td>2. Project and key limits</td><td>Provider console</td><td>Monthly hard limits per project and per API key</td></tr><tr><td>3. Organization limit</td><td>Provider console</td><td>Hard limit on the whole account, with card auto-reload turned off or capped</td></tr></tbody></table></div>
+<p>Opinion: make the brake in your app code the first line of defense, because it does not wait for the provider dashboard to catch up. The hard limit at the provider is the second safety net.</p>
+<figure class="inline-fig"><img src="../biaya2-3.webp" width="960" height="540" alt="Three nested amber glass domes with a coin in the center, labeled Layer 1: App circuit breaker, Layer 2: Project/key limit and Layer 3: Org hard cap." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s3">Pull usage data through the official APIs</h2>
+<p>Checked Dec 17, 2026. All three providers offer a programmatic way to read cost, but their requirements and delays differ.</p>
+<h3>OpenAI</h3>
+<p><strong>Where and which account: the OpenAI platform, the organization owner or admin who creates the Admin API key.</strong> The <code>GET /v1/organization/costs</code> and <code>GET /v1/organization/usage/*</code> endpoints require an Admin API key (starting with <code>sk-admin-</code>) with the <code>api.usage.read</code> scope. A regular project key cannot be used here. Since Aug 4, 2026, reports can be grouped directly by key through <code>group_by=api_key</code> or <code>api_key_id</code>, in addition to <code>project_id</code> and <code>line_item</code>. Keep the admin key separate, for reporting scripts only.</p>
+<h3>Anthropic (Claude)</h3>
+<p><strong>Where and which account: the Claude Console, an organization owner or admin account.</strong> On Oct 29, 2026, Anthropic launched the Usage and Cost Analytics API as a beta at <code>/v1/organizations/analytics/usage</code> and <code>/v1/organizations/analytics/cost</code>. The beta uses the header <code>anthropic-beta: analytics-usage-cost-2026-08-24</code> and supports <code>group_by[]=api_key_id</code> and <code>actor</code>. Cost values come back as decimal strings in US cents, so <code>"123.45"</code> means $1.23. This beta data refreshes over hours. For alerts closer to real time, the older endpoint <code>/v1/organizations/usage_report/messages</code> with <code>1m</code> or <code>1h</code> buckets is still available.</p>
+<h3>Google Cloud and Gemini</h3>
+<p><strong>Where and which account: the Google Cloud Console, an account with Billing access on your project.</strong> Turn on Cloud Billing Export to BigQuery for detailed audit and history. Pair it with Spend Cap Budgets (GA since Oct 30, 2026) if you want new requests to Gemini API and Cloud Run blocked per project when the limit is reached.</p>
+<h2 id="en-s4">Add a cost logger and an automatic brake in your app</h2>
+<p>Every API response carries a <code>usage</code> object with token counts. Record it to SQLite or memory together with the feature name, then reject new calls when today's spend plus the estimated cost of the next call passes the daily cap.</p>
+<p><strong>Where and which account: your laptop or a local server, your own Node.js project.</strong> Call this function right before each request to the API. Fill <code>spentTodayUsd</code> from your local logging table.</p>
+<pre><code>// Simple app-level cost brake (circuit breaker) before an API call
+export function checkDailyCap(spentTodayUsd, dailyCapUsd, estimatedCallUsd) {
+  if (spentTodayUsd + estimatedCallUsd &gt; dailyCapUsd) {
+    throw new Error(`App daily cap exceeded: $${spentTodayUsd.toFixed(4)} / $${dailyCapUsd}`);
+  }
+  return true;
+}</code></pre>
+<p>Estimate: a per-request logger (<code>prompt_tokens</code>, <code>completion_tokens</code>, <code>feature_name</code>) plus a daily roll-up from the Costs API usually fits in under 100 lines of code and catches anomalies within minutes.</p>
+<h3>How to check your brake and your reports</h3>
+<ol><li>Set a very small daily cap, for example $0.05, in the <code>dev</code> environment.</li><li>Run a script that calls the model repeatedly until the function throws an error.</li><li>Confirm the calls stop and do not retry forever.</li><li>The next day, compare the total in your local logger with the Costs API report for the same key. A small gap is normal because the provider dashboard lags.</li></ol>
+<figure class="inline-fig"><img src="../biaya2-4.webp" width="960" height="540" alt="Four amber glass cubes in a circle joined by gold arrows, labeled API response usage, Local log, Daily cap check and Provider costs API." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s5">Notes that change the decision</h2>
+<ul><li>Provider dashboards have an aggregation delay, so never make them your only brake. A local logger and a daily cap in code are the first brake.</li><li>The Anthropic beta header, the <code>anthropic-version</code> value, and the <code>group_by</code> field list in admin APIs can change. Check the reference pages before a script goes to production.</li><li>An OpenAI admin key can read data for the whole organization. Do not put it on an app server or in client code.</li></ul>
+<h2 id="en-s6">Sources and attribution</h2>
+<p>Official documentation (checked Dec 17, 2026).</p>
+<ul><li><a href="https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage" rel="noopener">developers.openai.com: organization usage and costs</a></li><li><a href="https://developers.openai.com/api/docs/guides/spend-limits" rel="noopener">developers.openai.com: spend-limits</a></li><li><a href="https://platform.claude.com/docs/en/manage-claude/usage-cost-api" rel="noopener">platform.claude.com: usage-cost-api</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/analytics-api" rel="noopener">platform.claude.com: analytics-api</a></li><li><a href="https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery" rel="noopener">docs.cloud.google.com: export-data-bigquery</a></li><li><a href="https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps" rel="noopener">docs.cloud.google.com: budgets-spend-caps</a></li></ul>
+<h2 id="en-faq">FAQ</h2>
+<div class="faq-list"><details class="faq-item"><summary>Why should I log token usage in my own code if the provider already has a billing dashboard?</summary><p>Billing dashboards usually lag by minutes to hours, and they do not always know which feature or user in your app triggered a call. By recording the usage object from every response in a local log, you see cost per feature immediately and can switch on an automatic emergency brake before spending balloons.</p></details>
+<details class="faq-item"><summary>How does Anthropic's new Analytics API differ from the older endpoint?</summary><p>In October 2026, Anthropic launched the Usage and Cost Analytics API as a beta that supports grouping cost by API key and by user. Its data refreshes over hours, so for near-real-time alerts you can still use the older usage_report/messages endpoint, which has one-minute buckets.</p></details>
+<details class="faq-item"><summary>Can a regular project API key read the OpenAI Costs API?</summary><p>No. OpenAI's documentation requires an Admin API key with the api.usage.read scope to access /v1/organization/costs and /v1/organization/usage. A regular project key is rejected for insufficient permissions. Keep the admin key separate, for reporting scripts only, and do not place it on an application server.</p></details>
+<details class="faq-item"><summary>What is the safest order of layered spending limits for a small project up to a team?</summary><p>Set up three layers that guard each other. First, a daily brake in app code that rejects excess requests instantly. Second, monthly hard limits per project and per API key at the provider. Third, an organization hard limit, with card auto-reload turned off or capped.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>On to G3</h2><p>With spending tracked, continue to G3: Choose Between a Cloud API and a Local Model.</p></div><a class="btn btn-lime" href="../../choose-between-cloud-api-and-local-model/en/">Read G3</a></div>
+      <nav class="series-pager" aria-label="Series G navigation"><a class="sp-prev" href="../../understand-ai-token-pricing-and-estimate-costs/en/" rel="prev"><span class="sp-dir">← Previous · G1</span><span class="sp-title">Understand AI Token Pricing and Estimate Your Costs</span></a><a class="sp-next" href="../../choose-between-cloud-api-and-local-model/en/" rel="next"><span class="sp-dir">Next · G3 →</span><span class="sp-title">Choose Between a Cloud API and a Local Model</span></a></nav><p class="sp-meta">Series G · Part 2 of 4 · <a href="../../series-costs-and-model-choices/en/">See the whole series →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and the FAQ on this page.</p><a class="btn btn-lime btn-block" href="#en-faq">Open the FAQ</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>Costs & Model Choices</h3><p>Series G, part 2 of 4.</p><a class="more" href="../../series-costs-and-model-choices/en/">See the whole series →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">See all articles →</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../safe-api-key-habits-store-limit-rotate-leaked/en/" tabindex="-1" aria-hidden="true"><img src="../../safe-api-key-habits-store-limit-rotate-leaked/t10-1.webp" width="1664" height="936" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="../../safe-api-key-habits-store-limit-rotate-leaked/en/">Safe API Key Habits: Store, Limit, Rotate If Leaked</a></h3><p><a class="more" href="../../safe-api-key-habits-store-limit-rotate-leaked/en/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../monitor-vps-apps-and-security-updates/en/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../monitor-vps-apps-and-security-updates/2026-12-08-a6-hero-b-v1-800.webp 800w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../monitor-vps-apps-and-security-updates/2026-12-08-a6-hero-b-v1-800.webp" width="800" height="450" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="../../monitor-vps-apps-and-security-updates/en/">Monitor VPS Apps and Manage Security Updates</a></h3><p><a class="more" href="../../monitor-vps-apps-and-security-updates/en/">Read article →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
+</div>
+<div lang="id" data-language="id" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="true">ID</a><a href="./" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>AI tools</span></nav>
+      <p class="kicker">Serial G · Biaya & Pilihan Model · G2 <span class="badge-draft">Draf · Pratinjau</span></p>
+      <h1>Pantau Pemakaian AI dan Atur Batas Belanja</h1>
+      <p class="lead">Bangun sistem pantau pemakaian AI dan batas belanja berlapis: pisahkan kunci per fitur, tarik laporan lewat Usage dan Cost API, lalu pasang rem biaya di aplikasi.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2027-01-22">Perkiraan terbit 22 Jan 2027</time><span class="dot">·</span><span>6 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../biaya2-1.webp" width="1664" height="936" alt="Ilustrasi porselen dan kaca grafik batang yang terus naik dengan panah menuju sebuah speedometer yang jarumnya mendekati batas." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">Mengapa satu kunci untuk semua proyek membuat tagihan buta</a></li><li><a href="#id-s2">Susun batas belanja tiga lapis</a></li><li><a href="#id-s3">Tarik data pemakaian lewat API resmi</a></li><li><a href="#id-s4">Pasang pencatat biaya dan rem otomatis di aplikasi</a></li><li><a href="#id-s5">Catatan yang mengubah keputusan</a></li><li><a href="#id-s6">Sumber dan atribusi</a></li><li><a href="#id-faq">Tanya jawab</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Beri setiap lingkungan dan fitur kunci API sendiri, supaya lonjakan biaya langsung ketahuan sumbernya.</span></li><li><span>Susun tiga lapis rem: pagu harian di kode aplikasi, batas per proyek dan per kunci di penyedia, lalu batas keras organisasi.</span></li><li><span>Tarik data biaya lewat API resmi, tetapi jangan jadikan dasbor penyedia satu-satunya rem, karena datanya selalu terlambat.</span></li></ol></div>
+<p><a href="../../set-api-spending-caps-and-usage-alerts/en/">F13</a> mengajarkan cara memasang batas dasar di dasbor dalam sekitar 10 menit. Artikel ini melangkah lebih jauh: membangun sistem pemantauan dan pengendalian belanja yang tetap bekerja saat aplikasimu tumbuh. Semua nama endpoint, tanggal rilis, dan header di bawah dicek pada 17 Des 2026 dan cepat berubah, jadi buka halaman referensi resmi di bagian sumber sebelum menulis skrip produksi.</p>
+<h2 id="id-s1">Mengapa satu kunci untuk semua proyek membuat tagihan buta</h2>
+<p>Bila semua fitur memakai satu kunci API, tagihan hanya berupa satu angka besar. Kamu tidak tahu apakah lonjakan datang dari bot FAQ, skrip ekstraksi PDF, atau percobaan di laptop. Pisahkan identitas sejak hari pertama:</p>
+<ul><li>Beri proyek atau workspace dan kunci berbeda untuk <code>dev</code>, <code>staging</code>, dan <code>prod</code>.</li><li>Pisahkan juga per fitur utama, misalnya <code>bot-faq</code> dan <code>extractor-pdf</code>.</li><li>Beri kunci terpisah untuk pekerjaan batch, karena pola pemakaiannya berbeda.</li></ul>
+<p>Dengan begitu satu laporan biaya langsung menunjukkan fitur mana yang membengkak, dan satu kunci bermasalah bisa dicabut tanpa mematikan yang lain.</p>
+<figure class="inline-fig"><img src="../biaya2-2.webp" width="960" height="540" alt="Satu aliran amber terbelah menjadi tiga jalur emas menuju tiga laporan kaca berlabel DEV KEY, PROD FAQ KEY, dan BATCH KEY." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s2">Susun batas belanja tiga lapis</h2>
+<p>Satu rem saja mudah gagal. Susun tiga rem yang saling menjaga, dari yang paling cepat ke yang paling lambat:</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Lapis</th><th>Di mana</th><th>Fungsi</th></tr></thead><tbody><tr><td>1. Rem aplikasi</td><td>Kode aplikasimu</td><td>Menolak permintaan seketika bila pagu harian terlewati</td></tr><tr><td>2. Batas proyek dan kunci</td><td>Konsol penyedia</td><td>Batas keras bulanan per proyek dan per kunci API</td></tr><tr><td>3. Batas organisasi</td><td>Konsol penyedia</td><td>Batas keras seluruh akun, dengan auto-reload kartu dimatikan atau dibatasi</td></tr></tbody></table></div>
+<p>Opini: jadikan rem di kode aplikasi sebagai pertahanan pertama, karena tidak menunggu jeda pencatatan dasbor penyedia. Batas keras di penyedia adalah jaring pengaman kedua.</p>
+<figure class="inline-fig"><img src="../biaya2-3.webp" width="960" height="540" alt="Tiga kubah kaca amber bersarang dengan koin di tengah, berlabel Layer 1: App circuit breaker, Layer 2: Project/key limit, dan Layer 3: Org hard cap." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s3">Tarik data pemakaian lewat API resmi</h2>
+<p>Cek 17 Des 2026. Ketiga penyedia punya jalur terprogram untuk membaca biaya, tetapi syarat dan jedanya berbeda.</p>
+<h3>OpenAI</h3>
+<p><strong>Tempat dan akun: platform OpenAI, pemilik atau admin organisasi yang membuat Admin API key.</strong> Endpoint <code>GET /v1/organization/costs</code> dan <code>GET /v1/organization/usage/*</code> memerlukan Admin API key (berawalan <code>sk-admin-</code>) dengan cakupan izin <code>api.usage.read</code>. Kunci proyek biasa tidak bisa dipakai di sini. Sejak 4 Ags 2026, laporan bisa dikelompokkan langsung per kunci lewat <code>group_by=api_key</code> atau <code>api_key_id</code>, selain <code>project_id</code> dan <code>line_item</code>. Simpan kunci admin terpisah, hanya untuk skrip pelaporan.</p>
+<h3>Anthropic (Claude)</h3>
+<p><strong>Tempat dan akun: Claude Console, akun pemilik atau admin organisasi.</strong> Pada 29 Okt 2026, Anthropic meluncurkan Usage and Cost Analytics API versi beta di <code>/v1/organizations/analytics/usage</code> dan <code>/v1/organizations/analytics/cost</code>. Beta ini memakai header <code>anthropic-beta: analytics-usage-cost-2026-08-24</code> dan mendukung <code>group_by[]=api_key_id</code> serta <code>actor</code>. Nilai biaya dikembalikan sebagai string desimal dalam sen USD, jadi <code>"123.45"</code> berarti $1,23. Data beta ini disegarkan dalam hitungan jam. Untuk alarm yang lebih dekat ke waktu nyata, endpoint lama <code>/v1/organizations/usage_report/messages</code> dengan bucket <code>1m</code> atau <code>1h</code> masih tersedia.</p>
+<h3>Google Cloud dan Gemini</h3>
+<p><strong>Tempat dan akun: Google Cloud Console, akun dengan akses Billing pada proyekmu.</strong> Aktifkan Cloud Billing Export ke BigQuery untuk audit rinci dan riwayat. Padukan dengan Spend Cap Budgets (GA sejak 30 Okt 2026) bila kamu ingin permintaan baru ke Gemini API dan Cloud Run diblokir per proyek saat batas tercapai.</p>
+<h2 id="id-s4">Pasang pencatat biaya dan rem otomatis di aplikasi</h2>
+<p>Setiap respons API membawa objek <code>usage</code> berisi jumlah token. Catat objek itu ke SQLite atau memori beserta nama fitur, lalu tolak panggilan baru bila pengeluaran hari ini ditambah perkiraan biaya panggilan berikutnya melewati pagu harian.</p>
+<p><strong>Tempat dan akun: laptop atau server lokal, proyek Node.js milikmu.</strong> Fungsi ini dipanggil tepat sebelum setiap permintaan ke API. Isi <code>spentTodayUsd</code> dari tabel pencatat lokalmu.</p>
+<pre><code>// Rem biaya (circuit breaker) sederhana di aplikasi sebelum panggilan API
+export function checkDailyCap(spentTodayUsd, dailyCapUsd, estimatedCallUsd) {
+  if (spentTodayUsd + estimatedCallUsd &gt; dailyCapUsd) {
+    throw new Error(`App daily cap exceeded: $${spentTodayUsd.toFixed(4)} / $${dailyCapUsd}`);
+  }
+  return true;
+}</code></pre>
+<p>Perkiraan: pencatat per permintaan (<code>prompt_tokens</code>, <code>completion_tokens</code>, <code>feature_name</code>) ditambah rekap harian dari Costs API biasanya cukup dalam kurang dari 100 baris kode dan menangkap anomali dalam hitungan menit.</p>
+<h3>Cara memeriksa rem dan laporanmu</h3>
+<ol><li>Setel pagu harian sangat kecil, misalnya $0,05, di lingkungan <code>dev</code>.</li><li>Jalankan skrip yang memanggil model berulang sampai fungsi melempar error.</li><li>Pastikan panggilan berhenti dan tidak mengulang tanpa henti.</li><li>Besoknya, cocokkan total di pencatat lokal dengan laporan Costs API untuk kunci yang sama. Selisih kecil wajar karena dasbor penyedia terlambat.</li></ol>
+<figure class="inline-fig"><img src="../biaya2-4.webp" width="960" height="540" alt="Empat kubus kaca amber dalam lingkaran dengan panah emas, berlabel API response usage, Local log, Daily cap check, dan Provider costs API." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s5">Catatan yang mengubah keputusan</h2>
+<ul><li>Dasbor penyedia punya jeda agregasi, jadi jangan jadikan satu-satunya rem. Pencatat lokal dan pagu harian di kode adalah rem pertama.</li><li>Header beta Anthropic, nilai <code>anthropic-version</code>, dan daftar kolom <code>group_by</code> di API admin bisa berubah. Cek halaman referensi sebelum skrip masuk produksi.</li><li>Kunci admin OpenAI memberi akses baca ke data seluruh organisasi. Jangan taruh di server aplikasi atau kode klien.</li></ul>
+<h2 id="id-s6">Sumber dan atribusi</h2>
+<p>Dokumentasi resmi (dicek 17 Des 2026).</p>
+<ul><li><a href="https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage" rel="noopener">developers.openai.com: organization usage dan costs</a></li><li><a href="https://developers.openai.com/api/docs/guides/spend-limits" rel="noopener">developers.openai.com: spend-limits</a></li><li><a href="https://platform.claude.com/docs/en/manage-claude/usage-cost-api" rel="noopener">platform.claude.com: usage-cost-api</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/analytics-api" rel="noopener">platform.claude.com: analytics-api</a></li><li><a href="https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery" rel="noopener">docs.cloud.google.com: export-data-bigquery</a></li><li><a href="https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps" rel="noopener">docs.cloud.google.com: budgets-spend-caps</a></li></ul>
+<h2 id="id-faq">Tanya jawab</h2>
+<div class="faq-list"><details class="faq-item"><summary>Mengapa saya tetap perlu mencatat token di kode sendiri jika penyedia sudah punya dasbor billing?</summary><p>Dasbor billing biasanya terlambat beberapa menit hingga jam, dan tidak selalu tahu fitur atau pengguna mana di aplikasimu yang memicu panggilan. Dengan mencatat objek usage dari setiap respons ke log lokal, kamu melihat biaya per fitur seketika dan bisa menyalakan rem darurat otomatis sebelum biaya membengkak.</p></details>
+<details class="faq-item"><summary>Apa beda Analytics API baru dan endpoint lama pada Anthropic?</summary><p>Pada Oktober 2026, Anthropic meluncurkan Usage and Cost Analytics API versi beta yang mendukung pengelompokan biaya per API key dan per pengguna. Datanya disegarkan dalam hitungan jam, sehingga untuk alarm mendekati waktu nyata kamu masih bisa memakai endpoint lama usage_report/messages yang berbucket satu menit.</p></details>
+<details class="faq-item"><summary>Apakah API key proyek biasa bisa membaca OpenAI Costs API?</summary><p>Tidak bisa. Dokumentasi OpenAI mensyaratkan Admin API key dengan cakupan izin api.usage.read untuk mengakses /v1/organization/costs dan /v1/organization/usage. Kunci proyek biasa ditolak dengan pesan bahwa izin tidak cukup untuk endpoint itu. Simpan kunci admin terpisah, hanya untuk skrip pelaporan, dan jangan taruh di server aplikasi.</p></details>
+<details class="faq-item"><summary>Bagaimana urutan batas belanja berlapis yang paling aman untuk proyek kecil sampai tim?</summary><p>Pasang tiga lapis yang saling menjaga. Pertama, rem harian di kode aplikasi yang menolak permintaan berlebih seketika. Kedua, batas keras bulanan per proyek dan per API key di penyedia. Ketiga, batas keras organisasi serta auto-reload kartu pembayaran yang dimatikan atau dibatasi supaya tidak mengisi saldo diam-diam.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke G3</h2><p>Setelah belanja terpantau, lanjut ke G3: Pilih Cloud API atau Model Lokal.</p></div><a class="btn btn-lime" href="../../choose-between-cloud-api-and-local-model/en/">Baca G3</a></div>
+      <nav class="series-pager" aria-label="Navigasi Serial G"><a class="sp-prev" href="../../understand-ai-token-pricing-and-estimate-costs/en/" rel="prev"><span class="sp-dir">← Sebelumnya · G1</span><span class="sp-title">Pahami Harga Token AI dan Perkirakan Biayanya</span></a><a class="sp-next" href="../../choose-between-cloud-api-and-local-model/en/" rel="next"><span class="sp-dir">Berikutnya · G3 →</span><span class="sp-title">Pilih Cloud API atau Model Lokal</span></a></nav><p class="sp-meta">Serial G · Bagian 2 dari 4 · <a href="../../series-costs-and-model-choices/en/">Lihat seluruh serial →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Ringkasan</p><h3>Ingin versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class="btn btn-lime btn-block" href="#id-faq">Buka tanya jawab</a></div>
+    <div class="side-card"><p class="kicker">// Serial</p><h3>Biaya & Pilihan Model</h3><p>Serial G, bagian 2 dari 4.</p><a class="more" href="../../series-costs-and-model-choices/en/">Lihat seluruh serial →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">Lihat semua artikel →</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../safe-api-key-habits-store-limit-rotate-leaked/en/" tabindex="-1" aria-hidden="true"><img src="../../safe-api-key-habits-store-limit-rotate-leaked/t10-1.webp" width="1664" height="936" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="../../safe-api-key-habits-store-limit-rotate-leaked/en/">Kebiasaan Aman API Key: Simpan, Batasi, Ganti Saat Bocor</a></h3><p><a class="more" href="../../safe-api-key-habits-store-limit-rotate-leaked/en/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../monitor-vps-apps-and-security-updates/en/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../monitor-vps-apps-and-security-updates/2026-12-08-a6-hero-b-v1-800.webp 800w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../monitor-vps-apps-and-security-updates/2026-12-08-a6-hero-b-v1-800.webp" width="800" height="450" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="../../monitor-vps-apps-and-security-updates/en/">Pantau Aplikasi VPS dan Kelola Pembaruan Keamanan</a></h3><p><a class="more" href="../../monitor-vps-apps-and-security-updates/en/">Baca artikel →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body></html>

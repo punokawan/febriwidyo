@@ -1,0 +1,118 @@
+{
+  "slug": "set-api-spending-caps-and-usage-alerts",
+  "status": "draft",
+  "series": "F",
+  "date": "2027-01-06",
+  "dateLabel": {
+    "id": "Perkiraan terbit",
+    "en": "Planned"
+  },
+  "catLabel": {
+    "id": "AI tools",
+    "en": "AI tools"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 6,
+    "en": 6
+  },
+  "hero": "t13-1",
+  "seo": {
+    "ogImage": "t13-1.webp",
+    "twitterImage": "t13-1.webp",
+    "ldImage": "t13-1.webp",
+    "dateModified": "2026-12-17"
+  },
+  "related": [
+    "save-tokens-trim-context-before-sending",
+    "safe-api-key-habits-store-limit-rotate-leaked"
+  ],
+  "card": {
+    "id": "Panduan cepat memasang batas biaya keras dan alarm pemakaian API di OpenAI, Claude, Gemini, dan OpenRouter agar skrip AI tidak menguras saldo bulananmu.",
+    "en": "Quick guide to setting hard spending caps and usage alerts across OpenAI, Claude, Gemini, and OpenRouter so runaway AI scripts never drain your budget."
+  },
+  "sc": {
+    "cat": {
+      "id": "AI tools",
+      "en": "AI tools"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa mengatur alarm untuk memantau penggunaan API.",
+      "en": "After reading, you can configure alerts to monitor API usage."
+    },
+    "lvl": "beg",
+    "date": {
+      "id": "Perkiraan terbit: 6 Jan 2027",
+      "en": "Est. publish: 6 Jan 2027"
+    }
+  },
+  "code": "F13",
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Atur Batas Biaya dan Alarm Penggunaan API",
+      "en": "Set API Spending Caps and Usage Alerts"
+    }
+  },
+  "imgAlt": {
+    "id": "Ilustrasi porselen jam ukur krem dengan jarum di garis batas, tombol stop besar bertuliskan CAP, tumpukan koin, dan lonceng alarm kaca.",
+    "en": "Porcelain illustration of a cream gauge with its needle at the limit line, a large stop button labeled CAP, a stack of coins, and a glass alarm bell."
+  },
+  "rm": {
+    "sum": {
+      "en": "Set spending caps and usage alerts in your API provider console.",
+      "id": "Memasang batas belanja dan peringatan pemakaian di konsol penyedia API."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Beginner"
+        ],
+        [
+          "Schedule",
+          "Estimated 6 Jan 2027"
+        ],
+        [
+          "Type",
+          "Evergreen"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Pemula"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 6 Jan 2027"
+        ],
+        [
+          "Jenis",
+          "Evergreen"
+        ]
+      ]
+    }
+  },
+  "idx": {
+    "cat": "ai-tools",
+    "level": "beg",
+    "tags": "api spend cap alert openai claude gemini openrouter",
+    "sTag": {
+      "id": {
+        "text": "Serial F · 4/14",
+        "title": "Bagian 4 dari 14, Serial F"
+      },
+      "en": {
+        "text": "Series F · 4/14",
+        "title": "Part 4 of 14, Series F"
+      }
+    }
+  },
+  "glosarium": [
+    "batas-belanja",
+    "api-key",
+    "konsol-penyedia",
+    "rate-limiting"
+  ]
+}

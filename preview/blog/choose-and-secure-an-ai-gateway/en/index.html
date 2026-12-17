@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Choose and Secure an AI Gateway</title>
+<meta name="description" content="Compare three AI gateway architectures (Cloudflare AI Gateway, LiteLLM Proxy, OpenRouter), then apply seven security controls before the gateway goes to production." />
+<link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/choose-and-secure-an-ai-gateway/en/" />
+<link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/choose-and-secure-an-ai-gateway/en/" />
+<link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/choose-and-secure-an-ai-gateway/id/" />
+<link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/choose-and-secure-an-ai-gateway/id/" />
+<link rel="icon" href="../../assets/favicon-green.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../assets/site.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../../assets/preview.css" />
+<style id="theme">:root{--accent:#9a6300;}</style>
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/choose-and-secure-an-ai-gateway/en/" />
+<meta property="og:title" content="Choose and Secure an AI Gateway" />
+<meta property="og:description" content="Compare three AI gateway architectures (Cloudflare AI Gateway, LiteLLM Proxy, OpenRouter), then apply seven security controls before the gateway goes to production." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/choose-and-secure-an-ai-gateway/biaya4-1.webp" />
+<meta property="og:image:alt" content="Porcelain and glass illustration of a large padlock with a chip shield on a gateway box with four plugs connected by cables to cloud, database, layers, and code icons." />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Choose and Secure an AI Gateway" />
+<meta name="twitter:description" content="Compare three AI gateway architectures (Cloudflare AI Gateway, LiteLLM Proxy, OpenRouter), then apply seven security controls before the gateway goes to production." />
+<meta name="twitter:image" content="https://punokawan.github.io/febriwidyo/blog/choose-and-secure-an-ai-gateway/biaya4-1.webp" />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Choose and Secure an AI Gateway",
+      "alternativeHeadline": "Pilih dan Amankan Gateway AI",
+      "description": "Compare three AI gateway architectures (Cloudflare AI Gateway, LiteLLM Proxy, OpenRouter), then apply seven security controls before the gateway goes to production.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo",
+        "url": "https://punokawan.github.io/febriwidyo/"
+      },
+      "datePublished": "2027-02-05",
+      "dateModified": "2026-12-17",
+      "url": "https://punokawan.github.io/febriwidyo/blog/choose-and-secure-an-ai-gateway/en/",
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/choose-and-secure-an-ai-gateway/en/",
+      "image": "https://punokawan.github.io/febriwidyo/blog/choose-and-secure-an-ai-gateway/biaya4-1.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why is an AI gateway a high-value attack target?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A gateway stores the API keys of every provider and sees all the prompts and business data from many apps. If the admin endpoint or master key leaks, an attacker can drain every provider's quota and steal data. So keep admin access on a private network, use IP allowlists, and patch routinely."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When is Cloudflare AI Gateway better than running LiteLLM Proxy myself?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose Cloudflare when you want caching, analytics, BYOK, and basic DLP profiles without running servers, PostgreSQL, and weekly patches. Choose self-hosted LiteLLM Proxy when compliance rules require all traffic, virtual keys, and logs to stay inside your own private network."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between pre_call, during_call, and post_call guardrails?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pre_call guardrails inspect and mask sensitive data before the request leaves for the model, so leaks are prevented at the source. The during_call mode runs in parallel with the model call to save waiting time. The post_call mode filters the model's answer before it returns to the end user."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What lesson should teams take from CVE-2026-40217 in LiteLLM Proxy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It showed that custom code testing endpoints on a self-hosted gateway can open remote code execution when exposed. Operators should update to a patched version, restrict admin endpoints to internal IPs only, and rotate all provider keys if the instance was ever open to the internet."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://punokawan.github.io/febriwidyo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://punokawan.github.io/febriwidyo/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Choose and Secure an AI Gateway",
+          "item": "https://punokawan.github.io/febriwidyo/blog/choose-and-secure-an-ai-gateway/en/"
+        }
+      ]
+    }
+  ]
+}</script>
+<script id="fw-config" type="application/json">{"page":"en","titles":{"id":"Pilih dan Amankan Gateway AI","en":"Choose and Secure an AI Gateway"},"descriptions":{"id":"Bandingkan tiga arsitektur gateway AI (Cloudflare AI Gateway, LiteLLM Proxy, OpenRouter), lalu terapkan tujuh kontrol keamanan sebelum gateway masuk produksi.","en":"Compare three AI gateway architectures (Cloudflare AI Gateway, LiteLLM Proxy, OpenRouter), then apply seven security controls before the gateway goes to production."},"faq":{"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Mengapa gateway AI menjadi sasaran serangan bernilai tinggi?","acceptedAnswer":{"@type":"Answer","text":"Gateway menyimpan kunci API semua penyedia sekaligus dilewati seluruh prompt dan data bisnis dari banyak aplikasi. Bila endpoint admin atau master key bocor, penyerang bisa menguras kuota semua penyedia dan mencuri data. Karena itu, pisahkan akses admin ke jaringan privat, pakai allowlist IP, dan tambal rutin."}},{"@type":"Question","name":"Kapan Cloudflare AI Gateway lebih baik daripada LiteLLM Proxy sendiri?","acceptedAnswer":{"@type":"Answer","text":"Pilih Cloudflare bila kamu ingin cache, analitik, BYOK, dan profil DLP dasar tanpa mengurus server, PostgreSQL, dan patch mingguan. Pilih LiteLLM Proxy self-hosted bila aturan kepatuhan mewajibkan semua lalu lintas, virtual key, dan log tetap berada di dalam jaringan privatmu sendiri."}},{"@type":"Question","name":"Apa beda guardrail pre_call, during_call, dan post_call?","acceptedAnswer":{"@type":"Answer","text":"Guardrail pre_call memeriksa dan menyamarkan data sensitif sebelum permintaan keluar ke model, sehingga kebocoran data pribadi dicegah sejak awal. Mode during_call berjalan paralel dengan panggilan model untuk menghemat waktu tunggu pengguna. Mode post_call menyaring jawaban model sebelum dikembalikan ke pengguna akhir, termasuk bila jawabannya memuat data sensitif."}},{"@type":"Question","name":"Pelajaran apa dari CVE-2026-40217 pada LiteLLM Proxy?","acceptedAnswer":{"@type":"Answer","text":"Kerentanan itu menunjukkan bahwa endpoint pengujian kode kustom pada gateway self-hosted bisa membuka eksekusi kode jarak jauh bila terpapar. Operator perlu memperbarui ke versi tertambal, membatasi endpoint admin hanya untuk IP internal, dan memutar semua kunci penyedia bila instance pernah terbuka ke internet."}}]},"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Why is an AI gateway a high-value attack target?","acceptedAnswer":{"@type":"Answer","text":"A gateway stores the API keys of every provider and sees all the prompts and business data from many apps. If the admin endpoint or master key leaks, an attacker can drain every provider's quota and steal data. So keep admin access on a private network, use IP allowlists, and patch routinely."}},{"@type":"Question","name":"When is Cloudflare AI Gateway better than running LiteLLM Proxy myself?","acceptedAnswer":{"@type":"Answer","text":"Choose Cloudflare when you want caching, analytics, BYOK, and basic DLP profiles without running servers, PostgreSQL, and weekly patches. Choose self-hosted LiteLLM Proxy when compliance rules require all traffic, virtual keys, and logs to stay inside your own private network."}},{"@type":"Question","name":"What is the difference between pre_call, during_call, and post_call guardrails?","acceptedAnswer":{"@type":"Answer","text":"Pre_call guardrails inspect and mask sensitive data before the request leaves for the model, so leaks are prevented at the source. The during_call mode runs in parallel with the model call to save waiting time. The post_call mode filters the model's answer before it returns to the end user."}},{"@type":"Question","name":"What lesson should teams take from CVE-2026-40217 in LiteLLM Proxy?","acceptedAnswer":{"@type":"Answer","text":"It showed that custom code testing endpoints on a self-hosted gateway can open remote code execution when exposed. Operators should update to a patched version, restrict admin endpoints to internal IPs only, and rotate all provider keys if the instance was ever open to the internet."}}]}},"copy":{"id":{"copy":"Salin","done":"Tersalin","fail":"Gagal menyalin","aria":"Salin perintah"},"en":{"copy":"Copy","done":"Copied!","fail":"Copy failed","aria":"Copy command"}},"checklist":{"id":{"count":"{x} dari {n} selesai","reset":"Reset centang","note":"Centangmu hanya tersimpan di browser ini."},"en":{"count":"{x} of {n} done","reset":"Reset checks","note":"Your checks are saved only in this browser."}}}</script>
+</head><body data-pm-key="choose-and-secure-an-ai-gateway-pm">
+<div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
+<div lang="en" data-language="en">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="false">ID</a><a href="./" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>AI tools</span></nav>
+      <p class="kicker">Series G · Costs & Model Choices · G4 <span class="badge-draft">Draft · Preview</span></p>
+      <h1>Choose and Secure an AI Gateway</h1>
+      <p class="lead">Compare three AI gateway architectures (Cloudflare AI Gateway, LiteLLM Proxy, OpenRouter), then apply seven security controls before the gateway goes to production.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2027-02-05">Planned Feb 5, 2027</time><span class="dot">·</span><span>6 min read</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../biaya4-1.webp" width="960" height="540" alt="Porcelain and glass illustration of a large padlock with a chip shield on a gateway box with four plugs connected by cables to cloud, database, layers, and code icons." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">When you really need a gateway</a></li><li><a href="#en-s2">Three gateway architectures</a></li><li><a href="#en-s3">Seven security controls before production</a></li><li><a href="#en-s4">2026 security lesson: self-hosted gateways need strict patching</a></li><li><a href="#en-s5">Notes that change the decision</a></li><li><a href="#en-s6">Sources and attribution</a></li><li><a href="#en-faq">FAQ</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Quick summary</h2><ol><li><span>Add a gateway only when more than one service or team calls several models. For a single personal script, it is overkill.</span></li><li><span>Pick the architecture that fits your team: managed at the edge (Cloudflare), self-hosted (LiteLLM Proxy), or an aggregator (OpenRouter).</span></li><li><span>A gateway holds every provider key, so apply the seven security controls and patch routinely before production.</span></li></ol></div>
+<p>An AI gateway is one door between your apps and many model providers. One door makes spend caps, caching, and auditing easier, but it is also an attractive target. All features, rates, and version numbers below were checked on 17 Dec 2026 and change quickly, so check the official pages in the sources section before you implement. This article continues <a href="../../track-ai-usage-and-set-spending-caps/en/">G2</a>, and the aggregator for beginners is covered in <a href="../../model-gateways-openrouter-pros-and-cons/en/">F2</a>.</p>
+<h2 id="en-s1">When you really need a gateway</h2>
+<p>You need one when:</p>
+<ul><li>more than one service or team calls several models;</li><li>you want one place to issue virtual keys that carry budget limits;</li><li>you want centralized caching and fallback;</li><li>you must run personal data scanning (DLP) and central audit logs.</li></ul>
+<p>You do not need one yet if there is just one small script of your own. A spend brake in code (<a href="../../track-ai-usage-and-set-spending-caps/en/">G2</a>) and separate keys are enough.</p>
+<h2 id="en-s2">Three gateway architectures</h2>
+<p>Checked 17 Dec 2026.</p>
+<h3>Managed at the edge: Cloudflare AI Gateway</h3>
+<p>Core features (caching, analytics, rate limiting, BYOK) are free on all Cloudflare plans. Built-in DLP is free with two standard profiles, Financial Information and National Identifier Numbers, and can be extended through Zero Trust DLP. Guardrails use <code>@cf/meta/llama-guard-3-8b</code> at Workers AI rates. Self-serve Unified Billing passes token prices through without markup, with a 5% top-up fee and a default limit of 200 requests per 60 seconds. There are also spend and model-access policies per identity or group.</p>
+<h3>Self-hosted: LiteLLM Proxy</h3>
+<p>MIT licensed, supports 100 or more providers, and runs on your own infrastructure with PostgreSQL for virtual keys (<code>/key/generate</code>). Available controls: <code>models</code>, <code>allowed_routes</code>, and <code>allowed_ips</code> (HTTP <code>403</code> when the IP does not match). Tiered budgets (proxy, org, team, key, customer, tag) return HTTP <code>422 budget_exceeded</code>. Guardrails run at <code>pre_call</code>, <code>during_call</code>, and <code>post_call</code>, with 40 or more integrations including Microsoft Presidio for personal data.</p>
+<h3>Hosted aggregator: OpenRouter</h3>
+<p>The fastest route to many models without running a server. It has Workspace Budgets, Guardrails, and ZDR (zero data retention) controls per model group. The 5.5% card fee and BYOK details are covered in <a href="../../model-gateways-openrouter-pros-and-cons/en/">F2</a>.</p>
+<figure class="inline-fig"><img src="../biaya4-2.webp" width="960" height="540" alt="A porcelain matrix board with three columns labeled CLOUDFLARE AI GATEWAY, LITELLM PROXY and OPENROUTER, and four rows labeled COST, OPS, DLP and ZDR. The checkmarks and dots are decorative, not a product rating." loading="lazy" decoding="async" /></figure>
+<p>Estimate: self-hosted LiteLLM Proxy for a small team (one container plus managed PostgreSQL or a VPS) typically adds $15 to $40 per month, plus about 2 to 4 hours per month for security updates. Opinion: if your team has no DevOps person who watches patches every week, choose a managed gateway over a self-hosted proxy exposed to the internet.</p>
+<h2 id="en-s3">Seven security controls before production</h2>
+<ol><li><strong>Never hand real provider keys to clients.</strong> Apps only hold a virtual key limited by model and budget (<code>max_budget</code> and <code>budget_duration</code>).</li><li><strong>Lock down network access.</strong> Admin endpoints and the master key must not be open to the internet. Use <code>allowed_ips</code>, a VPN, or mTLS.</li><li><strong>Separate <code>master_key</code> from inference keys</strong> and rotate them regularly.</li><li><strong>Enable DLP or personal data redaction at <code>pre_call</code></strong>, so identity numbers, credit cards, or secrets never reach third-party providers.</li><li><strong>Limit logs that hold sensitive data.</strong> Record token and cost metadata, and mask or disable storage of prompt and response bodies when the data is confidential.</li><li><strong>Prepare a fallback path if the gateway goes down</strong>, so the gateway does not become a single point of failure.</li><li><strong>Patch routinely</strong> and avoid custom code execution features you do not need.</li></ol>
+<p><strong>Where and which account: your own LiteLLM Proxy dashboard or admin API, using the master key.</strong> An example of a strict virtual key policy (values and model names are examples only):</p>
+<pre><code>{
+  "key_alias": "prod-support-bot",
+  "models": ["claude-sonnet-5-5", "gpt-6.2-sol"],
+  "max_budget": 50.0,
+  "budget_duration": "30d",
+  "rpm_limit": 60,
+  "allowed_ips": ["203.0.113.10/32"],
+  "guardrails": ["pii-redact-pre-call"]
+}</code></pre>
+<p>The three guardrail modes differ in timing: <code>pre_call</code> inspects and masks data before it goes to the model, <code>during_call</code> runs in parallel with the model call, and <code>post_call</code> filters the answer before it reaches the user.</p>
+<figure class="inline-fig"><img src="../biaya4-3.webp" width="960" height="540" alt="Four steps on a podium: a glass key VIRTUAL KEY, a coin and padlock IP &amp; BUDGET CHECK, a glass gate PRE-CALL DLP and a server UPSTREAM MODEL." loading="lazy" decoding="async" /></figure>
+<figure class="inline-fig"><img src="../biaya4-4.webp" width="960" height="540" alt="Seven upright gold shields labeled VIRTUAL KEYS, PRIVATE ADMIN, KEY ROTATION, PRE-CALL DLP, LOG MASKING, FALLBACK and PATCHING." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s4">2026 security lesson: self-hosted gateways need strict patching</h2>
+<p>Fact (checked 17 Dec 2026): <code>CVE-2026-40217</code> is a sandbox escape vulnerability that allows remote code execution on LiteLLM Proxy, through the custom guardrail test endpoint <code>POST /guardrails/test_custom_code</code>. Affected versions are <code>&gt;= 1.81.8</code> and <code>&lt; 1.83.10</code>. It was listed in the CISA KEV catalog in November 2026 and has been patched. Self-hosted operators should update to a patched release (<code>1.83.11</code>, or <code>1.83.14-stable</code> and newer) and rotate all provider keys if the instance was ever exposed to the internet.</p>
+<h3>How to check your gateway</h3>
+<ol><li>Look at the LiteLLM version that is running and compare it with the official releases page.</li><li>Confirm that admin endpoints are only reachable from internal IPs or a VPN.</li><li>Call the gateway with a virtual key that lacks permission for a given model, and confirm the request is rejected.</li><li>Disable one provider route in a test environment, then confirm your app has a fallback path.</li></ol>
+<h2 id="en-s5">Notes that change the decision</h2>
+<ul><li>Security patch versions, the free Cloudflare Workers Logs limit (changed for new gateways since 24 Sep 2026), and enterprise features change quickly. Check the releases page and docs before production.</li><li>A gateway stores the keys of every provider. If the master key or admin endpoint leaks, every provider account is at risk.</li></ul>
+<h2 id="en-s6">Sources and attribution</h2>
+<p>Official documentation (checked 17 Dec 2026).</p>
+<ul><li><a href="https://developers.cloudflare.com/ai-gateway/" rel="noopener">developers.cloudflare.com: AI Gateway</a></li><li><a href="https://developers.cloudflare.com/ai-gateway/features/" rel="noopener">developers.cloudflare.com: AI Gateway features</a></li><li><a href="https://developers.cloudflare.com/ai-gateway/reference/pricing/" rel="noopener">developers.cloudflare.com: AI Gateway pricing</a></li><li><a href="https://docs.litellm.ai/docs/proxy/virtual_keys" rel="noopener">docs.litellm.ai: virtual keys</a></li><li><a href="https://docs.litellm.ai/docs/proxy/users" rel="noopener">docs.litellm.ai: users and budgets</a></li><li><a href="https://docs.litellm.ai/docs/proxy/guardrails/quick_start" rel="noopener">docs.litellm.ai: guardrails quick start</a></li><li><a href="https://github.com/BerriAI/litellm/releases" rel="noopener">github.com/BerriAI/litellm: releases</a></li><li><a href="https://openrouter.ai/docs/guides/privacy/provider-logging" rel="noopener">openrouter.ai: provider logging</a></li></ul>
+<h2 id="en-faq">FAQ</h2>
+<div class="faq-list"><details class="faq-item"><summary>Why is an AI gateway a high-value attack target?</summary><p>A gateway stores the API keys of every provider and sees all the prompts and business data from many apps. If the admin endpoint or master key leaks, an attacker can drain every provider's quota and steal data. So keep admin access on a private network, use IP allowlists, and patch routinely.</p></details>
+<details class="faq-item"><summary>When is Cloudflare AI Gateway better than running LiteLLM Proxy myself?</summary><p>Choose Cloudflare when you want caching, analytics, BYOK, and basic DLP profiles without running servers, PostgreSQL, and weekly patches. Choose self-hosted LiteLLM Proxy when compliance rules require all traffic, virtual keys, and logs to stay inside your own private network.</p></details>
+<details class="faq-item"><summary>What is the difference between pre_call, during_call, and post_call guardrails?</summary><p>Pre_call guardrails inspect and mask sensitive data before the request leaves for the model, so leaks are prevented at the source. The during_call mode runs in parallel with the model call to save waiting time. The post_call mode filters the model's answer before it returns to the end user.</p></details>
+<details class="faq-item"><summary>What lesson should teams take from CVE-2026-40217 in LiteLLM Proxy?</summary><p>It showed that custom code testing endpoints on a self-hosted gateway can open remote code execution when exposed. Operators should update to a patched version, restrict admin endpoints to internal IPs only, and rotate all provider keys if the instance was ever open to the internet.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Series G complete</h2><p>You have covered token prices, monitoring, model choice, and gateways. Continue to Series H for practical AI and ML foundations.</p></div><a class="btn btn-lime" href="../../series-practical-ai-ml-foundations/en/">See Series H</a></div>
+      <nav class="series-pager" aria-label="Series G navigation"><a class="sp-prev" href="../../choose-between-cloud-api-and-local-model/en/" rel="prev"><span class="sp-dir">← Previous · G3</span><span class="sp-title">Choose Between a Cloud API and a Local Model</span></a><a class="sp-next" href="../../series-costs-and-model-choices/en/"><span class="sp-dir">Series G complete →</span><span class="sp-title">See the whole series</span></a></nav><p class="sp-meta">Series G · Part 4 of 4 · <a href="../../series-costs-and-model-choices/en/">See the whole series →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and FAQ on this page.</p><a class="btn btn-lime btn-block" href="#en-faq">Open the FAQ</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>Costs & Model Choices</h3><p>Series G, part 4 of 4.</p><a class="more" href="../../series-costs-and-model-choices/en/">See the whole series →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">See all articles →</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../store-secrets-and-api-keys-safely-vps/en/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../store-secrets-and-api-keys-safely-vps/2026-12-08-a3-hero-b-v1-800.webp 800w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../store-secrets-and-api-keys-safely-vps/2026-12-08-a3-hero-b-v1-800.webp" width="800" height="450" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span></div><h3><a href="../../store-secrets-and-api-keys-safely-vps/en/">Store Secrets and API Keys Safely on a VPS</a></h3><p><a class="more" href="../../store-secrets-and-api-keys-safely-vps/en/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../limit-ai-agent-permissions-and-check-security/en/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../limit-ai-agent-permissions-and-check-security/2026-12-09-a9-hero-a-v2-800.webp 800w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../limit-ai-agent-permissions-and-check-security/2026-12-09-a9-hero-a-v2-800.webp" width="800" height="450" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">Agents & Integrations</span></div><h3><a href="../../limit-ai-agent-permissions-and-check-security/en/">Limit AI Agent Permissions and Check Its Security</a></h3><p><a class="more" href="../../limit-ai-agent-permissions-and-check-security/en/">Read article →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
+</div>
+<div lang="id" data-language="id" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="true">ID</a><a href="./" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>AI tools</span></nav>
+      <p class="kicker">Serial G · Biaya & Pilihan Model · G4 <span class="badge-draft">Draf · Pratinjau</span></p>
+      <h1>Pilih dan Amankan Gateway AI</h1>
+      <p class="lead">Bandingkan tiga arsitektur gateway AI (Cloudflare AI Gateway, LiteLLM Proxy, OpenRouter), lalu terapkan tujuh kontrol keamanan sebelum gateway masuk produksi.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2027-02-05">Perkiraan terbit 5 Feb 2027</time><span class="dot">·</span><span>6 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../biaya4-1.webp" width="960" height="540" alt="Ilustrasi porselen dan kaca gembok besar berperisai chip di atas kotak gerbang dengan empat colokan yang terhubung kabel ke ikon awan, basis data, lapisan, dan kode." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">Kapan kamu benar-benar butuh gateway</a></li><li><a href="#id-s2">Tiga arsitektur gateway</a></li><li><a href="#id-s3">Tujuh kontrol keamanan sebelum masuk produksi</a></li><li><a href="#id-s4">Pelajaran keamanan 2026: gateway self-hosted butuh patch ketat</a></li><li><a href="#id-s5">Catatan yang mengubah keputusan</a></li><li><a href="#id-s6">Sumber dan atribusi</a></li><li><a href="#id-faq">Tanya jawab</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Pasang gateway hanya bila ada lebih dari satu layanan atau tim yang memanggil beberapa model. Untuk satu skrip pribadi, itu berlebihan.</span></li><li><span>Pilih arsitektur sesuai tim: terkelola di tepi (Cloudflare), self-hosted (LiteLLM Proxy), atau agregator (OpenRouter).</span></li><li><span>Gateway memegang semua kunci penyedia, jadi terapkan tujuh kontrol keamanan dan tambal rutin sebelum masuk produksi.</span></li></ol></div>
+<p>Gateway AI adalah satu pintu antara aplikasimu dan banyak penyedia model. Satu pintu memudahkan batas belanja, cache, dan audit, tetapi juga menjadi sasaran serangan yang menarik. Semua fitur, tarif, dan nomor versi di bawah dicek pada 17 Des 2026 dan cepat berubah, jadi cek halaman resmi di bagian sumber sebelum implementasi. Artikel ini melanjutkan <a href="../../track-ai-usage-and-set-spending-caps/en/">G2</a> dan membahas aggregator untuk pemula di <a href="../../model-gateways-openrouter-pros-and-cons/en/">F2</a>.</p>
+<h2 id="id-s1">Kapan kamu benar-benar butuh gateway</h2>
+<p>Butuh bila:</p>
+<ul><li>lebih dari satu layanan atau tim memanggil beberapa model;</li><li>kamu ingin satu tempat untuk menerbitkan virtual key yang punya batas anggaran;</li><li>kamu ingin cache dan fallback terpusat;</li><li>kamu wajib menjalankan pemindaian data pribadi (DLP) dan audit log terpusat.</li></ul>
+<p>Belum butuh bila hanya ada satu skrip kecil milikmu sendiri. Rem biaya di kode (<a href="../../track-ai-usage-and-set-spending-caps/en/">G2</a>) dan kunci terpisah sudah cukup.</p>
+<h2 id="id-s2">Tiga arsitektur gateway</h2>
+<p>Cek 17 Des 2026.</p>
+<h3>Terkelola di tepi: Cloudflare AI Gateway</h3>
+<p>Fitur inti (cache, analitik, pembatasan laju, BYOK) gratis di semua paket Cloudflare. DLP bawaan gratis dengan dua profil standar: Financial Information dan National Identifier Numbers, dan bisa diperluas lewat Zero Trust DLP. Guardrails memakai <code>@cf/meta/llama-guard-3-8b</code> dengan tarif Workers AI. Unified Billing self-serve meneruskan harga token tanpa markup, dengan biaya top-up 5% dan batas awal 200 permintaan per 60 detik. Ada juga kebijakan pengeluaran dan akses model per identitas atau grup.</p>
+<h3>Self-hosted: LiteLLM Proxy</h3>
+<p>Berlisensi MIT, mendukung 100 lebih penyedia, berjalan di infrastrukturmu dengan PostgreSQL untuk virtual key (<code>/key/generate</code>). Kontrol yang tersedia: <code>models</code>, <code>allowed_routes</code>, dan <code>allowed_ips</code> (HTTP <code>403</code> bila IP tidak cocok). Batas anggaran bertingkat (proxy, org, team, key, customer, tag) mengembalikan HTTP <code>422 budget_exceeded</code>. Guardrails berjalan di <code>pre_call</code>, <code>during_call</code>, dan <code>post_call</code>, dengan 40 lebih integrasi termasuk Microsoft Presidio untuk data pribadi.</p>
+<h3>Agregator terhosting: OpenRouter</h3>
+<p>Tercepat untuk akses banyak model tanpa mengurus server. Punya Workspace Budgets, Guardrails, dan kontrol ZDR (zero data retention) per grup model. Rincian biaya kartu 5,5% dan BYOK dibahas di <a href="../../model-gateways-openrouter-pros-and-cons/en/">F2</a>.</p>
+<figure class="inline-fig"><img src="../biaya4-2.webp" width="960" height="540" alt="Papan matriks porselen dengan tiga kolom berlabel CLOUDFLARE AI GATEWAY, LITELLM PROXY, dan OPENROUTER, serta empat baris berlabel COST, OPS, DLP, dan ZDR. Centang dan titiknya hanya hiasan dan bukan penilaian produk." loading="lazy" decoding="async" /></figure>
+<p>Perkiraan: LiteLLM Proxy self-hosted untuk tim kecil (satu kontainer ditambah PostgreSQL terkelola atau VPS) biasanya menambah $15 sampai $40 per bulan, plus sekitar 2 sampai 4 jam per bulan untuk pembaruan keamanan. Opini: bila timmu belum punya orang DevOps yang memantau patch tiap minggu, pilih gateway terkelola daripada proxy self-hosted yang terbuka ke internet.</p>
+<h2 id="id-s3">Tujuh kontrol keamanan sebelum masuk produksi</h2>
+<ol><li><strong>Jangan sebar kunci penyedia asli ke klien.</strong> Aplikasi hanya memegang virtual key yang dibatasi model dan anggaran (<code>max_budget</code> dan <code>budget_duration</code>).</li><li><strong>Kunci akses jaringan.</strong> Endpoint admin dan master key tidak boleh terbuka bebas di internet. Pakai <code>allowed_ips</code>, VPN, atau mTLS.</li><li><strong>Pisahkan <code>master_key</code> dari kunci inferensi</strong> dan putar secara berkala.</li><li><strong>Aktifkan DLP atau redaksi data pribadi di <code>pre_call</code></strong>, supaya nomor identitas, kartu kredit, atau rahasia tidak keluar ke penyedia pihak ketiga.</li><li><strong>Batasi log berisi data sensitif.</strong> Catat metadata token dan biaya, lalu samarkan atau matikan penyimpanan isi prompt dan respons bila datanya rahasia.</li><li><strong>Siapkan jalur cadangan bila gateway mati</strong>, supaya gateway tidak menjadi titik kegagalan tunggal.</li><li><strong>Tambal rutin</strong> dan hindari fitur eksekusi kode kustom yang tidak perlu.</li></ol>
+<p><strong>Tempat dan akun: dasbor atau API admin LiteLLM Proxy milikmu, dengan master key.</strong> Contoh kebijakan virtual key yang ketat (nilai dan nama model hanyalah contoh):</p>
+<pre><code>{
+  "key_alias": "prod-support-bot",
+  "models": ["claude-sonnet-5-5", "gpt-6.2-sol"],
+  "max_budget": 50.0,
+  "budget_duration": "30d",
+  "rpm_limit": 60,
+  "allowed_ips": ["203.0.113.10/32"],
+  "guardrails": ["pii-redact-pre-call"]
+}</code></pre>
+<p>Tiga mode guardrail berbeda waktu kerjanya: <code>pre_call</code> memeriksa dan menyamarkan data sebelum dikirim ke model, <code>during_call</code> berjalan paralel dengan panggilan model, dan <code>post_call</code> menyaring jawaban sebelum sampai ke pengguna.</p>
+<figure class="inline-fig"><img src="../biaya4-3.webp" width="960" height="540" alt="Empat langkah di atas podium: kunci kaca VIRTUAL KEY, koin dan gembok IP &amp; BUDGET CHECK, gerbang kaca PRE-CALL DLP, dan server UPSTREAM MODEL." loading="lazy" decoding="async" /></figure>
+<figure class="inline-fig"><img src="../biaya4-4.webp" width="960" height="540" alt="Tujuh perisai emas berdiri berlabel VIRTUAL KEYS, PRIVATE ADMIN, KEY ROTATION, PRE-CALL DLP, LOG MASKING, FALLBACK, dan PATCHING." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s4">Pelajaran keamanan 2026: gateway self-hosted butuh patch ketat</h2>
+<p>Fakta (cek 17 Des 2026): <code>CVE-2026-40217</code> adalah kerentanan sandbox escape yang memungkinkan eksekusi kode jarak jauh pada LiteLLM Proxy, lewat endpoint pengujian guardrail kustom <code>POST /guardrails/test_custom_code</code>. Versi terdampak <code>&gt;= 1.81.8</code> dan <code>&lt; 1.83.10</code>. Kerentanan ini tercatat di katalog CISA KEV pada November 2026 dan sudah ditambal. Operator self-hosted perlu memperbarui ke rilis tertambal (<code>1.83.11</code>, atau <code>1.83.14-stable</code> dan yang lebih baru) dan memutar semua kunci penyedia bila instance pernah terpapar ke internet.</p>
+<h3>Cara memeriksa gatewaymu</h3>
+<ol><li>Lihat versi LiteLLM yang berjalan dan bandingkan dengan halaman rilis resmi.</li><li>Pastikan endpoint admin hanya bisa dijangkau dari IP internal atau VPN.</li><li>Panggil gateway dengan virtual key tanpa izin model tertentu, dan pastikan permintaan ditolak.</li><li>Matikan satu jalur penyedia di lingkungan uji, lalu pastikan aplikasi punya jalur cadangan.</li></ol>
+<h2 id="id-s5">Catatan yang mengubah keputusan</h2>
+<ul><li>Versi tambalan keamanan, batas log gratis Cloudflare Workers Logs (berubah untuk gateway baru sejak 24 Sep 2026), dan fitur enterprise berubah cepat. Cek halaman rilis dan dokumentasi sebelum produksi.</li><li>Gateway menyimpan kunci semua penyedia. Bila master key atau endpoint admin bocor, semua akun penyedia ikut terancam.</li></ul>
+<h2 id="id-s6">Sumber dan atribusi</h2>
+<p>Dokumentasi resmi (dicek 17 Des 2026).</p>
+<ul><li><a href="https://developers.cloudflare.com/ai-gateway/" rel="noopener">developers.cloudflare.com: AI Gateway</a></li><li><a href="https://developers.cloudflare.com/ai-gateway/features/" rel="noopener">developers.cloudflare.com: fitur AI Gateway</a></li><li><a href="https://developers.cloudflare.com/ai-gateway/reference/pricing/" rel="noopener">developers.cloudflare.com: harga AI Gateway</a></li><li><a href="https://docs.litellm.ai/docs/proxy/virtual_keys" rel="noopener">docs.litellm.ai: virtual keys</a></li><li><a href="https://docs.litellm.ai/docs/proxy/users" rel="noopener">docs.litellm.ai: users dan budgets</a></li><li><a href="https://docs.litellm.ai/docs/proxy/guardrails/quick_start" rel="noopener">docs.litellm.ai: guardrails quick start</a></li><li><a href="https://github.com/BerriAI/litellm/releases" rel="noopener">github.com/BerriAI/litellm: releases</a></li><li><a href="https://openrouter.ai/docs/guides/privacy/provider-logging" rel="noopener">openrouter.ai: provider logging</a></li></ul>
+<h2 id="id-faq">Tanya jawab</h2>
+<div class="faq-list"><details class="faq-item"><summary>Mengapa gateway AI menjadi sasaran serangan bernilai tinggi?</summary><p>Gateway menyimpan kunci API semua penyedia sekaligus dilewati seluruh prompt dan data bisnis dari banyak aplikasi. Bila endpoint admin atau master key bocor, penyerang bisa menguras kuota semua penyedia dan mencuri data. Karena itu, pisahkan akses admin ke jaringan privat, pakai allowlist IP, dan tambal rutin.</p></details>
+<details class="faq-item"><summary>Kapan Cloudflare AI Gateway lebih baik daripada LiteLLM Proxy sendiri?</summary><p>Pilih Cloudflare bila kamu ingin cache, analitik, BYOK, dan profil DLP dasar tanpa mengurus server, PostgreSQL, dan patch mingguan. Pilih LiteLLM Proxy self-hosted bila aturan kepatuhan mewajibkan semua lalu lintas, virtual key, dan log tetap berada di dalam jaringan privatmu sendiri.</p></details>
+<details class="faq-item"><summary>Apa beda guardrail pre_call, during_call, dan post_call?</summary><p>Guardrail pre_call memeriksa dan menyamarkan data sensitif sebelum permintaan keluar ke model, sehingga kebocoran data pribadi dicegah sejak awal. Mode during_call berjalan paralel dengan panggilan model untuk menghemat waktu tunggu pengguna. Mode post_call menyaring jawaban model sebelum dikembalikan ke pengguna akhir, termasuk bila jawabannya memuat data sensitif.</p></details>
+<details class="faq-item"><summary>Pelajaran apa dari CVE-2026-40217 pada LiteLLM Proxy?</summary><p>Kerentanan itu menunjukkan bahwa endpoint pengujian kode kustom pada gateway self-hosted bisa membuka eksekusi kode jarak jauh bila terpapar. Operator perlu memperbarui ke versi tertambal, membatasi endpoint admin hanya untuk IP internal, dan memutar semua kunci penyedia bila instance pernah terbuka ke internet.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Serial G selesai</h2><p>Kamu sudah melewati harga token, pemantauan, pilihan model, dan gateway. Lanjut ke Serial H untuk dasar AI dan ML praktis.</p></div><a class="btn btn-lime" href="../../series-practical-ai-ml-foundations/en/">Lihat Serial H</a></div>
+      <nav class="series-pager" aria-label="Navigasi Serial G"><a class="sp-prev" href="../../choose-between-cloud-api-and-local-model/en/" rel="prev"><span class="sp-dir">← Sebelumnya · G3</span><span class="sp-title">Pilih Cloud API atau Model Lokal</span></a><a class="sp-next" href="../../series-costs-and-model-choices/en/"><span class="sp-dir">Serial G selesai →</span><span class="sp-title">Lihat seluruh serial</span></a></nav><p class="sp-meta">Serial G · Bagian 4 dari 4 · <a href="../../series-costs-and-model-choices/en/">Lihat seluruh serial →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Ringkasan</p><h3>Ingin versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class="btn btn-lime btn-block" href="#id-faq">Buka tanya jawab</a></div>
+    <div class="side-card"><p class="kicker">// Serial</p><h3>Biaya & Pilihan Model</h3><p>Serial G, bagian 4 dari 4.</p><a class="more" href="../../series-costs-and-model-choices/en/">Lihat seluruh serial →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">Lihat semua artikel →</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../store-secrets-and-api-keys-safely-vps/en/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../store-secrets-and-api-keys-safely-vps/2026-12-08-a3-hero-b-v1-800.webp 800w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../store-secrets-and-api-keys-safely-vps/2026-12-08-a3-hero-b-v1-800.webp" width="800" height="450" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span></div><h3><a href="../../store-secrets-and-api-keys-safely-vps/en/">Simpan Secret dan Kunci API dengan Aman di VPS</a></h3><p><a class="more" href="../../store-secrets-and-api-keys-safely-vps/en/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../limit-ai-agent-permissions-and-check-security/en/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../limit-ai-agent-permissions-and-check-security/2026-12-09-a9-hero-a-v2-800.webp 800w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../limit-ai-agent-permissions-and-check-security/2026-12-09-a9-hero-a-v2-800.webp" width="800" height="450" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">Agent & Integrasi</span></div><h3><a href="../../limit-ai-agent-permissions-and-check-security/en/">Batasi Wewenang dan Periksa Keamanan Agent AI</a></h3><p><a class="more" href="../../limit-ai-agent-permissions-and-check-security/en/">Baca artikel →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body></html>

@@ -1,0 +1,118 @@
+{
+  "slug": "latest-models-and-when-to-switch",
+  "status": "draft",
+  "series": "F",
+  "date": "2027-03-10",
+  "dateLabel": {
+    "id": "Perkiraan terbit",
+    "en": "Planned"
+  },
+  "catLabel": {
+    "id": "AI tools",
+    "en": "AI tools"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 5,
+    "en": 5
+  },
+  "hero": "t7-1",
+  "seo": {
+    "ogImage": "t7-1.webp",
+    "twitterImage": "t7-1.webp",
+    "ldImage": "t7-1.webp",
+    "dateModified": "2026-12-17"
+  },
+  "related": [
+    "choosing-an-ai-model-differences-and-benchmarks",
+    "structured-output-and-simple-evals"
+  ],
+  "card": {
+    "id": "Jangan asal ganti model AI tiap rilis baru. Pelajari 3 alasan valid untuk pindah, cara pantau jadwal deprecation 2026 sampai 2027, dan uji cepat 20 kasus.",
+    "en": "Stop switching AI models on every launch headline. Learn three valid reasons to migrate, how to track 2026 to 2027 deprecations, and a fast 20-case eval check."
+  },
+  "sc": {
+    "cat": {
+      "id": "AI tools",
+      "en": "AI tools"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa menilai kapan perlu beralih model AI.",
+      "en": "After reading, you can assess when to switch AI models."
+    },
+    "lvl": "beg",
+    "date": {
+      "id": "Perkiraan terbit: 10 Mar 2027",
+      "en": "Est. publish: 10 Mar 2027"
+    }
+  },
+  "code": "F7",
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Model Terbaru dan Kapan Layak Pindah",
+      "en": "Latest Models and When to Switch"
+    }
+  },
+  "imgAlt": {
+    "id": "Ilustrasi porselen kompas keputusan di atas alas datar, dengan dua jalur bercabang ke server lama dan server baru, serta kalender bertanda dan papan centang di kedua sisi.",
+    "en": "Porcelain illustration of a decision compass on a flat base, with two paths branching to an old server and a new server, and a marked calendar and a checklist board on either side."
+  },
+  "rm": {
+    "sum": {
+      "en": "A table of the latest models and the signs that switching is worth it.",
+      "id": "Tabel model terbaru dan tanda kapan perpindahan model memang sepadan."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Intermediate"
+        ],
+        [
+          "Schedule",
+          "Estimated 10 Mar 2027"
+        ],
+        [
+          "Type",
+          "Changes fast"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Menengah"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 10 Mar 2027"
+        ],
+        [
+          "Jenis",
+          "Cepat basi"
+        ]
+      ]
+    }
+  },
+  "idx": {
+    "cat": "ai-tools",
+    "level": "beg",
+    "tags": "model migration deprecation eval switch",
+    "sTag": {
+      "id": {
+        "text": "Serial F · 13/14",
+        "title": "Bagian 13 dari 14, Serial F"
+      },
+      "en": {
+        "text": "Series F · 13/14",
+        "title": "Part 13 of 14, Series F"
+      }
+    }
+  },
+  "glosarium": [
+    "token",
+    "structured-output",
+    "evaluasi-agent-ai-eval",
+    "fallback-model-routing-ai"
+  ]
+}

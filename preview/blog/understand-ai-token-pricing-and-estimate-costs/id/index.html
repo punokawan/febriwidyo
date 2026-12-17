@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Pahami Harga Token AI dan Perkirakan Biayanya</title>
+<meta name="description" content="Panduan pemula membaca harga token API AI per juta token: beda tarif input dan output, token berpikir, diskon Batch 50%, dan rumus menghitung biaya bulanan." />
+<link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/understand-ai-token-pricing-and-estimate-costs/id/" />
+<link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/understand-ai-token-pricing-and-estimate-costs/en/" />
+<link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/understand-ai-token-pricing-and-estimate-costs/id/" />
+<link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/understand-ai-token-pricing-and-estimate-costs/id/" />
+<link rel="icon" href="../../assets/favicon-green.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../assets/site.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../../assets/preview.css" />
+<style id="theme">:root{--accent:#9a6300;}</style>
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/understand-ai-token-pricing-and-estimate-costs/id/" />
+<meta property="og:title" content="Pahami Harga Token AI dan Perkirakan Biayanya" />
+<meta property="og:description" content="Panduan pemula membaca harga token API AI per juta token: beda tarif input dan output, token berpikir, diskon Batch 50%, dan rumus menghitung biaya bulanan." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/understand-ai-token-pricing-and-estimate-costs/biaya1-1.webp" />
+<meta property="og:image:alt" content="Ilustrasi porselen dan kaca empat koin berlogo chip yang meluncur menuju sebuah kalkulator, dengan tumpukan koin di sampingnya." />
+<meta property="og:locale" content="id_ID" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Pahami Harga Token AI dan Perkirakan Biayanya" />
+<meta name="twitter:description" content="Panduan pemula membaca harga token API AI per juta token: beda tarif input dan output, token berpikir, diskon Batch 50%, dan rumus menghitung biaya bulanan." />
+<meta name="twitter:image" content="https://punokawan.github.io/febriwidyo/blog/understand-ai-token-pricing-and-estimate-costs/biaya1-1.webp" />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Pahami Harga Token AI dan Perkirakan Biayanya",
+      "alternativeHeadline": "Understand AI Token Pricing and Estimate Your Costs",
+      "description": "Panduan pemula membaca harga token API AI per juta token: beda tarif input dan output, token berpikir, diskon Batch 50%, dan rumus menghitung biaya bulanan.",
+      "inLanguage": "id",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo",
+        "url": "https://punokawan.github.io/febriwidyo/"
+      },
+      "datePublished": "2027-01-15",
+      "dateModified": "2026-12-17",
+      "url": "https://punokawan.github.io/febriwidyo/blog/understand-ai-token-pricing-and-estimate-costs/id/",
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/understand-ai-token-pricing-and-estimate-costs/id/",
+      "image": "https://punokawan.github.io/febriwidyo/blog/understand-ai-token-pricing-and-estimate-costs/biaya1-1.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "id",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Mengapa tagihan API AI saya jauh lebih besar dari hitungan harga token input?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ada tiga penyebab umum. Pertama, token output hampir selalu sekitar lima kali lebih mahal daripada input. Kedua, model penalaran menagih token berpikir internal pada tarif output. Ketiga, riwayat percakapan, definisi tool, dan dokumen yang dikirim ulang di setiap giliran membuat total token membengkak jauh melebihi pesan yang terlihat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah memanggil API penghitung token di OpenAI, Claude, dan Gemini dikenai biaya?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tidak. Endpoint hitung token resmi, yaitu POST /v1/responses/input_tokens di OpenAI, POST /v1/messages/count_tokens di Claude, dan countTokens di Gemini, gratis dipakai tanpa mengurangi saldo token apa pun. Pakai sebelum mengirim permintaan besar supaya prompt yang bengkak atau lampiran besar ketahuan sebelum uangnya benar-benar keluar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah pustaka tiktoken cukup akurat untuk menghitung biaya semua model AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tidak untuk semua model. Tiktoken cepat untuk memperkirakan teks polos pada model OpenAI hingga keluarga GPT-5, tetapi tidak menghitung gambar, PDF, atau skema tool, dan bukan tokenizer milik Claude atau Gemini. Untuk angka paling tepat, pakai endpoint hitung token resmi masing-masing penyedia."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kapan sebaiknya memakai Batch API untuk memangkas biaya token hingga 50%?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pakai Batch API untuk pekerjaan yang tidak butuh jawaban instan di depan pengguna, seperti meringkas ratusan ulasan, mengekstrak arsip faktur semalam, atau melabeli data dalam jumlah besar. OpenAI, Claude, dan Gemini memberi potongan 50% dengan jendela penyelesaian hingga 24 jam, tanpa menurunkan kualitas model yang dipakai."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Beranda",
+          "item": "https://punokawan.github.io/febriwidyo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://punokawan.github.io/febriwidyo/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Pahami Harga Token AI dan Perkirakan Biayanya",
+          "item": "https://punokawan.github.io/febriwidyo/blog/understand-ai-token-pricing-and-estimate-costs/id/"
+        }
+      ]
+    }
+  ]
+}</script>
+<script id="fw-config" type="application/json">{"page":"id","titles":{"id":"Pahami Harga Token AI dan Perkirakan Biayanya","en":"Understand AI Token Pricing and Estimate Your Costs"},"descriptions":{"id":"Panduan pemula membaca harga token API AI per juta token: beda tarif input dan output, token berpikir, diskon Batch 50%, dan rumus menghitung biaya bulanan.","en":"A beginner guide to reading AI API token prices per million tokens: input vs output rates, thinking tokens, the 50% Batch discount, and a formula for your monthly bill."},"faq":{"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Mengapa tagihan API AI saya jauh lebih besar dari hitungan harga token input?","acceptedAnswer":{"@type":"Answer","text":"Ada tiga penyebab umum. Pertama, token output hampir selalu sekitar lima kali lebih mahal daripada input. Kedua, model penalaran menagih token berpikir internal pada tarif output. Ketiga, riwayat percakapan, definisi tool, dan dokumen yang dikirim ulang di setiap giliran membuat total token membengkak jauh melebihi pesan yang terlihat."}},{"@type":"Question","name":"Apakah memanggil API penghitung token di OpenAI, Claude, dan Gemini dikenai biaya?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Endpoint hitung token resmi, yaitu POST /v1/responses/input_tokens di OpenAI, POST /v1/messages/count_tokens di Claude, dan countTokens di Gemini, gratis dipakai tanpa mengurangi saldo token apa pun. Pakai sebelum mengirim permintaan besar supaya prompt yang bengkak atau lampiran besar ketahuan sebelum uangnya benar-benar keluar."}},{"@type":"Question","name":"Apakah pustaka tiktoken cukup akurat untuk menghitung biaya semua model AI?","acceptedAnswer":{"@type":"Answer","text":"Tidak untuk semua model. Tiktoken cepat untuk memperkirakan teks polos pada model OpenAI hingga keluarga GPT-5, tetapi tidak menghitung gambar, PDF, atau skema tool, dan bukan tokenizer milik Claude atau Gemini. Untuk angka paling tepat, pakai endpoint hitung token resmi masing-masing penyedia."}},{"@type":"Question","name":"Kapan sebaiknya memakai Batch API untuk memangkas biaya token hingga 50%?","acceptedAnswer":{"@type":"Answer","text":"Pakai Batch API untuk pekerjaan yang tidak butuh jawaban instan di depan pengguna, seperti meringkas ratusan ulasan, mengekstrak arsip faktur semalam, atau melabeli data dalam jumlah besar. OpenAI, Claude, dan Gemini memberi potongan 50% dengan jendela penyelesaian hingga 24 jam, tanpa menurunkan kualitas model yang dipakai."}}]},"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Why is my AI API bill much higher than my input-token estimate?","acceptedAnswer":{"@type":"Answer","text":"Three causes are common. First, output tokens almost always cost about five times more than input tokens. Second, reasoning models bill internal thinking tokens at the output rate. Third, chat history, tool definitions, and documents resent on every turn make the total token count balloon far beyond the visible message."}},{"@type":"Question","name":"Do OpenAI, Claude, and Gemini charge for calling their token-counting endpoints?","acceptedAnswer":{"@type":"Answer","text":"No. The official counting endpoints, which are POST /v1/responses/input_tokens on OpenAI, POST /v1/messages/count_tokens on Claude, and countTokens on Gemini, are free to call and do not reduce your token balance. Use them before sending a large request, so an oversized prompt or attachment shows up before any money is spent."}},{"@type":"Question","name":"Is the tiktoken library accurate enough to estimate cost for every AI model?","acceptedAnswer":{"@type":"Answer","text":"Not for every model. Tiktoken is fast for estimating plain text on OpenAI models up to the GPT-5 family, but it does not count images, PDFs, or tool schemas, and it is not the tokenizer used by Claude or Gemini. For the most exact numbers, use each provider's official token-counting endpoint."}},{"@type":"Question","name":"When should I use the Batch API to cut token cost by up to 50%?","acceptedAnswer":{"@type":"Answer","text":"Use the Batch API for work that does not need an instant answer in front of a user, such as summarizing hundreds of reviews, extracting an invoice archive overnight, or labeling data in bulk. OpenAI, Claude, and Gemini give a 50% discount with a completion window of up to 24 hours, without lowering model quality."}}]}},"copy":{"id":{"copy":"Salin","done":"Tersalin","fail":"Gagal menyalin","aria":"Salin perintah"},"en":{"copy":"Copy","done":"Copied!","fail":"Copy failed","aria":"Copy command"}},"checklist":{"id":{"count":"{x} dari {n} selesai","reset":"Reset centang","note":"Centangmu hanya tersimpan di browser ini."},"en":{"count":"{x} of {n} done","reset":"Reset checks","note":"Your checks are saved only in this browser."}}}</script>
+</head><body data-pm-key="understand-ai-token-pricing-and-estimate-costs-pm">
+<div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
+<div lang="en" data-language="en" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="./" data-l="id" hreflang="id" aria-current="false">ID</a><a href="../en/" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>AI tools</span></nav>
+      <p class="kicker">Series G · Costs & Model Choices · G1 <span class="badge-draft">Draft · Preview</span></p>
+      <h1>Understand AI Token Pricing and Estimate Your Costs</h1>
+      <p class="lead">A beginner guide to reading AI API token prices per million tokens: input vs output rates, thinking tokens, the 50% Batch discount, and a formula for your monthly bill.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2027-01-15">Planned Jan 15, 2027</time><span class="dot">·</span><span>7 min read</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../biaya1-1.webp" width="1664" height="936" alt="Porcelain and glass illustration of four chip-logo coins gliding toward a calculator, with a stack of coins beside it." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">Tokens are not words, and Indonesian often needs more of them</a></li><li><a href="#en-s2">Five bill components beyond the base input price</a></li><li><a href="#en-s3">Count tokens for free before you send a request</a></li><li><a href="#en-s4">A formula and a simulation for monthly cost</a></li><li><a href="#en-s5">Notes that change the decision</a></li><li><a href="#en-s6">Sources and attribution</a></li><li><a href="#en-faq">FAQ</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Quick summary</h2><ol><li><span>AI API bills are counted in tokens, not words. Output rates are usually about 5 times input rates, and thinking tokens are billed as output.</span></li><li><span>Count tokens first with the free official endpoints, then multiply by the price per million tokens. For work that is not urgent, the Batch API cuts the rate by 50%.</span></li><li><span>Do not guess cost from word count. Measure 10 real inputs, then add a 1.3 times safety margin before you set a budget.</span></li></ol></div>
+<p>Many beginners are surprised when the first bill is far above what they worked out in their head. The cause is almost always the same: you pay for tokens, and there are more of them than you can see. Every rate in this article was checked on Dec 17, 2026. Model names and prices change fast, so check the official pricing pages in the sources section before you decide.</p>
+<h2 id="en-s1">Tokens are not words, and Indonesian often needs more of them</h2>
+<p>A token is a piece of text the model works with. It can be part of a word, a whole word, or a punctuation mark. In English, one word averages about 1.3 tokens. Indonesian text, code, and JSON full of symbols often split into more pieces, so the same content costs more tokens.</p>
+<p>Tokenizers can also change between model generations. The Claude documentation (checked Dec 17, 2026) says models from version 4.7 onward use a new tokenizer that produces roughly 30% more tokens for the same text than earlier generations. That means a token count from an old model should not be reused as is for a new one.</p>
+<figure class="inline-fig"><img src="../biaya1-2.webp" width="960" height="540" alt="Two rows of porcelain blocks: a sentence becomes four large blocks and JSON becomes eleven small blocks, labeled SENTENCE, JSON and TOKENS." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s2">Five bill components beyond the base input price</h2>
+<p>Price per million tokens (checked Dec 17, 2026, in USD, input and output):</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Provider</th><th>Model</th><th>Input</th><th>Output</th></tr></thead><tbody><tr><td>OpenAI</td><td>gpt-6-luna</td><td>$0.10</td><td>$0.50</td></tr><tr><td>OpenAI</td><td>gpt-6.2-sol</td><td>$2</td><td>$10</td></tr><tr><td>OpenAI</td><td>gpt-6.3-astra</td><td>$8</td><td>$40</td></tr><tr><td>Claude</td><td>claude-haiku-5-5 (up to 100K)</td><td>$0.10</td><td>$0.50</td></tr><tr><td>Claude</td><td>claude-haiku-5-5 (above 100K)</td><td>$0.50</td><td>$2.50</td></tr><tr><td>Claude</td><td>claude-sonnet-5-5</td><td>$2</td><td>$10</td></tr><tr><td>Claude</td><td>claude-opus-5-5</td><td>$4</td><td>$20</td></tr><tr><td>Gemini</td><td>gemini-3.5-flash-lite</td><td>$0.30</td><td>$2.50</td></tr><tr><td>Gemini</td><td>gemini-3.8-flash (promo until Dec 31, 2026)</td><td>$0.75</td><td>$3.75</td></tr><tr><td>Gemini</td><td>gemini-3.8-flash (from Jan 1, 2027)</td><td>$1.50</td><td>$7.50</td></tr><tr><td>Gemini</td><td>gemini-4-carbon</td><td>$4</td><td>$20</td></tr></tbody></table></div>
+<p>The Gemini 3.8 Flash promo ends Dec 31, 2026, so this table must be refreshed before the article goes live. These five things decide the number on your invoice.</p>
+<h3>1. The input to output ratio</h3>
+<p>Output almost always costs about 5 times more than input. An app that writes long answers pays far more than one that only classifies.</p>
+<h3>2. Thinking tokens</h3>
+<p>Reasoning models produce internal thinking tokens. These are billed at the output rate even when some of them are never shown to the user.</p>
+<h3>3. Long-context thresholds</h3>
+<p>Some models raise the price of the whole request once the context passes a threshold. Examples from the official pricing pages: <code>gpt-6.3-astra</code> above 272K input tokens becomes $16 for input and $60 for output, and <code>gemini-3.1-pro-preview</code> above 200K rises from $2 and $12 to $4 and $18.</p>
+<h3>4. Caching and the Batch API</h3>
+<p>OpenAI, Claude, and Gemini all give a 50% discount on the Batch API, which is asynchronous processing with a 24-hour completion window. On Claude, this discount can stack with prompt caching. The deeper caching math is covered in <a href="../../prompt-caching-when-it-saves-money-and-when-it-does-not/id/">F9</a>.</p>
+<h3>5. Built-in tools and multimodal input</h3>
+<p>Web search is billed separately from tokens: $10 per 1,000 searches on Claude, $25 per 1,000 standard calls on OpenAI, and on Gemini 5,000 free searches per month and then $14 per 1,000. Search results that enter the context are still counted as input tokens.</p>
+<figure class="inline-fig"><img src="../biaya1-3.webp" width="960" height="540" alt="Four amber glass bars labeled INPUT, OUTPUT, THINKING and LONG CONTEXT; the last two are the tallest." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s3">Count tokens for free before you send a request</h2>
+<p>All three major providers have an official endpoint that counts tokens without a token charge (checked Dec 17, 2026).</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Provider</th><th>How to count</th><th>Notes</th></tr></thead><tbody><tr><td>OpenAI</td><td><code>POST /v1/responses/input_tokens</code></td><td>Counts messages, tool schemas, images, and files</td></tr><tr><td>OpenAI (local)</td><td>The <code>tiktoken</code> library</td><td>Free for plain text on GPT-4o and GPT-5 (<code>o200k_base</code>). Does not yet cover the official GPT-6 mapping, images, or tool schemas</td></tr><tr><td>Claude</td><td><code>POST /v1/messages/count_tokens</code></td><td>Separate from inference rate limits. Supports system prompts, tools, images, and PDFs</td></tr><tr><td>Gemini</td><td><code>countTokens</code> or <code>count_tokens</code></td><td>Quota up to 3,000 RPM on Google Cloud. A local tokenizer is available in the SDK</td></tr></tbody></table></div>
+<p><strong>Where and which account: the API docs of the provider you use, with your project's API key.</strong> Use the provider's official endpoint for exact numbers, not <code>tiktoken</code>, when your model is not from OpenAI or the input contains images and tool schemas.</p>
+<h2 id="en-s4">A formula and a simulation for monthly cost</h2>
+<p>The formula is simple: requests per month times average tokens, divided by one million, times the price per million tokens, for input and output separately. The function below computes it, with an optional Batch discount.</p>
+<p><strong>Where and which account: your laptop or a local server, your own Node.js project.</strong> Copy it into your cost module and fill in the rates from the official pricing page.</p>
+<pre><code>export function estimateMonthlyApiCost({
+  requestsPerDay,
+  avgInputTokens,
+  avgOutputTokens,
+  inputRatePerMillion,
+  outputRatePerMillion,
+  batchDiscount = false,
+  daysPerMonth = 30
+}) {
+  const totalIn = requestsPerDay * daysPerMonth * avgInputTokens;
+  const totalOut = requestsPerDay * daysPerMonth * avgOutputTokens;
+  const factor = batchDiscount ? 0.5 : 1.0;
+  const inputCost = (totalIn / 1_000_000) * inputRatePerMillion * factor;
+  const outputCost = (totalOut / 1_000_000) * outputRatePerMillion * factor;
+  return {
+    monthlyInputTokens: totalIn,
+    monthlyOutputTokens: totalOut,
+    totalUsd: Number((inputCost + outputCost).toFixed(2))
+  };
+}</code></pre>
+<p>Estimate for a summarizing bot with 200 requests per day, averaging 1,500 input tokens and 300 output tokens (9 million input tokens and 1.8 million output tokens per month), using the rates checked Dec 17, 2026:</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Model class</th><th>Price per million tokens</th><th>Cost per month</th></tr></thead><tbody><tr><td>Mini</td><td>$0.10 and $0.50</td><td>about $1.80</td></tr><tr><td>Mid-tier</td><td>$2 and $10</td><td>about $36</td></tr><tr><td>Mid-tier, via Batch API</td><td>$2 and $10, 50% off</td><td>about $18</td></tr><tr><td>Flagship</td><td>$8 and $40</td><td>about $144</td></tr></tbody></table></div>
+<p>The figures above are illustrative estimates, not real invoices. The gap between classes can be 80 times for the same workload, so choose the model class only after testing its quality on your own task.</p>
+<h3>How to check your estimate</h3>
+<ol><li>Take 10 real inputs, complete with the system prompt and tool definitions.</li><li>Run them through the official token-counting endpoint and note the average.</li><li>Put that average into the formula, then multiply the result by 1.3 as a safety margin.</li><li>Once the app is running, compare against the usage numbers in the provider dashboard during the first week.</li></ol>
+<figure class="inline-fig"><img src="../biaya1-4.webp" width="960" height="540" alt="Three glass boards labeled COUNT TOKENS (FREE), ESTIMATE MONTHLY COST and BATCH OR CACHE, joined by gold arrows." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s5">Notes that change the decision</h2>
+<ul><li>The Gemini 3.8 Flash promo rate rises on Jan 1, 2027. Recalculate before choosing this model for a long-term budget.</li><li>Using <code>tiktoken</code> for Claude or Gemini gives off-target numbers because their tokenizers differ. Use the token-counting endpoint of the provider you pay.</li><li>Model names, rates, and long-context thresholds change fast. Check the official pricing page again right before you set a budget.</li></ul>
+<h2 id="en-s6">Sources and attribution</h2>
+<p>Official documentation (checked Dec 17, 2026).</p>
+<ul><li><a href="https://developers.openai.com/api/docs/pricing" rel="noopener">developers.openai.com: pricing</a></li><li><a href="https://developers.openai.com/api/reference/resources/responses/subresources/input_tokens" rel="noopener">developers.openai.com: input_tokens</a></li><li><a href="https://developers.openai.com/api/docs/guides/batch" rel="noopener">developers.openai.com: batch</a></li><li><a href="https://github.com/openai/tiktoken" rel="noopener">github.com: openai/tiktoken</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/token-counting" rel="noopener">platform.claude.com: token-counting</a></li><li><a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener">platform.claude.com: pricing</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/batch-processing" rel="noopener">platform.claude.com: batch-processing</a></li><li><a href="https://aistudio.google.com/docs/tokens" rel="noopener">aistudio.google.com: tokens</a></li><li><a href="https://aistudio.google.com/docs/batch-api" rel="noopener">aistudio.google.com: batch-api</a></li><li><a href="https://aistudio.google.com/docs/pricing" rel="noopener">aistudio.google.com: pricing</a></li></ul>
+<h2 id="en-faq">FAQ</h2>
+<div class="faq-list"><details class="faq-item"><summary>Why is my AI API bill much higher than my input-token estimate?</summary><p>Three causes are common. First, output tokens almost always cost about five times more than input tokens. Second, reasoning models bill internal thinking tokens at the output rate. Third, chat history, tool definitions, and documents resent on every turn make the total token count balloon far beyond the visible message.</p></details>
+<details class="faq-item"><summary>Do OpenAI, Claude, and Gemini charge for calling their token-counting endpoints?</summary><p>No. The official counting endpoints, which are POST /v1/responses/input_tokens on OpenAI, POST /v1/messages/count_tokens on Claude, and countTokens on Gemini, are free to call and do not reduce your token balance. Use them before sending a large request, so an oversized prompt or attachment shows up before any money is spent.</p></details>
+<details class="faq-item"><summary>Is the tiktoken library accurate enough to estimate cost for every AI model?</summary><p>Not for every model. Tiktoken is fast for estimating plain text on OpenAI models up to the GPT-5 family, but it does not count images, PDFs, or tool schemas, and it is not the tokenizer used by Claude or Gemini. For the most exact numbers, use each provider's official token-counting endpoint.</p></details>
+<details class="faq-item"><summary>When should I use the Batch API to cut token cost by up to 50%?</summary><p>Use the Batch API for work that does not need an instant answer in front of a user, such as summarizing hundreds of reviews, extracting an invoice archive overnight, or labeling data in bulk. OpenAI, Claude, and Gemini give a 50% discount with a completion window of up to 24 hours, without lowering model quality.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>On to G2</h2><p>Once you can estimate costs, continue to G2: Track AI Usage and Set Spending Caps.</p></div><a class="btn btn-lime" href="../../track-ai-usage-and-set-spending-caps/id/">Read G2</a></div>
+      <nav class="series-pager" aria-label="Series G navigation"><span class="sp-card sp-empty">This is the first part of the series.</span><a class="sp-next" href="../../track-ai-usage-and-set-spending-caps/id/" rel="next"><span class="sp-dir">Next · G2 →</span><span class="sp-title">Track AI Usage and Set Spending Caps</span></a></nav><p class="sp-meta">Series G · Part 1 of 4 · <a href="../../series-costs-and-model-choices/id/">See the whole series →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and the FAQ on this page.</p><a class="btn btn-lime btn-block" href="#en-faq">Open the FAQ</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>Costs & Model Choices</h3><p>Series G, part 1 of 4.</p><a class="more" href="../../series-costs-and-model-choices/id/">See the whole series →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">See all articles →</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../save-tokens-trim-context-before-sending/id/" tabindex="-1" aria-hidden="true"><img src="../../save-tokens-trim-context-before-sending/t8-1.webp" width="1664" height="936" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Cost & Efficiency</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../save-tokens-trim-context-before-sending/id/">Save Tokens: Trim Your Context Before Sending</a></h3><p><a class="more" href="../../save-tokens-trim-context-before-sending/id/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../caching-and-rate-limiting-for-ai-apps/id/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../caching-and-rate-limiting-for-ai-apps/2026-12-09-sd4-hero-a-v1-800.webp 800w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../caching-and-rate-limiting-for-ai-apps/2026-12-09-sd4-hero-a-v1-800.webp" width="800" height="450" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span></div><h3><a href="../../caching-and-rate-limiting-for-ai-apps/id/">Caching and Rate Limiting for AI Apps and Agents</a></h3><p><a class="more" href="../../caching-and-rate-limiting-for-ai-apps/id/">Read article →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
+</div>
+<div lang="id" data-language="id">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="./" data-l="id" hreflang="id" aria-current="true">ID</a><a href="../en/" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>AI tools</span></nav>
+      <p class="kicker">Serial G · Biaya & Pilihan Model · G1 <span class="badge-draft">Draf · Pratinjau</span></p>
+      <h1>Pahami Harga Token AI dan Perkirakan Biayanya</h1>
+      <p class="lead">Panduan pemula membaca harga token API AI per juta token: beda tarif input dan output, token berpikir, diskon Batch 50%, dan rumus menghitung biaya bulanan.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2027-01-15">Perkiraan terbit 15 Jan 2027</time><span class="dot">·</span><span>7 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../biaya1-1.webp" width="1664" height="936" alt="Ilustrasi porselen dan kaca empat koin berlogo chip yang meluncur menuju sebuah kalkulator, dengan tumpukan koin di sampingnya." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">Token bukan kata, dan bahasa Indonesia sering butuh lebih banyak</a></li><li><a href="#id-s2">Lima komponen tagihan di luar harga input dasar</a></li><li><a href="#id-s3">Hitung token gratis sebelum mengirim permintaan</a></li><li><a href="#id-s4">Rumus dan simulasi biaya bulanan</a></li><li><a href="#id-s5">Catatan yang mengubah keputusan</a></li><li><a href="#id-s6">Sumber dan atribusi</a></li><li><a href="#id-faq">Tanya jawab</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Tagihan API AI dihitung per token, bukan per kata. Tarif output umumnya sekitar 5 kali tarif input, dan token berpikir ikut ditagih sebagai output.</span></li><li><span>Hitung token dulu lewat endpoint resmi yang gratis, lalu kalikan dengan tarif per juta token. Untuk pekerjaan yang tidak mendesak, Batch API memotong tarif 50%.</span></li><li><span>Jangan menebak biaya dari jumlah kata. Ukur 10 contoh input nyata, lalu beri bantalan 1,3 kali sebelum membuat anggaran.</span></li></ol></div>
+<p>Banyak pemula kaget saat tagihan pertama jauh lebih besar dari hitungan di kepala. Penyebabnya hampir selalu sama: yang dibayar adalah token, dan jumlahnya lebih banyak daripada yang terlihat. Semua tarif di artikel ini dicek pada 17 Des 2026. Nama model dan harga cepat berubah, jadi cek halaman harga resmi di bagian sumber sebelum mengambil keputusan.</p>
+<h2 id="id-s1">Token bukan kata, dan bahasa Indonesia sering butuh lebih banyak</h2>
+<p>Satu token adalah potongan teks yang dipakai model, bisa berupa sebagian kata, satu kata, atau tanda baca. Untuk bahasa Inggris, satu kata rata-rata sekitar 1,3 token. Teks bahasa Indonesia, kode, dan JSON penuh simbol sering terpecah menjadi lebih banyak potongan, sehingga jumlah token untuk isi yang sama lebih tinggi.</p>
+<p>Tokenizer juga bisa berganti antar generasi model. Dokumentasi Claude (dicek 17 Des 2026) menyebut model mulai versi 4.7 memakai tokenizer baru yang menghasilkan sekitar 30% lebih banyak token untuk teks yang sama dibanding generasi sebelumnya. Artinya, angka token dari model lama tidak boleh dipakai begitu saja untuk model baru.</p>
+<figure class="inline-fig"><img src="../biaya1-2.webp" width="960" height="540" alt="Dua deret balok porselen: kalimat menjadi empat balok besar dan JSON menjadi sebelas balok kecil, berlabel SENTENCE, JSON, dan TOKENS." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s2">Lima komponen tagihan di luar harga input dasar</h2>
+<p>Tarif per juta token (cek 17 Des 2026, dalam USD, input dan output):</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Penyedia</th><th>Model</th><th>Input</th><th>Output</th></tr></thead><tbody><tr><td>OpenAI</td><td>gpt-6-luna</td><td>$0,10</td><td>$0,50</td></tr><tr><td>OpenAI</td><td>gpt-6.2-sol</td><td>$2</td><td>$10</td></tr><tr><td>OpenAI</td><td>gpt-6.3-astra</td><td>$8</td><td>$40</td></tr><tr><td>Claude</td><td>claude-haiku-5-5 (sampai 100K)</td><td>$0,10</td><td>$0,50</td></tr><tr><td>Claude</td><td>claude-haiku-5-5 (di atas 100K)</td><td>$0,50</td><td>$2,50</td></tr><tr><td>Claude</td><td>claude-sonnet-5-5</td><td>$2</td><td>$10</td></tr><tr><td>Claude</td><td>claude-opus-5-5</td><td>$4</td><td>$20</td></tr><tr><td>Gemini</td><td>gemini-3.5-flash-lite</td><td>$0,30</td><td>$2,50</td></tr><tr><td>Gemini</td><td>gemini-3.8-flash (promo sampai 31 Des 2026)</td><td>$0,75</td><td>$3,75</td></tr><tr><td>Gemini</td><td>gemini-3.8-flash (mulai 1 Jan 2027)</td><td>$1,50</td><td>$7,50</td></tr><tr><td>Gemini</td><td>gemini-4-carbon</td><td>$4</td><td>$20</td></tr></tbody></table></div>
+<p>Tarif promo Gemini 3.8 Flash berakhir 31 Des 2026, jadi tabel ini harus diperbarui sebelum artikel terbit. Lima hal berikut menentukan angka akhir di tagihan.</p>
+<h3>1. Rasio input dan output</h3>
+<p>Output hampir selalu sekitar 5 kali lebih mahal daripada input. Aplikasi yang menghasilkan jawaban panjang membayar jauh lebih banyak daripada aplikasi yang hanya mengklasifikasi.</p>
+<h3>2. Token berpikir</h3>
+<p>Model penalaran menghasilkan token berpikir internal. Token ini ditagih pada tarif output walau sebagian tidak ditampilkan ke pengguna.</p>
+<h3>3. Ambang konteks panjang</h3>
+<p>Beberapa model menaikkan tarif seluruh permintaan setelah konteks melewati ambang tertentu. Contoh dari halaman harga resmi: <code>gpt-6.3-astra</code> di atas 272K token input menjadi $16 untuk input dan $60 untuk output, dan <code>gemini-3.1-pro-preview</code> di atas 200K naik dari $2 dan $12 menjadi $4 dan $18.</p>
+<h3>4. Caching dan Batch API</h3>
+<p>OpenAI, Claude, dan Gemini sama-sama memberi diskon 50% untuk Batch API, yaitu pemrosesan asinkron dengan jendela penyelesaian 24 jam. Di Claude, diskon ini bisa menumpuk dengan prompt caching. Hitungan caching yang lebih dalam dibahas di <a href="../../prompt-caching-when-it-saves-money-and-when-it-does-not/id/">F9</a>.</p>
+<h3>5. Tool bawaan dan multimodal</h3>
+<p>Pencarian web ditagih terpisah dari token: $10 per 1.000 pencarian di Claude, $25 per 1.000 panggilan standar di OpenAI, dan di Gemini 5.000 pencarian gratis per bulan lalu $14 per 1.000. Hasil pencarian yang masuk ke konteks masih dihitung sebagai token input.</p>
+<figure class="inline-fig"><img src="../biaya1-3.webp" width="960" height="540" alt="Empat batang kaca amber berlabel INPUT, OUTPUT, THINKING, dan LONG CONTEXT; dua batang terakhir paling tinggi." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s3">Hitung token gratis sebelum mengirim permintaan</h2>
+<p>Ketiga penyedia utama punya endpoint resmi untuk menghitung token tanpa biaya token (cek 17 Des 2026).</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Penyedia</th><th>Cara menghitung</th><th>Catatan</th></tr></thead><tbody><tr><td>OpenAI</td><td><code>POST /v1/responses/input_tokens</code></td><td>Menghitung pesan, skema tool, gambar, dan file</td></tr><tr><td>OpenAI (lokal)</td><td>Pustaka <code>tiktoken</code></td><td>Gratis untuk teks polos GPT-4o dan GPT-5 (<code>o200k_base</code>). Belum mencakup pemetaan resmi GPT-6, gambar, dan skema tool</td></tr><tr><td>Claude</td><td><code>POST /v1/messages/count_tokens</code></td><td>Terpisah dari batas laju inferensi. Mendukung system prompt, tool, gambar, dan PDF</td></tr><tr><td>Gemini</td><td><code>countTokens</code> atau <code>count_tokens</code></td><td>Kuota hingga 3.000 RPM di Google Cloud. Tokenizer lokal tersedia di SDK</td></tr></tbody></table></div>
+<p><strong>Tempat dan akun: dokumentasi API penyedia yang kamu pakai, dengan kunci API proyekmu.</strong> Gunakan endpoint resmi penyedia untuk angka yang tepat, bukan <code>tiktoken</code>, bila modelmu bukan dari OpenAI atau berisi gambar dan skema tool.</p>
+<h2 id="id-s4">Rumus dan simulasi biaya bulanan</h2>
+<p>Rumusnya sederhana: jumlah permintaan per bulan dikali rata-rata token, dibagi sejuta, dikali tarif per juta token, untuk input dan output secara terpisah. Fungsi berikut menghitungnya, termasuk pilihan diskon Batch.</p>
+<p><strong>Tempat dan akun: laptop atau server lokal, proyek Node.js milikmu.</strong> Salin ke modul perhitungan biaya dan isi tarif dari halaman harga resmi.</p>
+<pre><code>export function estimateMonthlyApiCost({
+  requestsPerDay,
+  avgInputTokens,
+  avgOutputTokens,
+  inputRatePerMillion,
+  outputRatePerMillion,
+  batchDiscount = false,
+  daysPerMonth = 30
+}) {
+  const totalIn = requestsPerDay * daysPerMonth * avgInputTokens;
+  const totalOut = requestsPerDay * daysPerMonth * avgOutputTokens;
+  const factor = batchDiscount ? 0.5 : 1.0;
+  const inputCost = (totalIn / 1_000_000) * inputRatePerMillion * factor;
+  const outputCost = (totalOut / 1_000_000) * outputRatePerMillion * factor;
+  return {
+    monthlyInputTokens: totalIn,
+    monthlyOutputTokens: totalOut,
+    totalUsd: Number((inputCost + outputCost).toFixed(2))
+  };
+}</code></pre>
+<p>Perkiraan untuk bot ringkasan dengan 200 permintaan per hari, rata-rata 1.500 token input dan 300 token output (9 juta token input dan 1,8 juta token output per bulan), memakai tarif cek 17 Des 2026:</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Kelas model</th><th>Tarif per juta token</th><th>Biaya per bulan</th></tr></thead><tbody><tr><td>Mini</td><td>$0,10 dan $0,50</td><td>sekitar $1,80</td></tr><tr><td>Menengah</td><td>$2 dan $10</td><td>sekitar $36</td></tr><tr><td>Menengah, lewat Batch API</td><td>$2 dan $10, diskon 50%</td><td>sekitar $18</td></tr><tr><td>Flagship</td><td>$8 dan $40</td><td>sekitar $144</td></tr></tbody></table></div>
+<p>Angka di atas adalah perkiraan ilustratif, bukan tagihan nyata. Selisih antar kelas bisa 80 kali lipat untuk beban kerja yang sama, jadi pilih kelas model setelah menguji kualitasnya pada tugasmu.</p>
+<h3>Cara memeriksa estimasimu</h3>
+<ol><li>Ambil 10 contoh input nyata, lengkap dengan system prompt dan definisi tool.</li><li>Jalankan ke endpoint hitung token resmi, lalu catat rata-ratanya.</li><li>Masukkan rata-rata itu ke rumus, lalu kalikan hasilnya dengan 1,3 sebagai bantalan aman.</li><li>Setelah aplikasi berjalan, cocokkan dengan angka pemakaian di dasbor penyedia selama minggu pertama.</li></ol>
+<figure class="inline-fig"><img src="../biaya1-4.webp" width="960" height="540" alt="Tiga papan kaca berlabel COUNT TOKENS (FREE), ESTIMATE MONTHLY COST, dan BATCH OR CACHE, dihubungkan panah emas." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s5">Catatan yang mengubah keputusan</h2>
+<ul><li>Tarif promo Gemini 3.8 Flash naik pada 1 Jan 2027. Hitung ulang biaya sebelum memilih model ini untuk anggaran jangka panjang.</li><li>Memakai <code>tiktoken</code> untuk Claude atau Gemini memberi angka yang meleset karena tokenizernya berbeda. Gunakan endpoint hitung token milik penyedia yang kamu bayar.</li><li>Nama model, tarif, dan ambang konteks panjang berubah cepat. Cek ulang halaman harga resmi tepat sebelum membuat anggaran.</li></ul>
+<h2 id="id-s6">Sumber dan atribusi</h2>
+<p>Dokumentasi resmi (dicek 17 Des 2026).</p>
+<ul><li><a href="https://developers.openai.com/api/docs/pricing" rel="noopener">developers.openai.com: pricing</a></li><li><a href="https://developers.openai.com/api/reference/resources/responses/subresources/input_tokens" rel="noopener">developers.openai.com: input_tokens</a></li><li><a href="https://developers.openai.com/api/docs/guides/batch" rel="noopener">developers.openai.com: batch</a></li><li><a href="https://github.com/openai/tiktoken" rel="noopener">github.com: openai/tiktoken</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/token-counting" rel="noopener">platform.claude.com: token-counting</a></li><li><a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener">platform.claude.com: pricing</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/batch-processing" rel="noopener">platform.claude.com: batch-processing</a></li><li><a href="https://aistudio.google.com/docs/tokens" rel="noopener">aistudio.google.com: tokens</a></li><li><a href="https://aistudio.google.com/docs/batch-api" rel="noopener">aistudio.google.com: batch-api</a></li><li><a href="https://aistudio.google.com/docs/pricing" rel="noopener">aistudio.google.com: pricing</a></li></ul>
+<h2 id="id-faq">Tanya jawab</h2>
+<div class="faq-list"><details class="faq-item"><summary>Mengapa tagihan API AI saya jauh lebih besar dari hitungan harga token input?</summary><p>Ada tiga penyebab umum. Pertama, token output hampir selalu sekitar lima kali lebih mahal daripada input. Kedua, model penalaran menagih token berpikir internal pada tarif output. Ketiga, riwayat percakapan, definisi tool, dan dokumen yang dikirim ulang di setiap giliran membuat total token membengkak jauh melebihi pesan yang terlihat.</p></details>
+<details class="faq-item"><summary>Apakah memanggil API penghitung token di OpenAI, Claude, dan Gemini dikenai biaya?</summary><p>Tidak. Endpoint hitung token resmi, yaitu POST /v1/responses/input_tokens di OpenAI, POST /v1/messages/count_tokens di Claude, dan countTokens di Gemini, gratis dipakai tanpa mengurangi saldo token apa pun. Pakai sebelum mengirim permintaan besar supaya prompt yang bengkak atau lampiran besar ketahuan sebelum uangnya benar-benar keluar.</p></details>
+<details class="faq-item"><summary>Apakah pustaka tiktoken cukup akurat untuk menghitung biaya semua model AI?</summary><p>Tidak untuk semua model. Tiktoken cepat untuk memperkirakan teks polos pada model OpenAI hingga keluarga GPT-5, tetapi tidak menghitung gambar, PDF, atau skema tool, dan bukan tokenizer milik Claude atau Gemini. Untuk angka paling tepat, pakai endpoint hitung token resmi masing-masing penyedia.</p></details>
+<details class="faq-item"><summary>Kapan sebaiknya memakai Batch API untuk memangkas biaya token hingga 50%?</summary><p>Pakai Batch API untuk pekerjaan yang tidak butuh jawaban instan di depan pengguna, seperti meringkas ratusan ulasan, mengekstrak arsip faktur semalam, atau melabeli data dalam jumlah besar. OpenAI, Claude, dan Gemini memberi potongan 50% dengan jendela penyelesaian hingga 24 jam, tanpa menurunkan kualitas model yang dipakai.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke G2</h2><p>Setelah bisa memperkirakan biaya, lanjut ke G2: Pantau Pemakaian AI dan Atur Batas Belanja.</p></div><a class="btn btn-lime" href="../../track-ai-usage-and-set-spending-caps/id/">Baca G2</a></div>
+      <nav class="series-pager" aria-label="Navigasi Serial G"><span class="sp-card sp-empty">Ini bagian pertama serial.</span><a class="sp-next" href="../../track-ai-usage-and-set-spending-caps/id/" rel="next"><span class="sp-dir">Berikutnya · G2 →</span><span class="sp-title">Pantau Pemakaian AI dan Atur Batas Belanja</span></a></nav><p class="sp-meta">Serial G · Bagian 1 dari 4 · <a href="../../series-costs-and-model-choices/id/">Lihat seluruh serial →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Ringkasan</p><h3>Ingin versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class="btn btn-lime btn-block" href="#id-faq">Buka tanya jawab</a></div>
+    <div class="side-card"><p class="kicker">// Serial</p><h3>Biaya & Pilihan Model</h3><p>Serial G, bagian 1 dari 4.</p><a class="more" href="../../series-costs-and-model-choices/id/">Lihat seluruh serial →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">Lihat semua artikel →</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../save-tokens-trim-context-before-sending/id/" tabindex="-1" aria-hidden="true"><img src="../../save-tokens-trim-context-before-sending/t8-1.webp" width="1664" height="936" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Biaya & Efisiensi</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../save-tokens-trim-context-before-sending/id/">Hemat Token: Rapikan Konteks Sebelum Kirim Prompt</a></h3><p><a class="more" href="../../save-tokens-trim-context-before-sending/id/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../caching-and-rate-limiting-for-ai-apps/id/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../caching-and-rate-limiting-for-ai-apps/2026-12-09-sd4-hero-a-v1-800.webp 800w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../caching-and-rate-limiting-for-ai-apps/2026-12-09-sd4-hero-a-v1-800.webp" width="800" height="450" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span></div><h3><a href="../../caching-and-rate-limiting-for-ai-apps/id/">Caching dan Rate Limiting untuk Aplikasi dan Agent AI</a></h3><p><a class="more" href="../../caching-and-rate-limiting-for-ai-apps/id/">Baca artikel →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body></html>

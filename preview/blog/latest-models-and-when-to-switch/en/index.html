@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Latest Models and When to Switch</title>
+<meta name="description" content="Stop switching AI models on every launch headline. Learn three valid reasons to migrate, how to track 2026 to 2027 deprecations, and a fast 20-case eval check." />
+<link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/latest-models-and-when-to-switch/en/" />
+<link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/latest-models-and-when-to-switch/en/" />
+<link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/latest-models-and-when-to-switch/id/" />
+<link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/latest-models-and-when-to-switch/id/" />
+<link rel="icon" href="../../assets/favicon-green.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../assets/site.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../../assets/preview.css" />
+<style id="theme">:root{--accent:#2f6b14;}</style>
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/latest-models-and-when-to-switch/en/" />
+<meta property="og:title" content="Latest Models and When to Switch" />
+<meta property="og:description" content="Stop switching AI models on every launch headline. Learn three valid reasons to migrate, how to track 2026 to 2027 deprecations, and a fast 20-case eval check." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/latest-models-and-when-to-switch/t7-1.webp" />
+<meta property="og:image:alt" content="Porcelain illustration of a decision compass on a flat base, with two paths branching to an old server and a new server, and a marked calendar and a checklist board on either side." />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Latest Models and When to Switch" />
+<meta name="twitter:description" content="Stop switching AI models on every launch headline. Learn three valid reasons to migrate, how to track 2026 to 2027 deprecations, and a fast 20-case eval check." />
+<meta name="twitter:image" content="https://punokawan.github.io/febriwidyo/blog/latest-models-and-when-to-switch/t7-1.webp" />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Latest Models and When to Switch",
+      "alternativeHeadline": "Model Terbaru dan Kapan Layak Pindah",
+      "description": "Stop switching AI models on every launch headline. Learn three valid reasons to migrate, how to track 2026 to 2027 deprecations, and a fast 20-case eval check.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo",
+        "url": "https://punokawan.github.io/febriwidyo/"
+      },
+      "datePublished": "2027-03-10",
+      "dateModified": "2026-12-17",
+      "url": "https://punokawan.github.io/febriwidyo/blog/latest-models-and-when-to-switch/en/",
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/latest-models-and-when-to-switch/en/",
+      "image": "https://punokawan.github.io/febriwidyo/blog/latest-models-and-when-to-switch/t7-1.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should I upgrade immediately whenever a provider launches a newer AI model?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A newer model scoring higher on public benchmarks can still alter your JSON formatting, generate longer output tokens, or break edge-case prompt instructions. Stay on your working model unless you face an upcoming deprecation deadline, meaningful cost savings, or a specific accuracy issue your current model cannot solve."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the hidden risk of relying on automatic model rerouting after deprecation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Providers like Google Gemini sometimes reroute deprecated model IDs to newer replacements automatically rather than failing immediately. While that avoids instant downtime, both billing rates and response behavior silently shift to the replacement model. Testing and migrating deliberately before the cutoff protects your budget and output quality."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can a solo builder evaluate a new model without complex tooling?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Collect 20 representative prompts from your actual app: ten typical inputs, five edge cases, and five past failures. Run your current model and the candidate model on the exact same set, then compare four metrics side by side: valid JSON rate, task accuracy, response latency, and total token cost."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is pinning a dated model snapshot safer than using a floating latest alias?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A floating alias can silently swap underlying model weights without any code change on your side, causing unexpected regressions in formatting, tone, or token spend. Pinning a dated snapshot keeps production predictable until you run your own evaluation and migrate before the published retirement date."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://punokawan.github.io/febriwidyo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://punokawan.github.io/febriwidyo/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Latest Models and When to Switch",
+          "item": "https://punokawan.github.io/febriwidyo/blog/latest-models-and-when-to-switch/en/"
+        }
+      ]
+    }
+  ]
+}</script>
+<script id="fw-config" type="application/json">{"page":"en","titles":{"id":"Model Terbaru dan Kapan Layak Pindah","en":"Latest Models and When to Switch"},"descriptions":{"id":"Jangan asal ganti model AI tiap rilis baru. Pelajari 3 alasan valid untuk pindah, cara pantau jadwal deprecation 2026 sampai 2027, dan uji cepat 20 kasus.","en":"Stop switching AI models on every launch headline. Learn three valid reasons to migrate, how to track 2026 to 2027 deprecations, and a fast 20-case eval check."},"faq":{"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Apakah saya harus langsung pindah setiap kali model AI baru rilis?","acceptedAnswer":{"@type":"Answer","text":"Tidak perlu. Model baru yang unggul di benchmark umum bisa saja mengubah format jawaban, memperpanjang token output, atau berperilaku berbeda pada prompt lamamu. Tetaplah di model yang stabil kecuali ada jadwal penghentian resmi, penurunan biaya nyata minimal 30%, atau masalah akurasi konkret yang tidak terselesaikan model lama."}},{"@type":"Question","name":"Apa risiko membiarkan model lama terkena auto-routing saat dihentikan?","acceptedAnswer":{"@type":"Answer","text":"Beberapa penyedia seperti Google Gemini mengalihkan permintaan model lama ke model pengganti secara otomatis saat tanggal deprecation tiba. Meski aplikasi tidak langsung mati, tarif per token dan gaya respons ikut berubah mengikuti model baru. Memindahkan model secara sadar setelah uji coba jauh lebih aman daripada menunggu pengalihan otomatis."}},{"@type":"Question","name":"Bagaimana cara menguji model baru tanpa sistem evaluasi yang rumit?","acceptedAnswer":{"@type":"Answer","text":"Simpan 20 contoh input nyata dari aplikasimu dalam satu berkas JSON, terdiri dari 10 kasus normal, 5 kasus sulit, dan 5 kasus yang pernah gagal. Jalankan kedua model pada daftar yang sama lalu bandingkan empat angka: validitas JSON, ketepatan jawaban, latensi respons, dan total biaya termasuk token penalaran."}},{"@type":"Question","name":"Mengapa sebaiknya memakai nama model versi tetap dibanding alias latest di produksi?","acceptedAnswer":{"@type":"Answer","text":"Alias yang terus menunjuk ke versi terbaru bisa bergeser diam-diam di belakang layar tanpa perubahan kode di sisimu, sehingga format output atau biaya tiba-tiba meleset. Memakai nama snapshot bertanggal menjaga perilaku aplikasi konsisten sampai kamu sendiri siap menguji dan memindahkan versi sebelum tanggal shutdown resmi."}}]},"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Should I upgrade immediately whenever a provider launches a newer AI model?","acceptedAnswer":{"@type":"Answer","text":"No. A newer model scoring higher on public benchmarks can still alter your JSON formatting, generate longer output tokens, or break edge-case prompt instructions. Stay on your working model unless you face an upcoming deprecation deadline, meaningful cost savings, or a specific accuracy issue your current model cannot solve."}},{"@type":"Question","name":"What is the hidden risk of relying on automatic model rerouting after deprecation?","acceptedAnswer":{"@type":"Answer","text":"Providers like Google Gemini sometimes reroute deprecated model IDs to newer replacements automatically rather than failing immediately. While that avoids instant downtime, both billing rates and response behavior silently shift to the replacement model. Testing and migrating deliberately before the cutoff protects your budget and output quality."}},{"@type":"Question","name":"How can a solo builder evaluate a new model without complex tooling?","acceptedAnswer":{"@type":"Answer","text":"Collect 20 representative prompts from your actual app: ten typical inputs, five edge cases, and five past failures. Run your current model and the candidate model on the exact same set, then compare four metrics side by side: valid JSON rate, task accuracy, response latency, and total token cost."}},{"@type":"Question","name":"Why is pinning a dated model snapshot safer than using a floating latest alias?","acceptedAnswer":{"@type":"Answer","text":"A floating alias can silently swap underlying model weights without any code change on your side, causing unexpected regressions in formatting, tone, or token spend. Pinning a dated snapshot keeps production predictable until you run your own evaluation and migrate before the published retirement date."}}]}},"copy":{"id":{"copy":"Salin","done":"Tersalin","fail":"Gagal menyalin","aria":"Salin perintah"},"en":{"copy":"Copy","done":"Copied!","fail":"Copy failed","aria":"Copy command"}},"checklist":{"id":{"count":"{x} dari {n} selesai","reset":"Reset centang","note":"Centangmu hanya tersimpan di browser ini."},"en":{"count":"{x} of {n} done","reset":"Reset checks","note":"Your checks are saved only in this browser."}}}</script>
+</head><body data-pm-key="latest-models-and-when-to-switch-pm">
+<div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
+<div lang="en" data-language="en">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="false">ID</a><a href="./" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>AI tools</span></nav>
+      <p class="kicker">Series F · Hacks, Tips and Tricks · F7 <span class="badge-draft">Draft · Preview</span></p>
+      <h1>Latest Models and When to Switch</h1>
+      <p class="lead">Stop switching AI models on every launch headline. Learn three valid reasons to migrate, how to track 2026 to 2027 deprecations, and a fast 20-case eval check.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2027-03-10">Planned Mar 10, 2027</time><span class="dot">·</span><span>5 min read</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../t7-1.webp" width="960" height="540" alt="Porcelain illustration of a decision compass on a flat base, with two paths branching to an old server and a new server, and a marked calendar and a checklist board on either side." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">Why chasing every new release makes your app fragile</a></li><li><a href="#en-s2">Three valid reasons to switch models</a></li><li><a href="#en-s3">Real examples of 2026 to 2027 model retirement schedules</a></li><li><a href="#en-s4">A 20-case migration test before moving traffic</a></li><li><a href="#en-s5">Notes that change the decision</a></li><li><a href="#en-s6">Sources and attribution</a></li><li><a href="#en-faq">FAQ</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Quick summary</h2><ol><li><span>Do not switch models just because a new one launched. Switch for an official retirement date, a real cost drop of about 30% or more at equal quality, or a real problem the old model fails at.</span></li><li><span>Check each provider's deprecation page once a month. Some old models are rerouted automatically to another model, and the pricing changes with them.</span></li><li><span>Before moving traffic, test 20 cases: 10 normal, 5 edge, and 5 that failed before.</span></li></ol></div>
+<p>A new model that wins on general benchmarks may not win on your task. JSON format can shift, output or thinking tokens can balloon, and tool calling can drift. This guide gives practical rules for when to stay and when to move, not a ranking that goes stale fast. For the basics of choosing a model, see the <a href="../../choosing-an-ai-model-differences-and-benchmarks/en/">guide to choosing an AI model</a>. The example schedule below was checked on 17 Dec 2026 and changes quickly, so check the official pages before acting.</p>
+<h2 id="en-s1">Why chasing every new release makes your app fragile</h2>
+<p>Switching models has hidden costs: writing style shifts, output format changes slightly, output tokens swell, and tool-calling behavior differs even when public benchmark scores go up. Every one of those changes needs a retest. Opinion: a model already proven in your app is worth more than the newest model you have not measured.</p>
+<h2 id="en-s2">Three valid reasons to switch models</h2>
+<h3>Deprecation or shutdown</h3>
+<p>Providers schedule the retirement of older models. After the date, requests can fail or be rerouted.</p>
+<h3>A significant cost drop</h3>
+<p>Consider switching when cost falls at least 30% at equal quality on your real cases, not on the provider's demo.</p>
+<h3>A real problem the old model fails at</h3>
+<p>For example table extraction accuracy or tool calling that is not good enough on your current model.</p>
+<figure class="inline-fig"><img src="../t7-2.webp" width="960" height="540" alt="Chart of three model migration decision gates: Gate 1 Deprecation, Gate 2 Cost Savings of 30 percent or more, and Gate 3 Real Accuracy Improvement." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s3">Real examples of 2026 to 2027 model retirement schedules</h2>
+<p>According to each provider's official deprecation page (checked 17 Dec 2026). These are dated examples as reminders, not a complete list.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Provider</th><th>Model</th><th>Date</th></tr></thead><tbody><tr><td>OpenAI</td><td><code>tts-1</code> and <code>tts-1-hd</code></td><td>scheduled 6 Jan 2027</td></tr><tr><td>OpenAI</td><td><code>gpt-4o</code></td><td>scheduled 14 Jan 2027</td></tr><tr><td>OpenAI</td><td><code>gpt-4o-mini-transcribe</code></td><td>scheduled 26 Feb 2027</td></tr><tr><td>OpenAI</td><td><code>gpt-5.1</code> and <code>gpt-5.4-nano</code></td><td>scheduled 1 Apr 2027</td></tr><tr><td>Anthropic</td><td><code>claude-sonnet-4-5</code></td><td>retired 30 Nov 2026</td></tr><tr><td>Anthropic</td><td><code>claude-opus-4-5</code></td><td>scheduled 22 Jan 2027 (replaced by <code>claude-opus-5-5</code>)</td></tr><tr><td>Google Gemini</td><td><code>gemini-2.5-pro</code> rerouted to <code>gemini-3.8-flash</code></td><td>automatic since 1 Dec 2026</td></tr><tr><td>Google Gemini</td><td><code>gemini-2.5-flash</code> rerouted to <code>gemini-3.5-flash-lite</code></td><td>automatic since 1 Dec 2026</td></tr><tr><td>Google Gemini</td><td><code>gemini-4-argon</code> rerouted to <code>gemini-4-carbon</code></td><td>automatic since 15 Dec 2026</td></tr></tbody></table></div>
+<p>Anthropic's 5.5 series models currently have a minimum window through September or October 2027. Watch out for automatic rerouting on Gemini: the replacement model can have different pricing and response style. Warning: dates will shift and some have already passed by the time you read this, so open the official deprecation pages for the latest list.</p>
+<figure class="inline-fig"><img src="../t7-3.webp" width="960" height="540" alt="Timeline of example official model retirements from 2026 to 2027 for OpenAI, Claude, and Gemini, checked 17 Dec 2026, as a reminder for a monthly calendar check." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s4">A 20-case migration test before moving traffic</h2>
+<p>Collect 10 normal cases, 5 edge cases, and 5 cases that failed before. Run the old model and the candidate on the same list, then compare accuracy, JSON validity, p95 latency, and total cost including thinking tokens.</p>
+<p><strong>Where and which account: a notes or JSON file in your project, no API key.</strong> The pass criteria below are only an illustration, so fill in numbers that fit your app.</p>
+<pre><code>{
+  "migration_check_date": "2026-12-17",
+  "current_model": "gpt-5.1",
+  "candidate_model": "gpt-6.2-sol",
+  "test_set_size": 20,
+  "pass_criteria": {
+    "json_valid_rate_min": 1.0,
+    "accuracy_delta_min": 0.0,
+    "cost_per_100_runs_max_usd": 0.5,
+    "p95_latency_max_ms": 4000
+  }
+}</code></pre>
+<p>Estimate: preparing 20 simple cases in a JSONL file usually takes 30 to 45 minutes, and already catches most format and cost regressions before they reach production. OpenAI and Anthropic both provide structured evaluation guides in their official docs (see Sources). For output shape and simple evals, also see the <a href="../../structured-output-and-simple-evals/en/">structured output guide</a>.</p>
+<figure class="inline-fig"><img src="../t7-4.webp" width="960" height="540" alt="Scorecard for the 20-case migration test with four columns: Accuracy, Valid JSON, p95 Latency, and Total Cost." loading="lazy" decoding="async" /></figure>
+<p>How to check: run the 20 cases on both models, fill in one score row per model, and move traffic only if every pass criterion is met.</p>
+<h2 id="en-s5">Notes that change the decision</h2>
+<ul><li>Pin a dated model snapshot in production so behavior does not change silently, and schedule a monthly calendar check of the deprecation pages.</li><li>The latest model list and retirement dates keep shifting, especially through January to March 2027. Treat the table above as examples dated 17 Dec 2026.</li></ul>
+<h2 id="en-s6">Sources and attribution</h2>
+<p>Official documentation (checked 17 Dec 2026).</p>
+<ul><li><a href="https://developers.openai.com/api/docs/deprecations" rel="noopener">developers.openai.com: Deprecations</a></li><li><a href="https://developers.openai.com/api/docs/guides/evals" rel="noopener">developers.openai.com: Evals</a></li><li><a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" rel="noopener">platform.claude.com: Model deprecations</a></li><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" rel="noopener">platform.claude.com: Develop tests</a></li><li><a href="https://aistudio.google.com/docs/deprecations" rel="noopener">aistudio.google.com: Deprecations</a></li></ul>
+<h2 id="en-faq">FAQ</h2>
+<div class="faq-list"><details class="faq-item"><summary>Should I upgrade immediately whenever a provider launches a newer AI model?</summary><p>No. A newer model scoring higher on public benchmarks can still alter your JSON formatting, generate longer output tokens, or break edge-case prompt instructions. Stay on your working model unless you face an upcoming deprecation deadline, meaningful cost savings, or a specific accuracy issue your current model cannot solve.</p></details>
+<details class="faq-item"><summary>What is the hidden risk of relying on automatic model rerouting after deprecation?</summary><p>Providers like Google Gemini sometimes reroute deprecated model IDs to newer replacements automatically rather than failing immediately. While that avoids instant downtime, both billing rates and response behavior silently shift to the replacement model. Testing and migrating deliberately before the cutoff protects your budget and output quality.</p></details>
+<details class="faq-item"><summary>How can a solo builder evaluate a new model without complex tooling?</summary><p>Collect 20 representative prompts from your actual app: ten typical inputs, five edge cases, and five past failures. Run your current model and the candidate model on the exact same set, then compare four metrics side by side: valid JSON rate, task accuracy, response latency, and total token cost.</p></details>
+<details class="faq-item"><summary>Why is pinning a dated model snapshot safer than using a floating latest alias?</summary><p>A floating alias can silently swap underlying model weights without any code change on your side, causing unexpected regressions in formatting, tone, or token spend. Pinning a dated snapshot keeps production predictable until you run your own evaluation and migrate before the published retirement date.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Next: F4</h2><p>The final part of Series F: Free Credits and AI Promos: Read the Terms First.</p></div><a class="btn btn-lime" href="../../free-credits-and-ai-promos-read-the-terms-first/en/">Read F4</a></div>
+      <nav class="series-pager" aria-label="Series F navigation"><a class="sp-prev" href="../../small-vps-for-telegram-bot-minimum-specs/en/" rel="prev"><span class="sp-dir">← Previous · F6</span><span class="sp-title">A Small VPS for a Telegram Bot: Minimum Specs</span></a><a class="sp-next" href="../../free-credits-and-ai-promos-read-the-terms-first/en/" rel="next"><span class="sp-dir">Next · F4 →</span><span class="sp-title">Free Credits and AI Promos: Read the Terms First</span></a></nav><p class="sp-meta">Series F · Part 13 of 14 · <a href="../../series-hacks-tips-and-tricks/en/">See the whole series →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and the FAQ on this page.</p><a class="btn btn-lime btn-block" href="#en-faq">Open the FAQ</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>Hacks, Tips and Tricks</h3><p>Series F, part 13 of 14.</p><a class="more" href="../../series-hacks-tips-and-tricks/en/">See the whole series →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">See all articles →</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../choosing-an-ai-model-differences-and-benchmarks/en/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../choosing-an-ai-model-differences-and-benchmarks/d5-1-v2-960.webp 960w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../choosing-an-ai-model-differences-and-benchmarks/d5-1-v2-960.webp" width="960" height="540" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">Learning AI from Zero</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../choosing-an-ai-model-differences-and-benchmarks/en/">Choosing an AI Model: Differences and Benchmarks</a></h3><p><a class="more" href="../../choosing-an-ai-model-differences-and-benchmarks/en/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../structured-output-and-simple-evals/en/" tabindex="-1" aria-hidden="true"><img src="../../structured-output-and-simple-evals/fondasi4-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Practical AI & ML Foundations</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../structured-output-and-simple-evals/en/">Structured Output and Simple Evals</a></h3><p><a class="more" href="../../structured-output-and-simple-evals/en/">Read article →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
+</div>
+<div lang="id" data-language="id" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="true">ID</a><a href="./" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>AI tools</span></nav>
+      <p class="kicker">Serial F · Hacks, Tips and Tricks · F7 <span class="badge-draft">Draf · Pratinjau</span></p>
+      <h1>Model Terbaru dan Kapan Layak Pindah</h1>
+      <p class="lead">Jangan asal ganti model AI tiap rilis baru. Pelajari 3 alasan valid untuk pindah, cara pantau jadwal deprecation 2026 sampai 2027, dan uji cepat 20 kasus.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2027-03-10">Perkiraan terbit 10 Mar 2027</time><span class="dot">·</span><span>5 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../t7-1.webp" width="960" height="540" alt="Ilustrasi porselen kompas keputusan di atas alas datar, dengan dua jalur bercabang ke server lama dan server baru, serta kalender bertanda dan papan centang di kedua sisi." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">Kenapa mengejar setiap rilis baru justru bikin aplikasi rapuh</a></li><li><a href="#id-s2">Tiga alasan sah untuk pindah model</a></li><li><a href="#id-s3">Contoh nyata jadwal penghentian model 2026 menuju 2027</a></li><li><a href="#id-s4">Uji migrasi 20 kasus sebelum memindahkan trafik</a></li><li><a href="#id-s5">Catatan yang mengubah keputusan</a></li><li><a href="#id-s6">Sumber dan atribusi</a></li><li><a href="#id-faq">Tanya jawab</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Jangan pindah model hanya karena ada rilis baru. Pindah bila ada jadwal penghentian resmi, penurunan biaya nyata sekitar 30% atau lebih dengan kualitas setara, atau masalah nyata yang gagal di model lama.</span></li><li><span>Cek halaman deprecation tiap penyedia sebulan sekali. Sebagian model lama dialihkan otomatis ke model lain, dan tarifnya ikut berubah.</span></li><li><span>Sebelum memindahkan trafik, uji 20 kasus: 10 normal, 5 tepi, dan 5 yang pernah gagal.</span></li></ol></div>
+<p>Model baru yang unggul di benchmark umum belum tentu unggul di tugasmu. Format JSON bisa bergeser, panjang output atau token berpikir bisa melonjak, dan pemanggilan tool bisa meleset. Panduan ini memberi aturan praktis kapan tetap dan kapan pindah, bukan daftar peringkat yang cepat basi. Untuk dasar memilih model, lihat <a href="../../choosing-an-ai-model-differences-and-benchmarks/en/">panduan memilih model AI</a>. Contoh jadwal di bawah dicek pada 17 Des 2026 dan cepat berubah, jadi cek halaman resmi sebelum bertindak.</p>
+<h2 id="id-s1">Kenapa mengejar setiap rilis baru justru bikin aplikasi rapuh</h2>
+<p>Mengganti model punya biaya tersembunyi: gaya bahasa bergeser, format keluaran berubah sedikit, token output membengkak, dan perilaku pemanggilan tool berbeda walau skor benchmark publik naik. Setiap perubahan itu harus kamu uji ulang. Opini: model yang sudah teruji di aplikasimu lebih berharga daripada model terbaru yang belum kamu ukur.</p>
+<h2 id="id-s2">Tiga alasan sah untuk pindah model</h2>
+<h3>Deprecation atau shutdown</h3>
+<p>Penyedia menjadwalkan penghentian model lama. Setelah tanggalnya lewat, permintaan bisa gagal atau dialihkan.</p>
+<h3>Turun biaya signifikan</h3>
+<p>Pertimbangkan pindah bila biaya turun minimal 30% dengan kualitas setara pada kasus nyatamu, bukan pada demo penyedia.</p>
+<h3>Masalah nyata yang gagal di model lama</h3>
+<p>Misalnya akurasi ekstraksi tabel atau pemanggilan tool yang belum memadai di model sekarang.</p>
+<figure class="inline-fig"><img src="../t7-2.webp" width="960" height="540" alt="Bagan tiga gerbang keputusan migrasi model: Gerbang 1 Deprecation, Gerbang 2 Hemat Biaya 30 persen atau lebih, dan Gerbang 3 Perbaikan Akurasi Nyata." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s3">Contoh nyata jadwal penghentian model 2026 menuju 2027</h2>
+<p>Menurut halaman deprecation resmi masing-masing penyedia (dicek 17 Des 2026). Ini contoh bertanggal untuk pengingat, bukan daftar lengkap.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Penyedia</th><th>Model</th><th>Tanggal</th></tr></thead><tbody><tr><td>OpenAI</td><td><code>tts-1</code> dan <code>tts-1-hd</code></td><td>jadwal 6 Jan 2027</td></tr><tr><td>OpenAI</td><td><code>gpt-4o</code></td><td>jadwal 14 Jan 2027</td></tr><tr><td>OpenAI</td><td><code>gpt-4o-mini-transcribe</code></td><td>jadwal 26 Feb 2027</td></tr><tr><td>OpenAI</td><td><code>gpt-5.1</code> dan <code>gpt-5.4-nano</code></td><td>jadwal 1 Apr 2027</td></tr><tr><td>Anthropic</td><td><code>claude-sonnet-4-5</code></td><td>dihentikan 30 Nov 2026</td></tr><tr><td>Anthropic</td><td><code>claude-opus-4-5</code></td><td>jadwal 22 Jan 2027 (pengganti <code>claude-opus-5-5</code>)</td></tr><tr><td>Google Gemini</td><td><code>gemini-2.5-pro</code> dialihkan ke <code>gemini-3.8-flash</code></td><td>otomatis sejak 1 Des 2026</td></tr><tr><td>Google Gemini</td><td><code>gemini-2.5-flash</code> dialihkan ke <code>gemini-3.5-flash-lite</code></td><td>otomatis sejak 1 Des 2026</td></tr><tr><td>Google Gemini</td><td><code>gemini-4-argon</code> dialihkan ke <code>gemini-4-carbon</code></td><td>otomatis sejak 15 Des 2026</td></tr></tbody></table></div>
+<p>Model seri 5.5 Anthropic saat ini punya jendela minimal hingga September atau Oktober 2027. Waspadai pengalihan otomatis di Gemini: model pengganti bisa punya tarif dan gaya respons berbeda. Peringatan: tanggal akan bergeser dan beberapa sudah lewat saat kamu membaca ini, jadi buka halaman deprecation resmi untuk daftar terbaru.</p>
+<figure class="inline-fig"><img src="../t7-3.webp" width="960" height="540" alt="Linimasa contoh penghentian model resmi 2026 menuju 2027 untuk OpenAI, Claude, dan Gemini, dicek 17 Des 2026, sebagai pengingat cek kalender bulanan." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s4">Uji migrasi 20 kasus sebelum memindahkan trafik</h2>
+<p>Kumpulkan 10 kasus normal, 5 kasus tepi, dan 5 kasus yang pernah gagal. Jalankan model lama dan kandidat pada daftar yang sama, lalu bandingkan akurasi, validitas JSON, latensi p95, dan total biaya termasuk token berpikir.</p>
+<p><strong>Tempat dan akun: berkas catatan atau JSON di proyekmu, tanpa kunci API.</strong> Contoh kriteria lulus berikut hanya ilustrasi, isi angkanya sesuai aplikasimu.</p>
+<pre><code>{
+  "migration_check_date": "2026-12-17",
+  "current_model": "gpt-5.1",
+  "candidate_model": "gpt-6.2-sol",
+  "test_set_size": 20,
+  "pass_criteria": {
+    "json_valid_rate_min": 1.0,
+    "accuracy_delta_min": 0.0,
+    "cost_per_100_runs_max_usd": 0.5,
+    "p95_latency_max_ms": 4000
+  }
+}</code></pre>
+<p>Perkiraan: menyiapkan 20 kasus sederhana dalam berkas JSONL biasanya memakan 30 sampai 45 menit, dan sudah menangkap sebagian besar regresi format dan biaya sebelum masuk produksi. OpenAI dan Anthropic sama-sama menyediakan panduan evaluasi terstruktur di dokumentasi resminya (lihat Sumber). Untuk bentuk keluaran dan evaluasi sederhana, lihat juga <a href="../../structured-output-and-simple-evals/en/">panduan structured output</a>.</p>
+<figure class="inline-fig"><img src="../t7-4.webp" width="960" height="540" alt="Kartu skor uji migrasi 20 kasus dengan empat kolom: Akurasi, JSON Valid, Latensi p95, dan Biaya Total." loading="lazy" decoding="async" /></figure>
+<p>Cara memeriksa: jalankan 20 kasus pada kedua model, isi satu baris skor per model, dan pindahkan trafik hanya jika semua kriteria lulus terpenuhi.</p>
+<h2 id="id-s5">Catatan yang mengubah keputusan</h2>
+<ul><li>Kunci nama model versi bertanggal (pinned snapshot) di aplikasi produksi agar perilaku tidak berubah diam-diam, dan jadwalkan cek halaman deprecation sebulan sekali di kalender.</li><li>Daftar model terbaru dan tanggal penghentian terus bergeser, terutama sepanjang Januari sampai Maret 2027. Anggap tabel di atas sebagai contoh bertanggal 17 Des 2026.</li></ul>
+<h2 id="id-s6">Sumber dan atribusi</h2>
+<p>Dokumentasi resmi (dicek 17 Des 2026).</p>
+<ul><li><a href="https://developers.openai.com/api/docs/deprecations" rel="noopener">developers.openai.com: Deprecations</a></li><li><a href="https://developers.openai.com/api/docs/guides/evals" rel="noopener">developers.openai.com: Evals</a></li><li><a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" rel="noopener">platform.claude.com: Model deprecations</a></li><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" rel="noopener">platform.claude.com: Develop tests</a></li><li><a href="https://aistudio.google.com/docs/deprecations" rel="noopener">aistudio.google.com: Deprecations</a></li></ul>
+<h2 id="id-faq">Tanya jawab</h2>
+<div class="faq-list"><details class="faq-item"><summary>Apakah saya harus langsung pindah setiap kali model AI baru rilis?</summary><p>Tidak perlu. Model baru yang unggul di benchmark umum bisa saja mengubah format jawaban, memperpanjang token output, atau berperilaku berbeda pada prompt lamamu. Tetaplah di model yang stabil kecuali ada jadwal penghentian resmi, penurunan biaya nyata minimal 30%, atau masalah akurasi konkret yang tidak terselesaikan model lama.</p></details>
+<details class="faq-item"><summary>Apa risiko membiarkan model lama terkena auto-routing saat dihentikan?</summary><p>Beberapa penyedia seperti Google Gemini mengalihkan permintaan model lama ke model pengganti secara otomatis saat tanggal deprecation tiba. Meski aplikasi tidak langsung mati, tarif per token dan gaya respons ikut berubah mengikuti model baru. Memindahkan model secara sadar setelah uji coba jauh lebih aman daripada menunggu pengalihan otomatis.</p></details>
+<details class="faq-item"><summary>Bagaimana cara menguji model baru tanpa sistem evaluasi yang rumit?</summary><p>Simpan 20 contoh input nyata dari aplikasimu dalam satu berkas JSON, terdiri dari 10 kasus normal, 5 kasus sulit, dan 5 kasus yang pernah gagal. Jalankan kedua model pada daftar yang sama lalu bandingkan empat angka: validitas JSON, ketepatan jawaban, latensi respons, dan total biaya termasuk token penalaran.</p></details>
+<details class="faq-item"><summary>Mengapa sebaiknya memakai nama model versi tetap dibanding alias latest di produksi?</summary><p>Alias yang terus menunjuk ke versi terbaru bisa bergeser diam-diam di belakang layar tanpa perubahan kode di sisimu, sehingga format output atau biaya tiba-tiba meleset. Memakai nama snapshot bertanggal menjaga perilaku aplikasi konsisten sampai kamu sendiri siap menguji dan memindahkan versi sebelum tanggal shutdown resmi.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke F4</h2><p>Bagian terakhir Serial F: Kredit Gratis dan Promo AI: Cek Syarat Sebelum Daftar.</p></div><a class="btn btn-lime" href="../../free-credits-and-ai-promos-read-the-terms-first/en/">Baca F4</a></div>
+      <nav class="series-pager" aria-label="Navigasi Serial F"><a class="sp-prev" href="../../small-vps-for-telegram-bot-minimum-specs/en/" rel="prev"><span class="sp-dir">← Sebelumnya · F6</span><span class="sp-title">VPS Kecil untuk Bot Telegram: Spesifikasi Minimum</span></a><a class="sp-next" href="../../free-credits-and-ai-promos-read-the-terms-first/en/" rel="next"><span class="sp-dir">Berikutnya · F4 →</span><span class="sp-title">Kredit Gratis dan Promo AI: Cek Syarat Sebelum Daftar</span></a></nav><p class="sp-meta">Serial F · Bagian 13 dari 14 · <a href="../../series-hacks-tips-and-tricks/en/">Lihat seluruh serial →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Ringkasan</p><h3>Ingin versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class="btn btn-lime btn-block" href="#id-faq">Buka tanya jawab</a></div>
+    <div class="side-card"><p class="kicker">// Serial</p><h3>Hacks, Tips and Tricks</h3><p>Serial F, bagian 13 dari 14.</p><a class="more" href="../../series-hacks-tips-and-tricks/en/">Lihat seluruh serial →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">Lihat semua artikel →</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../choosing-an-ai-model-differences-and-benchmarks/en/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../choosing-an-ai-model-differences-and-benchmarks/d5-1-v2-960.webp 960w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../choosing-an-ai-model-differences-and-benchmarks/d5-1-v2-960.webp" width="960" height="540" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">Belajar AI dari Nol</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../choosing-an-ai-model-differences-and-benchmarks/en/">Memilih Model AI: Pahami Perbedaan dan Benchmark</a></h3><p><a class="more" href="../../choosing-an-ai-model-differences-and-benchmarks/en/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../structured-output-and-simple-evals/en/" tabindex="-1" aria-hidden="true"><img src="../../structured-output-and-simple-evals/fondasi4-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Fondasi AI & ML Praktis</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../structured-output-and-simple-evals/en/">Structured Output dan Evaluasi Sederhana</a></h3><p><a class="more" href="../../structured-output-and-simple-evals/en/">Baca artikel →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body></html>

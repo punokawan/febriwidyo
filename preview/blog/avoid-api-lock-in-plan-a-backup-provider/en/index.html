@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Avoid API Lock-in: Plan a Backup Provider</title>
+<meta name="description" content="Avoid AI API vendor lock-in: isolate a thin model adapter, understand OpenAI SDK limits on Gemini and Claude, and build a tested backup provider path." />
+<link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/avoid-api-lock-in-plan-a-backup-provider/en/" />
+<link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/avoid-api-lock-in-plan-a-backup-provider/en/" />
+<link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/avoid-api-lock-in-plan-a-backup-provider/id/" />
+<link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/avoid-api-lock-in-plan-a-backup-provider/id/" />
+<link rel="icon" href="../../assets/favicon-green.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../assets/site.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../../assets/preview.css" />
+<style id="theme">:root{--accent:#2f6b14;}</style>
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/avoid-api-lock-in-plan-a-backup-provider/en/" />
+<meta property="og:title" content="Avoid API Lock-in: Plan a Backup Provider" />
+<meta property="og:description" content="Avoid AI API vendor lock-in: isolate a thin model adapter, understand OpenAI SDK limits on Gemini and Claude, and build a tested backup provider path." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/avoid-api-lock-in-plan-a-backup-provider/t14-1.webp" />
+<meta property="og:image:alt" content="Porcelain illustration of an app cube with two glass pipes passing through one adapter, a toggle lever, and two routes leading to a main server marked with a star and a backup server marked with a shield." />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Avoid API Lock-in: Plan a Backup Provider" />
+<meta name="twitter:description" content="Avoid AI API vendor lock-in: isolate a thin model adapter, understand OpenAI SDK limits on Gemini and Claude, and build a tested backup provider path." />
+<meta name="twitter:image" content="https://punokawan.github.io/febriwidyo/blog/avoid-api-lock-in-plan-a-backup-provider/t14-1.webp" />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Avoid API Lock-in: Plan a Backup Provider",
+      "alternativeHeadline": "Jangan Terkunci Satu API: Siapkan Cadangan Penyedia",
+      "description": "Avoid AI API vendor lock-in: isolate a thin model adapter, understand OpenAI SDK limits on Gemini and Claude, and build a tested backup provider path.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo",
+        "url": "https://punokawan.github.io/febriwidyo/"
+      },
+      "datePublished": "2027-01-20",
+      "dateModified": "2026-12-17",
+      "url": "https://punokawan.github.io/febriwidyo/blog/avoid-api-lock-in-plan-a-backup-provider/en/",
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/avoid-api-lock-in-plan-a-backup-provider/en/",
+      "image": "https://punokawan.github.io/febriwidyo/blog/avoid-api-lock-in-plan-a-backup-provider/t14-1.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is changing the OpenAI SDK base_url enough to run Claude in production?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is not recommended for production workloads. Official Anthropic documentation positions its OpenAI SDK compatibility layer for testing and model comparison rather than long-term production use. Key features such as prompt caching, response_format, and strict tool flags are silently ignored, so production code should call Anthropic's native Messages API."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the main caveats when using Google Gemini's OpenAI compatibility endpoint?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gemini's OpenAI-compatible endpoint supports Chat Completions, structured outputs, and Batch API, yet important behavioral differences remain. On Gemini 3 and Gemini 4 models, reasoning cannot be disabled by setting reasoning_effort to none, and max_tokens caps thinking tokens plus final output combined, which can truncate short replies unexpectedly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the simplest way to avoid API lock-in on a small project?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Route every model call through one thin adapter module, read model names and base URLs from environment variables, and keep all prompt templates inside your own Git repository. Run a small 5 to 10 prompt check against a secondary provider beforehand so switching during an outage only requires a config change."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When should I automate provider fallback instead of switching manually?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Automatic fallback makes sense for uptime-sensitive bots or scheduled pipelines, provided the backup model has already passed your JSON schema checks and has its own spending cap. For personal utilities or early prototypes, switching manually via environment variables is often safer because it avoids silent cost or quality surprises."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://punokawan.github.io/febriwidyo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://punokawan.github.io/febriwidyo/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Avoid API Lock-in: Plan a Backup Provider",
+          "item": "https://punokawan.github.io/febriwidyo/blog/avoid-api-lock-in-plan-a-backup-provider/en/"
+        }
+      ]
+    }
+  ]
+}</script>
+<script id="fw-config" type="application/json">{"page":"en","titles":{"id":"Jangan Terkunci Satu API: Siapkan Cadangan Penyedia","en":"Avoid API Lock-in: Plan a Backup Provider"},"descriptions":{"id":"Cara menghindari vendor lock-in API AI: pisahkan adaptor model, cek batas kompatibilitas OpenAI SDK di Gemini dan Claude, serta siapkan fallback aman.","en":"Avoid AI API vendor lock-in: isolate a thin model adapter, understand OpenAI SDK limits on Gemini and Claude, and build a tested backup provider path."},"faq":{"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Apakah cukup mengganti base_url OpenAI SDK untuk pindah ke Claude di produksi?","acceptedAnswer":{"@type":"Answer","text":"Tidak disarankan untuk produksi. Dokumentasi resmi Anthropic menyatakan lapisan kompatibilitas OpenAI SDK ditujukan untuk pengujian dan perbandingan, bukan penggunaan jangka panjang. Parameter penting seperti prompt caching, response_format, dan flag strict pada tool diabaikan diam-diam, sehingga produksi sebaiknya tetap memakai adaptor yang memanggil Messages API resmi Claude."}},{"@type":"Question","name":"Apa batasan utama saat memakai endpoint kompatibel OpenAI milik Gemini?","acceptedAnswer":{"@type":"Answer","text":"Endpoint kompatibel OpenAI di Google Gemini mendukung Chat Completions, structured outputs, dan Batch API, tetapi tetap memiliki perbedaan perilaku. Pada Gemini 3 dan 4, fitur reasoning tidak bisa dimatikan dengan reasoning_effort none, dan nilai max_tokens membatasi gabungan token berpikir serta teks jawaban akhir sehingga output bisa terpotong."}},{"@type":"Question","name":"Bagaimana cara tercepat menyiapkan cadangan penyedia tanpa menambah kerumitan besar?","acceptedAnswer":{"@type":"Answer","text":"Buat satu berkas adaptor tunggal yang menangani semua panggilan LLM di aplikasimu, simpan nama model dan base URL di variabel lingkungan, lalu simpan semua prompt sebagai teks di repositori Git. Uji 5 sampai 10 contoh prompt penting pada penyedia cadangan agar perpindahan darurat cukup mengganti konfigurasi."}},{"@type":"Question","name":"Kapan sebaiknya memakai fallback otomatis dibanding pindah penyedia secara manual?","acceptedAnswer":{"@type":"Answer","text":"Fallback otomatis berguna untuk layanan yang harus selalu menjawab, seperti bot layanan pelanggan atau alur kerja terjadwal, asalkan penyedia cadangan sudah lolos uji format JSON dan batas biaya. Untuk alat pribadi atau proyek belajar, perpindahan manual lewat variabel lingkungan sering lebih aman karena mencegah tagihan tak terduga."}}]},"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Is changing the OpenAI SDK base_url enough to run Claude in production?","acceptedAnswer":{"@type":"Answer","text":"It is not recommended for production workloads. Official Anthropic documentation positions its OpenAI SDK compatibility layer for testing and model comparison rather than long-term production use. Key features such as prompt caching, response_format, and strict tool flags are silently ignored, so production code should call Anthropic's native Messages API."}},{"@type":"Question","name":"What are the main caveats when using Google Gemini's OpenAI compatibility endpoint?","acceptedAnswer":{"@type":"Answer","text":"Gemini's OpenAI-compatible endpoint supports Chat Completions, structured outputs, and Batch API, yet important behavioral differences remain. On Gemini 3 and Gemini 4 models, reasoning cannot be disabled by setting reasoning_effort to none, and max_tokens caps thinking tokens plus final output combined, which can truncate short replies unexpectedly."}},{"@type":"Question","name":"What is the simplest way to avoid API lock-in on a small project?","acceptedAnswer":{"@type":"Answer","text":"Route every model call through one thin adapter module, read model names and base URLs from environment variables, and keep all prompt templates inside your own Git repository. Run a small 5 to 10 prompt check against a secondary provider beforehand so switching during an outage only requires a config change."}},{"@type":"Question","name":"When should I automate provider fallback instead of switching manually?","acceptedAnswer":{"@type":"Answer","text":"Automatic fallback makes sense for uptime-sensitive bots or scheduled pipelines, provided the backup model has already passed your JSON schema checks and has its own spending cap. For personal utilities or early prototypes, switching manually via environment variables is often safer because it avoids silent cost or quality surprises."}}]}},"copy":{"id":{"copy":"Salin","done":"Tersalin","fail":"Gagal menyalin","aria":"Salin perintah"},"en":{"copy":"Copy","done":"Copied!","fail":"Copy failed","aria":"Copy command"}},"checklist":{"id":{"count":"{x} dari {n} selesai","reset":"Reset centang","note":"Centangmu hanya tersimpan di browser ini."},"en":{"count":"{x} of {n} done","reset":"Reset checks","note":"Your checks are saved only in this browser."}}}</script>
+</head><body data-pm-key="avoid-api-lock-in-plan-a-backup-provider-pm">
+<div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
+<div lang="en" data-language="en">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="false">ID</a><a href="./" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>Developer</span></nav>
+      <p class="kicker">Series F · Hacks, Tips and Tricks · F14 <span class="badge-draft">Draft · Preview</span></p>
+      <h1>Avoid API Lock-in: Plan a Backup Provider</h1>
+      <p class="lead">Avoid AI API vendor lock-in: isolate a thin model adapter, understand OpenAI SDK limits on Gemini and Claude, and build a tested backup provider path.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2027-01-20">Planned Jan 20, 2027</time><span class="dot">·</span><span>5 min read</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../t14-1.webp" width="960" height="540" alt="Porcelain illustration of an app cube with two glass pipes passing through one adapter, a toggle lever, and two routes leading to a main server marked with a star and a backup server marked with a shield." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">Three signs your code is already locked in</a></li><li><a href="#en-s2">The thin adapter pattern with environment variables and fallback</a></li><li><a href="#en-s3">Traps in the OpenAI SDK compatibility layer</a></li><li><a href="#en-s4">A 15-minute provider switch test list</a></li><li><a href="#en-s5">Notes that change the decision</a></li><li><a href="#en-s6">Sources and attribution</a></li><li><a href="#en-faq">FAQ</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Quick summary</h2><ol><li><span>Wrap every model call in one thin adapter module, and keep model names and base URLs in environment variables.</span></li><li><span>The OpenAI SDK compatibility layers on Gemini and Claude have limits. For Claude, Anthropic describes it as for testing and comparison, not long-term production use.</span></li><li><span>Before relying on a backup, test 5 to 10 of your important prompts on that provider: JSON format, timeouts, and spending caps.</span></li></ol></div>
+<p>When one provider has an outage or raises prices, a small app that calls its SDK across dozens of files gets stuck. This guide gives a lightweight code pattern so switching providers only means changing configuration. OpenRouter gateway details are in <a href="../../model-gateways-openrouter-pros-and-cons/en/">F2</a>. All provider facts were checked on Dec 17, 2026 and change quickly.</p>
+<h2 id="en-s1">Three signs your code is already locked in</h2>
+<ol><li><strong>The provider SDK is called directly in many files.</strong> Switching providers means editing all of them.</li><li><strong>You depend on exclusive features.</strong> Examples are built-in server-side tools, prompts stored at the provider, or provider-specific reasoning formats. OpenAI shut down the Saved Prompts feature (the <code>prompt</code> field) on Nov 30, 2026 and recommends managing prompts in your own application code.</li><li><strong>Model names are hard-coded.</strong> Model names and base URLs are not yet separated into <code>.env</code>.</li></ol>
+<figure class="inline-fig"><img src="../t14-2.webp" width="960" height="540" alt="Comparison diagram of No Adapter, tangled code calling providers from many files, and Thin Adapter, a single exit to provider A or B." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s2">The thin adapter pattern with environment variables and fallback</h2>
+<p>Put all AI calls in one module, for example <code>llmClient.js</code>. It takes standard input (<code>system</code>, <code>user</code>, <code>jsonSchema</code>) and normalizes the response into text plus a token count. Keep all prompts as text in your own Git repository.</p>
+<p><strong>Where and which account: server or laptop, your own Node.js project, a <code>.env</code> file that is not in Git.</strong> This example reads two providers from environment variables. Fill in the values yourself and never write real keys in code.</p>
+<pre><code>const providers = [
+  { name: "primary", baseUrl: process.env.LLM_BASE_URL, apiKey: process.env.LLM_API_KEY, model: process.env.LLM_MODEL, timeoutMs: 15000 },
+  { name: "backup", baseUrl: process.env.LLM_BACKUP_BASE_URL, apiKey: process.env.LLM_BACKUP_API_KEY, model: process.env.LLM_BACKUP_MODEL, timeoutMs: 15000 },
+];</code></pre>
+<p>The function below tries providers in order with a timeout, and only fits endpoints that follow the Chat Completions format.</p>
+<pre><code>export async function generateWithFallback(prompt, providers) {
+  const errors = [];
+  for (const p of providers) {
+    try {
+      const res = await fetch(`${p.baseUrl.replace(/\/$/, "")}/chat/completions`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${p.apiKey}`
+        },
+        body: JSON.stringify({ model: p.model, messages: [{ role: "user", content: prompt }], max_tokens: 400 }),
+        signal: AbortSignal.timeout(p.timeoutMs || 15000)
+      });
+      if (!res.ok) throw new Error(`${p.name} HTTP ${res.status}`);
+      const data = await res.json();
+      return { provider: p.name, text: data.choices?.[0]?.message?.content || "" };
+    } catch (err) {
+      errors.push(`${p.name}: ${err.message}`);
+    }
+  }
+  throw new Error(`All providers failed: ${errors.join("; ")}`);
+}</code></pre>
+<p>For automatic cross-provider fallback with retries and cooldowns, LiteLLM Router supports fallback across deployments and cooldown after repeated errors. Managed gateways are covered in F2. Opinion: for personal tools or learning projects, switching manually through environment variables is often safer because it avoids invisible cost or quality jumps. Automatic fallback makes more sense for bots or scheduled flows that must always answer, as long as the backup has passed your JSON tests and has its own spending cap (see <a href="../../set-api-spending-caps-and-usage-alerts/en/">F13</a>).</p>
+<h2 id="en-s3">Traps in the OpenAI SDK compatibility layer</h2>
+<p>Changing the OpenAI SDK <code>base_url</code> looks like a shortcut. As of Dec 17, 2026, the official documentation states these limits.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th></th><th>Gemini</th><th>Claude</th></tr></thead><tbody><tr><td>Base URL</td><td><code>https://generativelanguage.googleapis.com/v1beta/openai/</code> with <code>GEMINI_API_KEY</code></td><td><code>https://api.anthropic.com/v1/</code></td></tr><tr><td>Intended use</td><td>Supports Chat Completions, structured outputs, and Batch API</td><td>For testing and comparison, not long-term production use</td></tr><tr><td>What to watch</td><td>On Gemini 3 and 4, reasoning cannot be turned off with <code>reasoning_effort</code> set to <code>none</code>. <code>max_tokens</code> caps thinking and the final answer combined, so output can be cut off.</td><td>Prompt caching, <code>response_format</code>, the <code>strict</code> flag on tools, and <code>reasoning_effort</code> are silently ignored.</td></tr></tbody></table></div>
+<p>For production on Claude, Anthropic recommends the official SDK or Messages API, so your thin adapter should call the Messages API for that provider.</p>
+<figure class="inline-fig"><img src="../t14-3.webp" width="960" height="540" alt="Visual table of a feature support matrix for the OpenAI SDK compatibility layer on Gemini, Claude, and the native SDK, with check marks and yellow warnings." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s4">A 15-minute provider switch test list</h2>
+<p>Estimate: writing one thin adapter module from the start usually adds about 30 to 60 minutes of work, but saves days of refactoring when the main provider has an outage. Once the adapter exists, run this list against the backup provider.</p>
+<ol><li><strong>Configuration:</strong> change <code>LLM_BASE_URL</code>, <code>LLM_API_KEY</code>, and <code>LLM_MODEL</code> to the backup provider. The app must run without code changes.</li><li><strong>JSON schema:</strong> run 5 to 10 important prompts and check that the output stays valid JSON for your schema.</li><li><strong>Timeout:</strong> confirm calls cut off at <code>timeoutMs</code> instead of hanging.</li><li><strong>Spending cap:</strong> set a hard cap and an alert at the backup provider before using it.</li></ol>
+<figure class="inline-fig"><img src="../t14-4.webp" width="960" height="540" alt="Four-step flow of the 15-minute provider switch test list: environment variables, JSON schema, timeout, and spending cap." loading="lazy" decoding="async" /></figure>
+<p>Once everything passes, an emergency switch only means changing configuration.</p>
+<h2 id="en-s5">Notes that change the decision</h2>
+<ul><li>Parameter support in the Gemini and Claude compatibility layers keeps changing with new model versions. Always test JSON responses and tool calls on the backup provider before treating it as ready.</li><li>Keep all prompts in your own repository and avoid provider-exclusive features for the core function of a small app.</li></ul>
+<h2 id="en-s6">Sources and attribution</h2>
+<p>Official documentation (checked Dec 17, 2026).</p>
+<ul><li><a href="https://aistudio.google.com/docs/openai" rel="noopener">aistudio.google.com: OpenAI compatibility</a></li><li><a href="https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk" rel="noopener">platform.claude.com: OpenAI SDK compatibility</a></li><li><a href="https://developers.openai.com/api/docs/deprecations" rel="noopener">developers.openai.com: deprecations</a></li><li><a href="https://docs.litellm.ai/docs/routing" rel="noopener">docs.litellm.ai: routing</a></li></ul>
+<h2 id="en-faq">FAQ</h2>
+<div class="faq-list"><details class="faq-item"><summary>Is changing the OpenAI SDK base_url enough to run Claude in production?</summary><p>It is not recommended for production workloads. Official Anthropic documentation positions its OpenAI SDK compatibility layer for testing and model comparison rather than long-term production use. Key features such as prompt caching, response_format, and strict tool flags are silently ignored, so production code should call Anthropic's native Messages API.</p></details>
+<details class="faq-item"><summary>What are the main caveats when using Google Gemini's OpenAI compatibility endpoint?</summary><p>Gemini's OpenAI-compatible endpoint supports Chat Completions, structured outputs, and Batch API, yet important behavioral differences remain. On Gemini 3 and Gemini 4 models, reasoning cannot be disabled by setting reasoning_effort to none, and max_tokens caps thinking tokens plus final output combined, which can truncate short replies unexpectedly.</p></details>
+<details class="faq-item"><summary>What is the simplest way to avoid API lock-in on a small project?</summary><p>Route every model call through one thin adapter module, read model names and base URLs from environment variables, and keep all prompt templates inside your own Git repository. Run a small 5 to 10 prompt check against a secondary provider beforehand so switching during an outage only requires a config change.</p></details>
+<details class="faq-item"><summary>When should I automate provider fallback instead of switching manually?</summary><p>Automatic fallback makes sense for uptime-sensitive bots or scheduled pipelines, provided the backup model has already passed your JSON schema checks and has its own spending cap. For personal utilities or early prototypes, switching manually via environment variables is often safer because it avoids silent cost or quality surprises.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Continue to F9</h2><p>With a backup path ready, continue to F9: Prompt Caching: When It Saves Money and When It Does Not.</p></div><a class="btn btn-lime" href="../../prompt-caching-when-it-saves-money-and-when-it-does-not/en/">Read F9</a></div>
+      <nav class="series-pager" aria-label="Series F navigation"><a class="sp-prev" href="../../terminal-tricks-find-files-read-logs-repeat-commands/en/" rel="prev"><span class="sp-dir">← Previous · F11</span><span class="sp-title">Terminal Tricks: Find Files, Read Logs, Repeat Commands</span></a><a class="sp-next" href="../../prompt-caching-when-it-saves-money-and-when-it-does-not/en/" rel="next"><span class="sp-dir">Next · F9 →</span><span class="sp-title">Prompt Caching: When It Saves Money and When It Does Not</span></a></nav><p class="sp-meta">Series F · Part 6 of 14 · <a href="../../series-hacks-tips-and-tricks/en/">See the whole series →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and FAQ on this page.</p><a class="btn btn-lime btn-block" href="#en-faq">Open the FAQ</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>Hacks, Tips and Tricks</h3><p>Series F, part 6 of 14.</p><a class="more" href="../../series-hacks-tips-and-tricks/en/">See the whole series →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">See all articles →</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../resilient-system-design-timeouts-retries-ai-fallbacks/en/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../resilient-system-design-timeouts-retries-ai-fallbacks/2026-12-09-sd6-hero-a-v1-800.webp 800w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../resilient-system-design-timeouts-retries-ai-fallbacks/2026-12-09-sd6-hero-a-v1-800.webp" width="800" height="450" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span></div><h3><a href="../../resilient-system-design-timeouts-retries-ai-fallbacks/en/">Resilient AI Design: Timeouts, Retries, and Fallbacks</a></h3><p><a class="more" href="../../resilient-system-design-timeouts-retries-ai-fallbacks/en/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../caching-and-rate-limiting-for-ai-apps/en/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../caching-and-rate-limiting-for-ai-apps/2026-12-09-sd4-hero-a-v1-800.webp 800w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../caching-and-rate-limiting-for-ai-apps/2026-12-09-sd4-hero-a-v1-800.webp" width="800" height="450" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span></div><h3><a href="../../caching-and-rate-limiting-for-ai-apps/en/">Caching and Rate Limiting for AI Apps and Agents</a></h3><p><a class="more" href="../../caching-and-rate-limiting-for-ai-apps/en/">Read article →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
+</div>
+<div lang="id" data-language="id" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="true">ID</a><a href="./" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>Developer</span></nav>
+      <p class="kicker">Serial F · Hacks, Tips and Tricks · F14 <span class="badge-draft">Draf · Pratinjau</span></p>
+      <h1>Jangan Terkunci Satu API: Siapkan Cadangan Penyedia</h1>
+      <p class="lead">Cara menghindari vendor lock-in API AI: pisahkan adaptor model, cek batas kompatibilitas OpenAI SDK di Gemini dan Claude, serta siapkan fallback aman.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2027-01-20">Perkiraan terbit 20 Jan 2027</time><span class="dot">·</span><span>5 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../t14-1.webp" width="960" height="540" alt="Ilustrasi porselen kubus aplikasi dengan dua pipa kaca melewati satu adaptor, tuas pengalih, dan dua jalur menuju server utama berbintang dan server cadangan berperisai." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">Tiga tanda kodemu sudah terkunci</a></li><li><a href="#id-s2">Pola adaptor tipis dengan variabel lingkungan dan fallback</a></li><li><a href="#id-s3">Jebakan lapisan kompatibilitas OpenAI SDK</a></li><li><a href="#id-s4">Daftar uji pindah penyedia dalam 15 menit</a></li><li><a href="#id-s5">Catatan yang mengubah keputusan</a></li><li><a href="#id-s6">Sumber dan atribusi</a></li><li><a href="#id-faq">Tanya jawab</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Bungkus semua panggilan model dalam satu modul adaptor tipis, dan simpan nama model serta base URL di variabel lingkungan.</span></li><li><span>Lapisan kompatibilitas OpenAI SDK di Gemini dan Claude punya batas. Untuk Claude, Anthropic menyebutnya untuk pengujian dan perbandingan, bukan produksi jangka panjang.</span></li><li><span>Sebelum mengandalkan cadangan, uji 5 sampai 10 prompt pentingmu di penyedia itu: format JSON, timeout, dan batas biaya.</span></li></ol></div>
+<p>Saat satu penyedia gangguan atau menaikkan harga, aplikasi kecil yang memanggil SDK-nya di puluhan berkas akan lumpuh. Panduan ini memberi pola kode yang ringan agar pindah penyedia cukup mengganti konfigurasi. Detail gateway OpenRouter ada di <a href="../../model-gateways-openrouter-pros-and-cons/en/">F2</a>. Semua fakta penyedia dicek pada 17 Des 2026 dan cepat berubah.</p>
+<h2 id="id-s1">Tiga tanda kodemu sudah terkunci</h2>
+<ol><li><strong>SDK penyedia dipanggil langsung di banyak berkas.</strong> Mengganti penyedia berarti menyunting semuanya.</li><li><strong>Bergantung pada fitur eksklusif.</strong> Contohnya tool bawaan sisi server, prompt yang disimpan di penyedia, atau format reasoning khusus. OpenAI mematikan fitur Saved Prompts (bidang <code>prompt</code>) pada 30 Nov 2026 dan menyarankan prompt dikelola di kode aplikasimu sendiri.</li><li><strong>Nama model tertanam di kode.</strong> Nama model dan base URL belum dipisah ke <code>.env</code>.</li></ol>
+<figure class="inline-fig"><img src="../t14-2.webp" width="960" height="540" alt="Diagram perbandingan Tanpa Adaptor, kode kusut memanggil penyedia dari banyak berkas, dan Adaptor Tipis, satu pintu keluar ke penyedia A atau B." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s2">Pola adaptor tipis dengan variabel lingkungan dan fallback</h2>
+<p>Letakkan seluruh panggilan AI dalam satu modul, misalnya <code>llmClient.js</code>. Modul itu menerima input standar (<code>system</code>, <code>user</code>, <code>jsonSchema</code>) dan menormalisasi respons menjadi teks plus jumlah token. Simpan semua prompt sebagai teks di repositori Git milikmu.</p>
+<p><strong>Tempat dan akun: server atau laptop, proyek Node.js milikmu, file <code>.env</code> yang tidak masuk Git.</strong> Contoh ini membaca dua penyedia dari variabel lingkungan. Isi nilainya sendiri dan jangan menuliskan kunci asli di kode.</p>
+<pre><code>const providers = [
+  { name: "utama", baseUrl: process.env.LLM_BASE_URL, apiKey: process.env.LLM_API_KEY, model: process.env.LLM_MODEL, timeoutMs: 15000 },
+  { name: "cadangan", baseUrl: process.env.LLM_BACKUP_BASE_URL, apiKey: process.env.LLM_BACKUP_API_KEY, model: process.env.LLM_BACKUP_MODEL, timeoutMs: 15000 },
+];</code></pre>
+<p>Fungsi berikut mencoba penyedia secara berurutan dengan batas waktu, dan hanya cocok untuk endpoint yang mengikuti format Chat Completions.</p>
+<pre><code>export async function generateWithFallback(prompt, providers) {
+  const errors = [];
+  for (const p of providers) {
+    try {
+      const res = await fetch(`${p.baseUrl.replace(/\/$/, "")}/chat/completions`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${p.apiKey}`
+        },
+        body: JSON.stringify({ model: p.model, messages: [{ role: "user", content: prompt }], max_tokens: 400 }),
+        signal: AbortSignal.timeout(p.timeoutMs || 15000)
+      });
+      if (!res.ok) throw new Error(`${p.name} HTTP ${res.status}`);
+      const data = await res.json();
+      return { provider: p.name, text: data.choices?.[0]?.message?.content || "" };
+    } catch (err) {
+      errors.push(`${p.name}: ${err.message}`);
+    }
+  }
+  throw new Error(`All providers failed: ${errors.join("; ")}`);
+}</code></pre>
+<p>Untuk fallback otomatis lintas penyedia dengan retry dan cooldown, LiteLLM Router mendukung fallback lintas deployment dan cooldown saat error berulang. Gateway terkelola dibahas di F2. Opini: untuk alat pribadi atau proyek belajar, pindah manual lewat variabel lingkungan sering lebih aman karena mencegah lonjakan biaya atau mutu yang tidak terlihat. Fallback otomatis lebih masuk akal untuk bot atau alur terjadwal yang harus selalu menjawab, asalkan cadangannya sudah lolos uji JSON dan punya batas biayanya sendiri (lihat <a href="../../set-api-spending-caps-and-usage-alerts/en/">F13</a>).</p>
+<h2 id="id-s3">Jebakan lapisan kompatibilitas OpenAI SDK</h2>
+<p>Mengganti <code>base_url</code> OpenAI SDK terlihat seperti jalan pintas. Per 17 Des 2026, dokumentasi resmi menyebut batas berikut.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th></th><th>Gemini</th><th>Claude</th></tr></thead><tbody><tr><td>Base URL</td><td><code>https://generativelanguage.googleapis.com/v1beta/openai/</code> dengan <code>GEMINI_API_KEY</code></td><td><code>https://api.anthropic.com/v1/</code></td></tr><tr><td>Peruntukan</td><td>Mendukung Chat Completions, structured outputs, dan Batch API</td><td>Untuk pengujian dan perbandingan, bukan produksi jangka panjang</td></tr><tr><td>Yang perlu diwaspadai</td><td>Pada Gemini 3 dan 4, reasoning tidak bisa dimatikan dengan <code>reasoning_effort</code> bernilai <code>none</code>. <code>max_tokens</code> membatasi gabungan thinking dan jawaban akhir, sehingga output bisa terpotong.</td><td>Prompt caching, <code>response_format</code>, flag <code>strict</code> pada tools, dan <code>reasoning_effort</code> diabaikan diam-diam.</td></tr></tbody></table></div>
+<p>Untuk produksi di Claude, Anthropic menyarankan SDK atau Messages API resmi, jadi adaptor tipismu sebaiknya memanggil Messages API untuk penyedia itu.</p>
+<figure class="inline-fig"><img src="../t14-3.webp" width="960" height="540" alt="Tabel visual matriks dukungan fitur lapisan kompatibilitas OpenAI SDK untuk Gemini, Claude, dan SDK native, dengan tanda centang dan peringatan kuning." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s4">Daftar uji pindah penyedia dalam 15 menit</h2>
+<p>Perkiraan: menulis satu modul adaptor tipis sejak awal biasanya menambah sekitar 30 sampai 60 menit kerja, tetapi menghemat berhari-hari refaktor saat penyedia utama gangguan. Setelah adaptor jadi, jalankan daftar ini pada penyedia cadangan.</p>
+<ol><li><strong>Konfigurasi:</strong> ganti <code>LLM_BASE_URL</code>, <code>LLM_API_KEY</code>, dan <code>LLM_MODEL</code> ke penyedia cadangan. Aplikasi harus jalan tanpa mengubah kode.</li><li><strong>Skema JSON:</strong> jalankan 5 sampai 10 prompt penting dan periksa bahwa keluarannya tetap JSON valid sesuai skemamu.</li><li><strong>Timeout:</strong> pastikan panggilan putus sesuai <code>timeoutMs</code>, bukan menggantung.</li><li><strong>Batas biaya:</strong> pasang batas keras dan alarm di penyedia cadangan sebelum dipakai.</li></ol>
+<figure class="inline-fig"><img src="../t14-4.webp" width="960" height="540" alt="Alur empat langkah daftar uji pindah penyedia dalam 15 menit: variabel lingkungan, skema JSON, timeout, dan batas biaya." loading="lazy" decoding="async" /></figure>
+<p>Setelah semuanya lolos, pindah darurat cukup mengganti konfigurasi.</p>
+<h2 id="id-s5">Catatan yang mengubah keputusan</h2>
+<ul><li>Dukungan parameter pada lapisan kompatibilitas Gemini dan Claude terus berubah mengikuti versi model baru. Selalu uji respons JSON dan pemanggilan tool pada penyedia cadangan sebelum dianggap siap.</li><li>Simpan semua prompt di repositori milikmu dan hindari fitur eksklusif penyedia untuk fungsi inti aplikasi kecil.</li></ul>
+<h2 id="id-s6">Sumber dan atribusi</h2>
+<p>Dokumentasi resmi (dicek 17 Des 2026).</p>
+<ul><li><a href="https://aistudio.google.com/docs/openai" rel="noopener">aistudio.google.com: OpenAI compatibility</a></li><li><a href="https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk" rel="noopener">platform.claude.com: OpenAI SDK compatibility</a></li><li><a href="https://developers.openai.com/api/docs/deprecations" rel="noopener">developers.openai.com: deprecations</a></li><li><a href="https://docs.litellm.ai/docs/routing" rel="noopener">docs.litellm.ai: routing</a></li></ul>
+<h2 id="id-faq">Tanya jawab</h2>
+<div class="faq-list"><details class="faq-item"><summary>Apakah cukup mengganti base_url OpenAI SDK untuk pindah ke Claude di produksi?</summary><p>Tidak disarankan untuk produksi. Dokumentasi resmi Anthropic menyatakan lapisan kompatibilitas OpenAI SDK ditujukan untuk pengujian dan perbandingan, bukan penggunaan jangka panjang. Parameter penting seperti prompt caching, response_format, dan flag strict pada tool diabaikan diam-diam, sehingga produksi sebaiknya tetap memakai adaptor yang memanggil Messages API resmi Claude.</p></details>
+<details class="faq-item"><summary>Apa batasan utama saat memakai endpoint kompatibel OpenAI milik Gemini?</summary><p>Endpoint kompatibel OpenAI di Google Gemini mendukung Chat Completions, structured outputs, dan Batch API, tetapi tetap memiliki perbedaan perilaku. Pada Gemini 3 dan 4, fitur reasoning tidak bisa dimatikan dengan reasoning_effort none, dan nilai max_tokens membatasi gabungan token berpikir serta teks jawaban akhir sehingga output bisa terpotong.</p></details>
+<details class="faq-item"><summary>Bagaimana cara tercepat menyiapkan cadangan penyedia tanpa menambah kerumitan besar?</summary><p>Buat satu berkas adaptor tunggal yang menangani semua panggilan LLM di aplikasimu, simpan nama model dan base URL di variabel lingkungan, lalu simpan semua prompt sebagai teks di repositori Git. Uji 5 sampai 10 contoh prompt penting pada penyedia cadangan agar perpindahan darurat cukup mengganti konfigurasi.</p></details>
+<details class="faq-item"><summary>Kapan sebaiknya memakai fallback otomatis dibanding pindah penyedia secara manual?</summary><p>Fallback otomatis berguna untuk layanan yang harus selalu menjawab, seperti bot layanan pelanggan atau alur kerja terjadwal, asalkan penyedia cadangan sudah lolos uji format JSON dan batas biaya. Untuk alat pribadi atau proyek belajar, perpindahan manual lewat variabel lingkungan sering lebih aman karena mencegah tagihan tak terduga.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke F9</h2><p>Setelah jalur cadangan siap, lanjut ke F9: Prompt Caching: Kapan Menghemat dan Kapan Tidak.</p></div><a class="btn btn-lime" href="../../prompt-caching-when-it-saves-money-and-when-it-does-not/en/">Baca F9</a></div>
+      <nav class="series-pager" aria-label="Navigasi Serial F"><a class="sp-prev" href="../../terminal-tricks-find-files-read-logs-repeat-commands/en/" rel="prev"><span class="sp-dir">← Sebelumnya · F11</span><span class="sp-title">Trik Terminal: Cari File, Baca Log, Ulangi Perintah</span></a><a class="sp-next" href="../../prompt-caching-when-it-saves-money-and-when-it-does-not/en/" rel="next"><span class="sp-dir">Berikutnya · F9 →</span><span class="sp-title">Prompt Caching: Kapan Menghemat dan Kapan Tidak</span></a></nav><p class="sp-meta">Serial F · Bagian 6 dari 14 · <a href="../../series-hacks-tips-and-tricks/en/">Lihat seluruh serial →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Ringkasan</p><h3>Ingin versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class="btn btn-lime btn-block" href="#id-faq">Buka tanya jawab</a></div>
+    <div class="side-card"><p class="kicker">// Serial</p><h3>Hacks, Tips and Tricks</h3><p>Serial F, bagian 6 dari 14.</p><a class="more" href="../../series-hacks-tips-and-tricks/en/">Lihat seluruh serial →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">Lihat semua artikel →</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../resilient-system-design-timeouts-retries-ai-fallbacks/en/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../resilient-system-design-timeouts-retries-ai-fallbacks/2026-12-09-sd6-hero-a-v1-800.webp 800w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../resilient-system-design-timeouts-retries-ai-fallbacks/2026-12-09-sd6-hero-a-v1-800.webp" width="800" height="450" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span></div><h3><a href="../../resilient-system-design-timeouts-retries-ai-fallbacks/en/">Desain Tahan Gagal: Timeout, Retry, dan Fallback AI</a></h3><p><a class="more" href="../../resilient-system-design-timeouts-retries-ai-fallbacks/en/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../caching-and-rate-limiting-for-ai-apps/en/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../caching-and-rate-limiting-for-ai-apps/2026-12-09-sd4-hero-a-v1-800.webp 800w" sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 900px) calc((100vw - 62px) / 2), (max-width: 1239px) calc((100vw - 84px) / 3), 385px" /><img src="../../caching-and-rate-limiting-for-ai-apps/2026-12-09-sd4-hero-a-v1-800.webp" width="800" height="450" alt="" loading="lazy" /></picture></a><div class="card-body"><div class="card-top"><span class="cat">System Design</span></div><h3><a href="../../caching-and-rate-limiting-for-ai-apps/en/">Caching dan Rate Limiting untuk Aplikasi dan Agent AI</a></h3><p><a class="more" href="../../caching-and-rate-limiting-for-ai-apps/en/">Baca artikel →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body></html>

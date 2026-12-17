@@ -1,0 +1,117 @@
+{
+  "slug": "avoid-api-lock-in-plan-a-backup-provider",
+  "status": "draft",
+  "series": "F",
+  "date": "2027-01-20",
+  "dateLabel": {
+    "id": "Perkiraan terbit",
+    "en": "Planned"
+  },
+  "catLabel": {
+    "id": "Developer",
+    "en": "Developer"
+  },
+  "cat": "design",
+  "readMin": {
+    "id": 5,
+    "en": 5
+  },
+  "hero": "t14-1",
+  "seo": {
+    "ogImage": "t14-1.webp",
+    "twitterImage": "t14-1.webp",
+    "ldImage": "t14-1.webp",
+    "dateModified": "2026-12-17"
+  },
+  "related": [
+    "resilient-system-design-timeouts-retries-ai-fallbacks",
+    "caching-and-rate-limiting-for-ai-apps"
+  ],
+  "card": {
+    "id": "Cara menghindari vendor lock-in API AI: pisahkan adaptor model, cek batas kompatibilitas OpenAI SDK di Gemini dan Claude, serta siapkan fallback aman.",
+    "en": "Avoid AI API vendor lock-in: isolate a thin model adapter, understand OpenAI SDK limits on Gemini and Claude, and build a tested backup provider path."
+  },
+  "sc": {
+    "cat": {
+      "id": "Developer",
+      "en": "Developer"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa merencanakan penyedia API cadangan.",
+      "en": "After reading, you can plan for a backup API provider."
+    },
+    "lvl": "mid",
+    "date": {
+      "id": "Perkiraan terbit: 20 Jan 2027",
+      "en": "Est. publish: 20 Jan 2027"
+    }
+  },
+  "code": "F14",
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Jangan Terkunci Satu API: Siapkan Cadangan Penyedia",
+      "en": "Avoid API Lock-in: Plan a Backup Provider"
+    }
+  },
+  "imgAlt": {
+    "id": "Ilustrasi porselen kubus aplikasi dengan dua pipa kaca melewati satu adaptor, tuas pengalih, dan dua jalur menuju server utama berbintang dan server cadangan berperisai.",
+    "en": "Porcelain illustration of an app cube with two glass pipes passing through one adapter, a toggle lever, and two routes leading to a main server marked with a star and a backup server marked with a shield."
+  },
+  "rm": {
+    "sum": {
+      "en": "Prepare a backup provider so your app keeps running when one API fails.",
+      "id": "Menyiapkan penyedia cadangan agar aplikasi tetap jalan saat satu API bermasalah."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Intermediate"
+        ],
+        [
+          "Schedule",
+          "Estimated 20 Jan 2027"
+        ],
+        [
+          "Type",
+          "Evergreen"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Menengah"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 20 Jan 2027"
+        ],
+        [
+          "Jenis",
+          "Evergreen"
+        ]
+      ]
+    }
+  },
+  "idx": {
+    "cat": "developer",
+    "level": "mid",
+    "tags": "llm api adapter fallback openai sdk compatibility",
+    "sTag": {
+      "id": {
+        "text": "Serial F · 6/14",
+        "title": "Bagian 6 dari 14, Serial F"
+      },
+      "en": {
+        "text": "Series F · 6/14",
+        "title": "Part 6 of 14, Series F"
+      }
+    }
+  },
+  "glosarium": [
+    "fallback-model-routing-ai",
+    "timeout",
+    "ai-gateway"
+  ]
+}

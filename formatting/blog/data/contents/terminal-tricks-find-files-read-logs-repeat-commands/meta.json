@@ -1,0 +1,118 @@
+{
+  "slug": "terminal-tricks-find-files-read-logs-repeat-commands",
+  "status": "draft",
+  "series": "F",
+  "date": "2027-01-13",
+  "dateLabel": {
+    "id": "Perkiraan terbit",
+    "en": "Planned"
+  },
+  "catLabel": {
+    "id": "Produktivitas",
+    "en": "Productivity"
+  },
+  "cat": "infra",
+  "readMin": {
+    "id": 5,
+    "en": 5
+  },
+  "hero": "t11-1",
+  "seo": {
+    "ogImage": "t11-1.webp",
+    "twitterImage": "t11-1.webp",
+    "ldImage": "t11-1.webp",
+    "dateModified": "2026-12-17"
+  },
+  "related": [
+    "secure-new-vps-10-minutes-ssh-firewall-updates",
+    "monitor-vps-apps-and-security-updates"
+  ],
+  "card": {
+    "id": "Kumpulan trik terminal Linux untuk pemula dan builder: cari file dengan find, saring log pakai grep dan journalctl, serta ulangi perintah cepat lewat Ctrl+R.",
+    "en": "Practical Linux terminal tricks for beginners and builders: locate files with find, filter logs using grep and journalctl, and repeat commands with Ctrl+R."
+  },
+  "sc": {
+    "cat": {
+      "id": "Produktivitas",
+      "en": "Productivity"
+    },
+    "out": {
+      "id": "Setelah membaca, kamu bisa mencari file melalui terminal.",
+      "en": "After reading, you can find files using the terminal."
+    },
+    "lvl": "beg",
+    "date": {
+      "id": "Perkiraan terbit: 13 Jan 2027",
+      "en": "Est. publish: 13 Jan 2027"
+    }
+  },
+  "code": "F11",
+  "route": {
+    "lane": "main",
+    "title": {
+      "id": "Trik Terminal: Cari File, Baca Log, Ulangi Perintah",
+      "en": "Terminal Tricks: Find Files, Read Logs, Repeat Commands"
+    }
+  },
+  "imgAlt": {
+    "id": "Ilustrasi porselen monitor retro berisi perintah find, logs, dan repeat, dengan kaca pembesar di atas kartu berkas dan gulungan kertas log.",
+    "en": "Porcelain illustration of a retro monitor showing the commands find, logs, and repeat, with a magnifying glass over a file card and a roll of log paper."
+  },
+  "rm": {
+    "sum": {
+      "en": "The terminal commands that save the most time when running a server.",
+      "id": "Perintah terminal yang paling sering menghemat waktu saat mengurus server."
+    },
+    "meta": {
+      "en": [
+        [
+          "Level",
+          "Beginner"
+        ],
+        [
+          "Schedule",
+          "Estimated 13 Jan 2027"
+        ],
+        [
+          "Type",
+          "Evergreen"
+        ]
+      ],
+      "id": [
+        [
+          "Level",
+          "Pemula"
+        ],
+        [
+          "Jadwal",
+          "Perkiraan 13 Jan 2027"
+        ],
+        [
+          "Jenis",
+          "Evergreen"
+        ]
+      ]
+    }
+  },
+  "idx": {
+    "cat": "security",
+    "level": "beg",
+    "tags": "terminal linux find grep journalctl bash",
+    "sTag": {
+      "id": {
+        "text": "Serial F · 5/14",
+        "title": "Bagian 5 dari 14, Serial F"
+      },
+      "en": {
+        "text": "Series F · 5/14",
+        "title": "Part 5 of 14, Series F"
+      }
+    }
+  },
+  "glosarium": [
+    "log",
+    "journalctl",
+    "access-log",
+    "systemd"
+  ]
+}
