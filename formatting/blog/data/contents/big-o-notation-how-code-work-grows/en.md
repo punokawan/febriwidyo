@@ -31,7 +31,7 @@ Big O does not replace real measurement. Use it to filter out dangerous patterns
 
 The plain version: Big O describes the **shape of the curve** of how the number of steps grows with input size `n`.
 
-The formal version, from the NIST Dictionary of Algorithms and Data Structures (entry modified 6 September 2019, checked 17 Dec 2026): `f(n) = O(g(n))` means there are constants `c` and `k` such that `0 <= f(n) <= c * g(n)` for all `n >= k`. In other words, `g(n)` is an **asymptotic upper bound**: for large enough `n`, `f(n)` never exceeds a multiple of `g(n)`.
+The formal version, from the NIST Dictionary of Algorithms and Data Structures (entry modified 6 September 2019, checked 17 Dec 2026): `f(n) = O(g(n))` means there are positive constants `c` and `k` such that `0 <= f(n) <= c * g(n)` for all `n >= k`. In other words, `g(n)` is an **asymptotic upper bound**: for large enough `n`, `f(n)` never exceeds a multiple of `g(n)`.
 
 Two simplification rules follow from that definition:
 
@@ -82,12 +82,12 @@ The Python documentation notes that a `set` lookup is `O(n)` in the worst case w
 
 ```python
 def find_duplicates_nested(items):
-    duplicates = []
+    duplicates = set()
     for i in range(len(items)):
         for j in range(i + 1, len(items)):
-            if items[i] == items[j] and items[i] not in duplicates:
-                duplicates.append(items[i])
-    return duplicates
+            if items[i] == items[j]:
+                duplicates.add(items[i])
+    return list(duplicates)
 
 def find_duplicates_set(items):
     seen = set()
@@ -156,7 +156,7 @@ According to the official Python 3 built-in time complexity documentation, `x in
 ## Sources {#s7}
 
 - NIST DADS, [big-O notation](https://xlinux.nist.gov/dads/HTML/bigOnotation.html), modified 6 September 2019, checked 17 Dec 2026.
-- NIST DADS, [Theta](https://xlinux.nist.gov/dads/HTML/theta.html), modified 24 February 2016, and [complexity](https://xlinux.nist.gov/dads/HTML/complexity.html), checked 17 Dec 2026.
+- NIST DADS, [Theta](https://xlinux.nist.gov/dads/HTML/theta.html), modified 24 February 2016, and [complexity](https://xlinux.nist.gov/dads/HTML/complexity.html) (modified 17 December 2004), checked 17 Dec 2026.
 - Python 3.15.3, [Time complexity of operations on built-in types](https://docs.python.org/3/builtins/time-complexity.html), updated 16 Dec 2026, checked 17 Dec 2026.
 - Python 3.15.3, [timeit](https://docs.python.org/3/library/timeit.html), updated 16 Dec 2026, checked 17 Dec 2026.
 - MIT OpenCourseWare, [6.006 Introduction to Algorithms, Spring 2020](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/), checked 17 Dec 2026.

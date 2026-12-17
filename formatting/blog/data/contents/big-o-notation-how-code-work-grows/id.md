@@ -31,7 +31,7 @@ Big O tidak menggantikan pengukuran nyata. Pakai Big O untuk menyaring pola yang
 
 Versi awamnya: Big O menggambarkan **bentuk kurva** pertumbuhan jumlah langkah terhadap ukuran data `n`.
 
-Versi resminya, dari NIST Dictionary of Algorithms and Data Structures (entri diubah 6 September 2019, dicek 17 Des 2026): `f(n) = O(g(n))` berarti ada konstanta `c` dan `k` sehingga `0 <= f(n) <= c * g(n)` untuk semua `n >= k`. Dengan kata lain, `g(n)` adalah **batas atas asimtotik**: untuk `n` yang cukup besar, `f(n)` tidak akan melewati kelipatan `g(n)`.
+Versi resminya, dari NIST Dictionary of Algorithms and Data Structures (entri diubah 6 September 2019, dicek 17 Des 2026): `f(n) = O(g(n))` berarti ada konstanta positif `c` dan `k` sehingga `0 <= f(n) <= c * g(n)` untuk semua `n >= k`. Dengan kata lain, `g(n)` adalah **batas atas asimtotik**: untuk `n` yang cukup besar, `f(n)` tidak akan melewati kelipatan `g(n)`.
 
 Dari definisi itu lahir dua aturan penyederhanaan:
 
@@ -82,12 +82,12 @@ Dokumentasi Python mencatat bahwa kasus terburuk `set` adalah `O(n)` bila terjad
 
 ```python
 def find_duplicates_nested(items):
-    duplicates = []
+    duplicates = set()
     for i in range(len(items)):
         for j in range(i + 1, len(items)):
-            if items[i] == items[j] and items[i] not in duplicates:
-                duplicates.append(items[i])
-    return duplicates
+            if items[i] == items[j]:
+                duplicates.add(items[i])
+    return list(duplicates)
 
 def find_duplicates_set(items):
     seen = set()
@@ -156,7 +156,7 @@ Menurut dokumentasi resmi Python 3 tentang kompleksitas tipe bawaan, pencarian `
 ## Sumber {#s7}
 
 - NIST DADS, [big-O notation](https://xlinux.nist.gov/dads/HTML/bigOnotation.html), diubah 6 September 2019, dicek 17 Des 2026.
-- NIST DADS, [Theta](https://xlinux.nist.gov/dads/HTML/theta.html), diubah 24 Februari 2016, dan [complexity](https://xlinux.nist.gov/dads/HTML/complexity.html), dicek 17 Des 2026.
+- NIST DADS, [Theta](https://xlinux.nist.gov/dads/HTML/theta.html), diubah 24 Februari 2016, dan [complexity](https://xlinux.nist.gov/dads/HTML/complexity.html) (diubah 17 Desember 2004), dicek 17 Des 2026.
 - Python 3.15.3, [Time complexity of operations on built-in types](https://docs.python.org/3/builtins/time-complexity.html), diperbarui 16 Des 2026, dicek 17 Des 2026.
 - Python 3.15.3, [timeit](https://docs.python.org/3/library/timeit.html), diperbarui 16 Des 2026, dicek 17 Des 2026.
 - MIT OpenCourseWare, [6.006 Introduction to Algorithms, Spring 2020](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/), dicek 17 Des 2026.

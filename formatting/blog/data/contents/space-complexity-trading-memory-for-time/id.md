@@ -30,7 +30,7 @@ Ada satu pembedaan yang membantu:
 - **Memori input**: ruang untuk data asli yang diberikan kepada fungsi.
 - **Memori tambahan (auxiliary space)**: ruang ekstra yang dialokasikan kodemu saat berjalan, seperti `set`, salinan daftar, atau tumpukan pemanggilan fungsi.
 
-Kode yang bekerja langsung pada input dengan memori tambahan kecil disebut bekerja **in-place** (NIST DADS, entri in-place sort, diubah 15 Maret 2004, dicek 17 Des 2026). NIST juga mencatat bahwa kompleksitas mencakup sumber daya memori, tidak hanya waktu.
+Kode yang bekerja langsung pada input dengan memori tambahan kecil disebut bekerja **in-place** (NIST DADS, entri in-place sort, diubah 15 Maret 2004, dicek 17 Des 2026). NIST juga mencatat bahwa kompleksitas mencakup sumber daya memori, tidak hanya waktu (NIST DADS, entri complexity, diubah 17 Desember 2004, dicek 17 Des 2026).
 
 ## 1. Sumber penggunaan memori yang sering luput saat membaca kode {#s2}
 
@@ -166,7 +166,7 @@ Dokumentasi resmi Python 3 menyatakan `@functools.cache` setara dengan `lru_cach
 - Python 3.15.3, [functools.lru_cache dan functools.cache](https://docs.python.org/3/library/functools.html), diperbarui 16 Des 2026, dicek 17 Des 2026.
 - Python 3.15.3, [sys.getsizeof](https://docs.python.org/3/library/sys.html), diperbarui 16 Des 2026, dicek 17 Des 2026.
 - Python 3.15.3, [Glossary: generator iterator, generator expression](https://docs.python.org/3/glossary.html), diperbarui 16 Des 2026, dicek 17 Des 2026.
-- NIST DADS, [complexity](https://xlinux.nist.gov/dads/HTML/complexity.html) dan [in-place sort](https://xlinux.nist.gov/dads/HTML/inplacesort.html), diubah 15 Maret 2004, dicek 17 Des 2026.
+- NIST DADS, [complexity](https://xlinux.nist.gov/dads/HTML/complexity.html) (diubah 17 Desember 2004) dan [in-place sort](https://xlinux.nist.gov/dads/HTML/inplacesort.html) (diubah 15 Maret 2004), dicek 17 Des 2026.
 
 ## Artikel terkait {#s8}
 

@@ -30,7 +30,7 @@ One distinction helps:
 - **Input memory**: the space for the original data handed to the function.
 - **Auxiliary space**: the extra space your code allocates while running, such as a `set`, a list copy, or the function call stack.
 
-Code that works directly on its input with small auxiliary memory is called **in-place** (NIST DADS, in-place sort entry, modified 15 March 2004, checked 17 Dec 2026). NIST also notes that complexity covers memory resources, not only time.
+Code that works directly on its input with small auxiliary memory is called **in-place** (NIST DADS, in-place sort entry, modified 15 March 2004, checked 17 Dec 2026). NIST also notes that complexity covers memory resources, not only time (NIST DADS, complexity entry, modified 17 December 2004, checked 17 Dec 2026).
 
 ## 1. Sources of memory use that are easy to miss when reading code {#s2}
 
@@ -166,10 +166,10 @@ Official Python 3 documentation notes that `@functools.cache` is equivalent to `
 - Python 3.15.3, [functools.lru_cache and functools.cache](https://docs.python.org/3/library/functools.html), updated 16 Dec 2026, checked 17 Dec 2026.
 - Python 3.15.3, [sys.getsizeof](https://docs.python.org/3/library/sys.html), updated 16 Dec 2026, checked 17 Dec 2026.
 - Python 3.15.3, [Glossary: generator iterator, generator expression](https://docs.python.org/3/glossary.html), updated 16 Dec 2026, checked 17 Dec 2026.
-- NIST DADS, [complexity](https://xlinux.nist.gov/dads/HTML/complexity.html) and [in-place sort](https://xlinux.nist.gov/dads/HTML/inplacesort.html), modified 15 March 2004, checked 17 Dec 2026.
+- NIST DADS, [complexity](https://xlinux.nist.gov/dads/HTML/complexity.html) (modified 17 December 2004) and [in-place sort](https://xlinux.nist.gov/dads/HTML/inplacesort.html) (modified 15 March 2004), checked 17 Dec 2026.
 
 ## Related articles {#s8}
 
 - Previous: **E2, Time Complexity: Count Steps in Python Code**.
-- Next: **E4, List, Dict, Set, Stack, Queue: Choose the Right One**.
+- Next: **E4, List, Dict, Set, Stack, Queue: Choose Wisely**.
 - [Caching and Rate Limiting for AI Apps and Agents](slug:caching-and-rate-limiting-for-ai-apps)

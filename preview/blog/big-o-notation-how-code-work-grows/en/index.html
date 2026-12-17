@@ -145,7 +145,7 @@
 <p>Big O does not replace real measurement. Use it to filter out dangerous patterns before you write the code, then measure to confirm.</p>
 <h2 id="en-s2">1. What Big O notation is, and why constants are ignored</h2>
 <p>The plain version: Big O describes the <strong>shape of the curve</strong> of how the number of steps grows with input size <code>n</code>.</p>
-<p>The formal version, from the NIST Dictionary of Algorithms and Data Structures (entry modified 6 September 2019, checked 17 Dec 2026): <code>f(n) = O(g(n))</code> means there are constants <code>c</code> and <code>k</code> such that <code>0 &lt;= f(n) &lt;= c * g(n)</code> for all <code>n &gt;= k</code>. In other words, <code>g(n)</code> is an <strong>asymptotic upper bound</strong>: for large enough <code>n</code>, <code>f(n)</code> never exceeds a multiple of <code>g(n)</code>.</p>
+<p>The formal version, from the NIST Dictionary of Algorithms and Data Structures (entry modified 6 September 2019, checked 17 Dec 2026): <code>f(n) = O(g(n))</code> means there are positive constants <code>c</code> and <code>k</code> such that <code>0 &lt;= f(n) &lt;= c * g(n)</code> for all <code>n &gt;= k</code>. In other words, <code>g(n)</code> is an <strong>asymptotic upper bound</strong>: for large enough <code>n</code>, <code>f(n)</code> never exceeds a multiple of <code>g(n)</code>.</p>
 <p>Two simplification rules follow from that definition:</p>
 <ol><li><strong>Drop constant multipliers.</strong> <code>3n</code> and <code>100n</code> are both <code>O(n)</code>.</li><li><strong>Drop smaller terms.</strong> The NIST example: <code>n^2 + 3n + 4</code> is <code>O(n^2)</code>, because the <code>n^2</code> term dominates when <code>n</code> is large.</li></ol>
 <p>Two clarifications that often confuse beginners:</p>
@@ -165,12 +165,12 @@ found_in_set = target in items_set     # average O(1)</code></pre>
 <p>The Python documentation notes that a <code>set</code> lookup is <code>O(n)</code> in the worst case when every key collides. On ordinary data, what you see is the average <code>O(1)</code>.</p>
 <p><strong>Example 3: detecting duplicates, <code>O(n^2)</code> vs <code>O(n)</code>.</strong></p>
 <pre><code>def find_duplicates_nested(items):
-    duplicates = []
+    duplicates = set()
     for i in range(len(items)):
         for j in range(i + 1, len(items)):
-            if items[i] == items[j] and items[i] not in duplicates:
-                duplicates.append(items[i])
-    return duplicates
+            if items[i] == items[j]:
+                duplicates.add(items[i])
+    return list(duplicates)
 
 def find_duplicates_set(items):
     seen = set()
@@ -213,7 +213,7 @@ for n in (500, 1000, 2000):
 <details class="faq-item"><summary>Does Big O always mean the worst-case runtime of an algorithm?</summary><p>Not strictly. Mathematically, Big O denotes an asymptotic upper bound on a growth function rather than a synonym for worst case. You can apply Big O to bound best-case, average-case, or worst-case behavior separately. In day-to-day engineering, developers often pair Big O with worst-case inputs so services stay responsive even under unfriendly data.</p></details>
 <details class="faq-item"><summary>Why is <code>x in list</code> much slower than <code>x in set</code> on large datasets?</summary><p>According to the official Python 3 built-in time complexity documentation, <code>x in list</code> scans items sequentially in <code>O(n)</code> time. By contrast, a Python <code>set</code> uses a hash table, making <code>x in set</code> an average <code>O(1)</code> lookup unless extreme hash collisions occur. Once your collection reaches tens of thousands of items, that scaling gap becomes immediately visible.</p></details></div>
 <h2 id="en-s7">Sources</h2>
-<ul><li>NIST DADS, <a href="https://xlinux.nist.gov/dads/HTML/bigOnotation.html" rel="noopener">big-O notation</a>, modified 6 September 2019, checked 17 Dec 2026.</li><li>NIST DADS, <a href="https://xlinux.nist.gov/dads/HTML/theta.html" rel="noopener">Theta</a>, modified 24 February 2016, and <a href="https://xlinux.nist.gov/dads/HTML/complexity.html" rel="noopener">complexity</a>, checked 17 Dec 2026.</li><li>Python 3.15.3, <a href="https://docs.python.org/3/builtins/time-complexity.html" rel="noopener">Time complexity of operations on built-in types</a>, updated 16 Dec 2026, checked 17 Dec 2026.</li><li>Python 3.15.3, <a href="https://docs.python.org/3/library/timeit.html" rel="noopener">timeit</a>, updated 16 Dec 2026, checked 17 Dec 2026.</li><li>MIT OpenCourseWare, <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/" rel="noopener">6.006 Introduction to Algorithms, Spring 2020</a>, checked 17 Dec 2026.</li></ul>
+<ul><li>NIST DADS, <a href="https://xlinux.nist.gov/dads/HTML/bigOnotation.html" rel="noopener">big-O notation</a>, modified 6 September 2019, checked 17 Dec 2026.</li><li>NIST DADS, <a href="https://xlinux.nist.gov/dads/HTML/theta.html" rel="noopener">Theta</a>, modified 24 February 2016, and <a href="https://xlinux.nist.gov/dads/HTML/complexity.html" rel="noopener">complexity</a> (modified 17 December 2004), checked 17 Dec 2026.</li><li>Python 3.15.3, <a href="https://docs.python.org/3/builtins/time-complexity.html" rel="noopener">Time complexity of operations on built-in types</a>, updated 16 Dec 2026, checked 17 Dec 2026.</li><li>Python 3.15.3, <a href="https://docs.python.org/3/library/timeit.html" rel="noopener">timeit</a>, updated 16 Dec 2026, checked 17 Dec 2026.</li><li>MIT OpenCourseWare, <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/" rel="noopener">6.006 Introduction to Algorithms, Spring 2020</a>, checked 17 Dec 2026.</li></ul>
 <h2 id="en-s8">Related articles</h2>
 <ul><li>Next in Series E: <strong>E2, Time Complexity: Count Steps in Python Code</strong>.</li><li><a href="../../system-design-basics-for-ai-builders/en/">System Design Basics for AI Beginners and Builders</a></li><li>Safe and Controlled Vibe Coding: Spec-Driven Workflows, Git Checkpoints, Automated Tests, and Secret Protection</li></ul>
 
@@ -263,7 +263,7 @@ for n in (500, 1000, 2000):
 <p>Big O tidak menggantikan pengukuran nyata. Pakai Big O untuk menyaring pola yang berbahaya sebelum menulis kode, lalu pakai pengukuran untuk memastikan.</p>
 <h2 id="id-s2">1. Apa itu notasi Big O dan mengapa konstanta diabaikan</h2>
 <p>Versi awamnya: Big O menggambarkan <strong>bentuk kurva</strong> pertumbuhan jumlah langkah terhadap ukuran data <code>n</code>.</p>
-<p>Versi resminya, dari NIST Dictionary of Algorithms and Data Structures (entri diubah 6 September 2019, dicek 17 Des 2026): <code>f(n) = O(g(n))</code> berarti ada konstanta <code>c</code> dan <code>k</code> sehingga <code>0 &lt;= f(n) &lt;= c * g(n)</code> untuk semua <code>n &gt;= k</code>. Dengan kata lain, <code>g(n)</code> adalah <strong>batas atas asimtotik</strong>: untuk <code>n</code> yang cukup besar, <code>f(n)</code> tidak akan melewati kelipatan <code>g(n)</code>.</p>
+<p>Versi resminya, dari NIST Dictionary of Algorithms and Data Structures (entri diubah 6 September 2019, dicek 17 Des 2026): <code>f(n) = O(g(n))</code> berarti ada konstanta positif <code>c</code> dan <code>k</code> sehingga <code>0 &lt;= f(n) &lt;= c * g(n)</code> untuk semua <code>n &gt;= k</code>. Dengan kata lain, <code>g(n)</code> adalah <strong>batas atas asimtotik</strong>: untuk <code>n</code> yang cukup besar, <code>f(n)</code> tidak akan melewati kelipatan <code>g(n)</code>.</p>
 <p>Dari definisi itu lahir dua aturan penyederhanaan:</p>
 <ol><li><strong>Buang konstanta pengali.</strong> <code>3n</code> dan <code>100n</code> sama-sama <code>O(n)</code>.</li><li><strong>Buang suku yang lebih kecil.</strong> Contoh dari NIST: <code>n^2 + 3n + 4</code> adalah <code>O(n^2)</code>, karena suku <code>n^2</code> mendominasi saat <code>n</code> besar.</li></ol>
 <p>Dua klarifikasi yang sering membingungkan pemula:</p>
@@ -283,12 +283,12 @@ found_in_set = target in items_set     # rata-rata O(1)</code></pre>
 <p>Dokumentasi Python mencatat bahwa kasus terburuk <code>set</code> adalah <code>O(n)</code> bila terjadi kolisi hash total. Pada data biasa, yang kamu temui adalah rata-rata <code>O(1)</code>.</p>
 <p><strong>Contoh 3: mendeteksi duplikat, <code>O(n^2)</code> lawan <code>O(n)</code>.</strong></p>
 <pre><code>def find_duplicates_nested(items):
-    duplicates = []
+    duplicates = set()
     for i in range(len(items)):
         for j in range(i + 1, len(items)):
-            if items[i] == items[j] and items[i] not in duplicates:
-                duplicates.append(items[i])
-    return duplicates
+            if items[i] == items[j]:
+                duplicates.add(items[i])
+    return list(duplicates)
 
 def find_duplicates_set(items):
     seen = set()
@@ -331,7 +331,7 @@ for n in (500, 1000, 2000):
 <details class="faq-item"><summary>Apakah Big O selalu sama dengan kasus terburuk (worst case)?</summary><p>Tidak selalu. Big O secara matematis berarti batas atas asimtotik dari suatu fungsi, bukan sinonim otomatis untuk kasus terburuk. Kamu bisa memakai notasi Big O untuk menyatakan batas atas pada kasus terbaik, kasus rata-rata, maupun kasus terburuk. Dalam praktik rekayasa sehari-hari, banyak orang memang paling sering menerapkan Big O pada kasus terburuk agar sistem tetap aman.</p></details>
 <details class="faq-item"><summary>Mengapa <code>x in list</code> jauh lebih lambat dibanding <code>x in set</code> saat data besar?</summary><p>Menurut dokumentasi resmi Python 3 tentang kompleksitas tipe bawaan, pencarian <code>x in list</code> memeriksa elemen satu per satu dari awal hingga akhir sehingga berbiaya <code>O(n)</code>. Sebaliknya, <code>set</code> memakai tabel hash sehingga pencarian <code>x in set</code> rata-rata berbiaya <code>O(1)</code>. Pada ratusan ribu item, perbedaan pertumbuhan ini terasa langsung sebagai jeda yang nyata.</p></details></div>
 <h2 id="id-s7">Sumber</h2>
-<ul><li>NIST DADS, <a href="https://xlinux.nist.gov/dads/HTML/bigOnotation.html" rel="noopener">big-O notation</a>, diubah 6 September 2019, dicek 17 Des 2026.</li><li>NIST DADS, <a href="https://xlinux.nist.gov/dads/HTML/theta.html" rel="noopener">Theta</a>, diubah 24 Februari 2016, dan <a href="https://xlinux.nist.gov/dads/HTML/complexity.html" rel="noopener">complexity</a>, dicek 17 Des 2026.</li><li>Python 3.15.3, <a href="https://docs.python.org/3/builtins/time-complexity.html" rel="noopener">Time complexity of operations on built-in types</a>, diperbarui 16 Des 2026, dicek 17 Des 2026.</li><li>Python 3.15.3, <a href="https://docs.python.org/3/library/timeit.html" rel="noopener">timeit</a>, diperbarui 16 Des 2026, dicek 17 Des 2026.</li><li>MIT OpenCourseWare, <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/" rel="noopener">6.006 Introduction to Algorithms, Spring 2020</a>, dicek 17 Des 2026.</li></ul>
+<ul><li>NIST DADS, <a href="https://xlinux.nist.gov/dads/HTML/bigOnotation.html" rel="noopener">big-O notation</a>, diubah 6 September 2019, dicek 17 Des 2026.</li><li>NIST DADS, <a href="https://xlinux.nist.gov/dads/HTML/theta.html" rel="noopener">Theta</a>, diubah 24 Februari 2016, dan <a href="https://xlinux.nist.gov/dads/HTML/complexity.html" rel="noopener">complexity</a> (diubah 17 Desember 2004), dicek 17 Des 2026.</li><li>Python 3.15.3, <a href="https://docs.python.org/3/builtins/time-complexity.html" rel="noopener">Time complexity of operations on built-in types</a>, diperbarui 16 Des 2026, dicek 17 Des 2026.</li><li>Python 3.15.3, <a href="https://docs.python.org/3/library/timeit.html" rel="noopener">timeit</a>, diperbarui 16 Des 2026, dicek 17 Des 2026.</li><li>MIT OpenCourseWare, <a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/" rel="noopener">6.006 Introduction to Algorithms, Spring 2020</a>, dicek 17 Des 2026.</li></ul>
 <h2 id="id-s8">Artikel terkait</h2>
 <ul><li>Berikutnya di Serial E: <strong>E2, Time Complexity: Hitung Langkah Kode Python</strong>.</li><li><a href="../../system-design-basics-for-ai-builders/en/">Peta Dasar System Design untuk Pemula AI dan Builder</a></li><li>Vibe Coding yang Aman dan Terkendali: Alur Kerja Spec, Git, Tes Otomatis, dan Anti Bocor Rahasia</li></ul>
 
