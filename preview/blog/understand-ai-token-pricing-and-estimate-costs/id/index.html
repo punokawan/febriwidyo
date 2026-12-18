@@ -153,7 +153,7 @@
 <h3>2. Thinking tokens</h3>
 <p>Reasoning models produce internal thinking tokens. These are billed at the output rate even when some of them are never shown to the user.</p>
 <h3>3. Long-context thresholds</h3>
-<p>Some models raise the price of the whole request once the context passes a threshold. Examples from the official pricing pages: <code>gpt-6.3-astra</code> above 272K input tokens becomes $16 for input and $60 for output, and <code>gemini-3.1-pro-preview</code> above 200K rises from $2 and $12 to $4 and $18.</p>
+<p>Some models raise the price of the whole request once the context passes a threshold. Examples from the official pricing pages: <code>gpt-6.3-astra</code> above 272K input tokens uses OpenAI's long-context rate table (see its official pricing page), and <code>gemini-3.1-pro-preview</code> above 200K rises from $2 and $12 to $4 and $18.</p>
 <h3>4. Caching and the Batch API</h3>
 <p>OpenAI, Claude, and Gemini all give a 50% discount on the Batch API, which is asynchronous processing with a 24-hour completion window. On Claude, this discount can stack with prompt caching. The deeper caching math is covered in <a href="../../prompt-caching-when-it-saves-money-and-when-it-does-not/id/">F9</a>.</p>
 <h3>5. Built-in tools and multimodal input</h3>
@@ -258,7 +258,7 @@
 <h3>2. Token berpikir</h3>
 <p>Model penalaran menghasilkan token berpikir internal. Token ini ditagih pada tarif output walau sebagian tidak ditampilkan ke pengguna.</p>
 <h3>3. Ambang konteks panjang</h3>
-<p>Beberapa model menaikkan tarif seluruh permintaan setelah konteks melewati ambang tertentu. Contoh dari halaman harga resmi: <code>gpt-6.3-astra</code> di atas 272K token input menjadi $16 untuk input dan $60 untuk output, dan <code>gemini-3.1-pro-preview</code> di atas 200K naik dari $2 dan $12 menjadi $4 dan $18.</p>
+<p>Beberapa model menaikkan tarif seluruh permintaan setelah konteks melewati ambang tertentu. Contoh dari halaman harga resmi: <code>gpt-6.3-astra</code> di atas 272K token input memakai tabel tarif konteks panjang OpenAI (lihat halaman harga resminya), dan <code>gemini-3.1-pro-preview</code> di atas 200K naik dari $2 dan $12 menjadi $4 dan $18.</p>
 <h3>4. Caching dan Batch API</h3>
 <p>OpenAI, Claude, dan Gemini sama-sama memberi diskon 50% untuk Batch API, yaitu pemrosesan asinkron dengan jendela penyelesaian 24 jam. Di Claude, diskon ini bisa menumpuk dengan prompt caching. Hitungan caching yang lebih dalam dibahas di <a href="../../prompt-caching-when-it-saves-money-and-when-it-does-not/id/">F9</a>.</p>
 <h3>5. Tool bawaan dan multimodal</h3>

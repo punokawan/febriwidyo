@@ -49,9 +49,9 @@ Tarif per juta token (MTok), input lalu output, menurut halaman harga resmi masi
 | Gemini `gemini-4-carbon` | $4 / $20 | Hanya berbayar |
 | Gemini `gemini-3.8-flash` dan `3.6-flash` | $0.75 / $3.75 sampai 31 Des 2026, lalu $1.50 / $7.50 mulai 1 Jan 2027 | Promo dijadwalkan berakhir (cek 17 Des 2026) |
 | Groq (open-weight) | Lihat halaman harga Groq | Latensi rendah untuk model terbuka |
-| Cloudflare Workers AI | 10.000 Neurons per hari gratis, lalu $0.011 per 1.000 Neurons | Paket berbayar $5 per bulan |
+| Cloudflare Workers AI | 10.000 Neurons per hari gratis, lalu $0.011 per 1.000 Neurons | Paket berbayar (lihat halaman harga Cloudflare) |
 
-Pada paket gratis Groq, batas diperketat per 14 Des 2026 menjadi 10 RPM dan 100 RPD per model (contoh model teks utama: 8.000 TPM dan 200.000 TPD), dihitung per organisasi.
+Angka batas paket gratis Groq per 18 Des 2026 adalah 10 RPM dan 100 RPD per model (contoh model teks utama: 8.000 TPM dan 200.000 TPD), dihitung per organisasi. Cek halaman rate limits Groq sebelum memakainya.
 
 Peringatan: nama model, harga, dan kuota berubah dalam hitungan minggu. Per cek 17 Des 2026, promo Gemini Flash dijadwalkan berakhir 31 Des 2026 dan beralih ke $1.50 / $7.50 mulai 1 Jan 2027, jadi cek ulang tabel ini di halaman resmi sebelum dipakai.
 
@@ -95,7 +95,7 @@ Cara memeriksa: sebelum membayar, jalankan 10 prompt nyatamu di model pilihan, c
 ## Catatan yang mengubah keputusan {#s5}
 
 - Tarif promo `gemini-3.8-flash` dan `3.6-flash` ($0.75 / $3.75) tercatat berakhir 31 Des 2026 dan naik menjadi $1.50 / $7.50 mulai 1 Jan 2027. Pastikan kamu menghitung dengan tarif reguler terbaru di halaman resmi.
-- Batas paket gratis bisa diperketat tanpa pemberitahuan panjang, seperti Groq pada 14 Des 2026. Jangan membangun layanan berbayar di atas kuota gratis.
+- Batas paket gratis bisa diperketat tanpa pemberitahuan panjang. Jangan membangun layanan berbayar di atas kuota gratis.
 
 ## Sumber dan atribusi {#s6}
 

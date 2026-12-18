@@ -16,7 +16,7 @@ nextHref: slug:series-costs-and-model-choices
 :::quick
 ## Ringkasan cepat
 
-1. Kredit promo punya masa berlaku pendek (30 hari, 90 hari, atau 6 bulan) dan daftar pengecualian. Di Google Cloud, biaya Gemini API dikecualikan dari kredit $300 sejak Maret 2026.
+1. Kredit promo punya masa berlaku pendek (30 hari, 90 hari, atau 6 bulan) dan daftar pengecualian. Di Google Cloud, kredit $300 tidak bisa dipakai untuk biaya Gemini API di AI Studio.
 2. Cek enam hal sebelum daftar: layanan yang dikecualikan, masa berlaku, apakah kartu otomatis ditagih, masa tenggang data, syarat kartu, dan syarat data.
 3. Daftar saat proyekmu siap dicoba dan pasang pengingat kalender sebelum kredit habis.
 :::
@@ -38,9 +38,9 @@ Kredit gratis terasa seperti uang cuma-cuma, tetapi syaratnya bisa membuatmu rug
 
 | Program | Nilai dan masa | Saat habis | Catatan |
 |---|---|---|---|
-| Google Cloud Free Trial | $300 selama 90 hari | Tidak menagih otomatis, layanan dihentikan, masa tenggang 30 hari sebelum data dihapus | Gemini API dikecualikan sejak Maret 2026. GPU dan Windows Server juga dibatasi. |
-| AWS Free Plan | Hingga $200 selama 6 bulan ($100 saat daftar, hingga $100 lagi dari tugas onboarding seperti EC2, RDS, Lambda, Bedrock, AWS Budget) | Akun disuspensi tanpa tagihan otomatis, masa tenggang 90 hari untuk upgrade sebelum data dihapus | Model Free Plan yang baru |
-| Microsoft Azure Free Account | $200 selama 30 hari, plus layanan gratis 12 bulan dan always-free | Langganan dinonaktifkan oleh spending limit sampai kamu upgrade manual ke Pay-As-You-Go | Butuh kartu kredit atau debit non-prabayar. Setelah upgrade, layanan di luar kuota gratis langsung ditagih. |
+| Google Cloud Free Trial | $300 selama 90 hari | Tidak menagih otomatis, layanan dihentikan, masa tenggang 30 hari sebelum data dihapus | Tidak berlaku untuk Gemini API di AI Studio, dan untuk Gemini platform bila kamu daftar pada atau sesudah 16 Nov 2026. GPU dan Windows Server juga dibatasi. |
+| AWS Free Plan | Hingga $200 selama 6 bulan ($100 saat daftar, hingga $100 lagi dari tugas onboarding seperti EC2, RDS, Lambda, Bedrock, AWS Budget) | Akun ditutup otomatis setelah 6 bulan atau saat kredit habis, tanpa tagihan otomatis. Isi akun disimpan 90 hari dan bisa di-upgrade dalam 90 hari itu | Model Free Plan yang baru |
+| Microsoft Azure Free Account | $200 selama 30 hari, plus layanan gratis 12 bulan dan always-free | Selama kredit $200 aktif, kartu tidak ditagih. Setelah 30 hari atau kredit habis, kamu harus pindah ke bayar sesuai pemakaian (Pay-As-You-Go) untuk melanjutkan | Butuh kartu kredit atau debit non-prabayar. Setelah upgrade, layanan di luar kuota gratis langsung ditagih. |
 | Kredit prabayar OpenAI | Hangus setelah 1 tahun (180 hari untuk pembelian di Jepang setelah 13 Nov 2026) | Tidak dapat diuangkan kembali | Beli sesuai rencana pemakaian beberapa bulan |
 
 Kredit API bawaan langganan Claude Max, Ultra, dan Team bersifat bulanan dan tidak terakumulasi ke bulan berikutnya.
@@ -49,7 +49,7 @@ Kredit API bawaan langganan Claude Max, Ultra, dan Team bersifat bulanan dan tid
 
 ## Pengecualian penting yang jarang dibaca (termasuk Gemini API dan GPU) {#s3}
 
-- **Gemini API di Google Cloud Free Trial.** Sejak Maret 2026, pemakaian Gemini API tidak bisa dibayar dengan kredit $300. Untuk Gemini API berbayar, siapkan akun billing terpisah dengan batas biaya sejak hari pertama (lihat [F13](slug:set-api-spending-caps-and-usage-alerts)).
+- **Gemini API di Google Cloud Free Trial.** Kredit uji coba $300 tidak bisa dipakai untuk biaya Gemini API di AI Studio. Untuk Gemini platform (dulu Vertex AI), kredit juga tidak berlaku bila kamu mendaftar pada atau sesudah 16 Nov 2026 (dicek 18 Des 2026). Untuk Gemini API berbayar, siapkan akun billing terpisah dengan batas biaya sejak hari pertama (lihat [F13](slug:set-api-spending-caps-and-usage-alerts)).
 - **GPU dan Windows Server** dibatasi pada akun trial Google Cloud.
 - **Diskon dengan imbalan data.** Program seperti Contributor Tier 50% di Google Gemini mensyaratkan izin penggunaan data untuk peningkatan produk. Baca klausul penggunaan data supaya informasi pelanggan atau rahasia kerja tidak masuk jalur pelatihan.
 
@@ -71,7 +71,7 @@ Kredit API bawaan langganan Claude Max, Ultra, dan Team bersifat bulanan dan tid
   "expiry_days": 90,
   "auto_bill_after_expiry": false,
   "grace_period_days": 30,
-  "excluded_services": ["Gemini API (since Mar 2026)", "GPUs", "Windows Server"],
+  "excluded_services": ["Gemini API (AI Studio)", "GPUs", "Windows Server"],
   "calendar_reminder_day": 75
 }
 ```
@@ -102,9 +102,9 @@ Dokumentasi resmi (dicek 17 Des 2026).
 
 :::faq
 ? Apakah kredit $300 Google Cloud Free Trial bisa dipakai untuk membayar Gemini API?
-Tidak bisa lagi. Berdasarkan dokumentasi resmi Google per Desember 2026, sejak Maret 2026 biaya pemakaian Gemini API dikecualikan dari program Google Cloud Free Trial $300. Jika kamu ingin memakai Gemini API berbayar, siapkan akun billing terpisah lengkap dengan batas biaya agar tagihan tetap terkendali sejak hari pertama.
+Tidak bisa untuk Gemini API di AI Studio. Berdasarkan dokumentasi resmi Google (dicek 18 Des 2026), kredit uji coba $300 tidak berlaku untuk biaya itu, dan untuk Gemini platform (dulu Vertex AI) juga tidak berlaku bila kamu mendaftar pada atau sesudah 16 Nov 2026. Jika kamu ingin memakai Gemini API berbayar, siapkan akun billing terpisah lengkap dengan batas biaya agar tagihan tetap terkendali sejak hari pertama.
 ? Apakah kartu saya otomatis ditagih saat kredit gratis AWS atau Azure habis?
-Pada AWS Free Plan baru ($200 untuk 6 bulan) dan Azure Free Account ($200 untuk 30 hari), penyedia tidak langsung menagih kartumu saat kredit habis atau kedaluwarsa. Akun atau layanan dinonaktifkan lebih dulu hingga kamu upgrade manual ke paket berbayar. Namun sekali Pay-As-You-Go aktif, pemakaian di luar kuota gratis langsung ditagih.
+Pada AWS Free Plan baru ($200 untuk 6 bulan) dan Azure Free Account ($200 untuk 30 hari), penyedia tidak langsung menagih kartumu saat kredit habis atau kedaluwarsa. Akun AWS ditutup otomatis (isinya disimpan 90 hari dan bisa di-upgrade dalam masa itu), sedangkan di Azure kamu harus pindah ke bayar sesuai pemakaian untuk melanjutkan. Namun sekali Pay-As-You-Go aktif, pemakaian di luar kuota gratis langsung ditagih.
 ? Apakah saldo prabayar API OpenAI yang tidak terpakai bisa disimpan selamanya?
 Tidak. Menurut pusat bantuan resmi OpenAI per Desember 2026, kredit prabayar API yang sudah dibeli akan kedaluwarsa setelah satu tahun (atau 180 hari untuk pembelian di Jepang setelah 13 November 2026) dan umumnya tidak dapat dikembalikan. Belilah saldo secukupnya sesuai rencana pemakaian dua sampai tiga bulan saja.
 ? Apa jebakan terbesar saat menerima promo diskon tarif API AI hingga 50%?

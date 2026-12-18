@@ -48,7 +48,7 @@ Per 17 Des 2026, dokumentasi resmi menyebut hal berikut. Pengali dihitung terhad
 | | OpenAI (GPT-5.6 ke atas) | Claude | Gemini 4 |
 |---|---|---|---|
 | Tulis cache | 1.25x (30 menit), 2.5x (12 jam) | 1.25x (5 menit), 2x (1 jam) | 1.25x mulai 12 Jan 2027, TTL minimal 5 menit |
-| Baca cache | Diskon hingga 95% | 0.1x (diskon 90%) | Diskon 95% (prefix minimal 4.096 token) |
+| Baca cache | Diskon hingga 95% | 0.05x (Opus 5.5, Sonnet 5.5), 0.025x (Fable 5.2), 0.1x (Haiku 5.5 dan model lama) | Diskon 95% (prefix minimal 4.096 token) |
 | Cara aktif | `prompt_cache_options` dan Prompt Cache Diagnostics | `cache_control: {"type": "ephemeral"}` di tingkat atas atau breakpoint eksplisit | Implisit bawaan, `cache_control` untuk mematikan tulis |
 
 Contoh angka OpenAI dari halaman harga: untuk `gpt-6.2-sol`, input $2.00 per MTok dan baca cache $0.10 per MTok. Pada Gemini 3 dan 2.5, diskon baca disebut hingga 90%.
@@ -59,7 +59,7 @@ Contoh angka OpenAI dari halaman harga: untuk `gpt-6.2-sol`, input $2.00 per MTo
 
 ## Kapan prompt caching justru lebih mahal (hitung titik impas) {#s3}
 
-Ini perhitungan ilustratif, bukan tagihan nyata. Misalkan tulis 1.25x dan baca 0.1x. Satu panggilan tanpa hit rugi 25%. Dua panggilan dalam jendela TTL: `1.25 + 0.10 = 1.35x`, dibanding `2.00x` tanpa cache, jadi hemat 32,5%.
+Ini perhitungan ilustratif, bukan tagihan nyata. Misalkan tulis 1.25x dan baca 0.1x (angka Haiku 5.5 dan model Claude lama; pada Opus 5.5 dan Sonnet 5.5 pengali baca 0.05x, jadi dua panggilan menjadi `1.25 + 0.05 = 1.30x`). Satu panggilan tanpa hit rugi 25%. Dua panggilan dalam jendela TTL: `1.25 + 0.10 = 1.35x`, dibanding `2.00x` tanpa cache, jadi hemat 32,5%.
 
 Untuk TTL panjang (tulis 2.0x atau 2.5x), butuh sekitar 3 panggilan dalam masa simpan agar lebih murah dari input biasa.
 
@@ -114,5 +114,5 @@ Mesin prompt caching bekerja dengan mencocokkan awalan token secara persis dari 
 ? Apa perubahan penting prompt caching Gemini 4 mulai Januari 2027?
 Berdasarkan dokumentasi resmi Google Gemini per Desember 2026, mulai 12 Januari 2027 tulis cache pada model Gemini 4 dijadwalkan ditagih 1.25x tarif input dasar dengan masa simpan minimal 5 menit dan diskon baca 95%. Untuk permintaan tunggal tanpa pengulangan, pengembang bisa menonaktifkan tulis cache lewat parameter cache_control.
 ? Berapa kali panggilan yang dibutuhkan agar tulis cache 1.25x mulai menghemat?
-Dengan pengali tulis 1.25x dan pengali baca 0.1x, satu panggilan pertama memang 25% lebih mahal daripada tanpa cache. Namun begitu panggilan kedua memakai prefix yang sama dalam masa berlaku cache, total biaya dua panggilan menjadi 1.35x dibanding 2.00x tanpa cache, sehingga penghematan langsung terasa sejak hit pertama.
+Dengan pengali tulis 1.25x dan pengali baca 0.1x (Haiku 5.5 dan model lama; pada Opus 5.5 dan Sonnet 5.5 totalnya 1.30x), satu panggilan pertama memang 25% lebih mahal daripada tanpa cache. Namun begitu panggilan kedua memakai prefix yang sama dalam masa berlaku cache, total biaya dua panggilan menjadi 1.35x dibanding 2.00x tanpa cache, sehingga penghematan langsung terasa sejak hit pertama.
 :::

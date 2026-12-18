@@ -46,13 +46,13 @@ Pricing is the same globally. Automatic backups add 20% (weekly) or 30% (daily).
 
 ### Vultr Singapore
 
-Regular Cloud Compute: $5 per month (1 vCPU, 1 GB RAM, 25 GB SSD, 1 TB), $10 (1 vCPU, 2 GB RAM, 55 GB SSD, 2 TB), and $20 (2 vCPU, 4 GB RAM, 80 GB SSD, 3 TB). High Performance NVMe 2 GB (50 GB NVMe, 3 TB) is about $12 per month.
+Regular Cloud Compute: $5 per month (1 vCPU, 1 GB RAM, 25 GB SSD, 1 TB), $10 (1 vCPU, 2 GB RAM, 55 GB SSD, 2 TB), and $20 (2 vCPU, 4 GB RAM, 80 GB SSD, 3 TB). High Performance 2 GB (50 GB storage, 3 TB) is about $12 per month.
 
-**Not fully verified:** when checked on 17 Dec 2026, Vultr's official pricing page refused automated access (HTTP 403), so the Vultr figures above come from search summaries and must be matched against the Vultr panel when you sign up.
+The Vultr figures come from Vultr's official plans API, checked 18 Dec 2026.
 
 ### Hetzner Singapore versus Europe
 
-Hetzner raised prices twice, in April and June 2026. In Singapore only the `CPX` and `CCX` lines are offered (not `CX` or `CAX`), with smaller outbound traffic and an overage of €7.40 per TB. The prices below exclude VAT and include an IPv4 address at €0.50 per month.
+Hetzner raised prices twice, in April and June 2026. In Singapore only the `CPX` and `CCX` lines are offered (not `CX` or `CAX`), with smaller outbound traffic and an overage of $8.49 per TB according to the official page as of 18 Dec 2026. The prices below exclude VAT and include an IPv4 address at €0.50 per month.
 
 | Singapore plan | Specs | Price per month |
 |---|---|---|
@@ -67,7 +67,7 @@ Hetzner still wins on value in its European locations when latency to Indonesia 
 ## Five things to check before you press Create {#s3}
 
 1. **Data center location.** Singapore for Indonesian users.
-2. **Outbound bandwidth quota and overage rate.** About $10 per TB at DigitalOcean and Vultr, €7.40 per TB at Hetzner Singapore.
+2. **Outbound bandwidth quota and overage rate.** About $10 per TB at DigitalOcean, $8.49 per TB at Hetzner Singapore (official page as of 18 Dec 2026). Vultr also charges for transfer overage, see Vultr's bandwidth page.
 3. **Automatic backup cost.** An extra 20% at DigitalOcean.
 4. **Billing rule for stopped servers.** Destroy instances you do not use, after taking a snapshot if needed.
 5. **IPv4 or IPv6-only support.** Some services still need IPv4.
@@ -102,7 +102,7 @@ done
 
 ## Sources and attribution {#s6}
 
-Official documentation (checked 17 Dec 2026). The Vultr pricing page could not be opened automatically on that date.
+Official documentation (checked 17 Dec 2026). The Vultr figures come from Vultr's official plans API, checked 18 Dec 2026.
 
 - [digitalocean.com: Droplet pricing](https://www.digitalocean.com/pricing/droplets)
 - [hetzner.com: Cloud](https://www.hetzner.com/cloud/)

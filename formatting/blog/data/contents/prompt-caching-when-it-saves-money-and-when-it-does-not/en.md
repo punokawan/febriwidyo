@@ -48,7 +48,7 @@ As of 17 Dec 2026, the official docs say the following. Multipliers apply to the
 | | OpenAI (GPT-5.6 and later) | Claude | Gemini 4 |
 |---|---|---|---|
 | Cache write | 1.25x (30 minutes), 2.5x (12 hours) | 1.25x (5 minutes), 2x (1 hour) | 1.25x from 12 Jan 2027, minimum TTL 5 minutes |
-| Cache read | Discount up to 95% | 0.1x (90% discount) | 95% discount (minimum prefix 4,096 tokens) |
+| Cache read | Discount up to 95% | 0.05x (Opus 5.5, Sonnet 5.5), 0.025x (Fable 5.2), 0.1x (Haiku 5.5 and older models) | 95% discount (minimum prefix 4,096 tokens) |
 | How to enable | `prompt_cache_options` and Prompt Cache Diagnostics | `cache_control: {"type": "ephemeral"}` at top level or explicit breakpoints | Implicit by default, `cache_control` to disable writes |
 
 An OpenAI pricing example: for `gpt-6.2-sol`, input is $2.00 per MTok and a cache read is $0.10 per MTok. On Gemini 3 and 2.5, the read discount is stated as up to 90%.
@@ -59,7 +59,7 @@ An OpenAI pricing example: for `gpt-6.2-sol`, input is $2.00 per MTok and a cach
 
 ## When prompt caching costs more (work out the break-even) {#s3}
 
-This is an illustrative calculation, not a real bill. Say writes cost 1.25x and reads cost 0.1x. One call with no hit loses 25%. Two calls inside the TTL window: `1.25 + 0.10 = 1.35x`, versus `2.00x` without caching, a 32.5% saving.
+This is an illustrative calculation, not a real bill. Say writes cost 1.25x and reads cost 0.1x (the figure for Haiku 5.5 and older Claude models; on Opus 5.5 and Sonnet 5.5 the read multiplier is 0.05x, so two calls come to `1.25 + 0.05 = 1.30x`). One call with no hit loses 25%. Two calls inside the TTL window: `1.25 + 0.10 = 1.35x`, versus `2.00x` without caching, a 32.5% saving.
 
 With a long TTL (write 2.0x or 2.5x), you need about 3 calls inside the lifetime to beat plain input.
 
@@ -114,5 +114,5 @@ Prompt caches match identical token prefixes starting from the very first token.
 ? What changes in Google Gemini 4 caching starting January 12, 2027?
 According to official Gemini documentation checked in December 2026, Gemini 4 cache writes are scheduled for billing at 1.25x the base input rate starting January 12, 2027, paired with a five-minute minimum lifetime and a 95% cache-read discount. Developers running single-turn non-repeating jobs can pass cache_control to skip new cache writes.
 ? How many requests does it take to break even on a 1.25x cache write?
-At a 1.25x write multiplier and a 0.1x read multiplier, the initial request costs 25% more than an uncached call. On the very next matching request inside the cache lifetime, cumulative input cost drops to 1.35x instead of 2.00x, meaning a single cache hit already delivers net savings.
+At a 1.25x write multiplier and a 0.1x read multiplier (Haiku 5.5 and older models; 1.30x in total on Opus 5.5 and Sonnet 5.5), the initial request costs 25% more than an uncached call. On the very next matching request inside the cache lifetime, cumulative input cost drops to 1.35x instead of 2.00x, meaning a single cache hit already delivers net savings.
 :::

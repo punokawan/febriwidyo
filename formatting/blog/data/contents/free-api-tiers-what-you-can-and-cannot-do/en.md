@@ -21,7 +21,7 @@ nextHref: slug:small-vps-for-telegram-bot-minimum-specs
 3. Once personal data or outside users are involved, move to a paid tier with a spending cap.
 :::
 
-This guide covers ongoing free tiers with no credit card, not one-time promo credits (those are in [F4](slug:free-credits-and-ai-promos-read-the-terms-first)). Free quotas are the part that shrinks fastest: Groq tightened its limits on 14 Dec 2026. All numbers were checked on 17 Dec 2026 and change quickly, so open the official page on the day you use it.
+This guide covers ongoing free tiers with no credit card, not one-time promo credits (those are in [F4](slug:free-credits-and-ai-promos-read-the-terms-first)). Free quotas are the part that shrinks fastest: Groq's limits can change at any time. All numbers were checked on 17 Dec 2026 (Groq numbers: 18 Dec 2026) and change quickly, so open the official page on the day you use it.
 
 ## The golden rule of free tiers: free of money often means paid with data or tight limits {#s1}
 
@@ -32,7 +32,7 @@ There are two prices that never appear on an invoice: data privacy and quota sta
 | Tier | Main limits | What to watch for |
 |---|---|---|
 | Gemini API, Unpaid Services | No credit card, Flash, Flash-Lite, Gemma, and embeddings models. Quota per project, resets at midnight Pacific time. | Prompts and responses may be used to improve products and ML, including human review. Not allowed for apps aimed at users in the EEA, Switzerland, and the UK. |
-| Groq Free Plan | Since 14 Dec 2026: 10 RPM and 100 RPD per model (main text model example: 8,000 TPM and 200,000 TPD), per organization, not per API key. | Your account's exact numbers appear in the Groq Console. |
+| Groq Free Plan | As of 18 Dec 2026: 10 RPM and 100 RPD per model (main text model example: 8,000 TPM and 200,000 TPD), per organization, not per API key. | Your account's exact numbers appear in the Groq Console. |
 | OpenRouter `:free` | 50 requests per day, rising to 1,000 once the account has bought at least 10 credits. | Many free hosts allow data retention or training. Check the endpoint's logging policy. |
 | Cloudflare Workers AI Free | 10,000 Neurons per day with no credit card, resets at 00:00 UTC, stops automatically with no overage charge. | Some large models are limited to the Paid plan since July 2026 and return HTTP 403 (code 5035). |
 
@@ -75,7 +75,7 @@ Opinion: once you handle personal data, work documents, or serve other people, m
 
 ## Notes that change the decision {#s5}
 
-- Free tier quotas and data policies can change at any time, like the Groq cut on 14 Dec 2026. Check the official page on the day you use it.
+- Free tier quotas and data policies can change at any time. Check the official page on the day you use it.
 - Do not create many keys or accounts to get around quotas. Besides being ineffective, it risks violating the terms of service.
 
 ## Sources and attribution {#s6}

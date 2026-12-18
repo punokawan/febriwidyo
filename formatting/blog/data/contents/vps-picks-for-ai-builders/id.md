@@ -46,13 +46,13 @@ Tarif sama secara global. Backup otomatis menambah 20% (mingguan) atau 30% (hari
 
 ### Vultr Singapore
 
-Cloud Compute reguler: $5 per bulan (1 vCPU, 1 GB RAM, 25 GB SSD, 1 TB), $10 (1 vCPU, 2 GB RAM, 55 GB SSD, 2 TB), dan $20 (2 vCPU, 4 GB RAM, 80 GB SSD, 3 TB). High Performance NVMe 2 GB (50 GB NVMe, 3 TB) sekitar $12 per bulan.
+Cloud Compute reguler: $5 per bulan (1 vCPU, 1 GB RAM, 25 GB SSD, 1 TB), $10 (1 vCPU, 2 GB RAM, 55 GB SSD, 2 TB), dan $20 (2 vCPU, 4 GB RAM, 80 GB SSD, 3 TB). High Performance 2 GB (penyimpanan 50 GB, 3 TB) sekitar $12 per bulan.
 
-**Belum terverifikasi penuh:** saat dicek pada 17 Des 2026, halaman harga resmi Vultr menolak akses otomatis (HTTP 403), jadi angka Vultr di atas bersumber dari ringkasan pencarian dan harus dicocokkan dengan panel Vultr saat kamu mendaftar.
+Angka Vultr diambil dari API paket resmi Vultr, dicek 18 Des 2026.
 
 ### Hetzner Singapore dibanding Eropa
 
-Hetzner menaikkan harga dua kali pada April dan Juni 2026. Di Singapura hanya tersedia lini `CPX` dan `CCX` (bukan `CX` atau `CAX`), dengan trafik keluar lebih kecil dan kelebihan €7,40 per TB. Harga berikut belum termasuk PPN dan sudah termasuk IPv4 €0,50 per bulan.
+Hetzner menaikkan harga dua kali pada April dan Juni 2026. Di Singapura hanya tersedia lini `CPX` dan `CCX` (bukan `CX` atau `CAX`), dengan trafik keluar lebih kecil dan kelebihan $8,49 per TB menurut halaman resmi per 18 Des 2026. Harga berikut belum termasuk PPN dan sudah termasuk IPv4 €0,50 per bulan.
 
 | Paket Singapura | Spesifikasi | Harga per bulan |
 |---|---|---|
@@ -67,7 +67,7 @@ Hetzner tetap unggul nilai di lokasi Eropa bila latensi ke Indonesia bukan prior
 ## Lima hal wajib dicek sebelum menekan tombol Create {#s3}
 
 1. **Lokasi data center.** Singapura untuk pengguna Indonesia.
-2. **Kuota bandwidth keluar dan tarif kelebihan.** Sekitar $10 per TB di DigitalOcean dan Vultr, €7,40 per TB di Hetzner Singapura.
+2. **Kuota bandwidth keluar dan tarif kelebihan.** Sekitar $10 per TB di DigitalOcean, $8,49 per TB di Hetzner Singapura (halaman resmi per 18 Des 2026). Vultr juga menerapkan biaya kelebihan transfer, lihat halaman bandwidth Vultr.
 3. **Biaya backup otomatis.** Tambahan 20% di DigitalOcean.
 4. **Aturan penagihan server mati.** Hapus instance yang tidak dipakai, setelah membuat snapshot bila perlu.
 5. **Dukungan IPv4 atau hanya IPv6.** Beberapa layanan masih butuh IPv4.
@@ -102,7 +102,7 @@ done
 
 ## Sumber dan atribusi {#s6}
 
-Dokumentasi resmi (dicek 17 Des 2026). Halaman harga Vultr tidak bisa dibuka otomatis pada tanggal itu.
+Dokumentasi resmi (dicek 17 Des 2026). Angka Vultr diambil dari API paket resmi Vultr, dicek 18 Des 2026.
 
 - [digitalocean.com: Droplet pricing](https://www.digitalocean.com/pricing/droplets)
 - [hetzner.com: Cloud](https://www.hetzner.com/cloud/)

@@ -61,7 +61,7 @@ Reasoning models produce internal thinking tokens. These are billed at the outpu
 
 ### 3. Long-context thresholds
 
-Some models raise the price of the whole request once the context passes a threshold. Examples from the official pricing pages: `gpt-6.3-astra` above 272K input tokens becomes $16 for input and $60 for output, and `gemini-3.1-pro-preview` above 200K rises from $2 and $12 to $4 and $18.
+Some models raise the price of the whole request once the context passes a threshold. Examples from the official pricing pages: `gpt-6.3-astra` above 272K input tokens uses OpenAI's long-context rate table (see its official pricing page), and `gemini-3.1-pro-preview` above 200K rises from $2 and $12 to $4 and $18.
 
 ### 4. Caching and the Batch API
 

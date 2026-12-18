@@ -61,7 +61,7 @@ Model penalaran menghasilkan token berpikir internal. Token ini ditagih pada tar
 
 ### 3. Ambang konteks panjang
 
-Beberapa model menaikkan tarif seluruh permintaan setelah konteks melewati ambang tertentu. Contoh dari halaman harga resmi: `gpt-6.3-astra` di atas 272K token input menjadi $16 untuk input dan $60 untuk output, dan `gemini-3.1-pro-preview` di atas 200K naik dari $2 dan $12 menjadi $4 dan $18.
+Beberapa model menaikkan tarif seluruh permintaan setelah konteks melewati ambang tertentu. Contoh dari halaman harga resmi: `gpt-6.3-astra` di atas 272K token input memakai tabel tarif konteks panjang OpenAI (lihat halaman harga resminya), dan `gemini-3.1-pro-preview` di atas 200K naik dari $2 dan $12 menjadi $4 dan $18.
 
 ### 4. Caching dan Batch API
 

@@ -16,7 +16,7 @@ nextHref: slug:series-costs-and-model-choices
 :::quick
 ## Quick summary
 
-1. Promo credits have short lifetimes (30 days, 90 days, or 6 months) and exclusion lists. On Google Cloud, Gemini API charges have been excluded from the $300 credit since March 2026.
+1. Promo credits have short lifetimes (30 days, 90 days, or 6 months) and exclusion lists. On Google Cloud, the $300 credit cannot be used for Gemini API charges in AI Studio.
 2. Check six things before signing up: excluded services, lifetime, whether your card is billed automatically, the data grace period, card requirements, and data terms.
 3. Sign up when your project is ready to try, and set a calendar reminder before the credit runs out.
 :::
@@ -38,9 +38,9 @@ Free credits feel like free money, but the terms can cost you if you skip them. 
 
 | Program | Value and lifetime | When it runs out | Note |
 |---|---|---|---|
-| Google Cloud Free Trial | $300 for 90 days | No automatic billing, services stop, 30-day grace period before data is deleted | Gemini API excluded since March 2026. GPUs and Windows Server are also restricted. |
-| AWS Free Plan | Up to $200 for 6 months ($100 at signup, up to $100 more from onboarding tasks such as EC2, RDS, Lambda, Bedrock, AWS Budget) | Account suspended with no automatic billing, 90-day grace period to upgrade before data is deleted | The newer Free Plan model |
-| Microsoft Azure Free Account | $200 for 30 days, plus 12 months of free services and always-free | Subscription disabled by the spending limit until you manually upgrade to Pay-As-You-Go | Needs a non-prepaid credit or debit card. After upgrading, usage beyond free allowances is billed right away. |
+| Google Cloud Free Trial | $300 for 90 days | No automatic billing, services stop, 30-day grace period before data is deleted | Not valid for Gemini API in AI Studio, nor for the Gemini platform if you sign up on or after 16 Nov 2026. GPUs and Windows Server are also restricted. |
+| AWS Free Plan | Up to $200 for 6 months ($100 at signup, up to $100 more from onboarding tasks such as EC2, RDS, Lambda, Bedrock, AWS Budget) | Account closes automatically after 6 months or when credits run out, with no automatic billing. Contents are kept for 90 days and you can upgrade within those 90 days | The newer Free Plan model |
+| Microsoft Azure Free Account | $200 for 30 days, plus 12 months of free services and always-free | Your card is not billed while the $200 credit is active. After 30 days or when it runs out, you must move to pay-as-you-go to continue | Needs a non-prepaid credit or debit card. After upgrading, usage beyond free allowances is billed right away. |
 | OpenAI prepaid credits | Expire after 1 year (180 days for purchases in Japan after 13 Nov 2026) | Cannot be cashed out | Buy for a few months of planned use |
 
 API credits bundled with Claude Max, Ultra, and Team subscriptions are monthly and do not roll over to the next month.
@@ -49,7 +49,7 @@ API credits bundled with Claude Max, Ultra, and Team subscriptions are monthly a
 
 ## Important exclusions people rarely read (including Gemini API and GPUs) {#s3}
 
-- **Gemini API on the Google Cloud Free Trial.** Since March 2026, Gemini API usage cannot be paid with the $300 credit. For paid Gemini API, set up a separate billing account with a spending cap from day one (see [F13](slug:set-api-spending-caps-and-usage-alerts)).
+- **Gemini API on the Google Cloud Free Trial.** The $300 trial credit cannot be used for Gemini API charges in AI Studio. For the Gemini platform (formerly Vertex AI), the credit also does not apply if you sign up on or after 16 Nov 2026 (checked 18 Dec 2026). For paid Gemini API, set up a separate billing account with a spending cap from day one (see [F13](slug:set-api-spending-caps-and-usage-alerts)).
 - **GPUs and Windows Server** are restricted on Google Cloud trial accounts.
 - **Discounts in exchange for data.** Programs like the 50% Contributor Tier on Google Gemini require permission to use data for product improvement. Read the data-use clause so customer information or work secrets do not enter a training pipeline.
 
@@ -71,7 +71,7 @@ API credits bundled with Claude Max, Ultra, and Team subscriptions are monthly a
   "expiry_days": 90,
   "auto_bill_after_expiry": false,
   "grace_period_days": 30,
-  "excluded_services": ["Gemini API (since Mar 2026)", "GPUs", "Windows Server"],
+  "excluded_services": ["Gemini API (AI Studio)", "GPUs", "Windows Server"],
   "calendar_reminder_day": 75
 }
 ```
@@ -102,9 +102,9 @@ Official documentation (checked 17 Dec 2026).
 
 :::faq
 ? Can I spend the $300 Google Cloud Free Trial credit on Gemini API usage?
-No longer. According to official Google documentation checked in December 2026, Gemini API usage costs have been excluded from the $300 Google Cloud Free Trial starting in March 2026. If you plan to use paid Gemini API tiers, link a standard billing account and configure a spending cap right away.
+No, not for Gemini API in AI Studio. According to official Google documentation (checked 18 Dec 2026), the $300 trial credit does not cover those costs, and for the Gemini platform (formerly Vertex AI) it also does not apply if you sign up on or after 16 Nov 2026. If you plan to use paid Gemini API tiers, link a standard billing account and configure a spending cap right away.
 ? Will AWS or Azure automatically charge my card when free trial credits run out?
-On AWS's credit-based Free Plan ($200 for six months) and Microsoft's Azure Free Account ($200 for 30 days), services are paused or disabled rather than billed automatically when credits expire. You must manually upgrade to a paid plan to continue, after which any usage outside always-free allowances incurs standard charges.
+On AWS's credit-based Free Plan ($200 for six months) and Microsoft's Azure Free Account ($200 for 30 days), your card is not billed automatically when credits expire. An AWS account closes automatically (its contents are kept for 90 days and can be upgraded within that time), and on Azure you must move to pay-as-you-go to continue, after which any usage outside always-free allowances incurs standard charges.
 ? Do unused prepaid OpenAI API credits last forever?
 No. Official OpenAI prepaid billing documentation states that purchased API credits expire after one year (180 days for credits purchased in Japan after November 13, 2026) and are generally non-refundable. Top up only what you expect to use over the next few months instead of prepaying a large unused balance.
 ? What is the biggest catch behind 50%-off AI API discount tiers or promos?

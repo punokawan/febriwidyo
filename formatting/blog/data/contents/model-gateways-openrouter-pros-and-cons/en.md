@@ -48,7 +48,7 @@ A gateway adds one network hop between your app and the model provider. If OpenR
 
 ### Privacy and ZDR
 
-OpenRouter groups endpoints into three: ZDR, Safety Retention, and Retention and Training. Some key limits according to the official docs (policy of 27 Oct 2026):
+OpenRouter groups endpoints into three: ZDR, Safety Retention, and Retention and Training. Some key limits according to the official docs (check OpenRouter's data policy page before relying on them):
 
 - Every request, including ZDR ones, still goes through CSAM scanning in transit.
 - The Batch API does not support ZDR.
@@ -115,7 +115,7 @@ On PayGo Standard, OpenRouter passes through underlying provider token prices wi
 ? How does OpenRouter BYOK (Bring Your Own Keys) pricing work?
 When you plug your own provider keys into OpenRouter, pay-as-you-go accounts include a free allowance of up to $25,000 per month measured at OpenRouter list prices. Usage beyond that monthly allowance incurs a 5% fee deducted from your OpenRouter credit balance. Remember to declare direct ZDR agreements on workspace keys.
 ? Does enabling ZDR on OpenRouter mean zero data is ever inspected or logged?
-Enforcing ZDR restricts routing to endpoints that do not routinely store prompts or train on your data. Still, OpenRouter logs request metadata like token counts and latency, and screens traffic in flight for CSAM under its October 2026 policy. In addition, Batch API does not support ZDR and web-search tools are blocked.
+Enforcing ZDR restricts routing to endpoints that do not routinely store prompts or train on your data. Still, OpenRouter logs request metadata like token counts and latency, and screens traffic in flight for CSAM. In addition, Batch API does not support ZDR and web-search tools are blocked.
 ? When is calling a direct provider API better than using OpenRouter?
 Call providers directly when your app relies heavily on one model at scale, needs brand-new native parameters immediately, or requires a direct compliance contract with a single vendor. Direct calls also remove an extra network hop, avoid a single gateway point of failure, and save the 5.5% credit purchase fee.
 :::

@@ -21,7 +21,7 @@ nextHref: slug:small-vps-for-telegram-bot-minimum-specs
 3. Begitu data pribadi atau pengguna luar terlibat, naik ke paket berbayar dengan batas biaya.
 :::
 
-Panduan ini membahas paket gratis berkelanjutan tanpa kartu kredit, bukan kredit promo sekali pakai (itu ada di [F4](slug:free-credits-and-ai-promos-read-the-terms-first)). Kuota gratis adalah bagian yang paling cepat menyusut: Groq memperketat batasnya pada 14 Des 2026. Semua angka dicek pada 17 Des 2026 dan cepat berubah, jadi buka halaman resmi pada hari kamu memakainya.
+Panduan ini membahas paket gratis berkelanjutan tanpa kartu kredit, bukan kredit promo sekali pakai (itu ada di [F4](slug:free-credits-and-ai-promos-read-the-terms-first)). Kuota gratis adalah bagian yang paling cepat menyusut: batas Groq bisa berubah sewaktu-waktu. Semua angka dicek pada 17 Des 2026 (angka Groq: 18 Des 2026) dan cepat berubah, jadi buka halaman resmi pada hari kamu memakainya.
 
 ## Aturan emas paket gratis: gratis uang sering berarti bayar dengan data atau batas ketat {#s1}
 
@@ -32,7 +32,7 @@ Ada dua harga yang tidak tertulis di tagihan: privasi data dan kestabilan kuota.
 | Paket | Batas utama | Hal yang perlu diwaspadai |
 |---|---|---|
 | Gemini API, Unpaid Services | Tanpa kartu kredit, model Flash, Flash-Lite, Gemma, dan embeddings. Kuota per proyek, reset tengah malam waktu Pasifik. | Prompt dan jawaban dapat dipakai untuk meningkatkan produk dan ML, termasuk tinjauan manusia. Dilarang untuk aplikasi yang ditujukan ke pengguna di EEA, Swiss, dan Inggris. |
-| Groq Free Plan | Sejak 14 Des 2026: 10 RPM dan 100 RPD per model (contoh model teks utama: 8.000 TPM dan 200.000 TPD), per organisasi, bukan per API key. | Angka pasti akunmu tampil di Groq Console. |
+| Groq Free Plan | Per 18 Des 2026: 10 RPM dan 100 RPD per model (contoh model teks utama: 8.000 TPM dan 200.000 TPD), per organisasi, bukan per API key. | Angka pasti akunmu tampil di Groq Console. |
 | OpenRouter `:free` | 50 permintaan per hari, naik ke 1.000 setelah akun membeli minimal 10 kredit. | Banyak host gratis mengizinkan retensi atau pelatihan data. Cek kebijakan logging endpoint. |
 | Cloudflare Workers AI Free | 10.000 Neurons per hari tanpa kartu kredit, reset pukul 00:00 UTC, berhenti otomatis tanpa tagihan kelebihan. | Model besar tertentu dibatasi ke paket Paid sejak Juli 2026 dan mengembalikan HTTP 403 (kode 5035). |
 
@@ -75,7 +75,7 @@ Opini: begitu kamu mengolah data pribadi, dokumen kerja, atau melayani orang lai
 
 ## Catatan yang mengubah keputusan {#s5}
 
-- Kuota dan kebijakan data paket gratis bisa berubah sewaktu-waktu, seperti pemotongan Groq pada 14 Des 2026. Cek halaman resmi pada hari kamu memakainya.
+- Kuota dan kebijakan data paket gratis bisa berubah sewaktu-waktu. Cek halaman resmi pada hari kamu memakainya.
 - Jangan membuat banyak kunci atau akun untuk mengakali kuota. Selain tidak efektif, itu berisiko melanggar ketentuan layanan.
 
 ## Sumber dan atribusi {#s6}

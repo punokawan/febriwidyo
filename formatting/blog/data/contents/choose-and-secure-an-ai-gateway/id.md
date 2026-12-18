@@ -86,7 +86,7 @@ Tiga mode guardrail berbeda waktu kerjanya: `pre_call` memeriksa dan menyamarkan
 
 ## Pelajaran keamanan 2026: gateway self-hosted butuh patch ketat {#s4}
 
-Fakta (cek 17 Des 2026): `CVE-2026-40217` adalah kerentanan sandbox escape yang memungkinkan eksekusi kode jarak jauh pada LiteLLM Proxy, lewat endpoint pengujian guardrail kustom `POST /guardrails/test_custom_code`. Versi terdampak `>= 1.81.8` dan `< 1.83.10`. Kerentanan ini tercatat di katalog CISA KEV pada November 2026 dan sudah ditambal. Operator self-hosted perlu memperbarui ke rilis tertambal (`1.83.11`, atau `1.83.14-stable` dan yang lebih baru) dan memutar semua kunci penyedia bila instance pernah terpapar ke internet.
+Fakta (cek 17 Des 2026): `CVE-2026-40217` adalah kerentanan sandbox escape yang memungkinkan eksekusi kode jarak jauh pada LiteLLM Proxy, lewat endpoint pengujian guardrail kustom `POST /guardrails/test_custom_code`. Versi terdampak `>= 1.81.8` dan `< 1.83.10`. Kerentanan ini tercatat di katalog CISA KEV pada November 2026 dan sudah ditambal. Operator self-hosted perlu memperbarui ke rilis tertambal (versi `1.83.10` atau yang lebih baru, sesuai batas versi terdampak di atas) dan memutar semua kunci penyedia bila instance pernah terpapar ke internet.
 
 ### Cara memeriksa gatewaymu
 

@@ -105,7 +105,7 @@ Official documentation (checked Dec 17, 2026).
 - [developers.openai.com: organization usage and costs](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/usage)
 - [developers.openai.com: spend-limits](https://developers.openai.com/api/docs/guides/spend-limits)
 - [platform.claude.com: usage-cost-api](https://platform.claude.com/docs/en/manage-claude/usage-cost-api)
-- [platform.claude.com: analytics-api](https://platform.claude.com/docs/en/build-with-claude/analytics-api)
+- [platform.claude.com: analytics-api](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api)
 - [docs.cloud.google.com: export-data-bigquery](https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery)
 - [docs.cloud.google.com: budgets-spend-caps](https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps)
 

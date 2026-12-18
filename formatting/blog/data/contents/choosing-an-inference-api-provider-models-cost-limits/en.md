@@ -49,9 +49,9 @@ Rates per million tokens (MTok), input then output, according to each official p
 | Gemini `gemini-4-carbon` | $4 / $20 | Paid only |
 | Gemini `gemini-3.8-flash` and `3.6-flash` | $0.75 / $3.75 until 31 Dec 2026, then $1.50 / $7.50 from 1 Jan 2027 | Promo scheduled to end (checked 17 Dec 2026) |
 | Groq (open-weight) | See the Groq pricing page | Low latency for open models |
-| Cloudflare Workers AI | 10,000 Neurons per day free, then $0.011 per 1,000 Neurons | Paid plan $5 per month |
+| Cloudflare Workers AI | 10,000 Neurons per day free, then $0.011 per 1,000 Neurons | Paid plan (see Cloudflare's pricing page) |
 
-On Groq's free plan, limits were tightened as of 14 Dec 2026 to 10 RPM and 100 RPD per model (for the main text model example: 8,000 TPM and 200,000 TPD), counted per organization.
+Groq's free plan limits as of 18 Dec 2026 are 10 RPM and 100 RPD per model (for the main text model example: 8,000 TPM and 200,000 TPD), counted per organization. Check Groq's rate limits page before relying on them.
 
 Warning: model names, prices, and quotas change within weeks. As checked on 17 Dec 2026, the Gemini Flash promo was scheduled to end on 31 Dec 2026 and move to $1.50 / $7.50 from 1 Jan 2027, so re-check this table on the official pricing pages before using it.
 
@@ -95,7 +95,7 @@ How to check: before paying, run 10 of your real prompts on your chosen model, n
 ## Notes that change the decision {#s5}
 
 - The `gemini-3.8-flash` and `3.6-flash` promo rate ($0.75 / $3.75) was scheduled to end on 31 Dec 2026 and rise to $1.50 / $7.50 on 1 Jan 2027. Make sure your budget uses the current standard rate from the official page.
-- Free plan limits can be tightened on short notice, like Groq on 14 Dec 2026. Do not build a paid service on a free quota.
+- Free plan limits can be tightened on short notice. Do not build a paid service on a free quota.
 
 ## Sources and attribution {#s6}
 

@@ -48,7 +48,7 @@ Gateway menambah satu perantara jaringan di antara aplikasimu dan penyedia model
 
 ### Privasi dan ZDR
 
-OpenRouter mengelompokkan endpoint menjadi tiga: ZDR, Safety Retention, dan Retention and Training. Beberapa batas penting menurut dokumentasi resmi (kebijakan 27 Okt 2026):
+OpenRouter mengelompokkan endpoint menjadi tiga: ZDR, Safety Retention, dan Retention and Training. Beberapa batas penting menurut dokumentasi resmi (cek halaman kebijakan data OpenRouter sebelum memakainya):
 
 - Semua permintaan, termasuk yang ZDR, tetap melewati pemindaian CSAM saat transit.
 - Batch API tidak mendukung ZDR.
