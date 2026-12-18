@@ -9,8 +9,8 @@ ctaBtn: Open the FAQ
 ctaHref: #faq
 nextTitle: Continue to K3
 nextText: Next: a small business FAQ assistant on Telegram with strict cost caps.
-nextBtn: View Series K
-nextHref: slug:series-practical-ai-playbooks
+nextBtn: Read K3
+nextHref: slug:usulan-k3
 ---
 
 :::quick

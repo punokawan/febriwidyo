@@ -24,7 +24,8 @@
     "Cek fakta Serial K: naskah belum ada, jadi belum ada cek fakta per artikel. Harga dan dokumentasi yang dirujuk usulan sudah diverifikasi Widura ke sumber resmi pada 12 Des 2026, dan itu harus dicek ulang saat naskah ditulis.",
     "Serial E bagian 1 sampai 3 (E1, E2, E3) kini berupa draf pratinjau per 17 Des 2026, jadi pindah dari tabel B ke tabel A. Gambar isi menyusul; cek fakta Widura berjalan.",
     "Serial F (F1, F2, F3, F4, F5, F6, F7, F9, F11, F13, F14) dan Serial G (G1 sampai G4) kini berupa draf pratinjau per 18 Des 2026, jadi pindah dari tabel B ke tabel A. Tanggal terbit masih usulan.",
-    "H1, K1, dan K2 kini berupa draf pratinjau per 18 Des 2026 (naskah dan gambar isi lengkap), jadi pindah dari tabel B ke tabel A. Slug masih usulan-*; ganti ke slug akhir sebelum terbit. K3 sampai K10 tetap usulan."
+    "H1, K1, dan K2 kini berupa draf pratinjau per 18 Des 2026 (naskah dan gambar isi lengkap), jadi pindah dari tabel B ke tabel A. Slug masih usulan-*; ganti ke slug akhir sebelum terbit. K3 sampai K10 tetap usulan.",
+    "K3, K4, dan K5 kini berupa draf pratinjau per 18 Des 2026 (naskah dan gambar isi lengkap), jadi pindah dari tabel B ke tabel A. Gambar isi K1 dan K2 diganti versi latar krem. K6 sampai K10 tetap usulan."
   ],
   "tables": {
     "A": {
@@ -312,6 +313,24 @@
           "key": "usulan-k2",
           "slug": "usulan-k2",
           "fact": "Menunggu cek fakta"
+        },
+        {
+          "lvl": "Pemula ke Menengah",
+          "key": "usulan-k3",
+          "slug": "usulan-k3",
+          "fact": "Menunggu cek fakta"
+        },
+        {
+          "lvl": "Menengah",
+          "key": "usulan-k4",
+          "slug": "usulan-k4",
+          "fact": "Menunggu cek fakta"
+        },
+        {
+          "lvl": "Pemula ke Menengah",
+          "key": "usulan-k5",
+          "slug": "usulan-k5",
+          "fact": "Menunggu cek fakta"
         }
       ]
     },
@@ -364,18 +383,6 @@
         {
           "slug": "usulan-e9",
           "key": "e9"
-        },
-        {
-          "slug": "usulan-k3",
-          "key": "resep-uc3"
-        },
-        {
-          "slug": "usulan-k4",
-          "key": "resep-uc4"
-        },
-        {
-          "slug": "usulan-k5",
-          "key": "resep-uc5"
         },
         {
           "slug": "usulan-k6",

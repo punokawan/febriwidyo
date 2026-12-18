@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Pemantau Kesehatan VPS Otomatis yang Merangkum Log Error dan Lapor ke Telegram</title>
+<meta name="description" content="Pemantau VPS yang memeriksa log secara deterministik lebih dulu, memanggil AI hanya saat ada error, lalu melaporkan ringkasannya ke Telegram dengan izin hanya-baca." />
+<link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/usulan-k4/id/" />
+<link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/usulan-k4/en/" />
+<link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/usulan-k4/id/" />
+<link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/usulan-k4/id/" />
+<link rel="icon" href="../../assets/favicon-green.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../assets/site.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../../assets/preview.css" />
+<style id="theme">:root{--accent:#c0442b;}</style>
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/usulan-k4/id/" />
+<meta property="og:title" content="Pemantau Kesehatan VPS Otomatis yang Merangkum Log Error dan Lapor ke Telegram" />
+<meta property="og:description" content="Pemantau VPS yang memeriksa log secara deterministik lebih dulu, memanggil AI hanya saat ada error, lalu melaporkan ringkasannya ke Telegram dengan izin hanya-baca." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/usulan-k4/resep4-1.webp" />
+<meta property="og:image:alt" content="Server rak koral diperiksa dengan stetoskop krem berujung emas, di samping monitor koral bergaris detak jantung dan lonceng peringatan di dalam kubah kaca." />
+<meta property="og:locale" content="id_ID" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Pemantau Kesehatan VPS Otomatis yang Merangkum Log Error dan Lapor ke Telegram" />
+<meta name="twitter:description" content="Pemantau VPS yang memeriksa log secara deterministik lebih dulu, memanggil AI hanya saat ada error, lalu melaporkan ringkasannya ke Telegram dengan izin hanya-baca." />
+<meta name="twitter:image" content="https://punokawan.github.io/febriwidyo/blog/usulan-k4/resep4-1.webp" />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Pemantau Kesehatan VPS Otomatis yang Merangkum Log Error dan Lapor ke Telegram",
+      "alternativeHeadline": "Automated VPS Health Monitor That Summarizes Error Logs to Telegram",
+      "description": "Pemantau VPS yang memeriksa log secara deterministik lebih dulu, memanggil AI hanya saat ada error, lalu melaporkan ringkasannya ke Telegram dengan izin hanya-baca.",
+      "inLanguage": "id",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo",
+        "url": "https://punokawan.github.io/febriwidyo/"
+      },
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "url": "https://punokawan.github.io/febriwidyo/blog/usulan-k4/id/",
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/usulan-k4/id/",
+      "image": "https://punokawan.github.io/febriwidyo/blog/usulan-k4/resep4-1.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "id",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Mengapa tidak memanggil AI untuk setiap pemeriksaan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Karena sebagian besar waktu tidak ada error, dan panggilan model berbayar per token. Dengan menyaring log lebih dulu memakai perintah biasa, AI hanya dipanggil saat ada yang perlu dijelaskan, sehingga biaya dan latensi tetap kecil."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apa arti logger -p user.err?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Opsi -p mengatur prioritas sebagai pasangan facility.level. Menurut manual logger(1), nilai bawaannya user.notice, dan user.err valid untuk mencatat pesan berlevel error pada facility user. Cek manual di sistemmu untuk detail opsi."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah model boleh menjalankan perintah perbaikan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sebaiknya tidak. Beri model hanya teks log dan minta ringkasan. Perbaikan dilakukan manusia setelah membaca laporan, supaya kesalahan model tidak berubah menjadi tindakan di server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bagaimana menghindari data rahasia bocor lewat log?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Samarkan token, alamat email, dan kata sandi sebelum log dikirim ke model. Potong juga jumlah baris yang dikirim. Bila log sangat sensitif, pertimbangkan model lokal atau jangan kirim isi log, cukup hitungan error."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Beranda",
+          "item": "https://punokawan.github.io/febriwidyo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://punokawan.github.io/febriwidyo/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Pemantau Kesehatan VPS Otomatis yang Merangkum Log Error dan Lapor ke Telegram",
+          "item": "https://punokawan.github.io/febriwidyo/blog/usulan-k4/id/"
+        }
+      ]
+    }
+  ]
+}</script>
+<script id="fw-config" type="application/json">{"page":"id","titles":{"id":"Pemantau Kesehatan VPS Otomatis yang Merangkum Log Error dan Lapor ke Telegram","en":"Automated VPS Health Monitor That Summarizes Error Logs to Telegram"},"descriptions":{"id":"Pemantau VPS yang memeriksa log secara deterministik lebih dulu, memanggil AI hanya saat ada error, lalu melaporkan ringkasannya ke Telegram dengan izin hanya-baca.","en":"A VPS monitor that checks logs deterministically first, calls AI only when errors appear, and reports a summary to Telegram with read-only permissions."},"faq":{"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Mengapa tidak memanggil AI untuk setiap pemeriksaan?","acceptedAnswer":{"@type":"Answer","text":"Karena sebagian besar waktu tidak ada error, dan panggilan model berbayar per token. Dengan menyaring log lebih dulu memakai perintah biasa, AI hanya dipanggil saat ada yang perlu dijelaskan, sehingga biaya dan latensi tetap kecil."}},{"@type":"Question","name":"Apa arti logger -p user.err?","acceptedAnswer":{"@type":"Answer","text":"Opsi -p mengatur prioritas sebagai pasangan facility.level. Menurut manual logger(1), nilai bawaannya user.notice, dan user.err valid untuk mencatat pesan berlevel error pada facility user. Cek manual di sistemmu untuk detail opsi."}},{"@type":"Question","name":"Apakah model boleh menjalankan perintah perbaikan?","acceptedAnswer":{"@type":"Answer","text":"Sebaiknya tidak. Beri model hanya teks log dan minta ringkasan. Perbaikan dilakukan manusia setelah membaca laporan, supaya kesalahan model tidak berubah menjadi tindakan di server."}},{"@type":"Question","name":"Bagaimana menghindari data rahasia bocor lewat log?","acceptedAnswer":{"@type":"Answer","text":"Samarkan token, alamat email, dan kata sandi sebelum log dikirim ke model. Potong juga jumlah baris yang dikirim. Bila log sangat sensitif, pertimbangkan model lokal atau jangan kirim isi log, cukup hitungan error."}}]},"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Why not call AI on every check?","acceptedAnswer":{"@type":"Answer","text":"Because most of the time there are no errors, and model calls are billed per token. By filtering logs first with ordinary commands, AI is called only when something needs explaining, so cost and latency stay small."}},{"@type":"Question","name":"What does logger -p user.err mean?","acceptedAnswer":{"@type":"Answer","text":"The -p option sets the priority as a facility.level pair. According to the logger(1) manual, the default is user.notice, and user.err is valid for recording error-level messages on the user facility. Check the manual on your system for option details."}},{"@type":"Question","name":"Should the model be allowed to run fix commands?","acceptedAnswer":{"@type":"Answer","text":"Preferably not. Give the model only the log text and ask for a summary. A human does the fix after reading the report, so a model mistake does not turn into an action on the server."}},{"@type":"Question","name":"How do I avoid leaking secrets through logs?","acceptedAnswer":{"@type":"Answer","text":"Mask tokens, email addresses, and passwords before logs go to the model. Also cut the number of lines sent. If logs are very sensitive, consider a local model or send only error counts, not the log contents."}}]}},"copy":{"id":{"copy":"Salin","done":"Tersalin","fail":"Gagal menyalin","aria":"Salin perintah"},"en":{"copy":"Copy","done":"Copied!","fail":"Copy failed","aria":"Copy command"}},"checklist":{"id":{"count":"{x} dari {n} selesai","reset":"Reset centang","note":"Centangmu hanya tersimpan di browser ini."},"en":{"count":"{x} of {n} done","reset":"Reset checks","note":"Your checks are saved only in this browser."}}}</script>
+</head><body data-pm-key="usulan-k4-pm">
+<div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
+<div lang="en" data-language="en" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="./" data-l="id" hreflang="id" aria-current="false">ID</a><a href="../en/" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>Security & Infrastructure</span></nav>
+      <p class="kicker">Series K · Practical AI Playbooks · K4 <span class="badge-draft">Draft · Preview</span></p>
+      <h1>Automated VPS Health Monitor That Summarizes Error Logs to Telegram</h1>
+      <p class="lead">A VPS monitor that checks logs deterministically first, calls AI only when errors appear, and reports a summary to Telegram with read-only permissions.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-18">Draft Dec 18, 2026</time><span class="dot">·</span><span>4 min read</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../resep4-1.webp" width="960" height="540" alt="A coral rack server checked with a cream stethoscope with a gold chest piece, beside a coral monitor showing a heartbeat line and an alert bell inside a glass dome." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">Order of work: deterministic first</a></li><li><a href="#en-s2">Recording to syslog with logger</a></li><li><a href="#en-s3">Read-only permissions</a></li><li><a href="#en-s4">How to check your monitor</a></li><li><a href="#en-s5">Notes that change the decision</a></li><li><a href="#en-s6">Sources and attribution</a></li><li><a href="#en-faq">FAQ</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Quick summary</h2><ol><li><span>Check logs with ordinary commands first. Call AI only when error lines exist, so cost stays small.</span></li><li><span>Give the bot read-only permission on logs, and send the summary to Telegram.</span></li><li><span>Record monitor findings to syslog with logger -p user.err so a trace stays on the VPS.</span></li></ol></div>
+<p>Calling AI every minute to read logs is wasteful. This monitor uses ordinary checks as a filter and calls the model only when something needs explaining. Command names and options below follow official documentation checked on Dec 18, 2026.</p>
+<h2 id="en-s1">Order of work: deterministic first</h2>
+<ol><li><strong>Fetch the logs</strong> for the last period, for example one hour, with an ordinary command.</li><li><strong>Filter error lines</strong> with grep or a priority filter. If there are no error lines, stop. No AI call.</li><li><strong>Call AI</strong> only when errors exist, sending the filtered and trimmed lines.</li><li><strong>Send the summary</strong> to Telegram.</li></ol>
+<p>A short example script:</p>
+<pre><code>#!/usr/bin/env bash
+set -euo pipefail
+ERRORS=$(journalctl -q -p err --since "1 hour ago" --no-pager | tail -n 50)
+if [ -z "$ERRORS" ]; then exit 0; fi
+logger -p user.err "vps-monitor: errors found in the last hour"
+# send $ERRORS to the model for a summary, then send the result to Telegram</code></pre>
+<p>The <code>-q</code> option suppresses informational messages such as "-- No entries --", so the variable stays empty when there are no errors. Check on your own VPS by running the command once when there are no errors.</p>
+<figure class="inline-fig"><img src="../resep4-2.webp" width="960" height="540" alt="A clock, Timer 15m, leads to a glass cube, Deterministic Check, that branches to Healthy -&gt; Exit or to a chain: Error, Redact, AI, and Telegram." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s2">Recording to syslog with logger</h2>
+<p>The logger command accepts the -p option with a facility.level pair. According to the logger(1) manual page (man7.org, checked Dec 18, 2026), an example is local3.info and the default is user.notice. The pair user.err is valid, so:</p>
+<pre><code>logger -p user.err "vps-monitor: disk almost full"</code></pre>
+<p>That way the monitor's findings are also recorded in the system log and can be searched later.</p>
+<h2 id="en-s3">Read-only permissions</h2>
+<p>Run the script as a separate user that may only read logs. Do not give write access to system files, and do not give the model tools to run commands. The model only receives log text and returns a summary.</p>
+<figure class="inline-fig"><img src="../resep4-3.webp" width="960" height="540" alt="A frosted glass cage with a gold frame surrounds a script icon, vpsmon, with seals labeled Read-Only, No Root, and journal group." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s4">How to check your monitor</h2>
+<ol><li>Run the script when there are no errors and make sure there is no Telegram message and no AI call.</li><li>Trigger one test error with logger -p user.err, then make sure the summary reaches Telegram.</li><li>Check that the script's user cannot write to system directories.</li><li>Make sure log lines are trimmed before they are sent to the model.</li></ol>
+<figure class="inline-fig"><img src="../resep4-4.webp" width="960" height="540" alt="A text ribbon, Bearer Token, passes through a glass press and comes out as a glass block, [REDACTED], heading into a coral pipe." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s5">Notes that change the decision</h2>
+<ul><li>Logs can hold personal or secret data. Mask it before sending to an outside provider.</li><li>Unit names and log formats differ between distributions, so adjust the commands to your VPS.</li></ul>
+<h2 id="en-s6">Sources and attribution</h2>
+<p>Official documentation (checked Dec 18, 2026).</p>
+<ul><li><a href="https://man7.org/linux/man-pages/man1/logger.1.html" rel="noopener">man7.org: logger(1)</a></li></ul>
+<h2 id="en-faq">FAQ</h2>
+<div class="faq-list"><details class="faq-item"><summary>Why not call AI on every check?</summary><p>Because most of the time there are no errors, and model calls are billed per token. By filtering logs first with ordinary commands, AI is called only when something needs explaining, so cost and latency stay small.</p></details>
+<details class="faq-item"><summary>What does logger -p user.err mean?</summary><p>The -p option sets the priority as a facility.level pair. According to the logger(1) manual, the default is user.notice, and user.err is valid for recording error-level messages on the user facility. Check the manual on your system for option details.</p></details>
+<details class="faq-item"><summary>Should the model be allowed to run fix commands?</summary><p>Preferably not. Give the model only the log text and ask for a summary. A human does the fix after reading the report, so a model mistake does not turn into an action on the server.</p></details>
+<details class="faq-item"><summary>How do I avoid leaking secrets through logs?</summary><p>Mask tokens, email addresses, and passwords before logs go to the model. Also cut the number of lines sent. If logs are very sensitive, consider a local model or send only error counts, not the log contents.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Continue to K5</h2><p>Next: a receipt and PDF invoice extractor to CSV.</p></div><a class="btn btn-lime" href="../../usulan-k5/id/">Read K5</a></div>
+      <nav class="series-pager" aria-label="Series K navigation"><a class="sp-prev" href="../../usulan-k3/id/" rel="prev"><span class="sp-dir">← Previous · K3</span><span class="sp-title">Small Business FAQ Assistant on Telegram with Strict Cost Caps and Grounded Answers</span></a><a class="sp-next" href="../../usulan-k5/id/" rel="next"><span class="sp-dir">Next · K5 →</span><span class="sp-title">Receipt and PDF Invoice Extractor Directly to CSV and Spreadsheets</span></a></nav><p class="sp-meta">Series K · Part 4 of 10 · <a href="../../series-practical-ai-playbooks/id/">See the whole series →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and FAQ on this page.</p><a class="btn btn-lime btn-block" href="#en-faq">Open the FAQ</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>Practical AI Playbooks</h3><p>Series K, part 4 of 10.</p><a class="more" href="../../series-practical-ai-playbooks/id/">See the whole series →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">See all articles →</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../usulan-k3/id/" tabindex="-1" aria-hidden="true"><img src="../../usulan-k3/resep3-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">AI tools</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../usulan-k3/id/">Small Business FAQ Assistant on Telegram with Strict Cost Caps and Grounded Answers</a></h3><p><a class="more" href="../../usulan-k3/id/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../usulan-k5/id/" tabindex="-1" aria-hidden="true"><img src="../../usulan-k5/resep5-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Productivity</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../usulan-k5/id/">Receipt and PDF Invoice Extractor Directly to CSV and Spreadsheets</a></h3><p><a class="more" href="../../usulan-k5/id/">Read article →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
+</div>
+<div lang="id" data-language="id">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="./" data-l="id" hreflang="id" aria-current="true">ID</a><a href="../en/" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>Keamanan & Infrastruktur</span></nav>
+      <p class="kicker">Serial K · Resep AI Praktis · K4 <span class="badge-draft">Draf · Pratinjau</span></p>
+      <h1>Pemantau Kesehatan VPS Otomatis yang Merangkum Log Error dan Lapor ke Telegram</h1>
+      <p class="lead">Pemantau VPS yang memeriksa log secara deterministik lebih dulu, memanggil AI hanya saat ada error, lalu melaporkan ringkasannya ke Telegram dengan izin hanya-baca.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-18">Draf 18 Des 2026</time><span class="dot">·</span><span>3 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../resep4-1.webp" width="960" height="540" alt="Server rak koral diperiksa dengan stetoskop krem berujung emas, di samping monitor koral bergaris detak jantung dan lonceng peringatan di dalam kubah kaca." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">Urutan kerja: deterministik dulu</a></li><li><a href="#id-s2">Mencatat ke syslog dengan logger</a></li><li><a href="#id-s3">Izin hanya-baca</a></li><li><a href="#id-s4">Cara memeriksa pemantaumu</a></li><li><a href="#id-s5">Catatan yang mengubah keputusan</a></li><li><a href="#id-s6">Sumber dan atribusi</a></li><li><a href="#id-faq">Tanya jawab</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Periksa log dengan perintah biasa lebih dulu. Panggil AI hanya bila ada baris error, supaya biaya tetap kecil.</span></li><li><span>Beri bot izin hanya-baca pada log, dan kirim ringkasannya ke Telegram.</span></li><li><span>Catat hasil pemantauan ke syslog dengan logger -p user.err agar jejaknya ada di VPS.</span></li></ol></div>
+<p>Memanggil AI tiap menit untuk membaca log itu boros. Pemantau ini memakai pemeriksaan biasa sebagai penyaring, dan baru memanggil model saat ada yang perlu dijelaskan. Nama perintah dan opsi di bawah mengikuti dokumentasi resmi yang dicek 18 Des 2026.</p>
+<h2 id="id-s1">Urutan kerja: deterministik dulu</h2>
+<ol><li><strong>Ambil log</strong> periode terakhir, misalnya satu jam, dengan perintah biasa.</li><li><strong>Saring baris error</strong> memakai grep atau filter prioritas. Bila tidak ada baris error, berhenti. Tidak ada panggilan AI.</li><li><strong>Panggil AI</strong> hanya bila ada error, kirim baris yang sudah disaring dan dipotong.</li><li><strong>Kirim ringkasan</strong> ke Telegram.</li></ol>
+<p>Contoh skrip pendek:</p>
+<pre><code>#!/usr/bin/env bash
+set -euo pipefail
+ERRORS=$(journalctl -q -p err --since "1 hour ago" --no-pager | tail -n 50)
+if [ -z "$ERRORS" ]; then exit 0; fi
+logger -p user.err "vps-monitor: errors found in the last hour"
+# kirim $ERRORS ke model untuk diringkas, lalu kirim hasilnya ke Telegram</code></pre>
+<p>Opsi <code>-q</code> menekan pesan informasi seperti "-- No entries --", supaya variabel kosong bila memang tidak ada error. Cek di VPS-mu dengan menjalankan perintahnya sekali saat tidak ada error.</p>
+<figure class="inline-fig"><img src="../resep4-2.webp" width="960" height="540" alt="Jam Timer 15m menuju kubus kaca Deterministic Check yang bercabang ke Healthy -&gt; Exit atau rantai Error, Redact, AI, dan Telegram." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s2">Mencatat ke syslog dengan logger</h2>
+<p>Perintah logger menerima opsi -p dengan pasangan facility.level. Menurut halaman manual logger(1) (man7.org, dicek 18 Des 2026), contohnya local3.info dan nilai bawaannya user.notice. Pasangan user.err valid, jadi:</p>
+<pre><code>logger -p user.err "vps-monitor: disk hampir penuh"</code></pre>
+<p>Dengan begitu temuan pemantau ikut tercatat di log sistem dan bisa dicari lagi nanti.</p>
+<h2 id="id-s3">Izin hanya-baca</h2>
+<p>Jalankan skrip dengan pengguna terpisah yang hanya boleh membaca log. Jangan beri akses menulis ke berkas sistem, dan jangan beri model alat untuk menjalankan perintah. Model hanya menerima teks log dan mengembalikan ringkasan.</p>
+<figure class="inline-fig"><img src="../resep4-3.webp" width="960" height="540" alt="Sangkar kaca buram berbingkai emas melingkupi ikon skrip vpsmon dengan segel Read-Only, No Root, dan journal group." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s4">Cara memeriksa pemantaumu</h2>
+<ol><li>Jalankan skrip saat tidak ada error dan pastikan tidak ada pesan Telegram dan tidak ada panggilan AI.</li><li>Picu satu error uji dengan logger -p user.err, lalu pastikan ringkasan sampai ke Telegram.</li><li>Cek bahwa pengguna skrip tidak bisa menulis ke direktori sistem.</li><li>Pastikan baris log dipotong sebelum dikirim ke model.</li></ol>
+<figure class="inline-fig"><img src="../resep4-4.webp" width="960" height="540" alt="Pita teks Bearer Token melewati pres kaca dan keluar sebagai balok kaca [REDACTED] menuju pipa koral." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s5">Catatan yang mengubah keputusan</h2>
+<ul><li>Log bisa memuat data pribadi atau rahasia. Samarkan dulu sebelum dikirim ke penyedia luar.</li><li>Nama unit dan format log berbeda antar distribusi, jadi sesuaikan perintah dengan VPS-mu.</li></ul>
+<h2 id="id-s6">Sumber dan atribusi</h2>
+<p>Dokumentasi resmi (dicek 18 Des 2026).</p>
+<ul><li><a href="https://man7.org/linux/man-pages/man1/logger.1.html" rel="noopener">man7.org: logger(1)</a></li></ul>
+<h2 id="id-faq">Tanya jawab</h2>
+<div class="faq-list"><details class="faq-item"><summary>Mengapa tidak memanggil AI untuk setiap pemeriksaan?</summary><p>Karena sebagian besar waktu tidak ada error, dan panggilan model berbayar per token. Dengan menyaring log lebih dulu memakai perintah biasa, AI hanya dipanggil saat ada yang perlu dijelaskan, sehingga biaya dan latensi tetap kecil.</p></details>
+<details class="faq-item"><summary>Apa arti logger -p user.err?</summary><p>Opsi -p mengatur prioritas sebagai pasangan facility.level. Menurut manual logger(1), nilai bawaannya user.notice, dan user.err valid untuk mencatat pesan berlevel error pada facility user. Cek manual di sistemmu untuk detail opsi.</p></details>
+<details class="faq-item"><summary>Apakah model boleh menjalankan perintah perbaikan?</summary><p>Sebaiknya tidak. Beri model hanya teks log dan minta ringkasan. Perbaikan dilakukan manusia setelah membaca laporan, supaya kesalahan model tidak berubah menjadi tindakan di server.</p></details>
+<details class="faq-item"><summary>Bagaimana menghindari data rahasia bocor lewat log?</summary><p>Samarkan token, alamat email, dan kata sandi sebelum log dikirim ke model. Potong juga jumlah baris yang dikirim. Bila log sangat sensitif, pertimbangkan model lokal atau jangan kirim isi log, cukup hitungan error.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke K5</h2><p>Berikutnya: ekstraktor struk dan faktur PDF ke CSV.</p></div><a class="btn btn-lime" href="../../usulan-k5/id/">Baca K5</a></div>
+      <nav class="series-pager" aria-label="Navigasi Serial K"><a class="sp-prev" href="../../usulan-k3/id/" rel="prev"><span class="sp-dir">← Sebelumnya · K3</span><span class="sp-title">Asisten FAQ Usaha Kecil di Telegram dengan Batas Biaya Ketat dan Anti Halusinasi</span></a><a class="sp-next" href="../../usulan-k5/id/" rel="next"><span class="sp-dir">Berikutnya · K5 →</span><span class="sp-title">Ekstraktor Struk Belanja, Nota, dan Faktur PDF Langsung ke CSV dan Spreadsheet</span></a></nav><p class="sp-meta">Serial K · Bagian 4 dari 10 · <a href="../../series-practical-ai-playbooks/id/">Lihat seluruh serial →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Ringkasan</p><h3>Ingin versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class="btn btn-lime btn-block" href="#id-faq">Buka tanya jawab</a></div>
+    <div class="side-card"><p class="kicker">// Serial</p><h3>Resep AI Praktis</h3><p>Serial K, bagian 4 dari 10.</p><a class="more" href="../../series-practical-ai-playbooks/id/">Lihat seluruh serial →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">Lihat semua artikel →</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../usulan-k3/id/" tabindex="-1" aria-hidden="true"><img src="../../usulan-k3/resep3-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">AI tools</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../usulan-k3/id/">Asisten FAQ Usaha Kecil di Telegram dengan Batas Biaya Ketat dan Anti Halusinasi</a></h3><p><a class="more" href="../../usulan-k3/id/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../usulan-k5/id/" tabindex="-1" aria-hidden="true"><img src="../../usulan-k5/resep5-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Produktivitas</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../usulan-k5/id/">Ekstraktor Struk Belanja, Nota, dan Faktur PDF Langsung ke CSV dan Spreadsheet</a></h3><p><a class="more" href="../../usulan-k5/id/">Baca artikel →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body></html>

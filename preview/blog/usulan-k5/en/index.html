@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Receipt and PDF Invoice Extractor Directly to CSV and Spreadsheets</title>
+<meta name="description" content="Turn receipt photos, notes, and PDF invoices into CSV or spreadsheet rows using a strict schema and a flag column for human review." />
+<link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/usulan-k5/en/" />
+<link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/usulan-k5/en/" />
+<link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/usulan-k5/id/" />
+<link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/usulan-k5/id/" />
+<link rel="icon" href="../../assets/favicon-green.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../assets/site.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../../assets/preview.css" />
+<style id="theme">:root{--accent:#c0442b;}</style>
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/usulan-k5/en/" />
+<meta property="og:title" content="Receipt and PDF Invoice Extractor Directly to CSV and Spreadsheets" />
+<meta property="og:description" content="Turn receipt photos, notes, and PDF invoices into CSV or spreadsheet rows using a strict schema and a flag column for human review." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/usulan-k5/resep5-1.webp" />
+<meta property="og:image:alt" content="A stack of receipts feeds a coral scanner, and a glowing coral glass tube carries data tiles into a cream table grid with coral cells." />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Receipt and PDF Invoice Extractor Directly to CSV and Spreadsheets" />
+<meta name="twitter:description" content="Turn receipt photos, notes, and PDF invoices into CSV or spreadsheet rows using a strict schema and a flag column for human review." />
+<meta name="twitter:image" content="https://punokawan.github.io/febriwidyo/blog/usulan-k5/resep5-1.webp" />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Receipt and PDF Invoice Extractor Directly to CSV and Spreadsheets",
+      "alternativeHeadline": "Ekstraktor Struk Belanja, Nota, dan Faktur PDF Langsung ke CSV dan Spreadsheet",
+      "description": "Turn receipt photos, notes, and PDF invoices into CSV or spreadsheet rows using a strict schema and a flag column for human review.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo",
+        "url": "https://punokawan.github.io/febriwidyo/"
+      },
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "url": "https://punokawan.github.io/febriwidyo/blog/usulan-k5/en/",
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/usulan-k5/en/",
+      "image": "https://punokawan.github.io/febriwidyo/blog/usulan-k5/resep5-1.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why do I need a strict schema?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A fixed schema makes the output always have the same columns, so it is easy to merge into one spreadsheet. Without a schema, the model may change column names or order, and results from several documents become hard to combine."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I handle misread numbers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Do not rely on the model alone. Check with ordinary math, such as quantity times unit price and the sum of all lines against the total. If they do not match, flag the row in the flag column and have a human check it before it enters the spreadsheet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if text on the receipt is unreadable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask the model to leave that value empty instead of guessing, then set the flag. That way you know exactly which rows need manual completion, and false numbers do not reach your bookkeeping."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "May I send invoices with customer data to a provider?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check the provider's privacy and data retention policy first. Mask names and account numbers when they are not needed for extraction. For very sensitive documents, consider a local model."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://punokawan.github.io/febriwidyo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://punokawan.github.io/febriwidyo/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Receipt and PDF Invoice Extractor Directly to CSV and Spreadsheets",
+          "item": "https://punokawan.github.io/febriwidyo/blog/usulan-k5/en/"
+        }
+      ]
+    }
+  ]
+}</script>
+<script id="fw-config" type="application/json">{"page":"en","titles":{"id":"Ekstraktor Struk Belanja, Nota, dan Faktur PDF Langsung ke CSV dan Spreadsheet","en":"Receipt and PDF Invoice Extractor Directly to CSV and Spreadsheets"},"descriptions":{"id":"Ubah foto struk, nota, dan faktur PDF menjadi baris CSV atau spreadsheet dengan skema ketat dan kolom penanda untuk dicek manusia.","en":"Turn receipt photos, notes, and PDF invoices into CSV or spreadsheet rows using a strict schema and a flag column for human review."},"faq":{"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Mengapa perlu skema yang ketat?","acceptedAnswer":{"@type":"Answer","text":"Skema tetap membuat keluaran selalu punya kolom yang sama, sehingga mudah digabung ke satu spreadsheet. Tanpa skema, model bisa mengubah nama kolom atau urutan, dan hasil dari beberapa dokumen jadi sulit disatukan."}},{"@type":"Question","name":"Bagaimana menangani angka yang salah baca?","acceptedAnswer":{"@type":"Answer","text":"Jangan andalkan model sendiri. Cek dengan perhitungan biasa, misalnya jumlah dikali harga satuan dan jumlah semua baris dibanding total. Bila tidak cocok, tandai baris di kolom penanda dan periksa manusia sebelum masuk ke spreadsheet."}},{"@type":"Question","name":"Apa yang dilakukan bila teks di struk tidak terbaca?","acceptedAnswer":{"@type":"Answer","text":"Minta model mengosongkan nilai itu, bukan menebak, lalu setel penanda. Dengan begitu kamu tahu persis baris mana yang perlu dilengkapi manual, dan angka palsu tidak ikut masuk ke pembukuan."}},{"@type":"Question","name":"Bolehkah mengirim faktur berisi data pelanggan ke penyedia?","acceptedAnswer":{"@type":"Answer","text":"Cek kebijakan privasi dan retensi data penyedia lebih dulu. Samarkan nama dan nomor rekening bila tidak diperlukan untuk ekstraksi. Untuk dokumen yang sangat sensitif, pertimbangkan model lokal."}}]},"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Why do I need a strict schema?","acceptedAnswer":{"@type":"Answer","text":"A fixed schema makes the output always have the same columns, so it is easy to merge into one spreadsheet. Without a schema, the model may change column names or order, and results from several documents become hard to combine."}},{"@type":"Question","name":"How do I handle misread numbers?","acceptedAnswer":{"@type":"Answer","text":"Do not rely on the model alone. Check with ordinary math, such as quantity times unit price and the sum of all lines against the total. If they do not match, flag the row in the flag column and have a human check it before it enters the spreadsheet."}},{"@type":"Question","name":"What if text on the receipt is unreadable?","acceptedAnswer":{"@type":"Answer","text":"Ask the model to leave that value empty instead of guessing, then set the flag. That way you know exactly which rows need manual completion, and false numbers do not reach your bookkeeping."}},{"@type":"Question","name":"May I send invoices with customer data to a provider?","acceptedAnswer":{"@type":"Answer","text":"Check the provider's privacy and data retention policy first. Mask names and account numbers when they are not needed for extraction. For very sensitive documents, consider a local model."}}]}},"copy":{"id":{"copy":"Salin","done":"Tersalin","fail":"Gagal menyalin","aria":"Salin perintah"},"en":{"copy":"Copy","done":"Copied!","fail":"Copy failed","aria":"Copy command"}},"checklist":{"id":{"count":"{x} dari {n} selesai","reset":"Reset centang","note":"Centangmu hanya tersimpan di browser ini."},"en":{"count":"{x} of {n} done","reset":"Reset checks","note":"Your checks are saved only in this browser."}}}</script>
+</head><body data-pm-key="usulan-k5-pm">
+<div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
+<div lang="en" data-language="en">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="false">ID</a><a href="./" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>Productivity</span></nav>
+      <p class="kicker">Series K · Practical AI Playbooks · K5 <span class="badge-draft">Draft · Preview</span></p>
+      <h1>Receipt and PDF Invoice Extractor Directly to CSV and Spreadsheets</h1>
+      <p class="lead">Turn receipt photos, notes, and PDF invoices into CSV or spreadsheet rows using a strict schema and a flag column for human review.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-18">Draft Dec 18, 2026</time><span class="dot">·</span><span>3 min read</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../resep5-1.webp" width="960" height="540" alt="A stack of receipts feeds a coral scanner, and a glowing coral glass tube carries data tiles into a cream table grid with coral cells." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">A strict schema for every document</a></li><li><a href="#en-s2">A number checker and the flag column</a></li><li><a href="#en-s3">How to check your extractor</a></li><li><a href="#en-s4">Notes that change the decision</a></li><li><a href="#en-faq">FAQ</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Quick summary</h2><ol><li><span>Fix the CSV schema first, then ask the model to fill the same columns for every document.</span></li><li><span>Check numbers with ordinary math: the line items must add up to the total.</span></li><li><span>Mark rows that do not match in a flag column, and have a human review them before they enter the spreadsheet.</span></li></ol></div>
+<p>Retyping receipts one by one is slow and error-prone. A model that can read images and PDFs can turn them into table rows, as long as its output is constrained and checked. Model names and prices change quickly, so check the official pages of the provider you use.</p>
+<h2 id="en-s1">A strict schema for every document</h2>
+<p>Decide fixed columns, for example date, store name, item name, quantity, unit price, total, currency, and one flag column. Ask for JSON or CSV output with exactly the same column names, and ask for empty values for unreadable data, not guesses.</p>
+<figure class="inline-fig"><img src="../resep5-2.webp" width="960" height="540" alt="A flow diagram of five porcelain blocks joined by glass pipes: Receipt / PDF, Multimodal JSON, Math Check, Formula Guard, and CSV / Sheets." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s2">A number checker and the flag column</h2>
+<p>Do not trust the model's numbers as they are. Run ordinary checks in code:</p>
+<ol><li>Quantity times unit price equals the line subtotal.</li><li>The sum of all lines equals the document total.</li><li>The date is correctly formatted and the currency is recognized.</li></ol>
+<p>If anything does not match, fill the flag column with the reason and keep that row out of the main spreadsheet until it is checked.</p>
+<figure class="inline-fig"><img src="../resep5-3.webp" width="960" height="540" alt="A porcelain scale compares a pan, Subtotal + Tax, with a pan, Total, with a gold seal, Needs Review, above it." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s3">How to check your extractor</h2>
+<ol><li>Run 10 receipts whose content you know and compare the results with the originals.</li><li>Try a blurry or tilted photo, then make sure uncertain rows are flagged.</li><li>Check that the document total matches the sum of the rows.</li><li>Make sure documents with personal data are not sent to a provider without permission.</li></ol>
+<figure class="inline-fig"><img src="../resep5-4.webp" width="960" height="540" alt="A spreadsheet cell shield labeled CSV Guard: =CMD enters on a conveyor belt and comes out safe as '=CMD." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s4">Notes that change the decision</h2>
+<ul><li>Financial documents hold sensitive data. Mask account numbers or names where possible before sending.</li><li>For official bookkeeping, still have a human check every flagged row.</li></ul>
+<h2 id="en-faq">FAQ</h2>
+<div class="faq-list"><details class="faq-item"><summary>Why do I need a strict schema?</summary><p>A fixed schema makes the output always have the same columns, so it is easy to merge into one spreadsheet. Without a schema, the model may change column names or order, and results from several documents become hard to combine.</p></details>
+<details class="faq-item"><summary>How do I handle misread numbers?</summary><p>Do not rely on the model alone. Check with ordinary math, such as quantity times unit price and the sum of all lines against the total. If they do not match, flag the row in the flag column and have a human check it before it enters the spreadsheet.</p></details>
+<details class="faq-item"><summary>What if text on the receipt is unreadable?</summary><p>Ask the model to leave that value empty instead of guessing, then set the flag. That way you know exactly which rows need manual completion, and false numbers do not reach your bookkeeping.</p></details>
+<details class="faq-item"><summary>May I send invoices with customer data to a provider?</summary><p>Check the provider's privacy and data retention policy first. Mask names and account numbers when they are not needed for extraction. For very sensitive documents, consider a local model.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Continue to K6</h2><p>Next: a contract risk checker with page citations.</p></div><a class="btn btn-lime" href="../../series-practical-ai-playbooks/en/">View Series K</a></div>
+      <nav class="series-pager" aria-label="Series K navigation"><a class="sp-prev" href="../../usulan-k4/en/" rel="prev"><span class="sp-dir">← Previous · K4</span><span class="sp-title">Automated VPS Health Monitor That Summarizes Error Logs to Telegram</span></a><span class="sp-card sp-next sp-soon"><span class="sp-dir">Next · K6 · Proposal</span><span class="sp-title">Contract and Lease Risk Checker with Page-Level Citations</span></span></nav><p class="sp-meta">Series K · Part 5 of 10 · <a href="../../series-practical-ai-playbooks/en/">See the whole series →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and FAQ on this page.</p><a class="btn btn-lime btn-block" href="#en-faq">Open the FAQ</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>Practical AI Playbooks</h3><p>Series K, part 5 of 10.</p><a class="more" href="../../series-practical-ai-playbooks/en/">See the whole series →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">See all articles →</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../usulan-k4/en/" tabindex="-1" aria-hidden="true"><img src="../../usulan-k4/resep4-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Security & Infrastructure</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../usulan-k4/en/">Automated VPS Health Monitor That Summarizes Error Logs to Telegram</a></h3><p><a class="more" href="../../usulan-k4/en/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../usulan-k3/en/" tabindex="-1" aria-hidden="true"><img src="../../usulan-k3/resep3-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">AI tools</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../usulan-k3/en/">Small Business FAQ Assistant on Telegram with Strict Cost Caps and Grounded Answers</a></h3><p><a class="more" href="../../usulan-k3/en/">Read article →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
+</div>
+<div lang="id" data-language="id" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="true">ID</a><a href="./" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>Produktivitas</span></nav>
+      <p class="kicker">Serial K · Resep AI Praktis · K5 <span class="badge-draft">Draf · Pratinjau</span></p>
+      <h1>Ekstraktor Struk Belanja, Nota, dan Faktur PDF Langsung ke CSV dan Spreadsheet</h1>
+      <p class="lead">Ubah foto struk, nota, dan faktur PDF menjadi baris CSV atau spreadsheet dengan skema ketat dan kolom penanda untuk dicek manusia.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-18">Draf 18 Des 2026</time><span class="dot">·</span><span>3 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../resep5-1.webp" width="960" height="540" alt="Tumpukan struk masuk ke pemindai koral, lalu pipa kaca koral bercahaya membawa kepingan data ke kisi tabel krem berpetak koral." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">Skema ketat untuk tiap dokumen</a></li><li><a href="#id-s2">Pemeriksa angka dan kolom penanda</a></li><li><a href="#id-s3">Cara memeriksa ekstraktormu</a></li><li><a href="#id-s4">Catatan yang mengubah keputusan</a></li><li><a href="#id-faq">Tanya jawab</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Tentukan skema CSV tetap lebih dulu, lalu minta model mengisi kolom yang sama untuk tiap dokumen.</span></li><li><span>Cek angka dengan perhitungan biasa: jumlah baris barang harus sama dengan total.</span></li><li><span>Tandai baris yang tidak cocok di kolom penanda, dan periksa manusia sebelum masuk ke spreadsheet.</span></li></ol></div>
+<p>Mengetik ulang struk satu per satu itu lambat dan mudah salah. Model yang bisa membaca gambar dan PDF dapat mengubahnya menjadi baris tabel, asal keluarannya dibatasi dan diperiksa. Nama model dan harga cepat berubah, jadi cek halaman resmi penyedia yang kamu pakai.</p>
+<h2 id="id-s1">Skema ketat untuk tiap dokumen</h2>
+<p>Tentukan kolom tetap, misalnya tanggal, nama toko, nama barang, jumlah, harga satuan, total, mata uang, dan satu kolom penanda. Minta keluaran JSON atau CSV dengan nama kolom yang sama persis, dan minta nilai kosong untuk data yang tidak terbaca, bukan tebakan.</p>
+<figure class="inline-fig"><img src="../resep5-2.webp" width="960" height="540" alt="Diagram alur lima blok porselen dihubungkan pipa kaca: Receipt / PDF, Multimodal JSON, Math Check, Formula Guard, dan CSV / Sheets." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s2">Pemeriksa angka dan kolom penanda</h2>
+<p>Jangan percaya angka model begitu saja. Lakukan pemeriksaan biasa di kode:</p>
+<ol><li>Jumlah dikali harga satuan sama dengan subtotal baris.</li><li>Jumlah semua baris sama dengan total dokumen.</li><li>Tanggal berformat benar dan mata uang dikenali.</li></ol>
+<p>Bila ada yang tidak cocok, isi kolom penanda dengan alasannya dan jangan masukkan baris itu ke spreadsheet utama sebelum dicek.</p>
+<figure class="inline-fig"><img src="../resep5-3.webp" width="960" height="540" alt="Timbangan porselen membandingkan piringan Subtotal + Tax dan piringan Total, dengan segel emas Needs Review di atasnya." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s3">Cara memeriksa ekstraktormu</h2>
+<ol><li>Jalankan 10 struk yang kamu tahu isinya dan bandingkan hasilnya dengan aslinya.</li><li>Coba foto buram atau miring, lalu pastikan baris yang tidak pasti bertanda.</li><li>Cek bahwa total dokumen cocok dengan jumlah baris.</li><li>Pastikan dokumen berisi data pribadi tidak dikirim ke penyedia tanpa izin.</li></ol>
+<figure class="inline-fig"><img src="../resep5-4.webp" width="960" height="540" alt="Perisai sel spreadsheet berlabel CSV Guard: =CMD masuk lewat ban berjalan dan keluar aman sebagai '=CMD." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s4">Catatan yang mengubah keputusan</h2>
+<ul><li>Dokumen keuangan memuat data sensitif. Samarkan nomor rekening atau nama bila memungkinkan sebelum dikirim.</li><li>Untuk pembukuan resmi, tetap periksa manusia pada setiap baris yang bertanda.</li></ul>
+<h2 id="id-faq">Tanya jawab</h2>
+<div class="faq-list"><details class="faq-item"><summary>Mengapa perlu skema yang ketat?</summary><p>Skema tetap membuat keluaran selalu punya kolom yang sama, sehingga mudah digabung ke satu spreadsheet. Tanpa skema, model bisa mengubah nama kolom atau urutan, dan hasil dari beberapa dokumen jadi sulit disatukan.</p></details>
+<details class="faq-item"><summary>Bagaimana menangani angka yang salah baca?</summary><p>Jangan andalkan model sendiri. Cek dengan perhitungan biasa, misalnya jumlah dikali harga satuan dan jumlah semua baris dibanding total. Bila tidak cocok, tandai baris di kolom penanda dan periksa manusia sebelum masuk ke spreadsheet.</p></details>
+<details class="faq-item"><summary>Apa yang dilakukan bila teks di struk tidak terbaca?</summary><p>Minta model mengosongkan nilai itu, bukan menebak, lalu setel penanda. Dengan begitu kamu tahu persis baris mana yang perlu dilengkapi manual, dan angka palsu tidak ikut masuk ke pembukuan.</p></details>
+<details class="faq-item"><summary>Bolehkah mengirim faktur berisi data pelanggan ke penyedia?</summary><p>Cek kebijakan privasi dan retensi data penyedia lebih dulu. Samarkan nama dan nomor rekening bila tidak diperlukan untuk ekstraksi. Untuk dokumen yang sangat sensitif, pertimbangkan model lokal.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke K6</h2><p>Berikutnya: pemeriksa risiko kontrak dengan kutipan halaman.</p></div><a class="btn btn-lime" href="../../series-practical-ai-playbooks/en/">Lihat Serial K</a></div>
+      <nav class="series-pager" aria-label="Navigasi Serial K"><a class="sp-prev" href="../../usulan-k4/en/" rel="prev"><span class="sp-dir">← Sebelumnya · K4</span><span class="sp-title">Pemantau Kesehatan VPS Otomatis yang Merangkum Log Error dan Lapor ke Telegram</span></a><span class="sp-card sp-next sp-soon"><span class="sp-dir">Berikutnya · K6 · Usulan</span><span class="sp-title">Pemeriksa Risiko Kontrak Kerja dan Perjanjian Sewa dengan Kutipan Halaman</span></span></nav><p class="sp-meta">Serial K · Bagian 5 dari 10 · <a href="../../series-practical-ai-playbooks/en/">Lihat seluruh serial →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Ringkasan</p><h3>Ingin versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class="btn btn-lime btn-block" href="#id-faq">Buka tanya jawab</a></div>
+    <div class="side-card"><p class="kicker">// Serial</p><h3>Resep AI Praktis</h3><p>Serial K, bagian 5 dari 10.</p><a class="more" href="../../series-practical-ai-playbooks/en/">Lihat seluruh serial →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">Lihat semua artikel →</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../usulan-k4/en/" tabindex="-1" aria-hidden="true"><img src="../../usulan-k4/resep4-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Keamanan & Infrastruktur</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../usulan-k4/en/">Pemantau Kesehatan VPS Otomatis yang Merangkum Log Error dan Lapor ke Telegram</a></h3><p><a class="more" href="../../usulan-k4/en/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../usulan-k3/en/" tabindex="-1" aria-hidden="true"><img src="../../usulan-k3/resep3-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">AI tools</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../usulan-k3/en/">Asisten FAQ Usaha Kecil di Telegram dengan Batas Biaya Ketat dan Anti Halusinasi</a></h3><p><a class="more" href="../../usulan-k3/en/">Baca artikel →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body></html>

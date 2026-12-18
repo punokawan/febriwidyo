@@ -1,7 +1,31 @@
 {
   "slug": "usulan-k4",
-  "status": "proposal",
+  "status": "draft",
   "series": "K",
+  "date": "2026-12-18",
+  "dateLabel": {
+    "id": "Draf",
+    "en": "Draft"
+  },
+  "catLabel": {
+    "id": "Keamanan & Infrastruktur",
+    "en": "Security & Infrastructure"
+  },
+  "cat": "infra",
+  "readMin": {
+    "id": 3,
+    "en": 4
+  },
+  "seo": {
+    "ogImage": "resep4-1.webp",
+    "twitterImage": "resep4-1.webp",
+    "ldImage": "resep4-1.webp",
+    "dateModified": "2026-12-18"
+  },
+  "related": [
+    "usulan-k3",
+    "usulan-k5"
+  ],
   "code": "K4",
   "title": {
     "id": "Pemantau Kesehatan VPS Otomatis yang Merangkum Log Error dan Lapor ke Telegram",

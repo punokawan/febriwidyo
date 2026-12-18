@@ -1,7 +1,31 @@
 {
   "slug": "usulan-k3",
-  "status": "proposal",
+  "status": "draft",
   "series": "K",
+  "date": "2026-12-18",
+  "dateLabel": {
+    "id": "Draf",
+    "en": "Draft"
+  },
+  "catLabel": {
+    "id": "AI tools",
+    "en": "AI tools"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 3,
+    "en": 3
+  },
+  "seo": {
+    "ogImage": "resep3-1.webp",
+    "twitterImage": "resep3-1.webp",
+    "ldImage": "resep3-1.webp",
+    "dateModified": "2026-12-18"
+  },
+  "related": [
+    "usulan-k2",
+    "usulan-k4"
+  ],
   "code": "K3",
   "title": {
     "id": "Asisten FAQ Usaha Kecil di Telegram dengan Batas Biaya Ketat dan Anti Halusinasi",

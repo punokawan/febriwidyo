@@ -9,8 +9,8 @@ ctaBtn: Buka tanya jawab
 ctaHref: #faq
 nextTitle: Lanjut ke K3
 nextText: Berikutnya: asisten FAQ usaha kecil di Telegram dengan batas biaya ketat.
-nextBtn: Lihat Serial K
-nextHref: slug:series-practical-ai-playbooks
+nextBtn: Baca K3
+nextHref: slug:usulan-k3
 ---
 
 :::quick
