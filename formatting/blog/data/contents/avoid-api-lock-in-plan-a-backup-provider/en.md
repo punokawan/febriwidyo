@@ -26,7 +26,7 @@ When one provider has an outage or raises prices, a small app that calls its SDK
 ## Three signs your code is already locked in {#s1}
 
 1. **The provider SDK is called directly in many files.** Switching providers means editing all of them.
-2. **You depend on exclusive features.** Examples are built-in server-side tools, prompts stored at the provider, or provider-specific reasoning formats. OpenAI shut down the Saved Prompts feature (the `prompt` field) on Nov 30, 2026 and recommends managing prompts in your own application code.
+2. **You depend on exclusive features.** Examples are built-in server-side tools, prompts stored at the provider, or provider-specific reasoning formats. OpenAI retired `/v1/prompts` and reusable prompt objects on Nov 30, 2026 (announced Jun 3, 2026) and recommends moving your prompts into your own application code (OpenAI documentation, checked Dec 18, 2026).
 3. **Model names are hard-coded.** Model names and base URLs are not yet separated into `.env`.
 
 ![Comparison diagram of No Adapter, tangled code calling providers from many files, and Thin Adapter, a single exit to provider A or B.](t14-2.webp)
@@ -81,7 +81,7 @@ Changing the OpenAI SDK `base_url` looks like a shortcut. As of Dec 17, 2026, th
 |---|---|---|
 | Base URL | `https://generativelanguage.googleapis.com/v1beta/openai/` with `GEMINI_API_KEY` | `https://api.anthropic.com/v1/` |
 | Intended use | Supports Chat Completions, structured outputs, and Batch API | For testing and comparison, not long-term production use |
-| What to watch | On Gemini 3 and 4, reasoning cannot be turned off with `reasoning_effort` set to `none`. `max_tokens` caps thinking and the final answer combined, so output can be cut off. | Prompt caching, `response_format`, the `strict` flag on tools, and `reasoning_effort` are silently ignored. |
+| What to watch | On Gemini 3 and 4, reasoning cannot be turned off with `reasoning_effort` set to `none`. Suggestion: on models that think, thinking tokens count toward the output limit, so set a generous output limit and test it yourself. | Prompt caching is not supported. `reasoning_effort` and the `strict` flag on tools are ignored. `response_format` only accepts `json_schema` with `strict: true`, while `json_object` or `text` return a 400 error. The Responses API is not supported. |
 
 For production on Claude, Anthropic recommends the official SDK or Messages API, so your thin adapter should call the Messages API for that provider.
 
@@ -118,9 +118,9 @@ Official documentation (checked Dec 17, 2026).
 
 :::faq
 ? Is changing the OpenAI SDK base_url enough to run Claude in production?
-It is not recommended for production workloads. Official Anthropic documentation positions its OpenAI SDK compatibility layer for testing and model comparison rather than long-term production use. Key features such as prompt caching, response_format, and strict tool flags are silently ignored, so production code should call Anthropic's native Messages API.
+It is not recommended for production workloads. Official Anthropic documentation positions its OpenAI SDK compatibility layer for testing and model comparison rather than long-term production use. Through this layer prompt caching is not supported, reasoning_effort is ignored, and the strict flag on tools is ignored, so tool JSON is not guaranteed to match the schema. response_format only accepts json_schema with strict: true, while json_object or text return a 400 error. The Responses API is not supported either, so use Chat Completions. For that reason production code should call Anthropic's native Messages API.
 ? What are the main caveats when using Google Gemini's OpenAI compatibility endpoint?
-Gemini's OpenAI-compatible endpoint supports Chat Completions, structured outputs, and Batch API, yet important behavioral differences remain. On Gemini 3 and Gemini 4 models, reasoning cannot be disabled by setting reasoning_effort to none, and max_tokens caps thinking tokens plus final output combined, which can truncate short replies unexpectedly.
+Gemini's OpenAI-compatible endpoint supports Chat Completions, structured outputs, and Batch API, yet important behavioral differences remain. On Gemini 3 and Gemini 4 models, reasoning cannot be disabled by setting reasoning_effort to none, and on models that think, thinking tokens count toward the output limit, so set a generous output limit and test it yourself (this is a suggestion, not a quote from the documentation).
 ? What is the simplest way to avoid API lock-in on a small project?
 Route every model call through one thin adapter module, read model names and base URLs from environment variables, and keep all prompt templates inside your own Git repository. Run a small 5 to 10 prompt check against a secondary provider beforehand so switching during an outage only requires a config change.
 ? When should I automate provider fallback instead of switching manually?

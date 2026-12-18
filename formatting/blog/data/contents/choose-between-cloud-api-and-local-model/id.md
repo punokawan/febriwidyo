@@ -35,7 +35,7 @@ Bila kamu sudah punya laptop berRAM 16 sampai 32 GB atau GPU 24 GB untuk kerja h
 
 ## Peta kebutuhan VRAM dan mesin lokal {#s2}
 
-Cek 17 Des 2026. Fakta: bobot kuantisasi 4-bit `Q4_K_M` butuh sekitar 0,6 GB per miliar parameter. Tambahkan minimal 2 GB untuk KV cache dan overhead runtime. Peta praktis dengan seluruh model dimuat ke GPU:
+Dicek 18 Des 2026. Bobot kuantisasi 4-bit `Q4_K_M` kira-kira 0,6 GB per miliar parameter (perkiraan umum). Tambahkan minimal 2 GB untuk KV cache dan overhead runtime. Perkiraan umum, bukan angka resmi (cek ukuran berkas GGUF di halaman model). Peta praktis dengan seluruh model dimuat ke GPU:
 
 | VRAM / memori | Kelas model (`Q4_K_M`) |
 |---|---|
@@ -50,9 +50,9 @@ Model Mixture-of-Experts tetap butuh memori sesuai **total parameter**, walau ke
 
 ### Pilih mesin sesuai tujuan
 
-- **Ollama:** paling mudah untuk laptop dan pengembangan solo. Mendukung CUDA, ROCm, dan Metal, dengan penyesuaian konteks otomatis berdasarkan VRAM sejak v0.15.5. Perkiraan: overhead pembungkus sekitar 10 sampai 20% lebih lambat daripada `llama.cpp` yang disetel.
-- **`llama.cpp`:** paling efisien untuk inferensi lokal langsung, hybrid CPU dan GPU, Apple Silicon, serta Vulkan, Metal, dan CUDA. Kuantisasi KV cache (`-ctk q8_0 -ctv q8_0`) memangkas memori KV sekitar 50%.
-- **vLLM:** untuk server banyak pengguna serentak di NVIDIA CUDA. PagedAttention memberi throughput konkuren jauh lebih tinggi, tetapi butuh sekitar 16 sampai 24 GB VRAM atau lebih karena mencadangkan 20 sampai 30% memori ekstra untuk batching.
+- **Ollama:** paling mudah untuk laptop dan pengembangan solo. Mendukung NVIDIA (CUDA), AMD (ROCm), dan Apple Silicon. Sejak v0.15.5 Ollama memilih konteks bawaan menurut VRAM: di bawah 24 GiB 4k, 24 sampai 48 GiB 32k, 48 GiB ke atas 256k. Untuk agen atau coding, atur minimal 64.000 token (angka bisa berubah, cek catatan rilis Ollama). Perkiraan: overhead pembungkus sekitar 10 sampai 20% lebih lambat daripada `llama.cpp` yang disetel.
+- **`llama.cpp`:** paling efisien untuk inferensi lokal langsung, hybrid CPU dan GPU, Apple Silicon, serta Vulkan, Metal, dan CUDA. Kuantisasi KV cache (`-ctk q8_0 -ctv q8_0`) memakai sekitar setengah memori KV dibanding f16 (angka dari FAQ Ollama; cek dukungan Flash Attention untuk model kamu).
+- **vLLM:** cocok untuk server dengan banyak pengguna serentak. Ia berjalan di NVIDIA (CUDA) dan juga AMD (ROCm), serta beberapa platform lain. PagedAttention mengelola KV cache agar throughput konkuren lebih tinggi. vLLM memakai memori GPU untuk bobot, aktivasi, dan KV cache. Atur `gpu_memory_utilization` bila GPU dipakai bersama proses lain. Kebutuhan VRAM tergantung model dan jumlah permintaan serentak, jadi uji dulu.
 
 ![Tiga kartu porselen berdiri berlabel OLLAMA (EASY), LLAMA.CPP (FAST LOCAL), dan VLLM (MULTI-USER), masing-masing dengan ikon kaca amber.](biaya3-3.webp)
 
@@ -112,7 +112,7 @@ Sebagai patokan untuk kuantisasi 4-bit Q4_K_M, kalikan jumlah miliar parameter d
 ? Kapan membeli GPU sendiri lebih murah daripada Cloud API?
 Membeli GPU khusus masuk akal bila pemakaianmu tinggi dan konsisten, dengan tagihan cloud ratusan dolar per bulan, dan model open-weight 8B sampai 32B sudah cukup bagus untuk tugasmu. Bila tagihan API hanya $20 sampai $30 per bulan, GPU $1.500 butuh bertahun-tahun untuk impas.
 ? Apa beda Ollama, llama.cpp, dan vLLM?
-Ollama paling praktis untuk pengguna tunggal di laptop atau server pribadi. llama.cpp memberi kontrol lebih dan efisiensi lebih tinggi di CPU, Apple Silicon, dan berbagai GPU. vLLM dirancang untuk server NVIDIA yang melayani banyak pengguna serentak dengan throughput tinggi lewat PagedAttention.
+Ollama paling praktis untuk pengguna tunggal di laptop atau server pribadi. llama.cpp memberi kontrol lebih dan efisiensi lebih tinggi di CPU, Apple Silicon, dan berbagai GPU. vLLM dirancang untuk server (NVIDIA atau AMD) yang melayani banyak pengguna serentak dengan throughput tinggi lewat PagedAttention.
 ? Bagaimana menerapkan pendekatan hybrid lokal dan cloud?
 Jalankan tugas sensitif, pengindeksan, atau ekstraksi sederhana di model lokal kecil pada mesin yang sudah kamu punya. Kirim hanya permintaan rumit, penulisan kode besar, atau analisis banyak langkah ke Cloud API setelah data pribadi disamarkan. Pola ini menjaga privasi sekaligus menekan biaya bulanan.
 :::

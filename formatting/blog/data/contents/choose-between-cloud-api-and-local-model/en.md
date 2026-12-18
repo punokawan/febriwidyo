@@ -35,7 +35,7 @@ If you already own a laptop with 16 to 32 GB of RAM or a 24 GB GPU for daily wor
 
 ## The VRAM and local engine map {#s2}
 
-Checked 17 Dec 2026. Fact: 4-bit `Q4_K_M` weights need about 0.6 GB per billion parameters. Add at least 2 GB for the KV cache and runtime overhead. A practical map with the whole model loaded on the GPU:
+Checked 18 Dec 2026. 4-bit `Q4_K_M` weights are roughly 0.6 GB per billion parameters (a general estimate). Add at least 2 GB for the KV cache and runtime overhead. This is a general estimate, not an official figure (check the GGUF file size on the model page). A practical map with the whole model loaded on the GPU:
 
 | VRAM / memory | Model class (`Q4_K_M`) |
 |---|---|
@@ -50,9 +50,9 @@ Mixture-of-Experts models still need memory for the **total parameters**, even t
 
 ### Pick an engine by goal
 
-- **Ollama:** the easiest for laptops and solo development. It supports CUDA, ROCm, and Metal, with automatic context sizing based on VRAM since v0.15.5. Estimate: wrapper overhead of roughly 10 to 20% slower than a tuned `llama.cpp`.
-- **`llama.cpp`:** the most efficient for direct local inference, CPU plus GPU hybrid, Apple Silicon, and Vulkan, Metal, and CUDA. KV cache quantization (`-ctk q8_0 -ctv q8_0`) cuts KV memory by about 50%.
-- **vLLM:** for multi-user servers on NVIDIA CUDA. PagedAttention gives much higher concurrent throughput, but it needs about 16 to 24 GB of VRAM or more because it reserves 20 to 30% extra memory for batching.
+- **Ollama:** the easiest for laptops and solo development. It supports NVIDIA (CUDA), AMD (ROCm), and Apple Silicon. Since v0.15.5 Ollama picks the default context by VRAM: under 24 GiB 4k, 24 to 48 GiB 32k, 48 GiB and up 256k. For agents or coding, set at least 64,000 tokens (numbers can change, check the Ollama release notes). Estimate: wrapper overhead of roughly 10 to 20% slower than a tuned `llama.cpp`.
+- **`llama.cpp`:** the most efficient for direct local inference, CPU plus GPU hybrid, Apple Silicon, and Vulkan, Metal, and CUDA. KV cache quantization (`-ctk q8_0 -ctv q8_0`) uses about half the KV memory compared with f16 (figure from the Ollama FAQ; check Flash Attention support for your model).
+- **vLLM:** a good fit for servers with many simultaneous users. It runs on NVIDIA (CUDA) and also AMD (ROCm), plus some other platforms. PagedAttention manages the KV cache for higher concurrent throughput. vLLM uses GPU memory for weights, activations, and the KV cache. Set `gpu_memory_utilization` if the GPU is shared with other processes. VRAM needs depend on the model and the number of concurrent requests, so test first.
 
 ![Three upright porcelain cards labeled OLLAMA (EASY), LLAMA.CPP (FAST LOCAL) and VLLM (MULTI-USER), each with an amber glass icon.](biaya3-3.webp)
 
@@ -112,7 +112,7 @@ As a rule of thumb for 4-bit Q4_K_M quantization, multiply the parameter count i
 ? When is buying my own GPU cheaper than a Cloud API?
 Buying a dedicated GPU makes sense when your usage is high and steady, with cloud bills in the hundreds of dollars per month, and an 8B to 32B open-weight model is good enough for your tasks. If your API bill is only $20 to $30 per month, a $1,500 GPU takes years to break even.
 ? How do Ollama, llama.cpp, and vLLM differ?
-Ollama is the most practical for a single user on a laptop or personal server. llama.cpp gives more control and higher efficiency on CPUs, Apple Silicon, and many GPUs. vLLM is built for NVIDIA servers that serve many users at once with high throughput through PagedAttention.
+Ollama is the most practical for a single user on a laptop or personal server. llama.cpp gives more control and higher efficiency on CPUs, Apple Silicon, and many GPUs. vLLM is built for servers (NVIDIA or AMD) that serve many users at once with high throughput through PagedAttention.
 ? How do I apply a hybrid local and cloud approach?
 Run sensitive tasks, indexing, or simple extraction on a small local model on hardware you already own. Send only complicated requests, large code writing, or multi-step analysis to a Cloud API after masking personal data. This pattern protects privacy while keeping the monthly bill down.
 :::

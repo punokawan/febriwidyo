@@ -56,9 +56,9 @@ Hetzner raised prices twice, in April and June 2026. In Singapore only the `CPX`
 
 | Singapore plan | Specs | Price per month |
 |---|---|---|
-| `CPX02` | 1 vCPU, 1 GB RAM, 20 GB NVMe, 0.5 TB | €7.99 |
 | `CPX12` | 1 vCPU, 2 GB RAM, 40 GB NVMe, 0.5 TB | €15.99 |
-| `CPX22` | 2 vCPU, 4 GB RAM, 80 GB NVMe, 1 TB | €26.99 |
+
+In Singapore `CPX12` costs €15.99 per month (official Hetzner page, Dec 18, 2026). For other plans, check the Singapore price directly on Hetzner's order page.
 
 Hetzner still wins on value in its European locations when latency to Indonesia is not a priority. Opinion: if your users are in Indonesia or Southeast Asia and you need Singapore, DigitalOcean or Vultr now often make more sense. Pick Hetzner when your project targets Europe or a global audience.
 
@@ -115,7 +115,7 @@ Official documentation (checked 17 Dec 2026). The Vultr figures come from Vultr'
 ? Do beginner AI builders need a GPU VPS to run AI apps and agents?
 No, most beginners do not need a GPU VPS. When your application calls cloud APIs such as OpenAI, Claude, or Gemini, all heavy model inference runs on the provider's servers. A modest CPU VPS with 1 to 2 GB of RAM easily handles bots, webhooks, cron jobs, HTTPS proxies, and SQLite.
 ? Why is Hetzner Singapore no longer the cheapest option in late 2026?
-Following Hetzner's April and June 2026 price hikes, Singapore CPX plans rose sharply while including only 0.5 TB to 1 TB of outbound traffic on entry tiers. In the Singapore region specifically, comparable shared-CPU plans from DigitalOcean and Vultr now frequently cost less and include larger bandwidth allowances.
+Following Hetzner's April and June 2026 price hikes, Singapore CPX plans rose sharply while including only 0.5 TB of outbound traffic on entry tiers. In the Singapore region specifically, comparable shared-CPU plans from DigitalOcean and Vultr now frequently cost less and include larger bandwidth allowances.
 ? Does powering off a VPS stop hourly or monthly billing?
 On major providers like DigitalOcean, Vultr, and Hetzner, shutting down the operating system does not stop billing because your CPU, memory, disk storage, and IPv4 address remain reserved. To stop charges completely, save a snapshot if needed and permanently destroy or delete the instance from the provider dashboard.
 ? Should Southeast Asian builders always pay extra for a Singapore VPS?

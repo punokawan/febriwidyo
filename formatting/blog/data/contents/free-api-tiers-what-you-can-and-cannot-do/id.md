@@ -34,7 +34,7 @@ Ada dua harga yang tidak tertulis di tagihan: privasi data dan kestabilan kuota.
 | Gemini API, Unpaid Services | Tanpa kartu kredit, model Flash, Flash-Lite, Gemma, dan embeddings. Kuota per proyek, reset tengah malam waktu Pasifik. | Prompt dan jawaban dapat dipakai untuk meningkatkan produk dan ML, termasuk tinjauan manusia. Dilarang untuk aplikasi yang ditujukan ke pengguna di EEA, Swiss, dan Inggris. |
 | Groq Free Plan | Per 18 Des 2026: 10 RPM dan 100 RPD per model (contoh model teks utama: 8.000 TPM dan 200.000 TPD), per organisasi, bukan per API key. | Angka pasti akunmu tampil di Groq Console. |
 | OpenRouter `:free` | 50 permintaan per hari, naik ke 1.000 setelah akun membeli minimal 10 kredit. | Banyak host gratis mengizinkan retensi atau pelatihan data. Cek kebijakan logging endpoint. |
-| Cloudflare Workers AI Free | 10.000 Neurons per hari tanpa kartu kredit, reset pukul 00:00 UTC, berhenti otomatis tanpa tagihan kelebihan. | Model besar tertentu dibatasi ke paket Paid sejak Juli 2026 dan mengembalikan HTTP 403 (kode 5035). |
+| Cloudflare Workers AI Free | 10.000 Neurons per hari tanpa kartu kredit, reset pukul 00:00 UTC, berhenti otomatis tanpa tagihan kelebihan. | Beberapa model besar butuh metode pembayaran (paket Workers Paid atau kredit AI Gateway prabayar). Dari paket gratis, API mengembalikan HTTP 403 dengan kode 5035 (dokumentasi Cloudflare, dicek 18 Des 2026). |
 
 ![Tabel ringkas empat penyedia paket gratis, Gemini, Groq, OpenRouter gratis, dan Cloudflare Workers AI, dengan kolom batas harian dan kebijakan data, dicek 17 Des 2026.](t5-2.webp)
 

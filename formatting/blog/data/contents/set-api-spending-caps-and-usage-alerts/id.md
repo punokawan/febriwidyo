@@ -55,7 +55,7 @@ Ada dua jenis anggaran dan keduanya mudah tertukar.
 | Jenis anggaran | Perilaku |
 |---|---|
 | Alerts-Only Budget | Hanya mengirim alarm. Tidak menghentikan biaya. |
-| Spend Cap Budget (GA sejak 30 Okt 2026) | Mengirim email di 50%, 80%, dan 100%, lalu memblokir permintaan baru. Berlaku untuk satu proyek dan satu layanan, misalnya Gemini API. |
+| Spend Cap Budget (tersedia umum sejak akhir Okt 2026, blog Google Cloud 31 Okt 2026) | Mengirim email di 50%, 80%, dan 100%, lalu memblokir permintaan baru. Berlaku untuk satu proyek dan satu layanan, misalnya Gemini API. |
 
 **Tempat dan akun: Google Cloud Console, akun dengan akses Billing pada proyekmu.** Buat Spend Cap Budget untuk layanan Gemini API pada proyek yang kamu pakai. Layanan yang didukung per 17 Des 2026 adalah Gemini API, Gemini Enterprise Agent Platform, Cloud Run, dan Cloud Run functions. Anggaran Google Cloud biasa lintas layanan hanya mengirim alarm.
 

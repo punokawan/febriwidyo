@@ -26,7 +26,7 @@ Saat satu penyedia gangguan atau menaikkan harga, aplikasi kecil yang memanggil 
 ## Tiga tanda kodemu sudah terkunci {#s1}
 
 1. **SDK penyedia dipanggil langsung di banyak berkas.** Mengganti penyedia berarti menyunting semuanya.
-2. **Bergantung pada fitur eksklusif.** Contohnya tool bawaan sisi server, prompt yang disimpan di penyedia, atau format reasoning khusus. OpenAI mematikan fitur Saved Prompts (bidang `prompt`) pada 30 Nov 2026 dan menyarankan prompt dikelola di kode aplikasimu sendiri.
+2. **Bergantung pada fitur eksklusif.** Contohnya tool bawaan sisi server, prompt yang disimpan di penyedia, atau format reasoning khusus. OpenAI menghentikan `/v1/prompts` dan objek prompt yang bisa dipakai ulang pada 30 Nov 2026 (diumumkan 3 Jun 2026) dan menyarankan kamu memindahkan prompt ke kode aplikasimu sendiri (dokumentasi OpenAI, dicek 18 Des 2026).
 3. **Nama model tertanam di kode.** Nama model dan base URL belum dipisah ke `.env`.
 
 ![Diagram perbandingan Tanpa Adaptor, kode kusut memanggil penyedia dari banyak berkas, dan Adaptor Tipis, satu pintu keluar ke penyedia A atau B.](t14-2.webp)
@@ -81,7 +81,7 @@ Mengganti `base_url` OpenAI SDK terlihat seperti jalan pintas. Per 17 Des 2026, 
 |---|---|---|
 | Base URL | `https://generativelanguage.googleapis.com/v1beta/openai/` dengan `GEMINI_API_KEY` | `https://api.anthropic.com/v1/` |
 | Peruntukan | Mendukung Chat Completions, structured outputs, dan Batch API | Untuk pengujian dan perbandingan, bukan produksi jangka panjang |
-| Yang perlu diwaspadai | Pada Gemini 3 dan 4, reasoning tidak bisa dimatikan dengan `reasoning_effort` bernilai `none`. `max_tokens` membatasi gabungan thinking dan jawaban akhir, sehingga output bisa terpotong. | Prompt caching, `response_format`, flag `strict` pada tools, dan `reasoning_effort` diabaikan diam-diam. |
+| Yang perlu diwaspadai | Pada Gemini 3 dan 4, reasoning tidak bisa dimatikan dengan `reasoning_effort` bernilai `none`. Saran: pada model yang berpikir, token berpikir ikut memakai batas output, jadi atur batas output cukup besar dan uji sendiri. | Prompt caching tidak didukung. `reasoning_effort` dan flag `strict` pada tools diabaikan. `response_format` hanya menerima `json_schema` dengan `strict: true`, nilai `json_object` atau `text` membuat error 400. Responses API tidak didukung. |
 
 Untuk produksi di Claude, Anthropic menyarankan SDK atau Messages API resmi, jadi adaptor tipismu sebaiknya memanggil Messages API untuk penyedia itu.
 
@@ -118,9 +118,9 @@ Dokumentasi resmi (dicek 17 Des 2026).
 
 :::faq
 ? Apakah cukup mengganti base_url OpenAI SDK untuk pindah ke Claude di produksi?
-Tidak disarankan untuk produksi. Dokumentasi resmi Anthropic menyatakan lapisan kompatibilitas OpenAI SDK ditujukan untuk pengujian dan perbandingan, bukan penggunaan jangka panjang. Parameter penting seperti prompt caching, response_format, dan flag strict pada tool diabaikan diam-diam, sehingga produksi sebaiknya tetap memakai adaptor yang memanggil Messages API resmi Claude.
+Tidak disarankan untuk produksi. Dokumentasi resmi Anthropic menyatakan lapisan kompatibilitas OpenAI SDK ditujukan untuk pengujian dan perbandingan, bukan penggunaan jangka panjang. Lewat lapisan ini prompt caching tidak didukung, reasoning_effort diabaikan, dan flag strict pada tools diabaikan sehingga JSON tool tidak dijamin sesuai skema. response_format hanya menerima json_schema dengan strict: true, sedangkan json_object atau text membuat error 400. Responses API juga tidak didukung, jadi pakai Chat Completions. Karena itu produksi sebaiknya tetap memakai adaptor yang memanggil Messages API resmi Claude.
 ? Apa batasan utama saat memakai endpoint kompatibel OpenAI milik Gemini?
-Endpoint kompatibel OpenAI di Google Gemini mendukung Chat Completions, structured outputs, dan Batch API, tetapi tetap memiliki perbedaan perilaku. Pada Gemini 3 dan 4, fitur reasoning tidak bisa dimatikan dengan reasoning_effort none, dan nilai max_tokens membatasi gabungan token berpikir serta teks jawaban akhir sehingga output bisa terpotong.
+Endpoint kompatibel OpenAI di Google Gemini mendukung Chat Completions, structured outputs, dan Batch API, tetapi tetap memiliki perbedaan perilaku. Pada Gemini 3 dan 4, fitur reasoning tidak bisa dimatikan dengan reasoning_effort none, dan pada model yang berpikir, token berpikir ikut memakai batas output, jadi atur batas output cukup besar dan uji sendiri (ini saran, bukan kutipan dokumentasi).
 ? Bagaimana cara tercepat menyiapkan cadangan penyedia tanpa menambah kerumitan besar?
 Buat satu berkas adaptor tunggal yang menangani semua panggilan LLM di aplikasimu, simpan nama model dan base URL di variabel lingkungan, lalu simpan semua prompt sebagai teks di repositori Git. Uji 5 sampai 10 contoh prompt penting pada penyedia cadangan agar perpindahan darurat cukup mengganti konfigurasi.
 ? Kapan sebaiknya memakai fallback otomatis dibanding pindah penyedia secara manual?

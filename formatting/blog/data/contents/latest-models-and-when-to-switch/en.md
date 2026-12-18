@@ -72,7 +72,7 @@ Collect 10 normal cases, 5 edge cases, and 5 cases that failed before. Run the o
 ```json
 {
   "migration_check_date": "2026-12-17",
-  "current_model": "gpt-5.1",
+  "current_model": "gpt-4o",
   "candidate_model": "gpt-6.2-sol",
   "test_set_size": 20,
   "pass_criteria": {

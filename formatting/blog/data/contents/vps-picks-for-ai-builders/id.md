@@ -56,9 +56,9 @@ Hetzner menaikkan harga dua kali pada April dan Juni 2026. Di Singapura hanya te
 
 | Paket Singapura | Spesifikasi | Harga per bulan |
 |---|---|---|
-| `CPX02` | 1 vCPU, 1 GB RAM, 20 GB NVMe, 0,5 TB | €7,99 |
 | `CPX12` | 1 vCPU, 2 GB RAM, 40 GB NVMe, 0,5 TB | €15,99 |
-| `CPX22` | 2 vCPU, 4 GB RAM, 80 GB NVMe, 1 TB | €26,99 |
+
+Di Singapura harga `CPX12` €15,99 per bulan (halaman resmi Hetzner, 18 Des 2026). Untuk paket lain, cek harga Singapura langsung di halaman pemesanan Hetzner.
 
 Hetzner tetap unggul nilai di lokasi Eropa bila latensi ke Indonesia bukan prioritas. Opini: jika penggunamu di Indonesia atau Asia Tenggara dan butuh Singapura, DigitalOcean atau Vultr kini sering lebih masuk akal. Pilih Hetzner bila proyekmu berfokus ke Eropa atau global.
 
@@ -115,7 +115,7 @@ Dokumentasi resmi (dicek 17 Des 2026). Angka Vultr diambil dari API paket resmi 
 ? Apakah builder AI pemula perlu menyewa VPS dengan GPU?
 Tidak perlu di tahap awal. Selama aplikasimu memanggil API cloud seperti OpenAI, Claude, atau Gemini, seluruh beban berat pemrosesan model berjalan di server penyedia. VPS CPU kecil berkapasitas 1 sampai 2 GB RAM sudah sangat cukup untuk menjalankan bot, webhook, jadwal cron, reverse proxy HTTPS, dan basis data SQLite.
 ? Mengapa Hetzner Singapura tidak lagi jadi pilihan termurah pada akhir 2026?
-Setelah dua kali penyesuaian harga Hetzner pada April dan Juni 2026, paket CPX di lokasi Singapura naik cukup tinggi sementara kuota trafik keluarnya hanya 0,5 TB hingga 1 TB untuk kelas kecil. Di lokasi Singapura, paket setara dari DigitalOcean dan Vultr kini sering lebih murah sekaligus membawa kuota bandwidth lebih besar.
+Setelah dua kali penyesuaian harga Hetzner pada April dan Juni 2026, paket CPX di lokasi Singapura naik cukup tinggi sementara kuota trafik keluarnya hanya 0,5 TB untuk kelas kecil. Di lokasi Singapura, paket setara dari DigitalOcean dan Vultr kini sering lebih murah sekaligus membawa kuota bandwidth lebih besar.
 ? Apakah mematikan (power off) VPS menghentikan tagihan bulanan?
 Pada mayoritas penyedia seperti DigitalOcean, Vultr, dan Hetzner, mematikan sistem operasi tidak menghentikan tagihan karena kapasitas CPU, RAM, disk, dan alamat IP masih dipesan khusus untukmu. Untuk benar-benar menghentikan biaya, kamu harus membuat snapshot jika perlu lalu menghapus instance tersebut secara permanen lewat tombol destroy atau delete.
 ? Mengapa memilih lokasi server Singapura penting bagi builder di Indonesia?

@@ -72,7 +72,7 @@ Kumpulkan 10 kasus normal, 5 kasus tepi, dan 5 kasus yang pernah gagal. Jalankan
 ```json
 {
   "migration_check_date": "2026-12-17",
-  "current_model": "gpt-5.1",
+  "current_model": "gpt-4o",
   "candidate_model": "gpt-6.2-sol",
   "test_set_size": 20,
   "pass_criteria": {

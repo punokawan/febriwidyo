@@ -55,7 +55,7 @@ There are two kinds of budget, and they are easy to confuse.
 | Budget type | Behavior |
 |---|---|
 | Alerts-Only Budget | Sends alerts only. Does not stop charges. |
-| Spend Cap Budget (GA since Oct 30, 2026) | Emails at 50%, 80%, and 100%, then blocks new requests. Applies to one project and one service, such as the Gemini API. |
+| Spend Cap Budget (generally available since late Oct 2026, Google Cloud blog of Oct 31, 2026) | Emails at 50%, 80%, and 100%, then blocks new requests. Applies to one project and one service, such as the Gemini API. |
 
 **Where and which account: Google Cloud Console, an account with Billing access on your project.** Create a Spend Cap Budget for the Gemini API service on the project you use. As of Dec 17, 2026, supported services are the Gemini API, Gemini Enterprise Agent Platform, Cloud Run, and Cloud Run functions. A regular Google Cloud budget across services only sends alerts.
 

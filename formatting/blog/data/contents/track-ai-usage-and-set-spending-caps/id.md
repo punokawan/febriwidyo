@@ -59,7 +59,7 @@ Cek 17 Des 2026. Ketiga penyedia punya jalur terprogram untuk membaca biaya, tet
 
 ### Anthropic (Claude)
 
-**Tempat dan akun: Claude Console, akun pemilik atau admin organisasi.** Pada 29 Okt 2026, Anthropic meluncurkan Usage and Cost Analytics API versi beta di `/v1/organizations/analytics/usage` dan `/v1/organizations/analytics/cost`. Beta ini memakai header `anthropic-beta: analytics-usage-cost-2026-08-24` dan mendukung `group_by[]=api_key_id` serta `actor`. Nilai biaya dikembalikan sebagai string desimal dalam sen USD, jadi `"123.45"` berarti $1,23. Data beta ini disegarkan dalam hitungan jam. Untuk alarm yang lebih dekat ke waktu nyata, endpoint lama `/v1/organizations/usage_report/messages` dengan bucket `1m` atau `1h` masih tersedia.
+**Tempat dan akun: Claude Console, akun pemilik atau admin organisasi.** Usage and Cost Analytics API milik Anthropic berstatus beta per 18 Des 2026, di `/v1/organizations/analytics/usage` dan `/v1/organizations/analytics/cost`. Beta ini memakai header `anthropic-beta: analytics-usage-cost-2026-08-24` dan mendukung `group_by[]=api_key_id` serta `actor`. Nilai biaya dikembalikan sebagai string desimal dalam sen USD, jadi `"123.45"` berarti $1,23. Data beta ini disegarkan dalam hitungan jam. Untuk alarm yang lebih dekat ke waktu nyata, endpoint lama `/v1/organizations/usage_report/messages` dengan bucket `1m` atau `1h` masih tersedia.
 
 ### Google Cloud dan Gemini
 

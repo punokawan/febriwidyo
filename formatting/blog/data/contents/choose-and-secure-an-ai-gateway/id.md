@@ -40,11 +40,11 @@ Cek 17 Des 2026.
 
 ### Terkelola di tepi: Cloudflare AI Gateway
 
-Fitur inti (cache, analitik, pembatasan laju, BYOK) gratis di semua paket Cloudflare. DLP bawaan gratis dengan dua profil standar: Financial Information dan National Identifier Numbers, dan bisa diperluas lewat Zero Trust DLP. Guardrails memakai `@cf/meta/llama-guard-3-8b` dengan tarif Workers AI. Unified Billing self-serve meneruskan harga token tanpa markup, dengan biaya top-up 5% dan batas awal 200 permintaan per 60 detik. Ada juga kebijakan pengeluaran dan akses model per identitas atau grup.
+Fitur inti (cache, analitik, pembatasan laju, BYOK) gratis di semua paket Cloudflare. DLP bawaan gratis dengan dua profil standar: Financial Information dan National Identifier Numbers, dan bisa diperluas lewat Zero Trust DLP. Guardrails memakai `@cf/meta/llama-guard-3-8b` dengan tarif Workers AI. Unified Billing self-serve meneruskan harga token tanpa markup, dengan biaya top-up 5%. Unified Billing dibatasi 200 permintaan per 60 detik per akun (dibagi semua gateway di akun itu), dan melewati batas AI Gateway mengembalikan HTTP 429 kode 2018 (dokumentasi Cloudflare, dicek 18 Des 2026). Ada juga kebijakan pengeluaran dan akses model per identitas atau grup.
 
 ### Self-hosted: LiteLLM Proxy
 
-Berlisensi MIT, mendukung 100 lebih penyedia, berjalan di infrastrukturmu dengan PostgreSQL untuk virtual key (`/key/generate`). Kontrol yang tersedia: `models`, `allowed_routes`, dan `allowed_ips` (HTTP `403` bila IP tidak cocok). Batas anggaran bertingkat (proxy, org, team, key, customer, tag) mengembalikan HTTP `422 budget_exceeded`. Guardrails berjalan di `pre_call`, `during_call`, dan `post_call`, dengan 40 lebih integrasi termasuk Microsoft Presidio untuk data pribadi.
+Berlisensi MIT, mendukung 100 lebih penyedia, berjalan di infrastrukturmu dengan PostgreSQL untuk virtual key (`/key/generate`). Kontrol yang tersedia: `models`, `allowed_routes`, dan `allowed_ips` (HTTP `403` bila IP tidak cocok). Batas anggaran bertingkat (proxy, org, team, key, customer, tag) menolak permintaan dengan error anggaran. Cek kode status persisnya di dokumentasi versi yang kamu pakai. Guardrails berjalan di `pre_call`, `during_call`, dan `post_call`, dengan 40 lebih integrasi termasuk Microsoft Presidio untuk data pribadi.
 
 ### Agregator terhosting: OpenRouter
 

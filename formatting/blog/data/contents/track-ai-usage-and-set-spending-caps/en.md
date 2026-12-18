@@ -59,7 +59,7 @@ Checked Dec 17, 2026. All three providers offer a programmatic way to read cost,
 
 ### Anthropic (Claude)
 
-**Where and which account: the Claude Console, an organization owner or admin account.** On Oct 29, 2026, Anthropic launched the Usage and Cost Analytics API as a beta at `/v1/organizations/analytics/usage` and `/v1/organizations/analytics/cost`. The beta uses the header `anthropic-beta: analytics-usage-cost-2026-08-24` and supports `group_by[]=api_key_id` and `actor`. Cost values come back as decimal strings in US cents, so `"123.45"` means $1.23. This beta data refreshes over hours. For alerts closer to real time, the older endpoint `/v1/organizations/usage_report/messages` with `1m` or `1h` buckets is still available.
+**Where and which account: the Claude Console, an organization owner or admin account.** Anthropic's Usage and Cost Analytics API is in beta as of Dec 18, 2026, at `/v1/organizations/analytics/usage` and `/v1/organizations/analytics/cost`. The beta uses the header `anthropic-beta: analytics-usage-cost-2026-08-24` and supports `group_by[]=api_key_id` and `actor`. Cost values come back as decimal strings in US cents, so `"123.45"` means $1.23. This beta data refreshes over hours. For alerts closer to real time, the older endpoint `/v1/organizations/usage_report/messages` with `1m` or `1h` buckets is still available.
 
 ### Google Cloud and Gemini
 

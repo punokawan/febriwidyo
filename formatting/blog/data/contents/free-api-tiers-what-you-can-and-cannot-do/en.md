@@ -34,7 +34,7 @@ There are two prices that never appear on an invoice: data privacy and quota sta
 | Gemini API, Unpaid Services | No credit card, Flash, Flash-Lite, Gemma, and embeddings models. Quota per project, resets at midnight Pacific time. | Prompts and responses may be used to improve products and ML, including human review. Not allowed for apps aimed at users in the EEA, Switzerland, and the UK. |
 | Groq Free Plan | As of 18 Dec 2026: 10 RPM and 100 RPD per model (main text model example: 8,000 TPM and 200,000 TPD), per organization, not per API key. | Your account's exact numbers appear in the Groq Console. |
 | OpenRouter `:free` | 50 requests per day, rising to 1,000 once the account has bought at least 10 credits. | Many free hosts allow data retention or training. Check the endpoint's logging policy. |
-| Cloudflare Workers AI Free | 10,000 Neurons per day with no credit card, resets at 00:00 UTC, stops automatically with no overage charge. | Some large models are limited to the Paid plan since July 2026 and return HTTP 403 (code 5035). |
+| Cloudflare Workers AI Free | 10,000 Neurons per day with no credit card, resets at 00:00 UTC, stops automatically with no overage charge. | Some large models need a payment method (the Workers Paid plan or prepaid AI Gateway credits). From the free plan the API returns HTTP 403 with code 5035 (Cloudflare documentation, checked Dec 18, 2026). |
 
 ![Compact table of four free-tier providers, Gemini, Groq, OpenRouter free, and Cloudflare Workers AI, with daily limit and data policy columns, checked 17 Dec 2026.](t5-2.webp)
 
