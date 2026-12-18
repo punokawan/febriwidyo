@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Kapan Pakai Machine Learning Klasik vs LLM: Panduan Hemat Biaya untuk Pemula dan Builder</title>
+<meta name="description" content="Panduan memilih machine learning klasik atau LLM untuk tugas klasifikasi dan prediksi, dengan biaya dan privasi sebagai pertimbangan." />
+<link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/usulan-h1/id/" />
+<link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/usulan-h1/en/" />
+<link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/usulan-h1/id/" />
+<link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/usulan-h1/id/" />
+<link rel="icon" href="../../assets/favicon-green.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../assets/site.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../../assets/preview.css" />
+<style id="theme">:root{--accent:#9a6300;}</style>
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/usulan-h1/id/" />
+<meta property="og:title" content="Kapan Pakai Machine Learning Klasik vs LLM: Panduan Hemat Biaya untuk Pemula dan Builder" />
+<meta property="og:description" content="Panduan memilih machine learning klasik atau LLM untuk tugas klasifikasi dan prediksi, dengan biaya dan privasi sebagai pertimbangan." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/usulan-h1/fondasi1-1.webp" />
+<meta property="og:image:alt" content="Dua jalur simetris di podium porselen krem bertepi biru kobalt: kubus kaca berlabel CLASSIC ML (CPU) di kiri dan gelembung ucapan kaca berlabel LLM (TOKENS) di kanan, dihubungkan tangga kecil ke panggung tengah." />
+<meta property="og:locale" content="id_ID" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Kapan Pakai Machine Learning Klasik vs LLM: Panduan Hemat Biaya untuk Pemula dan Builder" />
+<meta name="twitter:description" content="Panduan memilih machine learning klasik atau LLM untuk tugas klasifikasi dan prediksi, dengan biaya dan privasi sebagai pertimbangan." />
+<meta name="twitter:image" content="https://punokawan.github.io/febriwidyo/blog/usulan-h1/fondasi1-1.webp" />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Kapan Pakai Machine Learning Klasik vs LLM: Panduan Hemat Biaya untuk Pemula dan Builder",
+      "alternativeHeadline": "When to Use Classic Machine Learning vs LLMs: A Budget-Friendly Guide for Beginners and Builders",
+      "description": "Panduan memilih machine learning klasik atau LLM untuk tugas klasifikasi dan prediksi, dengan biaya dan privasi sebagai pertimbangan.",
+      "inLanguage": "id",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo",
+        "url": "https://punokawan.github.io/febriwidyo/"
+      },
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "url": "https://punokawan.github.io/febriwidyo/blog/usulan-h1/id/",
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/usulan-h1/id/",
+      "image": "https://punokawan.github.io/febriwidyo/blog/usulan-h1/fondasi1-1.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "id",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Kapan LLM lebih tepat daripada ML klasik?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "LLM lebih tepat bila inputnya teks bebas, bahasa bercampur, atau kamu belum punya data berlabel. Ia bisa langsung dipakai lewat prompt. Untuk data tabular dengan label cukup dan kebutuhan respons cepat, ML klasik biasanya lebih murah dan lebih cepat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Berapa data berlabel yang dibutuhkan untuk ML klasik?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tidak ada angka resmi. Sebagai patokan awal, mulai dari sekitar 50 baris berlabel untuk uji kelayakan, lalu tambah bila hasilnya belum stabil. Makin banyak kelas dan makin ruwet fiturnya, makin banyak data yang dibutuhkan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah angka 0,12 ms dan 531 ms bisa dipakai sebagai patokan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tidak langsung. Angka 531 ms adalah hasil simulasi pada data sintetis dari satu tolok ukur penipuan pembayaran, bukan pengukuran panggilan API nyata. Ukur sendiri dengan model, perangkat keras, dan panjang prompt yang kamu pakai."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apa itu pola LLM melabeli lalu model klasik melayani?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "LLM memberi label pada sampel data, kamu memeriksa sebagian, lalu melatih model klasik dari label itu. Model klasik melayani sebagian besar permintaan di CPU, dan LLM hanya dipanggil untuk kasus yang sulit."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Beranda",
+          "item": "https://punokawan.github.io/febriwidyo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://punokawan.github.io/febriwidyo/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Kapan Pakai Machine Learning Klasik vs LLM: Panduan Hemat Biaya untuk Pemula dan Builder",
+          "item": "https://punokawan.github.io/febriwidyo/blog/usulan-h1/id/"
+        }
+      ]
+    }
+  ]
+}</script>
+<script id="fw-config" type="application/json">{"page":"id","titles":{"id":"Kapan Pakai Machine Learning Klasik vs LLM: Panduan Hemat Biaya untuk Pemula dan Builder","en":"When to Use Classic Machine Learning vs LLMs: A Budget-Friendly Guide for Beginners and Builders"},"descriptions":{"id":"Panduan memilih machine learning klasik atau LLM untuk tugas klasifikasi dan prediksi, dengan biaya dan privasi sebagai pertimbangan.","en":"A guide to choosing classic machine learning or an LLM for classification and prediction tasks, with cost and privacy in mind."},"faq":{"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Kapan LLM lebih tepat daripada ML klasik?","acceptedAnswer":{"@type":"Answer","text":"LLM lebih tepat bila inputnya teks bebas, bahasa bercampur, atau kamu belum punya data berlabel. Ia bisa langsung dipakai lewat prompt. Untuk data tabular dengan label cukup dan kebutuhan respons cepat, ML klasik biasanya lebih murah dan lebih cepat."}},{"@type":"Question","name":"Berapa data berlabel yang dibutuhkan untuk ML klasik?","acceptedAnswer":{"@type":"Answer","text":"Tidak ada angka resmi. Sebagai patokan awal, mulai dari sekitar 50 baris berlabel untuk uji kelayakan, lalu tambah bila hasilnya belum stabil. Makin banyak kelas dan makin ruwet fiturnya, makin banyak data yang dibutuhkan."}},{"@type":"Question","name":"Apakah angka 0,12 ms dan 531 ms bisa dipakai sebagai patokan?","acceptedAnswer":{"@type":"Answer","text":"Tidak langsung. Angka 531 ms adalah hasil simulasi pada data sintetis dari satu tolok ukur penipuan pembayaran, bukan pengukuran panggilan API nyata. Ukur sendiri dengan model, perangkat keras, dan panjang prompt yang kamu pakai."}},{"@type":"Question","name":"Apa itu pola LLM melabeli lalu model klasik melayani?","acceptedAnswer":{"@type":"Answer","text":"LLM memberi label pada sampel data, kamu memeriksa sebagian, lalu melatih model klasik dari label itu. Model klasik melayani sebagian besar permintaan di CPU, dan LLM hanya dipanggil untuk kasus yang sulit."}}]},"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"When is an LLM a better fit than classic ML?","acceptedAnswer":{"@type":"Answer","text":"An LLM fits better when the input is free text, mixed languages, or you have no labeled data yet. You can use it right away through a prompt. For tabular data with enough labels and a need for fast answers, classic ML is usually cheaper and faster."}},{"@type":"Question","name":"How much labeled data does classic ML need?","acceptedAnswer":{"@type":"Answer","text":"There is no official number. As a starting rule of thumb, begin with about 50 labeled rows for a feasibility test, then add more if results are unstable. More classes and messier features need more data."}},{"@type":"Question","name":"Can the 0.12 ms and 531 ms figures be used as a benchmark?","acceptedAnswer":{"@type":"Answer","text":"Not directly. The 531 ms figure is a simulation result on synthetic data from one payment-fraud benchmark, not a measurement of real API calls. Measure it yourself with the model, hardware, and prompt length you use."}},{"@type":"Question","name":"What is the pattern where an LLM labels and a classic model serves?","acceptedAnswer":{"@type":"Answer","text":"The LLM labels a sample of data, you check part of it, then train a classic model on those labels. The classic model serves most requests on a CPU, and the LLM is called only for hard cases."}}]}},"copy":{"id":{"copy":"Salin","done":"Tersalin","fail":"Gagal menyalin","aria":"Salin perintah"},"en":{"copy":"Copy","done":"Copied!","fail":"Copy failed","aria":"Copy command"}},"checklist":{"id":{"count":"{x} dari {n} selesai","reset":"Reset centang","note":"Centangmu hanya tersimpan di browser ini."},"en":{"count":"{x} of {n} done","reset":"Reset checks","note":"Your checks are saved only in this browser."}}}</script>
+</head><body data-pm-key="usulan-h1-pm">
+<div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
+<div lang="en" data-language="en" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="./" data-l="id" hreflang="id" aria-current="false">ID</a><a href="../en/" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>AI tools</span></nav>
+      <p class="kicker">Series H · Practical AI & ML Foundations · H1 <span class="badge-draft">Draft · Preview</span></p>
+      <h1>When to Use Classic Machine Learning vs LLMs: A Budget-Friendly Guide for Beginners and Builders</h1>
+      <p class="lead">A guide to choosing classic machine learning or an LLM for classification and prediction tasks, with cost and privacy in mind.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-18">Draft Dec 18, 2026</time><span class="dot">·</span><span>5 min read</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../fondasi1-1.webp" width="960" height="540" alt="Two symmetrical paths on a cream porcelain podium with a cobalt-blue edge: a glass cube labeled CLASSIC ML (CPU) on the left and a glass speech bubble labeled LLM (TOKENS) on the right, joined by small stairs to a center stage." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">What differs, in four rows</a></li><li><a href="#en-s2">A decision tree: start with the cheapest</a></li><li><a href="#en-s3">A budget pattern: the LLM labels, a classic model serves</a></li><li><a href="#en-s4">How to check your choice</a></li><li><a href="#en-s5">Notes that change the decision</a></li><li><a href="#en-s6">Sources and attribution</a></li><li><a href="#en-faq">FAQ</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Quick summary</h2><ol><li><span>Use an LLM when the input is free text and you have little labeled data. Use classic ML when the data is tabular, well labeled, and you need answers in milliseconds.</span></li><li><span>Try simple rules (a rule engine or heuristics) before either one. Many tasks are already solved there with no token cost.</span></li><li><span>A common budget pattern: an LLM gives first labels to your data, then a classic model is trained on those labels and serves most requests on a CPU.</span></li></ol></div>
+<p>Calling an LLM for everything is easy, but it is often more expensive and slower than needed. This article gives you a simple decision rule. The speed and cost figures below were checked on Dec 18, 2026 and change quickly, so check the sources at the end before you decide.</p>
+<h2 id="en-s1">What differs, in four rows</h2>
+<p>Classic machine learning (ML) is a model you train yourself on labeled data, such as a decision tree or a regression. An LLM is a large language model you call through an API and pay for per token.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Aspect</th><th>Classic ML</th><th>LLM</th></tr></thead><tbody><tr><td>Data type</td><td>Tabular, numbers, structured features</td><td>Free text, mixed languages, documents</td></tr><tr><td>Latency</td><td>Milliseconds</td><td>Seconds</td></tr><tr><td>Cost</td><td>Train once, then cheap per prediction</td><td>Pay per token on every call</td></tr><tr><td>Hardware</td><td>Ordinary CPU</td><td>Third-party API or your own GPU</td></tr></tbody></table></div>
+<p>Latency example: in one payment-fraud benchmark (synthetic data, and the LLM latency is simulated, not a live API measurement), a gradient boosting model scores a transaction in about 0.12 ms (median), while the LLM is simulated at about 531 ms (median). In the Thumbtack study, an embeddings-based model was 14 times faster than LLM prompting for images and 81 times faster for text. Real numbers depend on the model, hardware, and prompt length.</p>
+<figure class="inline-fig"><img src="../fondasi1-2.webp" width="960" height="540" alt="A two-column porcelain comparison board, CLASSIC ML and LLM, with four icon rows labeled DATA TYPE, LATENCY (MS VS S), COST PER 1M, and HARDWARE (CPU VS API)." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s2">A decision tree: start with the cheapest</h2>
+<p>Answer these questions in order. Stop at the first option that is good enough.</p>
+<ol><li><strong>Is your data tabular?</strong> If yes and the rule is clear (for example "reject when the balance is below zero"), use a rule engine.</li><li><strong>Do you have more than 50 labeled rows?</strong> If not, start with a simple heuristic. The number 50 is a starting rule of thumb, not an official limit.</li><li><strong>Is the input free text?</strong> If yes and you have no labeled data, an LLM is usually the fastest place to start.</li><li><strong>Do you need answers in milliseconds?</strong> If yes, train a classic ML model. An LLM call is too slow for a busy path.</li></ol>
+<figure class="inline-fig"><img src="../fondasi1-3.webp" width="960" height="540" alt="A clear glass decision tree with the questions TABULAR DATA?, &gt;50 LABELED ROWS?, FREE TEXT?, and MILLISECOND LATENCY?, leading to the final choices RULE ENGINE, HEURISTICS, ML MODEL, and LLM." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s3">A budget pattern: the LLM labels, a classic model serves</h2>
+<p>If you need LLM quality but the cost per call is too high, combine both:</p>
+<ol><li><strong>The LLM labels</strong> a sample of your data, and you check part of it by hand.</li><li><strong>Train a classic model</strong> on those labels.</li><li><strong>Split the traffic.</strong> The classic model on a CPU serves most requests, and only uncertain cases go to the LLM. The 90% CPU and 10% LLM split in the picture is an illustrative example, not a measured result.</li></ol>
+<p>The arXiv 2602.06370 paper reports that a fine-tuned encoder can match accuracy at one to two orders of magnitude lower cost and latency.</p>
+<figure class="inline-fig"><img src="../fondasi1-4.webp" width="960" height="540" alt="Three porcelain blocks and glass cubes joined by glass pipes, labeled STEP 1: LLM LABELS DATA, STEP 2: TRAIN CLASSIC ML, and STEP 3: 90% CPU / 10% LLM." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s4">How to check your choice</h2>
+<ol><li>Write one sentence for the task and the input type. If the input is numbers and columns, start with classic ML or rules.</li><li>Count calls per day, then multiply by the token price on the provider's pricing page. If the result is already large, consider the budget pattern above.</li><li>Try both approaches on 30 to 50 real examples and compare the results and timing yourself.</li><li>If the data is personal, first decide whether it may be sent to an outside provider.</li></ol>
+<h2 id="en-s5">Notes that change the decision</h2>
+<ul><li>The latency figures from the payment-fraud benchmark (0.12 ms vs 531 ms) come from synthetic data and simulation, so do not use them as a speed promise for your product.</li><li>If your data is personal or confidential, send it to an LLM only after checking the provider's data retention policy.</li></ul>
+<h2 id="en-s6">Sources and attribution</h2>
+<p>Checked Dec 18, 2026.</p>
+<ul><li><a href="https://towardsdatascience.com/the-hot-path-belongs-to-gbdts-agents-own-the-cold-path-a-payment-fraud-benchmark/" rel="noopener">Towards Data Science: The hot path belongs to GBDTs, agents own the cold path (payment fraud benchmark)</a></li><li><a href="https://github.com/sandeepmb/fraud-agents-benchmark" rel="noopener">GitHub: fraud-agents-benchmark (README, figures and simulation notes)</a></li><li><a href="https://arxiv.org/abs/2504.04277" rel="noopener">arXiv 2504.04277: Thumbtack study, traditional ML vs LLM prompting</a></li><li><a href="https://arxiv.org/abs/2602.06370" rel="noopener">arXiv 2602.06370: fine-tuned encoders vs LLMs</a></li></ul>
+<h2 id="en-faq">FAQ</h2>
+<div class="faq-list"><details class="faq-item"><summary>When is an LLM a better fit than classic ML?</summary><p>An LLM fits better when the input is free text, mixed languages, or you have no labeled data yet. You can use it right away through a prompt. For tabular data with enough labels and a need for fast answers, classic ML is usually cheaper and faster.</p></details>
+<details class="faq-item"><summary>How much labeled data does classic ML need?</summary><p>There is no official number. As a starting rule of thumb, begin with about 50 labeled rows for a feasibility test, then add more if results are unstable. More classes and messier features need more data.</p></details>
+<details class="faq-item"><summary>Can the 0.12 ms and 531 ms figures be used as a benchmark?</summary><p>Not directly. The 531 ms figure is a simulation result on synthetic data from one payment-fraud benchmark, not a measurement of real API calls. Measure it yourself with the model, hardware, and prompt length you use.</p></details>
+<details class="faq-item"><summary>What is the pattern where an LLM labels and a classic model serves?</summary><p>The LLM labels a sample of data, you check part of it, then train a classic model on those labels. The classic model serves most requests on a CPU, and the LLM is called only for hard cases.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Continue to Series K</h2><p>Now that you know when to use an LLM, try a real recipe: a meeting notes agent that outputs task lists.</p></div><a class="btn btn-lime" href="../../usulan-k1/id/">Read K1</a></div>
+      <nav class="series-pager" aria-label="Series H navigation"><span class="sp-card sp-empty">This is the first part of the series.</span><a class="sp-next" href="../../your-first-ml-project-without-a-gpu/id/" rel="next"><span class="sp-dir">Next · H2 →</span><span class="sp-title">Your First ML Project Without a GPU</span></a></nav><p class="sp-meta">Series H · Part 1 of 4 · <a href="../../series-practical-ai-ml-foundations/id/">See the whole series →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and FAQ on this page.</p><a class="btn btn-lime btn-block" href="#en-faq">Open the FAQ</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>Practical AI & ML Foundations</h3><p>Series H, part 1 of 4.</p><a class="more" href="../../series-practical-ai-ml-foundations/id/">See the whole series →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">See all articles →</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../your-first-ml-project-without-a-gpu/id/" tabindex="-1" aria-hidden="true"><img src="../../your-first-ml-project-without-a-gpu/fondasi2-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Practical AI & ML Foundations</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../your-first-ml-project-without-a-gpu/id/">Your First ML Project Without a GPU</a></h3><p><a class="more" href="../../your-first-ml-project-without-a-gpu/id/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../structured-output-and-simple-evals/id/" tabindex="-1" aria-hidden="true"><img src="../../structured-output-and-simple-evals/fondasi4-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Practical AI & ML Foundations</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../structured-output-and-simple-evals/id/">Structured Output and Simple Evals</a></h3><p><a class="more" href="../../structured-output-and-simple-evals/id/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../usulan-k1/id/" tabindex="-1" aria-hidden="true"><img src="../../usulan-k1/resep1-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Productivity</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../usulan-k1/id/">Meeting Notes and Voice Recording Agent That Outputs Actionable Task Lists</a></h3><p><a class="more" href="../../usulan-k1/id/">Read article →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
+</div>
+<div lang="id" data-language="id">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="./" data-l="id" hreflang="id" aria-current="true">ID</a><a href="../en/" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>AI tools</span></nav>
+      <p class="kicker">Serial H · Fondasi AI & ML Praktis · H1 <span class="badge-draft">Draf · Pratinjau</span></p>
+      <h1>Kapan Pakai Machine Learning Klasik vs LLM: Panduan Hemat Biaya untuk Pemula dan Builder</h1>
+      <p class="lead">Panduan memilih machine learning klasik atau LLM untuk tugas klasifikasi dan prediksi, dengan biaya dan privasi sebagai pertimbangan.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-18">Draf 18 Des 2026</time><span class="dot">·</span><span>5 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../fondasi1-1.webp" width="960" height="540" alt="Dua jalur simetris di podium porselen krem bertepi biru kobalt: kubus kaca berlabel CLASSIC ML (CPU) di kiri dan gelembung ucapan kaca berlabel LLM (TOKENS) di kanan, dihubungkan tangga kecil ke panggung tengah." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">Apa bedanya, dalam empat baris</a></li><li><a href="#id-s2">Pohon keputusan: dari yang termurah</a></li><li><a href="#id-s3">Pola hemat: LLM melabeli, model klasik melayani</a></li><li><a href="#id-s4">Cara memeriksa pilihanmu</a></li><li><a href="#id-s5">Catatan yang mengubah keputusan</a></li><li><a href="#id-s6">Sumber dan atribusi</a></li><li><a href="#id-faq">Tanya jawab</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Pakai LLM bila inputnya teks bebas dan datamu berlabel sedikit. Pakai ML klasik bila datanya tabular, berlabel cukup, dan kamu butuh respons dalam milidetik.</span></li><li><span>Sebelum keduanya, coba aturan sederhana (rule engine atau heuristik). Banyak tugas sudah selesai di sana tanpa biaya token.</span></li><li><span>Pola hemat yang umum: LLM memberi label awal pada data, lalu model klasik dilatih dari label itu dan melayani sebagian besar permintaan di CPU.</span></li></ol></div>
+<p>Memanggil LLM untuk semua hal itu mudah, tetapi sering lebih mahal dan lebih lambat daripada yang dibutuhkan. Artikel ini memberi aturan keputusan sederhana. Angka kecepatan dan biaya di bawah dicek pada 18 Des 2026 dan cepat berubah, jadi cek sumber di bagian akhir sebelum kamu memutuskan.</p>
+<h2 id="id-s1">Apa bedanya, dalam empat baris</h2>
+<p>Machine learning (ML) klasik adalah model yang kamu latih sendiri dari data berlabel, misalnya pohon keputusan atau regresi. LLM adalah model bahasa besar yang kamu panggil lewat API dan dibayar per token.</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Aspek</th><th>ML klasik</th><th>LLM</th></tr></thead><tbody><tr><td>Jenis data</td><td>Tabular, angka, fitur terstruktur</td><td>Teks bebas, bahasa campuran, dokumen</td></tr><tr><td>Latensi</td><td>Hitungan milidetik</td><td>Hitungan detik</td></tr><tr><td>Biaya</td><td>Sekali melatih, lalu murah per prediksi</td><td>Bayar per token setiap panggilan</td></tr><tr><td>Perangkat keras</td><td>CPU biasa</td><td>API pihak ketiga atau GPU sendiri</td></tr></tbody></table></div>
+<p>Contoh angka latensi: dalam satu tolok ukur deteksi penipuan pembayaran (data sintetis, dan latensi LLM-nya simulasi, bukan pengukuran API nyata), model gradient boosting memproses satu transaksi dalam sekitar 0,12 ms (median), sedangkan LLM disimulasikan sekitar 531 ms (median). Pada studi Thumbtack, model berbasis embedding 14 kali lebih cepat daripada prompting LLM untuk gambar dan 81 kali untuk teks. Angka nyata bergantung model, perangkat keras, dan panjang prompt.</p>
+<figure class="inline-fig"><img src="../fondasi1-2.webp" width="960" height="540" alt="Papan perbandingan porselen dua kolom, CLASSIC ML dan LLM, dengan empat baris ikon berlabel DATA TYPE, LATENCY (MS VS S), COST PER 1M, dan HARDWARE (CPU VS API)." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s2">Pohon keputusan: dari yang termurah</h2>
+<p>Jawab pertanyaan ini berurutan. Berhenti di pilihan pertama yang cukup.</p>
+<ol><li><strong>Datamu tabular?</strong> Bila ya dan aturannya jelas (misalnya "tolak bila saldo kurang dari nol"), pakai rule engine.</li><li><strong>Punya lebih dari 50 baris berlabel?</strong> Bila tidak, mulai dengan heuristik sederhana. Angka 50 adalah patokan awal, bukan batas resmi.</li><li><strong>Inputnya teks bebas?</strong> Bila ya dan kamu tidak punya data berlabel, LLM biasanya titik mulai tercepat.</li><li><strong>Butuh respons dalam milidetik?</strong> Bila ya, latih model ML klasik. Panggilan LLM terlalu lambat untuk jalur yang sering dilalui.</li></ol>
+<figure class="inline-fig"><img src="../fondasi1-3.webp" width="960" height="540" alt="Pohon keputusan kaca bening dengan pertanyaan TABULAR DATA?, &gt;50 LABELED ROWS?, FREE TEXT?, dan MILLISECOND LATENCY?, menuju pilihan akhir RULE ENGINE, HEURISTICS, ML MODEL, dan LLM." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s3">Pola hemat: LLM melabeli, model klasik melayani</h2>
+<p>Bila kamu butuh kualitas LLM tetapi biaya per panggilan terlalu besar, gabungkan keduanya:</p>
+<ol><li><strong>LLM memberi label</strong> pada sampel datamu, lalu kamu periksa sebagian secara manual.</li><li><strong>Latih model klasik</strong> dari label itu.</li><li><strong>Bagi lalu lintas.</strong> Model klasik di CPU melayani sebagian besar permintaan, dan hanya kasus yang tidak yakin diteruskan ke LLM. Pembagian 90% CPU dan 10% LLM pada gambar adalah contoh ilustrasi, bukan hasil ukur.</li></ol>
+<p>Penelitian arXiv 2602.06370 melaporkan bahwa encoder yang di-fine-tune bisa menyamai akurasi dengan biaya dan latensi satu sampai dua orde lebih rendah.</p>
+<figure class="inline-fig"><img src="../fondasi1-4.webp" width="960" height="540" alt="Tiga blok porselen dan kubus kaca dihubungkan pipa kaca, berlabel STEP 1: LLM LABELS DATA, STEP 2: TRAIN CLASSIC ML, dan STEP 3: 90% CPU / 10% LLM." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s4">Cara memeriksa pilihanmu</h2>
+<ol><li>Tulis satu kalimat tugasnya dan jenis inputnya. Bila inputnya angka dan kolom, mulai dari ML klasik atau aturan.</li><li>Hitung jumlah panggilan per hari, lalu kalikan dengan harga token dari halaman harga penyedia. Bila hasilnya sudah besar, pertimbangkan pola hemat di atas.</li><li>Uji dua pendekatan pada 30 sampai 50 contoh nyata dan bandingkan hasil serta waktunya sendiri.</li><li>Bila datanya pribadi, tentukan dulu apakah boleh dikirim ke penyedia luar.</li></ol>
+<h2 id="id-s5">Catatan yang mengubah keputusan</h2>
+<ul><li>Angka latensi dari tolok ukur penipuan pembayaran (0,12 ms vs 531 ms) berasal dari data sintetis dan simulasi, jadi jangan dipakai sebagai janji kecepatan produkmu.</li><li>Bila datamu pribadi atau rahasia, kirim ke LLM hanya setelah memeriksa kebijakan retensi data penyedia.</li></ul>
+<h2 id="id-s6">Sumber dan atribusi</h2>
+<p>Dicek 18 Des 2026.</p>
+<ul><li><a href="https://towardsdatascience.com/the-hot-path-belongs-to-gbdts-agents-own-the-cold-path-a-payment-fraud-benchmark/" rel="noopener">Towards Data Science: The hot path belongs to GBDTs, agents own the cold path (tolok ukur penipuan pembayaran)</a></li><li><a href="https://github.com/sandeepmb/fraud-agents-benchmark" rel="noopener">GitHub: fraud-agents-benchmark (README, angka dan catatan simulasi)</a></li><li><a href="https://arxiv.org/abs/2504.04277" rel="noopener">arXiv 2504.04277: studi Thumbtack, ML tradisional vs prompting LLM</a></li><li><a href="https://arxiv.org/abs/2602.06370" rel="noopener">arXiv 2602.06370: encoder yang di-fine-tune vs LLM</a></li></ul>
+<h2 id="id-faq">Tanya jawab</h2>
+<div class="faq-list"><details class="faq-item"><summary>Kapan LLM lebih tepat daripada ML klasik?</summary><p>LLM lebih tepat bila inputnya teks bebas, bahasa bercampur, atau kamu belum punya data berlabel. Ia bisa langsung dipakai lewat prompt. Untuk data tabular dengan label cukup dan kebutuhan respons cepat, ML klasik biasanya lebih murah dan lebih cepat.</p></details>
+<details class="faq-item"><summary>Berapa data berlabel yang dibutuhkan untuk ML klasik?</summary><p>Tidak ada angka resmi. Sebagai patokan awal, mulai dari sekitar 50 baris berlabel untuk uji kelayakan, lalu tambah bila hasilnya belum stabil. Makin banyak kelas dan makin ruwet fiturnya, makin banyak data yang dibutuhkan.</p></details>
+<details class="faq-item"><summary>Apakah angka 0,12 ms dan 531 ms bisa dipakai sebagai patokan?</summary><p>Tidak langsung. Angka 531 ms adalah hasil simulasi pada data sintetis dari satu tolok ukur penipuan pembayaran, bukan pengukuran panggilan API nyata. Ukur sendiri dengan model, perangkat keras, dan panjang prompt yang kamu pakai.</p></details>
+<details class="faq-item"><summary>Apa itu pola LLM melabeli lalu model klasik melayani?</summary><p>LLM memberi label pada sampel data, kamu memeriksa sebagian, lalu melatih model klasik dari label itu. Model klasik melayani sebagian besar permintaan di CPU, dan LLM hanya dipanggil untuk kasus yang sulit.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke Serial K</h2><p>Setelah tahu kapan memakai LLM, coba resep nyata: agen catatan rapat yang menghasilkan daftar tugas.</p></div><a class="btn btn-lime" href="../../usulan-k1/id/">Baca K1</a></div>
+      <nav class="series-pager" aria-label="Navigasi Serial H"><span class="sp-card sp-empty">Ini bagian pertama serial.</span><a class="sp-next" href="../../your-first-ml-project-without-a-gpu/id/" rel="next"><span class="sp-dir">Berikutnya · H2 →</span><span class="sp-title">Proyek ML Pertama Tanpa GPU Mahal</span></a></nav><p class="sp-meta">Serial H · Bagian 1 dari 4 · <a href="../../series-practical-ai-ml-foundations/id/">Lihat seluruh serial →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Ringkasan</p><h3>Ingin versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class="btn btn-lime btn-block" href="#id-faq">Buka tanya jawab</a></div>
+    <div class="side-card"><p class="kicker">// Serial</p><h3>Fondasi AI & ML Praktis</h3><p>Serial H, bagian 1 dari 4.</p><a class="more" href="../../series-practical-ai-ml-foundations/id/">Lihat seluruh serial →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">Lihat semua artikel →</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../your-first-ml-project-without-a-gpu/id/" tabindex="-1" aria-hidden="true"><img src="../../your-first-ml-project-without-a-gpu/fondasi2-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Fondasi AI & ML Praktis</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../your-first-ml-project-without-a-gpu/id/">Proyek ML Pertama Tanpa GPU Mahal</a></h3><p><a class="more" href="../../your-first-ml-project-without-a-gpu/id/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../structured-output-and-simple-evals/id/" tabindex="-1" aria-hidden="true"><img src="../../structured-output-and-simple-evals/fondasi4-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Fondasi AI & ML Praktis</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../structured-output-and-simple-evals/id/">Structured Output dan Evaluasi Sederhana</a></h3><p><a class="more" href="../../structured-output-and-simple-evals/id/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../usulan-k1/id/" tabindex="-1" aria-hidden="true"><img src="../../usulan-k1/resep1-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Produktivitas</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../usulan-k1/id/">Agen Catatan Rapat dan Rekaman Suara Jadi Daftar Tugas Siap Eksekusi</a></h3><p><a class="more" href="../../usulan-k1/id/">Baca artikel →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body></html>

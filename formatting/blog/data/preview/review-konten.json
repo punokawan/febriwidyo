@@ -23,7 +23,8 @@
     "Serial K Resep AI Praktis (10 baris) berasal dari usulan Widura 12 Des 2026. Skor dari 20 dari tabel skor Widura (kebaruan, minat cari, persaingan, kecocokan blog); itu perkiraan dan opini redaksi, bukan data volume pencarian. Prioritas 1 sampai 4 sebagai pembuka: K1, K3, K2, K4.",
     "Cek fakta Serial K: naskah belum ada, jadi belum ada cek fakta per artikel. Harga dan dokumentasi yang dirujuk usulan sudah diverifikasi Widura ke sumber resmi pada 12 Des 2026, dan itu harus dicek ulang saat naskah ditulis.",
     "Serial E bagian 1 sampai 3 (E1, E2, E3) kini berupa draf pratinjau per 17 Des 2026, jadi pindah dari tabel B ke tabel A. Gambar isi menyusul; cek fakta Widura berjalan.",
-    "Serial F (F1, F2, F3, F4, F5, F6, F7, F9, F11, F13, F14) dan Serial G (G1 sampai G4) kini berupa draf pratinjau per 18 Des 2026, jadi pindah dari tabel B ke tabel A. Tanggal terbit masih usulan."
+    "Serial F (F1, F2, F3, F4, F5, F6, F7, F9, F11, F13, F14) dan Serial G (G1 sampai G4) kini berupa draf pratinjau per 18 Des 2026, jadi pindah dari tabel B ke tabel A. Tanggal terbit masih usulan.",
+    "H1, K1, dan K2 kini berupa draf pratinjau per 18 Des 2026 (naskah dan gambar isi lengkap), jadi pindah dari tabel B ke tabel A. Slug masih usulan-*; ganti ke slug akhir sebelum terbit. K3 sampai K10 tetap usulan."
   ],
   "tables": {
     "A": {
@@ -293,6 +294,24 @@
           "key": "choose-and-secure-an-ai-gateway",
           "slug": "choose-and-secure-an-ai-gateway",
           "fact": "Menunggu cek fakta"
+        },
+        {
+          "lvl": "Pemula",
+          "key": "usulan-h1",
+          "slug": "usulan-h1",
+          "fact": "Menunggu cek fakta"
+        },
+        {
+          "lvl": "Pemula",
+          "key": "usulan-k1",
+          "slug": "usulan-k1",
+          "fact": "Menunggu cek fakta"
+        },
+        {
+          "lvl": "Pemula ke Menengah",
+          "key": "usulan-k2",
+          "slug": "usulan-k2",
+          "fact": "Menunggu cek fakta"
         }
       ]
     },
@@ -347,20 +366,8 @@
           "key": "e9"
         },
         {
-          "slug": "usulan-h1",
-          "key": "fondasi-1"
-        },
-        {
-          "slug": "usulan-k1",
-          "key": "resep-uc1"
-        },
-        {
           "slug": "usulan-k3",
           "key": "resep-uc3"
-        },
-        {
-          "slug": "usulan-k2",
-          "key": "resep-uc2"
         },
         {
           "slug": "usulan-k4",

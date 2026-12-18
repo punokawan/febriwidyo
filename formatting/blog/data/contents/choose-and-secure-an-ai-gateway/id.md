@@ -40,7 +40,7 @@ Cek 17 Des 2026.
 
 ### Terkelola di tepi: Cloudflare AI Gateway
 
-Fitur inti (cache, analitik, pembatasan laju, BYOK) gratis di semua paket Cloudflare. DLP bawaan gratis dengan dua profil standar: Financial Information dan National Identifier Numbers, dan bisa diperluas lewat Zero Trust DLP. Guardrails memakai `@cf/meta/llama-guard-3-8b` dengan tarif Workers AI. Unified Billing self-serve meneruskan harga token tanpa markup, dengan biaya top-up 5%. Unified Billing dibatasi 200 permintaan per 60 detik per akun (dibagi semua gateway di akun itu), dan melewati batas AI Gateway mengembalikan HTTP 429 kode 2018 (dokumentasi Cloudflare, dicek 18 Des 2026). Ada juga kebijakan pengeluaran dan akses model per identitas atau grup.
+Fitur inti (cache, analitik, pembatasan laju, BYOK) gratis di semua paket Cloudflare. DLP bawaan gratis dengan dua profil standar: Financial Information dan National Identifier Numbers, dan bisa diperluas lewat Zero Trust DLP. Guardrails memakai `@cf/meta/llama-guard-3-8b` dengan tarif Workers AI. Unified Billing self-serve meneruskan harga token tanpa markup, dengan biaya top-up 5%. Unified Billing (kredit yang dikelola Cloudflare) dibatasi 200 permintaan per 60 detik per akun, dibagi semua gateway di akun itu. Melewatinya mengembalikan HTTP 429 kode 2018. Batas ini tidak berlaku bila kamu memakai kunci penyedia sendiri (BYOK). Sumber: dokumentasi Cloudflare, dicek 18 Des 2026. Ada juga kebijakan pengeluaran dan akses model per identitas atau grup.
 
 ### Self-hosted: LiteLLM Proxy
 

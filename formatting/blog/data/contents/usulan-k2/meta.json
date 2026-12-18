@@ -1,7 +1,31 @@
 {
   "slug": "usulan-k2",
-  "status": "proposal",
+  "status": "draft",
   "series": "K",
+  "date": "2026-12-18",
+  "dateLabel": {
+    "id": "Draf",
+    "en": "Draft"
+  },
+  "catLabel": {
+    "id": "Produktivitas",
+    "en": "Productivity"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 3,
+    "en": 4
+  },
+  "seo": {
+    "ogImage": "resep2-1.webp",
+    "twitterImage": "resep2-1.webp",
+    "ldImage": "resep2-1.webp",
+    "dateModified": "2026-12-18"
+  },
+  "related": [
+    "usulan-k1",
+    "usulan-h1"
+  ],
   "code": "K2",
   "title": {
     "id": "Bot Ringkasan Email dan Berita Harian Pribadi di VPS Sendiri ke Telegram",

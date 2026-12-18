@@ -40,7 +40,7 @@ Checked 17 Dec 2026.
 
 ### Managed at the edge: Cloudflare AI Gateway
 
-Core features (caching, analytics, rate limiting, BYOK) are free on all Cloudflare plans. Built-in DLP is free with two standard profiles, Financial Information and National Identifier Numbers, and can be extended through Zero Trust DLP. Guardrails use `@cf/meta/llama-guard-3-8b` at Workers AI rates. Self-serve Unified Billing passes token prices through without markup, with a 5% top-up fee. Unified Billing is limited to 200 requests per 60 seconds per account (shared by all gateways in that account), and going over the limit makes AI Gateway return HTTP 429 with code 2018 (Cloudflare documentation, checked Dec 18, 2026). There are also spend and model-access policies per identity or group.
+Core features (caching, analytics, rate limiting, BYOK) are free on all Cloudflare plans. Built-in DLP is free with two standard profiles, Financial Information and National Identifier Numbers, and can be extended through Zero Trust DLP. Guardrails use `@cf/meta/llama-guard-3-8b` at Workers AI rates. Self-serve Unified Billing passes token prices through without markup, with a 5% top-up fee. Unified Billing (Cloudflare-managed credits) is limited to 200 requests per 60 seconds per account, shared by all gateways in that account. Going over returns HTTP 429 with code 2018. The limit does not apply when you use your own provider keys (BYOK). Source: Cloudflare documentation, checked Dec 18, 2026. There are also spend and model-access policies per identity or group.
 
 ### Self-hosted: LiteLLM Proxy
 

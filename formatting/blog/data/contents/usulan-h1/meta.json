@@ -1,7 +1,32 @@
 {
   "slug": "usulan-h1",
-  "status": "proposal",
+  "status": "draft",
   "series": "H",
+  "date": "2026-12-18",
+  "dateLabel": {
+    "id": "Draf",
+    "en": "Draft"
+  },
+  "catLabel": {
+    "id": "AI tools",
+    "en": "AI tools"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 5,
+    "en": 5
+  },
+  "seo": {
+    "ogImage": "fondasi1-1.webp",
+    "twitterImage": "fondasi1-1.webp",
+    "ldImage": "fondasi1-1.webp",
+    "dateModified": "2026-12-18"
+  },
+  "related": [
+    "your-first-ml-project-without-a-gpu",
+    "structured-output-and-simple-evals",
+    "usulan-k1"
+  ],
   "code": "H1",
   "title": {
     "id": "Kapan Pakai Machine Learning Klasik vs LLM: Panduan Hemat Biaya untuk Pemula dan Builder",
@@ -24,8 +49,8 @@
   },
   "hero": "fondasi1-1",
   "imgAlt": {
-    "id": "Seorang pembelajar berdiri di percabangan kaca biru antara pohon keputusan dan gelembung percakapan.",
-    "en": "A learner stands at a blue glass fork between a decision tree and a speech bubble."
+    "id": "Dua jalur simetris di podium porselen krem bertepi biru kobalt: kubus kaca berlabel CLASSIC ML (CPU) di kiri dan gelembung ucapan kaca berlabel LLM (TOKENS) di kanan, dihubungkan tangga kecil ke panggung tengah.",
+    "en": "Two symmetrical paths on a cream porcelain podium with a cobalt-blue edge: a glass cube labeled CLASSIC ML (CPU) on the left and a glass speech bubble labeled LLM (TOKENS) on the right, joined by small stairs to a center stage."
   },
   "route": {
     "lane": "main",
