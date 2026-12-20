@@ -1,0 +1,1 @@
+Paket WIP Serial K (20 Des 2026). Isi: naskah/ (K3 r2, K4, K5 r1, K6, K7..K10 r1; id.md, en.md, meta.json), gambar/ (14 webp baru K4, K6..K10; gambar K3..K5 lain sudah di master, resep6-2/6-3 di PR #3), deskripsi/ (alt dari Limbuk), laporan/ (cek fakta Widura: K3..K10 Benar). Belum merge, belum live.
