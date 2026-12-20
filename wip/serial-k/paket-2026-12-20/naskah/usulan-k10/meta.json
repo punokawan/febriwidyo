@@ -1,0 +1,45 @@
+{
+  "slug": "usulan-k10",
+  "status": "proposal",
+  "series": "K",
+  "code": "K10",
+  "title": {
+    "id": "Server MCP Read-Only untuk Tanya Laporan Penjualan di SQLite Lokal dengan Aman",
+    "en": "Safe Read-Only MCP Server to Query Local Sales Reports in SQLite"
+  },
+  "sc": {
+    "cat": {
+      "id": "Developer",
+      "en": "Developer"
+    },
+    "out": {
+      "id": "Buat server MCP hanya-baca untuk bertanya soal laporan penjualan di SQLite lokal, dengan mode baca saja dan tanpa SQL bebas.",
+      "en": "Build a read-only MCP server for asking questions about sales reports in a local SQLite database, in read-only mode and with no free-form SQL."
+    },
+    "lvl": {
+      "n": 3,
+      "id": "Developer",
+      "en": "Developer"
+    },
+    "date": {
+      "id": "Belum dijadwalkan",
+      "en": "Not scheduled yet"
+    }
+  },
+  "hero": "resep10-1",
+  "imgAlt": {
+    "id": "Server mini koral bergembok emas mengalirkan data lewat pipa kaca koral searah ke grafik batang naik, dengan robot kecil membaca map dan keping berbentuk mata di depannya.",
+    "en": "A coral mini server with a gold padlock sends data one way through a coral glass tube to a rising bar chart, with a small robot reading a folder and an eye-shaped tile in front."
+  },
+  "route": {
+    "lane": "L2",
+    "title": {
+      "id": "Server MCP Read-Only untuk Tanya Laporan Penjualan di SQLite Lokal dengan Aman",
+      "en": "Safe Read-Only MCP Server to Query Local Sales Reports in SQLite"
+    }
+  },
+  "review": {
+    "sum": "Buat server MCP hanya-baca untuk bertanya soal laporan penjualan di SQLite lokal, dengan mode baca saja dan tanpa SQL bebas.",
+    "score": "18/20"
+  }
+}

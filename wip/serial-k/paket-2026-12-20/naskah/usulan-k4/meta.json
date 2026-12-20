@@ -1,0 +1,41 @@
+{
+  "slug": "usulan-k4",
+  "status": "proposal",
+  "series": "K",
+  "code": "K4",
+  "title": {
+    "id": "Pemantau Kesehatan VPS Otomatis yang Merangkum Log Error dan Lapor ke Telegram",
+    "en": "Automated VPS Health Monitor That Summarizes Error Logs to Telegram"
+  },
+  "sc": {
+    "cat": {
+      "id": "Keamanan & Infrastruktur",
+      "en": "Security & Infrastructure"
+    },
+    "out": {
+      "id": "Pemantau VPS yang memeriksa log secara deterministik lebih dulu, memanggil AI hanya saat ada error, lalu melaporkan ringkasannya ke Telegram dengan izin hanya-baca.",
+      "en": "A VPS monitor that checks logs deterministically first, calls AI only when errors appear, and reports a summary to Telegram with read-only permissions."
+    },
+    "lvl": "mid",
+    "date": {
+      "id": "Prioritas 4 · belum dijadwalkan",
+      "en": "Priority 4 · not scheduled yet"
+    }
+  },
+  "hero": "resep4-1",
+  "imgAlt": {
+    "id": "Server rak koral diperiksa dengan stetoskop krem berujung emas, di samping monitor koral bergaris detak jantung dan lonceng peringatan di dalam kubah kaca.",
+    "en": "A coral rack server checked with a cream stethoscope with a gold chest piece, beside a coral monitor showing a heartbeat line and an alert bell inside a glass dome."
+  },
+  "route": {
+    "lane": "L1",
+    "title": {
+      "id": "Pemantau Kesehatan VPS Otomatis yang Merangkum Log Error dan Lapor ke Telegram",
+      "en": "Automated VPS Health Monitor That Summarizes Error Logs to Telegram"
+    }
+  },
+  "review": {
+    "sum": "Prioritas 4 dari 4 pembuka. Pemantau VPS yang memeriksa log secara deterministik lebih dulu, memanggil AI hanya saat ada error, lalu melaporkan ringkasannya ke Telegram dengan izin hanya-baca.",
+    "score": "19/20"
+  }
+}

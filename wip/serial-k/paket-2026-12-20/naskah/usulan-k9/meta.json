@@ -1,0 +1,45 @@
+{
+  "slug": "usulan-k9",
+  "status": "proposal",
+  "series": "K",
+  "code": "K9",
+  "title": {
+    "id": "Mesin Pencari Catatan Pribadi dan SOP Tim di Satu VPS dengan SQLite FTS5",
+    "en": "Personal Notes and Team SOP Search Engine on One VPS with SQLite FTS5"
+  },
+  "sc": {
+    "cat": {
+      "id": "Developer",
+      "en": "Developer"
+    },
+    "out": {
+      "id": "Bangun pencarian catatan pribadi dan SOP tim di satu VPS dengan SQLite FTS5, ditambah embedding lokal atau API hemat, tanpa biaya SaaS vektor.",
+      "en": "Build a search engine for personal notes and team SOPs on one VPS with SQLite FTS5, plus local or low-cost embeddings, with no vector SaaS bill."
+    },
+    "lvl": {
+      "n": 2,
+      "id": "Menengah ke Developer",
+      "en": "Intermediate to Developer"
+    },
+    "date": {
+      "id": "Belum dijadwalkan",
+      "en": "Not scheduled yet"
+    }
+  },
+  "hero": "resep9-1",
+  "imgAlt": {
+    "id": "Rak krem berisi map dan buku catatan bertulang koral, kaca pembesar emas di atas satu map terbuka yang bercahaya lembut, dan robot kecil memegang pembatas buku koral.",
+    "en": "A cream shelf of binders and notebooks with coral spines, a gold magnifier over one softly glowing open binder, and a small robot holding a coral bookmark."
+  },
+  "route": {
+    "lane": "L2",
+    "title": {
+      "id": "Mesin Pencari Catatan Pribadi dan SOP Tim di Satu VPS dengan SQLite FTS5",
+      "en": "Personal Notes and Team SOP Search Engine on One VPS with SQLite FTS5"
+    }
+  },
+  "review": {
+    "sum": "Bangun pencarian catatan pribadi dan SOP tim di satu VPS dengan SQLite FTS5, ditambah embedding lokal atau API hemat, tanpa biaya SaaS vektor.",
+    "score": "17/20"
+  }
+}
