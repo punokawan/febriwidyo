@@ -1,0 +1,132 @@
+{
+  "letter": "CVE",
+  "slug": "series-cve-security-alerts",
+  "codePrefix": "CVE-",
+  "title": {
+    "id": "Kabar Celah Keamanan",
+    "en": "Security Flaw Alerts"
+  },
+  "theme": {
+    "accent": "#b3261e"
+  },
+  "articles": [
+    "cve-nextjs-2026-12",
+    "cve-markdown-it-linkify-it-2026-12"
+  ],
+  "total": 2,
+  "dateModified": "2026-12-21",
+  "ogImage": "series-covers/kabar-cve-960.webp",
+  "head": {
+    "id": {
+      "title": "Serial CVE: Kabar Celah Keamanan | Febrianto Widyoutomo",
+      "desc": "Ringkasan advisory keamanan untuk paket yang banyak dipakai: apa yang terdampak, versi aman, dan langkah update."
+    },
+    "en": {
+      "title": "Series CVE: Security Flaw Alerts | Febrianto Widyoutomo",
+      "desc": "Summaries of security advisories for widely used packages: what is affected, safe versions, and update steps."
+    }
+  },
+  "pageCover": {
+    "dir": "series-covers",
+    "base": "kabar-cve",
+    "alt": {
+      "id": "Ilustrasi: gembok krem di atas deretan kotak server koral, satu kotak ditandai pita perbaikan emas. Ilustrasi, bukan tangkapan serangan nyata.",
+      "en": "Illustration: a cream padlock above a row of coral server boxes, one box marked with a gold repair ribbon. Illustration, not a capture of a real attack."
+    }
+  },
+  "text": {
+    "id": {
+      "accent": "Kabar Celah Keamanan",
+      "sub": "Ringkasan advisory keamanan untuk paket yang banyak dipakai: apa yang terdampak, versi aman, dan langkah update.",
+      "facts": [
+        "2 draf, menunggu persetujuan",
+        "Menengah · developer dan pengelola server",
+        "**Tanggal terbit:** belum dijadwalkan"
+      ],
+      "start": {
+        "title": "Mulai dari mana?",
+        "intro": "Tiap artikel berdiri sendiri. Baca yang paketnya Anda pakai.",
+        "note": "Versi dan status advisory bisa berubah; cek sumber resmi di tiap artikel.",
+        "items": [
+          {
+            "slug": "cve-nextjs-2026-12",
+            "text": "Memakai Next.js? Mulai di {code:cve-nextjs-2026-12}",
+            "detail": "Delapan advisory, versi aman 16.5.2 atau 15.5.31."
+          },
+          {
+            "slug": "cve-markdown-it-linkify-it-2026-12",
+            "text": "Merender Markdown dari pengguna? Baca {code:cve-markdown-it-linkify-it-2026-12}",
+            "detail": "Empat advisory markdown-it dan linkify-it."
+          }
+        ]
+      },
+      "orderTitle": "Urutan baca",
+      "route": {
+        "main": {
+          "cls": "rm-main",
+          "tag": "Bebas urutan",
+          "title": "Pilih paket Anda",
+          "text": "Tiap artikel berdiri sendiri.",
+          "key": "main"
+        },
+        "fork": "",
+        "next": []
+      },
+      "listTitle": "Daftar artikel",
+      "blurb": "Ringkasan advisory keamanan: dampak, versi aman, dan langkah update."
+    },
+    "en": {
+      "accent": "Security Flaw Alerts",
+      "sub": "Summaries of security advisories for widely used packages: what is affected, safe versions, and update steps.",
+      "facts": [
+        "2 drafts, awaiting approval",
+        "Intermediate · developers and server owners",
+        "**Publish date:** not scheduled yet"
+      ],
+      "start": {
+        "title": "Where to start?",
+        "intro": "Each article stands alone. Read the one for the package you use.",
+        "note": "Versions and advisory status can change; check the official sources in each article.",
+        "items": [
+          {
+            "slug": "cve-nextjs-2026-12",
+            "text": "Using Next.js? Start at {code:cve-nextjs-2026-12}",
+            "detail": "Eight advisories, safe versions 16.5.2 or 15.5.31."
+          },
+          {
+            "slug": "cve-markdown-it-linkify-it-2026-12",
+            "text": "Rendering user Markdown? Read {code:cve-markdown-it-linkify-it-2026-12}",
+            "detail": "Four markdown-it and linkify-it advisories."
+          }
+        ]
+      },
+      "orderTitle": "Reading order",
+      "route": {
+        "main": {
+          "cls": "rm-main",
+          "tag": "Any order",
+          "title": "Pick your package",
+          "text": "Each article stands alone.",
+          "key": "main"
+        },
+        "fork": "",
+        "next": []
+      },
+      "listTitle": "Article list",
+      "blurb": "Security advisory summaries: impact, safe versions, and update steps."
+    }
+  },
+  "pvCard": {
+    "cover": "soon",
+    "prop": true,
+    "meta": {
+      "id": "2 draf, menunggu persetujuan",
+      "en": "2 drafts, awaiting approval"
+    },
+    "note": {
+      "id": "Menengah · belum dijadwalkan",
+      "en": "Intermediate · not scheduled yet"
+    },
+    "th": "c"
+  }
+}
