@@ -214,6 +214,8 @@
   ],
   "pv": {
     "order": [
+      "cve-nextjs-2026-12",
+      "cve-markdown-it-linkify-it-2026-12",
       "secure-new-vps-10-minutes-ssh-firewall-updates",
       "scaling-from-one-vps-to-multi-service-multi-tenant",
       "system-observability-and-ai-agent-evaluation",

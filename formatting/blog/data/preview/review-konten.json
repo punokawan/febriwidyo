@@ -331,6 +331,18 @@
           "key": "usulan-k5",
           "slug": "usulan-k5",
           "fact": "Menunggu cek fakta"
+        },
+        {
+          "lvl": "Menengah",
+          "key": "cve-nextjs-2026-12",
+          "slug": "cve-nextjs-2026-12",
+          "fact": "Sudah cek fakta (Widura, 21 Des 2026)"
+        },
+        {
+          "lvl": "Menengah",
+          "key": "cve-markdown-it-linkify-it-2026-12",
+          "slug": "cve-markdown-it-linkify-it-2026-12",
+          "fact": "Sudah cek fakta (Widura, 21 Des 2026)"
         }
       ]
     },
