@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Personal Notes and Team SOP Search Engine on One VPS with SQLite FTS5</title>
+<meta name="description" content="Build a search engine for personal notes and team SOPs on one VPS with SQLite FTS5, plus local or low-cost embeddings, with no vector SaaS bill." />
+<link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/usulan-k9/en/" />
+<link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/usulan-k9/en/" />
+<link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/usulan-k9/id/" />
+<link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/usulan-k9/id/" />
+<link rel="icon" href="../../assets/favicon-green.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../assets/site.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../../assets/preview.css" />
+<style id="theme">:root{--accent:#c0442b;}</style>
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/usulan-k9/en/" />
+<meta property="og:title" content="Personal Notes and Team SOP Search Engine on One VPS with SQLite FTS5" />
+<meta property="og:description" content="Build a search engine for personal notes and team SOPs on one VPS with SQLite FTS5, plus local or low-cost embeddings, with no vector SaaS bill." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/usulan-k9/resep9-1.webp" />
+<meta property="og:image:alt" content="A cream shelf of binders and notebooks with coral spines, a gold magnifier over one softly glowing open binder, and a small robot holding a coral bookmark." />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Personal Notes and Team SOP Search Engine on One VPS with SQLite FTS5" />
+<meta name="twitter:description" content="Build a search engine for personal notes and team SOPs on one VPS with SQLite FTS5, plus local or low-cost embeddings, with no vector SaaS bill." />
+<meta name="twitter:image" content="https://punokawan.github.io/febriwidyo/blog/usulan-k9/resep9-1.webp" />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Personal Notes and Team SOP Search Engine on One VPS with SQLite FTS5",
+      "alternativeHeadline": "Mesin Pencari Catatan Pribadi dan SOP Tim di Satu VPS dengan SQLite FTS5",
+      "description": "Build a search engine for personal notes and team SOPs on one VPS with SQLite FTS5, plus local or low-cost embeddings, with no vector SaaS bill.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo",
+        "url": "https://punokawan.github.io/febriwidyo/"
+      },
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "url": "https://punokawan.github.io/febriwidyo/blog/usulan-k9/en/",
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/usulan-k9/en/",
+      "image": "https://punokawan.github.io/febriwidyo/blog/usulan-k9/resep9-1.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need a paid vector database?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not to start. SQLite FTS5 already gives keyword search in one file, with no SaaS bill. Add embeddings only when meaning-based search feels needed, and compare prices first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which embedding is cheapest?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "According to prices checked on Dec 20, 2026, OpenAI text-embedding-3-small is USD 0.02 per 1 million tokens, the cheapest in this list. Check the pricing page again before choosing, because prices can change."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Google's free tier safe for notes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Better not for confidential notes. The free tier uses your data to improve Google's products. For sensitive data, use a paid tier whose policy you have checked, or local embeddings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a Batch discount for OpenAI embeddings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The OpenAI Batch API guide lists /v1/embeddings as a supported endpoint at 50% lower cost, though the OpenAI pricing table only displays the standard rate for embedding rows. Check the latest Batch and pricing pages before budgeting. For Google, Batch prices are listed separately on the pricing page."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://punokawan.github.io/febriwidyo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://punokawan.github.io/febriwidyo/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Personal Notes and Team SOP Search Engine on One VPS with SQLite FTS5",
+          "item": "https://punokawan.github.io/febriwidyo/blog/usulan-k9/en/"
+        }
+      ]
+    }
+  ]
+}</script>
+<script id="fw-config" type="application/json">{"page":"en","titles":{"id":"Mesin Pencari Catatan Pribadi dan SOP Tim di Satu VPS dengan SQLite FTS5","en":"Personal Notes and Team SOP Search Engine on One VPS with SQLite FTS5"},"descriptions":{"id":"Bangun pencarian catatan pribadi dan SOP tim di satu VPS dengan SQLite FTS5, ditambah embedding lokal atau API hemat, tanpa biaya SaaS vektor.","en":"Build a search engine for personal notes and team SOPs on one VPS with SQLite FTS5, plus local or low-cost embeddings, with no vector SaaS bill."},"faq":{"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Apakah saya butuh database vektor berbayar?","acceptedAnswer":{"@type":"Answer","text":"Tidak untuk memulai. SQLite FTS5 sudah memberi pencarian kata kunci di satu berkas, tanpa biaya SaaS. Tambahkan embedding hanya bila pencarian makna terasa perlu, dan bandingkan tarifnya dulu."}},{"@type":"Question","name":"Embedding mana yang paling murah?","acceptedAnswer":{"@type":"Answer","text":"Menurut tarif yang dicek 20 Des 2026, OpenAI text-embedding-3-small USD 0,02 per 1 juta token, paling murah di daftar ini. Cek halaman harga lagi sebelum memilih, karena tarif bisa berubah."}},{"@type":"Question","name":"Aman memakai tingkat gratis Google untuk catatan?","acceptedAnswer":{"@type":"Answer","text":"Sebaiknya tidak untuk catatan rahasia. Tingkat gratis memakai datamu untuk perbaikan produk Google. Untuk data sensitif, pakai tingkat berbayar yang kebijakannya kamu periksa, atau embedding lokal."}},{"@type":"Question","name":"Apakah ada diskon Batch untuk embedding OpenAI?","acceptedAnswer":{"@type":"Answer","text":"Panduan Batch API OpenAI mencantumkan /v1/embeddings sebagai endpoint yang didukung dengan biaya 50% lebih murah, tetapi tabel harga OpenAI hanya menuliskan tarif standar untuk baris embedding. Cek halaman Batch dan harga terbaru sebelum menganggarkan. Untuk Google, tarif Batch tercantum terpisah di halaman harga."}}]},"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Do I need a paid vector database?","acceptedAnswer":{"@type":"Answer","text":"Not to start. SQLite FTS5 already gives keyword search in one file, with no SaaS bill. Add embeddings only when meaning-based search feels needed, and compare prices first."}},{"@type":"Question","name":"Which embedding is cheapest?","acceptedAnswer":{"@type":"Answer","text":"According to prices checked on Dec 20, 2026, OpenAI text-embedding-3-small is USD 0.02 per 1 million tokens, the cheapest in this list. Check the pricing page again before choosing, because prices can change."}},{"@type":"Question","name":"Is Google's free tier safe for notes?","acceptedAnswer":{"@type":"Answer","text":"Better not for confidential notes. The free tier uses your data to improve Google's products. For sensitive data, use a paid tier whose policy you have checked, or local embeddings."}},{"@type":"Question","name":"Is there a Batch discount for OpenAI embeddings?","acceptedAnswer":{"@type":"Answer","text":"The OpenAI Batch API guide lists /v1/embeddings as a supported endpoint at 50% lower cost, though the OpenAI pricing table only displays the standard rate for embedding rows. Check the latest Batch and pricing pages before budgeting. For Google, Batch prices are listed separately on the pricing page."}}]}},"copy":{"id":{"copy":"Salin","done":"Tersalin","fail":"Gagal menyalin","aria":"Salin perintah"},"en":{"copy":"Copy","done":"Copied!","fail":"Copy failed","aria":"Copy command"}},"checklist":{"id":{"count":"{x} dari {n} selesai","reset":"Reset centang","note":"Centangmu hanya tersimpan di browser ini."},"en":{"count":"{x} of {n} done","reset":"Reset checks","note":"Your checks are saved only in this browser."}}}</script>
+</head><body data-pm-key="usulan-k9-pm">
+<div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
+<div lang="en" data-language="en">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="false">ID</a><a href="./" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>Developer</span></nav>
+      <p class="kicker">Series K · Practical AI Playbooks · K9 <span class="badge-draft">Draft · Preview</span></p>
+      <h1>Personal Notes and Team SOP Search Engine on One VPS with SQLite FTS5</h1>
+      <p class="lead">Build a search engine for personal notes and team SOPs on one VPS with SQLite FTS5, plus local or low-cost embeddings, with no vector SaaS bill.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-22">Draft Dec 22, 2026</time><span class="dot">·</span><span>3 min read</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../resep9-1.webp" width="960" height="540" alt="A cream shelf of binders and notebooks with coral spines, a gold magnifier over one softly glowing open binder, and a small robot holding a coral bookmark." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">Keyword search with FTS5</a></li><li><a href="#en-s2">Adding embeddings for meaning-based search</a></li><li><a href="#en-s3">How to check your search</a></li><li><a href="#en-s4">Notes that change the decision</a></li><li><a href="#en-s5">Sources and attribution</a></li><li><a href="#en-faq">FAQ</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Quick summary</h2><ol><li><span>Start with SQLite FTS5 keyword search. Often that is enough and there is no token cost.</span></li><li><span>Add embeddings only when meaning-based search feels needed, then compare prices per 1 million tokens.</span></li><li><span>OpenAI and Google embeddings have different prices, and Google's free tier uses your data to improve its products.</span></li></ol></div>
+<p>Notes and SOPs pile up and become hard to search. You do not need a paid vector database service to start. One SQLite file on a VPS is enough. The embedding prices below were checked on Dec 20, 2026 and change quickly, so check the pricing pages before choosing.</p>
+<h2 id="en-s1">Keyword search with FTS5</h2>
+<p>FTS5 is the full-text search module in SQLite. Create a virtual table, fill it with your notes, then search with MATCH:</p>
+<pre><code>CREATE VIRTUAL TABLE notes USING fts5(title, body);
+INSERT INTO notes (title, body) VALUES ('Refund SOP', 'Steps for returning money ...');
+SELECT title FROM notes WHERE notes MATCH 'refund' ORDER BY rank;</code></pre>
+<p>Results are ordered by match quality (rank). In many cases this already finds the note you want with no API cost.</p>
+<figure class="inline-fig"><img src="../resep9-2.webp" width="960" height="540" alt="A porcelain shelf of binders, a magnifier highlighting one glowing binder, and a search box floating above the shelf, labeled Keyword, FTS5, and Top match." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s2">Adding embeddings for meaning-based search</h2>
+<p>Embeddings turn text into numbers so a question can match notes with a similar meaning even when the words differ. Prices per 1 million tokens (checked Dec 20, 2026):</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Model</th><th>Price per 1 million tokens</th></tr></thead><tbody><tr><td>OpenAI text-embedding-3-small</td><td>USD 0.02</td></tr><tr><td>OpenAI text-embedding-3-large</td><td>USD 0.13</td></tr><tr><td>OpenAI text-embedding-ada-002</td><td>USD 0.10</td></tr><tr><td>Google gemini-embedding-2 (text)</td><td>USD 0.20 standard, USD 0.10 Batch</td></tr><tr><td>Google gemini-embedding-001</td><td>USD 0.15 standard, USD 0.075 Batch</td></tr></tbody></table></div>
+<p>On the OpenAI pricing page, the embedding table lists only the standard rate without a separate Batch row, even though the OpenAI Batch API guide lists /v1/embeddings with a 50% discount; check the Batch guide and billing page before budgeting. Google has a free tier, but Google uses its data to improve its products, so do not use it for confidential notes. The price of local embedding models on a VPS was not checked here.</p>
+<figure class="inline-fig"><img src="../resep9-3.webp" width="960" height="540" alt="A dot map: Text cards turn into Embedding dots, and a gold Question dot sits near two Nearest dots joined by thin glass lines." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s3">How to check your search</h2>
+<ol><li>Prepare 10 questions whose notes you know, then check whether that note appears at the top of the results.</li><li>Compare keyword-only search with the one that adds embeddings.</li><li>Estimate the embedding cost for all your notes with the prices above.</li><li>Make sure confidential notes are not sent to the free tier.</li></ol>
+<figure class="inline-fig"><img src="../resep9-4.webp" width="960" height="540" alt="Two result panels side by side, Keyword only on the left and With embedding on the right, three rows each, with the top row of the right panel glowing gold." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s4">Notes that change the decision</h2>
+<ul><li>Embedding prices change. Check the OpenAI and Google pricing pages before choosing.</li><li>If your notes are confidential, consider local embeddings.</li></ul>
+<h2 id="en-s5">Sources and attribution</h2>
+<p>Official documentation (checked Dec 20, 2026).</p>
+<ul><li><a href="https://developers.openai.com/api/docs/models/text-embedding-3-small" rel="noopener">OpenAI: text-embedding-3-small</a></li><li><a href="https://developers.openai.com/api/docs/pricing" rel="noopener">OpenAI: API pricing</a></li><li><a href="https://developers.openai.com/api/docs/guides/batch" rel="noopener">OpenAI: Batch guide</a></li><li><a href="https://ai.google.dev/gemini-api/docs/pricing" rel="noopener">Google: Gemini API pricing</a></li><li><a href="https://www.sqlite.org/fts5.html" rel="noopener">SQLite: FTS5</a></li></ul>
+<h2 id="en-faq">FAQ</h2>
+<div class="faq-list"><details class="faq-item"><summary>Do I need a paid vector database?</summary><p>Not to start. SQLite FTS5 already gives keyword search in one file, with no SaaS bill. Add embeddings only when meaning-based search feels needed, and compare prices first.</p></details>
+<details class="faq-item"><summary>Which embedding is cheapest?</summary><p>According to prices checked on Dec 20, 2026, OpenAI text-embedding-3-small is USD 0.02 per 1 million tokens, the cheapest in this list. Check the pricing page again before choosing, because prices can change.</p></details>
+<details class="faq-item"><summary>Is Google's free tier safe for notes?</summary><p>Better not for confidential notes. The free tier uses your data to improve Google's products. For sensitive data, use a paid tier whose policy you have checked, or local embeddings.</p></details>
+<details class="faq-item"><summary>Is there a Batch discount for OpenAI embeddings?</summary><p>The OpenAI Batch API guide lists /v1/embeddings as a supported endpoint at 50% lower cost, though the OpenAI pricing table only displays the standard rate for embedding rows. Check the latest Batch and pricing pages before budgeting. For Google, Batch prices are listed separately on the pricing page.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Continue to K10</h2><p>Next: a read-only MCP server for asking questions about sales reports.</p></div><a class="btn btn-lime" href="../../usulan-k10/en/">Read K10</a></div>
+      <nav class="series-pager" aria-label="Series K navigation"><a class="sp-prev" href="../../usulan-k8/en/" rel="prev"><span class="sp-dir">← Previous · K8</span><span class="sp-title">Automated Customer Review Triage and Reply Drafts Using Batch API</span></a><a class="sp-next" href="../../usulan-k10/en/" rel="next"><span class="sp-dir">Next · K10 →</span><span class="sp-title">Safe Read-Only MCP Server to Query Local Sales Reports in SQLite</span></a></nav><p class="sp-meta">Series K · Part 9 of 10 · <a href="../../series-practical-ai-playbooks/en/">See the whole series →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and FAQ on this page.</p><a class="btn btn-lime btn-block" href="#en-faq">Open the FAQ</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>Practical AI Playbooks</h3><p>Series K, part 9 of 10.</p><a class="more" href="../../series-practical-ai-playbooks/en/">See the whole series →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">See all articles →</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../usulan-k8/en/" tabindex="-1" aria-hidden="true"><img src="../../usulan-k8/resep8-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">AI tools</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../usulan-k8/en/">Automated Customer Review Triage and Reply Drafts Using Batch API</a></h3><p><a class="more" href="../../usulan-k8/en/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../usulan-k10/en/" tabindex="-1" aria-hidden="true"><img src="../../usulan-k10/resep10-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Developer</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../usulan-k10/en/">Safe Read-Only MCP Server to Query Local Sales Reports in SQLite</a></h3><p><a class="more" href="../../usulan-k10/en/">Read article →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
+</div>
+<div lang="id" data-language="id" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="true">ID</a><a href="./" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>Developer</span></nav>
+      <p class="kicker">Serial K · Resep AI Praktis · K9 <span class="badge-draft">Draf · Pratinjau</span></p>
+      <h1>Mesin Pencari Catatan Pribadi dan SOP Tim di Satu VPS dengan SQLite FTS5</h1>
+      <p class="lead">Bangun pencarian catatan pribadi dan SOP tim di satu VPS dengan SQLite FTS5, ditambah embedding lokal atau API hemat, tanpa biaya SaaS vektor.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-22">Draf 22 Des 2026</time><span class="dot">·</span><span>3 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../resep9-1.webp" width="960" height="540" alt="Rak krem berisi map dan buku catatan bertulang koral, kaca pembesar emas di atas satu map terbuka yang bercahaya lembut, dan robot kecil memegang pembatas buku koral." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">Pencarian kata kunci dengan FTS5</a></li><li><a href="#id-s2">Menambah embedding untuk pencarian makna</a></li><li><a href="#id-s3">Cara memeriksa pencarianmu</a></li><li><a href="#id-s4">Catatan yang mengubah keputusan</a></li><li><a href="#id-s5">Sumber dan atribusi</a></li><li><a href="#id-faq">Tanya jawab</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Mulai dari pencarian kata kunci SQLite FTS5. Sering kali itu sudah cukup dan tidak ada biaya token.</span></li><li><span>Tambahkan embedding hanya bila pencarian makna terasa perlu, lalu bandingkan tarif per 1 juta token.</span></li><li><span>Embedding OpenAI dan Google punya tarif berbeda, dan tingkat gratis Google memakai datamu untuk perbaikan produk.</span></li></ol></div>
+<p>Catatan dan SOP yang menumpuk sulit dicari. Kamu tidak perlu layanan basis data vektor berbayar untuk mulai. Satu berkas SQLite di VPS sudah cukup. Tarif embedding di bawah dicek pada 20 Des 2026 dan cepat berubah, jadi cek halaman harga sebelum memilih.</p>
+<h2 id="id-s1">Pencarian kata kunci dengan FTS5</h2>
+<p>FTS5 adalah modul pencarian teks penuh di SQLite. Buat tabel virtual, isi dengan catatanmu, lalu cari dengan MATCH:</p>
+<pre><code>CREATE VIRTUAL TABLE notes USING fts5(title, body);
+INSERT INTO notes (title, body) VALUES ('SOP refund', 'Langkah pengembalian dana ...');
+SELECT title FROM notes WHERE notes MATCH 'refund' ORDER BY rank;</code></pre>
+<p>Hasilnya diurutkan menurut kecocokan (rank). Untuk banyak kasus, ini sudah menemukan catatan yang kamu cari tanpa biaya API.</p>
+<figure class="inline-fig"><img src="../resep9-2.webp" width="960" height="540" alt="Rak porselen berisi map, kaca pembesar menyorot satu map yang bersinar, dan kotak pencarian melayang di atas rak, berlabel Keyword, FTS5, dan Top match." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s2">Menambah embedding untuk pencarian makna</h2>
+<p>Embedding mengubah teks jadi angka agar pertanyaan bisa cocok dengan catatan yang artinya mirip walau katanya beda. Tarif per 1 juta token (dicek 20 Des 2026):</p>
+<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Model</th><th>Tarif per 1 juta token</th></tr></thead><tbody><tr><td>OpenAI text-embedding-3-small</td><td>USD 0,02</td></tr><tr><td>OpenAI text-embedding-3-large</td><td>USD 0,13</td></tr><tr><td>OpenAI text-embedding-ada-002</td><td>USD 0,10</td></tr><tr><td>Google gemini-embedding-2 (teks)</td><td>USD 0,20 standar, USD 0,10 Batch</td></tr><tr><td>Google gemini-embedding-001</td><td>USD 0,15 standar, USD 0,075 Batch</td></tr></tbody></table></div>
+<p>Di halaman harga OpenAI, tabel embedding hanya menampilkan tarif standar tanpa baris khusus Batch, meski dokumentasi Batch API OpenAI mencantumkan endpoint /v1/embeddings dengan diskon 50%; cek kalkulator dan halaman Batch OpenAI sebelum menganggarkan. Google punya tingkat gratis, tetapi datanya dipakai Google untuk perbaikan produk, jadi jangan pakai untuk catatan rahasia. Harga model embedding lokal di VPS tidak dicek di sini.</p>
+<figure class="inline-fig"><img src="../resep9-3.webp" width="960" height="540" alt="Peta titik: kartu Text berubah menjadi titik Embedding, titik emas Question berdekatan dengan dua titik Nearest yang terhubung garis kaca tipis." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s3">Cara memeriksa pencarianmu</h2>
+<ol><li>Siapkan 10 pertanyaan yang kamu tahu catatannya, lalu cek apakah catatan itu muncul di hasil teratas.</li><li>Bandingkan pencarian kata kunci saja dengan yang ditambah embedding.</li><li>Hitung biaya embedding seluruh catatan dengan tarif di atas.</li><li>Pastikan catatan rahasia tidak dikirim ke tingkat gratis.</li></ol>
+<figure class="inline-fig"><img src="../resep9-4.webp" width="960" height="540" alt="Dua panel hasil berdampingan, Keyword only di kiri dan With embedding di kanan, masing-masing tiga baris, dengan baris teratas panel kanan menyala emas." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s4">Catatan yang mengubah keputusan</h2>
+<ul><li>Tarif embedding berubah. Cek halaman harga OpenAI dan Google sebelum memilih.</li><li>Bila catatanmu rahasia, pertimbangkan embedding lokal.</li></ul>
+<h2 id="id-s5">Sumber dan atribusi</h2>
+<p>Dokumentasi resmi (dicek 20 Des 2026).</p>
+<ul><li><a href="https://developers.openai.com/api/docs/models/text-embedding-3-small" rel="noopener">OpenAI: text-embedding-3-small</a></li><li><a href="https://developers.openai.com/api/docs/pricing" rel="noopener">OpenAI: API pricing</a></li><li><a href="https://developers.openai.com/api/docs/guides/batch" rel="noopener">OpenAI: Batch guide</a></li><li><a href="https://ai.google.dev/gemini-api/docs/pricing" rel="noopener">Google: Gemini API pricing</a></li><li><a href="https://www.sqlite.org/fts5.html" rel="noopener">SQLite: FTS5</a></li></ul>
+<h2 id="id-faq">Tanya jawab</h2>
+<div class="faq-list"><details class="faq-item"><summary>Apakah saya butuh database vektor berbayar?</summary><p>Tidak untuk memulai. SQLite FTS5 sudah memberi pencarian kata kunci di satu berkas, tanpa biaya SaaS. Tambahkan embedding hanya bila pencarian makna terasa perlu, dan bandingkan tarifnya dulu.</p></details>
+<details class="faq-item"><summary>Embedding mana yang paling murah?</summary><p>Menurut tarif yang dicek 20 Des 2026, OpenAI text-embedding-3-small USD 0,02 per 1 juta token, paling murah di daftar ini. Cek halaman harga lagi sebelum memilih, karena tarif bisa berubah.</p></details>
+<details class="faq-item"><summary>Aman memakai tingkat gratis Google untuk catatan?</summary><p>Sebaiknya tidak untuk catatan rahasia. Tingkat gratis memakai datamu untuk perbaikan produk Google. Untuk data sensitif, pakai tingkat berbayar yang kebijakannya kamu periksa, atau embedding lokal.</p></details>
+<details class="faq-item"><summary>Apakah ada diskon Batch untuk embedding OpenAI?</summary><p>Panduan Batch API OpenAI mencantumkan /v1/embeddings sebagai endpoint yang didukung dengan biaya 50% lebih murah, tetapi tabel harga OpenAI hanya menuliskan tarif standar untuk baris embedding. Cek halaman Batch dan harga terbaru sebelum menganggarkan. Untuk Google, tarif Batch tercantum terpisah di halaman harga.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke K10</h2><p>Berikutnya: server MCP hanya-baca untuk bertanya soal laporan penjualan.</p></div><a class="btn btn-lime" href="../../usulan-k10/en/">Baca K10</a></div>
+      <nav class="series-pager" aria-label="Navigasi Serial K"><a class="sp-prev" href="../../usulan-k8/en/" rel="prev"><span class="sp-dir">← Sebelumnya · K8</span><span class="sp-title">Triase Otomatis Ratusan Ulasan Pelanggan dan Draf Balasan dengan Batch API</span></a><a class="sp-next" href="../../usulan-k10/en/" rel="next"><span class="sp-dir">Berikutnya · K10 →</span><span class="sp-title">Server MCP Read-Only untuk Tanya Laporan Penjualan di SQLite Lokal dengan Aman</span></a></nav><p class="sp-meta">Serial K · Bagian 9 dari 10 · <a href="../../series-practical-ai-playbooks/en/">Lihat seluruh serial →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Ringkasan</p><h3>Ingin versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class="btn btn-lime btn-block" href="#id-faq">Buka tanya jawab</a></div>
+    <div class="side-card"><p class="kicker">// Serial</p><h3>Resep AI Praktis</h3><p>Serial K, bagian 9 dari 10.</p><a class="more" href="../../series-practical-ai-playbooks/en/">Lihat seluruh serial →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">Lihat semua artikel →</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../usulan-k8/en/" tabindex="-1" aria-hidden="true"><img src="../../usulan-k8/resep8-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">AI tools</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../usulan-k8/en/">Triase Otomatis Ratusan Ulasan Pelanggan dan Draf Balasan dengan Batch API</a></h3><p><a class="more" href="../../usulan-k8/en/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../usulan-k10/en/" tabindex="-1" aria-hidden="true"><img src="../../usulan-k10/resep10-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">Developer</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../usulan-k10/en/">Server MCP Read-Only untuk Tanya Laporan Penjualan di SQLite Lokal dengan Aman</a></h3><p><a class="more" href="../../usulan-k10/en/">Baca artikel →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body></html>

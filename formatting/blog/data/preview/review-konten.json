@@ -25,11 +25,12 @@
     "Serial E bagian 1 sampai 3 (E1, E2, E3) kini berupa draf pratinjau per 17 Des 2026, jadi pindah dari tabel B ke tabel A. Gambar isi menyusul; cek fakta Widura berjalan.",
     "Serial F (F1, F2, F3, F4, F5, F6, F7, F9, F11, F13, F14) dan Serial G (G1 sampai G4) kini berupa draf pratinjau per 18 Des 2026, jadi pindah dari tabel B ke tabel A. Tanggal terbit masih usulan.",
     "H1, K1, dan K2 kini berupa draf pratinjau per 18 Des 2026 (naskah dan gambar isi lengkap), jadi pindah dari tabel B ke tabel A. Slug masih usulan-*; ganti ke slug akhir sebelum terbit. K3 sampai K10 tetap usulan.",
-    "K3, K4, dan K5 kini berupa draf pratinjau per 18 Des 2026 (naskah dan gambar isi lengkap), jadi pindah dari tabel B ke tabel A. Gambar isi K1 dan K2 diganti versi latar krem. K6 sampai K10 tetap usulan."
+    "K3, K4, dan K5 kini berupa draf pratinjau per 18 Des 2026 (naskah dan gambar isi lengkap), jadi pindah dari tabel B ke tabel A. Gambar isi K1 dan K2 diganti versi latar krem. K6 sampai K10 tetap usulan.",
+    "K6 sampai K10 kini berupa draf pratinjau per 22 Des 2026 (naskah dan gambar isi lengkap), jadi pindah dari tabel B ke tabel A. Naskah K3, K4, dan K5 diganti versi setelah cek fakta Widura 20 Des 2026. Slug masih usulan-*; ganti ke slug akhir sebelum terbit."
   ],
   "tables": {
     "A": {
-      "h2": "A. Draf yang belum direview (24)",
+      "h2": "A. Draf yang belum direview (53)",
       "lead": "Naskah sudah ada di pratinjau (ID dan EN), belum disetujui launch. Centang bila Baginda setuju untuk diterbitkan.",
       "cols": [
         "Judul",
@@ -318,24 +319,54 @@
           "lvl": "Pemula ke Menengah",
           "key": "usulan-k3",
           "slug": "usulan-k3",
-          "fact": "Menunggu cek fakta"
+          "fact": "Dicek Widura 20 Des 2026"
         },
         {
           "lvl": "Menengah",
           "key": "usulan-k4",
           "slug": "usulan-k4",
-          "fact": "Menunggu cek fakta"
+          "fact": "Dicek Widura 20 Des 2026"
         },
         {
           "lvl": "Pemula ke Menengah",
           "key": "usulan-k5",
           "slug": "usulan-k5",
-          "fact": "Menunggu cek fakta"
+          "fact": "Dicek Widura 20 Des 2026"
+        },
+        {
+          "lvl": "Pemula",
+          "key": "usulan-k6",
+          "slug": "usulan-k6",
+          "fact": "Dicek Widura 20 Des 2026"
+        },
+        {
+          "lvl": "Menengah ke Developer",
+          "key": "usulan-k7",
+          "slug": "usulan-k7",
+          "fact": "Dicek Widura 20 Des 2026"
+        },
+        {
+          "lvl": "Menengah",
+          "key": "usulan-k8",
+          "slug": "usulan-k8",
+          "fact": "Dicek Widura 20 Des 2026"
+        },
+        {
+          "lvl": "Menengah ke Developer",
+          "key": "usulan-k9",
+          "slug": "usulan-k9",
+          "fact": "Dicek Widura 20 Des 2026"
+        },
+        {
+          "lvl": "Developer",
+          "key": "usulan-k10",
+          "slug": "usulan-k10",
+          "fact": "Dicek Widura 20 Des 2026"
         }
       ]
     },
     "B": {
-      "h2": "B. Proposal yang bisa di-approve untuk dibuat (37)",
+      "h2": "B. Proposal yang bisa di-approve untuk dibuat (8)",
       "lead": "Baru rencana, belum ada naskah. Centang bila Baginda setuju konten ini dibuat.",
       "cols": [
         "Judul",
@@ -383,26 +414,6 @@
         {
           "slug": "usulan-e9",
           "key": "e9"
-        },
-        {
-          "slug": "usulan-k6",
-          "key": "resep-uc6"
-        },
-        {
-          "slug": "usulan-k7",
-          "key": "resep-uc7"
-        },
-        {
-          "slug": "usulan-k8",
-          "key": "resep-uc8"
-        },
-        {
-          "slug": "usulan-k9",
-          "key": "resep-uc9"
-        },
-        {
-          "slug": "usulan-k10",
-          "key": "resep-uc10"
         }
       ]
     },

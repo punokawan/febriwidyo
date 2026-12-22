@@ -1,5 +1,5 @@
 ---
-title: Asisten FAQ Usaha Kecil di Telegram dengan Batas Biaya Ketat dan Anti Halusinasi
+title: Asisten FAQ Usaha Kecil di Telegram dengan Batas Biaya Ketat dan Jawaban Terikat FAQ
 lead: Bot Telegram FAQ untuk usaha kecil yang menjawab hanya dari satu berkas FAQ, meneruskan ke admin bila tidak tahu, dan berhenti otomatis saat batas biaya tercapai.
 heroAlt: Miniatur toko berkanopi koral, ponsel koral dengan gelembung percakapan, pesawat kertas, dan robot kecil memegang tanda tanya di dalam kubah kaca.
 ctaKicker: // Ringkasan
@@ -17,7 +17,7 @@ nextHref: slug:usulan-k4
 ## Ringkasan cepat
 
 1. Bot hanya boleh menjawab dari satu berkas FAQ. Bila jawabannya tidak ada di sana, ia meneruskan pertanyaan ke admin.
-2. Pasang dua rem biaya: batas harian di kode dan batas belanja di dasbor penyedia.
+2. Pasang dua rem biaya: batas harian di kode (plus batas laju per pengguna) dan batas belanja di dasbor penyedia.
 3. Uji dengan pertanyaan yang jawabannya tidak ada di FAQ, karena di situlah halusinasi muncul.
 :::
 
@@ -25,7 +25,7 @@ Pelanggan menanyakan hal yang sama berulang: jam buka, ongkos kirim, cara pembay
 
 ## Aturan jawaban: hanya dari FAQ {#s1}
 
-Simpan semua jawaban resmi di satu berkas teks. Tiap permintaan, kirim isi berkas itu bersama pertanyaan pelanggan dengan aturan tetap:
+Simpan semua jawaban resmi di satu berkas teks, sebaiknya diberi nomor butir (seperti FAQ-01, FAQ-02) agar mudah dilacak saat memeriksa jawaban bot. Tiap permintaan, kirim isi berkas itu bersama pertanyaan pelanggan dengan aturan tetap:
 
 - Jawab hanya dari isi FAQ yang diberikan.
 - Bila jawabannya tidak ada, balas persis: "Saya belum punya jawabannya, pertanyaanmu saya teruskan ke admin."
@@ -39,7 +39,8 @@ Saat bot tidak tahu, kirim pesan ke admin lewat Telegram berisi pertanyaan dan n
 
 Untuk biaya, pakai dua rem:
 
-1. **Batas di kode.** Hitung jumlah permintaan atau perkiraan biaya per hari, lalu hentikan pemanggilan model saat batas tercapai dan balas dengan pesan tetap.
+1. **Batas di kode.** Hitung jumlah permintaan atau perkiraan biaya per hari, lalu hentikan pemanggilan model saat batas tercapai dan balas dengan pesan tetap. Batas harian ini bisa dinyatakan dalam USD, sesuai satuan tagihan penyedia.
+   Tambahkan juga batas laju per pengguna (rate limit) di kode agar satu pengirim yang mengirim pesan bertubi-tubi tidak menghabiskan batas biaya harian milik seluruh toko.
 2. **Batas di dasbor penyedia.** Pasang batas belanja bulanan di akun penyedia sebagai cadangan. Langkahnya dibahas di [G2](slug:track-ai-usage-and-set-spending-caps).
 
 ![Dua papan di podium krem: papan kaca FAQ-04 Match meloloskan kartu jawaban, sedangkan papan koral No Match -> Admin mengarahkan pertanyaan ke ikon manusia.](resep3-3.webp)

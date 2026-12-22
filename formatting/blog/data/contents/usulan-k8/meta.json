@@ -1,7 +1,31 @@
 {
   "slug": "usulan-k8",
-  "status": "proposal",
+  "status": "draft",
   "series": "K",
+  "date": "2026-12-22",
+  "dateLabel": {
+    "id": "Draf",
+    "en": "Draft"
+  },
+  "catLabel": {
+    "id": "AI tools",
+    "en": "AI tools"
+  },
+  "cat": "agent",
+  "readMin": {
+    "id": 2,
+    "en": 3
+  },
+  "seo": {
+    "ogImage": "resep8-1.webp",
+    "twitterImage": "resep8-1.webp",
+    "ldImage": "resep8-1.webp",
+    "dateModified": "2026-12-22"
+  },
+  "related": [
+    "usulan-k7",
+    "usulan-k9"
+  ],
   "code": "K8",
   "title": {
     "id": "Triase Otomatis Ratusan Ulasan Pelanggan dan Draf Balasan dengan Batch API",

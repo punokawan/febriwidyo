@@ -28,7 +28,7 @@
   ],
   "code": "K3",
   "title": {
-    "id": "Asisten FAQ Usaha Kecil di Telegram dengan Batas Biaya Ketat dan Anti Halusinasi",
+    "id": "Asisten FAQ Usaha Kecil di Telegram dengan Batas Biaya Ketat dan Jawaban Terikat FAQ",
     "en": "Small Business FAQ Assistant on Telegram with Strict Cost Caps and Grounded Answers"
   },
   "sc": {
@@ -58,7 +58,7 @@
   "route": {
     "lane": "main",
     "title": {
-      "id": "Asisten FAQ Usaha Kecil di Telegram dengan Batas Biaya Ketat dan Anti Halusinasi",
+      "id": "Asisten FAQ Usaha Kecil di Telegram dengan Batas Biaya Ketat dan Jawaban Terikat FAQ",
       "en": "Small Business FAQ Assistant on Telegram with Strict Cost Caps and Grounded Answers"
     }
   },

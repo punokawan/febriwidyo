@@ -17,7 +17,7 @@ nextHref: slug:usulan-k4
 ## Quick summary
 
 1. The bot may answer only from one FAQ file. If the answer is not there, it hands the question to an admin.
-2. Set two cost brakes: a daily cap in code and a spending limit in the provider dashboard.
+2. Set two cost brakes: a daily cap in code (plus a per-user rate limit) and a spending limit in the provider dashboard.
 3. Test with questions whose answers are not in the FAQ, because that is where hallucination shows up.
 :::
 
@@ -25,7 +25,7 @@ Customers ask the same things again and again: opening hours, shipping cost, pay
 
 ## The answer rule: only from the FAQ {#s1}
 
-Keep all official answers in one text file. On every request, send the contents of that file together with the customer's question and fixed rules:
+Keep all official answers in one text file, ideally numbered by item (such as FAQ-01, FAQ-02) so answers are easy to trace when checking the bot. On every request, send the contents of that file together with the customer's question and fixed rules:
 
 - Answer only from the FAQ contents provided.
 - If the answer is not there, reply exactly: "I do not have that answer yet, I am passing your question to the admin."
@@ -39,7 +39,8 @@ When the bot does not know, send the admin a Telegram message with the question 
 
 For cost, use two brakes:
 
-1. **A cap in code.** Count requests or estimated cost per day, then stop calling the model when the cap is reached and reply with a fixed message.
+1. **A cap in code.** Count requests or estimated cost per day, then stop calling the model when the cap is reached and reply with a fixed message. This daily cap can be expressed in USD, matching how the provider bills.
+   Also add a per-user rate limit in code so a single sender sending rapid messages cannot burn through the shop's daily spending cap.
 2. **A cap in the provider dashboard.** Set a monthly spending limit on the provider account as a backup. The steps are covered in [G2](slug:track-ai-usage-and-set-spending-caps).
 
 ![Two boards on a cream podium: a glass board, FAQ-04 Match, lets an answer card through, while a coral board, No Match -> Admin, sends the question to a human icon.](resep3-3.webp)

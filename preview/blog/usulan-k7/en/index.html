@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f7f4ec" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Automated Pull Request Bug and Secret Leak Reviewer in GitHub Actions</title>
+<meta name="description" content="Add a pull request reviewer in GitHub Actions that runs static filters first, uses minimal permissions, and asks AI to review only small diffs and secret leaks." />
+<link rel="canonical" href="https://punokawan.github.io/febriwidyo/blog/usulan-k7/en/" />
+<link rel="alternate" hreflang="en" href="https://punokawan.github.io/febriwidyo/blog/usulan-k7/en/" />
+<link rel="alternate" hreflang="id" href="https://punokawan.github.io/febriwidyo/blog/usulan-k7/id/" />
+<link rel="alternate" hreflang="x-default" href="https://punokawan.github.io/febriwidyo/blog/usulan-k7/id/" />
+<link rel="icon" href="../../assets/favicon-green.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../../assets/site.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="../../assets/preview.css" />
+<style id="theme">:root{--accent:#c0442b;}</style>
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://punokawan.github.io/febriwidyo/blog/usulan-k7/en/" />
+<meta property="og:title" content="Automated Pull Request Bug and Secret Leak Reviewer in GitHub Actions" />
+<meta property="og:description" content="Add a pull request reviewer in GitHub Actions that runs static filters first, uses minimal permissions, and asks AI to review only small diffs and secret leaks." />
+<meta property="og:image" content="https://punokawan.github.io/febriwidyo/blog/usulan-k7/resep7-1.webp" />
+<meta property="og:image:alt" content="A coral laptop showing two columns of code blocks, a small robot with a magnifier inspecting a coral beetle on a code card, and a coral key held safely in a glass dome." />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Automated Pull Request Bug and Secret Leak Reviewer in GitHub Actions" />
+<meta name="twitter:description" content="Add a pull request reviewer in GitHub Actions that runs static filters first, uses minimal permissions, and asks AI to review only small diffs and secret leaks." />
+<meta name="twitter:image" content="https://punokawan.github.io/febriwidyo/blog/usulan-k7/resep7-1.webp" />
+<script id="structured-data" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Automated Pull Request Bug and Secret Leak Reviewer in GitHub Actions",
+      "alternativeHeadline": "Peninjau Pull Request dan Pencegah Bocor Rahasia Otomatis di GitHub Actions",
+      "description": "Add a pull request reviewer in GitHub Actions that runs static filters first, uses minimal permissions, and asks AI to review only small diffs and secret leaks.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Febrianto Widyoutomo",
+        "url": "https://punokawan.github.io/febriwidyo/"
+      },
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "url": "https://punokawan.github.io/febriwidyo/blog/usulan-k7/en/",
+      "mainEntityOfPage": "https://punokawan.github.io/febriwidyo/blog/usulan-k7/en/",
+      "image": "https://punokawan.github.io/febriwidyo/blog/usulan-k7/resep7-1.webp"
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which gitleaks command should I use now?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use gitleaks git to scan history and gitleaks dir for directories. The detect and protect commands have been deprecated since v8.19.0. Check the gitleaks releases page for the latest version before adding it to a workflow."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does fetch-depth need to be 0?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The default checkout fetches only 1 commit. With fetch-depth 0, the full history is fetched so gitleaks can scan secrets that were ever committed, not just the latest version."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is GITLEAKS_LICENSE required?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is required for organization accounts and not needed for personal accounts, according to the gitleaks-action README (checked Dec 20, 2026). Store it as a repository secret, do not write it directly in the workflow file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it safe to review fork PRs with pull_request_target?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Better not to. That trigger runs with access to repository secrets, so foreign code could abuse it. Checkout v7.0.1 already refuses by default to check out fork PR code on that trigger."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://punokawan.github.io/febriwidyo/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://punokawan.github.io/febriwidyo/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Automated Pull Request Bug and Secret Leak Reviewer in GitHub Actions",
+          "item": "https://punokawan.github.io/febriwidyo/blog/usulan-k7/en/"
+        }
+      ]
+    }
+  ]
+}</script>
+<script id="fw-config" type="application/json">{"page":"en","titles":{"id":"Peninjau Pull Request dan Pencegah Bocor Rahasia Otomatis di GitHub Actions","en":"Automated Pull Request Bug and Secret Leak Reviewer in GitHub Actions"},"descriptions":{"id":"Pasang peninjau pull request di GitHub Actions yang menjalankan filter statis lebih dulu, memakai izin minimal, dan meminta AI hanya meninjau diff kecil serta kebocoran rahasia.","en":"Add a pull request reviewer in GitHub Actions that runs static filters first, uses minimal permissions, and asks AI to review only small diffs and secret leaks."},"faq":{"id":{"@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Perintah gitleaks mana yang dipakai sekarang?","acceptedAnswer":{"@type":"Answer","text":"Pakai gitleaks git untuk memindai riwayat dan gitleaks dir untuk direktori. Perintah detect dan protect sudah deprecated sejak v8.19.0. Cek halaman rilis gitleaks untuk versi terbaru sebelum memasang di workflow."}},{"@type":"Question","name":"Mengapa fetch-depth perlu 0?","acceptedAnswer":{"@type":"Answer","text":"Checkout bawaan hanya mengambil 1 commit. Dengan fetch-depth 0, seluruh riwayat diambil sehingga gitleaks bisa memindai rahasia yang pernah ter-commit, bukan hanya versi terakhir."}},{"@type":"Question","name":"Apakah GITLEAKS_LICENSE wajib?","acceptedAnswer":{"@type":"Answer","text":"Wajib untuk akun organisasi, dan tidak diperlukan untuk akun pribadi, menurut README gitleaks-action (dicek 20 Des 2026). Simpan sebagai secret repositori, jangan ditulis langsung di berkas workflow."}},{"@type":"Question","name":"Apakah aman meninjau PR dari fork dengan pull_request_target?","acceptedAnswer":{"@type":"Answer","text":"Sebaiknya tidak. Pemicu itu berjalan dengan akses ke rahasia repositori, sehingga kode asing bisa menyalahgunakannya. Checkout v7.0.1 sudah menolak checkout kode PR fork secara bawaan pada pemicu itu."}}]},"en":{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Which gitleaks command should I use now?","acceptedAnswer":{"@type":"Answer","text":"Use gitleaks git to scan history and gitleaks dir for directories. The detect and protect commands have been deprecated since v8.19.0. Check the gitleaks releases page for the latest version before adding it to a workflow."}},{"@type":"Question","name":"Why does fetch-depth need to be 0?","acceptedAnswer":{"@type":"Answer","text":"The default checkout fetches only 1 commit. With fetch-depth 0, the full history is fetched so gitleaks can scan secrets that were ever committed, not just the latest version."}},{"@type":"Question","name":"Is GITLEAKS_LICENSE required?","acceptedAnswer":{"@type":"Answer","text":"It is required for organization accounts and not needed for personal accounts, according to the gitleaks-action README (checked Dec 20, 2026). Store it as a repository secret, do not write it directly in the workflow file."}},{"@type":"Question","name":"Is it safe to review fork PRs with pull_request_target?","acceptedAnswer":{"@type":"Answer","text":"Better not to. That trigger runs with access to repository secrets, so foreign code could abuse it. Checkout v7.0.1 already refuses by default to check out fork PR code on that trigger."}}]}},"copy":{"id":{"copy":"Salin","done":"Tersalin","fail":"Gagal menyalin","aria":"Salin perintah"},"en":{"copy":"Copy","done":"Copied!","fail":"Copy failed","aria":"Copy command"}},"checklist":{"id":{"count":"{x} dari {n} selesai","reset":"Reset centang","note":"Centangmu hanya tersimpan di browser ini."},"en":{"count":"{x} of {n} done","reset":"Reset checks","note":"Your checks are saved only in this browser."}}}</script>
+</head><body data-pm-key="usulan-k7-pm">
+<div class="pv-banner is-draft" role="note"><span lang="id">DRAF · Pratinjau, belum tayang</span><span aria-hidden="true"> · </span><span lang="en">DRAFT · Preview, not live</span></div>
+<div lang="en" data-language="en">
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Impact</a><a href="https://punokawan.github.io/febriwidyo/#experience">Experience</a><a href="https://punokawan.github.io/febriwidyo/#work">Work</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Contact</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="false">ID</a><a href="./" data-l="en" hreflang="en" aria-current="true">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Home</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>Developer</span></nav>
+      <p class="kicker">Series K · Practical AI Playbooks · K7 <span class="badge-draft">Draft · Preview</span></p>
+      <h1>Automated Pull Request Bug and Secret Leak Reviewer in GitHub Actions</h1>
+      <p class="lead">Add a pull request reviewer in GitHub Actions that runs static filters first, uses minimal permissions, and asks AI to review only small diffs and secret leaks.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-22">Draft Dec 22, 2026</time><span class="dot">·</span><span>3 min read</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../resep7-1.webp" width="960" height="540" alt="A coral laptop showing two columns of code blocks, a small robot with a magnifier inspecting a coral beetle on a code card, and a coral key held safely in a glass dome." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>On this page</summary><ol><li><a href="#en-s1">Order: static filters, then the secret scanner, then AI</a></li><li><a href="#en-s2">An example workflow and its options</a></li><li><a href="#en-s3">Be careful with pull requests from forks</a></li><li><a href="#en-s4">How to check your reviewer</a></li><li><a href="#en-s5">Notes that change the decision</a></li><li><a href="#en-s6">Sources and attribution</a></li><li><a href="#en-faq">FAQ</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Quick summary</h2><ol><li><span>Run the secret scanner (gitleaks) and static filters first. Call AI only for small diffs.</span></li><li><span>Give the workflow minimal permissions, and do not use pull_request_target to review code from forks.</span></li><li><span>Use the gitleaks git command (not detect or protect), and fetch-depth 0 so history is scanned too.</span></li></ol></div>
+<p>Pull requests often bring two problems: small bugs and secrets that were committed by accident. An automated reviewer can catch both before merging. All versions and options below were checked on Dec 20, 2026 and change quickly, so check each action's README before you set it up.</p>
+<h2 id="en-s1">Order: static filters, then the secret scanner, then AI</h2>
+<ol><li><strong>Static filters</strong> (linters, tests) run first because they are free and deterministic.</li><li><strong>The secret scanner</strong> checks the commit history.</li><li><strong>AI</strong> reviews only a small diff, not the whole repository.</li></ol>
+<p>For gitleaks, the CLI commands are now gitleaks git and gitleaks dir. The detect and protect commands have been deprecated since v8.19.0 (latest release checked: v8.30.1, Mar 21, 2026).</p>
+<figure class="inline-fig"><img src="../resep7-2.webp" width="960" height="540" alt="Three stations on a glass track: a code computer labeled Static checks, a glass dome holding a coral key labeled Secret scan, and a small robot with a magnifier labeled AI review, with a gold arrow pointing right." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s2">An example workflow and its options</h2>
+<p>The example below follows the gitleaks-action README (checked Dec 20, 2026). The README uses actions/checkout@v6 and gitleaks/gitleaks-action@v3 (release v3.0.0, May 30, 2026, Node 24). The latest checkout version checked is v7.0.1 (Jul 20, 2026), so use @v7 unless you follow the README example.</p>
+<pre><code>name: secret-scan
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: false
+          GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}</code></pre>
+<ul><li><strong>fetch-depth: 0:</strong> the default checkout fetches only 1 commit, so history is not scanned without this option.</li><li><strong>GITLEAKS_LICENSE:</strong> required for organization accounts, not for personal accounts.</li><li><strong>permissions:</strong> start with contents: read so the token stays read-only. This is the author's suggestion, not from the gitleaks-action README. Because gitleaks-action uses GITHUB_TOKEN to post PR comments by default (GITLEAKS_ENABLE_COMMENTS defaults to true), this example sets it to false to stay read-only; read findings in the job log. If you want automatic PR comments, turn it back on and add pull-requests: write.</li></ul>
+<figure class="inline-fig"><img src="../resep7-3.webp" width="960" height="540" alt="A file card labeled Workflow file holding lines of code, and one small gold key inside a glass dome, with a board labeled Read-only token." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s3">Be careful with pull requests from forks</h2>
+<p>Checkout v7.0.1 refuses by default to check out PR code from forks on the pull_request_target and workflow_run triggers, unless you set allow-unsafe-pr-checkout: true. Do not turn that on to review fork code. Do not use pull_request_target to review code from forks, because foreign code could reach your repository's secrets.</p>
+<h2 id="en-s4">How to check your reviewer</h2>
+<ol><li>Open a test pull request containing a fake key and make sure the scanner fails.</li><li>Make sure the job runs with minimal permissions in the Actions tab.</li><li>Check that history is scanned too (fetch-depth: 0).</li><li>Make sure AI receives only the diff, not secret files.</li></ol>
+<figure class="inline-fig"><img src="../resep7-4.webp" width="960" height="540" alt="A card labeled Test PR with a small green badge, a glass gate with a coral key and a cross mark, and boards labeled Fake key blocked and Checks pass." loading="lazy" decoding="async" /></figure>
+<h2 id="en-s5">Notes that change the decision</h2>
+<ul><li>Action versions change fast. Check the gitleaks-action and actions/checkout READMEs before you set up.</li><li>A secret that has leaked must be rotated, not just removed from the code.</li></ul>
+<h2 id="en-s6">Sources and attribution</h2>
+<p>Official documentation (checked Dec 20, 2026).</p>
+<ul><li><a href="https://github.com/gitleaks/gitleaks-action" rel="noopener">github.com/gitleaks/gitleaks-action: README</a></li><li><a href="https://github.com/actions/checkout" rel="noopener">github.com/actions/checkout</a></li><li><a href="https://github.com/gitleaks/gitleaks" rel="noopener">github.com/gitleaks/gitleaks</a></li><li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax" rel="noopener">GitHub Actions: Workflow syntax (permissions)</a></li></ul>
+<h2 id="en-faq">FAQ</h2>
+<div class="faq-list"><details class="faq-item"><summary>Which gitleaks command should I use now?</summary><p>Use gitleaks git to scan history and gitleaks dir for directories. The detect and protect commands have been deprecated since v8.19.0. Check the gitleaks releases page for the latest version before adding it to a workflow.</p></details>
+<details class="faq-item"><summary>Why does fetch-depth need to be 0?</summary><p>The default checkout fetches only 1 commit. With fetch-depth 0, the full history is fetched so gitleaks can scan secrets that were ever committed, not just the latest version.</p></details>
+<details class="faq-item"><summary>Is GITLEAKS_LICENSE required?</summary><p>It is required for organization accounts and not needed for personal accounts, according to the gitleaks-action README (checked Dec 20, 2026). Store it as a repository secret, do not write it directly in the workflow file.</p></details>
+<details class="faq-item"><summary>Is it safe to review fork PRs with pull_request_target?</summary><p>Better not to. That trigger runs with access to repository secrets, so foreign code could abuse it. Checkout v7.0.1 already refuses by default to check out fork PR code on that trigger.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Next step</p><h2>Continue to K8</h2><p>Next: customer review triage with the Batch API.</p></div><a class="btn btn-lime" href="../../usulan-k8/en/">Read K8</a></div>
+      <nav class="series-pager" aria-label="Series K navigation"><a class="sp-prev" href="../../usulan-k6/en/" rel="prev"><span class="sp-dir">← Previous · K6</span><span class="sp-title">Contract and Lease Risk Checker with Page-Level Citations</span></a><a class="sp-next" href="../../usulan-k8/en/" rel="next"><span class="sp-dir">Next · K8 →</span><span class="sp-title">Automated Customer Review Triage and Reply Drafts Using Batch API</span></a></nav><p class="sp-meta">Series K · Part 7 of 10 · <a href="../../series-practical-ai-playbooks/en/">See the whole series →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Summary</p><h3>Want the short version?</h3><p>Read the quick summary and FAQ on this page.</p><a class="btn btn-lime btn-block" href="#en-faq">Open the FAQ</a></div>
+    <div class="side-card"><p class="kicker">// Series</p><h3>Practical AI Playbooks</h3><p>Series K, part 7 of 10.</p><a class="more" href="../../series-practical-ai-playbooks/en/">See the whole series →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">See all articles →</a></div>
+    <div class="side-card"><p class="kicker">// Share</p><h3>Share this article</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Link copied." aria-label="Copy link"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Keep reading</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../usulan-k6/en/" tabindex="-1" aria-hidden="true"><img src="../../usulan-k6/resep6-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">AI tools</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../usulan-k6/en/">Contract and Lease Risk Checker with Page-Level Citations</a></h3><p><a class="more" href="../../usulan-k6/en/">Read article →</a></p></div></article><article class="card"><a class="card-media" href="../../usulan-k8/en/" tabindex="-1" aria-hidden="true"><img src="../../usulan-k8/resep8-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">AI tools</span><span class="badge-draft">Draft · Preview</span></div><h3><a href="../../usulan-k8/en/">Automated Customer Review Triage and Reply Drafts Using Batch API</a></h3><p><a class="more" href="../../usulan-k8/en/">Read article →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draft · preview · not indexed</span></div></footer>
+</div>
+<div lang="id" data-language="id" hidden>
+<header class="site-header"><nav class="shell nav" aria-label="Primary navigation">
+  <a class="brand" href="https://punokawan.github.io/febriwidyo/" aria-label="Febrianto Widyoutomo"><span class="brand-mark" aria-hidden="true">FW</span><strong>Febrianto Widyoutomo</strong></a>
+  <div class="nav-links"><a href="https://punokawan.github.io/febriwidyo/#impact">Dampak</a><a href="https://punokawan.github.io/febriwidyo/#experience">Pengalaman</a><a href="https://punokawan.github.io/febriwidyo/#work">Karya</a><a href="https://punokawan.github.io/febriwidyo/preview/blog/" aria-current="page">Blog</a><a href="https://punokawan.github.io/febriwidyo/#contact">Kontak</a></div>
+  <div class="lang-toggle" role="group" aria-label="Bahasa / Language"><a href="../id/" data-l="id" hreflang="id" aria-current="true">ID</a><a href="./" data-l="en" hreflang="en" aria-current="false">EN</a></div>
+</nav></header>
+<main>
+<section class="top"><div class="grid-bg" aria-hidden="true"></div><div class="shell">
+  <div class="article-hero">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://punokawan.github.io/febriwidyo/">Beranda</a><span aria-hidden="true">/</span><a href="https://punokawan.github.io/febriwidyo/preview/blog/">Blog</a><span aria-hidden="true">/</span><span>Developer</span></nav>
+      <p class="kicker">Serial K · Resep AI Praktis · K7 <span class="badge-draft">Draf · Pratinjau</span></p>
+      <h1>Peninjau Pull Request dan Pencegah Bocor Rahasia Otomatis di GitHub Actions</h1>
+      <p class="lead">Pasang peninjau pull request di GitHub Actions yang menjalankan filter statis lebih dulu, memakai izin minimal, dan meminta AI hanya meninjau diff kecil serta kebocoran rahasia.</p>
+      <div class="byline"><span class="avatar" aria-hidden="true">FW</span><a href="https://punokawan.github.io/febriwidyo/">Febrianto Widyoutomo</a><span class="dot">·</span><time datetime="2026-12-22">Draf 22 Des 2026</time><span class="dot">·</span><span>3 menit baca</span></div>
+    </div>
+    <figure class="hero-figure"><img src="../resep7-1.webp" width="960" height="540" alt="Laptop koral menampilkan dua kolom blok kode, robot kecil dengan kaca pembesar memeriksa kumbang koral di kartu kode, dan kunci koral aman di dalam kubah kaca." fetchpriority="high" /></figure>
+  </div>
+</div></section>
+<div class="shell post-layout">
+  <details class="toc" open><summary>Di halaman ini</summary><ol><li><a href="#id-s1">Urutan: filter statis, lalu pemindai rahasia, lalu AI</a></li><li><a href="#id-s2">Contoh workflow dan opsinya</a></li><li><a href="#id-s3">Hati-hati dengan pull request dari fork</a></li><li><a href="#id-s4">Cara memeriksa peninjaumu</a></li><li><a href="#id-s5">Catatan yang mengubah keputusan</a></li><li><a href="#id-s6">Sumber dan atribusi</a></li><li><a href="#id-faq">Tanya jawab</a></li></ol></details>
+  <article class="prose">
+<div class="quick"><h2>Ringkasan cepat</h2><ol><li><span>Jalankan pemindai rahasia (gitleaks) dan filter statis lebih dulu. Panggil AI hanya untuk diff kecil.</span></li><li><span>Beri workflow izin minimal, dan jangan memakai pull_request_target untuk meninjau kode dari fork.</span></li><li><span>Pakai perintah gitleaks git (bukan detect atau protect), dan fetch-depth 0 agar riwayat ikut dipindai.</span></li></ol></div>
+<p>Pull request sering membawa dua masalah: bug kecil dan rahasia yang tak sengaja ikut ter-commit. Peninjau otomatis bisa menangkap keduanya sebelum digabung. Semua versi dan opsi di bawah dicek pada 20 Des 2026 dan cepat berubah, jadi cek README tiap aksi sebelum memasang.</p>
+<h2 id="id-s1">Urutan: filter statis, lalu pemindai rahasia, lalu AI</h2>
+<ol><li><strong>Filter statis</strong> (linter, uji) berjalan lebih dulu karena gratis dan deterministik.</li><li><strong>Pemindai rahasia</strong> memeriksa riwayat commit.</li><li><strong>AI</strong> hanya meninjau diff yang kecil, bukan seluruh repositori.</li></ol>
+<p>Untuk gitleaks, perintah CLI sekarang gitleaks git dan gitleaks dir. Perintah detect dan protect sudah deprecated sejak v8.19.0 (rilis terbaru yang dicek: v8.30.1, 21 Mar 2026).</p>
+<figure class="inline-fig"><img src="../resep7-2.webp" width="960" height="540" alt="Tiga stasiun di jalur kaca: komputer kode berlabel Static checks, kubah kaca berisi kunci koral berlabel Secret scan, dan robot kecil dengan kaca pembesar berlabel AI review, dengan panah emas ke kanan." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s2">Contoh workflow dan opsinya</h2>
+<p>Contoh di bawah mengikuti README gitleaks-action (dicek 20 Des 2026). README memakai actions/checkout@v6 dan gitleaks/gitleaks-action@v3 (rilis v3.0.0, 30 Mei 2026, Node 24). Versi checkout terbaru yang dicek adalah v7.0.1 (20 Jul 2026), jadi pakai @v7 kecuali kamu mengikuti contoh README.</p>
+<pre><code>name: secret-scan
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: false
+          GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}</code></pre>
+<ul><li><strong>fetch-depth: 0:</strong> fetch bawaan checkout hanya 1 commit, jadi riwayat tidak terpindai tanpa opsi ini.</li><li><strong>GITLEAKS_LICENSE:</strong> wajib untuk akun organisasi, tidak untuk akun pribadi.</li><li><strong>permissions:</strong> mulai dari contents: read agar token tetap hanya-baca. Ini saran penulis, bukan dari README gitleaks-action. Karena gitleaks-action secara bawaan memakai GITHUB_TOKEN untuk menulis komentar PR (GITLEAKS_ENABLE_COMMENTS bawaannya true), contoh ini menyetelnya ke false agar tetap hanya-baca; temuan dibaca lewat log job. Bila kamu ingin komentar otomatis di PR, aktifkan kembali dan tambahkan pull-requests: write.</li></ul>
+<figure class="inline-fig"><img src="../resep7-3.webp" width="960" height="540" alt="Kartu berkas berlabel Workflow file berisi baris kode, dan satu kunci emas kecil di dalam kubah kaca, dengan papan berlabel Read-only token." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s3">Hati-hati dengan pull request dari fork</h2>
+<p>Checkout v7.0.1 menolak checkout kode PR dari fork secara bawaan pada pemicu pull_request_target dan workflow_run, kecuali kamu menyetel allow-unsafe-pr-checkout: true. Jangan menyalakannya untuk meninjau kode fork. Jangan memakai pull_request_target untuk meninjau kode dari fork, karena kode asing bisa mengakses rahasia repositorimu.</p>
+<h2 id="id-s4">Cara memeriksa peninjaumu</h2>
+<ol><li>Buka pull request uji berisi kunci palsu dan pastikan pemindai gagal.</li><li>Pastikan job berjalan dengan izin minimal di tab Actions.</li><li>Cek bahwa riwayat ikut terpindai (fetch-depth: 0).</li><li>Pastikan AI hanya menerima diff, bukan berkas rahasia.</li></ol>
+<figure class="inline-fig"><img src="../resep7-4.webp" width="960" height="540" alt="Kartu berlabel Test PR dengan lencana hijau kecil, gerbang kaca dengan kunci koral dan tanda silang, serta papan berlabel Fake key blocked dan Checks pass." loading="lazy" decoding="async" /></figure>
+<h2 id="id-s5">Catatan yang mengubah keputusan</h2>
+<ul><li>Versi aksi berubah cepat. Cek README gitleaks-action dan actions/checkout sebelum memasang.</li><li>Rahasia yang sudah bocor harus diputar (rotate), bukan hanya dihapus dari kode.</li></ul>
+<h2 id="id-s6">Sumber dan atribusi</h2>
+<p>Dokumentasi resmi (dicek 20 Des 2026).</p>
+<ul><li><a href="https://github.com/gitleaks/gitleaks-action" rel="noopener">github.com/gitleaks/gitleaks-action: README</a></li><li><a href="https://github.com/actions/checkout" rel="noopener">github.com/actions/checkout</a></li><li><a href="https://github.com/gitleaks/gitleaks" rel="noopener">github.com/gitleaks/gitleaks</a></li><li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax" rel="noopener">GitHub Actions: Workflow syntax (permissions)</a></li></ul>
+<h2 id="id-faq">Tanya jawab</h2>
+<div class="faq-list"><details class="faq-item"><summary>Perintah gitleaks mana yang dipakai sekarang?</summary><p>Pakai gitleaks git untuk memindai riwayat dan gitleaks dir untuk direktori. Perintah detect dan protect sudah deprecated sejak v8.19.0. Cek halaman rilis gitleaks untuk versi terbaru sebelum memasang di workflow.</p></details>
+<details class="faq-item"><summary>Mengapa fetch-depth perlu 0?</summary><p>Checkout bawaan hanya mengambil 1 commit. Dengan fetch-depth 0, seluruh riwayat diambil sehingga gitleaks bisa memindai rahasia yang pernah ter-commit, bukan hanya versi terakhir.</p></details>
+<details class="faq-item"><summary>Apakah GITLEAKS_LICENSE wajib?</summary><p>Wajib untuk akun organisasi, dan tidak diperlukan untuk akun pribadi, menurut README gitleaks-action (dicek 20 Des 2026). Simpan sebagai secret repositori, jangan ditulis langsung di berkas workflow.</p></details>
+<details class="faq-item"><summary>Apakah aman meninjau PR dari fork dengan pull_request_target?</summary><p>Sebaiknya tidak. Pemicu itu berjalan dengan akses ke rahasia repositori, sehingga kode asing bisa menyalahgunakannya. Checkout v7.0.1 sudah menolak checkout kode PR fork secara bawaan pada pemicu itu.</p></details></div>
+
+    <div class="next-step"><div><p class="kicker">// Langkah berikutnya</p><h2>Lanjut ke K8</h2><p>Berikutnya: triase ulasan pelanggan dengan Batch API.</p></div><a class="btn btn-lime" href="../../usulan-k8/en/">Baca K8</a></div>
+      <nav class="series-pager" aria-label="Navigasi Serial K"><a class="sp-prev" href="../../usulan-k6/en/" rel="prev"><span class="sp-dir">← Sebelumnya · K6</span><span class="sp-title">Pemeriksa Risiko Kontrak Kerja dan Perjanjian Sewa dengan Kutipan Halaman</span></a><a class="sp-next" href="../../usulan-k8/en/" rel="next"><span class="sp-dir">Berikutnya · K8 →</span><span class="sp-title">Triase Otomatis Ratusan Ulasan Pelanggan dan Draf Balasan dengan Batch API</span></a></nav><p class="sp-meta">Serial K · Bagian 7 dari 10 · <a href="../../series-practical-ai-playbooks/en/">Lihat seluruh serial →</a></p>
+  </article>
+  <aside class="aside">
+    <div class="cta-dark"><p class="kicker">// Ringkasan</p><h3>Ingin versi singkat?</h3><p>Baca ringkasan cepat dan tanya jawab di halaman ini.</p><a class="btn btn-lime btn-block" href="#id-faq">Buka tanya jawab</a></div>
+    <div class="side-card"><p class="kicker">// Serial</p><h3>Resep AI Praktis</h3><p>Serial K, bagian 7 dari 10.</p><a class="more" href="../../series-practical-ai-playbooks/en/">Lihat seluruh serial →</a><br><a class="more" href="https://punokawan.github.io/febriwidyo/preview/blog/">Lihat semua artikel →</a></div>
+    <div class="side-card"><p class="kicker">// Bagikan</p><h3>Bagikan artikel ini</h3><div class="share">
+      <a data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.7-.3Z"/></svg></a>
+      <a data-share="li" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.5V20h3.4V8.8ZM5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.6c0-3-.7-5.1-4.1-5.1-1.7 0-2.8.9-3.2 1.8V8.8H9.9V20h3.4v-5.6c0-1.5.3-2.9 2.1-2.9s1.8 1.7 1.8 3V20h3.4l-.1-6.4Z"/></svg></a>
+      <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.3-8.3L2 3h6.3l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a>
+      <button type="button" data-share="copy" data-done="Tautan disalin." aria-label="Salin tautan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.1-1.1"/></svg></button>
+    </div><p class="share-status" aria-live="polite"></p></div>
+  </aside>
+</div>
+<section class="more-read"><div class="shell"><h2>Lanjut membaca</h2><div class="card-grid"><article class="card"><a class="card-media" href="../../usulan-k6/en/" tabindex="-1" aria-hidden="true"><img src="../../usulan-k6/resep6-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">AI tools</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../usulan-k6/en/">Pemeriksa Risiko Kontrak Kerja dan Perjanjian Sewa dengan Kutipan Halaman</a></h3><p><a class="more" href="../../usulan-k6/en/">Baca artikel →</a></p></div></article><article class="card"><a class="card-media" href="../../usulan-k8/en/" tabindex="-1" aria-hidden="true"><img src="../../usulan-k8/resep8-1.webp" width="960" height="540" alt="" loading="lazy" /></a><div class="card-body"><div class="card-top"><span class="cat">AI tools</span><span class="badge-draft">Draf · Pratinjau</span></div><h3><a href="../../usulan-k8/en/">Triase Otomatis Ratusan Ulasan Pelanggan dan Draf Balasan dengan Batch API</a></h3><p><a class="more" href="../../usulan-k8/en/">Baca artikel →</a></p></div></article></div></div></section>
+</main>
+<footer class="site-footer"><div class="shell footer-row"><span>© 2026 Febrianto Widyoutomo</span><span class="preview-flag">Draf · pratinjau · tidak diindeks</span></div></footer>
+</div>
+<script src="../../assets/site.js"></script>
+</body></html>

@@ -1,7 +1,31 @@
 {
   "slug": "usulan-k7",
-  "status": "proposal",
+  "status": "draft",
   "series": "K",
+  "date": "2026-12-22",
+  "dateLabel": {
+    "id": "Draf",
+    "en": "Draft"
+  },
+  "catLabel": {
+    "id": "Developer",
+    "en": "Developer"
+  },
+  "cat": "design",
+  "readMin": {
+    "id": 3,
+    "en": 3
+  },
+  "seo": {
+    "ogImage": "resep7-1.webp",
+    "twitterImage": "resep7-1.webp",
+    "ldImage": "resep7-1.webp",
+    "dateModified": "2026-12-22"
+  },
+  "related": [
+    "usulan-k6",
+    "usulan-k8"
+  ],
   "code": "K7",
   "title": {
     "id": "Peninjau Pull Request dan Pencegah Bocor Rahasia Otomatis di GitHub Actions",
