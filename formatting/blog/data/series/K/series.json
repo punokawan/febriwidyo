@@ -53,22 +53,22 @@
       ],
       "start": {
         "title": "Mulai dari mana?",
-        "intro": "Serial K berisi sepuluh resep yang bisa selesai sekali duduk dan berdiri sendiri. Semuanya masih usulan, jadi belum ada artikel yang bisa dibaca.",
+        "intro": "Serial ini berisi 10 resep AI praktis, dari K1 sampai K10. Semuanya kini berupa draf yang bisa dibaca di pratinjau. Isinya masih bisa berubah sebelum terbit.",
         "note": "Urutan prioritas tulis: K1, K3, K2, lalu K4.",
         "items": [
           {
             "slug": null,
-            "text": "Baru mulai dan ingin hasil cepat? Mulai di K1 (usulan)",
+            "text": "Baru mulai dan ingin hasil cepat? Mulai di K1 (draf)",
             "detail": "Catatan rapat dan rekaman suara jadi daftar tugas."
           },
           {
             "slug": null,
-            "text": "Punya usaha kecil? Mulai di K3 (usulan)",
+            "text": "Punya usaha kecil? Mulai di K3 (draf)",
             "detail": "Asisten FAQ di Telegram dengan batas biaya ketat."
           },
           {
             "slug": null,
-            "text": "Developer yang ingin otomatisasi di repo atau data? Mulai di K7 (usulan)",
+            "text": "Developer yang ingin otomatisasi di repo atau data? Mulai di K7 (draf)",
             "detail": "Peninjau pull request di GitHub Actions, pencarian catatan, dan server MCP hanya-baca."
           }
         ]
@@ -113,22 +113,22 @@
       ],
       "start": {
         "title": "Where to start?",
-        "intro": "Series K is ten standalone playbooks you can finish in one sitting. All are still proposals, so there are no articles to read yet.",
+        "intro": "This series holds 10 practical AI recipes, from K1 to K10. All of them are now drafts you can read in the preview. They may still change before publication.",
         "note": "Writing priority: K1, K3, K2, then K4.",
         "items": [
           {
             "slug": null,
-            "text": "Just starting and want quick results? Start at K1 (proposal)",
+            "text": "Just starting and want quick results? Start at K1 (draft)",
             "detail": "Meeting notes and voice recordings turned into task lists."
           },
           {
             "slug": null,
-            "text": "Run a small business? Start at K3 (proposal)",
+            "text": "Run a small business? Start at K3 (draft)",
             "detail": "A Telegram FAQ assistant with strict cost caps."
           },
           {
             "slug": null,
-            "text": "A developer automating a repo or data? Start at K7 (proposal)",
+            "text": "A developer automating a repo or data? Start at K7 (draft)",
             "detail": "A pull request reviewer in GitHub Actions, notes search, and a read-only MCP server."
           }
         ]
